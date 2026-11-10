@@ -75,8 +75,9 @@ const eachKind = (
 // Two copies of the drying part, each with its own oven: copy 2's "Put the watch glass in the oven" is refused,
 // "The oven door is closed", with its own oven's door open. The runtime's door check for a step that puts something
 // in an oven (or takes it out) looks at the first oven of that kind on the bench, not the one the step names
-// (`src/runtime/reducer.ts`, `ovenOf`), and copy 1 closed its oven at the end. Shared runtime, so it waits for
-// Emil (B3); one drying part, or two sharing one oven, is not affected. Found in S05.
+// (`src/runtime/reducer.ts`, `ovenOf`), and copy 1 closed its oven at the end. Shared runtime: Emil said yes on
+// 2026-11-10 to a later stage fixing it; then this line goes. One drying part, or two sharing one oven, is not
+// affected. Found in S05.
 const DRYING_OVENS = "error stops copy-2--glass-into-oven-node";
 
 const PARTS: Record<string, ExpectedPart> = {
