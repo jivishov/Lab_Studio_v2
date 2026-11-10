@@ -1,0 +1,227 @@
+import type { ProcessNode, RuntimeState } from "../../domain/types";
+import { runtimeToScene } from "../adapters/runtimeToScene";
+import { equipment3dReadiness } from "../equipment3d/readiness";
+import type { BuiltExperiment } from "../experiment/build";
+import { autoPlay, type AutoPlayStop } from "./autoPlay";
+import { formatAmount, isDeclaredChange, ledgerChanges, ledgerOf, type Ledger } from "./conservation";
+
+/**
+ * Judges a built 3D experiment (stage S03 of the composable 3D plan, 2026-11-10): plays it with the automatic
+ * player and reports, in sentences a teacher can read, where it stops, material that appears or vanishes, kinds
+ * of equipment with no 3D model, items that do not fit on the shelf, placeholders left in the text, and steps the
+ * player did not check. "Completes" is only ever said about the one path the player walked.
+ */
+
+/** Every kind of finding. A later stage adds a kind with one line here (S14 "cannot-show", S18 "heavy-bench"). */
+export const FINDING_KINDS = [
+  "stops", // the automatic player stopped short
+  "appears", // material came from nowhere
+  "vanishes", // material went nowhere
+  "no-model", // a kind of equipment has no 3D model
+  "bench-full", // an item does not fit on the shelf
+  "placeholder", // `{{` left in text
+  "shared-name", // two copies of a part use the same name for something each owns
+  "unchecked-path", // a step the player never reached, or a branch it did not take
+  "invalid", // a part that is not a valid technique
+  "no-build", // the compiler or the validator refused the experiment
+  "no-defaults", // a part that cannot build from its own bench and values
+  "lost-result", // a copy of a part finished without its own result
+] as const;
+
+export type FindingKind = (typeof FINDING_KINDS)[number];
+
+export interface Finding {
+  severity: "error" | "warning";
+  kind: FindingKind;
+  /** One plain sentence a teacher can read. */
+  message: string;
+  instanceId?: string;
+  nodeId?: string;
+}
+
+export interface ExperimentVerdict {
+  completes: boolean;
+  /** Steps the player completed. */
+  steps: number;
+  findings: Finding[];
+}
+
+export interface CheckOptions {
+  /** By compiled action id: what a student writes where the player cannot work it out. */
+  answers?: Record<string, string | number>;
+}
+
+/** The parts of a built experiment the checks read. */
+export type CheckedExperiment = Pick<BuiltExperiment, "lab" | "parts">;
+
+/** Where a step sits, for a message: `step "Wet the paper" of "Filtration"`. */
+export const stepName = (built: CheckedExperiment, nodeId: string): string => {
+  const node = built.lab.process.nodes.find((candidate) => candidate.id === nodeId);
+  const part = built.parts.get(nodeId);
+  return `step "${node?.title ?? nodeId}"${part ? ` of "${part.title}"` : ""}`;
+};
+
+const instanceOf = (built: CheckedExperiment, nodeId: string): string | undefined =>
+  built.lab.compositionManifest?.origins.find((origin) => origin.nodeId === nodeId)?.instanceId;
+
+const located = (built: CheckedExperiment, nodeId: string): Pick<Finding, "instanceId" | "nodeId"> => {
+  const instanceId = instanceOf(built, nodeId);
+  return { ...(instanceId ? { instanceId } : {}), nodeId };
+};
+
+const STOP_WORDS: Record<AutoPlayStop["kind"], string> = {
+  refused: "the step was refused",
+  "cannot-perform": "the player could not do the step",
+  "needs-answer": "the step needs an answer the player was not given",
+  "loop-limit": "the player gave up after too many tries",
+};
+
+export const stopFinding = (built: CheckedExperiment, stop: AutoPlayStop): Finding => ({
+  severity: "error",
+  kind: "stops",
+  message: `The automatic player stopped at ${stepName(built, stop.nodeId)}: ${STOP_WORDS[stop.kind]} ("${stop.reason}").`,
+  ...located(built, stop.nodeId),
+});
+
+/** Each `{{` in a string anywhere under `value`, with the path to it. */
+const placeholdersIn = (value: unknown, path: string, out: Array<{ path: string; text: string }>): void => {
+  if (typeof value === "string") {
+    for (const match of value.matchAll(/\{\{[^}]*\}?\}?/g)) out.push({ path, text: match[0] });
+  } else if (Array.isArray(value)) {
+    value.forEach((item, index) => placeholdersIn(item, `${path}[${index}]`, out));
+  } else if (value && typeof value === "object") {
+    for (const [key, item] of Object.entries(value)) placeholdersIn(item, `${path}.${key}`, out);
+  }
+};
+
+const placeholderFindings = (built: CheckedExperiment, state: RuntimeState): Finding[] => {
+  const holes: Array<{ path: string; text: string }> = [];
+  placeholdersIn(built.lab, "lab", holes);
+  placeholdersIn(state.notebook, "notebook", holes);
+  placeholdersIn(state.measurements, "measurements", holes);
+  const nodes = built.lab.process.nodes;
+  const actions = built.lab.actions;
+  const seen = new Set<string>();
+  const findings: Finding[] = [];
+  for (const hole of holes) {
+    const nodeIndex = /^lab\.process\.nodes\[(\d+)\]/.exec(hole.path)?.[1];
+    const actionIndex = /^lab\.actions\[(\d+)\]/.exec(hole.path)?.[1];
+    const actionId = actionIndex !== undefined ? actions[Number(actionIndex)]?.id : undefined;
+    const node: ProcessNode | undefined = nodeIndex !== undefined
+      ? nodes[Number(nodeIndex)]
+      : actionId ? nodes.find((candidate) => candidate.actionId === actionId) : undefined;
+    const key = `${node?.id ?? hole.path}|${hole.text}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    findings.push({
+      severity: "error",
+      kind: "placeholder",
+      message: node
+        ? `The text of ${stepName(built, node.id)} still shows ${hole.text}.`
+        : `The experiment's text still shows ${hole.text} (at ${hole.path}).`,
+      ...(node ? located(built, node.id) : {}),
+    });
+  }
+  return findings;
+};
+
+/** The player's one path: each step with more than one way on, and, when the run completed, each step it never reached. */
+const pathFindings = (built: CheckedExperiment, completedNodeIds: string[], completes: boolean): Finding[] => {
+  const { nodes, edges } = built.lab.process;
+  const findings: Finding[] = [];
+  const waysOn = new Map<string, number>();
+  for (const edge of edges) waysOn.set(edge.from, (waysOn.get(edge.from) ?? 0) + 1);
+  for (const node of nodes) {
+    if ((waysOn.get(node.id) ?? 0) > 1) {
+      findings.push({ severity: "warning", kind: "unchecked-path", message: `This experiment has a branch at ${stepName(built, node.id)} that was not checked.`, ...located(built, node.id) });
+    }
+  }
+  if (completes) {
+    const reached = new Set(completedNodeIds);
+    for (const node of nodes) {
+      if (!reached.has(node.id)) {
+        findings.push({ severity: "warning", kind: "unchecked-path", message: `The automatic player never reached ${stepName(built, node.id)}, so it was not checked.`, ...located(built, node.id) });
+      }
+    }
+  }
+  return findings;
+};
+
+/** The checks above, with the run's final state and stop (which `checkPart` reads for each copy's results). */
+export const runExperimentChecks = (
+  built: CheckedExperiment,
+  options: CheckOptions = {},
+): { verdict: ExperimentVerdict; state: RuntimeState; stop?: AutoPlayStop } => {
+  const { lab } = built;
+  const findings: Finding[] = [];
+  const labels = new Map<string, string>();
+  const definitionLabel = new Map<string, string>();
+  const overflowing = new Set<string>();
+  let ledger: Ledger | undefined;
+
+  const result = autoPlay(lab, {
+    answers: options.answers,
+    observe: (state, node) => {
+      for (const instance of state.equipmentInstances) {
+        labels.set(instance.id, instance.label);
+        if (!definitionLabel.has(instance.definitionId)) definitionLabel.set(instance.definitionId, instance.label);
+      }
+      for (const item of runtimeToScene(state, lab).tray) {
+        if (!item.spot.overflow || overflowing.has(item.instanceId)) continue;
+        overflowing.add(item.instanceId);
+        findings.push({
+          severity: "error",
+          kind: "bench-full",
+          message: `${item.label} does not fit on the shelf${node ? ` after ${stepName(built, node.id)}` : " at the start"}.`,
+          ...(node ? located(built, node.id) : {}),
+        });
+      }
+      const next = ledgerOf(state);
+      if (node && ledger) {
+        const action = node.actionId ? lab.actions.find((candidate) => candidate.id === node.actionId) : undefined;
+        for (const change of ledgerChanges(ledger, next)) {
+          if (isDeclaredChange(action, change)) continue;
+          const names = (ids: string[]) => ids.map((id) => labels.get(id) ?? id).join(", ");
+          const appears = change.amount > 0;
+          const from = change.lostBy.length ? `it left ${names(change.lostBy)}` : "nothing lost it";
+          const to = change.gainedBy.length ? `it reached ${names(change.gainedBy)}` : "nothing received it";
+          findings.push({
+            severity: "warning",
+            kind: appears ? "appears" : "vanishes",
+            message: `At ${stepName(built, node.id)}, ${formatAmount(change.amount, change.unit)} of ${change.label} ${appears ? "appeared" : "vanished"} (${appears ? `${to}; ${from}` : `${from}; ${to}`}).`,
+            ...located(built, node.id),
+          });
+        }
+      }
+      ledger = next;
+    },
+  });
+
+  if (result.stop) findings.push(stopFinding(built, result.stop));
+  for (const definitionId of equipment3dReadiness([...definitionLabel.keys()]).missing) {
+    findings.push({ severity: "error", kind: "no-model", message: `There is no 3D model for ${definitionLabel.get(definitionId)} (${definitionId}), so the player cannot show it.` });
+  }
+  findings.push(...placeholderFindings(built, result.state));
+  findings.push(...pathFindings(built, result.completedNodeIds, result.completes));
+  return {
+    verdict: { completes: result.completes, steps: result.completedNodeIds.length, findings },
+    state: result.state,
+    ...(result.stop ? { stop: result.stop } : {}),
+  };
+};
+
+export const checkExperiment = (built: CheckedExperiment, options: CheckOptions = {}): ExperimentVerdict =>
+  runExperimentChecks(built, options).verdict;
+
+/** The command's output for one subject: a line for the subject, then each finding under it. */
+export const formatVerdict = (subject: string, verdict: ExperimentVerdict): string[] => {
+  const errors = verdict.findings.filter((finding) => finding.severity === "error").length;
+  const warnings = verdict.findings.length - errors;
+  const counts = [errors ? `${errors} error${errors === 1 ? "" : "s"}` : "", warnings ? `${warnings} warning${warnings === 1 ? "" : "s"}` : ""]
+    .filter(Boolean).join(", ");
+  const run = verdict.completes ? `completes in ${verdict.steps} steps` : `stops after ${verdict.steps} steps`;
+  return [
+    `${errors ? "FAIL" : "ok  "} ${subject}: ${run}${counts ? `; ${counts}` : ""}`,
+    ...verdict.findings.map((finding) => `       ${finding.severity === "error" ? "error  " : "warning"} ${finding.kind}: ${finding.message}`),
+  ];
+};
