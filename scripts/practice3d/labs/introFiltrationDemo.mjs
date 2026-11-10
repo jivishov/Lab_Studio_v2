@@ -1,7 +1,7 @@
 import { emptyContents, item, setup } from "../common.mjs";
 import { twin as filtration } from "../filtrationPractice.mjs";
 import { twin as measuring } from "../measuringVolumeTwin.mjs";
-import { twin as precipitation } from "../precipitationPractice.mjs";
+import { twin as precipitation } from "../parts/precipitation.mjs";
 import { twin as transfer } from "../parts/transfer.mjs";
 
 /**
