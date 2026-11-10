@@ -636,10 +636,17 @@ export const presetOf = (part: TechniqueDefinition, sheet: PartSheet | undefined
   const normal = normalise(part, own, merged);
   const technique = apply(part, own, normal);
   technique.id = canonical(normal) === canonical(normalise(part, own, preset.choices)) ? preset.id : `${preset.id}_${choicesHash(normal)}`;
-  if (preset.composable) {
-    technique.metadata.tags = technique.metadata.tags.map((tag) => (tag === "practice-3d" ? "twin-3d" : tag));
-    technique.composition!.catalogDisposition = "composable";
-  }
+  return preset.composable ? asComposable(technique) : technique;
+};
+
+/**
+ * Marks a technique as one experiments compose (a twin): its `practice-3d` tag becomes `twin-3d` and its catalogue
+ * disposition `composable`. Changes `technique` in place and returns it. A part whose default is itself a twin
+ * (Measure Liquid Volume, which has no practice version) is written through this too.
+ */
+export const asComposable = (technique: TechniqueDefinition): TechniqueDefinition => {
+  technique.metadata.tags = technique.metadata.tags.map((tag) => (tag === "practice-3d" ? "twin-3d" : tag));
+  technique.composition!.catalogDisposition = "composable";
   return technique;
 };
 

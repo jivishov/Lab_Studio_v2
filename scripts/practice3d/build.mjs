@@ -44,7 +44,7 @@ const PRACTICE = [
 ];
 
 /** Twins with no practice version of their own, composed by the 3D labs only (you, 2026-10-10). */
-const TWINS = [{ module: "./measuringVolumeTwin.mjs", basedOn: "measuring-volume" }];
+const TWINS = [{ module: "./parts/measuringVolume.mjs", basedOn: "measuring-volume" }];
 
 /** The 3D labs, in the order the switcher's Experiments group shows them. */
 const LABS = ["./labs/introFiltrationDemo.mjs", "./labs/hardWaterDemo.mjs", "./labs/paperChromatography.mjs"];
@@ -74,8 +74,9 @@ for (const entry of PRACTICE) {
   }
 }
 for (const entry of TWINS) {
-  const { twin } = await import(entry.module);
+  const { twin, sheet } = await import(entry.module);
   files.set(`techniques-3d/${twin.id}.json`, json(twin));
+  if (sheet) files.set(`techniques-3d/sheets/${sheet.id}.json`, json(sheet));
   twins.push({ id: twin.id, file: `${twin.id}.json`, basedOn: entry.basedOn });
   twinsById.set(twin.id, twin);
 }
