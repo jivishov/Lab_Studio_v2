@@ -38,6 +38,16 @@ export interface PartSheet {
 export interface PartJob {
   itemId: string;
   label: string;
+  /**
+   * Kinds the registries would allow for the job but the part's steps cannot use, each with the reason a teacher
+   * reads (S05, 2026-11-10): a dropping pipette cannot reach a 20 mL line in a 100 mL cylinder.
+   */
+  excludes?: PartExclusion[];
+}
+
+export interface PartExclusion {
+  kind: string;
+  reason: string;
 }
 
 export interface PartWord {

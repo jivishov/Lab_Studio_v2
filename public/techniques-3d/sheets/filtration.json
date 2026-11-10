@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "filtration",
+  "techniqueId": "filtration-practice",
+  "jobs": [
+    {
+      "itemId": "beaker-250ml-1",
+      "label": "the vessel the settled mixture is poured from"
+    },
+    {
+      "itemId": "stirring-rod-1",
+      "label": "the rod the mixture is poured down"
+    },
+    {
+      "itemId": "analytical-balance-1",
+      "label": "the balance the dry paper is weighed on"
+    },
+    {
+      "itemId": "ring-stand-1",
+      "label": "the stand that holds the funnel"
+    },
+    {
+      "itemId": "funnel-1",
+      "label": "the funnel"
+    },
+    {
+      "itemId": "filter-paper-1",
+      "label": "the filter paper"
+    },
+    {
+      "itemId": "erlenmeyer-flask-250ml-1",
+      "label": "the vessel the filtrate runs into",
+      "excludes": [
+        {
+          "kind": "beaker-250ml",
+          "reason": "the steps have the funnel's stem touch the inside of the flask's neck, and a beaker has no neck"
+        }
+      ]
+    },
+    {
+      "itemId": "wash-bottle-1",
+      "label": "the bottle of rinse water"
+    }
+  ],
+  "words": [],
+  "materials": [
+    {
+      "id": "rinseWater",
+      "label": "the rinse water",
+      "type": "contents",
+      "accepts": [
+        "liquid"
+      ],
+      "defaultValue": {
+        "label": "Deionized water",
+        "kind": "liquid",
+        "visualState": "clear-liquid",
+        "solutes": []
+      },
+      "items": [
+        "wash-bottle-1"
+      ]
+    }
+  ],
+  "capacity": [],
+  "values": {
+    "precipitateMassG": 0.0075,
+    "paperMassG": 0.553
+  },
+  "presets": [
+    {
+      "id": "filtration-3d",
+      "composable": true,
+      "choices": {
+        "dropSlots": [
+          "mixtureVolumeMl",
+          "precipitateMassG"
+        ]
+      }
+    }
+  ],
+  "templates": {
+    "actions/#rinse-beaker-into-funnel/label": "Rinse the {{noun.beaker-250ml-1}} and rod into the funnel",
+    "actions/#rinse-beaker-into-funnel/stateChanges/0": "Rinse the {{noun.beaker-250ml-1}} and rod into the funnel: changes the named equipment and contents only.",
+    "actions/#rinse-beaker-into-funnel/interaction/accessibleLabel": "Rinse the {{noun.beaker-250ml-1}} and rod into the funnel",
+    "process/nodes/#wet-paper-node/description": "Wet the paper with a little water from the {{item.wash-bottle-1}} so it seals against the glass.",
+    "process/nodes/#pour-through-filter-node/description": "Hold the stirring rod to the {{noun.beaker-250ml-1}}'s lip and pour down it: the clear liquid first, then the solid, a little at a time so the liquid stays about 1 cm below the paper's rim. Let the funnel drain between pours.",
+    "process/nodes/#rinse-beaker-into-funnel-node/title": "Rinse the {{noun.beaker-250ml-1}} and rod",
+    "process/nodes/#rinse-beaker-into-funnel-node/description": "Rinse the {{noun.beaker-250ml-1}} into the funnel with three small squirts, washing the stirring rod down over it too, so the last of the solid comes across.",
+    "process/nodes/#rinse-beaker-into-funnel-node/validation/#rinse-beaker-into-funnel-node-done/label": "Rinse the {{noun.beaker-250ml-1}} and rod was completed.",
+    "process/nodes/#rinse-beaker-into-funnel-node/feedback/success": "Rinse the {{noun.beaker-250ml-1}} and rod complete.",
+    "process/nodes/#rinse-beaker-into-funnel-node/feedback/retry": "Review Rinse the {{noun.beaker-250ml-1}} and rod and try again."
+  }
+}

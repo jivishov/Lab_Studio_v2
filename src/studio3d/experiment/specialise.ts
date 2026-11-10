@@ -185,12 +185,39 @@ interface RegistryRole {
 }
 const registryRoles = new Map(((roleRegistryJson as unknown as { roles: RegistryRole[] }).roles).map((role) => [role.id, role]));
 
-/** The attachment point on `ownerKind` that takes `childKind` in the same way as `zone`, with a model anchor for it. */
-const matchingZone = (zone: InteractionZone, ownerKind: string, childKind: string | undefined): InteractionZone | undefined =>
-  v1InteractionZones.find((candidate) => candidate.ownerDefinitionId === ownerKind
+/**
+ * The attachment point on `ownerKind` that takes `childKind` in the same way as `zone`, with a model anchor for it:
+ * `zone` itself when it still fits (S05, 2026-11-10), so a change elsewhere never moves an item to another point.
+ */
+const matchingZone = (zone: InteractionZone, ownerKind: string, childKind: string | undefined): InteractionZone | undefined => {
+  const fits = (candidate: InteractionZone) => candidate.ownerDefinitionId === ownerKind
     && candidate.relationType === zone.relationType
     && (childKind === undefined || candidate.accepts.includes(childKind))
-    && Boolean(equipment3dEntry(ownerKind)?.anchors?.[candidate.id]));
+    && Boolean(equipment3dEntry(ownerKind)?.anchors?.[candidate.id]);
+  return fits(zone) ? zone : v1InteractionZones.find(fits);
+};
+
+/** The bench items that start in an attachment point, with the point and the item that holds them (one of the holder's kind). */
+const startingZones = (part: TechniqueDefinition): Array<{ itemId: string; zone: InteractionZone; ownerId: string | undefined }> =>
+  benchOf(part).flatMap((item) => {
+    const zone = item.location === "snapZone" && item.snapZoneId ? interactionZoneById.get(item.snapZoneId) : undefined;
+    if (!zone) return [];
+    const owners = benchOf(part).filter((candidate) => candidate.definitionId === zone.ownerDefinitionId);
+    return [{ itemId: item.id, zone, ownerId: owners.length === 1 ? owners[0].id : undefined }];
+  });
+
+/**
+ * Steps that move material between items, so their source is poured or drawn from and their target filled. Other
+ * steps name items as their source too (the paper folded, the scoop that breaks up the solid, the item weighed),
+ * which says nothing about holding liquid (found in S05, 2026-11-10).
+ */
+const MOVING_TYPES = new Set(["pourInto", "rinseTarget", "dispenseDrops"]);
+const MOVING_VERBS = new Set(["transfer", "precipitate", "filter", "rinse"]);
+const movesMaterial = (action: ActionDefinition, type: unknown): boolean =>
+  (typeof type === "string" && MOVING_TYPES.has(type)) || MOVING_VERBS.has(action.verb);
+
+/** Contents that need a 3D fill to be drawn; a solid or a precipitate lies on its holder instead. */
+const LIQUID_KINDS = new Set(["liquid", "solution", "mixture"]);
 
 /** What an item does in the part's steps, and so what any kind doing its job must offer. */
 interface Needs {
@@ -210,19 +237,25 @@ const needsOf = (part: TechniqueDefinition, itemId: string): Needs => {
   const roleItems = roleItemsOf(part);
   const needs: Needs = { pour: false, fill: false, scale: false, holds: [], heldBy: [], unknown: [] };
   const item = benchOf(part).find((candidate) => candidate.id === itemId);
-  if (item && item.contents?.kind !== "empty") needs.fill = true;
+  if (item && LIQUID_KINDS.has(item.contents?.kind ?? "empty")) needs.fill = true;
+  // An item that starts in an attachment point (the paper in the funnel, the flask under it) is held there.
+  for (const start of startingZones(part)) {
+    if (start.itemId === itemId) needs.heldBy.push({ zone: start.zone, ownerKind: start.zone.ownerDefinitionId });
+    else if (start.ownerId === itemId) needs.holds.push({ zone: start.zone, childKinds: [kindOf.get(start.itemId)!] });
+  }
   for (const action of part.actions) {
     const type = interactionOf(action)?.type;
+    const moving = movesMaterial(action, type);
     for (const [prefix, ids] of namedItems(action, new Set(kindOf.keys()))) {
       if (!ids.includes(itemId)) continue;
       if (prefix === "source") {
         // Poured or squirted from needs a lip; drawn from (a pipette, a drop) needs only to hold liquid.
         if (type === "pourInto" || type === "rinseTarget") needs.pour = true;
-        else needs.fill = true;
+        else if (moving) needs.fill = true;
       } else if (prefix === "target") {
         // What is rinsed is not filled; what a placed item stands in is an attachment point (below).
-        if (type !== "rinseTarget" && action.verb !== "place") needs.fill = true;
-      } else if (prefix === "vessel" || prefix === "washingsReceiver") {
+        if (moving && type !== "rinseTarget" && action.verb !== "place") needs.fill = true;
+      } else if (prefix === "vessel" || prefix === "washingsReceiver" || prefix === "receiver") {
         needs.fill = true;
       } else if (!["equipment", "attachmentParent", "attachmentChild"].includes(prefix)) {
         needs.unknown.push(`${action.id}: ${prefix}`);
@@ -241,6 +274,19 @@ const needsOf = (part: TechniqueDefinition, itemId: string): Needs => {
   return needs;
 };
 
+/**
+ * Whether two kinds are handled alike on the bench: carried by the tip and laid down (a pipette) or stood up, and
+ * standing alone or only in a support (a test tube in its rack). A pipette cannot stand in for a cylinder, nor a test
+ * tube for a beaker on a bench with no rack (S05, 2026-11-10).
+ */
+const handledAlike = (kind: string, ownKind: string): boolean => {
+  const entry = equipment3dEntry(kind);
+  const own = equipment3dEntry(ownKind);
+  return Boolean(entry && own) && Boolean(entry!.carriedByTip) === Boolean(own!.carriedByTip)
+    && Boolean(entry!.benchRest) === Boolean(own!.benchRest)
+    && (entry!.requiresSupport ?? "") === (own!.requiresSupport ?? "");
+};
+
 const offers = (kind: string, needs: Needs): boolean => {
   const entry = equipment3dEntry(kind);
   if (!entry) return false;
@@ -254,8 +300,9 @@ const offers = (kind: string, needs: Needs): boolean => {
 /**
  * The kinds of equipment that can do one item's job in the part, worked out from the registries: allowed by every
  * role the item plays and prohibited by none; with a 3D model; whose model offers what the item does in the steps
- * (a lip to pour from, a fill, a scale where a role reads a volume); and with the attachment points the steps use.
- * An item with no role, or used in a way not understood yet, keeps its own kind only. Sorted by id.
+ * (a lip to pour from, a fill, a scale where a role reads a volume); handled on the bench as the item's own kind is;
+ * and with the attachment points the steps and the starting bench use. An item with no role, used in a way not
+ * understood yet, or whose own kind the checks would not pass, keeps its own kind only. Sorted by id.
  */
 export const allowedKinds = (part: TechniqueDefinition, itemId: string): string[] => {
   const item = benchItem(part, itemId, "allowedKinds");
@@ -271,7 +318,18 @@ export const allowedKinds = (part: TechniqueDefinition, itemId: string): string[
     for (const kind of entry.prohibitedEquipmentIds ?? []) prohibited.add(kind);
     if (entry.constraints?.readsQuantity === "volume") needs.scale = true;
   }
-  return (candidates ?? []).filter((kind) => !prohibited.has(kind) && offers(kind, needs)).sort();
+  const allowed = (candidates ?? []).filter((kind) => !prohibited.has(kind) && handledAlike(kind, item.definitionId) && offers(kind, needs)).sort();
+  // The item's own kind does the job as shipped; if the checks reject it, they misread how the item is used.
+  return allowed.includes(item.definitionId) ? allowed : [item.definitionId];
+};
+
+/**
+ * The kinds a part's sheet offers for a job: `allowedKinds` without those the sheet excludes, each for a reason the
+ * registries do not record (a dropping pipette that cannot reach a 100 mL cylinder's liquid). Sorted by id.
+ */
+export const jobKinds = (part: TechniqueDefinition, sheet: PartSheet | undefined, itemId: string): string[] => {
+  const excluded = new Set((sheet?.jobs.find((job) => job.itemId === itemId)?.excludes ?? []).map((entry) => entry.kind));
+  return allowedKinds(part, itemId).filter((kind) => !excluded.has(kind));
 };
 
 /** Rewrites, by item, every kind the part names for an item whose kind changes. Throws where it cannot tell. */
@@ -316,6 +374,14 @@ const rewriteKinds = (technique: TechniqueDefinition, part: TechniqueDefinition,
   for (const item of benchOf(technique)) {
     item.definitionId = newKind(item.id);
     handled.add(`initialState/equipment/#${item.id}/definitionId`);
+  }
+  // An item that starts held (the flask under the funnel) is held in the same way by its new kind.
+  for (const start of startingZones(part)) {
+    if (change[start.itemId] === undefined && (start.ownerId === undefined || change[start.ownerId] === undefined)) continue;
+    const ownerKind = start.ownerId ? newKind(start.ownerId) : start.zone.ownerDefinitionId;
+    const next = matchingZone(start.zone, ownerKind, newKind(start.itemId));
+    if (!next) throw new Error(`${part.id}: a ${ownerKind} has no attachment point that holds a ${newKind(start.itemId)} as "${start.zone.id}" does (bench item "${start.itemId}").`);
+    benchItem(technique, start.itemId, part.id).snapZoneId = next.id;
   }
   const kindsFor = (kind: string, items: string[]) => {
     const ofKind = items.filter((id) => kindOf.get(id) === kind);
@@ -503,8 +569,11 @@ const apply = (part: TechniqueDefinition, sheet: PartSheet, choices: PartChoices
   if (sheet.techniqueId !== part.id) throw new Error(`The sheet "${sheet.id}" describes "${sheet.techniqueId}", not "${part.id}".`);
   for (const [itemId, kind] of Object.entries(choices.items ?? {})) {
     if (!sheet.jobs.some((job) => job.itemId === itemId)) throw new Error(`${sheet.id}: "${itemId}" is not one of the part's jobs, so its kind cannot change.`);
-    const allowed = allowedKinds(part, itemId);
-    if (!allowed.includes(kind)) throw new Error(`${sheet.id}: a ${kind} cannot do the job of "${itemId}" here; it can be ${allowed.join(", ")}.`);
+    const allowed = jobKinds(part, sheet, itemId);
+    if (!allowed.includes(kind)) {
+      const excluded = sheet.jobs.find((job) => job.itemId === itemId)?.excludes?.find((entry) => entry.kind === kind);
+      throw new Error(`${sheet.id}: a ${kind} cannot do the job of "${itemId}" here${excluded ? ` (${excluded.reason})` : ""}; it can be ${allowed.join(", ")}.`);
+    }
   }
   for (const [id, value] of Object.entries(choices.materials ?? {})) checkMaterial(sheet, id, value);
 
@@ -591,7 +660,17 @@ export const partFrom = (template: TechniqueDefinition, sheet: Omit<PartSheet, "
   for (const preset of full.presets) {
     if (preset.id === template.id) throw new Error(`${full.id}: the preset "${preset.id}" has the part's own id.`);
   }
-  return { part: apply(template, full, {}), sheet: full };
+  const part = apply(template, full, {});
+  for (const job of full.jobs) {
+    const own = benchItem(part, job.itemId, full.id).definitionId;
+    for (const entry of job.excludes ?? []) {
+      // An exclusion of a kind the registries already refuse, or of the item's own kind, is a mistake in the sheet.
+      if (entry.kind === own || !allowedKinds(part, job.itemId).includes(entry.kind)) {
+        throw new Error(`${full.id}: "${job.itemId}" excludes ${entry.kind}, which is its own kind or not allowed anyway.`);
+      }
+    }
+  }
+  return { part, sheet: full };
 };
 
 /**
