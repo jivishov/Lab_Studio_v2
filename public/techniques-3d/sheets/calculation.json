@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "calculation",
+  "techniqueId": "hard-water-calculation-practice",
+  "jobs": [
+    {
+      "itemId": "graduated-cylinder-1",
+      "label": "the cylinder the sample was measured in"
+    },
+    {
+      "itemId": "watch-glass-1",
+      "label": "the watch glass the solid was dried on"
+    },
+    {
+      "itemId": "filter-paper-1",
+      "label": "the filter paper with the dry solid"
+    }
+  ],
+  "words": [],
+  "materials": [],
+  "capacity": [],
+  "values": {},
+  "presets": [
+    {
+      "id": "hard-water-calculation-3d",
+      "composable": true,
+      "choices": {
+        "dropSteps": [
+          "note-sample-volume",
+          "note-watch-glass-mass",
+          "note-paper-mass",
+          "note-combined-mass",
+          "precipitate-by-difference"
+        ],
+        "dropSlots": [
+          "sampleVolumeMl",
+          "watchGlassMassG",
+          "paperMassG",
+          "combinedMassG"
+        ]
+      }
+    }
+  ],
+  "templates": {}
+}
