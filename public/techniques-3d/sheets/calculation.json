@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "id": "calculation",
   "techniqueId": "hard-water-calculation-practice",
+  "description": "Work out the precipitate's mass by difference, then calculate the water's hardness in mg/L as CaCO3.",
+  "family": "gravimetry",
   "jobs": [
     {
       "itemId": "graduated-cylinder-1",
@@ -20,6 +22,63 @@
   "materials": [],
   "capacity": [],
   "values": {},
+  "settings": [
+    {
+      "slot": "sampleVolumeMl",
+      "label": "Sample volume",
+      "unit": "mL",
+      "help": "Only when the part is played alone; in an experiment the measuring records it."
+    },
+    {
+      "slot": "watchGlassMassG",
+      "label": "Empty watch glass's mass",
+      "unit": "g",
+      "help": "Only when the part is played alone; in an experiment the drying records it."
+    },
+    {
+      "slot": "paperMassG",
+      "label": "Dry filter paper's mass",
+      "unit": "g",
+      "help": "Only when the part is played alone; in an experiment the filtration records it."
+    },
+    {
+      "slot": "combinedMassG",
+      "label": "Watch glass, paper and dry solid's mass",
+      "unit": "g",
+      "help": "Only when the part is played alone; in an experiment the drying records it."
+    },
+    {
+      "slot": "calculationTolerance",
+      "label": "How far the student's hardness may be from the computed one",
+      "unit": "mg/L as CaCO3"
+    }
+  ],
+  "needs": [
+    {
+      "slot": "sampleVolumeMeasurementId",
+      "kind": "measurement",
+      "unit": "mL",
+      "label": "the sample's volume, as measured",
+      "standIn": "note-sample-volume"
+    },
+    {
+      "slot": "precipitateMassCalculationId",
+      "kind": "calculation",
+      "unit": "g",
+      "label": "the dry solid's mass, by difference",
+      "standIn": "precipitate-by-difference"
+    }
+  ],
+  "results": [
+    {
+      "name": "hardness-mg-l",
+      "kind": "calculation",
+      "unit": "mg/L as CaCO3",
+      "label": "the water's hardness",
+      "actionId": "calculate-hardness"
+    }
+  ],
+  "handsOn": {},
   "presets": [
     {
       "id": "hard-water-calculation-3d",

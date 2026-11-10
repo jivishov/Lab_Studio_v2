@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "id": "transfer",
   "techniqueId": "transfer-practice",
+  "description": "Pour a measured sample into a beaker, let the cylinder drain, and rinse it in.",
+  "family": "measurement",
   "jobs": [
     {
       "itemId": "graduated-cylinder-1",
@@ -70,6 +72,31 @@
   ],
   "values": {
     "transferObservation": "The sample is clear and colourless, and none was spilled."
+  },
+  "settings": [
+    {
+      "slot": "transferVolumeMl",
+      "label": "The sample in the cylinder",
+      "unit": "mL",
+      "help": "Only when the part is played alone; in an experiment the cylinder holds what was measured."
+    },
+    {
+      "slot": "transferObservation",
+      "label": "Observation after the transfer"
+    }
+  ],
+  "needs": [],
+  "results": [
+    {
+      "name": "transfer-observation",
+      "kind": "notebook",
+      "label": "the student's note on the transfer",
+      "actionId": "observe-transfer"
+    }
+  ],
+  "handsOn": {
+    "receives": "graduated-cylinder-1",
+    "passes": "beaker-250ml-1"
   },
   "presets": [
     {

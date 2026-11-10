@@ -321,6 +321,8 @@ const built = partFrom(template, {
   schemaVersion: 1,
   id: "drying",
   techniqueId: "drying-practice",
+  description: "Dry the precipitate in two oven stages, handle it hot with tongs, and weigh it by difference.",
+  family: "gravimetry",
   jobs: [
     { itemId: "drying-oven-1", label: "the drying oven" },
     { itemId: "funnel-stand-1", label: "the funnel in the ring stand, holding the paper and the filtrate" },
@@ -339,6 +341,28 @@ const built = partFrom(template, {
   capacity: [],
   // The values the experiments' setup page offers first (labs/introFiltrationDemo.mjs).
   values: { precipitateMassG: 0.0075, paperMassG: 0.553 },
+  // Labels and limits follow the experiments' setup fields that fill the slot (labs/introFiltrationDemo.mjs and
+  // labs/hardWaterDemo.mjs); a slot no experiment fills has no limits yet.
+  settings: [
+    { slot: "precipitateMassG", label: "Precipitate mass (the model's value)", unit: "g",
+      help: "Only when the part is played alone: the solid on the paper. It is never shown to the student as a measurement." },
+    { slot: "paperMassG", label: "Dry filter paper's mass", unit: "g", min: 0.1, max: 2, help: "What the balance shows for the dry 9 cm paper." },
+    { slot: "watchGlassMassG", label: "Empty watch glass's mass", unit: "g", min: 1, max: 100,
+      help: "What the balance shows for the clean, dry, labelled watch glass." },
+    { slot: "firstDryingMinutes", label: "First drying stage", unit: "min", min: 10, max: 15,
+      help: "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes." },
+  ],
+  needs: [{
+    slot: "filterPaperMassMeasurementId", kind: "measurement", unit: "g", label: "the dry filter paper's mass, weighed before filtering",
+    standIn: "note-paper-mass",
+  }],
+  // The calculation's record carries no unit (the reducer writes none for this template); the grams are the masses it subtracts.
+  results: [
+    { name: "watch-glass-mass", kind: "measurement", unit: "g", label: "the empty watch glass's mass", actionId: "weigh-glass" },
+    { name: "combined-mass", kind: "measurement", unit: "g", label: "the watch glass, paper and dry solid's mass", actionId: "weigh-combined" },
+    { name: "precipitate-mass", kind: "calculation", unit: "g", label: "the dry solid's mass, by difference", actionId: "precipitate-by-difference" },
+  ],
+  handsOn: { receives: "filter-paper-1", passes: "filter-paper-1" },
   presets: [{
     // The composable twin a 3D lab composes (Pack 3 3a, 2026-10-10; D8's table "What each twin drops"). It drops
     // "Note the paper's mass", which stands in for Filtration's weighing, and the precipitate that only fills the

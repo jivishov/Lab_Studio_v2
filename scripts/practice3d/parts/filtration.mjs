@@ -241,6 +241,8 @@ const built = partFrom(template, {
   schemaVersion: 1,
   id: "filtration",
   techniqueId: "filtration-practice",
+  description: "Weigh and fold the paper, then filter by gravity: decant, pour down a rod, rinse and wash.",
+  family: "filtration",
   jobs: [
     { itemId: BEAKER, label: "the vessel the settled mixture is poured from" },
     { itemId: ROD, label: "the rod the mixture is poured down" },
@@ -265,6 +267,22 @@ const built = partFrom(template, {
   capacity: [],
   // The values the experiments' setup page offers first (labs/introFiltrationDemo.mjs).
   values: { precipitateMassG: 0.0075, paperMassG: 0.553 },
+  // Labels and limits follow the experiments' setup fields that fill the slot (labs/introFiltrationDemo.mjs); a
+  // slot no experiment fills has no limits yet.
+  settings: [
+    { slot: "mixtureVolumeMl", label: "The settled mixture in the beaker", unit: "mL",
+      help: "Only when the part is played alone; in an experiment the beaker holds what the precipitation made." },
+    { slot: "precipitateMassG", label: "Precipitate mass (the model's value)", unit: "g",
+      help: "Only when the part is played alone: the solid in the mixture. It is never shown to the student as a measurement." },
+    { slot: "paperMassG", label: "Dry filter paper's mass", unit: "g", min: 0.1, max: 2, help: "What the balance shows for the dry 9 cm paper." },
+  ],
+  needs: [],
+  // The record step copies the balance's reading under the same name, so the weighing is where the result is made.
+  results: [
+    { name: "filter-paper-mass", kind: "measurement", unit: "g", label: "the dry filter paper's mass, as the balance shows it", actionId: "weigh-paper" },
+    { name: "mixture-filtered", kind: "notebook", label: "that the mixture was filtered", actionId: "pour-through-filter" },
+  ],
+  handsOn: { receives: BEAKER, passes: PAPER },
   presets: [{
     // The composable twin a 3D lab composes (D8 E0, 2026-10-10). It drops the mixture that only fills the practice
     // bench; `paperMassG` stays, as the balance's reading for the paper.

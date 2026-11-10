@@ -108,6 +108,8 @@ const built = partFrom(template, {
   schemaVersion: 1,
   id: "transfer",
   techniqueId: "transfer-practice",
+  description: "Pour a measured sample into a beaker, let the cylinder drain, and rinse it in.",
+  family: "measurement",
   jobs: [
     { itemId: CYLINDER, label: "the measuring cylinder the sample is poured from" },
     { itemId: BEAKER, label: "the vessel the sample is poured into" },
@@ -121,6 +123,16 @@ const built = partFrom(template, {
   capacity: [{ itemId: BEAKER, slots: ["transferVolumeMl"] }],
   // The observation the experiments' setup page offers first (labs/introFiltrationDemo.mjs).
   values: { transferObservation: "The sample is clear and colourless, and none was spilled." },
+  // Labels and limits follow the experiments' setup fields that fill the slot (labs/introFiltrationDemo.mjs); a
+  // slot no experiment fills has no limits yet.
+  settings: [
+    { slot: "transferVolumeMl", label: "The sample in the cylinder", unit: "mL",
+      help: "Only when the part is played alone; in an experiment the cylinder holds what was measured." },
+    { slot: "transferObservation", label: "Observation after the transfer" },
+  ],
+  needs: [],
+  results: [{ name: "transfer-observation", kind: "notebook", label: "the student's note on the transfer", actionId: "observe-transfer" }],
+  handsOn: { receives: CYLINDER, passes: BEAKER },
   presets: [{
     // The composable twin a 3D lab composes (D8 E0, 2026-10-10). It drops the sample volume, which only fills the
     // practice bench: in a lab, the cylinder holds what Measure Liquid Volume measured. That is the 25 mL cylinder,

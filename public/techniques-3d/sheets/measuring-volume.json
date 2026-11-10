@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "id": "measuring-volume",
   "techniqueId": "measuring-volume-3d",
+  "description": "Pour a sample to just below a cylinder's line, bring it to the line drop by drop, and read the volume.",
+  "family": "measurement",
   "jobs": [
     {
       "itemId": "graduated-cylinder-1",
@@ -80,6 +82,35 @@
   "values": {
     "targetVolumeMl": 20,
     "pourVolumeMl": 19
+  },
+  "settings": [
+    {
+      "slot": "targetVolumeMl",
+      "label": "The line the sample is measured to",
+      "unit": "mL",
+      "min": 5,
+      "max": 25,
+      "help": "The line the student fills the cylinder to: poured to just below it, then drop by drop."
+    },
+    {
+      "slot": "pourVolumeMl",
+      "label": "Where the pour stops",
+      "unit": "mL",
+      "help": "Just below the line; the experiments set it 1 mL under it."
+    }
+  ],
+  "needs": [],
+  "results": [
+    {
+      "name": "sample-volume",
+      "kind": "measurement",
+      "unit": "mL",
+      "label": "the sample's volume, as the student reads it",
+      "actionId": "read-volume"
+    }
+  ],
+  "handsOn": {
+    "passes": "graduated-cylinder-1"
   },
   "presets": [],
   "templates": {

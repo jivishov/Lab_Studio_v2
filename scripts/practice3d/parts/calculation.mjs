@@ -127,6 +127,8 @@ const built = partFrom(template, {
   schemaVersion: 1,
   id: "calculation",
   techniqueId: "hard-water-calculation-practice",
+  description: "Work out the precipitate's mass by difference, then calculate the water's hardness in mg/L as CaCO3.",
+  family: "gravimetry",
   jobs: [
     { itemId: "graduated-cylinder-1", label: "the cylinder the sample was measured in" },
     { itemId: "watch-glass-1", label: "the watch glass the solid was dried on" },
@@ -137,6 +139,28 @@ const built = partFrom(template, {
   capacity: [],
   // Every setting has a default in the technique file.
   values: {},
+  // No experiment's setup page fills these slots (labs/hardWaterDemo.mjs binds the two names and fixes the
+  // tolerance at 0.5), so none has limits yet.
+  settings: [
+    { slot: "sampleVolumeMl", label: "Sample volume", unit: "mL",
+      help: "Only when the part is played alone; in an experiment the measuring records it." },
+    { slot: "watchGlassMassG", label: "Empty watch glass's mass", unit: "g",
+      help: "Only when the part is played alone; in an experiment the drying records it." },
+    { slot: "paperMassG", label: "Dry filter paper's mass", unit: "g",
+      help: "Only when the part is played alone; in an experiment the filtration records it." },
+    { slot: "combinedMassG", label: "Watch glass, paper and dry solid's mass", unit: "g",
+      help: "Only when the part is played alone; in an experiment the drying records it." },
+    { slot: "calculationTolerance", label: "How far the student's hardness may be from the computed one", unit: "mg/L as CaCO3" },
+  ],
+  needs: [
+    { slot: "sampleVolumeMeasurementId", kind: "measurement", unit: "mL", label: "the sample's volume, as measured", standIn: "note-sample-volume" },
+    { slot: "precipitateMassCalculationId", kind: "calculation", unit: "g", label: "the dry solid's mass, by difference", standIn: "precipitate-by-difference" },
+  ],
+  results: [
+    { name: "hardness-mg-l", kind: "calculation", unit: "mg/L as CaCO3", label: "the water's hardness", actionId: "calculate-hardness" },
+  ],
+  // Nothing on the bench is handled: the part works from the records.
+  handsOn: {},
   presets: [{
     // The composable twin `hard-water-demo` composes: the hardness step alone. The five stand-ins and the values that
     // only fill them go; the two ids the lab binds and the tolerance stay.

@@ -147,6 +147,8 @@ const built = partFrom(template, {
   schemaVersion: 1,
   id: "measuring-volume",
   techniqueId: "measuring-volume-3d",
+  description: "Pour a sample to just below a cylinder's line, bring it to the line drop by drop, and read the volume.",
+  family: "measurement",
   jobs: [
     {
       itemId: CYLINDER,
@@ -182,6 +184,16 @@ const built = partFrom(template, {
   // The values the experiments' setup page offers first (labs/introFiltrationDemo.mjs): a 20 mL line, poured to 1 mL
   // under it.
   values: { targetVolumeMl: 20, pourVolumeMl: 19 },
+  // Labels and limits follow the experiments' setup field that fills the slots (labs/introFiltrationDemo.mjs).
+  settings: [
+    { slot: "targetVolumeMl", label: "The line the sample is measured to", unit: "mL", min: 5, max: 25,
+      help: "The line the student fills the cylinder to: poured to just below it, then drop by drop." },
+    { slot: "pourVolumeMl", label: "Where the pour stops", unit: "mL", help: "Just below the line; the experiments set it 1 mL under it." },
+  ],
+  needs: [],
+  // The level step records the line's volume under the same name for acceptance; the reading replaces it.
+  results: [{ name: "sample-volume", kind: "measurement", unit: "mL", label: "the sample's volume, as the student reads it", actionId: "read-volume" }],
+  handsOn: { passes: CYLINDER },
   presets: [],
 });
 

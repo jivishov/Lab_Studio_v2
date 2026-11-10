@@ -1,4 +1,5 @@
 import roleRegistryJson from "../../domain/equipmentRoleRegistry.json";
+import { atomFamilies } from "../../domain/atomRegistry";
 import { sentenceEquipmentLabel } from "../../domain/equipmentLabels";
 import { interactionZoneById, v1InteractionZones } from "../../domain/interactionZones";
 import { emptyContents } from "../../domain/types";
@@ -6,13 +7,14 @@ import type {
   ActionDefinition,
   EquipmentInstance,
   InteractionZone,
+  TechniqueConfigurationSlot,
   TechniqueConfigurationValue,
   TechniqueDefinition,
 } from "../../domain/types";
 import { equipmentById } from "../../equipment/catalog";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import type { ContentsMaterial, MaterialChoice, PartChoices, ProductMaterial } from "./partChoices";
-import type { PartPreset, PartSheet } from "./partSheet";
+import type { PartPreset, PartRecordKind, PartSheet } from "./partSheet";
 
 /**
  * Turns a generic part and a teacher's choices into a technique that reads as if it had been written for them
@@ -514,7 +516,8 @@ const choicesHash = (choices: PartChoices): string => {
 
 /** A sheet for a part that has none yet: nothing may vary, and presets may only drop steps and slots. */
 const bareSheet = (part: TechniqueDefinition): PartSheet => ({
-  schemaVersion: 1, id: part.id, techniqueId: part.id, jobs: [], words: [], materials: [], capacity: [], values: {}, presets: [], templates: {},
+  schemaVersion: 1, id: part.id, techniqueId: part.id, description: "", family: "", jobs: [], words: [], materials: [], capacity: [], values: {},
+  settings: [], needs: [], results: [], handsOn: {}, presets: [], templates: {},
 });
 
 /** The choices without those that change nothing, keys sorted, so equal choices give equal ids. Throws on an unknown name. */
@@ -657,6 +660,79 @@ export const applyPreset = (part: TechniqueDefinition, sheet: PartSheet, presetI
   return presetOf(part, sheet, preset, extra);
 };
 
+// ---------------------------------------------------------------------------------------------------------------
+// The sheet's declarations, held to what the part's steps do (stage S05).
+
+/** The names a step records under, by the record the reducer writes: a measurement, a calculation, a notebook tag. */
+const recordsOf = (action: ActionDefinition): Record<PartRecordKind, string[]> => {
+  const parameters = parametersOf(action);
+  const mass = (action as unknown as { mass?: { outputMeasurementId?: unknown } }).mass;
+  const names = (...values: unknown[]) => values.filter((value): value is string => typeof value === "string" && value !== "");
+  return {
+    measurement: names(parameters.measurementId, parameters.outputMeasurementId, mass?.outputMeasurementId),
+    calculation: names(parameters.calculationId),
+    notebook: names(parameters.tag),
+  };
+};
+
+/** The value a slot starts with: the sheet's, else the technique's own. */
+const startingValue = (sheet: PartSheet, slot: TechniqueConfigurationSlot): TechniqueConfigurationValue | undefined =>
+  sheet.values[slot.id] ?? slot.defaultValue;
+
+/**
+ * Throws when the sheet's family, settings, needs, results or hand-on marks disagree with the part: every slot is a
+ * setting or a need and starts with a value inside its limits; each result is recorded by its step under its name,
+ * as the record and in the unit declared; each need's stand-in records the slot's name; hand-on marks are jobs.
+ */
+const checkDeclarations = (part: TechniqueDefinition, sheet: PartSheet): void => {
+  const where = sheet.id;
+  if (!sheet.description.trim()) throw new Error(`${where}: the sheet has no description for teachers.`);
+  if (!atomFamilies.includes(sheet.family)) throw new Error(`${where}: "${sheet.family}" is not one of the atom registry's families.`);
+  const slots = new Map((part.composition?.configurationSlots ?? []).map((slot) => [slot.id, slot]));
+  const declared = [...sheet.settings.map((entry) => entry.slot), ...sheet.needs.map((entry) => entry.slot)];
+  for (const slotId of declared) {
+    if (!slots.has(slotId)) throw new Error(`${where}: there is no configuration slot "${slotId}".`);
+    if (declared.filter((other) => other === slotId).length > 1) throw new Error(`${where}: the slot "${slotId}" is declared twice.`);
+  }
+  for (const slot of slots.values()) {
+    if (!declared.includes(slot.id)) throw new Error(`${where}: the slot "${slot.id}" is neither a setting nor a need.`);
+    if (startingValue(sheet, slot) === undefined) throw new Error(`${where}: the slot "${slot.id}" has no default in the sheet or the technique.`);
+  }
+  for (const setting of sheet.settings) {
+    if (setting.min === undefined && setting.max === undefined) continue;
+    const value = startingValue(sheet, slots.get(setting.slot)!);
+    if (typeof value !== "number" || (setting.min !== undefined && value < setting.min) || (setting.max !== undefined && value > setting.max)) {
+      throw new Error(`${where}: the setting "${setting.slot}" starts at ${JSON.stringify(value)}, outside ${setting.min ?? ""} to ${setting.max ?? ""}.`);
+    }
+  }
+  const step = (actionId: string, what: string): ActionDefinition => {
+    const action = part.actions.find((entry) => entry.id === actionId);
+    if (!action) throw new Error(`${where}: ${what} names a step "${actionId}" the part does not have.`);
+    return action;
+  };
+  const unitOf = (action: ActionDefinition): unknown => parametersOf(action).unit;
+  for (const result of sheet.results) {
+    const action = step(result.actionId, `the result "${result.name}"`);
+    if (!recordsOf(action)[result.kind].includes(result.name)) throw new Error(`${where}: "${result.actionId}" does not record "${result.name}" as a ${result.kind}.`);
+    if (!part.composition?.evidenceOutputs.some((output) => output.referenceId === result.name && output.actionId === result.actionId)) {
+      throw new Error(`${where}: no evidence output of "${result.actionId}" refers to "${result.name}".`);
+    }
+    if (result.kind === "notebook" ? result.unit !== undefined : !result.unit) throw new Error(`${where}: the result "${result.name}" has the wrong unit for a ${result.kind}.`);
+    if (unitOf(action) !== undefined && unitOf(action) !== result.unit) throw new Error(`${where}: "${result.actionId}" records "${result.name}" in ${String(unitOf(action))}, not ${result.unit}.`);
+  }
+  for (const need of sheet.needs) {
+    const slot = slots.get(need.slot)!;
+    if (slot.valueType !== "string") throw new Error(`${where}: the need "${need.slot}" holds a name, so its slot must be a string.`);
+    if (!need.standIn) continue;
+    const action = step(need.standIn, `the need "${need.slot}"`);
+    if (!recordsOf(action)[need.kind].includes(`{{config.${need.slot}}}`)) throw new Error(`${where}: the stand-in "${need.standIn}" does not record the ${need.kind} "${need.slot}" names.`);
+    if (unitOf(action) !== undefined && unitOf(action) !== need.unit) throw new Error(`${where}: the stand-in "${need.standIn}" records in ${String(unitOf(action))}, not ${need.unit}.`);
+  }
+  for (const itemId of [sheet.handsOn.receives, sheet.handsOn.passes]) {
+    if (itemId !== undefined && !sheet.jobs.some((job) => job.itemId === itemId)) throw new Error(`${where}: the hand-on mark "${itemId}" is not a job.`);
+  }
+};
+
 /**
  * What a part module hands the build: its technique written with placeholders and its sheet without templates.
  * Returns the default technique (every placeholder filled with the sheet's defaults) and the full sheet.
@@ -677,6 +753,7 @@ export const partFrom = (template: TechniqueDefinition, sheet: Omit<PartSheet, "
       }
     }
   }
+  checkDeclarations(part, full);
   return { part, sheet: full };
 };
 

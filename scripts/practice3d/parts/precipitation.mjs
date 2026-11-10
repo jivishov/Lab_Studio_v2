@@ -217,6 +217,8 @@ const built = partFrom(template, {
   schemaVersion: 1,
   id: "precipitation",
   techniqueId: "hard-water-precipitation-practice",
+  description: "Add sodium carbonate in portions while stirring, then test that precipitation is complete.",
+  family: "gravimetry",
   jobs: [
     { itemId: VESSEL, label: "the beaker the precipitate forms in" },
     { itemId: REAGENT, label: "the working beaker of reagent" },
@@ -249,6 +251,25 @@ const built = partFrom(template, {
     precipitateObservation: "A white precipitate forms where the carbonate meets the sample.",
     completenessObservation: "No new cloudiness where the drop meets the clear liquid.",
   },
+  // Labels and limits follow the experiments' setup fields that fill the slot (labs/introFiltrationDemo.mjs), with
+  // the reagent unnamed; a slot no experiment fills has no limits yet.
+  settings: [
+    { slot: "sampleVolumeMl", label: "The sample in the beaker", unit: "mL",
+      help: "Only when the part is played alone; in an experiment the beaker holds the transferred sample." },
+    { slot: "reagentStockVolumeMl", label: "The reagent in the working beaker", unit: "mL",
+      help: "Only when the part is played alone; in an experiment the experiment's bench fills the working beaker." },
+    { slot: "reagentVolumeMl", label: "Reagent added", unit: "mL", min: 3, max: 140, help: "Added in three equal portions while stirring." },
+    { slot: "precipitateMassG", label: "Precipitate mass (the model's value)", unit: "g", min: 0.0001, max: 5,
+      help: "The precipitate the sample gives. It is never shown to the student as a measurement." },
+    { slot: "precipitateObservation", label: "Observation after the first portion" },
+    { slot: "completenessObservation", label: "Observation at the drop test" },
+  ],
+  needs: [],
+  results: [
+    { name: "precipitate-observation", kind: "notebook", label: "the student's note on the precipitate", actionId: "observe-precipitate" },
+    { name: "precipitation-complete-test", kind: "notebook", label: "the drop test's result", actionId: "drop-test" },
+  ],
+  handsOn: { receives: VESSEL, passes: VESSEL },
   presets: [{
     // The composable twin a 3D lab composes (D8 E0, 2026-10-10). It drops the sample and reagent volumes that only
     // fill the practice bench.

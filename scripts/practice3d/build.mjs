@@ -26,21 +26,16 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 /** The practice list, in the order the 3D switcher shows Packs 2 and 3. `basedOn` names the lab-bound original. */
 const PRACTICE = [
-  { module: "./parts/transfer.mjs", basedOn: "transfer", pack: 2,
-    description: "Pour a measured sample into a beaker, let the cylinder drain, and rinse it in." },
-  { module: "./parts/precipitation.mjs", basedOn: "hard-water-precipitation", pack: 2,
-    description: "Add sodium carbonate in portions while stirring, then test that precipitation is complete." },
-  { module: "./parts/filtration.mjs", basedOn: "filtration", pack: 2,
-    description: "Weigh and fold the paper, then filter by gravity: decant, pour down a rod, rinse and wash." },
-  { module: "./parts/drying.mjs", basedOn: "drying", pack: 2,
-    description: "Dry the precipitate in two oven stages, handle it hot with tongs, and weigh it by difference." },
+  { module: "./parts/transfer.mjs", basedOn: "transfer", pack: 2 },
+  { module: "./parts/precipitation.mjs", basedOn: "hard-water-precipitation", pack: 2 },
+  { module: "./parts/filtration.mjs", basedOn: "filtration", pack: 2 },
+  { module: "./parts/drying.mjs", basedOn: "drying", pack: 2 },
   { module: "./heatReweighPractice.mjs", basedOn: "thermal-decomposition-mass-loss", pack: 2,
     description: "Heat a carbonate mixture over a blue flame, lid askew, then cool and reweigh it to constant mass." },
   // Pack 3a (decided 2026-10-10, `proposals/PACK3_ATOMIZATION.md`).
   { module: "./paperChromatographyPractice.mjs", basedOn: "paper-chromatography", pack: 3,
     description: "Separate a food-dye mixture on paper with water, mark the front, and measure each band's Rf." },
-  { module: "./parts/calculation.mjs", basedOn: "hard-water-calculation", pack: 3,
-    description: "Work out the precipitate's mass by difference, then calculate the water's hardness in mg/L as CaCO3." },
+  { module: "./parts/calculation.mjs", basedOn: "hard-water-calculation", pack: 3 },
 ];
 
 /** Twins with no practice version of their own, composed by the 3D labs only (you, 2026-10-10). */
@@ -59,7 +54,8 @@ for (const entry of PRACTICE) {
   const module = await import(entry.module);
   const definition = module.default;
   files.set(`techniques-3d/${definition.id}.json`, json(definition));
-  index.push({ id: definition.id, title: definition.title, description: entry.description, file: `${definition.id}.json`,
+  // A generic part's description is its sheet's.
+  index.push({ id: definition.id, title: definition.title, description: module.sheet?.description ?? entry.description, file: `${definition.id}.json`,
     pack: entry.pack, basedOn: entry.basedOn, tags: definition.metadata.tags });
   // A module writes one twin (`twin`) or several (`twins`): Paper Chromatography's water and 2-propanol trials.
   // A generic part (stage S04, `parts/`) also writes its sheet, which the browser specialises the part with.

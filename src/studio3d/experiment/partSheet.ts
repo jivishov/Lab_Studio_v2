@@ -13,7 +13,11 @@ export interface PartSheet {
   id: string;
   /** The technique the sheet describes, with every default choice filled in: "transfer-practice". */
   techniqueId: string;
-  /** One per bench item the teacher may choose, in bench order. */
+  /** One line for teachers: what the student does (S05). */
+  description: string;
+  /** The family the library lists the part under, one of the atom registry's families ("gravimetry"; S05). */
+  family: string;
+  /** One per bench item, in bench order: experiments bind every item. */
   jobs: PartJob[];
   words: PartWord[];
   materials: PartMaterial[];
@@ -24,6 +28,14 @@ export interface PartSheet {
    * own. Kept here because adding a default to the technique file would change a shipped file.
    */
   values: Record<string, TechniqueConfigurationValue>;
+  /** One per configuration slot that is not a need: what a teacher reads beside it (S05). */
+  settings: PartSetting[];
+  /** Values the part reads from a part played before it (S05). */
+  needs: PartNeed[];
+  /** What the part records that a later part may read (S05). */
+  results: PartResult[];
+  /** Which items carry the work from the part before and on to the next (S05). */
+  handsOn: PartHandsOn;
   presets: PartPreset[];
   /**
    * Every string in the technique that holds a placeholder, by where it sits (`actions/#place-beaker/label`;
@@ -84,6 +96,54 @@ export interface PartCapacity {
   itemId: string;
   /** Number slots whose values, added together, the item's vessel must hold. */
   slots: string[];
+}
+
+/** A setting: a configuration slot a teacher fills, with its label, unit and limits. Its default is the sheet's value or the slot's. */
+export interface PartSetting {
+  slot: string;
+  label: string;
+  unit?: string;
+  min?: number;
+  max?: number;
+  help?: string;
+}
+
+/** The records a part writes or reads: a measurement or a calculation by name, or a notebook entry by its tag. */
+export type PartRecordKind = "measurement" | "calculation" | "notebook";
+
+/**
+ * A result: what a step records under a name other parts can read. In an experiment the name gets the part's
+ * instance prefix (`filtration--filter-paper-mass`). A stand-in's record is not a result: it fills a need.
+ */
+export interface PartResult {
+  /** The technique's `referenceId` for the result: the name the step records it under, not the evidence output's id. */
+  name: string;
+  /** The record the step really writes, which is not always the evidence output's kind. */
+  kind: PartRecordKind;
+  /** The quantity's unit; a notebook entry has none. */
+  unit?: string;
+  label: string;
+  /** The step that records it. A preset that drops the step has no such result. */
+  actionId: string;
+}
+
+/**
+ * A need: a configuration slot that holds the name of a result an earlier part recorded (in an experiment, with
+ * that part's instance prefix). Played alone, the part's own stand-in step records it instead.
+ */
+export interface PartNeed {
+  slot: string;
+  kind: Exclude<PartRecordKind, "notebook">;
+  unit: string;
+  label: string;
+  /** The step that records the value when the part is played alone. A preset composed after the real part drops it. */
+  standIn?: string;
+}
+
+/** Which jobs carry the work along: the item that takes the part before's product, and the one that holds this part's. */
+export interface PartHandsOn {
+  receives?: string;
+  passes?: string;
 }
 
 /** A named set of choices: today's experiment-specific versions of the part. */
