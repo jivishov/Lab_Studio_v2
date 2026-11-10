@@ -69,6 +69,30 @@ const ALONE = ["part"];
 const PAIR = ["copy-1", "copy-2"];
 const itemId = (id: string, copy: number): string => (copy === 0 ? id : `${id}-${copy + 1}`);
 
+const WHOLE_CONFIG = /^\{\{config\.([A-Za-z0-9_-]+)\}\}$/;
+
+/**
+ * The part's bench with each value written as a whole `{{config.x}}` filled in, as the practice player fills it
+ * ("hold {{config.transferVolumeMl}} mL"). In the one-part experiment the bench is the experiment's own, which the
+ * compiler takes as written, so nothing else would fill it (found in stage S04, 2026-11-10). A number slot's value
+ * given as text is read as a number.
+ */
+const filledBench = (part: TechniqueDefinition, configuration: Record<string, TechniqueConfigurationValue>): EquipmentInstance[] => {
+  const numberSlots = new Set(part.composition!.configurationSlots.filter((slot) => slot.valueType === "number").map((slot) => slot.id));
+  const fill = (value: unknown): unknown => {
+    if (typeof value === "string") {
+      const slotId = WHOLE_CONFIG.exec(value)?.[1];
+      if (slotId === undefined || !Object.hasOwn(configuration, slotId)) return value;
+      const chosen = configuration[slotId];
+      return numberSlots.has(slotId) && typeof chosen === "string" ? Number(chosen) : chosen;
+    }
+    if (Array.isArray(value)) return value.map(fill);
+    if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, fill(entry)]));
+    return value;
+  };
+  return fill(structuredClone(part.initialState?.equipment ?? [])) as EquipmentInstance[];
+};
+
 /** The part's own bench, values and models, or what it lacks. */
 const ownSetup = (part: TechniqueDefinition, values: Record<string, TechniqueConfigurationValue>): PartSetup | { missing: string[] } => {
   const contract = part.composition!;
@@ -91,7 +115,7 @@ const ownSetup = (part: TechniqueDefinition, values: Record<string, TechniqueCon
       missing.push(`the model "${slot.id}"`);
     }
   }
-  return missing.length ? { missing } : { bench: structuredClone(part.initialState?.equipment ?? []), configuration, models, modelLists };
+  return missing.length ? { missing } : { bench: filledBench(part, configuration), configuration, models, modelLists };
 };
 
 /** The host's values and models for the part, and the part's bench holding what the host's items hold when it begins. */
