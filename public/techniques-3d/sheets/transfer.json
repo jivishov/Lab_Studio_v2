@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "transfer",
+  "techniqueId": "transfer-practice",
+  "jobs": [
+    {
+      "itemId": "graduated-cylinder-1",
+      "label": "the measuring cylinder the sample is poured from"
+    },
+    {
+      "itemId": "beaker-250ml-1",
+      "label": "the vessel the sample is poured into"
+    },
+    {
+      "itemId": "wash-bottle-1",
+      "label": "the bottle of rinse water"
+    }
+  ],
+  "words": [
+    {
+      "id": "sample",
+      "label": "what is poured, as the steps name it",
+      "defaultValue": "sample"
+    }
+  ],
+  "materials": [
+    {
+      "id": "sampleLiquid",
+      "label": "what the cylinder holds",
+      "type": "contents",
+      "accepts": [
+        "liquid",
+        "solution"
+      ],
+      "defaultValue": {
+        "label": "Hard water sample",
+        "kind": "liquid",
+        "visualState": "clear-liquid",
+        "solutes": []
+      },
+      "items": [
+        "graduated-cylinder-1"
+      ]
+    },
+    {
+      "id": "rinseWater",
+      "label": "the rinse water",
+      "type": "contents",
+      "accepts": [
+        "liquid"
+      ],
+      "defaultValue": {
+        "label": "Deionized water",
+        "kind": "liquid",
+        "visualState": "clear-liquid",
+        "solutes": []
+      },
+      "items": [
+        "wash-bottle-1"
+      ]
+    }
+  ],
+  "capacity": [
+    {
+      "itemId": "beaker-250ml-1",
+      "slots": [
+        "transferVolumeMl"
+      ]
+    }
+  ],
+  "values": {
+    "transferObservation": "The sample is clear and colourless, and none was spilled."
+  },
+  "presets": [
+    {
+      "id": "transfer-3d",
+      "composable": true,
+      "choices": {
+        "items": {
+          "graduated-cylinder-1": "graduated-cylinder-25ml"
+        },
+        "dropSlots": [
+          "transferVolumeMl"
+        ]
+      }
+    }
+  ],
+  "templates": {
+    "learningGoal": "Move a measured liquid {{word.sample}} completely into a {{noun.beaker-250ml-1}}: pour, drain and rinse the measuring {{noun.graduated-cylinder-1}}.",
+    "actions/#place-beaker/label": "Place the {{item.beaker-250ml-1}}",
+    "actions/#place-beaker/stateChanges/0": "Place the {{item.beaker-250ml-1}}: changes the named equipment and contents only.",
+    "actions/#place-beaker/feedback/success": "The {{noun.beaker-250ml-1}} is on the bench.",
+    "actions/#transfer-sample/label": "Pour the {{word.sample}} into the {{noun.beaker-250ml-1}}",
+    "actions/#transfer-sample/stateChanges/0": "Pour the {{word.sample}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+    "actions/#transfer-sample/feedback/success": "The {{word.sample}} is in the {{noun.beaker-250ml-1}}; the {{noun.graduated-cylinder-1}} has drained.",
+    "actions/#transfer-sample/interaction/accessibleLabel": "Pour the {{word.sample}} into the {{noun.beaker-250ml-1}}",
+    "actions/#rinse-cylinder-into-beaker/label": "Rinse the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}",
+    "actions/#rinse-cylinder-into-beaker/stateChanges/0": "Rinse the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+    "actions/#rinse-cylinder-into-beaker/feedback/success": "The {{noun.graduated-cylinder-1}} is rinsed into the {{noun.beaker-250ml-1}}.",
+    "actions/#rinse-cylinder-into-beaker/interaction/accessibleLabel": "Rinse the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}",
+    "process/nodes/#place-beaker-node/title": "Place the {{noun.beaker-250ml-1}}",
+    "process/nodes/#place-beaker-node/description": "Place the clean {{item.beaker-250ml-1}} on the bench.",
+    "process/nodes/#place-beaker-node/feedback/success": "Place the {{noun.beaker-250ml-1}} complete.",
+    "process/nodes/#place-beaker-node/feedback/retry": "Review Place the {{noun.beaker-250ml-1}} and try again.",
+    "process/nodes/#transfer-sample-node/title": "Pour in the {{word.sample}}",
+    "process/nodes/#transfer-sample-node/description": "Pour the measured {{word.sample}} from the {{item.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}, then hold the {{noun.graduated-cylinder-1}} upside down over the {{noun.beaker-250ml-1}} for a few seconds so it drains.",
+    "process/nodes/#transfer-sample-node/feedback/success": "Pour in the {{word.sample}} complete.",
+    "process/nodes/#transfer-sample-node/feedback/retry": "Review Pour in the {{word.sample}} and try again.",
+    "process/nodes/#rinse-cylinder-into-beaker-node/title": "Rinse the {{noun.graduated-cylinder-1}}",
+    "process/nodes/#rinse-cylinder-into-beaker-node/description": "Rinse the inside of the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}} with three small squirts from the {{item.wash-bottle-1}}, so the {{word.sample}} left on its walls goes in too.",
+    "process/nodes/#rinse-cylinder-into-beaker-node/validation/#rinse-cylinder-into-beaker-node-done/label": "Rinse the {{noun.graduated-cylinder-1}} was completed.",
+    "process/nodes/#rinse-cylinder-into-beaker-node/feedback/success": "Rinse the {{noun.graduated-cylinder-1}} complete.",
+    "process/nodes/#rinse-cylinder-into-beaker-node/feedback/retry": "Review Rinse the {{noun.graduated-cylinder-1}} and try again.",
+    "process/nodes/#observe-transfer-node/description": "Record what you see in the {{noun.beaker-250ml-1}}."
+  }
+}

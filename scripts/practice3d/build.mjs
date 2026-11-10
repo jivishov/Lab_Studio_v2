@@ -4,7 +4,8 @@
  *
  *   node scripts/practice3d/build.mjs [--check]
  *
- * Output: `public/techniques-3d/<id>.json` and `public/techniques-3d/index.json`, LF line endings.
+ * Output: `public/techniques-3d/<id>.json` and `public/techniques-3d/index.json`, LF line endings, and each generic
+ * part's sheet, `public/techniques-3d/sheets/<part>.json` (stage S04, `proposals/C3D_GENERIC_PARTS_DESIGN.md`).
  * `--check` writes nothing and fails when a file differs from what the modules describe.
  * The lab-bound originals in `public/techniques/` and the 2D catalogue are not written.
  *
@@ -25,7 +26,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 /** The practice list, in the order the 3D switcher shows Packs 2 and 3. `basedOn` names the lab-bound original. */
 const PRACTICE = [
-  { module: "./transferPractice.mjs", basedOn: "transfer", pack: 2,
+  { module: "./parts/transfer.mjs", basedOn: "transfer", pack: 2,
     description: "Pour a measured sample into a beaker, let the cylinder drain, and rinse it in." },
   { module: "./precipitationPractice.mjs", basedOn: "hard-water-precipitation", pack: 2,
     description: "Add sodium carbonate in portions while stirring, then test that precipitation is complete." },
@@ -61,6 +62,11 @@ for (const entry of PRACTICE) {
   index.push({ id: definition.id, title: definition.title, description: entry.description, file: `${definition.id}.json`,
     pack: entry.pack, basedOn: entry.basedOn, tags: definition.metadata.tags });
   // A module writes one twin (`twin`) or several (`twins`): Paper Chromatography's water and 2-propanol trials.
+  // A generic part (stage S04, `parts/`) also writes its sheet, which the browser specialises the part with.
+  if (module.sheet) {
+    if (module.sheet.techniqueId !== definition.id) throw new Error(`The sheet "${module.sheet.id}" describes "${module.sheet.techniqueId}", not "${definition.id}".`);
+    files.set(`techniques-3d/sheets/${module.sheet.id}.json`, json(module.sheet));
+  }
   for (const twin of module.twins ?? (module.twin ? [module.twin] : [])) {
     files.set(`techniques-3d/${twin.id}.json`, json(twin));
     twins.push({ id: twin.id, file: `${twin.id}.json`, practiceId: definition.id, basedOn: entry.basedOn });
