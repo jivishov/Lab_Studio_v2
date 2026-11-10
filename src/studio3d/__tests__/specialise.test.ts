@@ -215,4 +215,15 @@ describe("generic parts (S04)", () => {
     const beaker = specialise(part, sheet, { items: { "beaker-250ml-1": "beaker-150ml" } });
     expect(capacityProblems(beaker, sheet, { transferVolumeMl: 200 }).length).toBeGreaterThan(0);
   });
+
+  it("read setting ids with hyphens and underscores, as the compiler does", () => {
+    // 2D slot ids such as `i1-r1-9-concentrationCalculationId` have hyphens; a part with one must drop and check alike.
+    const rename = <T>(value: T): T => JSON.parse(JSON.stringify(value).replaceAll("transferVolumeMl", "transfer-volume_ml")) as T;
+    const part = rename(PARTS.transfer.part);
+    const sheet = rename(PARTS.transfer.sheet);
+    expect(applyPreset(part, sheet, "transfer-3d")).toEqual(read("techniques-3d/transfer-3d.json"));
+    const small = specialise(part, sheet, { items: { "graduated-cylinder-1": "graduated-cylinder-25ml" } });
+    expect(capacityProblems(small, sheet, { "transfer-volume_ml": 20 })).toEqual([]);
+    expect(capacityProblems(small, sheet, { "transfer-volume_ml": 40 }).length).toBeGreaterThan(0);
+  });
 });

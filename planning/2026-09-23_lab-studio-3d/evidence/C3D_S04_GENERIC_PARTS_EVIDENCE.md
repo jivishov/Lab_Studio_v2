@@ -47,15 +47,18 @@ were.
 
 Worked out from what the steps ask of each item and what each 3D model offers. No list is written by hand.
 
-| Part | Job (bench item) | Kinds allowed |
-|---|---|---|
-| Transfer | cylinder (`graduated-cylinder-1`) | 100 mL and 25 mL graduated cylinder |
-| Transfer | receiving vessel (`beaker-250ml-1`) | 150 mL beaker, 250 mL beaker, 250 mL Erlenmeyer flask |
-| Transfer | rinse bottle (`wash-bottle-1`) | wash bottle, distilled-water bottle |
-| Precipitation | sample beaker (`beaker-250ml-1`) | 250 mL beaker only |
-| Precipitation | working reagent beaker (`reagent-beaker-1`) | 150 mL beaker, 250 mL beaker |
-| Precipitation | stirring rod, dropping pipette | their own kind only |
-| Precipitation | rinse bottle (`wash-bottle-1`) | wash bottle, distilled-water bottle |
+Transfer Liquid:
+
+- The cylinder (`graduated-cylinder-1`) can be the 100 mL or the 25 mL graduated cylinder.
+- The receiving vessel (`beaker-250ml-1`) can be the 150 mL beaker, the 250 mL beaker or the 250 mL Erlenmeyer flask.
+- The rinse bottle (`wash-bottle-1`) can be the wash bottle or the distilled-water bottle.
+
+Precipitation:
+
+- The sample beaker (`beaker-250ml-1`) can only be the 250 mL beaker.
+- The working reagent beaker (`reagent-beaker-1`) can be the 150 mL or the 250 mL beaker.
+- The stirring rod and the dropping pipette can only be their own kind.
+- The rinse bottle (`wash-bottle-1`) can be the wash bottle or the distilled-water bottle.
 
 The precipitation sample beaker has one kind because the rod must stand in it, and only the 250 mL beaker has a
 rest for the rod. The list will widen by itself when S15 adds a beaker with a rod rest. No other kind passes the
@@ -63,7 +66,7 @@ same checks for the rod or the pipette today.
 
 ## The proof that the parts are generic
 
-`specialise.test.ts`, run alone: 7 tests pass.
+`specialise.test.ts`, run alone: 8 tests pass (7 at first; the review below added one).
 
 - With no choices, each part is exactly the shipped practice file, and its preset is exactly the shipped twin
   (`transfer-3d`, `hard-water-precipitation-3d`).
@@ -135,13 +138,37 @@ proof.
 - **Solids** are not material inputs. Neither part holds a solid.
 - **"Fill the dropping pipette with reagent"** says "reagent", not the reagent's name.
 
+## A second look, after the build
+
+The same day I reviewed the work again and found one real fault.
+
+- **Settings with a hyphen or underscore in their id.** `specialise` found `{{config.x}}` only when `x` was letters
+  and digits. The compiler and the runtime also allow `-` and `_`. If a part had such a setting, its 3D twin would
+  have kept a setting it was meant to drop, and the capacity check would have skipped it. No 3D part has such an id
+  today; one 2D technique does (`blue1-class-calibration`), so S05 could meet one. Fixed: both patterns now match
+  the compiler's. A new test renames transfer's setting to `transfer-volume_ml` and checks that the twin is still
+  the shipped file and the capacity check still works. Against the old pattern that test fails.
+
+The rest held up:
+
+- I read every step, action and success message of the specialised variants. They read as written for the chosen
+  equipment: "Place the 250 mL Erlenmeyer flask", "Rinse the cylinder into the flask", "three small squirts from
+  the distilled water bottle" (the "squirts" problem is listed below).
+- The checklist labels the builders make, such as "Action place-beaker was completed.", keep the step ids, which
+  never change. The student's 3D player does not show them; only the teacher's Studio inspector does.
+- With the 250 mL working beaker, the precipitation bench has two 250 mL beakers. The 3D step card already points
+  at the beaker the step names, not the first one of that kind (`player/stepRules.ts`, since 2026-10-11). I did
+  not look at it in a browser.
+- The capacity messages name a setting by its id ("transferVolumeMl"), because settings have no readable name in
+  the file. Only teachers see these messages; S10's editor should show a setting's name.
+
 ## Checks
 
 - Type-check (`npx tsc -p tsconfig.app.json --noEmit`): exit 0.
 - `npm run practice3d:check`: exit 0. Every shipped 3D file is byte for byte what it was. The two new sheet files are
   written by the build and checked like the others.
 - `goldenLabs.test.ts`: 4 tests pass. The three shipped experiments' fingerprints and end states are unchanged.
-- `specialise.test.ts`, alone: 7 tests pass.
+- `specialise.test.ts`, alone: 8 tests pass.
 - `npm run c3d:check -- --parts`: the same lines as S03 recorded. It exits 1, as it did before: drying and the
   hardness calculation stop alone, because they need results from other parts (S05, S08).
 - `git diff --stat 02d271d -- src/player src/studio src/styles/app.css public/techniques public/labs` prints nothing.

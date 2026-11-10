@@ -373,7 +373,8 @@ const rewriteKinds = (technique: TechniqueDefinition, part: TechniqueDefinition,
 // ---------------------------------------------------------------------------------------------------------------
 // Dropping the steps and slots a preset leaves out (what `twinOf` did, 2026-10-10).
 
-const CONFIG_REFERENCE = /\{\{config\.([A-Za-z0-9]+)\}\}/g;
+/** The same slot-id pattern the compiler and the runtime use (`src/data/techniqueConfiguration.ts`). */
+const CONFIG_REFERENCE = /\{\{config\.([A-Za-z0-9_-]+)\}\}/g;
 
 /** Every `{{config.*}}` reference in a value, with the JSON path it is at. */
 const configReferences = (value: unknown, path = ""): Array<{ slotId: string; path: string }> => {
@@ -608,7 +609,7 @@ export const capacityProblems = (technique: TechniqueDefinition, sheet: PartShee
   };
   const amount = (raw: unknown): number | undefined => {
     if (typeof raw === "number") return raw;
-    const match = typeof raw === "string" ? /^\{\{config\.([A-Za-z0-9]+)\}\}$/.exec(raw) : null;
+    const match = typeof raw === "string" ? /^\{\{config\.([A-Za-z0-9_-]+)\}\}$/.exec(raw) : null;
     return match ? valueOf(match[1]) : undefined;
   };
   const holds = (item: EquipmentInstance): number | undefined => {

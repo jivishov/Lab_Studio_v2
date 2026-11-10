@@ -35,7 +35,7 @@ Beside the technique the module writes a **sheet**, plain data the browser can r
 - `presets`: named sets of choices, such as today's composable twin: its id, whether it is composable, and its choices, including the steps and settings it drops.
 - `templates`: every string that holds a placeholder, keyed by where it sits in the technique. The keys use ids, not positions (`actions/#place-beaker/label`), so a preset that drops a step does not shift them.
 
-The build fills the placeholders with the sheet's defaults. For these two parts the result is today's practice file, byte for byte. It then applies each preset (today's `-3d` file, byte for byte) and writes the sheet to `public/techniques-3d/sheets/`.
+The module fills the placeholders with the sheet's defaults. For these two parts the result is today's practice file, byte for byte. The module also applies its preset and exports the result as `twin` (today's `-3d` file, byte for byte). The build writes the practice file, the twin, and the sheet, which goes to `public/techniques-3d/sheets/`.
 
 ## What `specialise` does
 
