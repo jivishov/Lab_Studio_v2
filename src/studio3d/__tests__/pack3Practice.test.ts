@@ -8,14 +8,11 @@ import type { RuntimeState, TechniqueDefinition } from "../../domain/types";
 import { validateTechniqueDefinition } from "../../domain/validation";
 import { equipmentById } from "../../equipment/catalog";
 import { resolveLiquidStyle } from "../../equipment/liquidRendering";
-import { createRuntimeState, performRuntimeAction } from "../../runtime";
-import { resolveActionInput } from "../../runtime/actionInputs";
-import { resolveInteractionIntent, type RuntimeInteractionIntent } from "../../runtime/interactionIntents";
 import { runtimeToScene, type SceneItem } from "../adapters/runtimeToScene";
-import { benchMoveRequest, intentTypeForInteraction, mergeActionInput } from "../adapters/sceneToIntent";
+import { attemptStep, autoPlay } from "../check/autoPlay";
 import { stepFlow } from "../player/stepRules";
 import { solventDepthAboveStripMm, withDerived3D } from "../prepared3d";
-import { shelfLaidOut } from "./shelfLayout";
+import { shelfObserver } from "./shelfLayout";
 
 /**
  * Pack 3's 3D practice versions (decided 2026-10-10, PACK3_ATOMIZATION.md), on `pack2Practice.test.ts`'s pattern: each
@@ -27,16 +24,18 @@ const listed = read("public/techniques-3d/index.json") as Array<{ id: string; fi
 const practiceIndex = listed.filter((entry) => entry.pack === 3);
 const catalogue = read("public/techniques/index.json") as Array<{ id: string }>;
 
-/** Each practice version's setup, the student's entries, and the items moved to the bench before a step. */
-const PLAYS: Record<string, { config: Record<string, string>; inputs?: Record<string, string>; moves?: Record<string, string> }> = {
+/**
+ * Each practice version's setup, and the student's written answers. The automatic player reads the ruler off the
+ * developed strip and works out the hardness itself (S02). The water trial's bands overlap, so its quality is given
+ * as the student would record it; the player's first choice would be "Resolved", which the step does not grade.
+ */
+const PLAYS: Record<string, { config: Record<string, string>; answers?: Record<string, string> }> = {
   "paper-chromatography-practice": {
     config: {},
-    inputs: { "identify-bands": "Purple overlap, then yellow", "read-front": "80", "read-purple-overlap": "59", "read-yellow": "66",
-      "record-quality": "Overlapping" },
+    answers: { "identify-bands": "Purple overlap, then yellow", "record-quality": "Overlapping" },
   },
   "hard-water-calculation-practice": {
     config: { sampleVolumeMl: "20", watchGlassMassG: "30", paperMassG: "0.553", combinedMassG: "30.5605", calculationTolerance: "0.5" },
-    inputs: { "calculate-hardness": "375" },
   },
 };
 
@@ -47,39 +46,12 @@ const load = (id: string, play: Play = PLAYS[id]): TechniqueDefinition =>
   applyTechniqueConfiguration(read(`public/techniques-3d/${practiceIndex.find((entry) => entry.id === id)?.file ?? `${id}.json`}`) as TechniqueDefinition,
     play.config);
 
-const errorAdded = (before: RuntimeState, after: RuntimeState) =>
-  after.feedbackQueue.slice(before.feedbackQueue.length).find((entry) => entry.severity === "error");
-
-const attempt = (technique: TechniqueDefinition, state: RuntimeState, id: string, play: Play = PLAYS[id]) => {
-  const action = technique.actions.find((candidate) => candidate.id === technique.process.nodes.find((n) => n.id === state.currentNodeId)!.actionId)!;
-  const interaction = resolveActionInteraction(action)!;
-  const intent = mergeActionInput({ origin: "keyboard", type: intentTypeForInteraction[interaction.type] } as RuntimeInteractionIntent,
-    resolveActionInput(action, play.inputs?.[action.id] ?? ""), action);
-  const resolved = resolveInteractionIntent(technique, state, intent);
-  if (!resolved.ok) return { state, refusal: resolved.feedback.message };
-  const next = performRuntimeAction(technique, state, resolved.request);
-  return { state: next, refusal: errorAdded(state, next)?.message };
-};
-
+/** Plays the technique up to (not including) the step of `stopBefore`, or to its end, checking the 3D shelf at every step. */
 const playTo = (id: string, stopBefore?: string, play: Play = PLAYS[id]): { technique: TechniqueDefinition; state: RuntimeState } => {
   const technique = load(id, play);
-  let state = createRuntimeState(technique);
-  // The 3D shelf at every step (tray-to-shelf build, phase 4).
-  const start = shelfLaidOut(state, technique, `${id} start`);
-  for (const node of technique.process.nodes) {
-    if (node.actionId === stopBefore) break;
-    const action = technique.actions.find((candidate) => candidate.id === node.actionId)!;
-    const moved = play.moves?.[action.id];
-    if (moved) state = performRuntimeAction(technique, state, benchMoveRequest(moved, { x: 300, y: 380 }, 50));
-    for (let i = 0; i < 40 && !state.completedNodes.includes(node.id); i += 1) {
-      const result = attempt(technique, state, id, play);
-      if (result.refusal) throw new Error(`${id} ${node.id}: ${result.refusal}`);
-      state = result.state;
-    }
-    expect(state.completedNodes, `${id} ${node.id}`).toContain(node.id);
-    shelfLaidOut(state, technique, `${id} ${node.id}`, start);
-  }
-  return { technique, state };
+  const result = autoPlay(technique, { answers: play.answers, untilActionId: stopBefore, observe: shelfObserver(technique, id) });
+  expect(result.stop, id).toBeUndefined();
+  return { technique, state: result.state };
 };
 
 describe("Pack 3 3D practice versions", () => {
@@ -132,17 +104,17 @@ describe("Calculate Hardness", () => {
 
   it("requires the student's hardness, refuses one off by more than 0.5 mg/L, and takes the corrected one", () => {
     const played = playTo(id, "calculate-hardness");
-    expect(attempt(played.technique, played.state, id, { ...PLAYS[id], inputs: {} }).refusal).toBeDefined();
-    const wrong = attempt(played.technique, played.state, id, { ...PLAYS[id], inputs: { "calculate-hardness": "375.6" } }).state;
+    expect(attemptStep(played.technique, played.state, { answers: { "calculate-hardness": "" } }).refusal).toBeDefined();
+    const wrong = attemptStep(played.technique, played.state, { answers: { "calculate-hardness": "375.6" } }).state;
     expect(wrong.calculations.find((entry) => entry.id === "hardness-mg-l")?.passed).toBe(false);
     expect(wrong.completedNodes).toHaveLength(5);
-    const corrected = attempt(played.technique, wrong, id, { ...PLAYS[id], inputs: { "calculate-hardness": "375.4" } }).state;
+    const corrected = attemptStep(played.technique, wrong, { answers: { "calculate-hardness": "375.4" } }).state;
     expect(corrected.calculations.find((entry) => entry.id === "hardness-mg-l")?.passed).toBe(true);
     expect(corrected.completedNodes).toHaveLength(6);
   });
 
   it("follows the teacher's values: 0.0150 g in 25 mL is 600 mg/L", () => {
-    const play = { config: { ...PLAYS[id].config, sampleVolumeMl: "25", combinedMassG: "30.5680" }, inputs: { "calculate-hardness": "600" } };
+    const play = { config: { ...PLAYS[id].config, sampleVolumeMl: "25", combinedMassG: "30.5680" } };
     const { state } = playTo(id, undefined, play);
     expect(state.calculations.find((entry) => entry.id === "hardness-mg-l")?.expected).toBeCloseTo(600, 6);
   });
@@ -150,11 +122,8 @@ describe("Calculate Hardness", () => {
 
 describe("Paper Chromatography", () => {
   const id = "paper-chromatography-practice";
-  const propanol: Play = {
-    config: {},
-    inputs: { "identify-bands": "Blue, red, yellow", "read-front": "80", "read-blue": "28", "read-red": "49", "read-yellow": "68",
-      "record-quality": "Resolved" },
-  };
+  // The player reads the ruler and picks the first quality, "Resolved", which is what the propanol bands are.
+  const propanol: Play = { config: {}, answers: { "identify-bands": "Blue, red, yellow" } };
   const steps = (technique: TechniqueDefinition) => technique.process.nodes.map((node) => node.actionId);
   const shared = ["place-chamber", "label-chamber", "measure-solvent", "charge-chamber", "place-paper", "draw-baseline", "load-capillary",
     "spot-1", "dry-spot-1", "spot-2", "dry-spot-2", "spot-3", "dry-spot-3", "hang-strip", "close-chamber", "develop", "open-chamber",
@@ -195,26 +164,33 @@ describe("Paper Chromatography", () => {
 
   it("asks for the student's reading and does not pass one more than half a millimetre off", () => {
     const played = playTo(id, "read-front");
-    expect(attempt(played.technique, played.state, id, { ...PLAYS[id], inputs: {} }).refusal).toBeDefined();
-    const off = attempt(played.technique, played.state, id, { ...PLAYS[id], inputs: { "read-front": "82" } }).state;
+    expect(attemptStep(played.technique, played.state, { answers: { "read-front": "" } }).refusal).toBeDefined();
+    const off = attemptStep(played.technique, played.state, { answers: { "read-front": "82" } }).state;
     expect(off.completedNodes).not.toContain("read-front-node");
-    const right = attempt(played.technique, played.state, id, { ...PLAYS[id], inputs: { "read-front": "80" } }).state;
+    const right = attemptStep(played.technique, played.state, { answers: { "read-front": "80" } }).state;
     expect(right.completedNodes).toContain("read-front-node");
   });
 
   it("lets the step card perform each pencil, drying, lid and development step", () => {
     const technique = load(id);
-    let state = createRuntimeState(technique);
-    for (const node of technique.process.nodes) {
-      const action = technique.actions.find((candidate) => candidate.id === node.actionId)!;
-      const typed = action.parameters.chromatographyOperation ?? action.parameters.chamberOperation ?? (action.verb === "developChromatogram" ? "develop" : undefined);
-      if (typed) {
-        const flow = stepFlow({ state, node, action, interaction: resolveActionInteraction(action), inputValue: "", showGuidance: false });
+    const actionOf = (node: { actionId?: string }) => technique.actions.find((candidate) => candidate.id === node.actionId)!;
+    const typed = (action: (typeof technique.actions)[number]) =>
+      action.parameters.chromatographyOperation ?? action.parameters.chamberOperation ?? (action.verb === "developChromatogram" ? "develop" : undefined);
+    // Each typed step is checked as the player reaches it, before its first try.
+    const checked: string[] = [];
+    const played = autoPlay(technique, {
+      answers: PLAYS[id].answers,
+      observe: (state) => {
+        const node = technique.process.nodes.find((candidate) => candidate.id === state.currentNodeId);
+        if (!node || state.completedNodes.includes(node.id) || !typed(actionOf(node))) return;
+        const flow = stepFlow({ state, node, action: actionOf(node), interaction: resolveActionInteraction(actionOf(node)), inputValue: "", showGuidance: false });
         expect(flow.canRecordObservation || flow.canRecord, node.id).toBe(true);
-      }
-      for (let i = 0; i < 40 && !state.completedNodes.includes(node.id); i += 1) state = attempt(technique, state, id).state;
-    }
-    expect(state.completedNodes).toHaveLength(31);
+        checked.push(node.id);
+      },
+    });
+    expect(played.stop).toBeUndefined();
+    expect(checked).toEqual(technique.process.nodes.filter((node) => typed(actionOf(node))).map((node) => node.id));
+    expect(played.state.completedNodes).toHaveLength(31);
   });
 
   it("lays the ruler beside the flat strip, its zero level with the baseline", () => {
