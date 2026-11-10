@@ -35,7 +35,7 @@ Beside the technique the module writes a **sheet**, plain data the browser can r
 - `presets`: named sets of choices, such as today's composable twin: its id, whether it is composable, and its choices, including the steps and settings it drops.
 - `templates`: every string that holds a placeholder, keyed by where it sits in the technique. The keys use ids, not positions (`actions/#place-beaker/label`), so a preset that drops a step does not shift them.
 
-The module fills the placeholders with the sheet's defaults. For these two parts the result is today's practice file, byte for byte. The module also applies its preset and exports the result as `twin` (today's `-3d` file, byte for byte). The build writes the practice file, the twin, and the sheet, which goes to `public/techniques-3d/sheets/`.
+The module fills the placeholders with the sheet's defaults. For these two parts the result is today's practice file, byte for byte. The module also applies its preset and exports the result as `twin` (today's `-3d` file, byte for byte). The build writes the practice file, the twin, and the sheet, which goes to `public/techniques-3d/sheets/`. (S05 moved the sheets into the parts library; see the dated section at the end.)
 
 ## What `specialise` does
 
@@ -83,3 +83,21 @@ The teacher says which bench item does each job. Its kind and label are the choi
 - **The sheet's `values`** are plain values, not templates. They are the teacher's settings.
 - **The practice list's descriptions** in `build.mjs` are the default part's.
 - **The 3D code still names some equipment** directly (for the rod and for instrument readings). That is S14's work; the evidence note lists the places.
+
+## What changed in S05 (2026-11-10)
+
+S05 made filtering, drying, the hardness calculation and measuring a volume generic the same way, and wrote the parts library. The design above held. These are the places where it changed, and why. The evidence note is `evidence/C3D_S05_PARTS_CATALOGUE_EVIDENCE.md`.
+
+- **The sheets live in the parts library.** The build no longer writes `public/techniques-3d/sheets/`. Each part's sheet is part of its entry in `public/techniques-3d/catalogue.json`, which the build writes from the part modules and which replaces `twins.json`. One file to read is simpler for the Studio than one per part, and it lets the library carry one version for everything it names.
+- **Every bench item is a job.** S04 listed only the items a teacher might change. A part now lists every item, and an item with nothing else to offer allows only its own kind. The library then says plainly what can and cannot be chosen, and the list widens when a model is added without the part being edited.
+- **The allowed kinds were tightened**, because the S04 rules let through kinds that could not do the job:
+  - only a step that moves material into an item asks it to hold a fill (an item that is only weighed or stood on does not);
+  - an attachment point the item starts in counts, not only those the steps name;
+  - a dropping pipette or a tube that only stands in a rack never stands in for an upright vessel;
+  - a sheet may exclude a kind, with a reason a teacher can read. Filtering excludes the 250 mL beaker under the funnel (the steps have the stem touch the inside of a neck), and measuring a volume excludes the 100 mL cylinder (out of the pipette's reach at 20 mL, as decided 2026-10-10) and the two bottles whose models have their contents written on them.
+- **A sheet says what the part records, reads and hands on.** New fields: `description` and `family` for teachers; `settings` (each configuration slot a teacher sets, with label, unit and limits); `needs` (each value it reads from an earlier part, with its kind, unit and the stand-in step that records it when the part is played alone); `results` (each record it writes, by the technique's `referenceId`, with its kind and unit); and `handsOn` (which item receives the part before's product and which holds its own). The build checks every one against the part's own steps. S08 will connect parts from these instead of by hand.
+- **Measure Liquid Volume's default is composable.** It has no practice version in 3D, so its default is the composable `measuring-volume-3d`, and it has no preset. A part's default no longer has to be a practice version.
+- **The library carries more than the sheets**: whether each part is generic yet and whether its default is composable; what it is based on; its technique file and title; for each job, its kind and the kinds it allows; each setting's value type and default; each need's default; and each preset's file and the settings, needs and results it keeps. Parts not yet generic (thermal decomposition, paper chromatography) are listed with their files and nothing to choose.
+- **`resolvePart` takes three kinds of id**: a part's id (`transfer`), its default technique's id (`transfer-practice`), or a preset's id (`transfer-3d`). `resolve3DTechnique` asks the library only by technique id, because four part ids are also the ids of Pack 1 originals in `public/techniques/`.
+- **`loadCatalogue` takes a reader**, so the build, the tests and the browser each supply their own way to read a file. `load3DCatalogue()` in `labs3d.ts` is the browser's form with no arguments.
+- **The part checks judge parts from their own defaults.** `npm run c3d:check -- --parts` judges each generic part in its composable form, once as it is and once for every other kind of every job. It no longer borrows a bench and values from a shipped experiment, and a part that lacks a default is refused. The presets of generic parts start from what the part before hands them, so they are judged where they are composed, in the shipped experiments.
