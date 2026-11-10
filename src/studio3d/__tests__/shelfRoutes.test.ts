@@ -3,15 +3,12 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { compileBundledLabCompositionWithPolicy } from "../../data/bundledCatalogPolicyBoundary";
 import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
-import { resolveActionInteraction } from "../../domain/interactions";
 import type { RuntimeState, TechniqueDefinition } from "../../domain/types";
-import { createRuntimeState, performRuntimeAction, type RuntimeDefinition } from "../../runtime";
-import { resolveActionInput } from "../../runtime/actionInputs";
-import { resolveInteractionIntent, type RuntimeInteractionIntent } from "../../runtime/interactionIntents";
-import { intentTypeForInteraction, mergeActionInput } from "../adapters/sceneToIntent";
+import { createRuntimeState, type RuntimeDefinition } from "../../runtime";
+import { autoPlay } from "../check/autoPlay";
 import { applyLab3DSetup, type Lab3DSummary } from "../labs3dSetup";
 import { describeTechnique } from "../studio/techniqueCatalog";
-import { shelfLaidOut } from "./shelfLayout";
+import { shelfLaidOut, shelfObserver } from "./shelfLayout";
 
 /**
  * Tray-to-shelf build, phase 4: every 3D technique and lab starts with its items on the shelf or at the side station,
@@ -38,54 +35,28 @@ const compileLab = (entry: (typeof labs)[number]): Promise<RuntimeDefinition> =>
   } as Parameters<typeof compileBundledLabCompositionWithPolicy>[0]) as unknown as Promise<RuntimeDefinition>;
 };
 
-/** Each 2D technique's classroom values and the student's entries, by action id. */
-const PLAYS: Record<string, { config: Record<string, string>; inputs?: Record<string, string> }> = {
-  weighing: { config: { solidMassG: "2.037", supportEmptyMassG: "31.4" }, inputs: { "weigh-solid": "2.037" } },
+/**
+ * Each 2D technique's classroom values and the student's written answers, by action id. The automatic player reads
+ * the balance and the photometer off their displays (S02).
+ */
+const PLAYS: Record<string, { config: Record<string, string>; answers?: Record<string, string> }> = {
+  weighing: { config: { solidMassG: "2.037", supportEmptyMassG: "31.4" } },
   "making-solution": { config: { soluteMassG: "2.5", solutionObservation: "The solid dissolved completely." } },
   dilution: { config: { aliquotVolumeMl: "5", stockConcentrationM: "0.2" } },
   "transmittance-dilution": {
     config: { stockConcentrationM: "0.1", wavelengthNm: "635", stockAliquotVolumeMl: "2", waterVolumeMl: "8", finalVolumeMl: "10", samplePercentTransmittance: "45" },
-    inputs: {
+    answers: {
       "transmittance-dilution-wipe-blank-cuvette": "Held by the frosted faces; the clear faces wiped and kept in the light path.",
       "transmittance-dilution-wipe-orient-sample-cuvette": "Held by the frosted faces; the clear faces wiped and kept in the light path.",
-      "transmittance-dilution-read-percent-transmittance": "45",
     },
   },
 };
 
-/** Plays a technique through the process control, as the step card's Confirm does, checking the shelf at every step. */
-const play = (technique: TechniqueDefinition, inputs: Record<string, string>): RuntimeState => {
-  let state = createRuntimeState(technique);
-  const start = shelfLaidOut(state, technique, `${technique.id} start`);
-  const send = (nodeId: string, intent: RuntimeInteractionIntent) => {
-    const resolved = resolveInteractionIntent(technique, state, intent);
-    if (!resolved.ok) throw new Error(`${nodeId}: ${resolved.feedback.message}`);
-    const before = state.feedbackQueue.length;
-    state = performRuntimeAction(technique, state, resolved.request);
-    const error = state.feedbackQueue.slice(before).find((entry) => entry.severity === "error");
-    if (error) throw new Error(`${nodeId}: ${error.message}`);
-  };
-  for (const node of technique.process.nodes) {
-    const action = technique.actions.find((candidate) => candidate.id === node.actionId)!;
-    const interaction = resolveActionInteraction(action)!;
-    // A drop-to-the-line step: the drops that bring the target to its mark, or that deliver the aliquot from a
-    // pipette's line, 40 at most at a time, then "at the line" (as lab3d's playLab and markDispense.test).
-    if (interaction.type === "dispenseDrops") {
-      const p = action.parameters, level = state.equipmentInstances.find((item) => item.id === String(p.targetInstanceId))?.contents.volumeMl ?? 0;
-      const dropCount = Math.round((p.markDispense === "source" ? Number(p.deliverMl) : Number(p.markVolumeMl) - level) / Number(p.dropVolumeMl));
-      for (let sent = 0; sent < dropCount; sent += 40) {
-        send(node.id, { origin: "keyboard", type: "dispenseDropIntent", runtimeParameters: { dropCount: Math.min(40, dropCount - sent) } } as RuntimeInteractionIntent);
-      }
-      send(node.id, { origin: "keyboard", type: "dispenseCompleteIntent" } as RuntimeInteractionIntent);
-    }
-    for (let i = 0; i < 40 && !state.completedNodes.includes(node.id); i += 1) {
-      send(node.id, mergeActionInput({ origin: "keyboard", type: intentTypeForInteraction[interaction.type] } as RuntimeInteractionIntent,
-        resolveActionInput(action, inputs[action.id] ?? ""), action));
-    }
-    expect(state.completedNodes, node.id).toContain(node.id);
-    shelfLaidOut(state, technique, `${technique.id} ${node.id}`, start);
-  }
-  return state;
+/** Plays a technique through the automatic player, as the step card's Confirm does, checking the shelf at every step. */
+const play = (technique: TechniqueDefinition, answers?: Record<string, string>): RuntimeState => {
+  const result = autoPlay(technique, { answers, observe: shelfObserver(technique, technique.id) });
+  expect(result.stop, technique.id).toBeUndefined();
+  return result.state;
 };
 
 describe("every 3D technique and lab, with the shelf in place of the tray", () => {
@@ -103,7 +74,7 @@ describe("every 3D technique and lab, with the shelf in place of the tray", () =
 
   it.each(Object.keys(PLAYS))("%s starts with its items on the shelf or at the side station, and plays to completion", (id) => {
     const technique = applyTechniqueConfiguration(opensIn3D.find((t) => t.id === id)!, PLAYS[id].config);
-    const state = play(technique, PLAYS[id].inputs ?? {});
+    const state = play(technique, PLAYS[id].answers);
     expect(state.completedNodes).toHaveLength(technique.process.nodes.length);
   });
 
