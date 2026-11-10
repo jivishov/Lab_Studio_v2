@@ -21,7 +21,7 @@ One module per part, under `scripts/practice3d/parts/`. It is the only source fo
 - `{{word.sample}}`: a wording input from the sheet.
 - `{{item.beaker-250ml-1}}`: the name of the bench item doing that job, as a sentence would use it ("250 mL beaker", "graduated cylinder").
 - `{{noun.beaker-250ml-1}}`: the plain noun for that item's kind ("beaker", "flask", "cylinder"), the last word of the catalogue name.
-- `{{material.reagent}}`: a material's name, where a label is the material (the reagent beaker).
+- `{{material.reagentSolution}}`: a material's name, where a label is the material (the reagent beaker).
 
 `{{config.x}}` placeholders are untouched; they are the experiment's settings, filled when the experiment is built.
 
@@ -57,7 +57,7 @@ An item's label stays as it is unless the choices give a new one. The shipped `t
 
 ## How the allowed kinds are worked out
 
-For each job, `allowedKinds(part, sheet, itemId)` returns the kinds that can really do it, from the registries, never from a list in the part:
+For each job, `allowedKinds(part, itemId)` returns the kinds that can really do it, from the registries, never from a list in the part:
 
 1. allowed by every role the item plays, and prohibited by none (`equipmentRoleRegistry.json`);
 2. with a 3D model (`equipment3d/registry.json`);
