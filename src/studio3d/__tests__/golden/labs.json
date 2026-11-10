@@ -2,16 +2,22 @@
   "intro-filtration-demo": {
     "sha256": "6440968f7db015238b2eba13e9b1e8b6b25893eff5f97d217c8fb499add2292a",
     "steps": 33,
-    "benchItems": 15
+    "benchItems": 15,
+    "completedSteps": 33,
+    "endState": "0102d9fa22d5575e1657f0d6d496a1ec5a9101831bfefe552c6ff687c661567d"
   },
   "hard-water-demo": {
     "sha256": "0db2ffc5111295c0daa7a1ac72b0fe4ddabc68697e6cdbf1eaf450c29e4d9000",
     "steps": 59,
-    "benchItems": 21
+    "benchItems": 21,
+    "completedSteps": 59,
+    "endState": "cde4064b240c2eeb0ed6433c5600828857ee0da92a203e89bc78c9717a0a1552"
   },
   "paper-chromatography": {
     "sha256": "9f55b8925dac061ddb3a50f24781de257f564a557b2a5198df1b4bf93e5c24bd",
     "steps": 81,
-    "benchItems": 13
+    "benchItems": 13,
+    "completedSteps": 81,
+    "endState": "89c9f1c2a63ff65bdbd5bdf6b42d32170992376bf39d8ab1daac84a5c41a63a9"
   }
 }

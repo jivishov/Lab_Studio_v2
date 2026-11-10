@@ -5,17 +5,16 @@ import { assessBundledTechniqueCatalogPolicy } from "../../data/bundledCatalogPo
 import { resolveActionInteraction } from "../../domain/interactions";
 import type { LabDefinition, NotebookEntry, RuntimeState, TechniqueDefinition } from "../../domain/types";
 import { validateTechniqueDefinition } from "../../domain/validation";
-import { createRuntimeState, performRuntimeAction } from "../../runtime";
-import { resolveActionInput } from "../../runtime/actionInputs";
-import { resolveInteractionIntent, type RuntimeInteractionIntent } from "../../runtime/interactionIntents";
-import { benchMoveRequest, intentTypeForInteraction, mergeActionInput } from "../adapters/sceneToIntent";
+import { createRuntimeState } from "../../runtime";
+import { attemptStep, autoPlay, playTo, type AutoPlayOptions } from "../check/autoPlay";
 import { equipment3dReadiness } from "../equipment3d/readiness";
 import type * as Labs3D from "../labs3d";
 import { parseLab3DValues, type Lab3DSummary } from "../labs3dSetup";
 import { measurementProvenance, notebookProvenance } from "../player/provenance";
 import { readingVesselId, stepFlow } from "../player/stepRules";
-import { shelfLaidOut } from "./shelfLayout";
+import { shelfObserver } from "./shelfLayout";
 import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
+import { modelAnswers } from "./support/modelAnswers";
 
 /**
  * D8 E3 (decided 2026-10-10; `proposals/D8_EXPERIMENT_ASSEMBLY.md`, "E0 design"): the twins and the
@@ -35,48 +34,25 @@ let fetched: string[] = [];
 beforeEach(async () => { ({ labs3d, fetched } = await useBundledFiles()); });
 afterEach(releaseBundledFiles);
 
+type Mistakes = AutoPlayOptions["mistakes"];
+
 /**
- * Plays a compiled lab through the process control; `inputs` and `moves` by compiled action id. A drop-to-the-line
- * step adds the drops that bring the level to the line and `dropsOff` more, draws `drawnBack` drops' worth back up
- * into the pipette, then says it is at the line.
+ * Plays a compiled lab through the automatic player, checking the shelf at every step. It reads the cylinder and
+ * the balance, and moves the folded paper off the pan, itself; `answers` by compiled action id. At a drop-to-the-line
+ * step `mistakes.extraDrops` adds drops past the line, and `mistakes.drawnBackDrops` draws that many back up into
+ * the pipette before it says it is at the line.
  */
-const playLab = (lab: LabDefinition, inputs: Record<string, string>, moves: Record<string, string>, dropsOff = 0, drawnBack = 0): RuntimeState => {
-  let state = createRuntimeState(lab);
-  // The 3D shelf at every step (tray-to-shelf build, phase 4).
-  const start = shelfLaidOut(state, lab, `${lab.id} start`);
-  const send = (nodeId: string, intent: RuntimeInteractionIntent) => {
-    const resolved = resolveInteractionIntent(lab, state, intent);
-    if (!resolved.ok) throw new Error(`${nodeId}: ${resolved.feedback.message}`);
-    const before = state.feedbackQueue.length;
-    state = performRuntimeAction(lab, state, resolved.request);
-    const error = state.feedbackQueue.slice(before).find((entry) => entry.severity === "error");
-    if (error) throw new Error(`${nodeId}: ${error.message}`);
-  };
-  for (const node of lab.process.nodes) {
-    const action = lab.actions.find((candidate) => candidate.id === node.actionId)!;
-    const interaction = resolveActionInteraction(action)!;
-    if (moves[action.id]) state = performRuntimeAction(lab, state, benchMoveRequest(moves[action.id], { x: 300, y: 380 }, 50));
-    if (interaction.type === "dispenseDrops") {
-      const level = contents(state, String(action.parameters.targetInstanceId))?.volumeMl ?? 0;
-      const dropCount = Math.round((Number(action.parameters.markVolumeMl) - level) / Number(action.parameters.dropVolumeMl)) + dropsOff;
-      send(node.id, { origin: "keyboard", type: "dispenseDropIntent", runtimeParameters: { dropCount } } as RuntimeInteractionIntent);
-      if (drawnBack) send(node.id, { origin: "keyboard", type: "dispenseDrawBackIntent", runtimeParameters: { dropCount: drawnBack } } as RuntimeInteractionIntent);
-      send(node.id, { origin: "keyboard", type: "dispenseCompleteIntent" } as RuntimeInteractionIntent);
-    }
-    for (let i = 0; i < 40 && !state.completedNodes.includes(node.id); i += 1) {
-      send(node.id, mergeActionInput({ origin: "keyboard", type: intentTypeForInteraction[interaction.type] } as RuntimeInteractionIntent,
-        resolveActionInput(action, inputs[action.id] ?? ""), action));
-    }
-    expect(state.completedNodes, node.id).toContain(node.id);
-    shelfLaidOut(state, lab, `${lab.id} ${node.id}`, start);
-  }
-  return state;
+const playLab = (lab: LabDefinition, answers: Record<string, string> = {}, mistakes?: Mistakes) =>
+  autoPlay(lab, { answers, mistakes, observe: shelfObserver(lab, lab.id) });
+/** A play that must reach the end: its final state. */
+const completes = (lab: LabDefinition, answers?: Record<string, string>, mistakes?: Mistakes): RuntimeState => {
+  const played = playLab(lab, answers, mistakes);
+  expect(played.stop, lab.id).toBeUndefined();
+  return played.state;
 };
+/** Why a play stopped, in the runtime's words. */
+const stopReason = (lab: LabDefinition, mistakes: Mistakes) => playLab(lab, {}, mistakes).stop?.reason;
 function contents(state: RuntimeState, id: string) { return state.equipmentInstances.find((item) => item.id === id)?.contents; }
-/** What the student types: the cylinder read at the line, and the balance's mass. */
-const typed = (values: Record<string, string>, reading = values.sampleVolumeMl) =>
-  ({ "measuring-volume--read-volume": reading, "filtration--weigh-paper": values.paperMassG });
-const moves = { "filtration--fold-paper": "filter-paper-1" };
 
 describe("D8 twins", () => {
   it("lists the eight twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
@@ -176,7 +152,7 @@ describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
 
   it("plays all 33 steps with the defaults", async () => {
     const { lab } = await labs3d.loadLab3D(demo, defaults);
-    const state = playLab(lab, typed(defaults), moves);
+    const state = completes(lab);
     expect(state.completedNodes).toHaveLength(33);
     expect(state.measurements.find((m) => m.id === "measuring-volume--sample-volume")?.value).toBe(20);
     expect(contents(state, "sample-portion-1")?.volumeMl).toBeCloseTo(7, 6);
@@ -197,7 +173,7 @@ describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
     expect(lab.actions.find((action) => action.id === "measuring-volume--pour-below-line")?.parameters.volumeMl).toBe(23);
     expect(lab.process.nodes[1].description).toMatch(/just below the 24 mL line\.$/);
     expect(lab.process.nodes.find((node) => node.id === "hard-water-precipitation--add-reagent-portion-1-node")?.description).toMatch(/a third of the 30 mL/);
-    const state = playLab(lab, typed(values), moves);
+    const state = completes(lab);
     expect(state.completedNodes).toHaveLength(33);
     expect(contents(state, "reagent-beaker-1")?.volumeMl).toBeCloseTo(9, 6);
     expect(contents(state, "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(86.05, 6);
@@ -206,30 +182,30 @@ describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
   it("draws a level past the line back up into the pipette, then judges it at the line", async () => {
     const { lab } = await labs3d.loadLab3D(demo, defaults);
     // Ten drops over (0.5 mL) is past the line until it is drawn back; what was drawn back is in the pipette again.
-    expect(() => playLab(lab, typed(defaults), moves, 10)).toThrow(/past the line/);
-    const back = playLab(lab, typed(defaults), moves, 10, 10);
+    expect(stopReason(lab, { extraDrops: 10 })).toMatch(/past the line/);
+    const back = completes(lab, {}, { extraDrops: 10, drawnBackDrops: 10 });
     expect(back.completedNodes).toHaveLength(33);
     expect(contents(back, "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(72.05, 6);
-    const plain = playLab(lab, typed(defaults), moves);
+    const plain = completes(lab);
     expect(contents(back, "sample-pipette-1")?.volumeMl).toBeCloseTo(contents(plain, "sample-pipette-1")?.volumeMl ?? NaN, 6);
     // Drawn back to 0.2 mL under the line is on it; 0.25 over, or 0.3 under, is not.
-    expect(contents(playLab(lab, typed(defaults), moves, 10, 14), "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(71.85, 6);
-    expect(() => playLab(lab, typed(defaults), moves, 10, 5)).toThrow(/past the line/);
-    expect(() => playLab(lab, typed(defaults), moves, 10, 16)).toThrow(/not reached the line/);
+    expect(contents(completes(lab, {}, { extraDrops: 10, drawnBackDrops: 14 }), "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(71.85, 6);
+    expect(stopReason(lab, { extraDrops: 10, drawnBackDrops: 5 })).toMatch(/past the line/);
+    expect(stopReason(lab, { extraDrops: 10, drawnBackDrops: 16 })).toMatch(/not reached the line/);
   });
 
   it("judges the level within the line's tolerance, and records the reading as typed", async () => {
     const { lab } = await labs3d.loadLab3D(demo, defaults);
-    // Three drops over (0.15 mL) is still on the line; the flask takes what the cylinder held.
-    const over = playLab(lab, typed(defaults, "20.1"), moves, 3);
+    // Three drops over (0.15 mL) is still on the line; the flask takes what the cylinder held. The reading is typed.
+    const over = completes(lab, { "measuring-volume--read-volume": "20.1" }, { extraDrops: 3 });
     expect(over.completedNodes).toHaveLength(33);
     expect(contents(over, "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(72.2, 6);
     // The reading is the student's: 20.1 mL is recorded although the line is 20 mL.
     expect(over.measurements.find((m) => m.id === "measuring-volume--sample-volume")).toMatchObject({ value: 20.1, unit: "mL" });
     expect(over.notebook.find((e) => e.tags.includes("measuring-volume--sample-volume"))?.value).toBe("20.1 mL");
     // Five over (0.25 mL) or five short is not on the line.
-    expect(() => playLab(lab, typed(defaults), moves, 5)).toThrow(/past the line/);
-    expect(() => playLab(lab, typed(defaults), moves, -5)).toThrow(/not reached the line/);
+    expect(stopReason(lab, { extraDrops: 5 })).toMatch(/past the line/);
+    expect(stopReason(lab, { extraDrops: -5 })).toMatch(/not reached the line/);
   });
 
   it("refuses setup values out of bounds or that break a rule, naming the problem", () => {
@@ -271,16 +247,8 @@ describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
 describe("Pack 3a 3D lab: Determine Water Hardness", () => {
   const hardWater = labIndex.find((entry) => entry.id === "hard-water-demo")!;
   const hardWaterDefaults = Object.fromEntries(hardWater.setup.map((field) => [field.id, String(field.defaultValue)]));
-  /** What the student types: the cylinder, the three balance readings, the oven, and the hardness. */
-  const entries = (values: Record<string, string>, hardness: string, combined: string) => ({
-    ...typed(values),
-    "filtration--weigh-paper": Number(values.paperMassG).toFixed(4),
-    "drying--weigh-glass": Number(values.watchGlassMassG).toFixed(4),
-    "drying--set-oven": "115",
-    "drying--weigh-combined": combined,
-    "hard-water-calculation--calculate-hardness": hardness,
-  });
-  const hardWaterMoves = { ...moves, "drying--paper-onto-glass": "watch-glass-1", "drying--first-to-pad": "crucible-tongs-1", "drying--break-up": "scoopula-1" };
+  // The player reads the cylinder and the three balance weighings, sets the oven within its range, works out the
+  // hardness, and brings the watch glass, the tongs and the scoop itself.
   const hardnessOf = (state: RuntimeState) => state.calculations.find((entry) => entry.id === "hard-water-calculation--hardness-mg-l");
 
   it("composes the 2D lab's six parts in its order, as twins under its instance ids", () => {
@@ -322,7 +290,7 @@ describe("Pack 3a 3D lab: Determine Water Hardness", () => {
 
   it("plays all 59 steps to 375 mg/L with the defaults", async () => {
     const { lab } = await labs3d.loadLab3D(hardWater, hardWaterDefaults);
-    const state = playLab(lab, entries(hardWaterDefaults, "375", "30.5605"), hardWaterMoves);
+    const state = completes(lab);
     expect(state.completedNodes).toHaveLength(59);
     expect(state.calculations.find((entry) => entry.id === "drying--precipitate-mass")?.value).toBeCloseTo(0.0075, 6);
     expect(hardnessOf(state)).toMatchObject({ value: 375, passed: true });
@@ -331,18 +299,15 @@ describe("Pack 3a 3D lab: Determine Water Hardness", () => {
 
   it("refuses a wrong hardness until it is corrected", async () => {
     const { lab } = await labs3d.loadLab3D(hardWater, hardWaterDefaults);
-    // 400 mg/L is what the 0.001 g balance gave (30.561 g): it fails, and the step stays open.
-    expect(() => playLab(lab, entries(hardWaterDefaults, "400", "30.5605"), hardWaterMoves)).toThrow(/hard-water-calculation--calculate-hardness-node/);
     const last = lab.process.nodes.at(-1)!;
-    const before = playLab({ ...lab, process: { ...lab.process, nodes: lab.process.nodes.slice(0, -1) } },
-      entries(hardWaterDefaults, "", "30.5605"), hardWaterMoves);
-    const action = lab.actions.find((entry) => entry.id === last.actionId)!;
+    const hardness = String(last.actionId);
+    // 400 mg/L is what the 0.001 g balance gave (30.561 g): it fails, and the step stays open, try after try.
+    expect(playLab(lab, { [hardness]: "400" }).stop).toMatchObject({ kind: "loop-limit", nodeId: "hard-water-calculation--calculate-hardness-node" });
+    const before = playTo(lab, { nodeId: last.id }, { observe: shelfObserver(lab, lab.id) });
     const submit = (state: RuntimeState, value: string) => {
-      const interaction = resolveActionInteraction(action)!;
-      const resolved = resolveInteractionIntent(lab, state, mergeActionInput({ origin: "keyboard", type: intentTypeForInteraction[interaction.type] } as RuntimeInteractionIntent,
-        resolveActionInput(action, value), action));
-      if (!resolved.ok) throw new Error(resolved.feedback.message);
-      return performRuntimeAction(lab, state, resolved.request);
+      const result = attemptStep(lab, state, { answers: { [hardness]: value } });
+      expect(result.refusal).toBeUndefined();
+      return result.state;
     };
     const wrong = submit(before, "400");
     expect(hardnessOf(wrong)?.passed).toBe(false);
@@ -357,7 +322,7 @@ describe("Pack 3a 3D lab: Determine Water Hardness", () => {
     // 0.0150 g in 25 mL is 600 mg/L, with the paper and the watch glass as the teacher set them.
     const values = { ...hardWaterDefaults, sampleVolumeMl: "25", precipitateMassG: "0.015", paperMassG: "0.912", watchGlassMassG: "31.2" };
     const { lab } = await labs3d.loadLab3D(hardWater, values);
-    const state = playLab(lab, entries(values, "600", "32.1270"), hardWaterMoves);
+    const state = completes(lab);
     expect(state.completedNodes).toHaveLength(59);
     expect(hardnessOf(state)?.expected).toBeCloseTo(600, 6);
   });
@@ -366,30 +331,8 @@ describe("Pack 3a 3D lab: Determine Water Hardness", () => {
 describe("Pack 3a 3D lab: Paper Chromatography", () => {
   const chrom = labIndex.find((entry) => entry.id === "paper-chromatography")!;
   const chromDefaults = Object.fromEntries(chrom.setup.map((field) => [field.id, String(field.defaultValue)]));
-  /** What the student types and chooses: the lab's own records, then each trial's readings. */
-  const answers = (water: { front: string; purple: string; yellow: string }, propanol: { front: string; blue: string; red: string; yellow: string }) => ({
-    "prelab-questions": "The water climbs the paper by capillary action; cellulose hydrogen bonds to water; a dye held by the paper lags.",
-    "record-imf-hypothesis": "2-Propanol will separate the dyes more than water, because the dyes differ in how strongly they hold to the paper against it.",
-    "select-solvents": "Water: very polar, hydrogen bonds strongly. 2-Propanol: less polar, so the dyes' attraction to the paper matters more.",
-    "configure-repeatable-procedure": "Label, measure 4 mL, pour, baseline at 15 mm, spot and dry three times, hang, close, develop, mark the front, read.",
-    "design-data-table": "Solvent | front (mm) | band | centre (mm) | Rf | separation | waste",
-    "submit-procedure-approval": "Approved by the teacher",
-    "evaluate-hypothesis": "Supports it: 2-propanol gave three bands, water an overlap.",
-    "write-cer-conclusion": "2-Propanol separated the mixture better: three bands at Rf 0.35, 0.61 and 0.85, against water's overlap.",
-    "complete-postlab-solubility": "Pyridine hydrogen bonds with water through its nitrogen; benzene cannot, so pyridine is far more soluble.",
-    "trial-water--identify-bands": "Purple overlap, then yellow",
-    "trial-water--read-front": water.front,
-    "trial-water--read-purple-overlap": water.purple,
-    "trial-water--read-yellow": water.yellow,
-    "trial-water--record-quality": "Overlapping",
-    "trial-propanol--identify-bands": "Blue, red, yellow",
-    "trial-propanol--read-front": propanol.front,
-    "trial-propanol--read-blue": propanol.blue,
-    "trial-propanol--read-red": propanol.red,
-    "trial-propanol--read-yellow": propanol.yellow,
-    "trial-propanol--record-quality": "Resolved",
-  });
-  const defaultsRead = answers({ front: "80", purple: "59", yellow: "66" }, { front: "80", blue: "28", red: "49", yellow: "68" });
+  /** What the student writes and chooses; the player reads each strip's front and bands off the ruler itself. */
+  const written = modelAnswers["paper-chromatography"];
   const rf = (state: RuntimeState, id: string) => state.calculations.find((entry) => entry.id === id);
 
   it("runs the lab steps around the two trials, water then 2-propanol, with shared tools", () => {
@@ -434,7 +377,7 @@ describe("Pack 3a 3D lab: Paper Chromatography", () => {
 
   it("plays all 81 steps with the defaults, each Rf from the student's readings", async () => {
     const { lab } = await labs3d.loadLab3D(chrom, chromDefaults);
-    const state = playLab(lab, defaultsRead, {});
+    const state = completes(lab, written);
     expect(state.completedNodes).toHaveLength(81);
     expect(rf(state, "trial-water--water-rf-purple-overlap")).toMatchObject({ passed: true });
     expect(rf(state, "trial-water--water-rf-purple-overlap")?.value).toBeCloseTo(0.7375, 4);
@@ -451,9 +394,9 @@ describe("Pack 3a 3D lab: Paper Chromatography", () => {
       .toEqual(["front-mm:70", "front-mm:70"]);
     expect(lab.chromatographyModels?.find((model) => model.id === "water-food-dyes-paper")?.bands.map((band) => band.expectedRf))
       .toEqual([0.7143, 0.8714]);
-    // The practice's 80 mm no longer passes; the teacher's 70 does.
-    expect(() => playLab(lab, defaultsRead, {})).toThrow();
-    const state = playLab(lab, answers({ front: "70", purple: "50", yellow: "61" }, { front: "70", blue: "21", red: "42", yellow: "63" }), {});
+    // The practice's 80 mm no longer passes; the teacher's 70, which the player reads off the ruler, does.
+    expect(playLab(lab, { ...written, "trial-water--read-front": "80" }).stop?.kind).toBe("refused");
+    const state = completes(lab, written);
     expect(state.completedNodes).toHaveLength(81);
     expect(rf(state, "trial-propanol--propanol-rf-blue")?.value).toBeCloseTo(0.3, 4);
     // 5 mL stands higher up the strip than 4 mL.
