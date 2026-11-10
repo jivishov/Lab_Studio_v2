@@ -23,8 +23,8 @@ const listed = (subject: JudgedSubject): string[] =>
 
 // The filtration part's "Wet the paper" rinse names nothing to catch the water, so the runtime drops it (its rinse
 // branch keeps washings only where a receiver is named). Removed when the filtration part says where the wetting
-// water goes. S05 made filtration generic but left this: naming a receiver changes the shipped filtration files,
-// which waits for Emil's yes.
+// water goes. S05 made filtration generic but left this: naming a receiver changes the shipped filtration files.
+// Emil said yes on 2026-11-10 to a later stage naming the flask under the funnel as the receiver.
 const WET_PAPER = "warning vanishes filtration--wet-paper-node";
 // The chromatography parts' "Fill the capillary": the dye vial is written as a "mixture", which the runtime's
 // transfer copies whole instead of sharing out, so the vial's 1 mg of dye appears again in the capillary. Its
