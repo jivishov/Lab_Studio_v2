@@ -1,7 +1,6 @@
-import { readFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { assessBundledTechniqueCatalogPolicy } from "../../data/bundledCatalogPolicyBoundary";
 import { resolveActionInteraction } from "../../domain/interactions";
 import type { LabDefinition, NotebookEntry, RuntimeState, TechniqueDefinition } from "../../domain/types";
@@ -16,6 +15,7 @@ import { parseLab3DValues, type Lab3DSummary } from "../labs3dSetup";
 import { measurementProvenance, notebookProvenance } from "../player/provenance";
 import { readingVesselId, stepFlow } from "../player/stepRules";
 import { shelfLaidOut } from "./shelfLayout";
+import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
 
 /**
  * D8 E3 (decided 2026-10-10; `proposals/D8_EXPERIMENT_ASSEMBLY.md`, "E0 design"): the twins and the
@@ -31,22 +31,9 @@ const demo = labIndex.find((entry) => entry.id === "intro-filtration-demo")!;
 const defaults = Object.fromEntries(demo.setup.map((field) => [field.id, String(field.defaultValue)]));
 
 let labs3d: typeof Labs3D;
-const fetched: string[] = [];
-beforeEach(async () => {
-  fetched.length = 0;
-  vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
-    const path = String(input).replace(/^\/+/, "");
-    fetched.push(path);
-    try {
-      return new Response(await readFile(join(process.cwd(), "public", ...path.split("/")), "utf8"), { status: 200 });
-    } catch {
-      return new Response("", { status: 404 });
-    }
-  }));
-  vi.resetModules();
-  labs3d = await import("../labs3d");
-});
-afterEach(() => { vi.unstubAllGlobals(); });
+let fetched: string[] = [];
+beforeEach(async () => { ({ labs3d, fetched } = await useBundledFiles()); });
+afterEach(releaseBundledFiles);
 
 /**
  * Plays a compiled lab through the process control; `inputs` and `moves` by compiled action id. A drop-to-the-line
