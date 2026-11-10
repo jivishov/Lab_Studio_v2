@@ -1,0 +1,164 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import type { LabCompositionSourceDefinition, TechniqueDefinition } from "../../domain/types";
+import {
+  catalogueProblems,
+  catalogueTechnique,
+  catalogueTechniques,
+  catalogueVersion,
+  loadCatalogue,
+  resolvePart,
+  type Catalogue,
+  type CatalogueFile,
+} from "../experiment/catalogue";
+
+/**
+ * The parts library (stage S05 of the composable 3D plan, 2026-11-10): `public/techniques-3d/catalogue.json`,
+ * which `npm run practice3d:build` writes from the part modules, and `catalogue.ts`, which reads it.
+ */
+const text = (folder: string, file: string): Promise<string> => readFile(join(process.cwd(), "public", folder, file), "utf8");
+const read = async (folder: string, file: string): Promise<unknown> => JSON.parse(await text(folder, file));
+/** As the build writes a technique file. */
+const asFile = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
+const library = (): Promise<Catalogue> => loadCatalogue(read);
+const rawLibrary = async (): Promise<CatalogueFile> => (await read("techniques-3d", "catalogue.json")) as CatalogueFile;
+
+describe("the parts library", () => {
+  it("lists the six generic parts of the hard-water chain and the parts not yet generic", async () => {
+    const catalogue = await library();
+    expect(catalogue.parts.map((part) => `${part.id} ${part.generic ? "generic" : "not yet generic"}`)).toEqual([
+      "transfer generic",
+      "precipitation generic",
+      "filtration generic",
+      "drying generic",
+      "thermal-decomposition not yet generic",
+      "paper-chromatography not yet generic",
+      "calculation generic",
+      "measuring-volume generic",
+    ]);
+    // A part not yet generic has nothing to choose.
+    for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
+      expect([part.jobs, part.settings, part.needs, part.results, part.words, part.materials], part.id).toEqual([[], [], [], [], [], []]);
+    }
+  });
+
+  it("covers every technique the shipped experiments compose", async () => {
+    const catalogue = await library();
+    const summaries = (await read("labs-3d", "index.json")) as Array<{ id: string; file: string }>;
+    for (const summary of summaries) {
+      const source = (await read("labs-3d", summary.file)) as LabCompositionSourceDefinition;
+      for (const instance of source.techniqueInstances) {
+        expect(catalogueTechnique(catalogue, instance.techniqueId)?.composable, `${summary.id}: ${instance.techniqueId}`).toBe(true);
+      }
+    }
+  });
+
+  it("gives every input of a generic part a default, and declares every configuration slot once", async () => {
+    const catalogue = await library();
+    for (const part of catalogue.parts.filter((entry) => entry.generic)) {
+      const technique = (await read("techniques-3d", part.file)) as TechniqueDefinition;
+      const slots = technique.composition!.configurationSlots.map((slot) => slot.id).sort();
+      const declared = [...part.settings.map((setting) => setting.slot), ...part.needs.map((need) => need.slot)].sort();
+      expect(declared, part.id).toEqual(slots);
+      for (const input of [...part.settings, ...part.needs]) {
+        expect(input.defaultValue === undefined || input.defaultValue === "", `${part.id}: ${input.slot}`).toBe(false);
+      }
+      // A need played alone reads its own stand-in's record, which the part's steps write.
+      for (const need of part.needs) expect(technique.actions.some((action) => action.id === need.standIn), `${part.id}: ${need.slot}`).toBe(true);
+      const jobs = part.jobs.map((job) => job.itemId);
+      for (const itemId of [part.handsOn.receives, part.handsOn.passes].filter(Boolean)) expect(jobs, part.id).toContain(itemId);
+    }
+  });
+
+  it("lets every job be its own kind, and lists each kind once", async () => {
+    const catalogue = await library();
+    for (const part of catalogue.parts) {
+      for (const job of part.jobs) {
+        expect(job.allowedKinds, `${part.id}: ${job.itemId}`).toContain(job.kind);
+        expect(new Set(job.allowedKinds).size, `${part.id}: ${job.itemId}`).toBe(job.allowedKinds.length);
+      }
+    }
+  });
+
+  it("makes each part's default and each preset exactly as its shipped file", async () => {
+    const catalogue = await library();
+    const techniques = catalogueTechniques(catalogue);
+    expect(techniques).toHaveLength(15);
+    for (const entry of techniques) {
+      const shipped = await text("techniques-3d", entry.file);
+      expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);
+    }
+    // A part's own id is its default.
+    for (const part of catalogue.parts) {
+      expect(asFile(await resolvePart(catalogue, part.id, {})), part.id).toBe(await text("techniques-3d", part.file));
+    }
+  });
+
+  it("recomputes its version from its parts and the files they name", async () => {
+    const raw = await rawLibrary();
+    const named = [...new Set(raw.parts.flatMap((part) => [part.file, ...part.presets.map((preset) => preset.file)]))];
+    const files = Object.fromEntries(await Promise.all(named.map(async (file) => [file, await text("techniques-3d", file)] as const)));
+    expect(catalogueVersion(raw.parts, files)).toBe(raw.version);
+    expect(catalogueVersion(raw.parts, { ...files, "transfer-3d.json": `${files["transfer-3d.json"]} ` })).not.toBe(raw.version);
+    expect(() => catalogueVersion(raw.parts, { ...files, "transfer-3d.json": undefined as unknown as string })).toThrow(/transfer-3d\.json/);
+  });
+
+  it("matches the three connections Determine Water Hardness makes by hand, by kind and unit", async () => {
+    const catalogue = await library();
+    const source = (await read("labs-3d", "hard-water-demo.json")) as LabCompositionSourceDefinition;
+    const instanceOf = new Map(source.techniqueInstances.map((instance) => [instance.instanceId, instance]));
+    const connections: string[] = [];
+    for (const instance of source.techniqueInstances) {
+      const reader = catalogueTechnique(catalogue, instance.techniqueId)!;
+      for (const need of reader.part.needs.filter((entry) => reader.preset?.needs.includes(entry.slot))) {
+        const value = String(instance.bindings.configuration[need.slot]);
+        const [producerId, name] = value.split("--");
+        const producer = catalogueTechnique(catalogue, instanceOf.get(producerId)!.techniqueId)!;
+        const result = producer.part.results.find((entry) => entry.name === name);
+        expect(result, value).toBeDefined();
+        // The producer keeps the step that records it: a preset lists what it keeps; a part's default keeps every result.
+        expect(producer.preset?.results ?? producer.part.results.map((entry) => entry.name), value).toContain(name);
+        expect({ kind: result!.kind, unit: result!.unit }, `${instance.instanceId}.${need.slot}`).toEqual({ kind: need.kind, unit: need.unit });
+        connections.push(`${instance.instanceId}.${need.slot} <- ${value}`);
+      }
+    }
+    expect(connections).toEqual([
+      "drying.filterPaperMassMeasurementId <- filtration--filter-paper-mass",
+      "hard-water-calculation.sampleVolumeMeasurementId <- measuring-volume--sample-volume",
+      "hard-water-calculation.precipitateMassCalculationId <- drying--precipitate-mass",
+    ]);
+  });
+
+  it("specialises a part or a preset to a choice under a new id", async () => {
+    const catalogue = await library();
+    const beaker = { items: { "beaker-250ml-1": "beaker-150ml" } };
+    const part = await resolvePart(catalogue, "transfer", beaker);
+    expect(part.id).toMatch(/^transfer-practice_[0-9a-f]{8}$/);
+    expect(part.initialState.equipment.find((item) => item.id === "beaker-250ml-1")?.definitionId).toBe("beaker-150ml");
+    const preset = await resolvePart(catalogue, "transfer-3d", beaker);
+    expect(preset.id).toMatch(/^transfer-3d_[0-9a-f]{8}$/);
+    expect(preset.composition?.catalogDisposition).toBe("composable");
+  });
+
+  it("refuses choices for a part not yet generic, and an id it does not have", async () => {
+    const catalogue = await library();
+    await expect(resolvePart(catalogue, "paper-chromatography-water-3d", { items: { "beaker-150ml-1": "beaker-250ml" } }))
+      .rejects.toThrow(/not generic yet/);
+    await expect(resolvePart(catalogue, "no-such-part", {})).rejects.toThrow(/no part or preset "no-such-part"/);
+  });
+
+  it("refuses a catalogue file it cannot use", async () => {
+    const raw = await rawLibrary();
+    expect(catalogueProblems(raw)).toEqual([]);
+    expect(catalogueProblems({ ...raw, version: "" })).toHaveLength(1);
+    const broken = structuredClone(raw);
+    broken.parts[0].jobs[0].allowedKinds = ["beaker-250ml"];
+    broken.parts[1].presets.push({ ...broken.parts[0].presets[0] });
+    expect(catalogueProblems(broken)).toEqual([
+      `The part "transfer"'s job "graduated-cylinder-1" does not allow its own kind.`,
+      `The id "transfer-3d" is used twice.`,
+    ]);
+    await expect(loadCatalogue(async () => broken)).rejects.toThrow(/catalogue\.json cannot be used/);
+  });
+});
