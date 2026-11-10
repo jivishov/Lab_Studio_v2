@@ -2,13 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
-import { resolveActionInteraction } from "../../domain/interactions";
 import type { RuntimeState, TechniqueDefinition } from "../../domain/types";
 import { resolveSolidStyle } from "../../equipment/solidRendering";
-import { createRuntimeState, performRuntimeAction } from "../../runtime";
-import { resolveInteractionIntent, type RuntimeInteractionIntent } from "../../runtime/interactionIntents";
+import { createRuntimeState } from "../../runtime";
 import { runtimeToScene } from "../adapters/runtimeToScene";
-import { intentTypeForInteraction } from "../adapters/sceneToIntent";
+import { playTo as playToStep } from "../check/autoPlay";
 import { equipment3dEntry } from "../equipment3d/readiness";
 
 /**
@@ -22,22 +20,8 @@ const technique = applyTechniqueConfiguration(
   { soluteMassG: "2.5", solutionObservation: "Clear and colourless" },
 );
 
-const playTo = (stopBefore: string): RuntimeState => {
-  let state = createRuntimeState(technique);
-  for (const node of technique.process.nodes) {
-    if (node.actionId === stopBefore) return state;
-    const action = technique.actions.find((candidate) => candidate.id === node.actionId)!;
-    const interaction = resolveActionInteraction(action)!;
-    // A rinse is three squirts (decided 2026-10-05).
-    const times = typeof action.parameters.rinsePortions === "number" ? action.parameters.rinsePortions : 1;
-    for (let i = 0; i < times; i += 1) {
-      const result = resolveInteractionIntent(technique, state, { type: intentTypeForInteraction[interaction.type], origin: "keyboard" } as RuntimeInteractionIntent);
-      if (!result.ok) throw new Error(`${node.id}: ${result.feedback.message}`);
-      state = performRuntimeAction(technique, state, result.request);
-    }
-  }
-  return state;
-};
+/** The state just before a step; a rinse is three squirts (decided 2026-10-05), which the player sends until it is done. */
+const playTo = (stopBefore: string): RuntimeState => playToStep(technique, { actionId: stopBefore });
 const flaskIn = (state: RuntimeState) => runtimeToScene(state, technique).bench.find((item) => item.instanceId === "volumetric-flask-1")!;
 
 describe("Make a Solution's flask on the bench", () => {

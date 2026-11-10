@@ -2,13 +2,9 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import { compileLabComposition } from "../../data/compileLabComposition";
-import { resolveActionInteraction } from "../../domain/interactions";
-import type { LabCompositionSourceDefinition, LabDefinition, RuntimeState, TechniqueDefinition } from "../../domain/types";
+import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../../domain/types";
 import { validateBundledLabSource } from "../../domain/validation";
-import { createRuntimeState, performRuntimeAction } from "../../runtime";
-import { resolveActionInput } from "../../runtime/actionInputs";
-import { resolveInteractionIntent, type RuntimeInteractionIntent } from "../../runtime/interactionIntents";
-import { intentTypeForInteraction, mergeActionInput } from "../adapters/sceneToIntent";
+import { autoPlay } from "../check/autoPlay";
 import { inRunOrder, labPartLabels } from "../labs3d";
 import type { Lab3DSummary } from "../labs3dSetup";
 
@@ -73,36 +69,6 @@ const runOrder = (lab: LabDefinition) => {
   return order;
 };
 
-/** Plays the lab through the process control, in run order; `inputs` by action id. */
-const play = (lab: LabDefinition, inputs: Record<string, string>): RuntimeState => {
-  let state = createRuntimeState(lab);
-  const send = (nodeId: string, intent: RuntimeInteractionIntent) => {
-    const resolved = resolveInteractionIntent(lab, state, intent);
-    if (!resolved.ok) throw new Error(`${nodeId}: ${resolved.feedback.message}`);
-    const before = state.feedbackQueue.length;
-    state = performRuntimeAction(lab, state, resolved.request);
-    const error = state.feedbackQueue.slice(before).find((entry) => entry.severity === "error");
-    if (error) throw new Error(`${nodeId}: ${error.message}`);
-  };
-  for (const node of runOrder(lab)) {
-    expect(state.currentNodeId, node.id).toBe(node.id);
-    const action = lab.actions.find((candidate) => candidate.id === node.actionId)!;
-    const interaction = resolveActionInteraction(action)!;
-    if (interaction.type === "dispenseDrops") {
-      const level = state.equipmentInstances.find((item) => item.id === action.parameters.targetInstanceId)?.contents?.volumeMl ?? 0;
-      const dropCount = Math.round((Number(action.parameters.markVolumeMl) - level) / Number(action.parameters.dropVolumeMl));
-      send(node.id, { origin: "keyboard", type: "dispenseDropIntent", runtimeParameters: { dropCount } } as RuntimeInteractionIntent);
-      send(node.id, { origin: "keyboard", type: "dispenseCompleteIntent" } as RuntimeInteractionIntent);
-    }
-    for (let i = 0; i < 40 && !state.completedNodes.includes(node.id); i += 1) {
-      send(node.id, mergeActionInput({ origin: "keyboard", type: intentTypeForInteraction[interaction.type] } as RuntimeInteractionIntent,
-        resolveActionInput(action, inputs[action.id] ?? ""), action));
-    }
-    expect(state.completedNodes, node.id).toContain(node.id);
-  }
-  return state;
-};
-
 const compile = async (source: LabCompositionSourceDefinition, declaration: Declaration) => {
   const twins = new Map(declaration.parts.map((part) => [part.technique.id, part.technique]));
   return compileLabComposition(source, async (id) => structuredClone(twins.get(id)!));
@@ -142,8 +108,12 @@ describe("Lab steps in a 3D lab module", () => {
     // The compiler lists the lab steps first; the 3D loader puts the nodes in run order, so the steps number 1 to 13.
     expect(lab.process.nodes[1].id).toBe("count-readings-node");
     expect(inRunOrder(lab).process.nodes).toEqual(order);
-    const state = play(lab, { "measuring-volume--read-volume": "20", "approve-transfer": "Approved by the teacher",
-      "record-conclusion": "I filled the cylinder to the line and poured it all in." });
+    // Played by the automatic player, which follows the runtime's current step: it walks the edges' order. It
+    // reads the cylinder and takes the teacher's approval itself; only the written record is given.
+    const played = autoPlay(lab, { answers: { "record-conclusion": "I filled the cylinder to the line and poured it all in." } });
+    expect(played.stop).toBeUndefined();
+    expect(played.completedNodeIds).toEqual(order.map((node) => node.id));
+    const { state } = played;
     expect(state.completedNodes).toHaveLength(lab.process.nodes.length);
     expect(state.calculations.find((entry) => entry.id === "readings-counted")).toMatchObject({ value: 1, passed: true });
     const noted = (tag: string) => state.notebook.find((note) => note.tags.includes(tag))?.value;
