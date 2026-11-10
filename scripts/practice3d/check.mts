@@ -1,5 +1,5 @@
 // npm run c3d:check             judges each shipped 3D experiment
-// npm run c3d:check -- --parts  judges each shipped 3D part
+// npm run c3d:check -- --parts  judges each part in the parts library, from its defaults, with every kind each job allows (S05)
 //
 // One line per experiment or part, its findings under it. Exits 1 if any finding is an error.
 // Stage S03 of the composable 3D plan (2026-11-10); the checks are in src/studio3d/check/.

@@ -12,7 +12,8 @@ import { modelAnswers } from "./support/modelAnswers";
  * The acceptance checks of stage S03 (composable 3D plan, 2026-11-10) on the shipped content: what
  * `npm run c3d:check` and `npm run c3d:check -- --parts` print. Every finding today's content raises is listed
  * below by subject, severity, kind and step, with the stage that removes it. A new finding, or one of these
- * going away, fails the test: change this list only with the change that causes it.
+ * going away, fails the test: change this list only with the change that causes it. Since S05 the parts are the
+ * parts library's, each judged from its own defaults and with every kind each job allows.
  */
 const read = async (folder: string, file: string): Promise<unknown> =>
   JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
@@ -22,7 +23,8 @@ const listed = (subject: JudgedSubject): string[] =>
 
 // The filtration part's "Wet the paper" rinse names nothing to catch the water, so the runtime drops it (its rinse
 // branch keeps washings only where a receiver is named). Removed when the filtration part says where the wetting
-// water goes: S05's generic filtration part (the shipped twin file changes only with Emil's yes).
+// water goes. S05 made filtration generic but left this: naming a receiver changes the shipped filtration files,
+// which waits for Emil's yes.
 const WET_PAPER = "warning vanishes filtration--wet-paper-node";
 // The chromatography parts' "Fill the capillary": the dye vial is written as a "mixture", which the runtime's
 // transfer copies whole instead of sharing out, so the vial's 1 mg of dye appears again in the capillary. Its
@@ -50,50 +52,77 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   },
 };
 
-// Today's parts have no defaults of their own, so each is checked with its bench and values in the first shipped
-// experiment that uses it. S05 makes defaults compulsory and removes every "no-defaults" warning.
-const NO_DEFAULTS = "warning no-defaults -";
+interface ExpectedPart {
+  line: string;
+  findings: string[];
+  /** Whether two copies complete when the part completes alone. */
+  twoCopies: boolean;
+}
 
-const PARTS: Record<string, { line: string; findings: string[] }> = {
-  "transfer-3d": {
-    line: "ok   Transfer Liquid (transfer-3d): completes in 4 steps; 1 warning",
-    findings: [NO_DEFAULTS],
-  },
-  "hard-water-precipitation-3d": {
-    line: "ok   Hard-Water Calcium Carbonate Precipitation (hard-water-precipitation-3d): completes in 11 steps; 1 warning",
-    findings: [NO_DEFAULTS],
-  },
-  "filtration-3d": {
-    line: "ok   Filter a Precipitate (filtration-3d): completes in 13 steps; 2 warnings",
-    findings: [NO_DEFAULTS, "warning vanishes part--wet-paper-node"],
-  },
-  // Alone, nothing records the filter paper's mass, which the filtration part records in an experiment. S05 gives
-  // a part's needed results defaults; S08 connects them between parts.
-  "drying-3d": {
-    line: "FAIL Dry and Weigh a Precipitate (drying-3d): stops after 24 steps; 1 error, 1 warning",
-    findings: [NO_DEFAULTS, "error stops part--precipitate-by-difference-node"],
-  },
+/**
+ * A generic part as it is (`techniqueId`) and with each listed other kind ("beaker-250ml-1 as beaker-150ml"), one
+ * job at a time, from the part's own defaults (S05). Every choice of a part gives the same result today.
+ */
+const eachKind = (
+  status: "ok" | "FAIL", title: string, techniqueId: string, kinds: string[], result: string, findings: string[], twoCopies = true,
+): Record<string, ExpectedPart> =>
+  Object.fromEntries(["", ...kinds.map((kind) => `, ${kind}`)].map((choice) => [`${techniqueId}${choice}`, {
+    line: `${status === "ok" ? "ok  " : "FAIL"} ${title} (${techniqueId}${choice}): ${result}`,
+    findings,
+    twoCopies,
+  }]));
+
+// Two copies of the drying part, each with its own oven: copy 2's "Put the watch glass in the oven" is refused,
+// "The oven door is closed", with its own oven's door open. The runtime's door check for a step that puts something
+// in an oven (or takes it out) looks at the first oven of that kind on the bench, not the one the step names
+// (`src/runtime/reducer.ts`, `ovenOf`), and copy 1 closed its oven at the end. Shared runtime, so it waits for
+// Emil (B3); one drying part, or two sharing one oven, is not affected. Found in S05.
+const DRYING_OVENS = "error stops copy-2--glass-into-oven-node";
+
+const PARTS: Record<string, ExpectedPart> = {
+  ...eachKind("ok", "Transfer Liquid", "transfer-practice", [
+    "graduated-cylinder-1 as graduated-cylinder-25ml",
+    "beaker-250ml-1 as beaker-150ml",
+    "beaker-250ml-1 as erlenmeyer-flask-250ml",
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 4 steps", []),
+  ...eachKind("ok", "Hard-Water Calcium Carbonate Precipitation", "hard-water-precipitation-practice", [
+    "reagent-beaker-1 as beaker-250ml",
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 11 steps", []),
+  ...eachKind("ok", "Filter a Precipitate", "filtration-practice", [
+    "beaker-250ml-1 as beaker-150ml",
+    "beaker-250ml-1 as erlenmeyer-flask-250ml",
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 13 steps; 1 warning", ["warning vanishes part--wet-paper-node"]),
+  // Alone, its stand-in step notes the filter paper's mass, which the filtration part records in an experiment.
+  ...eachKind("FAIL", "Dry and Weigh a Precipitate", "drying-practice", [
+    "erlenmeyer-flask-250ml-1 as beaker-250ml",
+    "scoopula-1 as spatula",
+  ], "completes in 26 steps; 1 error", [DRYING_OVENS], false),
+  // Not generic yet (S05 converts only the hard-water chain): each preset experiments compose, from its own file.
   // Both complete alone and as two copies, each copy with its own readings, since the 3D build gives each copy its
   // own `measurementPrefix` (B3 item 5, decided 2026-11-10). Before that, each stopped at "Calculate each band's Rf"
   // and two copies shared the prefix.
   "paper-chromatography-water-3d": {
     line: "ok   Paper Chromatography (paper-chromatography-water-3d): completes in 31 steps; 4 warnings",
     findings: chromatographyMaterial("part"),
+    twoCopies: true,
   },
   "paper-chromatography-propanol-3d": {
     line: "ok   Paper Chromatography (2-propanol) (paper-chromatography-propanol-3d): completes in 33 steps; 4 warnings",
     findings: chromatographyMaterial("part"),
+    twoCopies: true,
   },
-  // Alone, there is no sample volume or precipitate mass to work from (measured by other parts in an experiment),
-  // so the player cannot work out the answer. S05 gives a part's needed results defaults; S08 connects them.
-  "hard-water-calculation-3d": {
-    line: "FAIL Calculate Hardness (hard-water-calculation-3d): stops after 0 steps; 1 error",
-    findings: ["error stops part--calculate-hardness-node"],
-  },
-  "measuring-volume-3d": {
-    line: "ok   Measure Liquid Volume (measuring-volume-3d): completes in 5 steps; 1 warning",
-    findings: [NO_DEFAULTS],
-  },
+  // Alone, its stand-in steps note the sample volume and work out the precipitate's mass, which other parts
+  // record in an experiment. Its three items each allow one kind.
+  ...eachKind("ok", "Calculate Hardness", "hard-water-calculation-practice", [], "completes in 6 steps", []),
+  ...eachKind("ok", "Measure Liquid Volume", "measuring-volume-3d", [
+    "sample-bottle-1 as reagent-bottle",
+    "sample-bottle-1 as sample-bottle-1l",
+    "sample-bottle-1 as wash-bottle",
+    "sample-portion-1 as beaker-250ml",
+  ], "completes in 5 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
@@ -112,15 +141,17 @@ describe("S03 acceptance checks on the shipped 3D content", () => {
     expect(printed.lines.filter((line) => !line.startsWith(" "))).toEqual(Object.values(EXPERIMENTS).map((entry) => entry.line));
   }, 120_000);
 
-  it("judges each shipped part as the command prints it, with only the known findings", async () => {
+  it("judges each part in the library as the command prints it, with every kind each job allows", async () => {
     const subjects = await judgeParts(read, modelAnswers);
     expect(subjects.map(idOf)).toEqual(Object.keys(PARTS));
     for (const subject of subjects) {
       const expected = PARTS[idOf(subject)];
       expect(formatVerdict(subject.name, subject.verdict)[0], subject.name).toBe(expected.line);
       expect(listed(subject), subject.name).toEqual(expected.findings);
-      // A part that completes alone was also played as two copies, and both completed with their own results.
-      if (subject.verdict.completes) expect(subject.verdict.twoCopies?.completes, subject.name).toBe(true);
+      // A part that completes alone was also played as two copies; they completed with their own results unless listed.
+      if (subject.verdict.completes) expect(subject.verdict.twoCopies?.completes, subject.name).toBe(expected.twoCopies);
+      // No part borrows a bench or values any more (S05): every one builds from its own defaults.
+      expect(listed(subject).some((finding) => finding.includes("no-defaults")), subject.name).toBe(false);
     }
     expect(report(subjects).failed).toBe(true);
   }, 120_000);
@@ -165,7 +196,7 @@ describe("S03 checks on made-up cases", () => {
     expect(verdict.findings.filter((finding) => finding.kind === "unchecked-path" && finding.nodeId === second.id)).toHaveLength(1);
   }, 60_000);
 
-  it("refuses a part that is not a technique, and one with no defaults and nowhere to borrow them", async () => {
+  it("refuses a part that is not a technique, and one with a slot that has no default", async () => {
     expect((await checkPart({ id: "nothing" })).findings.map((finding) => finding.kind)).toEqual(["invalid"]);
     const transfer = await read("techniques-3d", "transfer-3d.json");
     const verdict = await checkPart(transfer);

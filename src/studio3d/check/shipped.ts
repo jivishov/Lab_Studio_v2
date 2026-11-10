@@ -1,9 +1,10 @@
 import type { LabCompositionSourceDefinition, TechniqueDefinition } from "../../domain/types";
 import { buildExperiment, type BuildResult } from "../experiment/build";
-import { catalogueTechnique, catalogueTechniques, loadCatalogue, resolvePart, type Catalogue, type PublicReader } from "../experiment/catalogue";
+import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue, type CataloguePart, type PublicReader } from "../experiment/catalogue";
+import { asComposable, capacityProblems } from "../experiment/specialise";
 import type { Lab3DSummary } from "../labs3dSetup";
 import { checkExperiment, formatVerdict, type ExperimentVerdict, type Finding } from "./checkExperiment";
-import { checkPart, type PartHost, type PartVerdict } from "./checkPart";
+import { checkPart, type PartVerdict } from "./checkPart";
 
 /**
  * The shipped 3D experiments and parts, judged (stage S03, 2026-11-10): what `npm run c3d:check` prints and what
@@ -86,31 +87,72 @@ export const judgeExperiments = async (read: PublicReader, answers: AnswersByExp
 };
 
 /**
- * Each technique the parts library says experiments compose, in its order. A part with no defaults of its own
- * borrows from the first shipped experiment that uses it, and its answers are that experiment's for its steps.
+ * Answers by the part's own action ids: the first shipped experiment that composes one of `techniqueIds` gives
+ * them, for the steps of that part. A preset keeps the part's action ids, so one set serves the part and its presets.
+ */
+const partAnswers = (content: Shipped, techniqueIds: string[], answers: AnswersByExperiment): Record<string, string | number> => {
+  for (const summary of content.summaries) {
+    const instanceId = summary.parts.find((entry) => techniqueIds.includes(entry.techniqueId ?? ""))?.instanceId;
+    if (!instanceId) continue;
+    return Object.fromEntries(Object.entries(answers[summary.id] ?? {})
+      .filter(([actionId]) => actionId.startsWith(`${instanceId}--`))
+      .map(([actionId, answer]) => [actionId.slice(instanceId.length + 2), answer]));
+  }
+  return {};
+};
+
+/** One job done by another kind than the part's own: `undefined` is the part as it is. */
+interface KindChoice { itemId: string; kind: string }
+
+/**
+ * Each part in the parts library, in its order (stage S05, 2026-11-10).
+ *
+ * A generic part is judged from its own defaults (its settings and needs), once as it is and once for each other
+ * kind each job allows, one job at a time. Its default is a practice version, which plays alone; it is judged in
+ * the form experiments compose (`asComposable`: the same steps and bench, marked composable), stand-ins and all.
+ * A need its stand-in step records alone gets a name of its own in each copy. A preset that experiments compose is not judged here: it starts from what the part before it hands on and
+ * reads that part's results, so `judgeExperiments` judges it where it is composed. A part that is not generic yet
+ * offers no choices; each preset of it that experiments compose is judged from that file's own defaults, as in S03.
  */
 export const judgeParts = async (read: PublicReader, answers: AnswersByExperiment = {}): Promise<JudgedSubject[]> => {
   const content = await shipped(read);
-  const hosts = new Map<string, Promise<BuildResult>>();
   const judged: JudgedSubject[] = [];
-  for (const twin of catalogueTechniques(content.catalogue).filter((entry) => entry.composable)) {
-    const part = await content.resolveTechnique(twin.id);
-    const summary = content.summaries.find((candidate) => candidate.parts.some((entry) => entry.techniqueId === twin.id));
-    const instanceId = summary?.parts.find((entry) => entry.techniqueId === twin.id)?.instanceId;
-    let host: PartHost | undefined;
-    let partAnswers: Record<string, string | number> = {};
-    if (summary && instanceId) {
-      if (!hosts.has(summary.id)) hosts.set(summary.id, buildShipped(content, summary));
-      const built = await hosts.get(summary.id)!;
-      const hostAnswers = answers[summary.id] ?? {};
-      partAnswers = Object.fromEntries(Object.entries(hostAnswers)
-        .filter(([actionId]) => actionId.startsWith(`${instanceId}--`))
-        .map(([actionId, answer]) => [actionId.slice(instanceId.length + 2), answer]));
-      if (built.ok) host = { built: built.built, instanceId, answers: hostAnswers };
+  for (const part of content.catalogue.parts) {
+    if (!part.generic) {
+      for (const preset of part.presets.filter((entry) => entry.composable)) {
+        const technique = await resolvePart(content.catalogue, preset.id, {});
+        judged.push({
+          name: `${technique.title} (${preset.id})`,
+          verdict: await checkPart(technique, { answers: partAnswers(content, [preset.id], answers) }),
+        });
+      }
+      continue;
+    }
+    judged.push(...(await judgeGenericPart(content, part, answers)));
+  }
+  return judged;
+};
+
+const judgeGenericPart = async (content: Shipped, part: CataloguePart, answers: AnswersByExperiment): Promise<JudgedSubject[]> => {
+  const values = Object.fromEntries([...part.settings, ...part.needs].map((input) => [input.slot, input.defaultValue]));
+  const ownNames = part.needs.filter((need) => need.standIn).map((need) => need.slot);
+  const partAnswersById = partAnswers(content, [part.techniqueId, ...part.presets.map((preset) => preset.id)], answers);
+  const choices: Array<KindChoice | undefined> = [
+    undefined,
+    ...part.jobs.flatMap((job) => job.allowedKinds.filter((kind) => kind !== job.kind).map((kind) => ({ itemId: job.itemId, kind }))),
+  ];
+  const judged: JudgedSubject[] = [];
+  for (const choice of choices) {
+    const made = await resolvePart(content.catalogue, part.id, choice ? { items: { [choice.itemId]: choice.kind } } : {});
+    const technique = made.composition?.catalogDisposition === "composable" ? made : asComposable(made);
+    const verdict = await checkPart(technique, { values, ownNames, answers: partAnswersById });
+    // What the editor (S10) refuses to offer: a vessel the part's own amounts do not fit.
+    for (const problem of capacityProblems(technique, part, values)) {
+      verdict.findings.push({ severity: "error", kind: "overfull", message: problem });
     }
     judged.push({
-      name: `${part.title ?? twin.id} (${twin.id})`,
-      verdict: await checkPart(part, { answers: partAnswers, ...(host ? { host } : {}) }),
+      name: `${part.title} (${part.techniqueId}${choice ? `, ${choice.itemId} as ${choice.kind}` : ""})`,
+      verdict,
     });
   }
   return judged;

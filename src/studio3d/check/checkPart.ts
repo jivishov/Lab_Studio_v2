@@ -9,7 +9,6 @@ import type {
 } from "../../domain/types";
 import { validateTechniqueDefinition } from "../../domain/validation";
 import { buildExperiment, type BuildResult, type BuiltExperiment } from "../experiment/build";
-import { playTo } from "./autoPlay";
 import { runExperimentChecks, stepName, stopFinding, type ExperimentVerdict, type Finding } from "./checkExperiment";
 
 /**
@@ -19,27 +18,21 @@ import { runExperimentChecks, stepName, stopFinding, type ExperimentVerdict, typ
  * and each records its own results; and the one-part experiment raises none of `checkExperiment`'s findings.
  *
  * It knows nothing of the choices a generic part offers (S04, S05): the caller specialises the part first and
- * calls this once for each finished technique.
+ * calls this once for each finished technique. A part must build from its own defaults: since S05 every part in
+ * the library has them (in its sheet), so a part that lacks one is refused rather than given another's.
  */
-export interface PartHost {
-  /** A built experiment that uses the part. */
-  built: BuiltExperiment;
-  /** The part's instance id in it. */
-  instanceId: string;
-  /** By compiled action id, for playing the host up to the part. */
-  answers?: Record<string, string | number>;
-}
-
 export interface PartContext {
   /** Values for the part's configuration slots, over the slots' own defaults (S05 keeps defaults in the part's sheet). */
   values?: Record<string, TechniqueConfigurationValue>;
   /** By the part's own action id: what a student writes where the player cannot work it out. */
   answers?: Record<string, string | number>;
   /**
-   * Where to take a bench and values from when the part has none of its own (today's twins): its values there,
-   * and its own bench with each bound item holding what the host's item holds when the part begins.
+   * Configuration slots whose value names a record the part's own steps make: a value it needs from an earlier
+   * part, which its stand-in step records when it plays alone (S05). Each copy gets its own name,
+   * `<instance id>--<value>`, as a connection to its own earlier part would give it; otherwise both copies'
+   * stand-ins would write one name, and the second copy could read the first's.
    */
-  host?: PartHost;
+  ownNames?: string[];
 }
 
 export interface PartVerdict extends ExperimentVerdict {
@@ -118,37 +111,14 @@ const ownSetup = (part: TechniqueDefinition, values: Record<string, TechniqueCon
   return missing.length ? { missing } : { bench: filledBench(part, configuration), configuration, models, modelLists };
 };
 
-/** The host's values and models for the part, and the part's bench holding what the host's items hold when it begins. */
-const borrowedSetup = (part: TechniqueDefinition, host: PartHost): PartSetup => {
-  const { built } = host;
-  const instance = built.configured.techniqueInstances.find((candidate) => candidate.instanceId === host.instanceId);
-  if (!instance) throw new Error(`"${built.summary.title}" has no part "${host.instanceId}".`);
-  const firstNodeId = built.lab.compositionManifest?.origins.find((origin) => origin.instanceId === host.instanceId)?.nodeId;
-  if (!firstNodeId) throw new Error(`"${built.summary.title}" compiled no step of "${host.instanceId}".`);
-  const state = playTo(built.lab, { nodeId: firstNodeId }, { answers: host.answers });
-
-  const hostItemOf = new Map<string, string>();
-  for (const role of part.composition!.equipmentRoles) {
-    const binding = instance.bindings.equipment[role.roleId];
-    if (!binding) continue;
-    if (binding.sourceInstances) {
-      for (const source of binding.sourceInstances) hostItemOf.set(source.sourceInstanceId, source.instanceId);
-    } else if (role.sourceInstanceIds?.length === 1) {
-      hostItemOf.set(role.sourceInstanceIds[0], binding.instanceId);
-    }
+/** A copy's values: each own-name slot's value under the copy's instance id. */
+const copyConfiguration = (setup: PartSetup, ownNames: string[], instanceId: string): Record<string, TechniqueConfigurationValue> => {
+  const configuration = { ...setup.configuration };
+  for (const slotId of ownNames) {
+    const value = configuration[slotId];
+    if (typeof value === "string" && value) configuration[slotId] = `${instanceId}--${value}`;
   }
-  const bench = (part.initialState?.equipment ?? []).map((item) => {
-    const hostItem = state.equipmentInstances.find((candidate) => candidate.id === hostItemOf.get(item.id));
-    return { ...structuredClone(item), ...(hostItem ? { contents: structuredClone(hostItem.contents) } : {}) };
-  });
-  const models = { ...instance.bindings.models };
-  const modelIds = new Set(Object.values(models));
-  const modelLists: ModelLists = {};
-  for (const list of Object.values(MODEL_LISTS)) {
-    const used = ((built.configured[list] ?? []) as Array<{ id: string }>).filter((model) => modelIds.has(model.id));
-    if (used.length) modelLists[list] = used;
-  }
-  return { bench, configuration: { ...instance.bindings.configuration }, models, modelLists };
+  return configuration;
 };
 
 /**
@@ -156,7 +126,7 @@ const borrowedSetup = (part: TechniqueDefinition, host: PartHost): PartSetup => 
  * shape `scripts/practice3d/composeLab.mjs` writes. S07 moves composing into `src/studio3d/experiment/`; this
  * should then use it.
  */
-const experimentSource = (part: TechniqueDefinition, setup: PartSetup, instanceIds: string[]): LabCompositionSourceDefinition => {
+const experimentSource = (part: TechniqueDefinition, setup: PartSetup, ownNames: string[], instanceIds: string[]): LabCompositionSourceDefinition => {
   const contract = part.composition!;
   const definitionOf = new Map(setup.bench.map((item) => [item.id, item.definitionId]));
   const bench = instanceIds.flatMap((_, copy) => setup.bench.map((item) => ({ ...structuredClone(item), id: itemId(item.id, copy) })));
@@ -188,7 +158,7 @@ const experimentSource = (part: TechniqueDefinition, setup: PartSetup, instanceI
           })),
         }])),
         models: setup.models,
-        configuration: setup.configuration,
+        configuration: copyConfiguration(setup, ownNames, instanceId),
       },
     })),
     compositionStart: { kind: "technique-port", instanceId: instanceIds[0], portId: "entry" },
@@ -204,8 +174,8 @@ const experimentSource = (part: TechniqueDefinition, setup: PartSetup, instanceI
   return source as unknown as LabCompositionSourceDefinition;
 };
 
-const buildCopies = (part: TechniqueDefinition, setup: PartSetup, instanceIds: string[]): Promise<BuildResult> => {
-  const source = experimentSource(part, setup, instanceIds);
+const buildCopies = (part: TechniqueDefinition, setup: PartSetup, ownNames: string[], instanceIds: string[]): Promise<BuildResult> => {
+  const source = experimentSource(part, setup, ownNames, instanceIds);
   return buildExperiment({
     source,
     summary: {
@@ -332,8 +302,6 @@ const lostResults = (part: TechniqueDefinition, built: BuiltExperiment, state: R
   return findings;
 };
 
-const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
-
 export const checkPart = async (input: unknown, context: PartContext = {}): Promise<PartVerdict> => {
   const findings: Finding[] = [];
   const stop = (finding: Finding): PartVerdict => ({ completes: false, steps: 0, findings: [...findings, finding] });
@@ -348,32 +316,20 @@ export const checkPart = async (input: unknown, context: PartContext = {}): Prom
     return stop({ severity: "error", kind: "invalid", message: "This part has no composition contract, so no experiment can use it." });
   }
 
-  const own = ownSetup(part, context.values ?? {});
-  let setup: PartSetup;
-  if ("missing" in own) {
-    const lacks = `${own.missing.join(", ")} ${own.missing.length === 1 ? "has" : "have"} no default`;
-    if (!context.host) return stop({ severity: "error", kind: "no-defaults", message: `This part cannot build on its own: ${lacks}.` });
-    findings.push({
-      severity: "warning",
-      kind: "no-defaults",
-      message: `This part has no defaults of its own (${lacks}), so it was checked with the bench and values it has in "${context.host.built.summary.title}".`,
-    });
-    try {
-      setup = borrowedSetup(part, context.host);
-    } catch (error) {
-      return stop({ severity: "error", kind: "no-defaults", message: `This part's bench and values could not be taken from "${context.host.built.summary.title}": ${messageOf(error)}` });
-    }
-  } else {
-    setup = own;
+  const setup = ownSetup(part, context.values ?? {});
+  if ("missing" in setup) {
+    const lacks = `${setup.missing.join(", ")} ${setup.missing.length === 1 ? "has" : "have"} no default`;
+    return stop({ severity: "error", kind: "no-defaults", message: `This part cannot build on its own: ${lacks}.` });
   }
+  const ownNames = context.ownNames ?? [];
 
   const answers = context.answers ?? {};
-  const alone = await buildCopies(part, setup, ALONE);
+  const alone = await buildCopies(part, setup, ownNames, ALONE);
   if (!alone.ok) return stop(noBuild(alone, "The part on its own"));
   const solo = runExperimentChecks(alone.built, { answers: answersFor(answers, ALONE) });
   findings.push(...solo.verdict.findings);
 
-  const pair = await buildCopies(part, setup, PAIR);
+  const pair = await buildCopies(part, setup, ownNames, PAIR);
   if (!pair.ok) {
     findings.push(noBuild(pair, "Two copies of the part"));
     return { ...solo.verdict, findings };
