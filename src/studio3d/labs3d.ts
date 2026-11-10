@@ -1,12 +1,11 @@
-import { assessBundledTechniqueCatalogPolicy, compileBundledLabCompositionWithPolicy } from "../data/bundledCatalogPolicyBoundary";
+import { assessBundledTechniqueCatalogPolicy } from "../data/bundledCatalogPolicyBoundary";
 import { loadBundledTechnique } from "../data/loadBundledTechniques";
 import { isCompositionSource } from "../domain/compositionValidation";
 import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../domain/types";
 import { validateBundledLabSource, validateTechniqueDefinition } from "../domain/validation";
-import { authoredLabView, fillStepText, inRunOrder, labPartLabels } from "./experiment/repairs";
+import { buildExperiment } from "./experiment/build";
 import type { Lab3DPartLabel } from "./experiment/types";
-import { applyLab3DSetup, type Lab3DSummary } from "./labs3dSetup";
-import { preparedLab3DSource, withLabStopDistances } from "./prepared3d";
+import type { Lab3DSummary } from "./labs3dSetup";
 
 export type { Lab3DSummary } from "./labs3dSetup";
 export type { Lab3DPartLabel } from "./experiment/types";
@@ -122,24 +121,23 @@ export const loadLab3DSource = async (summary: Lab3DSummary): Promise<LabComposi
 
 /**
  * A 3D lab with the teacher's values (the setup page's strings, checked by `parseLab3DValues`): the values go
- * into a copy of the source, which compiles with the policy checked on the source as written.
+ * into a copy of the source, which compiles with the policy checked on the source as written. The building is
+ * `buildExperiment`'s bundled way in (`experiment/build.ts`); this fetches the source and throws the build's
+ * first error in the words it was raised with.
  */
 export const loadLab3D = async (summary: Lab3DSummary, values: Record<string, string>): Promise<Loaded3DLab> => {
   const source = await loadLab3DSource(summary);
-  // The prepared values the 3D version works out (Pack 3a): a solvent's depth, each Rf, each stop distance.
-  const configured = preparedLab3DSource(applyLab3DSetup(source, summary, values));
-  const techniques = new Map<string, TechniqueDefinition>();
-  const compiled = await compileBundledLabCompositionWithPolicy({
-    authority: "public-bundle",
+  const result = await buildExperiment({
+    source,
+    summary,
+    values,
+    resolveTechnique: resolve3DTechnique,
+    authority: "bundled",
     artifact: `public/labs-3d/${summary.file}`,
-    catalogSource: source,
-    compilationSource: configured,
-    resolveTechnique: async (id: string) => {
-      const technique = await resolve3DTechnique(id);
-      techniques.set(technique.id, technique);
-      return structuredClone(technique);
-    },
   });
-  const lab = inRunOrder(fillStepText(withLabStopDistances(compiled), configured));
-  return { summary, lab, authored: authoredLabView(lab, techniques), parts: labPartLabels(lab, summary) };
+  if (!result.ok) {
+    throw new Error(result.diagnostics.find((diagnostic) => diagnostic.severity === "error")?.message ?? `3D lab "${summary.id}" did not build.`);
+  }
+  const { lab, authored, parts } = result.built;
+  return { summary, lab, authored, parts };
 };
