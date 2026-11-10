@@ -24,6 +24,10 @@
       "label": "the funnel"
     },
     {
+      "itemId": "funnel-stand-1",
+      "label": "the funnel in the ring stand, which seating the funnel makes"
+    },
+    {
       "itemId": "filter-paper-1",
       "label": "the filter paper"
     },

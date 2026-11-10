@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "drying",
+  "techniqueId": "drying-practice",
+  "jobs": [
+    {
+      "itemId": "drying-oven-1",
+      "label": "the drying oven"
+    },
+    {
+      "itemId": "funnel-stand-1",
+      "label": "the funnel in the ring stand, holding the paper and the filtrate"
+    },
+    {
+      "itemId": "filter-paper-1",
+      "label": "the filter paper with the washed solid"
+    },
+    {
+      "itemId": "erlenmeyer-flask-250ml-1",
+      "label": "the vessel holding the filtrate"
+    },
+    {
+      "itemId": "analytical-balance-1",
+      "label": "the balance"
+    },
+    {
+      "itemId": "heat-safe-pad-1",
+      "label": "the pad the hot glass cools on"
+    },
+    {
+      "itemId": "lab-sink-1",
+      "label": "the sink the filtrate goes down"
+    },
+    {
+      "itemId": "watch-glass-1",
+      "label": "the watch glass the solid dries on"
+    },
+    {
+      "itemId": "crucible-tongs-1",
+      "label": "the tongs for the hot glass"
+    },
+    {
+      "itemId": "scoopula-1",
+      "label": "the tool that breaks up the solid"
+    }
+  ],
+  "words": [],
+  "materials": [],
+  "capacity": [],
+  "values": {
+    "precipitateMassG": 0.0075,
+    "paperMassG": 0.553
+  },
+  "presets": [
+    {
+      "id": "drying-3d",
+      "composable": true,
+      "choices": {
+        "dropSteps": [
+          "note-paper-mass"
+        ],
+        "dropSlots": [
+          "precipitateMassG"
+        ]
+      }
+    }
+  ],
+  "templates": {
+    "process/nodes/#filtrate-to-sink-node/description": "Pour the filtrate from the {{noun.erlenmeyer-flask-250ml-1}} down the sink.",
+    "process/nodes/#break-up-node/description": "Break the solid into small pieces with the {{item.scoopula-1}}."
+  }
+}

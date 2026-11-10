@@ -241,13 +241,13 @@ const built = partFrom(template, {
   schemaVersion: 1,
   id: "filtration",
   techniqueId: "filtration-practice",
-  // The funnel in the ring stand is not a choice: it is what seating the funnel makes.
   jobs: [
     { itemId: BEAKER, label: "the vessel the settled mixture is poured from" },
     { itemId: ROD, label: "the rod the mixture is poured down" },
     { itemId: BALANCE, label: "the balance the dry paper is weighed on" },
     { itemId: "ring-stand-1", label: "the stand that holds the funnel" },
     { itemId: "funnel-1", label: "the funnel" },
+    { itemId: "funnel-stand-1", label: "the funnel in the ring stand, which seating the funnel makes" },
     { itemId: PAPER, label: "the filter paper" },
     {
       itemId: FLASK,
