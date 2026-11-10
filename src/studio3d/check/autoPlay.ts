@@ -134,7 +134,16 @@ const attempt = (definition: RuntimeDefinition, state: RuntimeState, options: Au
   };
   const answer = answerFor(definition, state, action, node.id, options.answers?.[action.id], trial);
   const input = resolveActionInput(action, answer.text);
-  const needsAnswer = answer.source === "blank" && Boolean(input.field?.required) && input.field?.role === "studentResponse";
+  const needsAnswer = !answer.text.trim() && Boolean(input.field?.required) && input.field?.role === "studentResponse";
+
+  // A record or a calculation is made only from the step card (its button, a key, the instrument's control), and
+  // each waits until the entry is valid (stepRules' `inputReady`): a required entry left empty, or a number out of
+  // range, cannot be sent, so the player does not send it either. The runtime would take some of them, writing the
+  // step's prompt where the student's answer belongs. A value the teacher set up is ready as set. Any other step
+  // can also be done on the bench, which does not wait for the entry, so there the runtime decides.
+  const configuredByTeacher = input.field?.role === "teacherConfiguration" && typeof action.parameters.configuredValue === "number";
+  const cardOnly = interaction.type === "recordNotebook" || interaction.type === "submitCalculation";
+  if (cardOnly && input.field && !configuredByTeacher && !input.valid) return { state, refusal: input.error, needsAnswer, performed: 0 };
 
   if (interaction.type !== "dispenseDrops") {
     const sent = send(definition, state, action, input, mainIntent);

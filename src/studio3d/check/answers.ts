@@ -13,8 +13,10 @@ import { readingVesselId } from "../player/stepRules";
  * - `given`: the caller's answer, which always wins.
  * - `worked-out`: a reading the player took from the state, a setting from the step's declared range, the first
  *   allowed choice, or a calculation's expected answer.
- * - `blank`: nothing to type, or nothing the player can work out. The step is sent with an empty entry, as the
- *   step card sends it, and the runtime decides: a teacher's setting needs no entry, a required one is refused.
+ * - `blank`: nothing to type, or nothing the player can work out. At a record or a calculation a required entry
+ *   left empty is not sent, as the step card does not send it, and the player stops (`needs-answer`); at any
+ *   other step it is sent empty and the runtime decides: a teacher's setting needs no entry, a required one is
+ *   refused.
  */
 export interface Answer {
   text: string;

@@ -379,6 +379,11 @@ describe("Pack 3a 3D lab: Paper Chromatography", () => {
     const { lab } = await labs3d.loadLab3D(chrom, chromDefaults);
     const state = completes(lab, written);
     expect(state.completedNodes).toHaveLength(81);
+    // Without the written answers the player stops at the first one, as a student would: the step card does not
+    // record a required answer left empty, although the runtime would take it and write the prompt in its place.
+    const unwritten = playLab(lab);
+    expect(unwritten.stop).toMatchObject({ kind: "needs-answer", nodeId: "prelab-questions-node", actionId: "prelab-questions" });
+    expect(unwritten.state.notebook.some((entry) => entry.tags.includes("prelab-questions-recorded"))).toBe(false);
     expect(rf(state, "trial-water--water-rf-purple-overlap")).toMatchObject({ passed: true });
     expect(rf(state, "trial-water--water-rf-purple-overlap")?.value).toBeCloseTo(0.7375, 4);
     expect(rf(state, "trial-propanol--propanol-rf-red")?.value).toBeCloseTo(0.6125, 4);
