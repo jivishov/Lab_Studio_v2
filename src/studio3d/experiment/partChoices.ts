@@ -1,0 +1,46 @@
+import type { SoluteState, TechniqueDefinition } from "../../domain/types";
+
+/**
+ * What a teacher chooses for one generic part (stage S04 of the composable 3D plan, 2026-11-10;
+ * `planning/2026-09-23_lab-studio-3d/proposals/C3D_GENERIC_PARTS_DESIGN.md`). S05, S07 and S10 use this shape too;
+ * change it only together with them. `specialise` (`specialise.ts`) turns a part and these choices into a technique.
+ */
+export interface PartChoices {
+  /** The part's own item id -> the kind of equipment (catalogue id) of the teacher's bench item doing that job. */
+  items?: Record<string, string>;
+  /** The part's own item id -> the label of the teacher's bench item, which the part's student text then uses. */
+  labels?: Record<string, string>;
+  /** Wording input id -> the teacher's text. */
+  words?: Record<string, string>;
+  /** Material input id -> what it is: a `ContentsMaterial` or a `ProductMaterial`, as the sheet's input says. */
+  materials?: Record<string, MaterialChoice>;
+  /** Presets only: steps (action ids) that stand in for an earlier part. */
+  dropSteps?: string[];
+  /** Presets only: configuration slots that only fill the practice bench. */
+  dropSlots?: string[];
+}
+
+/** The content kinds a contents material may be. Solids use another transfer path and are not offered yet. */
+export type ContentsMaterialKind = "liquid" | "solution";
+
+/**
+ * What a vessel starts with, without its volume (a volume is a configuration slot). Fields left out keep the
+ * sheet's default.
+ */
+export interface ContentsMaterial {
+  label: string;
+  kind?: ContentsMaterialKind;
+  visualState?: string;
+  solutes?: SoluteState[];
+}
+
+/** What some steps make: a precipitate's name and its substance id, as the precipitate handler takes them. */
+export interface ProductMaterial {
+  substance: string;
+  soluteId: string;
+}
+
+export type MaterialChoice = ContentsMaterial | ProductMaterial;
+
+/** Fetches a part, or a preset of one, specialised to the choices; the experiment build's resolver uses it. */
+export type ResolvePart = (partOrPresetId: string, choices: PartChoices) => Promise<TechniqueDefinition>;

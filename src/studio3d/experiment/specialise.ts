@@ -1,0 +1,635 @@
+import roleRegistryJson from "../../domain/equipmentRoleRegistry.json";
+import { sentenceEquipmentLabel } from "../../domain/equipmentLabels";
+import { interactionZoneById, v1InteractionZones } from "../../domain/interactionZones";
+import { emptyContents } from "../../domain/types";
+import type {
+  ActionDefinition,
+  EquipmentInstance,
+  InteractionZone,
+  TechniqueConfigurationValue,
+  TechniqueDefinition,
+} from "../../domain/types";
+import { equipmentById } from "../../equipment/catalog";
+import { equipment3dEntry } from "../equipment3d/readiness";
+import type { ContentsMaterial, MaterialChoice, PartChoices, ProductMaterial } from "./partChoices";
+import type { PartPreset, PartSheet } from "./partSheet";
+
+/**
+ * Turns a generic part and a teacher's choices into a technique that reads as if it had been written for them
+ * (stage S04 of the composable 3D plan, 2026-11-10; `planning/2026-09-23_lab-studio-3d/proposals/C3D_GENERIC_PARTS_DESIGN.md`).
+ * The build (`scripts/practice3d/`) and the browser run this same code. Equipment is rewritten by item, never by
+ * matching strings; anything it cannot place exactly, it refuses.
+ */
+
+type Obj = Record<string, unknown>;
+const isObj = (value: unknown): value is Obj => typeof value === "object" && value !== null && !Array.isArray(value);
+
+// ---------------------------------------------------------------------------------------------------------------
+// Paths: `actions/#place-beaker/label`. A list entry with an id is `#id`, any other by its position.
+
+const join = (path: string, segment: string): string => (path ? `${path}/${segment}` : segment);
+const segmentOf = (list: unknown[], index: number): string => {
+  const entry = list[index];
+  return isObj(entry) && typeof entry.id === "string" ? `#${entry.id}` : String(index);
+};
+const indexIn = (list: unknown[], segment: string): number =>
+  segment.startsWith("#")
+    ? list.findIndex((entry) => isObj(entry) && entry.id === segment.slice(1))
+    : /^\d+$/.test(segment) && Number(segment) < list.length ? Number(segment) : -1;
+
+/** Each string under `value`, with its path. */
+const eachString = (value: unknown, path: string, visit: (path: string, text: string) => void): void => {
+  if (typeof value === "string") visit(path, value);
+  else if (Array.isArray(value)) value.forEach((entry, index) => eachString(entry, join(path, segmentOf(value, index)), visit));
+  else if (isObj(value)) for (const [key, entry] of Object.entries(value)) eachString(entry, join(path, key), visit);
+};
+
+/** Where a path ends: its container and key, or nothing when the path is not there. */
+const locate = (root: unknown, path: string): { parent: Obj | unknown[]; key: string | number } | undefined => {
+  const segments = path.split("/");
+  let current: unknown = root;
+  for (const segment of segments.slice(0, -1)) {
+    if (Array.isArray(current)) {
+      const index = indexIn(current, segment);
+      current = index < 0 ? undefined : current[index];
+    } else {
+      current = isObj(current) ? current[segment] : undefined;
+    }
+    if (current === undefined) return undefined;
+  }
+  const last = segments.at(-1)!;
+  if (Array.isArray(current)) {
+    const index = indexIn(current, last);
+    return index < 0 ? undefined : { parent: current, key: index };
+  }
+  return isObj(current) && Object.hasOwn(current, last) ? { parent: current, key: last } : undefined;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Placeholders: {{word.x}}, {{item.x}}, {{noun.x}}, {{material.x}}. `{{config.x}}` is the experiment's and is left alone.
+
+const PLACEHOLDER = /\{\{(word|item|noun|material)\.([A-Za-z0-9_-]+)\}\}/g;
+const hasPlaceholder = (text: string): boolean => /\{\{(?:word|item|noun|material)\.[A-Za-z0-9_-]+\}\}/.test(text);
+
+/** Every string in a technique that holds a placeholder, by its path: a sheet's `templates`. */
+export const templatesOf = (technique: TechniqueDefinition): Record<string, string> => {
+  const templates: Record<string, string> = {};
+  eachString(technique, "", (path, text) => {
+    if (hasPlaceholder(text)) templates[path] = text;
+  });
+  return templates;
+};
+
+/** The plain noun for a kind of equipment, the last word of its catalogue name: "beaker", "flask", "cylinder". */
+export const kindNoun = (definitionId: string): string => {
+  const label = equipmentById.get(definitionId)?.label;
+  if (!label) throw new Error(`There is no catalogue entry for "${definitionId}".`);
+  return label.replace(/\s*\(.*\)\s*$/, "").trim().split(/\s+/).at(-1)!.toLowerCase();
+};
+
+const benchOf = (technique: TechniqueDefinition): EquipmentInstance[] => technique.initialState?.equipment ?? [];
+
+const benchItem = (technique: TechniqueDefinition, itemId: string, where: string): EquipmentInstance => {
+  const item = benchOf(technique).find((candidate) => candidate.id === itemId);
+  if (!item) throw new Error(`${where}: "${technique.id}" has no bench item "${itemId}".`);
+  return item;
+};
+
+const isProduct = (value: MaterialChoice): value is ProductMaterial => "substance" in value;
+
+/** A material input's value: the sheet's default with the teacher's choice over it. */
+const materialValue = (sheet: PartSheet, choices: PartChoices, id: string): MaterialChoice => {
+  const input = sheet.materials.find((candidate) => candidate.id === id);
+  if (!input) throw new Error(`${sheet.id}: there is no material input "${id}".`);
+  const chosen = choices.materials?.[id];
+  if (input.type === "product") return (chosen as ProductMaterial | undefined) ?? input.defaultValue;
+  return { ...input.defaultValue, ...((chosen as ContentsMaterial | undefined) ?? {}) };
+};
+
+/** Fills the sheet's templates into `technique`: bench labels first, because `{{item.x}}` reads them. */
+const applyTemplates = (technique: TechniqueDefinition, sheet: PartSheet, choices: PartChoices): void => {
+  const LABEL = /^initialState\/equipment\/#([^/]+)\/label$/;
+  const fill = (template: string, path: string) =>
+    template.replace(PLACEHOLDER, (_, type: string, id: string) => {
+      if (type === "word") {
+        const word = sheet.words.find((candidate) => candidate.id === id);
+        if (!word) throw new Error(`${sheet.id}: "${path}" uses the wording input "${id}", which the sheet does not declare.`);
+        return choices.words?.[id] ?? word.defaultValue;
+      }
+      if (type === "item") return sentenceEquipmentLabel(benchItem(technique, id, path).label);
+      if (type === "noun") return kindNoun(benchItem(technique, id, path).definitionId);
+      const material = materialValue(sheet, choices, id);
+      return isProduct(material) ? material.substance : material.label;
+    });
+  const entries = Object.entries(sheet.templates);
+  for (const [path, template] of [...entries.filter(([path]) => LABEL.test(path)), ...entries.filter(([path]) => !LABEL.test(path))]) {
+    const label = LABEL.exec(path);
+    if (label && choices.labels?.[label[1]] !== undefined) continue;
+    const at = locate(technique, path);
+    if (!at) throw new Error(`${sheet.id}: the template at "${path}" has no place in "${technique.id}".`);
+    (at.parent as Record<string | number, unknown>)[at.key] = fill(template, path);
+  }
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Equipment: which items an action means, and what each kind of equipment can do.
+
+const INSTANCE_KEY = /^(.+)InstanceIds?$/;
+const DEFINITION_KEY = /^(.+)DefinitionIds?$/;
+const ZONE_KEY = /(?:^s|S)napZoneId$/;
+
+const parametersOf = (action: ActionDefinition): Obj => (action.parameters ?? {}) as Obj;
+const roleBindingsOf = (action: ActionDefinition): Record<string, string> =>
+  ((action as unknown as Obj).equipmentRoleBindings ?? {}) as Record<string, string>;
+const interactionOf = (action: ActionDefinition): Obj | undefined => {
+  const interaction = (action as unknown as Obj).interaction;
+  return isObj(interaction) ? interaction : undefined;
+};
+
+/** By parameter prefix (`source`, `attachmentParent`), the bench items an action's `<prefix>InstanceId(s)` name. */
+const namedItems = (action: ActionDefinition, onBench: Set<string>): Map<string, string[]> => {
+  const named = new Map<string, string[]>();
+  for (const [key, value] of Object.entries(parametersOf(action))) {
+    const match = INSTANCE_KEY.exec(key);
+    if (!match) continue;
+    const ids = (Array.isArray(value) ? value : [value]).filter((id): id is string => typeof id === "string" && onBench.has(id));
+    if (ids.length) named.set(match[1], ids);
+  }
+  return named;
+};
+
+/** Each role's bench items (`sourceInstanceIds`). */
+const roleItemsOf = (part: TechniqueDefinition): Map<string, string[]> =>
+  new Map((part.composition?.equipmentRoles ?? []).map((role) => [role.roleId, role.sourceInstanceIds ?? []]));
+
+/**
+ * The items an action involves: those its parameters name, and for each role binding the role's items of that
+ * kind (the ones the action names, where it names any).
+ */
+const actionScope = (action: ActionDefinition, kindOf: Map<string, string>, roleItems: Map<string, string[]>): string[] => {
+  const named = new Set([...namedItems(action, new Set(kindOf.keys())).values()].flat());
+  const scope = new Set(named);
+  for (const [roleId, kind] of Object.entries(roleBindingsOf(action))) {
+    const ofKind = (roleItems.get(roleId) ?? []).filter((id) => kindOf.get(id) === kind);
+    const inAction = ofKind.filter((id) => named.has(id));
+    for (const id of inAction.length ? inAction : ofKind) scope.add(id);
+  }
+  return [...scope];
+};
+
+interface RegistryRole {
+  id: string;
+  allowedEquipmentIds: string[];
+  prohibitedEquipmentIds?: string[];
+  constraints?: Record<string, unknown>;
+}
+const registryRoles = new Map(((roleRegistryJson as unknown as { roles: RegistryRole[] }).roles).map((role) => [role.id, role]));
+
+/** The attachment point on `ownerKind` that takes `childKind` in the same way as `zone`, with a model anchor for it. */
+const matchingZone = (zone: InteractionZone, ownerKind: string, childKind: string | undefined): InteractionZone | undefined =>
+  v1InteractionZones.find((candidate) => candidate.ownerDefinitionId === ownerKind
+    && candidate.relationType === zone.relationType
+    && (childKind === undefined || candidate.accepts.includes(childKind))
+    && Boolean(equipment3dEntry(ownerKind)?.anchors?.[candidate.id]));
+
+/** What an item does in the part's steps, and so what any kind doing its job must offer. */
+interface Needs {
+  pour: boolean;
+  fill: boolean;
+  scale: boolean;
+  /** Attachment points the item holds something in, with the kinds it holds there. */
+  holds: Array<{ zone: InteractionZone; childKinds: string[] }>;
+  /** Attachment points the item is held in, with the holder's kind. */
+  heldBy: Array<{ zone: InteractionZone; ownerKind: string }>;
+  /** Uses this design does not understand yet; an item with any keeps its own kind. */
+  unknown: string[];
+}
+
+const needsOf = (part: TechniqueDefinition, itemId: string): Needs => {
+  const kindOf = new Map(benchOf(part).map((item) => [item.id, item.definitionId]));
+  const roleItems = roleItemsOf(part);
+  const needs: Needs = { pour: false, fill: false, scale: false, holds: [], heldBy: [], unknown: [] };
+  const item = benchOf(part).find((candidate) => candidate.id === itemId);
+  if (item && item.contents?.kind !== "empty") needs.fill = true;
+  for (const action of part.actions) {
+    const type = interactionOf(action)?.type;
+    for (const [prefix, ids] of namedItems(action, new Set(kindOf.keys()))) {
+      if (!ids.includes(itemId)) continue;
+      if (prefix === "source") {
+        // Poured or squirted from needs a lip; drawn from (a pipette, a drop) needs only to hold liquid.
+        if (type === "pourInto" || type === "rinseTarget") needs.pour = true;
+        else needs.fill = true;
+      } else if (prefix === "target") {
+        // What is rinsed is not filled; what a placed item stands in is an attachment point (below).
+        if (type !== "rinseTarget" && action.verb !== "place") needs.fill = true;
+      } else if (prefix === "vessel" || prefix === "washingsReceiver") {
+        needs.fill = true;
+      } else if (!["equipment", "attachmentParent", "attachmentChild"].includes(prefix)) {
+        needs.unknown.push(`${action.id}: ${prefix}`);
+      }
+    }
+    const scope = actionScope(action, kindOf, roleItems);
+    for (const [key, value] of Object.entries(parametersOf(action))) {
+      const zone = ZONE_KEY.test(key) && typeof value === "string" ? interactionZoneById.get(value) : undefined;
+      if (!zone) continue;
+      const owners = scope.filter((id) => kindOf.get(id) === zone.ownerDefinitionId);
+      const children = scope.filter((id) => !owners.includes(id) && zone.accepts.includes(kindOf.get(id) ?? ""));
+      if (owners.includes(itemId)) needs.holds.push({ zone, childKinds: children.map((id) => kindOf.get(id)!) });
+      if (children.includes(itemId)) needs.heldBy.push({ zone, ownerKind: zone.ownerDefinitionId });
+    }
+  }
+  return needs;
+};
+
+const offers = (kind: string, needs: Needs): boolean => {
+  const entry = equipment3dEntry(kind);
+  if (!entry) return false;
+  if (needs.pour && !entry.pour) return false;
+  if (needs.fill && !entry.fill) return false;
+  if (needs.scale && !entry.graduations && !entry.calibration) return false;
+  if (needs.holds.some(({ zone, childKinds }) => !(childKinds.length ? childKinds : [undefined]).every((child) => matchingZone(zone, kind, child)))) return false;
+  return needs.heldBy.every(({ zone, ownerKind }) => matchingZone(zone, ownerKind, kind));
+};
+
+/**
+ * The kinds of equipment that can do one item's job in the part, worked out from the registries: allowed by every
+ * role the item plays and prohibited by none; with a 3D model; whose model offers what the item does in the steps
+ * (a lip to pour from, a fill, a scale where a role reads a volume); and with the attachment points the steps use.
+ * An item with no role, or used in a way not understood yet, keeps its own kind only. Sorted by id.
+ */
+export const allowedKinds = (part: TechniqueDefinition, itemId: string): string[] => {
+  const item = benchItem(part, itemId, "allowedKinds");
+  const roles = (part.composition?.equipmentRoles ?? []).filter((role) => role.sourceInstanceIds?.includes(itemId));
+  const needs = needsOf(part, itemId);
+  if (!roles.length || needs.unknown.length) return [item.definitionId];
+  let candidates: string[] | undefined;
+  const prohibited = new Set<string>();
+  for (const role of roles) {
+    const entry = registryRoles.get(role.roleId);
+    if (!entry) return [item.definitionId];
+    candidates = candidates ? candidates.filter((kind) => entry.allowedEquipmentIds.includes(kind)) : [...entry.allowedEquipmentIds];
+    for (const kind of entry.prohibitedEquipmentIds ?? []) prohibited.add(kind);
+    if (entry.constraints?.readsQuantity === "volume") needs.scale = true;
+  }
+  return (candidates ?? []).filter((kind) => !prohibited.has(kind) && offers(kind, needs)).sort();
+};
+
+/** Rewrites, by item, every kind the part names for an item whose kind changes. Throws where it cannot tell. */
+const rewriteKinds = (technique: TechniqueDefinition, part: TechniqueDefinition, change: Record<string, string>): void => {
+  const kindOf = new Map(benchOf(part).map((item) => [item.id, item.definitionId]));
+  const newKind = (id: string) => change[id] ?? kindOf.get(id)!;
+  const roleItems = roleItemsOf(part);
+  const changedKinds = new Set(Object.keys(change).map((id) => kindOf.get(id)!));
+  const handled = new Set<string>();
+  const one = (kinds: string[], what: string): string | undefined => {
+    const unique = [...new Set(kinds)];
+    if (unique.length > 1) throw new Error(`${part.id}: ${what} would become ${unique.join(" and ")}; say which is meant.`);
+    return unique[0];
+  };
+  /** A kind named with no item beside it: the action's items of that kind, or the bench's. */
+  const traced = (kind: string, scope: string[], what: string): string => {
+    const inScope = scope.filter((id) => kindOf.get(id) === kind);
+    const candidates = inScope.length ? inScope : [...kindOf.keys()].filter((id) => kindOf.get(id) === kind);
+    return one(candidates.map(newKind), `${what} ("${kind}", meaning ${candidates.join(" or ")})`) ?? kind;
+  };
+  /** Rewrites `<prefix>DefinitionId(s)` keys of `holder` by the items the action's parameters name with the same prefix. */
+  const rewriteDefinitions = (holder: Obj, path: string, named: Map<string, string[]>, scope: string[]) => {
+    for (const [key, value] of Object.entries(holder)) {
+      const match = DEFINITION_KEY.exec(key);
+      if (!match) continue;
+      const pair = named.get(match[1]) ?? [];
+      const at = (kind: unknown, index: number, of: number): unknown => {
+        if (typeof kind !== "string") return kind;
+        const id = pair.length === of ? pair[index] : undefined;
+        return id && kindOf.get(id) === kind ? newKind(id) : traced(kind, scope, `${path}/${key}`);
+      };
+      if (typeof value === "string") {
+        holder[key] = at(value, 0, 1);
+        handled.add(join(path, key));
+      } else if (Array.isArray(value)) {
+        holder[key] = value.map((kind, index) => at(kind, index, value.length));
+        value.forEach((_, index) => handled.add(join(join(path, key), String(index))));
+      }
+    }
+  };
+
+  for (const item of benchOf(technique)) {
+    item.definitionId = newKind(item.id);
+    handled.add(`initialState/equipment/#${item.id}/definitionId`);
+  }
+  const kindsFor = (kind: string, items: string[]) => {
+    const ofKind = items.filter((id) => kindOf.get(id) === kind);
+    return ofKind.length ? ofKind.map(newKind) : [kind];
+  };
+  technique.requiredEquipment = [...new Set(part.requiredEquipment.flatMap((kind) => kindsFor(kind, [...kindOf.keys()])))];
+  part.requiredEquipment.forEach((_, index) => handled.add(`requiredEquipment/${index}`));
+  (technique.composition?.equipmentRoles ?? []).forEach((role, roleIndex) => {
+    const original = part.composition!.equipmentRoles[roleIndex];
+    if (!original.allowedDefinitionIds) return;
+    role.allowedDefinitionIds = [...new Set(original.allowedDefinitionIds.flatMap((kind) => kindsFor(kind, original.sourceInstanceIds ?? [])))];
+    original.allowedDefinitionIds.forEach((_, index) => handled.add(`composition/equipmentRoles/${roleIndex}/allowedDefinitionIds/${index}`));
+  });
+
+  technique.actions.forEach((action, actionIndex) => {
+    const source = part.actions[actionIndex];
+    const base = `actions/#${source.id}`;
+    const named = namedItems(source, new Set(kindOf.keys()));
+    const scope = actionScope(source, kindOf, roleItems);
+    const parameters = parametersOf(action);
+    rewriteDefinitions(parameters, `${base}/parameters`, named, scope);
+    const interaction = interactionOf(action);
+    if (interaction) rewriteDefinitions(interaction, `${base}/interaction`, named, scope);
+
+    for (const [key, value] of Object.entries(parameters)) {
+      const zone = ZONE_KEY.test(key) && typeof value === "string" ? interactionZoneById.get(value) : undefined;
+      if (!zone) continue;
+      handled.add(`${base}/parameters/${key}`);
+      const owners = scope.filter((id) => kindOf.get(id) === zone.ownerDefinitionId);
+      const children = scope.filter((id) => !owners.includes(id) && zone.accepts.includes(kindOf.get(id) ?? ""));
+      if (![...owners, ...children].some((id) => change[id] !== undefined)) continue;
+      const ownerKind = one(owners.map(newKind), `the holder at ${base}/parameters/${key}`) ?? zone.ownerDefinitionId;
+      const childKind = one(children.map(newKind), `what is held at ${base}/parameters/${key}`);
+      const next = matchingZone(zone, ownerKind, childKind);
+      if (!next) throw new Error(`${part.id}: a ${ownerKind} has no attachment point that takes ${childKind ?? "it"} as "${zone.id}" does (${base}).`);
+      parameters[key] = next.id;
+    }
+
+    const bindings = roleBindingsOf(action);
+    for (const [roleId, kind] of Object.entries(bindings)) {
+      const ofKind = (roleItems.get(roleId) ?? []).filter((id) => kindOf.get(id) === kind);
+      const inAction = ofKind.filter((id) => scope.includes(id) && [...named.values()].flat().includes(id));
+      const chosen = inAction.length ? inAction : ofKind;
+      bindings[roleId] = chosen.length ? one(chosen.map(newKind), `${base} role "${roleId}"`)! : traced(kind, scope, `${base} role "${roleId}"`);
+      handled.add(`${base}/equipmentRoleBindings/${roleId}`);
+    }
+  });
+
+  // Anything else that names a changed kind is a place this design does not know how to rewrite.
+  eachString(part, "", (path, text) => {
+    if (changedKinds.has(text) && !handled.has(path)) throw new Error(`${part.id}: "${text}" at ${path} names equipment this design cannot rewrite by item.`);
+  });
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Dropping the steps and slots a preset leaves out (what `twinOf` did, 2026-10-10).
+
+const CONFIG_REFERENCE = /\{\{config\.([A-Za-z0-9]+)\}\}/g;
+
+/** Every `{{config.*}}` reference in a value, with the JSON path it is at. */
+const configReferences = (value: unknown, path = ""): Array<{ slotId: string; path: string }> => {
+  if (typeof value === "string") return [...value.matchAll(CONFIG_REFERENCE)].map((match) => ({ slotId: match[1], path }));
+  if (Array.isArray(value)) return value.flatMap((entry, index) => configReferences(entry, `${path}[${index}]`));
+  if (isObj(value)) return Object.entries(value).flatMap(([key, entry]) => configReferences(entry, `${path}.${key}`));
+  return [];
+};
+
+/**
+ * Leaves out the steps that stand in for a part played before (action ids) and the slots that only fill the
+ * practice bench, re-chains the steps, and empties bench contents that name a dropped slot. Throws when a dropped
+ * slot is used anywhere else, a reference is undeclared, or a kept slot is unused.
+ */
+const dropFrom = (technique: TechniqueDefinition, name: string, dropSteps: string[], dropSlots: string[]): void => {
+  const composition = technique.composition!;
+  const dropped = new Set(dropSteps);
+  for (const actionId of dropped) {
+    if (!technique.actions.some((entry) => entry.id === actionId)) throw new Error(`${name}: no step "${actionId}" to drop.`);
+  }
+  if (technique.successCriteria.some((criterion) => dropped.has((criterion as { actionId?: string }).actionId ?? ""))) {
+    throw new Error(`${name}: a dropped step is the success step.`);
+  }
+  technique.actions = technique.actions.filter((entry) => !dropped.has(entry.id));
+  const nodes = technique.process.nodes.filter((entry) => !dropped.has(entry.actionId ?? ""));
+  technique.process.nodes = nodes;
+  technique.process.startNodeId = nodes[0].id;
+  technique.process.edges = nodes.slice(1).map((next, i) => ({ from: nodes[i].id, to: next.id, label: "Next", condition: { type: "validationPassed" } }));
+  composition.ports = composition.ports.map((port) => ({ ...port, nodeId: port.kind === "entry" ? nodes[0].id : nodes.at(-1)!.id }));
+  composition.evidenceOutputs = composition.evidenceOutputs.filter((output) => !dropped.has(output.actionId ?? ""));
+  const outputIds = new Set(composition.evidenceOutputs.map((output) => output.id));
+  composition.completion.requiredEvidenceOutputIds = composition.completion.requiredEvidenceOutputIds.filter((outputId) => outputIds.has(outputId));
+  const legacy = (composition as unknown as { legacyActionEffects?: Array<{ actionId: string }> });
+  if (legacy.legacyActionEffects) legacy.legacyActionEffects = legacy.legacyActionEffects.filter((entry) => !dropped.has(entry.actionId));
+
+  const droppedSlots = new Set(dropSlots);
+  for (const slotId of droppedSlots) {
+    if (!composition.configurationSlots.some((slot) => slot.id === slotId)) throw new Error(`${name}: no slot "${slotId}" to drop.`);
+  }
+  composition.configurationSlots = composition.configurationSlots.filter((slot) => !droppedSlots.has(slot.id));
+  technique.initialState.equipment = technique.initialState.equipment.map((entry) =>
+    (configReferences(entry.contents).some((reference) => droppedSlots.has(reference.slotId)) ? { ...entry, contents: emptyContents() } : entry));
+  const declared = new Set(composition.configurationSlots.map((slot) => slot.id));
+  const references = configReferences(technique);
+  for (const reference of references) {
+    if (droppedSlots.has(reference.slotId)) throw new Error(`${name}: dropped slot "${reference.slotId}" is still used at ${reference.path}.`);
+    if (!declared.has(reference.slotId)) throw new Error(`${name}: "{{config.${reference.slotId}}}" at ${reference.path} has no slot.`);
+  }
+  for (const slot of composition.configurationSlots) {
+    if (!references.some((reference) => reference.slotId === slot.id)) throw new Error(`${name}: slot "${slot.id}" is kept but nothing uses it.`);
+  }
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Choices, ids and the public functions.
+
+const sortKeys = (value: unknown): unknown =>
+  Array.isArray(value) ? value.map(sortKeys)
+    : isObj(value) ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, sortKeys(value[key])])) : value;
+const canonical = (value: unknown): string => JSON.stringify(sortKeys(value));
+
+/** Eight hex digits from a fixed hash (FNV-1a) of the choices, the same in the build and in the browser. */
+const choicesHash = (choices: PartChoices): string => {
+  let hash = 0x811c9dc5;
+  for (const char of canonical(choices)) {
+    hash ^= char.charCodeAt(0);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash.toString(16).padStart(8, "0");
+};
+
+/** A sheet for a part that has none yet: nothing may vary, and presets may only drop steps and slots. */
+const bareSheet = (part: TechniqueDefinition): PartSheet => ({
+  schemaVersion: 1, id: part.id, techniqueId: part.id, jobs: [], words: [], materials: [], capacity: [], values: {}, presets: [], templates: {},
+});
+
+/** The choices without those that change nothing, keys sorted, so equal choices give equal ids. Throws on an unknown name. */
+const normalise = (part: TechniqueDefinition, sheet: PartSheet, choices: PartChoices): PartChoices => {
+  const where = `${sheet.id}`;
+  const keep = <T>(entries: Record<string, T> | undefined, changes: (id: string, value: T) => boolean) =>
+    Object.fromEntries(Object.entries(entries ?? {}).filter(([id, value]) => changes(id, value)).sort(([a], [b]) => a.localeCompare(b)));
+  const items = keep(choices.items, (id, kind) => benchItem(part, id, where).definitionId !== kind);
+  const labels = keep(choices.labels, (id, label) => benchItem(part, id, where).label !== label);
+  const words = keep(choices.words, (id, text) => {
+    const word = sheet.words.find((candidate) => candidate.id === id);
+    if (!word) throw new Error(`${where}: there is no wording input "${id}".`);
+    return word.defaultValue !== text;
+  });
+  const materials = keep(choices.materials, (id, value) => {
+    const input = sheet.materials.find((candidate) => candidate.id === id);
+    if (!input) throw new Error(`${where}: there is no material input "${id}".`);
+    const merged = input.type === "product" ? value : { ...input.defaultValue, ...value };
+    return canonical(merged) !== canonical(input.defaultValue);
+  });
+  const list = (values: string[] | undefined) => [...new Set(values ?? [])].sort();
+  const dropSteps = list(choices.dropSteps);
+  const dropSlots = list(choices.dropSlots);
+  return {
+    ...(Object.keys(items).length ? { items } : {}),
+    ...(Object.keys(labels).length ? { labels } : {}),
+    ...(Object.keys(words).length ? { words } : {}),
+    ...(Object.keys(materials).length ? { materials } : {}),
+    ...(dropSteps.length ? { dropSteps } : {}),
+    ...(dropSlots.length ? { dropSlots } : {}),
+  };
+};
+
+const checkMaterial = (sheet: PartSheet, id: string, value: MaterialChoice): void => {
+  const input = sheet.materials.find((candidate) => candidate.id === id)!;
+  if (input.type === "product") {
+    const product = value as Partial<ProductMaterial>;
+    if (typeof product.substance !== "string" || !product.substance.trim() || typeof product.soluteId !== "string" || !product.soluteId.trim()) {
+      throw new Error(`${sheet.id}: the material "${id}" needs a substance and a substance id.`);
+    }
+    return;
+  }
+  const contents = value as Partial<ContentsMaterial>;
+  if (contents.label !== undefined && (typeof contents.label !== "string" || !contents.label.trim())) throw new Error(`${sheet.id}: the material "${id}" needs a name.`);
+  if (contents.kind !== undefined && !input.accepts.includes(contents.kind)) {
+    throw new Error(`${sheet.id}: the material "${id}" can be ${input.accepts.join(" or ")}, not ${contents.kind}.`);
+  }
+};
+
+/** The part's default technique with normalised choices applied. The id is the part's; callers name the result. */
+const apply = (part: TechniqueDefinition, sheet: PartSheet, choices: PartChoices): TechniqueDefinition => {
+  if (sheet.techniqueId !== part.id) throw new Error(`The sheet "${sheet.id}" describes "${sheet.techniqueId}", not "${part.id}".`);
+  for (const [itemId, kind] of Object.entries(choices.items ?? {})) {
+    if (!sheet.jobs.some((job) => job.itemId === itemId)) throw new Error(`${sheet.id}: "${itemId}" is not one of the part's jobs, so its kind cannot change.`);
+    const allowed = allowedKinds(part, itemId);
+    if (!allowed.includes(kind)) throw new Error(`${sheet.id}: a ${kind} cannot do the job of "${itemId}" here; it can be ${allowed.join(", ")}.`);
+  }
+  for (const [id, value] of Object.entries(choices.materials ?? {})) checkMaterial(sheet, id, value);
+
+  const technique = structuredClone(part);
+  if (choices.items) rewriteKinds(technique, part, choices.items);
+  for (const [itemId, label] of Object.entries(choices.labels ?? {})) benchItem(technique, itemId, sheet.id).label = label;
+  applyTemplates(technique, sheet, choices);
+  for (const input of sheet.materials) {
+    const value = materialValue(sheet, choices, input.id);
+    if (input.type === "contents" && !isProduct(value)) {
+      for (const itemId of input.items) {
+        const contents = benchItem(technique, itemId, sheet.id).contents as unknown as Obj;
+        contents.label = value.label;
+        if (value.kind !== undefined) contents.kind = value.kind;
+        if (value.visualState !== undefined) contents.visualState = value.visualState;
+        if (value.solutes !== undefined) contents.solutes = structuredClone(value.solutes);
+      }
+    } else if (input.type === "product" && isProduct(value) && choices.materials?.[input.id] !== undefined) {
+      for (const actionId of input.actions) {
+        const action = technique.actions.find((candidate) => candidate.id === actionId);
+        if (!action) throw new Error(`${sheet.id}: the material "${input.id}" names a step "${actionId}" the part does not have.`);
+        Object.assign(parametersOf(action), { precipitateSubstance: value.substance, precipitateSoluteId: value.soluteId });
+      }
+    }
+  }
+  dropFrom(technique, sheet.id, choices.dropSteps ?? [], choices.dropSlots ?? []);
+  eachString(technique, "", (path, text) => {
+    if (hasPlaceholder(text)) throw new Error(`${sheet.id}: "${text}" at ${path} still holds a placeholder.`);
+  });
+  return technique;
+};
+
+/**
+ * The part specialised to the choices (stage S04). `part` is the part's default technique, the one the sheet
+ * describes. With no choices that change anything the result is the part itself, with its own id; otherwise its
+ * id is the part's plus `_` and a hash of the choices.
+ */
+export const specialise = (part: TechniqueDefinition, sheet: PartSheet | undefined, choices: PartChoices = {}): TechniqueDefinition => {
+  const own = sheet ?? bareSheet(part);
+  const normal = normalise(part, own, choices);
+  const technique = apply(part, own, normal);
+  technique.id = Object.keys(normal).length ? `${part.id}_${choicesHash(normal)}` : part.id;
+  return technique;
+};
+
+/**
+ * A preset of the part, with any further choices over the preset's own. With none, it keeps the preset's id
+ * (`transfer-3d`); otherwise the preset's id plus `_` and a hash. A composable preset is a twin experiments compose.
+ */
+export const presetOf = (part: TechniqueDefinition, sheet: PartSheet | undefined, preset: PartPreset, extra: PartChoices = {}): TechniqueDefinition => {
+  const own = sheet ?? bareSheet(part);
+  const merged: PartChoices = {
+    items: { ...preset.choices.items, ...extra.items },
+    labels: { ...preset.choices.labels, ...extra.labels },
+    words: { ...preset.choices.words, ...extra.words },
+    materials: { ...preset.choices.materials, ...extra.materials },
+    dropSteps: [...(preset.choices.dropSteps ?? []), ...(extra.dropSteps ?? [])],
+    dropSlots: [...(preset.choices.dropSlots ?? []), ...(extra.dropSlots ?? [])],
+  };
+  const normal = normalise(part, own, merged);
+  const technique = apply(part, own, normal);
+  technique.id = canonical(normal) === canonical(normalise(part, own, preset.choices)) ? preset.id : `${preset.id}_${choicesHash(normal)}`;
+  if (preset.composable) {
+    technique.metadata.tags = technique.metadata.tags.map((tag) => (tag === "practice-3d" ? "twin-3d" : tag));
+    technique.composition!.catalogDisposition = "composable";
+  }
+  return technique;
+};
+
+/** A preset the sheet names, with any further choices. */
+export const applyPreset = (part: TechniqueDefinition, sheet: PartSheet, presetId: string, extra: PartChoices = {}): TechniqueDefinition => {
+  const preset = sheet.presets.find((candidate) => candidate.id === presetId);
+  if (!preset) throw new Error(`${sheet.id}: there is no preset "${presetId}".`);
+  return presetOf(part, sheet, preset, extra);
+};
+
+/**
+ * What a part module hands the build: its technique written with placeholders and its sheet without templates.
+ * Returns the default technique (every placeholder filled with the sheet's defaults) and the full sheet.
+ */
+export const partFrom = (template: TechniqueDefinition, sheet: Omit<PartSheet, "templates">): { part: TechniqueDefinition; sheet: PartSheet } => {
+  const full: PartSheet = { ...sheet, templates: templatesOf(template) };
+  for (const job of full.jobs) benchItem(template, job.itemId, full.id);
+  for (const preset of full.presets) {
+    if (preset.id === template.id) throw new Error(`${full.id}: the preset "${preset.id}" has the part's own id.`);
+  }
+  return { part: apply(template, full, {}), sheet: full };
+};
+
+/**
+ * Settings that would not fit: what each item starts holding, and the sheet's `capacity` entries, against the
+ * catalogue capacity of the item's kind. `values` are over the sheet's `values` and the slots' defaults; a slot
+ * with no value is not checked.
+ */
+export const capacityProblems = (technique: TechniqueDefinition, sheet: PartSheet | undefined, values: Record<string, TechniqueConfigurationValue> = {}): string[] => {
+  const slots = new Map((technique.composition?.configurationSlots ?? []).map((slot) => [slot.id, slot]));
+  const valueOf = (slotId: string): number | undefined => {
+    if (!slots.has(slotId)) return undefined;
+    const value = values[slotId] ?? sheet?.values[slotId] ?? slots.get(slotId)!.defaultValue;
+    const number = typeof value === "number" ? value : typeof value === "string" && value.trim() ? Number(value) : Number.NaN;
+    return Number.isFinite(number) ? number : undefined;
+  };
+  const amount = (raw: unknown): number | undefined => {
+    if (typeof raw === "number") return raw;
+    const match = typeof raw === "string" ? /^\{\{config\.([A-Za-z0-9]+)\}\}$/.exec(raw) : null;
+    return match ? valueOf(match[1]) : undefined;
+  };
+  const holds = (item: EquipmentInstance): number | undefined => {
+    const capacity = equipmentById.get(item.definitionId)?.capacity;
+    return capacity && capacity.unit === "mL" && capacity.amount > 0 ? capacity.amount : undefined;
+  };
+  const problems: string[] = [];
+  for (const item of benchOf(technique)) {
+    const limit = holds(item);
+    const volume = amount((item.contents as unknown as Obj | undefined)?.volumeMl);
+    if (limit !== undefined && volume !== undefined && volume > limit) {
+      problems.push(`The ${sentenceEquipmentLabel(item.label)} holds ${limit} mL, but it starts with ${volume} mL.`);
+    }
+  }
+  for (const entry of sheet?.capacity ?? []) {
+    const item = benchOf(technique).find((candidate) => candidate.id === entry.itemId);
+    const limit = item ? holds(item) : undefined;
+    const parts = entry.slots.filter((slotId) => slots.has(slotId)).map(valueOf);
+    if (!item || limit === undefined || !parts.length || parts.some((part) => part === undefined)) continue;
+    const total = (parts as number[]).reduce((sum, part) => sum + part, 0);
+    if (total > limit) problems.push(`The ${sentenceEquipmentLabel(item.label)} holds ${limit} mL, but ${entry.slots.join(" and ")} put ${total} mL in it.`);
+  }
+  return problems;
+};
