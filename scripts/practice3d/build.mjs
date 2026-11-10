@@ -4,15 +4,16 @@
  *
  *   node scripts/practice3d/build.mjs [--check]
  *
- * Output: `public/techniques-3d/<id>.json` and `public/techniques-3d/index.json`, LF line endings, and each generic
- * part's sheet, `public/techniques-3d/sheets/<part>.json` (stage S04, `proposals/C3D_GENERIC_PARTS_DESIGN.md`).
+ * Output: `public/techniques-3d/<id>.json` and `public/techniques-3d/index.json`, LF line endings, and the parts
+ * library, `public/techniques-3d/catalogue.json`: every generic part's sheet, what each job may be, its presets, and
+ * the parts not yet generic with their shipped files (stages S04 and S05, `proposals/C3D_GENERIC_PARTS_DESIGN.md`).
  * `--check` writes nothing and fails when a file differs from what the modules describe.
  * The lab-bound originals in `public/techniques/` and the 2D catalogue are not written.
  *
  * D8 (decided 2026-10-10; `proposals/D8_EXPERIMENT_ASSEMBLY.md`, "E0 design") adds, from the same modules:
- * - each composed practice version's twin, `public/techniques-3d/<original>-3d.json`, listed in
- *   `public/techniques-3d/twins.json` (never in the practice list, so the switcher never offers one), and the
- *   twins with no practice version (`TWINS`);
+ * - each composed practice version's twin, `public/techniques-3d/<original>-3d.json`, a preset in the catalogue
+ *   (never in the practice list, so the switcher never offers one), and the twins with no practice version
+ *   (`TWINS`);
  * - the 3D labs, `public/labs-3d/<labId>.json` (composition sources) and `public/labs-3d/index.json`
  *   (their parts and setup fields), from `labs/*.mjs`. A Pack 1 original a lab composes as it is
  *   (`original(id)`) is read from `public/techniques/`; the 2D labs are not read.
@@ -20,20 +21,24 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { catalogueVersion, cataloguePart, fixedCataloguePart } from "../../src/studio3d/experiment/catalogue.ts";
 import { composeLab } from "./composeLab.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-/** The practice list, in the order the 3D switcher shows Packs 2 and 3. `basedOn` names the lab-bound original. */
+/**
+ * The practice list, in the order the 3D switcher shows Packs 2 and 3. `basedOn` names the lab-bound original. A
+ * part not yet generic (no sheet) gives its catalogue id, family and description here.
+ */
 const PRACTICE = [
   { module: "./parts/transfer.mjs", basedOn: "transfer", pack: 2 },
   { module: "./parts/precipitation.mjs", basedOn: "hard-water-precipitation", pack: 2 },
   { module: "./parts/filtration.mjs", basedOn: "filtration", pack: 2 },
   { module: "./parts/drying.mjs", basedOn: "drying", pack: 2 },
-  { module: "./heatReweighPractice.mjs", basedOn: "thermal-decomposition-mass-loss", pack: 2,
+  { module: "./heatReweighPractice.mjs", basedOn: "thermal-decomposition-mass-loss", pack: 2, part: "thermal-decomposition", family: "thermal-decomposition",
     description: "Heat a carbonate mixture over a blue flame, lid askew, then cool and reweigh it to constant mass." },
   // Pack 3a (decided 2026-10-10, `proposals/PACK3_ATOMIZATION.md`).
-  { module: "./paperChromatographyPractice.mjs", basedOn: "paper-chromatography", pack: 3,
+  { module: "./paperChromatographyPractice.mjs", basedOn: "paper-chromatography", pack: 3, part: "paper-chromatography", family: "chromatography",
     description: "Separate a food-dye mixture on paper with water, mark the front, and measure each band's Rf." },
   { module: "./parts/calculation.mjs", basedOn: "hard-water-calculation", pack: 3 },
 ];
@@ -48,7 +53,7 @@ const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const check = process.argv.includes("--check");
 const files = new Map();
 const index = [];
-const twins = [];
+const parts = [];
 const twinsById = new Map();
 for (const entry of PRACTICE) {
   const module = await import(entry.module);
@@ -58,26 +63,29 @@ for (const entry of PRACTICE) {
   index.push({ id: definition.id, title: definition.title, description: module.sheet?.description ?? entry.description, file: `${definition.id}.json`,
     pack: entry.pack, basedOn: entry.basedOn, tags: definition.metadata.tags });
   // A module writes one twin (`twin`) or several (`twins`): Paper Chromatography's water and 2-propanol trials.
-  // A generic part (stage S04, `parts/`) also writes its sheet, which the browser specialises the part with.
-  if (module.sheet) {
-    if (module.sheet.techniqueId !== definition.id) throw new Error(`The sheet "${module.sheet.id}" describes "${module.sheet.techniqueId}", not "${definition.id}".`);
-    files.set(`techniques-3d/sheets/${module.sheet.id}.json`, json(module.sheet));
-  }
-  for (const twin of module.twins ?? (module.twin ? [module.twin] : [])) {
+  const presets = module.twins ?? (module.twin ? [module.twin] : []);
+  for (const twin of presets) {
     files.set(`techniques-3d/${twin.id}.json`, json(twin));
-    twins.push({ id: twin.id, file: `${twin.id}.json`, practiceId: definition.id, basedOn: entry.basedOn });
     twinsById.set(twin.id, twin);
+  }
+  // A generic part (stages S04 and S05, `parts/`) enters the catalogue with its sheet, and its twins are its presets.
+  if (module.sheet) {
+    const named = module.sheet.presets.map((preset) => preset.id).join(", ");
+    if (presets.map((twin) => twin.id).join(", ") !== named) throw new Error(`"${definition.id}" writes twins that are not its sheet's presets (${named}).`);
+    parts.push(cataloguePart(definition, module.sheet, entry.basedOn));
+  } else {
+    parts.push(fixedCataloguePart(definition, { id: entry.part, description: entry.description, family: entry.family, basedOn: entry.basedOn }, presets));
   }
 }
 for (const entry of TWINS) {
-  const { twin, sheet } = await import(entry.module);
-  files.set(`techniques-3d/${twin.id}.json`, json(twin));
-  if (sheet) files.set(`techniques-3d/sheets/${sheet.id}.json`, json(sheet));
-  twins.push({ id: twin.id, file: `${twin.id}.json`, basedOn: entry.basedOn });
-  twinsById.set(twin.id, twin);
+  const { default: definition, sheet } = await import(entry.module);
+  files.set(`techniques-3d/${definition.id}.json`, json(definition));
+  twinsById.set(definition.id, definition);
+  parts.push(cataloguePart(definition, sheet, entry.basedOn));
 }
 files.set("techniques-3d/index.json", json(index));
-files.set("techniques-3d/twins.json", json(twins));
+const written = Object.fromEntries([...files].map(([name, text]) => [name.replace(/^techniques-3d\//, ""), text]));
+files.set("techniques-3d/catalogue.json", json({ schemaVersion: 1, version: catalogueVersion(parts, written), parts }));
 
 const labIndex = [];
 for (const path of LABS) {

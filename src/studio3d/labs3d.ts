@@ -4,6 +4,7 @@ import { isCompositionSource } from "../domain/compositionValidation";
 import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../domain/types";
 import { validateBundledLabSource, validateTechniqueDefinition } from "../domain/validation";
 import { buildExperiment } from "./experiment/build";
+import { catalogueTechnique, loadCatalogue, resolvePart } from "./experiment/catalogue";
 import type { Lab3DPartLabel } from "./experiment/types";
 import type { Lab3DSummary } from "./labs3dSetup";
 
@@ -16,17 +17,11 @@ export { authoredLabView, fillStepText, inRunOrder, labPartLabels } from "./expe
  * `practice.ts` is for the practice versions.
  *
  * A 3D lab in `public/labs-3d/` composes twins (the practice versions' composable copies, and twins with no
- * practice version, listed in `public/techniques-3d/twins.json`) and Pack 1 originals from `public/techniques/`. It compiles through the
- * bundled loader's own seam, `compileBundledLabCompositionWithPolicy`, with a resolver that takes a listed
- * twin from `techniques-3d/` and anything else from the bundled catalogue. The 2D labs are not read.
+ * practice version) and Pack 1 originals from `public/techniques/`. It compiles through the bundled loader's own
+ * seam, `compileBundledLabCompositionWithPolicy`, with a resolver that makes a technique the parts library names
+ * (`public/techniques-3d/catalogue.json`, stage S05) from its part, and takes anything else from the bundled
+ * catalogue. The 2D labs are not read.
  */
-interface TwinSummary {
-  id: string;
-  file: string;
-  /** The practice version it is the twin of; none for a twin with no practice of its own (Measure Liquid Volume). */
-  practiceId?: string;
-  basedOn: string;
-}
 
 export interface Loaded3DLab {
   summary: Lab3DSummary;
@@ -76,34 +71,39 @@ export const loadLab3DSummaries = cachedList(async () => {
   return Array.isArray(entries) ? entries.filter(isSummary).map((e) => ({ ...e, description: e.description ?? "" })) : [];
 });
 
-const loadTwinSummaries = cachedList(async () => {
-  const entries = await fetchJson("techniques-3d", "twins.json");
-  return Array.isArray(entries) ? (entries as TwinSummary[]).filter((e) => typeof e?.id === "string" && typeof e.file === "string") : [];
-});
+/** The parts library, read once; a library that cannot be read is not kept, so the next call asks again. */
+export const load3DCatalogue = cachedList(() => loadCatalogue(fetchJson));
 
-const twinCache = new Map<string, Promise<TechniqueDefinition>>();
+const resolvedCache = new Map<string, Promise<TechniqueDefinition>>();
 
-/** A twin, checked as a practice version is: validation, then the bundled catalogue policy. */
-const loadTwin = (twin: TwinSummary): Promise<TechniqueDefinition> => {
-  const cached = twinCache.get(twin.id);
+/**
+ * A technique the library names, made from its part and checked as a practice version is: validation, then the
+ * bundled catalogue policy under the file it ships as (`resolvePart` gives exactly that file's content).
+ */
+const resolveFromCatalogue = (id: string, file: string): Promise<TechniqueDefinition> => {
+  const cached = resolvedCache.get(id);
   if (cached) return cached;
   const load = (async () => {
-    const raw = await fetchJson("techniques-3d", twin.file);
+    const raw = await resolvePart(await load3DCatalogue(), id, {});
     const validation = validateTechniqueDefinition(raw);
     if (!validation.ok || !validation.value) throw new Error(validation.errors.join("\n"));
-    if (validation.value.id !== twin.id) throw new Error(`Twin id "${validation.value.id}" does not match its list id "${twin.id}".`);
-    await assessBundledTechniqueCatalogPolicy("public-bundle", `public/techniques-3d/${twin.file}`, validation.value);
+    if (validation.value.id !== id) throw new Error(`The parts library made "${validation.value.id}" for "${id}".`);
+    await assessBundledTechniqueCatalogPolicy("public-bundle", `public/techniques-3d/${file}`, validation.value);
     return validation.value;
   })();
-  twinCache.set(twin.id, load);
-  load.catch(() => { if (twinCache.get(twin.id) === load) twinCache.delete(twin.id); });
+  resolvedCache.set(id, load);
+  load.catch(() => { if (resolvedCache.get(id) === load) resolvedCache.delete(id); });
   return load;
 };
 
-/** The 3D resolver: a listed twin from `techniques-3d/`, anything else from `techniques/`. */
+/**
+ * The 3D resolver: a technique the parts library names (a part's default or a preset, by technique id) made from
+ * its part, anything else from `techniques/`. A part's own id ("transfer") is not a technique id, so a Pack 1
+ * original of the same name still comes from `techniques/`.
+ */
 export const resolve3DTechnique = async (id: string): Promise<TechniqueDefinition> => {
-  const twin = (await loadTwinSummaries()).find((entry) => entry.id === id);
-  return twin ? loadTwin(twin) : loadBundledTechnique(id);
+  const named = catalogueTechnique(await load3DCatalogue(), id);
+  return named ? resolveFromCatalogue(id, named.file) : loadBundledTechnique(id);
 };
 
 export const lab3DSummary = async (id: string): Promise<Lab3DSummary | undefined> =>

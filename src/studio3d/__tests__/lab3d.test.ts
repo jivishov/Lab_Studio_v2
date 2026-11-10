@@ -8,6 +8,7 @@ import { validateTechniqueDefinition } from "../../domain/validation";
 import { createRuntimeState } from "../../runtime";
 import { attemptStep, autoPlay, playTo, type AutoPlayOptions } from "../check/autoPlay";
 import { equipment3dReadiness } from "../equipment3d/readiness";
+import { catalogueTechniques, type CatalogueFile } from "../experiment/catalogue";
 import type * as Labs3D from "../labs3d";
 import { parseLab3DValues, type Lab3DSummary } from "../labs3dSetup";
 import { measurementProvenance, notebookProvenance } from "../player/provenance";
@@ -22,7 +23,8 @@ import { modelAnswers } from "./support/modelAnswers";
  * Part 1 is the 3D twin of Measure Liquid Volume and the parts carry short titles (you, 2026-10-10).
  */
 const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
-const twins = read("public/techniques-3d/twins.json") as Array<{ id: string; file: string; practiceId?: string; basedOn: string }>;
+/** What the labs compose: the techniques the parts library marks composable (stage S05). */
+const twins = catalogueTechniques(read("public/techniques-3d/catalogue.json") as CatalogueFile).filter((entry) => entry.composable);
 const practiceIndex = read("public/techniques-3d/index.json") as Array<{ id: string }>;
 const catalogue = read("public/techniques/index.json") as Array<{ id: string }>;
 const labIndex = read("public/labs-3d/index.json") as Lab3DSummary[];
@@ -68,11 +70,13 @@ describe("D8 twins", () => {
       // Never offered on its own: not a practice version, not in the 2D catalogue.
       expect(practiceIndex.some((entry) => entry.id === twin.id)).toBe(false);
       expect(catalogue.some((entry) => entry.id === twin.id)).toBe(false);
-      // Measure Liquid Volume has no practice version: its twin is built on the Pack 1 original.
-      if (twin.practiceId) expect(practiceIndex.some((entry) => entry.id === twin.practiceId)).toBe(true);
-      else expect(catalogue.some((entry) => entry.id === twin.basedOn)).toBe(true);
+      // Measure Liquid Volume has no practice version: its twin is the part's default, built on the Pack 1 original.
+      if (twin.preset) expect(practiceIndex.some((entry) => entry.id === twin.part.techniqueId)).toBe(true);
+      else expect(catalogue.some((entry) => entry.id === twin.part.basedOn)).toBe(true);
     }
-    expect(twins.find((twin) => twin.id === "measuring-volume-3d")).toEqual({ id: "measuring-volume-3d", file: "measuring-volume-3d.json", basedOn: "measuring-volume" });
+    const measuring = twins.find((twin) => twin.id === "measuring-volume-3d")!;
+    expect({ file: measuring.file, preset: measuring.preset, basedOn: measuring.part.basedOn })
+      .toEqual({ file: "measuring-volume-3d.json", preset: undefined, basedOn: "measuring-volume" });
   });
 
   it("atomizes Measure Liquid Volume: pour to below the line, fill a dropping pipette, drops to the line, read", () => {
@@ -108,10 +112,13 @@ describe("D8 twins", () => {
     expect(slots("measuring-volume-3d")).toEqual(["targetVolumeMl", "pourVolumeMl"]);
   });
 
-  it("resolves a twin from techniques-3d and anything else from the bundled catalogue", async () => {
+  it("makes a twin from its part in the parts library and takes anything else from the bundled catalogue", async () => {
     expect((await labs3d.resolve3DTechnique("filtration-3d")).id).toBe("filtration-3d");
     expect((await labs3d.resolve3DTechnique("measuring-volume")).id).toBe("measuring-volume");
-    expect(fetched).toContain("techniques-3d/filtration-3d.json");
+    // The twin is Filtration's preset, made from the part's default (stage S05); its own file is not read.
+    expect(fetched).toContain("techniques-3d/catalogue.json");
+    expect(fetched).toContain("techniques-3d/filtration-practice.json");
+    expect(fetched).not.toContain("techniques-3d/filtration-3d.json");
     expect(fetched.some((path) => path.startsWith("techniques/") && path.includes("measuring-volume"))).toBe(true);
     expect(fetched.some((path) => path.startsWith("labs/"))).toBe(false);
   });

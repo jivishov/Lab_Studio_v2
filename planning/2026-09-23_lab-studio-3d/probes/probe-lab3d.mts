@@ -26,10 +26,12 @@ if (!summary) {
   console.log(`No experiment "${labId}" in public/labs-3d/index.json. There are: ${summaries.map((lab) => lab.id).join(", ")}`);
   process.exit(1);
 }
-const twins: any[] = await read("public/techniques-3d/twins.json");
+// The parts library replaced twins.json (stage S05); a technique it names is read from its shipped file.
+const { catalogueTechnique } = await import(root + "src/studio3d/experiment/catalogue.ts");
+const library = await read("public/techniques-3d/catalogue.json");
 const resolveTechnique = async (id: string) => {
-  const twin = twins.find((t) => t.id === id);
-  return read(twin ? `public/techniques-3d/${twin.file}` : `public/techniques/${id}.json`);
+  const named = catalogueTechnique(library, id);
+  return read(named ? `public/techniques-3d/${named.file}` : `public/techniques/${id}.json`);
 };
 const values = { ...Object.fromEntries(summary.setup.map((field: any) => [field.id, String(field.defaultValue)])), ...JSON.parse(valuesJson) };
 const built = await buildExperiment({ source: await read(`public/labs-3d/${summary.file}`), summary, values, resolveTechnique,

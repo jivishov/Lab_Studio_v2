@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { TechniqueDefinition } from "../../domain/types";
 import { equipmentById } from "../../equipment/catalog";
 import { checkPart, type PartVerdict } from "../check/checkPart";
+import type { CatalogueFile } from "../experiment/catalogue";
 import type { PartChoices } from "../experiment/partChoices";
 import type { PartSheet } from "../experiment/partSheet";
 import { allowedKinds, applyPreset, capacityProblems, kindNoun, presetOf, specialise } from "../experiment/specialise";
@@ -21,12 +22,11 @@ interface Part {
   part: TechniqueDefinition;
   sheet: PartSheet;
 }
+/** A part's sheet, as the parts library carries it (stage S05). */
+const sheetOf = (id: string): PartSheet => read<CatalogueFile>("techniques-3d/catalogue.json").parts.find((part) => part.id === id)!;
 const PARTS: Record<string, Part> = {
-  transfer: { part: read("techniques-3d/transfer-practice.json"), sheet: read("techniques-3d/sheets/transfer.json") },
-  precipitation: {
-    part: read("techniques-3d/hard-water-precipitation-practice.json"),
-    sheet: read("techniques-3d/sheets/precipitation.json"),
-  },
+  transfer: { part: read("techniques-3d/transfer-practice.json"), sheet: sheetOf("transfer") },
+  precipitation: { part: read("techniques-3d/hard-water-precipitation-practice.json"), sheet: sheetOf("precipitation") },
 };
 
 /** What each job may be, worked out from what the steps ask of the item and what each 3D model offers. */

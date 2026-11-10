@@ -1,0 +1,1271 @@
+{
+  "schemaVersion": 1,
+  "version": "catalogue-fnv1a-c2433905",
+  "parts": [
+    {
+      "schemaVersion": 1,
+      "id": "transfer",
+      "generic": true,
+      "title": "Transfer Liquid",
+      "description": "Pour a measured sample into a beaker, let the cylinder drain, and rinse it in.",
+      "family": "measurement",
+      "basedOn": "transfer",
+      "techniqueId": "transfer-practice",
+      "file": "transfer-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the measuring cylinder the sample is poured from",
+          "kind": "graduated-cylinder",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "beaker-250ml-1",
+          "label": "the vessel the sample is poured into",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-150ml",
+            "beaker-250ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the bottle of rinse water",
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "wash-bottle"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "sample",
+          "label": "what is poured, as the steps name it",
+          "defaultValue": "sample"
+        }
+      ],
+      "materials": [
+        {
+          "id": "sampleLiquid",
+          "label": "what the cylinder holds",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "Hard water sample",
+            "kind": "liquid",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "graduated-cylinder-1"
+          ]
+        },
+        {
+          "id": "rinseWater",
+          "label": "the rinse water",
+          "type": "contents",
+          "accepts": [
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "wash-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "transferVolumeMl",
+          "label": "The sample in the cylinder",
+          "unit": "mL",
+          "help": "Only when the part is played alone; in an experiment the cylinder holds what was measured.",
+          "valueType": "number",
+          "defaultValue": 20
+        },
+        {
+          "slot": "transferObservation",
+          "label": "Observation after the transfer",
+          "valueType": "string",
+          "defaultValue": "The sample is clear and colourless, and none was spilled."
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "transfer-observation",
+          "kind": "notebook",
+          "label": "the student's note on the transfer",
+          "actionId": "observe-transfer"
+        }
+      ],
+      "handsOn": {
+        "receives": "graduated-cylinder-1",
+        "passes": "beaker-250ml-1"
+      },
+      "capacity": [
+        {
+          "itemId": "beaker-250ml-1",
+          "slots": [
+            "transferVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "transferObservation": "The sample is clear and colourless, and none was spilled."
+      },
+      "presets": [
+        {
+          "id": "transfer-3d",
+          "composable": true,
+          "choices": {
+            "items": {
+              "graduated-cylinder-1": "graduated-cylinder-25ml"
+            },
+            "dropSlots": [
+              "transferVolumeMl"
+            ]
+          },
+          "file": "transfer-3d.json",
+          "settings": [
+            "transferObservation"
+          ],
+          "needs": [],
+          "results": [
+            "transfer-observation"
+          ]
+        }
+      ],
+      "templates": {
+        "learningGoal": "Move a measured liquid {{word.sample}} completely into a {{noun.beaker-250ml-1}}: pour, drain and rinse the measuring {{noun.graduated-cylinder-1}}.",
+        "actions/#place-beaker/label": "Place the {{item.beaker-250ml-1}}",
+        "actions/#place-beaker/stateChanges/0": "Place the {{item.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#place-beaker/feedback/success": "The {{noun.beaker-250ml-1}} is on the bench.",
+        "actions/#transfer-sample/label": "Pour the {{word.sample}} into the {{noun.beaker-250ml-1}}",
+        "actions/#transfer-sample/stateChanges/0": "Pour the {{word.sample}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#transfer-sample/feedback/success": "The {{word.sample}} is in the {{noun.beaker-250ml-1}}; the {{noun.graduated-cylinder-1}} has drained.",
+        "actions/#transfer-sample/interaction/accessibleLabel": "Pour the {{word.sample}} into the {{noun.beaker-250ml-1}}",
+        "actions/#rinse-cylinder-into-beaker/label": "Rinse the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}",
+        "actions/#rinse-cylinder-into-beaker/stateChanges/0": "Rinse the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#rinse-cylinder-into-beaker/feedback/success": "The {{noun.graduated-cylinder-1}} is rinsed into the {{noun.beaker-250ml-1}}.",
+        "actions/#rinse-cylinder-into-beaker/interaction/accessibleLabel": "Rinse the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}",
+        "process/nodes/#place-beaker-node/title": "Place the {{noun.beaker-250ml-1}}",
+        "process/nodes/#place-beaker-node/description": "Place the clean {{item.beaker-250ml-1}} on the bench.",
+        "process/nodes/#place-beaker-node/feedback/success": "Place the {{noun.beaker-250ml-1}} complete.",
+        "process/nodes/#place-beaker-node/feedback/retry": "Review Place the {{noun.beaker-250ml-1}} and try again.",
+        "process/nodes/#transfer-sample-node/title": "Pour in the {{word.sample}}",
+        "process/nodes/#transfer-sample-node/description": "Pour the measured {{word.sample}} from the {{item.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}, then hold the {{noun.graduated-cylinder-1}} upside down over the {{noun.beaker-250ml-1}} for a few seconds so it drains.",
+        "process/nodes/#transfer-sample-node/feedback/success": "Pour in the {{word.sample}} complete.",
+        "process/nodes/#transfer-sample-node/feedback/retry": "Review Pour in the {{word.sample}} and try again.",
+        "process/nodes/#rinse-cylinder-into-beaker-node/title": "Rinse the {{noun.graduated-cylinder-1}}",
+        "process/nodes/#rinse-cylinder-into-beaker-node/description": "Rinse the inside of the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}} with three small squirts from the {{item.wash-bottle-1}}, so the {{word.sample}} left on its walls goes in too.",
+        "process/nodes/#rinse-cylinder-into-beaker-node/validation/#rinse-cylinder-into-beaker-node-done/label": "Rinse the {{noun.graduated-cylinder-1}} was completed.",
+        "process/nodes/#rinse-cylinder-into-beaker-node/feedback/success": "Rinse the {{noun.graduated-cylinder-1}} complete.",
+        "process/nodes/#rinse-cylinder-into-beaker-node/feedback/retry": "Review Rinse the {{noun.graduated-cylinder-1}} and try again.",
+        "process/nodes/#observe-transfer-node/description": "Record what you see in the {{noun.beaker-250ml-1}}."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "precipitation",
+      "generic": true,
+      "title": "Hard-Water Calcium Carbonate Precipitation",
+      "description": "Add sodium carbonate in portions while stirring, then test that precipitation is complete.",
+      "family": "gravimetry",
+      "basedOn": "hard-water-precipitation",
+      "techniqueId": "hard-water-precipitation-practice",
+      "file": "hard-water-precipitation-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "beaker-250ml-1",
+          "label": "the beaker the precipitate forms in",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "reagent-beaker-1",
+          "label": "the working beaker of reagent",
+          "kind": "beaker-150ml",
+          "allowedKinds": [
+            "beaker-150ml",
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "stirring-rod-1",
+          "label": "what stirs the mixture",
+          "kind": "stirring-rod",
+          "allowedKinds": [
+            "stirring-rod"
+          ]
+        },
+        {
+          "itemId": "beral-pipette-1",
+          "label": "the pipette for the test drop",
+          "kind": "beral-pipette",
+          "allowedKinds": [
+            "beral-pipette"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the bottle of rinse water",
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "wash-bottle"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "title",
+          "label": "the part's title",
+          "defaultValue": "Hard-Water Calcium Carbonate Precipitation"
+        },
+        {
+          "id": "sample",
+          "label": "the sample, as the steps name it",
+          "defaultValue": "hard-water sample"
+        },
+        {
+          "id": "reagent",
+          "label": "the reagent, as the steps name it",
+          "defaultValue": "sodium carbonate solution"
+        },
+        {
+          "id": "reagentName",
+          "label": "the reagent in a word",
+          "defaultValue": "carbonate"
+        },
+        {
+          "id": "analyte",
+          "label": "what the reagent takes out of the sample",
+          "defaultValue": "calcium"
+        },
+        {
+          "id": "colour",
+          "label": "the colour of the precipitate",
+          "defaultValue": "white"
+        }
+      ],
+      "materials": [
+        {
+          "id": "sampleLiquid",
+          "label": "what the beaker starts with",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "Hard water sample",
+            "kind": "liquid",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "beaker-250ml-1"
+          ]
+        },
+        {
+          "id": "reagentSolution",
+          "label": "the reagent",
+          "type": "contents",
+          "accepts": [
+            "solution",
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Sodium carbonate solution",
+            "kind": "solution",
+            "visualState": "clear-solution",
+            "solutes": []
+          },
+          "items": [
+            "reagent-beaker-1"
+          ]
+        },
+        {
+          "id": "rinseWater",
+          "label": "the rinse water",
+          "type": "contents",
+          "accepts": [
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "wash-bottle-1"
+          ]
+        },
+        {
+          "id": "product",
+          "label": "the precipitate",
+          "type": "product",
+          "defaultValue": {
+            "substance": "Calcium carbonate",
+            "soluteId": "calcium-carbonate"
+          },
+          "actions": [
+            "add-reagent-portion-1",
+            "add-reagent-portion-2",
+            "add-reagent-portion-3"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "sampleVolumeMl",
+          "label": "The sample in the beaker",
+          "unit": "mL",
+          "help": "Only when the part is played alone; in an experiment the beaker holds the transferred sample.",
+          "valueType": "number",
+          "defaultValue": 20
+        },
+        {
+          "slot": "reagentStockVolumeMl",
+          "label": "The reagent in the working beaker",
+          "unit": "mL",
+          "help": "Only when the part is played alone; in an experiment the experiment's bench fills the working beaker.",
+          "valueType": "number",
+          "defaultValue": 50
+        },
+        {
+          "slot": "reagentVolumeMl",
+          "label": "Reagent added",
+          "unit": "mL",
+          "min": 3,
+          "max": 140,
+          "help": "Added in three equal portions while stirring.",
+          "valueType": "number",
+          "defaultValue": 20
+        },
+        {
+          "slot": "precipitateMassG",
+          "label": "Precipitate mass (the model's value)",
+          "unit": "g",
+          "min": 0.0001,
+          "max": 5,
+          "help": "The precipitate the sample gives. It is never shown to the student as a measurement.",
+          "valueType": "number",
+          "defaultValue": 0.0075
+        },
+        {
+          "slot": "precipitateObservation",
+          "label": "Observation after the first portion",
+          "valueType": "string",
+          "defaultValue": "A white precipitate forms where the carbonate meets the sample."
+        },
+        {
+          "slot": "completenessObservation",
+          "label": "Observation at the drop test",
+          "valueType": "string",
+          "defaultValue": "No new cloudiness where the drop meets the clear liquid."
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "precipitate-observation",
+          "kind": "notebook",
+          "label": "the student's note on the precipitate",
+          "actionId": "observe-precipitate"
+        },
+        {
+          "name": "precipitation-complete-test",
+          "kind": "notebook",
+          "label": "the drop test's result",
+          "actionId": "drop-test"
+        }
+      ],
+      "handsOn": {
+        "receives": "beaker-250ml-1",
+        "passes": "beaker-250ml-1"
+      },
+      "capacity": [
+        {
+          "itemId": "beaker-250ml-1",
+          "slots": [
+            "sampleVolumeMl",
+            "reagentVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "reagentVolumeMl": 20,
+        "precipitateMassG": 0.0075,
+        "precipitateObservation": "A white precipitate forms where the carbonate meets the sample.",
+        "completenessObservation": "No new cloudiness where the drop meets the clear liquid."
+      },
+      "presets": [
+        {
+          "id": "hard-water-precipitation-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "sampleVolumeMl",
+              "reagentStockVolumeMl"
+            ]
+          },
+          "file": "hard-water-precipitation-3d.json",
+          "settings": [
+            "reagentVolumeMl",
+            "precipitateMassG",
+            "precipitateObservation",
+            "completenessObservation"
+          ],
+          "needs": [],
+          "results": [
+            "precipitate-observation",
+            "precipitation-complete-test"
+          ]
+        }
+      ],
+      "templates": {
+        "title": "{{word.title}}",
+        "learningGoal": "Precipitate the {{word.analyte}} in a {{word.sample}} completely: add the {{word.reagentName}} in portions while stirring, then test that no more precipitate forms.",
+        "initialState/equipment/#reagent-beaker-1/label": "{{material.reagentSolution}}",
+        "actions/#place-stirring-rod/label": "Stand the {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}}",
+        "actions/#place-stirring-rod/stateChanges/0": "Stand the {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#place-stirring-rod/feedback/success": "The {{noun.stirring-rod-1}} stands in the {{noun.beaker-250ml-1}}.",
+        "actions/#add-reagent-portion-1/feedback/success": "The first portion is in: a {{word.colour}} precipitate forms.",
+        "actions/#rinse-stirring-rod/label": "Rinse the {{noun.stirring-rod-1}} into the {{noun.beaker-250ml-1}}",
+        "actions/#rinse-stirring-rod/stateChanges/0": "Rinse the {{noun.stirring-rod-1}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#rinse-stirring-rod/feedback/success": "The solid on the {{noun.stirring-rod-1}} is washed back into the {{noun.beaker-250ml-1}}.",
+        "actions/#rinse-stirring-rod/interaction/accessibleLabel": "Rinse the {{noun.stirring-rod-1}} into the {{noun.beaker-250ml-1}}",
+        "actions/#remove-stirring-rod/label": "Lift the {{item.stirring-rod-1}} out",
+        "actions/#remove-stirring-rod/stateChanges/0": "Lift the {{item.stirring-rod-1}} out: changes the named equipment and contents only.",
+        "actions/#remove-stirring-rod/feedback/success": "The {{noun.stirring-rod-1}} is on the bench.",
+        "actions/#fill-dropping-pipette/label": "Fill the {{item.beral-pipette-1}} with reagent",
+        "actions/#fill-dropping-pipette/stateChanges/0": "Fill the {{item.beral-pipette-1}} with reagent: changes the named equipment and contents only.",
+        "actions/#fill-dropping-pipette/feedback/success": "The {{noun.beral-pipette-1}} holds a little reagent.",
+        "process/nodes/#place-stirring-rod-node/title": "Stand the {{noun.stirring-rod-1}} in the {{noun.beaker-250ml-1}}",
+        "process/nodes/#place-stirring-rod-node/description": "Stand the glass {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}} of {{word.sample}}, ready to stir.",
+        "process/nodes/#place-stirring-rod-node/feedback/success": "Stand the {{noun.stirring-rod-1}} in the {{noun.beaker-250ml-1}} complete.",
+        "process/nodes/#place-stirring-rod-node/feedback/retry": "Review Stand the {{noun.stirring-rod-1}} in the {{noun.beaker-250ml-1}} and try again.",
+        "process/nodes/#add-reagent-portion-1-node/description": "Pour a third of the {{config.reagentVolumeMl}} mL of {{word.reagent}} into the {{noun.beaker-250ml-1}} while you stir with the {{noun.stirring-rod-1}}.",
+        "process/nodes/#add-reagent-portion-3-node/description": "Pour in the last third while you stir. Keep what is left in the working {{noun.reagent-beaker-1}} for the test at the end.",
+        "process/nodes/#rinse-stirring-rod-node/title": "Rinse the {{noun.stirring-rod-1}}",
+        "process/nodes/#rinse-stirring-rod-node/description": "Lift the {{noun.stirring-rod-1}} a little and rinse it down into the {{noun.beaker-250ml-1}} with a squirt from the {{item.wash-bottle-1}}, so the solid on it stays in the {{noun.beaker-250ml-1}}.",
+        "process/nodes/#rinse-stirring-rod-node/validation/#rinse-stirring-rod-node-done/label": "Rinse the {{noun.stirring-rod-1}} was completed.",
+        "process/nodes/#rinse-stirring-rod-node/feedback/success": "Rinse the {{noun.stirring-rod-1}} complete.",
+        "process/nodes/#rinse-stirring-rod-node/feedback/retry": "Review Rinse the {{noun.stirring-rod-1}} and try again.",
+        "process/nodes/#remove-stirring-rod-node/title": "Lift the {{noun.stirring-rod-1}} out",
+        "process/nodes/#remove-stirring-rod-node/description": "Lift the rinsed {{noun.stirring-rod-1}} out and lay it on the bench.",
+        "process/nodes/#remove-stirring-rod-node/feedback/success": "Lift the {{noun.stirring-rod-1}} out complete.",
+        "process/nodes/#remove-stirring-rod-node/feedback/retry": "Review Lift the {{noun.stirring-rod-1}} out and try again.",
+        "process/nodes/#settle-precipitate-node/description": "Leave the {{noun.beaker-250ml-1}} still until the {{word.colour}} solid has settled and the liquid above it is clear.",
+        "process/nodes/#fill-dropping-pipette-node/title": "Fill a {{item.beral-pipette-1}}",
+        "process/nodes/#fill-dropping-pipette-node/description": "Draw a little of the {{word.reagent}} into the {{item.beral-pipette-1}}.",
+        "process/nodes/#fill-dropping-pipette-node/feedback/success": "Fill a {{item.beral-pipette-1}} complete.",
+        "process/nodes/#fill-dropping-pipette-node/feedback/retry": "Review Fill a {{item.beral-pipette-1}} and try again.",
+        "process/nodes/#drop-test-node/description": "Add one drop of the solution to the clear liquid above the solid and look closely. No new cloudiness means all the {{word.analyte}} has precipitated."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "filtration",
+      "generic": true,
+      "title": "Filter a Precipitate",
+      "description": "Weigh and fold the paper, then filter by gravity: decant, pour down a rod, rinse and wash.",
+      "family": "filtration",
+      "basedOn": "filtration",
+      "techniqueId": "filtration-practice",
+      "file": "filtration-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "beaker-250ml-1",
+          "label": "the vessel the settled mixture is poured from",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-150ml",
+            "beaker-250ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        },
+        {
+          "itemId": "stirring-rod-1",
+          "label": "the rod the mixture is poured down",
+          "kind": "stirring-rod",
+          "allowedKinds": [
+            "stirring-rod"
+          ]
+        },
+        {
+          "itemId": "analytical-balance-1",
+          "label": "the balance the dry paper is weighed on",
+          "kind": "analytical-balance",
+          "allowedKinds": [
+            "analytical-balance"
+          ]
+        },
+        {
+          "itemId": "ring-stand-1",
+          "label": "the stand that holds the funnel",
+          "kind": "ring-stand",
+          "allowedKinds": [
+            "ring-stand"
+          ]
+        },
+        {
+          "itemId": "funnel-1",
+          "label": "the funnel",
+          "kind": "funnel",
+          "allowedKinds": [
+            "funnel"
+          ]
+        },
+        {
+          "itemId": "funnel-stand-1",
+          "label": "the funnel in the ring stand, which seating the funnel makes",
+          "kind": "funnel-stand",
+          "allowedKinds": [
+            "funnel-stand"
+          ]
+        },
+        {
+          "itemId": "filter-paper-1",
+          "label": "the filter paper",
+          "kind": "filter-paper",
+          "allowedKinds": [
+            "filter-paper"
+          ]
+        },
+        {
+          "itemId": "erlenmeyer-flask-250ml-1",
+          "label": "the vessel the filtrate runs into",
+          "excludes": [
+            {
+              "kind": "beaker-250ml",
+              "reason": "the steps have the funnel's stem touch the inside of the flask's neck, and a beaker has no neck"
+            }
+          ],
+          "kind": "erlenmeyer-flask-250ml",
+          "allowedKinds": [
+            "erlenmeyer-flask-250ml"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the bottle of rinse water",
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "wash-bottle"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "rinseWater",
+          "label": "the rinse water",
+          "type": "contents",
+          "accepts": [
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "wash-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "mixtureVolumeMl",
+          "label": "The settled mixture in the beaker",
+          "unit": "mL",
+          "help": "Only when the part is played alone; in an experiment the beaker holds what the precipitation made.",
+          "valueType": "number",
+          "defaultValue": 30
+        },
+        {
+          "slot": "precipitateMassG",
+          "label": "Precipitate mass (the model's value)",
+          "unit": "g",
+          "help": "Only when the part is played alone: the solid in the mixture. It is never shown to the student as a measurement.",
+          "valueType": "number",
+          "defaultValue": 0.0075
+        },
+        {
+          "slot": "paperMassG",
+          "label": "Dry filter paper's mass",
+          "unit": "g",
+          "min": 0.1,
+          "max": 2,
+          "help": "What the balance shows for the dry 9 cm paper.",
+          "valueType": "number",
+          "defaultValue": 0.553
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "filter-paper-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the dry filter paper's mass, as the balance shows it",
+          "actionId": "weigh-paper"
+        },
+        {
+          "name": "mixture-filtered",
+          "kind": "notebook",
+          "label": "that the mixture was filtered",
+          "actionId": "pour-through-filter"
+        }
+      ],
+      "handsOn": {
+        "receives": "beaker-250ml-1",
+        "passes": "filter-paper-1"
+      },
+      "capacity": [],
+      "values": {
+        "precipitateMassG": 0.0075,
+        "paperMassG": 0.553
+      },
+      "presets": [
+        {
+          "id": "filtration-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "mixtureVolumeMl",
+              "precipitateMassG"
+            ]
+          },
+          "file": "filtration-3d.json",
+          "settings": [
+            "paperMassG"
+          ],
+          "needs": [],
+          "results": [
+            "filter-paper-mass",
+            "mixture-filtered"
+          ]
+        }
+      ],
+      "templates": {
+        "actions/#rinse-beaker-into-funnel/label": "Rinse the {{noun.beaker-250ml-1}} and rod into the funnel",
+        "actions/#rinse-beaker-into-funnel/stateChanges/0": "Rinse the {{noun.beaker-250ml-1}} and rod into the funnel: changes the named equipment and contents only.",
+        "actions/#rinse-beaker-into-funnel/interaction/accessibleLabel": "Rinse the {{noun.beaker-250ml-1}} and rod into the funnel",
+        "process/nodes/#wet-paper-node/description": "Wet the paper with a little water from the {{item.wash-bottle-1}} so it seals against the glass.",
+        "process/nodes/#pour-through-filter-node/description": "Hold the stirring rod to the {{noun.beaker-250ml-1}}'s lip and pour down it: the clear liquid first, then the solid, a little at a time so the liquid stays about 1 cm below the paper's rim. Let the funnel drain between pours.",
+        "process/nodes/#rinse-beaker-into-funnel-node/title": "Rinse the {{noun.beaker-250ml-1}} and rod",
+        "process/nodes/#rinse-beaker-into-funnel-node/description": "Rinse the {{noun.beaker-250ml-1}} into the funnel with three small squirts, washing the stirring rod down over it too, so the last of the solid comes across.",
+        "process/nodes/#rinse-beaker-into-funnel-node/validation/#rinse-beaker-into-funnel-node-done/label": "Rinse the {{noun.beaker-250ml-1}} and rod was completed.",
+        "process/nodes/#rinse-beaker-into-funnel-node/feedback/success": "Rinse the {{noun.beaker-250ml-1}} and rod complete.",
+        "process/nodes/#rinse-beaker-into-funnel-node/feedback/retry": "Review Rinse the {{noun.beaker-250ml-1}} and rod and try again."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "drying",
+      "generic": true,
+      "title": "Dry and Weigh a Precipitate",
+      "description": "Dry the precipitate in two oven stages, handle it hot with tongs, and weigh it by difference.",
+      "family": "gravimetry",
+      "basedOn": "drying",
+      "techniqueId": "drying-practice",
+      "file": "drying-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "drying-oven-1",
+          "label": "the drying oven",
+          "kind": "drying-oven",
+          "allowedKinds": [
+            "drying-oven"
+          ]
+        },
+        {
+          "itemId": "funnel-stand-1",
+          "label": "the funnel in the ring stand, holding the paper and the filtrate",
+          "kind": "funnel-stand",
+          "allowedKinds": [
+            "funnel-stand"
+          ]
+        },
+        {
+          "itemId": "filter-paper-1",
+          "label": "the filter paper with the washed solid",
+          "kind": "filter-paper",
+          "allowedKinds": [
+            "filter-paper"
+          ]
+        },
+        {
+          "itemId": "erlenmeyer-flask-250ml-1",
+          "label": "the vessel holding the filtrate",
+          "kind": "erlenmeyer-flask-250ml",
+          "allowedKinds": [
+            "beaker-250ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        },
+        {
+          "itemId": "analytical-balance-1",
+          "label": "the balance",
+          "kind": "analytical-balance",
+          "allowedKinds": [
+            "analytical-balance"
+          ]
+        },
+        {
+          "itemId": "heat-safe-pad-1",
+          "label": "the pad the hot glass cools on",
+          "kind": "heat-safe-pad",
+          "allowedKinds": [
+            "heat-safe-pad"
+          ]
+        },
+        {
+          "itemId": "lab-sink-1",
+          "label": "the sink the filtrate goes down",
+          "kind": "lab-sink",
+          "allowedKinds": [
+            "lab-sink"
+          ]
+        },
+        {
+          "itemId": "watch-glass-1",
+          "label": "the watch glass the solid dries on",
+          "kind": "watch-glass",
+          "allowedKinds": [
+            "watch-glass"
+          ]
+        },
+        {
+          "itemId": "crucible-tongs-1",
+          "label": "the tongs for the hot glass",
+          "kind": "crucible-tongs",
+          "allowedKinds": [
+            "crucible-tongs"
+          ]
+        },
+        {
+          "itemId": "scoopula-1",
+          "label": "the tool that breaks up the solid",
+          "kind": "scoopula",
+          "allowedKinds": [
+            "scoopula",
+            "spatula"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "precipitateMassG",
+          "label": "Precipitate mass (the model's value)",
+          "unit": "g",
+          "help": "Only when the part is played alone: the solid on the paper. It is never shown to the student as a measurement.",
+          "valueType": "number",
+          "defaultValue": 0.0075
+        },
+        {
+          "slot": "paperMassG",
+          "label": "Dry filter paper's mass",
+          "unit": "g",
+          "min": 0.1,
+          "max": 2,
+          "help": "What the balance shows for the dry 9 cm paper.",
+          "valueType": "number",
+          "defaultValue": 0.553
+        },
+        {
+          "slot": "watchGlassMassG",
+          "label": "Empty watch glass's mass",
+          "unit": "g",
+          "min": 1,
+          "max": 100,
+          "help": "What the balance shows for the clean, dry, labelled watch glass.",
+          "valueType": "number",
+          "defaultValue": 30
+        },
+        {
+          "slot": "firstDryingMinutes",
+          "label": "First drying stage",
+          "unit": "min",
+          "min": 10,
+          "max": 15,
+          "help": "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes.",
+          "valueType": "number",
+          "defaultValue": 12
+        }
+      ],
+      "needs": [
+        {
+          "slot": "filterPaperMassMeasurementId",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the dry filter paper's mass, weighed before filtering",
+          "standIn": "note-paper-mass",
+          "defaultValue": "filter-paper-mass"
+        }
+      ],
+      "results": [
+        {
+          "name": "watch-glass-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the empty watch glass's mass",
+          "actionId": "weigh-glass"
+        },
+        {
+          "name": "combined-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the watch glass, paper and dry solid's mass",
+          "actionId": "weigh-combined"
+        },
+        {
+          "name": "precipitate-mass",
+          "kind": "calculation",
+          "unit": "g",
+          "label": "the dry solid's mass, by difference",
+          "actionId": "precipitate-by-difference"
+        }
+      ],
+      "handsOn": {
+        "receives": "filter-paper-1",
+        "passes": "filter-paper-1"
+      },
+      "capacity": [],
+      "values": {
+        "precipitateMassG": 0.0075,
+        "paperMassG": 0.553
+      },
+      "presets": [
+        {
+          "id": "drying-3d",
+          "composable": true,
+          "choices": {
+            "dropSteps": [
+              "note-paper-mass"
+            ],
+            "dropSlots": [
+              "precipitateMassG"
+            ]
+          },
+          "file": "drying-3d.json",
+          "settings": [
+            "paperMassG",
+            "watchGlassMassG",
+            "firstDryingMinutes"
+          ],
+          "needs": [
+            "filterPaperMassMeasurementId"
+          ],
+          "results": [
+            "watch-glass-mass",
+            "combined-mass",
+            "precipitate-mass"
+          ]
+        }
+      ],
+      "templates": {
+        "process/nodes/#filtrate-to-sink-node/description": "Pour the filtrate from the {{noun.erlenmeyer-flask-250ml-1}} down the sink.",
+        "process/nodes/#break-up-node/description": "Break the solid into small pieces with the {{item.scoopula-1}}."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "thermal-decomposition",
+      "generic": false,
+      "title": "Heat and Reweigh a Carbonate Mixture",
+      "description": "Heat a carbonate mixture over a blue flame, lid askew, then cool and reweigh it to constant mass.",
+      "family": "thermal-decomposition",
+      "basedOn": "thermal-decomposition-mass-loss",
+      "techniqueId": "thermal-decomposition-mass-loss-practice",
+      "file": "thermal-decomposition-mass-loss-practice.json",
+      "composable": false,
+      "jobs": [],
+      "words": [],
+      "materials": [],
+      "settings": [],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [],
+      "templates": {}
+    },
+    {
+      "schemaVersion": 1,
+      "id": "paper-chromatography",
+      "generic": false,
+      "title": "Paper Chromatography",
+      "description": "Separate a food-dye mixture on paper with water, mark the front, and measure each band's Rf.",
+      "family": "chromatography",
+      "basedOn": "paper-chromatography",
+      "techniqueId": "paper-chromatography-practice",
+      "file": "paper-chromatography-practice.json",
+      "composable": false,
+      "jobs": [],
+      "words": [],
+      "materials": [],
+      "settings": [],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [
+        {
+          "id": "paper-chromatography-water-3d",
+          "composable": true,
+          "choices": {},
+          "file": "paper-chromatography-water-3d.json",
+          "settings": [],
+          "needs": [],
+          "results": []
+        },
+        {
+          "id": "paper-chromatography-propanol-3d",
+          "composable": true,
+          "choices": {},
+          "file": "paper-chromatography-propanol-3d.json",
+          "settings": [],
+          "needs": [],
+          "results": []
+        }
+      ],
+      "templates": {}
+    },
+    {
+      "schemaVersion": 1,
+      "id": "calculation",
+      "generic": true,
+      "title": "Calculate Hardness",
+      "description": "Work out the precipitate's mass by difference, then calculate the water's hardness in mg/L as CaCO3.",
+      "family": "gravimetry",
+      "basedOn": "hard-water-calculation",
+      "techniqueId": "hard-water-calculation-practice",
+      "file": "hard-water-calculation-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the cylinder the sample was measured in",
+          "kind": "graduated-cylinder-25ml",
+          "allowedKinds": [
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "watch-glass-1",
+          "label": "the watch glass the solid was dried on",
+          "kind": "watch-glass",
+          "allowedKinds": [
+            "watch-glass"
+          ]
+        },
+        {
+          "itemId": "filter-paper-1",
+          "label": "the filter paper with the dry solid",
+          "kind": "filter-paper",
+          "allowedKinds": [
+            "filter-paper"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "sampleVolumeMl",
+          "label": "Sample volume",
+          "unit": "mL",
+          "help": "Only when the part is played alone; in an experiment the measuring records it.",
+          "valueType": "number",
+          "defaultValue": 20
+        },
+        {
+          "slot": "watchGlassMassG",
+          "label": "Empty watch glass's mass",
+          "unit": "g",
+          "help": "Only when the part is played alone; in an experiment the drying records it.",
+          "valueType": "number",
+          "defaultValue": 30
+        },
+        {
+          "slot": "paperMassG",
+          "label": "Dry filter paper's mass",
+          "unit": "g",
+          "help": "Only when the part is played alone; in an experiment the filtration records it.",
+          "valueType": "number",
+          "defaultValue": 0.553
+        },
+        {
+          "slot": "combinedMassG",
+          "label": "Watch glass, paper and dry solid's mass",
+          "unit": "g",
+          "help": "Only when the part is played alone; in an experiment the drying records it.",
+          "valueType": "number",
+          "defaultValue": 30.5605
+        },
+        {
+          "slot": "calculationTolerance",
+          "label": "How far the student's hardness may be from the computed one",
+          "unit": "mg/L as CaCO3",
+          "valueType": "number",
+          "defaultValue": 0.5
+        }
+      ],
+      "needs": [
+        {
+          "slot": "sampleVolumeMeasurementId",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the sample's volume, as measured",
+          "standIn": "note-sample-volume",
+          "defaultValue": "sample-volume"
+        },
+        {
+          "slot": "precipitateMassCalculationId",
+          "kind": "calculation",
+          "unit": "g",
+          "label": "the dry solid's mass, by difference",
+          "standIn": "precipitate-by-difference",
+          "defaultValue": "precipitate-mass"
+        }
+      ],
+      "results": [
+        {
+          "name": "hardness-mg-l",
+          "kind": "calculation",
+          "unit": "mg/L as CaCO3",
+          "label": "the water's hardness",
+          "actionId": "calculate-hardness"
+        }
+      ],
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [
+        {
+          "id": "hard-water-calculation-3d",
+          "composable": true,
+          "choices": {
+            "dropSteps": [
+              "note-sample-volume",
+              "note-watch-glass-mass",
+              "note-paper-mass",
+              "note-combined-mass",
+              "precipitate-by-difference"
+            ],
+            "dropSlots": [
+              "sampleVolumeMl",
+              "watchGlassMassG",
+              "paperMassG",
+              "combinedMassG"
+            ]
+          },
+          "file": "hard-water-calculation-3d.json",
+          "settings": [
+            "calculationTolerance"
+          ],
+          "needs": [
+            "sampleVolumeMeasurementId",
+            "precipitateMassCalculationId"
+          ],
+          "results": [
+            "hardness-mg-l"
+          ]
+        }
+      ],
+      "templates": {}
+    },
+    {
+      "schemaVersion": 1,
+      "id": "measuring-volume",
+      "generic": true,
+      "title": "Measure Liquid Volume",
+      "description": "Pour a sample to just below a cylinder's line, bring it to the line drop by drop, and read the volume.",
+      "family": "measurement",
+      "basedOn": "measuring-volume",
+      "techniqueId": "measuring-volume-3d",
+      "file": "measuring-volume-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the cylinder the sample is measured in",
+          "excludes": [
+            {
+              "kind": "graduated-cylinder",
+              "reason": "in the 100 mL cylinder a 20 mL level is 166 mm below the rim, out of reach of the 155 mm dropping pipette (you, 2026-10-10)"
+            }
+          ],
+          "kind": "graduated-cylinder-25ml",
+          "allowedKinds": [
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "sample-bottle-1",
+          "label": "the bottle the sample is poured from",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            }
+          ],
+          "kind": "sample-bottle",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "sample-portion-1",
+          "label": "the small vessel of sample the pipette draws from",
+          "kind": "beaker-150ml",
+          "allowedKinds": [
+            "beaker-150ml",
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "beral-pipette-1",
+          "label": "the dropping pipette",
+          "kind": "beral-pipette",
+          "allowedKinds": [
+            "beral-pipette"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "sample",
+          "label": "what is measured, as the steps name it",
+          "defaultValue": "sample"
+        },
+        {
+          "id": "sampleName",
+          "label": "what is measured, named in full",
+          "defaultValue": "hard-water sample"
+        }
+      ],
+      "materials": [
+        {
+          "id": "sampleLiquid",
+          "label": "what is measured",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "Hard water sample",
+            "kind": "liquid",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "sample-bottle-1",
+            "sample-portion-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "targetVolumeMl",
+          "label": "The line the sample is measured to",
+          "unit": "mL",
+          "min": 5,
+          "max": 25,
+          "help": "The line the student fills the cylinder to: poured to just below it, then drop by drop.",
+          "valueType": "number",
+          "defaultValue": 20
+        },
+        {
+          "slot": "pourVolumeMl",
+          "label": "Where the pour stops",
+          "unit": "mL",
+          "help": "Just below the line; the experiments set it 1 mL under it.",
+          "valueType": "number",
+          "defaultValue": 19
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "sample-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the sample's volume, as the student reads it",
+          "actionId": "read-volume"
+        }
+      ],
+      "handsOn": {
+        "passes": "graduated-cylinder-1"
+      },
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "targetVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "targetVolumeMl": 20,
+        "pourVolumeMl": 19
+      },
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#sample-bottle-1/label": "{{material.sampleLiquid}}",
+        "actions/#pour-below-line/label": "Pour the {{word.sample}} to just below the line",
+        "actions/#pour-below-line/stateChanges/0": "Pour the {{word.sample}} to just below the line: changes the named equipment and contents only.",
+        "actions/#pour-below-line/feedback/success": "The {{word.sample}} is just below the line.",
+        "actions/#pour-below-line/interaction/accessibleLabel": "Pour the {{word.sample}} to just below the line",
+        "actions/#fill-pipette/label": "Fill the dropping pipette with {{word.sample}}",
+        "actions/#fill-pipette/stateChanges/0": "Fill the dropping pipette with {{word.sample}}: changes the named equipment and contents only.",
+        "actions/#fill-pipette/feedback/success": "The dropping pipette holds {{word.sample}}.",
+        "actions/#fill-pipette/interaction/accessibleLabel": "Fill the dropping pipette with {{word.sample}}",
+        "actions/#drops-to-line/label": "Add {{word.sample}} drop by drop to the line",
+        "actions/#drops-to-line/stateChanges/0": "Add {{word.sample}} drop by drop to the line: changes the named equipment and contents only.",
+        "actions/#drops-to-line/interaction/accessibleLabel": "Add {{word.sample}} drop by drop to the line",
+        "process/nodes/#pour-below-line-node/description": "Pour the {{word.sampleName}} from its bottle into the cylinder until the level is just below the {{config.targetVolumeMl}} mL line.",
+        "process/nodes/#fill-pipette-node/description": "Draw {{word.sample}} from the small {{noun.sample-portion-1}} into the dropping pipette.",
+        "process/nodes/#drops-to-line-node/description": "Hold the pipette over the cylinder and add {{word.sample}} a drop at a time until, at eye level, the bottom of the meniscus sits on the line. If it goes past, draw the excess back up with the pipette."
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import type { LabCompositionSourceDefinition, TechniqueDefinition } from "../../domain/types";
 import { buildExperiment, type BuildResult } from "../experiment/build";
+import { catalogueTechnique, catalogueTechniques, loadCatalogue, resolvePart, type Catalogue, type PublicReader } from "../experiment/catalogue";
 import type { Lab3DSummary } from "../labs3dSetup";
 import { checkExperiment, formatVerdict, type ExperimentVerdict, type Finding } from "./checkExperiment";
 import { checkPart, type PartHost, type PartVerdict } from "./checkPart";
@@ -9,9 +10,6 @@ import { checkPart, type PartHost, type PartVerdict } from "./checkPart";
  * `acceptance.test.ts` asserts, from one place. Files come through `read`, so the command reads them from disk
  * and nothing here touches a browser or file API.
  */
-
-/** A JSON file under `public/`, as `read("labs-3d", "index.json")`. */
-export type PublicReader = (folder: string, file: string) => Promise<unknown>;
 
 /** Answers by experiment id, each by compiled action id. */
 export type AnswersByExperiment = Record<string, Record<string, string | number>>;
@@ -25,24 +23,22 @@ export interface JudgedSubject {
 
 interface Shipped {
   summaries: Lab3DSummary[];
-  twins: Array<{ id: string; file: string }>;
+  catalogue: Catalogue;
   resolveTechnique: (id: string) => Promise<TechniqueDefinition>;
   read: PublicReader;
 }
 
 /**
- * The experiment list, the part list and a resolver: a listed part from `techniques-3d/`, anything else from
- * `techniques/`, as `resolve3DTechnique` in `labs3d.ts` finds them (that one fetches, and checks each part
- * against the bundled catalogue policy; the bundled build below applies the policy to the experiment).
+ * The experiment list, the parts library and a resolver: a technique the library names, made from its part,
+ * anything else from `techniques/`, as `resolve3DTechnique` in `labs3d.ts` finds them (that one fetches, and checks
+ * each part against the bundled catalogue policy; the bundled build below applies the policy to the experiment).
  */
 const shipped = async (read: PublicReader): Promise<Shipped> => {
   const summaries = (await read("labs-3d", "index.json")) as Lab3DSummary[];
-  const twins = (await read("techniques-3d", "twins.json")) as Array<{ id: string; file: string }>;
-  const resolveTechnique = async (id: string) => {
-    const twin = twins.find((candidate) => candidate.id === id);
-    return (await (twin ? read("techniques-3d", twin.file) : read("techniques", `${id}.json`))) as TechniqueDefinition;
-  };
-  return { summaries, twins, resolveTechnique, read };
+  const catalogue = await loadCatalogue(read);
+  const resolveTechnique = async (id: string) =>
+    (catalogueTechnique(catalogue, id) ? resolvePart(catalogue, id, {}) : read("techniques", `${id}.json`)) as Promise<TechniqueDefinition>;
+  return { summaries, catalogue, resolveTechnique, read };
 };
 
 /** A shipped experiment with the values its setup page offers first, built the way `loadLab3D` builds it. */
@@ -90,15 +86,15 @@ export const judgeExperiments = async (read: PublicReader, answers: AnswersByExp
 };
 
 /**
- * Each part in `techniques-3d/twins.json`, in its order. A part with no defaults of its own borrows from the first
- * shipped experiment that uses it, and its answers are that experiment's for its steps.
+ * Each technique the parts library says experiments compose, in its order. A part with no defaults of its own
+ * borrows from the first shipped experiment that uses it, and its answers are that experiment's for its steps.
  */
 export const judgeParts = async (read: PublicReader, answers: AnswersByExperiment = {}): Promise<JudgedSubject[]> => {
   const content = await shipped(read);
   const hosts = new Map<string, Promise<BuildResult>>();
   const judged: JudgedSubject[] = [];
-  for (const twin of content.twins) {
-    const part = (await content.read("techniques-3d", twin.file)) as TechniqueDefinition;
+  for (const twin of catalogueTechniques(content.catalogue).filter((entry) => entry.composable)) {
+    const part = await content.resolveTechnique(twin.id);
     const summary = content.summaries.find((candidate) => candidate.parts.some((entry) => entry.techniqueId === twin.id));
     const instanceId = summary?.parts.find((entry) => entry.techniqueId === twin.id)?.instanceId;
     let host: PartHost | undefined;

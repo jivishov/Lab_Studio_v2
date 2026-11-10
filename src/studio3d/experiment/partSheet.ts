@@ -4,8 +4,8 @@ import type { ContentsMaterial, ContentsMaterialKind, PartChoices, ProductMateri
 /**
  * What may vary in one generic part (stage S04 of the composable 3D plan, 2026-11-10;
  * `planning/2026-09-23_lab-studio-3d/proposals/C3D_GENERIC_PARTS_DESIGN.md`). A part module under
- * `scripts/practice3d/parts/` writes it beside the part's default technique, and the build writes it to
- * `public/techniques-3d/sheets/<id>.json`, plain data, so the browser can specialise the part as the build does.
+ * `scripts/practice3d/parts/` writes it beside the part's default technique, and the build puts it, plain data, in
+ * the part's entry in `public/techniques-3d/catalogue.json` (S05), so the browser specialises the part as the build does.
  */
 export interface PartSheet {
   schemaVersion: 1;

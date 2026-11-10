@@ -6,6 +6,7 @@ import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
 import type { RuntimeState, TechniqueDefinition } from "../../domain/types";
 import { createRuntimeState, type RuntimeDefinition } from "../../runtime";
 import { autoPlay } from "../check/autoPlay";
+import { catalogueTechnique, type CatalogueFile } from "../experiment/catalogue";
 import { applyLab3DSetup, type Lab3DSummary } from "../labs3dSetup";
 import { describeTechnique } from "../studio/techniqueCatalog";
 import { shelfLaidOut, shelfObserver } from "./shelfLayout";
@@ -18,7 +19,7 @@ import { shelfLaidOut, shelfObserver } from "./shelfLayout";
 
 const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
 const practice = read("public/techniques-3d/index.json") as Array<{ id: string; file: string }>;
-const twins = read("public/techniques-3d/twins.json") as Array<{ id: string; file: string }>;
+const library = read("public/techniques-3d/catalogue.json") as CatalogueFile;
 const labs = read("public/labs-3d/index.json") as Array<Lab3DSummary & { file: string }>;
 const catalogue = (read("public/techniques/index.json") as Array<{ id: string }>)
   .map(({ id }) => read(`public/techniques/${id}.json`) as TechniqueDefinition);
@@ -31,7 +32,10 @@ const compileLab = (entry: (typeof labs)[number]): Promise<RuntimeDefinition> =>
   return compileBundledLabCompositionWithPolicy({
     authority: "public-bundle", artifact: `public/labs-3d/${entry.file}`, catalogSource: source,
     compilationSource: applyLab3DSetup(source, entry, values),
-    resolveTechnique: async (id: string) => { const twin = twins.find((t) => t.id === id); return read(twin ? `public/techniques-3d/${twin.file}` : `public/techniques/${id}.json`); },
+    resolveTechnique: async (id: string) => {
+      const named = catalogueTechnique(library, id);
+      return read(named ? `public/techniques-3d/${named.file}` : `public/techniques/${id}.json`);
+    },
   } as Parameters<typeof compileBundledLabCompositionWithPolicy>[0]) as unknown as Promise<RuntimeDefinition>;
 };
 
