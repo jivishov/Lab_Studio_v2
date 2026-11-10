@@ -748,6 +748,16 @@ export const validateLabCompositionSourceShape = (
   return errors.length === 0 ? { ok: true, value: source, errors: [] } : { ok: false, errors };
 };
 
+/**
+ * Step-parameter names that the compiler's own naming patterns miss although each copy of a part owns what they
+ * name (B3 item 5 of the composable 3D plan, decided by Emil on 2026-11-10). The runtime turns `measurementPrefix`
+ * into reading names (`<prefix>-solvent-front`, `<prefix>-band-<id>`), so two copies with one prefix would write
+ * and read the same readings. A lab may always keep such a name as written (`preserveIds.references`). It gets a
+ * per-copy name only where the caller passes this table to the compiler as `perCopyParameterNames`: the 3D build
+ * does, the 2D paths do not, so every 2D lab compiles as before.
+ */
+export const PER_COPY_PARAMETER_NAMES: readonly string[] = ["measurementPrefix"];
+
 export const validateInstanceBindings = (
   source: LabCompositionSourceDefinition,
   instance: TechniqueInstanceRef,
@@ -941,7 +951,7 @@ export const validateInstanceBindings = (
     if (typeof value !== "string" || /^\{\{config\./.test(value)) return;
     if (/MeasurementIds?$/i.test(key) || /CalculationIds?$/i.test(key) || /ReferenceIds?$/i.test(key) || /OutputIds?$/i.test(key) || /ProgressIds?$/i.test(key) ||
       /EvidenceId$/i.test(key) || /EvidenceScopeId$/i.test(key) || /NotebookTag$/i.test(key) ||
-      /DataSeriesIds?$/i.test(key) || referenceKeys.has(key)) {
+      /DataSeriesIds?$/i.test(key) || referenceKeys.has(key) || PER_COPY_PARAMETER_NAMES.includes(key)) {
       ownerLocalReferences.add(value);
     }
   };

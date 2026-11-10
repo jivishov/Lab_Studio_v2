@@ -1,5 +1,6 @@
 import { compileBundledLabCompositionWithPolicy } from "../../data/bundledCatalogPolicyBoundary";
 import { compileLabComposition } from "../../data/compileLabComposition";
+import { PER_COPY_PARAMETER_NAMES } from "../../domain/compositionValidation";
 import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../../domain/types";
 import { validateLabCompositionSource } from "../../domain/validation";
 import { applyLab3DSetup, type Lab3DSummary } from "../labs3dSetup";
@@ -20,8 +21,9 @@ import type { Lab3DPartLabel } from "./types";
  *   `compileLabComposition` directly, because the policy boundary is for bundled files only (its own comment
  *   says generic and Studio paths do not call it). It uses only the techniques its resolver returns.
  *
- * Both apply the same setup values, prepared values and repairs. A thrown error becomes a diagnostic with the
- * thrower's own words, never an exception.
+ * Both apply the same setup values, prepared values and repairs, and both give each copy of a part its own
+ * `measurementPrefix` (`PER_COPY_PARAMETER_NAMES`, B3 item 5, decided 2026-11-10), which the 2D paths do not. A
+ * thrown error becomes a diagnostic with the thrower's own words, never an exception.
  */
 export type ExperimentAuthority = "bundled" | "teacher";
 
@@ -110,7 +112,7 @@ const compileTeacherExperiment = async (
   configured: LabCompositionSourceDefinition,
   resolveTechnique: (id: string) => Promise<TechniqueDefinition>,
 ): Promise<LabDefinition> => {
-  const compiled = await compileLabComposition(configured, resolveTechnique);
+  const compiled = await compileLabComposition(configured, resolveTechnique, { perCopyParameterNames: PER_COPY_PARAMETER_NAMES });
   if (compiled.compositionManifest?.status !== "compiled") {
     throw new Error(`Experiment "${configured.id}" did not compile to a compiled manifest.`);
   }
@@ -148,6 +150,7 @@ export const buildExperiment = async (input: BuildInput): Promise<BuildResult> =
         catalogSource: source,
         compilationSource: configured,
         resolveTechnique,
+        perCopyParameterNames: PER_COPY_PARAMETER_NAMES,
       })
       : await compileTeacherExperiment(configured, resolveTechnique);
     const lab = inRunOrder(fillStepText(withLabStopDistances(compiled), configured));

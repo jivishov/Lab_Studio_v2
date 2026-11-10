@@ -86,6 +86,8 @@ export const compileBundledLabCompositionWithPolicy = async (input: {
   compilationSource?: LabCompositionSourceDefinition;
   resolveTechnique: TechniqueResolver;
   witnessId?: string;
+  /** Passed to the compiler (`CompileLabCompositionOptions`); the 3D build passes `PER_COPY_PARAMETER_NAMES`. */
+  perCopyParameterNames?: readonly string[];
 }): Promise<LabDefinition> => {
   await assessBundledLabCatalogPolicy(
     input.authority,
@@ -104,7 +106,10 @@ export const compileBundledLabCompositionWithPolicy = async (input: {
   const compiled = await compileLabComposition(
     effectiveSource,
     resolveAndRecord,
-    input.witnessId ? { witnessId: input.witnessId } : {},
+    {
+      ...(input.witnessId ? { witnessId: input.witnessId } : {}),
+      ...(input.perCopyParameterNames ? { perCopyParameterNames: input.perCopyParameterNames } : {}),
+    },
   );
   const manifest = compiled.compositionManifest;
   const effectiveWitnessId = input.witnessId ?? effectiveSource.reachabilityWitnesses[0]?.id;

@@ -53,13 +53,16 @@ const model = (technique, distances) => {
 const text = (inputLabel) => ({ input: { inputMode: "text", inputLabel } });
 
 /**
- * The trial's readings keep their ids (`water-solvent-front`, `propanol-band-red`, …): the Rf template finds each band's
- * reading by the trial's measurement prefix, which the compiler does not scope. The two trials' ids differ by
- * solvent, so nothing collides; 2D's lab preserves its ids the same way.
+ * The trial's readings keep their ids (`water-solvent-front`, `propanol-band-red`, …), and so does its measurement
+ * prefix (`water`), from which the Rf template builds the same ids. The 3D build gives a prefix a per-copy name as it
+ * does a reading (B3 item 5, decided 2026-11-10), so keeping one without the other would break the Rf step. The two
+ * trials' ids differ by solvent, so nothing collides.
  */
 const readings = (technique) => ({
-  references: Object.fromEntries(technique.composition.evidenceOutputs
-    .filter((output) => output.kind === "measurement").map((output) => [output.referenceId, output.referenceId])),
+  references: Object.fromEntries([
+    ...new Set(technique.actions.map((action) => action.parameters?.measurementPrefix).filter(Boolean)),
+  ].map((prefix) => [prefix, prefix]).concat(technique.composition.evidenceOutputs
+    .filter((output) => output.kind === "measurement").map((output) => [output.referenceId, output.referenceId]))),
 });
 
 export default {

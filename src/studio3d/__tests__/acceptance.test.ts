@@ -53,10 +53,6 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
 // Today's parts have no defaults of their own, so each is checked with its bench and values in the first shipped
 // experiment that uses it. S05 makes defaults compulsory and removes every "no-defaults" warning.
 const NO_DEFAULTS = "warning no-defaults -";
-// The chromatography part played alone stops at its Rf step, and two copies share their reading names: the Rf step
-// finds each reading by `measurementPrefix`, which the compiler does not give a per-copy name, while it does give
-// one to the readings themselves. That is B3 item 5, asked of Emil on 2026-11-10; it stays until his answer is built.
-const CHROMATOGRAPHY_NAMES = ["error stops part--calculate-rf-node", "error shared-name copy-1--develop-node"];
 
 const PARTS: Record<string, { line: string; findings: string[] }> = {
   "transfer-3d": {
@@ -77,13 +73,16 @@ const PARTS: Record<string, { line: string; findings: string[] }> = {
     line: "FAIL Dry and Weigh a Precipitate (drying-3d): stops after 24 steps; 1 error, 1 warning",
     findings: [NO_DEFAULTS, "error stops part--precipitate-by-difference-node"],
   },
+  // Both complete alone and as two copies, each copy with its own readings, since the 3D build gives each copy its
+  // own `measurementPrefix` (B3 item 5, decided 2026-11-10). Before that, each stopped at "Calculate each band's Rf"
+  // and two copies shared the prefix.
   "paper-chromatography-water-3d": {
-    line: "FAIL Paper Chromatography (paper-chromatography-water-3d): stops after 28 steps; 2 errors, 4 warnings",
-    findings: [...chromatographyMaterial("part"), ...CHROMATOGRAPHY_NAMES],
+    line: "ok   Paper Chromatography (paper-chromatography-water-3d): completes in 31 steps; 4 warnings",
+    findings: chromatographyMaterial("part"),
   },
   "paper-chromatography-propanol-3d": {
-    line: "FAIL Paper Chromatography (2-propanol) (paper-chromatography-propanol-3d): stops after 30 steps; 2 errors, 4 warnings",
-    findings: [...chromatographyMaterial("part"), ...CHROMATOGRAPHY_NAMES],
+    line: "ok   Paper Chromatography (2-propanol) (paper-chromatography-propanol-3d): completes in 33 steps; 4 warnings",
+    findings: chromatographyMaterial("part"),
   },
   // Alone, there is no sample volume or precipitate mass to work from (measured by other parts in an experiment),
   // so the player cannot work out the answer. S05 gives a part's needed results defaults; S08 connects them.

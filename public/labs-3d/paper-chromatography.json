@@ -1804,6 +1804,7 @@
       },
       "preserveIds": {
         "references": {
+          "water": "water",
           "water-solvent-front": "water-solvent-front",
           "water-band-purple-overlap": "water-band-purple-overlap",
           "water-band-yellow": "water-band-yellow"
@@ -1914,6 +1915,7 @@
       },
       "preserveIds": {
         "references": {
+          "propanol": "propanol",
           "propanol-solvent-front": "propanol-solvent-front",
           "propanol-band-blue": "propanol-band-blue",
           "propanol-band-red": "propanol-band-red",

@@ -4,7 +4,8 @@ Built 2026-11-10 on `claude/lab-studio-3d`, starting from `988c4f5` (S02's fidel
 way to know whether a 3D experiment or part worked was to read it, or to write a test for it by hand. This stage
 adds checks that judge any built experiment and any part automatically, and one command that runs them on the
 shipped content. Nothing the product does changed: no file under `src/runtime`, `src/data` (the compiler), the
-2D paths or the shipped 3D content changed.
+2D paths or the shipped 3D content changed. The follow-up at the end, built the same day on Emil's answer to B3
+item 5, changed the compiler's naming for 3D builds and two lines of the shipped chromatography experiment.
 
 ## What was built
 
@@ -113,7 +114,7 @@ moves composing into `src/studio3d/experiment/`, and this should then use it.
 
 `npm run c3d:check -- --parts` exits 1. Transfer (4 steps), precipitation (11), filtration (13) and measuring
 volume (5) complete alone and as two copies, each copy with its own results. Drying, both chromatography parts
-and the hardness calculation fail.
+and the hardness calculation fail. (Since the follow-up, both chromatography parts complete too.)
 
 Each finding, and who deals with it:
 
@@ -133,7 +134,7 @@ Each finding, and who deals with it:
   alone** at its only step: there is no sample volume or precipitate mass to work from. S05 gives a part's needed
   results defaults; S08 connects them between parts.
 - **Both chromatography parts stop alone at "Calculate each band's Rf", and two copies share their reading
-  names.** This is B3 item 5, asked of Emil on 2026-11-10 (below).
+  names.** This is B3 item 5, asked of Emil on 2026-11-10 (below). The follow-up removed it.
 
 The test lists each of these by subject, severity, kind and step, with a comment naming the stage that removes
 it. A new finding, or one of these going away, fails the test.
@@ -148,15 +149,15 @@ by keeping the reading names as written (`preserveIds`, explained in `scripts/pr
 near line 55). With that workaround two copies of the same trial complete, but the second copy's readings replace
 the first's under the same names, so the first copy's results quietly point at the second copy's ruler readings.
 
-`measurementPrefix` is the only name of this kind in any 3D part. The compiler was not changed: the brief says
-not to, whatever is found. The question and the recommended answer are in the S03 status file.
+`measurementPrefix` is the only name of this kind in any 3D part. The stage itself did not change the compiler:
+the brief says not to, whatever is found. Emil answered the same day, and the follow-up below builds his answer.
 
 ## Answers to the plan's open questions (PLAN.md section 7)
 
 **Do two copies of one part collide?** Transfer, precipitation, filtration and measuring volume: no; two copies
 complete and each records its own results. Drying and the hardness calculation share no name a copy owns, but
 cannot play alone yet, so their two copies were not played. The two chromatography parts: yes, through
-`measurementPrefix`.
+`measurementPrefix`, until the follow-up below gave each copy its own.
 
 **Do the thirteen id-like names need a name per copy?** Today's 3D parts use four of them: `snapZoneId`,
 `attachmentSnapZoneId`, `chromatographyBandId` and `bandIds`. The first two name attachment points and the other
@@ -195,3 +196,46 @@ put one in a label and saw it left unfilled would now be reported by the placeho
 
 Not run, as the brief and the repository's validation policy say: the rest of the test suite, the content check,
 a browser look, and any performance measurement.
+
+## Follow-up: B3 item 5 built (2026-11-10)
+
+Emil answered "Yes, scope it." to the recommendation in the S03 status file: the compiler gives `measurementPrefix`
+a per-copy name, looking in the copy's kept names first, and the chromatography lab keeps its prefixes, so the
+shipped experiment compiles the same.
+
+**One finding changed how it is built.** The 2D paper chromatography lab (`public/labs/paper-chromatography.json`)
+goes through the same compiler, and its technique writes measurement prefixes ("water", "propanol",
+"choice-water-1" and so on) that it does not keep. Giving every prefix a per-copy name would have renamed the 2D
+lab's readings. So the per-copy name is something a caller asks for:
+
+- `src/domain/compositionValidation.ts` declares the table, `PER_COPY_PARAMETER_NAMES`, with one name,
+  `measurementPrefix`. The validator accepts a prefix among a copy's kept names (`preserveIds.references`) for
+  every caller, which only widens what a lab may keep.
+- The compiler (`src/data/compileLabComposition.ts`) takes a new option, `perCopyParameterNames`, empty by
+  default. A name in it is treated like a reading name: the copy's kept names first, otherwise the copy's prefix
+  (`trial-water--water`). A value supplied through a configuration slot is used as written, as for a reading name.
+- `compileBundledLabCompositionWithPolicy` passes the option through.
+- `src/studio3d/experiment/build.ts` passes the table on both its paths, a teacher's experiment and a bundled
+  file. Nothing else passes it, so every 2D lab, and every test that calls the compiler directly, compiles as
+  before.
+
+**The shipped experiment compiles to the same lab.** `scripts/practice3d/labs/paperChromatography.mjs` now keeps
+each trial's prefix beside its reading names, so `public/labs-3d/paper-chromatography.json` gained two lines
+(`"water": "water"` and `"propanol": "propanol"`) and nothing else, and the golden fingerprints did not change.
+Keeping the prefix matters: with the readings kept and the prefix not, the Rf step would look for
+`trial-water--water-band-yellow` while the measuring steps record `water-band-yellow`.
+
+**What the checks find now.** `npm run c3d:check` prints the same lines. In `npm run c3d:check -- --parts`, both
+chromatography parts now complete alone (31 and 33 steps) and as two copies, each copy finding its own readings;
+their four material warnings remain. The command still exits 1, for drying and the hardness calculation.
+
+**Tests.** `acceptance.test.ts` has the two new part lines. `experimentBuild.test.ts` gained three cases on the
+shipped chromatography experiment: it compiles the same with and without the option, because its prefixes are
+kept; with its kept names removed, the option gives each trial its own prefix, and the Rf step's solvent-front
+reading name matches it; without the option, the prefix stays as written, as on the 2D paths.
+
+**Checks.** Type-check clean. The `acceptance`, `goldenLabs`, `experimentBuild`, `shelfRoutes` and `lab3d` test
+files: 56 tests, passing. `npm run practice3d:check`: exit 0. The substrings the Cycle 5 and 6 checkers read from
+the compiler are all still there. `git diff --stat 9398b28` of the 2D paths, `src/runtime`, `public/techniques-3d`,
+`src/studio3d/equipment3d` and `public/assets` prints nothing. Not run, under the repository's validation policy:
+the 2D tests and the content check. No 2D caller passes the new option, so the 2D lab compiles as before.

@@ -32,6 +32,12 @@ const MAX_COMPILED_NODES = 10_000;
 export interface CompileLabCompositionOptions {
   witnessId?: string;
   status?: CompositionManifest["status"];
+  /**
+   * Step-parameter names given a per-copy name as the compiler's own patterns are (a lab's kept names first), such
+   * as `PER_COPY_PARAMETER_NAMES` in `src/domain/compositionValidation.ts`. None by default: a caller that passes
+   * none compiles exactly as before.
+   */
+  perCopyParameterNames?: readonly string[];
 }
 
 interface ExpandedInstance {
@@ -44,6 +50,7 @@ interface ExpandedInstance {
   nodeIds: Map<string, string>;
   validationRuleIds: Map<string, string>;
   configuration: Record<string, ActionParameterValue>;
+  perCopyParameterNames: ReadonlySet<string>;
 }
 
 const fail = (messages: readonly string[]): never => {
@@ -167,6 +174,7 @@ const rewriteBoundValue = (
     actionIds: ReadonlyMap<string, string>;
     nodeIds: ReadonlyMap<string, string>;
     references: Readonly<Record<string, string>>;
+    perCopyParameterNames: ReadonlySet<string>;
   },
   path = key,
 ): unknown => {
@@ -195,7 +203,7 @@ const rewriteBoundValue = (
       /NotebookTag$/i.test(key) || key === "tag" || new Set([
         "sourceMeasurements", "timeMeasurements", "measuredComponentMassIds", "tareMassIds",
         "repeatGroupId", "nextScopeId", "pairId", "systemId",
-      ]).has(key)) {
+      ]).has(key) || maps.perCopyParameterNames.has(key)) {
       // A string identity supplied by the lab is already a lab-owned/global reference. Scoping it
       // again would sever cross-instance evidence bindings such as measured volume -> calculation.
       return replacement;
@@ -230,7 +238,7 @@ const rewriteBoundValue = (
     /DataSeriesIds?$/i.test(key) || new Set([
       "sourceMeasurements", "timeMeasurements", "measuredComponentMassIds", "tareMassIds",
       "repeatGroupId", "nextScopeId", "pairId", "systemId",
-    ]).has(key)) {
+    ]).has(key) || maps.perCopyParameterNames.has(key)) {
     return maps.references[stringValue] ??
       (stringValue.startsWith(`${maps.scopeId}--`) ? stringValue : `${maps.scopeId}--${stringValue}`);
   }
@@ -341,6 +349,7 @@ const bindingMaps = (expanded: ExpandedInstance) => {
     actionIds: expanded.actionIds,
     nodeIds: expanded.nodeIds,
     references: expanded.source.preserveIds?.references ?? {},
+    perCopyParameterNames: expanded.perCopyParameterNames,
   };
 };
 
@@ -904,6 +913,7 @@ export const compileLabComposition = async (
   const nodeOwners = new Map(source.process.nodes.map((node) => [node.id, `lab-local node "${node.id}"`]));
   if (actionOwners.size !== source.actions.length) fail([`Lab "${source.id}" repeats a local action id.`]);
   if (nodeOwners.size !== source.process.nodes.length) fail([`Lab "${source.id}" repeats a local node id.`]);
+  const perCopyParameterNames: ReadonlySet<string> = new Set(options.perCopyParameterNames ?? []);
   const expanded: ExpandedInstance[] = [];
   const expandedByKey = new Map<string, ExpandedInstance>();
   for (const instance of source.techniqueInstances) {
@@ -927,6 +937,7 @@ export const compileLabComposition = async (
         nodeIds: new Map(),
         validationRuleIds: new Map(),
         configuration: { ...(selectedConfigurations.get(instance.instanceId) ?? {}) },
+        perCopyParameterNames,
       };
       for (const action of technique.actions) {
         item.actionIds.set(action.id, uniqueId(

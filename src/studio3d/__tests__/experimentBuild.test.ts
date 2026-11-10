@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import type { TechniqueDefinition } from "../../domain/types";
+import { compileLabComposition } from "../../data/compileLabComposition";
+import { PER_COPY_PARAMETER_NAMES } from "../../domain/compositionValidation";
+import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../../domain/types";
 import { buildExperiment, type BuildResult, type ExperimentAuthority } from "../experiment/build";
 import type * as Labs3D from "../labs3d";
 import type { Lab3DSummary } from "../labs3d";
@@ -88,5 +90,48 @@ describe("buildExperiment", () => {
     const [field] = summary.setup;
     await expect(labs3d.loadLab3D(summary, { ...defaults(summary), [field.id]: "" }))
       .rejects.toMatchObject({ message: `Enter ${field.label.toLowerCase()}.` });
+  });
+});
+
+/**
+ * B3 item 5 (composable 3D plan, decided 2026-11-10). The runtime makes a chromatography trial's reading names from
+ * its `measurementPrefix`, so the 3D build gives each copy of a part its own prefix, as the compiler already does for
+ * the readings. A lab may keep a prefix as written, as the shipped experiment does. The 2D paths pass no
+ * `perCopyParameterNames`, so they leave it as written.
+ */
+describe("a part's measurementPrefix", () => {
+  const chromatography = async () => {
+    const summary = (await labs3d.loadLab3DSummaries()).find((entry) => entry.id === "paper-chromatography")!;
+    return built(await build(summary, "teacher")).configured;
+  };
+  const withoutKeptNames = (source: LabCompositionSourceDefinition): LabCompositionSourceDefinition => {
+    const copy = structuredClone(source);
+    for (const instance of copy.techniqueInstances) delete instance.preserveIds?.references;
+    return copy;
+  };
+  const compile = (source: LabCompositionSourceDefinition, perCopy: boolean) =>
+    compileLabComposition(source, labs3d.resolve3DTechnique, perCopy ? { perCopyParameterNames: PER_COPY_PARAMETER_NAMES } : {});
+  const withPrefix = (lab: LabDefinition) =>
+    lab.actions.filter((action) => typeof action.parameters?.measurementPrefix === "string").map((action) => action.parameters!);
+  const prefixes = (lab: LabDefinition) => [...new Set(withPrefix(lab).map((parameters) => parameters.measurementPrefix))].sort();
+
+  it("is kept as written in the shipped experiment, which therefore compiles the same either way", async () => {
+    const configured = await chromatography();
+    const scoped = await compile(configured, true);
+    expect(prefixes(scoped)).toEqual(["propanol", "water"]);
+    expect(scoped).toEqual(await compile(configured, false));
+  });
+
+  it("gets a per-copy name from the 3D build when not kept, matching the readings made from it", async () => {
+    const lab = await compile(withoutKeptNames(await chromatography()), true);
+    expect(prefixes(lab)).toEqual(["trial-propanol--propanol", "trial-water--water"]);
+    const fronts = withPrefix(lab).filter((parameters) => parameters.solventFrontMeasurementId !== undefined);
+    expect(fronts).not.toHaveLength(0);
+    for (const parameters of fronts) expect(parameters.solventFrontMeasurementId).toBe(`${parameters.measurementPrefix}-solvent-front`);
+  });
+
+  it("stays as written when the caller passes no per-copy names, as the 2D paths do", async () => {
+    const lab = await compile(withoutKeptNames(await chromatography()), false);
+    expect(prefixes(lab)).toEqual(["propanol", "water"]);
   });
 });
