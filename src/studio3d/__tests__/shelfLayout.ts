@@ -36,3 +36,15 @@ export const shelfLaidOut = (state: RuntimeState, definition: SceneDefinition, l
   }
   return new Map(scene.tray.map((item) => [item.instanceId, item.spot]));
 };
+
+/**
+ * `shelfLaidOut` as the automatic player's `observe` (S02): the first state's spots kept as the start, then the shelf
+ * checked against them after every completed step.
+ */
+export const shelfObserver = (definition: SceneDefinition, label: string) => {
+  let start: ReadonlyMap<string, ShelfSpot> | undefined;
+  return (state: RuntimeState, node: { id: string } | null) => {
+    const spots = shelfLaidOut(state, definition, `${label} ${node?.id ?? "start"}`, start);
+    start ??= spots;
+  };
+};

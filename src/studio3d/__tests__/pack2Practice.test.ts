@@ -6,12 +6,13 @@ import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
 import { resolveActionInteraction } from "../../domain/interactions";
 import type { RuntimeState, TechniqueDefinition } from "../../domain/types";
 import { validateTechniqueDefinition } from "../../domain/validation";
-import { createRuntimeState, performRuntimeAction } from "../../runtime";
+import { performRuntimeAction } from "../../runtime";
 import { resolveActionInput } from "../../runtime/actionInputs";
 import { resolveInteractionIntent, type RuntimeInteractionIntent } from "../../runtime/interactionIntents";
 import { benchMoveRequest, intentTypeForInteraction, mergeActionInput } from "../adapters/sceneToIntent";
+import { attemptStep, autoPlay } from "../check/autoPlay";
 import { stepFlow } from "../player/stepRules";
-import { shelfLaidOut } from "./shelfLayout";
+import { shelfObserver } from "./shelfLayout";
 
 /**
  * Pack 2's 3D practice versions (decided 2026-10-05, PACK2_ATOMIZATION.md): each is listed only in the
@@ -25,27 +26,19 @@ const listed = read("public/techniques-3d/index.json") as Array<{ id: string; fi
 const practiceIndex = listed.filter((entry) => entry.pack === 2);
 const catalogue = read("public/techniques/index.json") as Array<{ id: string }>;
 
-/** Each practice version's setup, the student's entries, and the items moved to the bench before a step. */
-const PLAYS: Record<string, { config: Record<string, string>; inputs?: Record<string, string>; moves?: Record<string, string> }> = {
+/**
+ * Each practice version's setup. The automatic player reads the balance, sets the oven within its range, works out
+ * the calculation and makes the free moves itself (S02): the paper off the pan, the watch glass off it, the tongs and
+ * the scoop from the shelf.
+ */
+const PLAYS: Record<string, { config: Record<string, string> }> = {
   "transfer-practice": { config: { transferObservation: "The cylinder drained into the beaker." } },
   "hard-water-precipitation-practice": {
     config: { reagentVolumeMl: "15", precipitateMassG: "0.15", precipitateObservation: "A white precipitate formed.", completenessObservation: "No new cloudiness." },
   },
-  "filtration-practice": {
-    config: { precipitateMassG: "0.15", paperMassG: "0.552" },
-    inputs: { "weigh-paper": "0.5520" },
-    moves: { "fold-paper": "filter-paper-1" },
-  },
-  "drying-practice": {
-    config: { precipitateMassG: "0.15", paperMassG: "0.552", watchGlassMassG: "30", firstDryingMinutes: "12" },
-    inputs: { "weigh-glass": "30.0000", "set-oven": "115", "weigh-combined": "30.7020" },
-    moves: { "paper-onto-glass": "watch-glass-1", "first-to-pad": "crucible-tongs-1", "break-up": "scoopula-1" },
-  },
-  "thermal-decomposition-mass-loss-practice": {
-    config: {},
-    inputs: { "read-empty-crucible": "25.000", "read-loaded-crucible": "27.000", "read-first-cycle": "26.557", "read-final": "26.557", "calculate-composition": "0.443" },
-    moves: { "first-to-pad": "crucible-tongs-1" },
-  },
+  "filtration-practice": { config: { precipitateMassG: "0.15", paperMassG: "0.552" } },
+  "drying-practice": { config: { precipitateMassG: "0.15", paperMassG: "0.552", watchGlassMassG: "30", firstDryingMinutes: "12" } },
+  "thermal-decomposition-mass-loss-practice": { config: {} },
 };
 
 type Play = (typeof PLAYS)[string];
@@ -56,38 +49,12 @@ const load = (id: string, play: Play = PLAYS[id]): TechniqueDefinition =>
 const errorAdded = (before: RuntimeState, after: RuntimeState) =>
   after.feedbackQueue.slice(before.feedbackQueue.length).find((entry) => entry.severity === "error");
 
-/** One attempt at the current step through the process control; returns the state and any refusal. */
-const attempt = (technique: TechniqueDefinition, state: RuntimeState, id: string, play: Play = PLAYS[id]) => {
-  const action = technique.actions.find((candidate) => candidate.id === technique.process.nodes.find((n) => n.id === state.currentNodeId)!.actionId)!;
-  const interaction = resolveActionInteraction(action)!;
-  const intent = mergeActionInput({ origin: "keyboard", type: intentTypeForInteraction[interaction.type] } as RuntimeInteractionIntent,
-    resolveActionInput(action, play.inputs?.[action.id] ?? ""), action);
-  const resolved = resolveInteractionIntent(technique, state, intent);
-  if (!resolved.ok) return { state, refusal: resolved.feedback.message };
-  const next = performRuntimeAction(technique, state, resolved.request);
-  return { state: next, refusal: errorAdded(state, next)?.message };
-};
-
-/** Plays the technique up to (not including) the node of `stopBefore`, or to its end. */
+/** Plays the technique up to (not including) the step of `stopBefore`, or to its end, checking the 3D shelf at every step. */
 const playTo = (id: string, stopBefore?: string, play: Play = PLAYS[id]): { technique: TechniqueDefinition; state: RuntimeState } => {
   const technique = load(id, play);
-  let state = createRuntimeState(technique);
-  // The 3D shelf at every step (tray-to-shelf build, phase 4).
-  const start = shelfLaidOut(state, technique, `${id} start`);
-  for (const node of technique.process.nodes) {
-    if (node.actionId === stopBefore) break;
-    const action = technique.actions.find((candidate) => candidate.id === node.actionId)!;
-    const moved = play.moves?.[action.id];
-    if (moved) state = performRuntimeAction(technique, state, benchMoveRequest(moved, { x: 300, y: 380 }, 50));
-    for (let i = 0; i < 40 && !state.completedNodes.includes(node.id); i += 1) {
-      const result = attempt(technique, state, id, play);
-      if (result.refusal) throw new Error(`${id} ${node.id}: ${result.refusal}`);
-      state = result.state;
-    }
-    expect(state.completedNodes, `${id} ${node.id}`).toContain(node.id);
-    shelfLaidOut(state, technique, `${id} ${node.id}`, start);
-  }
-  return { technique, state };
+  const result = autoPlay(technique, { untilActionId: stopBefore, observe: shelfObserver(technique, id) });
+  expect(result.stop, id).toBeUndefined();
+  return { technique, state: result.state };
 };
 
 describe("Pack 2 3D practice versions", () => {
@@ -133,7 +100,7 @@ describe("Pack 2 3D practice versions", () => {
     const flowAt = (current: RuntimeState) =>
       stepFlow({ state: current, node, action, interaction: resolveActionInteraction(action), inputValue: "0.150", showGuidance: true });
     const answer = (current: RuntimeState, value: string) =>
-      attempt(technique, current, id, { ...PLAYS[id], inputs: { "precipitate-by-difference": value } }).state;
+      attemptStep(technique, current, { answers: { "precipitate-by-difference": value } }).state;
     expect(flowAt(state).canSubmitCalculation).toBe(true);
     const wrong = answer(state, "0.250");
     expect(wrong.calculations.find((entry) => entry.id === "precipitate-mass")?.passed).toBe(false);
@@ -147,8 +114,7 @@ describe("Pack 2 3D practice versions", () => {
 
   it("Filter a Precipitate pours the last portion exactly, at a mixture volume that leaves float noise (54.05 mL)", () => {
     // The decanted portions leave 6.049999999999997 mL; the last portion used to round to 6.05 mL and throw.
-    const play = { ...PLAYS["filtration-practice"], config: { mixtureVolumeMl: "54.05", precipitateMassG: "0.0075", paperMassG: "0.912" },
-      inputs: { "weigh-paper": "0.9120" } };
+    const play = { config: { mixtureVolumeMl: "54.05", precipitateMassG: "0.0075", paperMassG: "0.912" } };
     const { technique, state } = playTo("filtration-practice", undefined, play);
     expect(state.completedNodes).toHaveLength(technique.process.nodes.length);
     const byId = (id: string) => state.equipmentInstances.find((instance) => instance.id === id)!;
@@ -225,13 +191,13 @@ describe("Heat and Reweigh's burner and crucible", () => {
 
   it("refuses to light the burner with the lid not askew", () => {
     const { technique, state } = playTo(id, "light-burner-1");
-    const result = attempt(technique, patch(state, "crucible-with-lid-1", { lid: "closed" }), id);
+    const result = attemptStep(technique, patch(state, "crucible-with-lid-1", { lid: "closed" }));
     expect(result.refusal).toBe("The crucible's lid is not askew.");
   });
 
   it("refuses to heat over a yellow flame", () => {
     const { technique, state } = playTo(id, "warm-gently");
-    const result = attempt(technique, patch(state, "bunsen-burner-1", { flame: "yellow", collar: "nearly-closed" }), id);
+    const result = attemptStep(technique, patch(state, "bunsen-burner-1", { flame: "yellow", collar: "nearly-closed" }));
     expect(result.refusal).toBe("The flame is still yellow.");
   });
 
@@ -239,7 +205,7 @@ describe("Heat and Reweigh's burner and crucible", () => {
     const { technique, state } = playTo(id, "first-to-pad");
     const lit = performRuntimeAction(technique, patch(state, "bunsen-burner-1", { flame: "blue" }),
       benchMoveRequest("crucible-tongs-1", { x: 300, y: 380 }, 50));
-    const result = attempt(technique, lit, id);
+    const result = attemptStep(technique, lit);
     expect(result.refusal).toBe("The burner is still lit.");
     expect(result.state.attachments.some((relation) => relation.childInstanceId === "crucible-with-lid-1"
       && relation.zoneId === "ring-stand-crucible-seat")).toBe(true);
@@ -261,7 +227,7 @@ describe("Heat and Reweigh's burner and crucible", () => {
 
   it("refuses to take the hot crucible to the pad by hand", () => {
     const { technique, state } = playTo(id, "first-to-pad");
-    const result = attempt(technique, state, id);
+    const result = attemptStep(technique, state);
     expect(result.refusal).toBe("Use the crucible tongs.");
   });
 });
