@@ -9,24 +9,64 @@ so they run only in this worktree on this machine.
 Run any `.mts` probe from the worktree root:
 
 ```bash
-node --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs planning/2026-09-23_lab-studio-3d/probes/<file>.mts
+node --no-warnings --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs planning/2026-09-23_lab-studio-3d/probes/<file>.mts
 ```
+
+Since S02 (2026-11-10) no probe plays a technique or an experiment itself: those that play one call the automatic
+player, `src/studio3d/check/autoPlay.ts`, the same one the tests use. The section after the tables says what became
+of each probe that had its own playing loop.
 
 | File | What it checks |
 |---|---|
 | `validate-weighing.mts` | Weigh a Solid's teacher-prepared values: 32 checks (setup, five steps, roles, Studio workflows) |
 | `validate-transmittance.mts` | transmittance-dilution's settings, literal volumes, %T and generator byte parity: 28 checks |
 | `probe-catalog-policy.mts` | The bundled-catalogue policy (as the loader applies it) on all five Pack 1 techniques |
-| `probe-dilution.mts` | Dilute a Stock Solution through the runtime: the whole run, an overshoot, an early "at the line", plus validation, the composition contract, the evidence audit and the policy |
-| `probe-making-solution.mts` | Make a Solution through the runtime: the whole run with the flask's contents after every step, an overshoot at the mark, the setup rules, validation, the composition contract, the derived effects, the evidence audit and the policy |
-| `probe-transmittance-steps.mts` | transmittance-dilution step by step through the Confirm path, printing attachments and volumes (`node … probe-transmittance-steps.mts 28`) |
-| `probe-making-solution-baseline.mts` | Make a Solution and the old dilution as they behaved before atomization (the reagent bottle starts empty; "dissolve" creates the solute) |
+| `probe-dilution.mts` | Dilute a Stock Solution: the whole run by the automatic player with the volumes after every step; an overshoot at the mark and an early "at the line", each played up to its step and tried once with the drops off; the stopper step skipped, with the inversion sent once in its place; plus validation, the composition contract, the evidence audit and the policy |
+| `probe-making-solution.mts` | Make a Solution: the whole run by the automatic player with the flask's contents after every step; an overshoot at the mark tried once, with the runtime's advice; a swirl sent before its step; the setup rules, validation, the composition contract, the derived effects, the evidence audit and the policy |
+| `probe-transmittance-steps.mts` | transmittance-dilution through its first N steps (default 14) by the automatic player, printing the attachments and volumes after each (`node … probe-transmittance-steps.mts 28`) |
 | `probe-derived-effects.mts` | The handler-derived effect of transmittance-dilution's atomless actions (what `legacyActionEffects` must match) |
-| `probe-practice.mts <id> '<config json>' [watch ids]` | A Pack 2 practice version through the runtime by the process control, with validation, the composition contract, derived effects, the evidence audit and the policy. Env: `PROBE_INPUTS` (action id → entry), `PROBE_MOVES` (action id → items moved to the bench first), `PROBE_DUMP` (an item to print), `PROBE_DIR` (another folder, such as `public/techniques`) |
+| `probe-practice.mts <id> '<config json>' [watch ids]` | A practice version played by the automatic player, with the watched items after every step, plus validation, the composition contract, derived effects, the evidence audit and the policy. Env: `PROBE_INPUTS` (action id → answer, in place of what the player would type), `PROBE_MOVES` (action id → one item moved to the bench first, in place of the player's own moves), `PROBE_DUMP` (an item to print), `PROBE_DIR` (another folder, such as `public/techniques`) |
 | `probe-hosts-and-slots.mts` | Standalone blockers, host labs and setup slots of measuring-volume, making-solution and dilution |
 | `probe-d8-compile.mts <labId> [instance=practiceId]` | A bundled lab through the loader's seam (`compileBundledLabCompositionWithPolicy`): the compiled manifest, the step order and the bench; optionally one instance swapped for its practice version, to show why it does not compose (D8 brief) |
-| `probe-d8-twins.mts` | D8 option (iv): the 3D `intro-filtration-demo` composed from twins (the Pack 2 practice versions marked `composable`) and Pack 1's measuring-volume, with mechanically derived bindings, compiled with the policy and played through the runtime. Env: `PROBE_INPUTS` and `PROBE_MOVES` by compiled action id (`filtration--weigh-paper`), `PROBE_TITLES`, and `PROBE_ROUND`, a probe-only workaround for the `filterInPortions` defect it found (it did not get past it; fixed on 2026-10-10, and since then the probe plays all 31 steps without it) |
-| `probe-lab3d.mts [labId] ['{"field":"value"}']` | D8 E3, the successor of `probe-d8-twins.mts`: a generated 3D lab from `public/labs-3d/` with its setup defaults (or the JSON's values) applied as the setup page applies them, compiled with the 3D resolver's order (a twin listed in `public/techniques-3d/twins.json`, else `public/techniques/`) through the loader's seam, and played through the runtime. A drop-to-the-line step plays the drops it needs plus `PROBE_DROPS_OFF` (default 0; 2026-10-10: ±3 is accepted, ±5 refused), then accepts; with `PROBE_DRAW_BACK` (drops' worth, at a `markDrawBack` step) it then draws that much back up into the pipette and accepts again (+10 and 10 back is accepted; at most 40 drops per request, so split larger runs). The typed inputs default to the setup's sample volume (`measuring-volume--read-volume`) and paper mass. It lists any `{{config.*}}` the compiler left in step text (the 3D loader fills it, `fillStepText`). Env: `PROBE_INPUTS`, `PROBE_MOVES` (compiled action ids), `PROBE_TITLES`, `PROBE_DROPS_OFF` and `PROBE_DRAW_BACK`; no workaround |
+| `probe-lab3d.mts [labId] ['{"field":"value"}']` | A shipped 3D experiment from `public/labs-3d/`, built as `#/3d/play/<labId>` builds it (`buildExperiment`) with its setup defaults or the JSON's values: the build's refusals if it refuses, else the steps, the bench, the steps per part and any `{{config.*}}` left in step text; then played by the automatic player with the model answers (`src/studio3d/__tests__/support/modelAnswers.ts`), printing each completed step, where it stopped and why, every item that is not empty, and the measurements. Env, by compiled action id: `PROBE_INPUTS` (answers in place of the player's), `PROBE_MOVES` (one item moved first, in place of the player's moves), `PROBE_TITLES=1`; `PROBE_DROPS_OFF` plays every drop-to-the-line step that many drops past the line (negative: short), and `PROBE_DRAW_BACK` then draws that many back up before "at the line" |
+
+## What became of the probes that played by hand (S02, 2026-11-10)
+
+Seven probes drove the runtime with their own loops, each with its own typed answers and special cases. Each now
+either calls the automatic player or is gone. The old and new output were compared on the same values.
+
+- `probe-lab3d.mts` is now a short script: it builds the experiment with `buildExperiment`, the Studio's one route,
+  and hands it to `autoPlay`. It no longer needs typed inputs or moves for the shipped experiments: the player reads
+  the cylinder and the balance and lifts the folded paper off the pan itself. On `intro-filtration-demo` it ends as
+  before (33 of 33, the same measurements and contents), and it now plays `hard-water-demo` (59 of 59) and
+  `paper-chromatography` (81 of 81) too. With `PROBE_DROPS_OFF=10` it stops at the first drop-to-the-line step with
+  "The meniscus is past the line."
+- `probe-d8-twins.mts` is deleted. It showed in October that a 3D filtration lab could be composed from the practice
+  versions, with bindings derived mechanically. That lab now ships as `intro-filtration-demo`, which
+  `probe-lab3d.mts` builds and `lab3d.test.ts` and `goldenLabs.test.ts` play to the end. The probe's own
+  mechanically bound lab had stopped completing: on 2026-11-10 it stopped after 22 of 31 steps.
+- `probe-making-solution-baseline.mts` is deleted. It recorded how Make a Solution and the old dilution behaved
+  before the techniques were atomized, and no longer runs: the dilution file now requires a stock concentration the
+  probe does not pass, so it fails while applying the values. The atomized versions are played to the end by
+  `makingSolutionScene.test.ts` and `shelfRoutes.test.ts`, and by the two probes below.
+- `probe-dilution.mts` is converted. The static checks are unchanged. The good run is the player's (12 of 12, the
+  same volumes after every step). The overshoot and the early "at the line" play up to their step and try it once
+  with three drops too many or five too few, and get the runtime's refusal word for word. The skipped stopper sends
+  the inversion once at the stopper step; that is a single check that the resolver refuses it, not a loop.
+- `probe-making-solution.mts` is converted the same way: the good run is the player's (14 of 14, the same contents
+  after every step), the overshoot at the mark is tried once, and the early swirl is a single refused send. The old
+  probe then played on to the end; a refused send changes nothing, so that run is the good run.
+- `probe-practice.mts` is converted: the static checks are unchanged and the run is the player's. It plays further
+  than before without help: `drying-practice` now completes (26 of 26) with only its configuration, where the old
+  probe stopped at the first balance reading unless it was given the reading in `PROBE_INPUTS`. `PROBE_MOVES` now
+  takes one item per step, which is all any step has needed.
+- `probe-transmittance-steps.mts` is converted: the player plays up to step N and the probe prints after each step.
+  For `28` its output is line for line the old output, without the input-field dumps it printed while the typed
+  answers were being worked out (the player types them now). Its `patch` mode is gone: the insert-cuvette snap zone
+  and the remove-cuvette source it patched in have been in the technique file since.
+
+The test files' own copies of the player went the same way in S02; the evidence note,
+`evidence/C3D_S02_AUTOMATIC_PLAYER_EVIDENCE.md`, has the whole account.
 
 `look-dilution.cjs` is the one-look visual spot check (G1) used when the app's browser pane could
 not draw (a hidden pane stops animation frames). It drives Dilute a Stock Solution through the

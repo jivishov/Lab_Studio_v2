@@ -1,14 +1,18 @@
 // Probe: the atomized Make a Solution through the runtime (Confirm path, rinses, the swirl, drops and
 // inversions), plus validation, the composition contract, the evidence audit, the setup rules and the
 // catalogue policy. Not a test run.
+// Converted in S02 (2026-11-10): the runs are the automatic player's (src/studio3d/check/autoPlay.ts); the probe
+// has no playing loop of its own. The overshoot plays up to its step and tries it once three drops past the line.
+//   node --no-warnings --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs \
+//     planning/2026-09-23_lab-studio-3d/probes/probe-making-solution.mts
 import { readFile } from "node:fs/promises";
 const root = "file:///C:/Users/EmilJivishov/Projects/Lab_studio/tmp/lab-studio-3d/";
 const { applyTechniqueConfiguration } = await import(root + "src/data/techniqueConfiguration.ts");
-const { createRuntimeState, performRuntimeAction } = await import(root + "src/runtime/index.ts");
 const { resolveInteractionIntent } = await import(root + "src/runtime/interactionIntents.ts");
 const { resolveActionInteraction } = await import(root + "src/domain/interactions.ts");
 const { intentTypeForInteraction, mergeActionInput } = await import(root + "src/studio3d/adapters/sceneToIntent.ts");
 const { resolveActionInput } = await import(root + "src/runtime/actionInputs.ts");
+const { attemptStep, autoPlay, playTo } = await import(root + "src/studio3d/check/autoPlay.ts");
 const { validateTechniqueDefinition } = await import(root + "src/domain/validation.ts");
 const { validateTechniqueCompositionContract } = await import(root + "src/domain/compositionValidation.ts");
 const { deriveActionEffectContract } = await import(root + "src/domain/atomRegistry.ts");
@@ -37,61 +41,32 @@ console.log("audit:", JSON.stringify(auditStandaloneEvidence(def)));
 
 const describe = (c: any) => c ? `${c.kind} "${c.label}" vol ${c.volumeMl} mass ${c.massG} solutes ${JSON.stringify(c.solutes?.map((s: any) => [s.id, s.amount, s.unit]))}${c.concentration ? ` conc ${c.concentration.value.toFixed(3)} ${c.concentration.unit}` : ""} ${c.visualState}/${c.wetState}` : "-";
 
-const run = (mode: "good" | "overshoot" | "swirl-out-of-sequence") => {
-  let state = createRuntimeState(def);
-  const out: string[] = [];
-  const send = (action: any, intent: any) => {
-    const merged = mergeActionInput({ origin: "keyboard", ...intent }, resolveActionInput(action, ""), action);
-    const result = resolveInteractionIntent(def, state, merged);
-    if (!result.ok) return "REFUSED " + result.feedback.message;
-    const before = state.feedbackQueue.length;
-    state = performRuntimeAction(def, state, result.request);
-    const added = state.feedbackQueue.slice(before);
-    const err = added.find((f: any) => f.severity === "error");
-    return err ? "ERROR " + err.message + " / " + (err.recovery ?? "") : (added.at(-1)?.message ?? "ok(no feedback)");
-  };
-  for (const node of def.process.nodes) {
-    if (state.currentNodeId !== node.id) { out.push(`stuck before ${node.id} (current ${state.currentNodeId})`); break; }
-    const action = def.actions.find((a: any) => a.id === node.actionId);
-    const interaction = resolveActionInteraction(action);
-    let note = "";
-    if (mode === "swirl-out-of-sequence" && action.id === "fill-water-half") {
-      // A swirl sent before its step (the flask is not yet half full) is refused as out of sequence.
-      const swirl = def.actions.find((a: any) => a.id === "swirl-to-dissolve");
-      out.push("swirl before its step -> " + send(swirl, { type: "notebookRecordIntent" }));
-    }
-    if (interaction.type === "dispenseDrops") {
-      const target = mode === "overshoot" ? 23 : 20;
-      let sent = 0;
-      while (sent < target) {
-        const n = Math.min(40, target - sent);
-        note = send(action, { type: "dispenseDropIntent", runtimeParameters: { dropCount: n } });
-        sent += n;
-        if (note.startsWith("REFUSED") || note.startsWith("ERROR")) break;
-      }
-      note = `${sent} drops; accept -> ` + send(action, { type: "dispenseCompleteIntent" });
-    } else if (action.id === "invert-to-mix") {
-      for (let i = 0; i < 10; i += 1) note = send(action, { type: "notebookRecordIntent" });
-    } else if (typeof action.parameters.rinsePortions === "number") {
-      // A rinse is several squirts (decided 2026-10-05); each but the last is progress within the step.
-      const notes = [];
-      for (let i = 0; i < action.parameters.rinsePortions; i += 1) notes.push(send(action, { type: "rinseIntent" }));
-      note = notes.join(" / ");
-    } else {
-      note = send(action, { type: intentTypeForInteraction[interaction.type] });
-    }
-    const of = (id: string) => state.equipmentInstances.find((e: any) => e.id === id);
-    out.push(`${node.id}: ${note}`);
-    out.push(`      flask ${describe(of("volumetric-flask-1")?.contents)} | boat ${describe(of("weigh-boat-1")?.contents)} | funnel ${of("funnel-1")?.contents.wetState} | wash ${of("wash-bottle-1")?.contents.volumeMl}`);
-    if (note.includes("REFUSED") || note.includes("ERROR")) break;
-  }
-  out.push("attachments " + JSON.stringify(state.attachments.map((a: any) => [a.childInstanceId, a.parentInstanceId, a.zoneId])));
-  out.push("measurements " + JSON.stringify(state.measurements.map((m: any) => [m.id, m.value, m.unit])));
-  out.push("notebook tags " + JSON.stringify(state.notebook.map((n: any) => n.tags)));
-  out.push("complete " + state.completedNodes.length + "/" + def.process.nodes.length);
-  return out;
-};
-for (const mode of ["good", "overshoot", "swirl-out-of-sequence"] as const) {
-  console.log("=====", mode);
-  for (const line of run(mode)) console.log("  ", line);
-}
+const of = (state: any, id: string) => state.equipmentInstances.find((e: any) => e.id === id);
+const items = (state: any) =>
+  `      flask ${describe(of(state, "volumetric-flask-1")?.contents)} | boat ${describe(of(state, "weigh-boat-1")?.contents)} | funnel ${of(state, "funnel-1")?.contents.wetState} | wash ${of(state, "wash-bottle-1")?.contents.volumeMl}`;
+const said = (state: any, nodeId: string) => state.feedbackQueue.filter((f: any) => f.nodeId === nodeId).at(-1)?.message ?? "";
+
+console.log("===== good");
+const good = autoPlay(def, { observe: (state: any, node: any) => { if (node) console.log(`   ${node.id}: ${said(state, node.id)}
+${items(state)}`); } });
+if (good.stop) console.log(`   STOPPED (${good.stop.kind}) at ${good.stop.nodeId}: ${good.stop.reason}`);
+console.log("   attachments " + JSON.stringify(good.state.attachments.map((a: any) => [a.childInstanceId, a.parentInstanceId, a.zoneId])));
+console.log("   measurements " + JSON.stringify(good.state.measurements.map((m: any) => [m.id, m.value, m.unit])));
+console.log("   notebook tags " + JSON.stringify(good.state.notebook.map((n: any) => n.tags)));
+console.log("   complete " + good.state.completedNodes.length + "/" + def.process.nodes.length);
+
+// The drops to the mark tried once three past the line; the runtime's message and what it says to do about it.
+console.log("===== overshoot");
+const tried = attemptStep(def, playTo(def, { actionId: "bring-to-mark-dropwise" }), { mistakes: { extraDrops: 3 } });
+const error = tried.state.feedbackQueue.filter((f: any) => f.severity === "error").at(-1);
+console.log(`   bring-to-mark-dropwise: +3 drops -> ${tried.refusal ? `REFUSED ${tried.refusal} / ${error?.recovery ?? ""}` : "accepted (should refuse)"}`);
+console.log(items(tried.state));
+
+// A swirl sent before its step (the flask is not yet half full), once, as the 3D player would send it. A refused
+// intent changes nothing, so the run would go on as the good run does.
+console.log("===== swirl-out-of-sequence");
+const atHalf = playTo(def, { actionId: "fill-water-half" });
+const swirl = def.actions.find((a: any) => a.id === "swirl-to-dissolve");
+const sent = resolveInteractionIntent(def, atHalf, mergeActionInput({ origin: "keyboard", type: intentTypeForInteraction[resolveActionInteraction(swirl).type] },
+  resolveActionInput(swirl, ""), swirl));
+console.log(`   swirl before its step -> ${sent.ok ? "accepted (should refuse)" : "REFUSED " + sent.feedback.message}`);
