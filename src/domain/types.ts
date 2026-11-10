@@ -445,6 +445,68 @@ export type ActionAnalysisContract =
       outputCalculationId: string;
     };
 
+/**
+ * A calculation whose arithmetic is declared as data (stage S06 of the composable 3D plan; B3 item 2, approved by
+ * Emil on 2026-11-09). A calculate step whose `parameters.template` is "formula" carries one beside its parameters,
+ * as `analysis` is carried, because a parameter holds only flat values. Its `calculationId`, `unit` and `tolerance`
+ * stay in the parameters under the names every template uses. The runtime works the tree out with `evaluateFormula`
+ * (`src/runtime/formula.ts`) and marks the student's answer as the templates do; no text is ever evaluated.
+ */
+export interface ActionFormulaContract {
+  tree: FormulaNode;
+  /** The recorded values the tree names, by the name it uses. */
+  inputs: Record<string, FormulaInput>;
+  constants?: Record<string, FormulaConstant>;
+  /** Rounds the expected answer as the templates round theirs, `Number(x.toFixed(n))`; omitted, nothing is rounded. */
+  decimalPlaces?: number;
+}
+
+/**
+ * One operation or one value. `add` and `mul` take two or more arguments and work left to right, so
+ * `mul(a, b, c)` is `(a × b) × c`; `sub` and `div` take exactly two.
+ */
+export type FormulaNode =
+  | { op: FormulaOperation; args: FormulaNode[] }
+  | { input: string }
+  | { constant: string }
+  | { number: number };
+
+/**
+ * The four operations and how many arguments each takes. The validator, the runtime's evaluator and the formula
+ * editor all read this one table.
+ */
+export const FORMULA_OPERATIONS = {
+  add: { minArgs: 2, maxArgs: Number.POSITIVE_INFINITY },
+  sub: { minArgs: 2, maxArgs: 2 },
+  mul: { minArgs: 2, maxArgs: Number.POSITIVE_INFINITY },
+  div: { minArgs: 2, maxArgs: 2 },
+} as const;
+
+export type FormulaOperation = keyof typeof FORMULA_OPERATIONS;
+
+export const isFormulaOperation = (value: unknown): value is FormulaOperation =>
+  typeof value === "string" && Object.hasOwn(FORMULA_OPERATIONS, value);
+
+export const formulaTakesArgumentCount = (op: FormulaOperation, count: number): boolean =>
+  count >= FORMULA_OPERATIONS[op].minArgs && count <= FORMULA_OPERATIONS[op].maxArgs;
+
+/**
+ * A value the formula reads: a recorded measurement or an earlier calculation, never both. The reference names end
+ * in `MeasurementId` and `CalculationId` so the compiler renames them as it renames every other reference, and keeps
+ * one bound through a configuration slot as written, which is how a part reads another part's result. `label` is
+ * the plain name a student is shown if the value has not been recorded.
+ */
+export type FormulaInput =
+  | { sourceMeasurementId: string; sourceCalculationId?: never; label?: string }
+  | { sourceCalculationId: string; sourceMeasurementId?: never; label?: string };
+
+/** A fixed number in a formula. A number a student is given needs a label and a source, so both are required. */
+export interface FormulaConstant {
+  value: number;
+  label: string;
+  source: string;
+}
+
 export interface ActionRuntimeRepeatContract {
   countMeasurementId: string;
   outputMeasurementId: string;
@@ -556,6 +618,8 @@ export interface ActionDefinition {
   volume?: ActionVolumeContract;
   mass?: ActionMassContract;
   analysis?: ActionAnalysisContract;
+  /** The arithmetic of a calculate step whose `parameters.template` is "formula" (`ActionFormulaContract`). */
+  formula?: ActionFormulaContract;
   runtimeRepeat?: ActionRuntimeRepeatContract;
   sourceInventory?: ActionSourceInventoryContract;
   solidTransfer?: ActionSolidTransferContract;
