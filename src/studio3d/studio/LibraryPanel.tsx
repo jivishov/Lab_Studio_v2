@@ -5,6 +5,7 @@ import { studioTemplates, type StudioTemplate } from "../../studio/studioState";
 import { equipment3dAssetUrl, equipment3dEntry } from "../equipment3d/readiness";
 import { catalogueSpecs } from "../player/panels";
 import { Icon } from "../ui/Icon";
+import type { PartFamily } from "./experiment/partsLibrary";
 import { INTERACTION_ICON } from "./flowModel";
 import { writeLibraryDrag, type LibraryDrag } from "./libraryDrag";
 import type { StageView } from "./studioUi";
@@ -15,8 +16,11 @@ import { TECHNIQUE_STATUS, type CatalogueTechnique } from "./techniqueCatalog";
  * only; step templates are the generic single-step blueprints (plan §2.1), grouped by the
  * interaction their verb derives; equipment comes from the catalogue, with its 3D status. Every
  * card can be dragged onto the stage, or clicked (or Enter) to add it at the default place.
+ *
+ * An experiment built from parts (stage S09) is offered the parts library instead of techniques
+ * and steps: each part and preset under its family, with the catalogue's description.
  */
-export type LibraryTab = "techniques" | "steps" | "equipment";
+export type LibraryTab = "techniques" | "steps" | "equipment" | "parts";
 export type { StageView };
 
 const TIPS: Record<StageView, Record<LibraryTab, string>> = {
@@ -24,17 +28,27 @@ const TIPS: Record<StageView, Record<LibraryTab, string>> = {
     techniques: "Click a technique to configure it, then add it after the last step.",
     steps: "Drag onto the flow, or onto a connection to insert it there. Click or Enter adds after the selected step.",
     equipment: "Equipment is arranged in the Starting bench view.",
+    parts: "Drag onto the flow, or onto an arrow to insert it there. Click or Enter adds after the selected part.",
   },
   bench: {
     techniques: "Techniques are added in the Flow view.",
     steps: "Steps are added in the Flow view.",
     equipment: "Drag onto the bench. Drag back to the shelf to return. Click or Enter adds at the next free spot.",
+    parts: "Parts are added in the Flow view.",
   },
   preview: {
     techniques: "Techniques are added in the Flow view.",
     steps: "Selecting a step starts the preview there.",
     equipment: "Equipment is arranged in the Starting bench view.",
+    parts: "Parts are added in the Flow view.",
   },
+};
+
+const SECTION: Record<LibraryTab, { label: string; icon: string }> = {
+  techniques: { label: "Techniques", icon: "cards" },
+  steps: { label: "Steps", icon: "move" },
+  equipment: { label: "Equipment", icon: "flask" },
+  parts: { label: "Parts", icon: "cards" },
 };
 
 /** The generic templates, and the icon their verb's interaction carries (§3.6). */
@@ -104,12 +118,14 @@ export const StatusChip = ({ status }: { status: CatalogueTechnique["status"] })
   return <span className={`s3d-chip s3d-chip--${s.tone}`}><Icon name={s.icon} size={12} />{s.label}</span>;
 };
 
-export const LibraryPanel = ({ artifactKind, view, techniques, loading, readOnly, onAdd, onDragItem, onRailOpen }: {
+export const LibraryPanel = ({ artifactKind, view, techniques, loading, readOnly, parts, onAdd, onDragItem, onRailOpen }: {
   artifactKind: StudioArtifactKind;
   view: StageView;
   techniques: CatalogueTechnique[];
   loading: boolean;
   readOnly: boolean;
+  /** Given when an experiment built from parts is open: its library, undefined while the catalogue loads. */
+  parts?: { families: PartFamily[] | undefined; error?: string };
   onAdd: (item: LibraryDrag) => void;
   /** The card being dragged, so the inspector can name the operation that will run (frame S2). */
   onDragItem?: (item: LibraryDrag | undefined) => void;
@@ -117,61 +133,86 @@ export const LibraryPanel = ({ artifactKind, view, techniques, loading, readOnly
   onRailOpen?: () => void;
 }) => {
   const experiment = artifactKind === "lab";
-  const [tab, setTab] = useState<LibraryTab>(experiment ? "techniques" : "steps");
+  const sections: LibraryTab[] = parts ? ["parts", "equipment"] : experiment ? ["techniques", "steps", "equipment"] : ["steps", "equipment"];
+  const [tab, setTab] = useState<LibraryTab>(sections[0]);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
-  const shownTab: LibraryTab = !experiment && tab === "techniques" ? "steps" : tab;
+  const shownTab: LibraryTab = sections.includes(tab) ? tab : sections[0];
 
   const templates = useMemo(() => genericTemplates.filter((t) => matches(q, t.title, t.description, t.verb)), [q]);
   const techniqueList = useMemo(() => techniques.filter((t) => matches(q, t.title, t.id, t.description)), [q, techniques]);
   const equipment = useMemo(() => v1EquipmentCatalog.filter((e) => matches(q, e.label, e.id, e.category)), [q]);
   const publishedTemplates = useMemo(() => techniqueTemplates.filter((t) => matches(q, t.title, t.techniqueId)), [q]);
-  const count = shownTab === "techniques" ? techniqueList.length : shownTab === "steps" ? templates.length + publishedTemplates.length : equipment.length;
+  const partFamilies = useMemo(() => (parts?.families ?? [])
+    .map((family) => ({ ...family, cards: family.cards.filter((c) => matches(q, c.title, c.description, family.label)) }))
+    .filter((family) => family.cards.length), [parts?.families, q]);
+  const count = shownTab === "techniques" ? techniqueList.length : shownTab === "steps" ? templates.length + publishedTemplates.length
+    : shownTab === "parts" ? partFamilies.reduce((sum, family) => sum + family.cards.length, 0) : equipment.length;
 
-  const card = (item: LibraryDrag, label: string, body: React.ReactNode, className = "") => (
-    <div
-      key={`${item.kind}:${item.id}`}
-      className={`s3d-lib-card ${className}${readOnly ? " is-disabled" : ""}`}
-      role="button"
-      tabIndex={0}
-      aria-disabled={readOnly}
-      aria-label={`Add ${label}`}
-      draggable={!readOnly}
-      onDragStart={(event) => { writeLibraryDrag(event.dataTransfer, item); onDragItem?.(item); }}
-      onDragEnd={() => onDragItem?.(undefined)}
-      onClick={() => { if (!readOnly) onAdd(item); }}
-      onKeyDown={(event) => activate(event, () => { if (!readOnly) onAdd(item); })}
-    >
-      {body}
-      {readOnly ? null : <span className="s3d-lib-card__plus" aria-hidden="true"><Icon name="plus" size={13} /></span>}
-    </div>
-  );
+  /** A library card; `unavailable` says why it cannot be added, and leaves it neither draggable nor pressable. */
+  const card = (item: LibraryDrag, label: string, body: React.ReactNode, className = "", unavailable?: string) => {
+    const disabled = readOnly || Boolean(unavailable);
+    return (
+      <div
+        key={`${item.kind}:${item.id}`}
+        className={`s3d-lib-card ${className}${disabled ? " is-disabled" : ""}`}
+        role="button"
+        tabIndex={0}
+        aria-disabled={disabled}
+        aria-label={unavailable ? `${label}: ${unavailable}` : `Add ${label}`}
+        draggable={!disabled}
+        onDragStart={(event) => { writeLibraryDrag(event.dataTransfer, item); onDragItem?.(item); }}
+        onDragEnd={() => onDragItem?.(undefined)}
+        onClick={() => { if (!disabled) onAdd(item); }}
+        onKeyDown={(event) => activate(event, () => { if (!disabled) onAdd(item); })}
+      >
+        {body}
+        {disabled ? null : <span className="s3d-lib-card__plus" aria-hidden="true"><Icon name="plus" size={13} /></span>}
+      </div>
+    );
+  };
 
   return (
     <aside className="s3d-panel s3d-library" aria-label="Library">
       <nav className="s3d-lib-rail" aria-label="Library sections">
-        {(experiment ? ["techniques", "steps", "equipment"] as const : ["steps", "equipment"] as const).map((id) => (
-          <button key={id} type="button" className="s3d-button s3d-button--icon s3d-button--quiet" title={id === "techniques" ? "Techniques" : id === "steps" ? "Steps" : "Equipment"}
-            aria-label={`Open the library: ${id === "techniques" ? "Techniques" : id === "steps" ? "Steps" : "Equipment"}`}
-            onClick={() => { setTab(id); onRailOpen?.(); }}><Icon name={id === "techniques" ? "cards" : id === "steps" ? "move" : "flask"} size={18} /></button>
+        {sections.map((id) => (
+          <button key={id} type="button" className="s3d-button s3d-button--icon s3d-button--quiet" title={SECTION[id].label}
+            aria-label={`Open the library: ${SECTION[id].label}`}
+            onClick={() => { setTab(id); onRailOpen?.(); }}><Icon name={SECTION[id].icon} size={18} /></button>
         ))}
       </nav>
       <div className="s3d-lib-head">
         <div className="s3d-lib-title">Library <span className="s3d-count">{count}</span></div>
         <label className="s3d-search">
           <Icon name="search" />
-          <input type="search" placeholder="Find a step or equipment…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Find in the library" />
+          <input type="search" placeholder={parts ? "Find a part or equipment…" : "Find a step or equipment…"} value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Find in the library" />
         </label>
         <div className="s3d-lib-chips" role="tablist" aria-label="Library sections">
-          {(experiment ? ["techniques", "steps", "equipment"] as const : ["steps", "equipment"] as const).map((id) => (
+          {sections.map((id) => (
             <button key={id} type="button" role="tab" aria-selected={shownTab === id} className={`s3d-chip-button${shownTab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>
-              {id === "techniques" ? "Techniques" : id === "steps" ? "Steps" : "Equipment"}
+              {SECTION[id].label}
             </button>
           ))}
         </div>
       </div>
       <div className="s3d-lib-body">
-        {shownTab === "techniques" ? (
+        {shownTab === "parts" ? (
+          !parts?.families ? <p className="s3d-small">{parts?.error ?? "Loading the parts library…"}</p> : partFamilies.map((family) => (
+            <div key={family.id} className="s3d-lib-group">
+              <div className="s3d-lib-group__label"><Icon name="cards" size={12} />{family.label}</div>
+              {family.cards.map((c) => card({ kind: "part", id: c.id }, c.title, (
+                <>
+                  <CompositeThumbnail ids={c.equipment} size={56} />
+                  <div className="s3d-lib-card__text">
+                    <div className="s3d-lib-card__name">{c.title}</div>
+                    <div className="s3d-lib-card__detail s3d-lib-card__desc" title={c.unavailable ?? c.description}>{c.unavailable ?? c.description}</div>
+                    {c.steps !== undefined ? <span className="s3d-chip s3d-chip--neutral">{c.steps} steps</span> : null}
+                  </div>
+                </>
+              ), "s3d-lib-card--tech", c.unavailable))}
+            </div>
+          ))
+        ) : shownTab === "techniques" ? (
           loading ? <p className="s3d-small">Loading published techniques…</p> : techniqueList.map((t) => card({ kind: "technique", id: t.id }, t.title, (
             <>
               <CompositeThumbnail ids={t.compositeIds} size={56} />

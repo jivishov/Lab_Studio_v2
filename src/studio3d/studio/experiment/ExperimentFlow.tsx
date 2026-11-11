@@ -1,11 +1,12 @@
-import { useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useMemo, useRef, useState, type DragEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Handle, Panel, Position, ReactFlow, ReactFlowProvider, type Node, type NodeProps, type OnNodeDrag } from "@xyflow/react";
 import { Icon } from "../../ui/Icon";
 import {
-  EDGE_MARKER, EDGE_TYPES, FLOW_PROPS, FlowBackdrop, LONG_TITLE, Thumbs, ZoomTools, onGrid, useFlowNodeChanges, useFlowPrefs, useFlowView, viewKey,
+  EDGE_MARKER, EDGE_TYPES, FLOW_PROPS, FlowBackdrop, LONG_TITLE, Thumbs, ZoomTools, edgeIndexUnder, onGrid, useFlowNodeChanges, useFlowPrefs, useFlowView, viewKey,
   type CondEdge,
 } from "../flowKit";
 import { NODE_WIDTH } from "../flowModel";
+import { LIBRARY_DRAG_TYPE, readLibraryDrag } from "../libraryDrag";
 import { clearLayout, placeOnCanvas, removePart, removeStepGroup } from "./experimentEdits";
 import { runCards, type RunCard } from "./experimentFlowModel";
 import type { ExperimentController, ExperimentSelection } from "./useExperimentDraft";
@@ -14,7 +15,8 @@ import type { ExperimentController, ExperimentSelection } from "./useExperimentD
  * The experiment's canvas (stage S09 of the composable 3D plan, 2026-11-10; handoff §4.4 with one card per part
  * instead of one per step): the parts and the groups of lab steps in the order they run, each with its step count
  * and what the last check said about it. Every change is one labelled `edit`; the arrows show the run order, which
- * the inspector changes, so the cards connect to nothing by hand.
+ * the inspector changes, so the cards connect to nothing by hand. A part dragged from the library onto an arrow that
+ * leads to a part is inserted before that part; anywhere else on the canvas, it is added at the end.
  */
 type RunNode = Node<{ card: RunCard; isStart: boolean }, "run">;
 
@@ -56,14 +58,18 @@ export interface ExperimentFlowProps {
   experiment: ExperimentController;
   onInspect: () => void;
   onToast: (text: string, action?: { label: string; run: () => void }) => void;
+  /** Adds a library entry at a place among the parts, or at the end. */
+  onAddPart: (entryId: string, index?: number) => void;
   focusVersion: number;
 }
 
-const ExperimentCanvas = ({ experiment, onInspect, onToast, focusVersion }: ExperimentFlowProps) => {
+const ExperimentCanvas = ({ experiment, onInspect, onToast, onAddPart, focusVersion }: ExperimentFlowProps) => {
   const { document, selection, setSelection, edit, catalogue, check } = experiment;
   const { snap, setSnap, minimap, setMinimap } = useFlowPrefs();
   const { sizes, dragPositions, onNodesChange, endDrag } = useFlowNodeChanges();
   const [hoveredEdge, setHoveredEdge] = useState<string>();
+  const [hotEdge, setHotEdge] = useState<number>();
+  const wrapRef = useRef<HTMLDivElement>(null);
   const cards = useMemo(() => runCards(document, catalogue, check), [catalogue, check, document]);
   const { zoom, fit, frame, onMove } = useFlowView(`${cards.length}:${focusVersion}`);
   const selectedNodeId = selection && selection.kind !== "item" ? nodeIdOf(selection) : undefined;
@@ -82,9 +88,19 @@ const ExperimentCanvas = ({ experiment, onInspect, onToast, focusVersion }: Expe
     };
   }), [cards, dragPositions, selectedNodeId, sizes]);
 
+  /**
+   * Where a part dropped on the arrow `edgeIndex` goes among the parts: before the part the arrow leads to. An arrow
+   * that leads to a group of lab steps takes no part, because the group stays after the part it follows.
+   */
+  const insertAt = (edgeIndex: number): number | undefined => {
+    const target = cards[edgeIndex + 1];
+    return target?.kind === "part" ? document.parts.findIndex((part) => part.instanceId === target.id) : undefined;
+  };
+
   // Between parts the compiled experiment moves on when the step before has passed (compose's "Next").
   const edges = useMemo<CondEdge[]>(() => cards.slice(1).map((card, index) => {
     const id = `edge-${index}`;
+    const hot = hotEdge === index;
     return {
       id,
       source: nodeIdOf(cards[index]),
@@ -92,9 +108,10 @@ const ExperimentCanvas = ({ experiment, onInspect, onToast, focusVersion }: Expe
       type: "condition",
       selectable: false,
       markerEnd: EDGE_MARKER,
-      data: { condition: "validationPassed", label: "Next", hot: false, hovered: hoveredEdge === id, selfLoop: false },
+      data: { condition: "validationPassed", label: "Next", hot, hovered: hoveredEdge === id, selfLoop: false,
+        ...(hot ? { insertText: `Release to insert between “${cards[index].title}” and “${card.title}”` } : {}) },
     };
-  }), [cards, hoveredEdge]);
+  }), [cards, hotEdge, hoveredEdge]);
 
   const cardOf = (nodeId: string) => cards.find((card) => nodeIdOf(card) === nodeId);
 
@@ -138,8 +155,27 @@ const ExperimentCanvas = ({ experiment, onInspect, onToast, focusVersion }: Expe
     if (next) setSelection(selectionOf(next));
   };
 
+  // Library drops (§4.4 magnetic editing): over an arrow, insert there; elsewhere, at the end.
+  const onDragOver = (event: DragEvent<HTMLDivElement>) => {
+    if (!event.dataTransfer.types.includes(`${LIBRARY_DRAG_TYPE}+part`)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+    const index = edgeIndexUnder(event.clientX, event.clientY);
+    setHotEdge(index !== undefined && insertAt(index) !== undefined ? index : undefined);
+  };
+  const onDrop = (event: DragEvent<HTMLDivElement>) => {
+    const item = readLibraryDrag(event.dataTransfer);
+    const edgeIndex = hotEdge;
+    setHotEdge(undefined);
+    if (item?.kind !== "part") return;
+    event.preventDefault();
+    onAddPart(item.id, edgeIndex !== undefined ? insertAt(edgeIndex) : document.parts.length);
+  };
+
   return (
-    <div className="s3d-flowview" onKeyDown={onKeyDown} tabIndex={0} role="application" aria-roledescription="experiment run"
+    <div className="s3d-flowview" ref={wrapRef} onKeyDown={onKeyDown} onDragOver={onDragOver} onDrop={onDrop}
+      onDragLeave={(e) => { if (!wrapRef.current?.contains(e.relatedTarget as globalThis.Node | null)) setHotEdge(undefined); }}
+      tabIndex={0} role="application" aria-roledescription="experiment run"
       aria-label="The experiment's parts in the order they run. Arrow keys move along the run; Enter opens the part.">
       <ReactFlow<RunNode, CondEdge>
         nodes={nodes}

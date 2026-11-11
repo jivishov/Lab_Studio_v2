@@ -27,6 +27,7 @@ import {
   writeBenchItem,
 } from "../studio/experiment/experimentEdits";
 import { runCards } from "../studio/experiment/experimentFlowModel";
+import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
 import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
 
 /**
@@ -270,5 +271,34 @@ describe("The experiment canvas's cards", () => {
     expect(removePart(placed, "filtration").layout).toEqual({ "check-the-beaker": { x: 300, y: 221 } });
     expect(clearLayout(placed)).not.toHaveProperty("layout");
     expect(clearLayout(intro)).toBe(intro);
+  });
+});
+
+describe("The parts library in experiment mode", () => {
+  it("lists every part and preset an experiment can use by family, and says why a part cannot be added", async () => {
+    const { catalogue, toAdd } = await library();
+    const before = partFamilies(catalogue, new Map());
+    const made = new Map<string, MadePart>();
+    for (const card of before.flatMap((family) => family.cards).filter((card) => !card.unavailable)) made.set(card.id, madePart((await toAdd(card.id)).technique));
+    const families = partFamilies(catalogue, made);
+    expect(families.map((family) => [family.label, family.cards.map((card) => card.id)])).toEqual([
+      ["Measurement", ["transfer-3d", "measuring-volume-3d"]],
+      ["Gravimetry", ["hard-water-precipitation-3d", "drying-3d", "hard-water-calculation-3d"]],
+      ["Filtration", ["filtration-3d"]],
+      ["Thermal decomposition", ["thermal-decomposition-mass-loss-practice"]],
+      ["Chromatography", ["paper-chromatography-water-3d", "paper-chromatography-propanol-3d"]],
+    ]);
+    const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
+    // Only the part that is not composable yet is unavailable, with the reason; every card has the catalogue's description.
+    expect([...cards.values()].filter((card) => card.unavailable).map((card) => card.id)).toEqual(["thermal-decomposition-mass-loss-practice"]);
+    expect(cards.get("thermal-decomposition-mass-loss-practice")!.unavailable).toMatch(/cannot go into an experiment yet/);
+    for (const card of cards.values()) expect(card.description).toBe(catalogue.parts.find((part) => part.techniqueId === card.id || part.presets.some((preset) => preset.id === card.id))!.description);
+    // Once made, the two chromatography presets are told apart by their own titles, with their step counts and equipment.
+    expect(cards.get("paper-chromatography-propanol-3d")!.title).toBe("Paper Chromatography (2-propanol)");
+    expect(cards.get("paper-chromatography-water-3d")!.title).toBe("Paper Chromatography");
+    const filtration = (await toAdd("filtration-3d")).technique;
+    expect(cards.get("filtration-3d")).toMatchObject({ steps: filtration.process.nodes.length, equipment: expect.arrayContaining(["filter-paper", "funnel"]) });
+    // Before they are made, the cards use the part's title and claim no step count.
+    expect(before.flatMap((family) => family.cards).every((card) => card.steps === undefined)).toBe(true);
   });
 });

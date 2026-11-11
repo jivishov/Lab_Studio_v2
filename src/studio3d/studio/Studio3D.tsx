@@ -13,6 +13,7 @@ import { addStartingItem, BenchInventory, BenchSetupView, EquipmentInspector, nu
 import { removeConnection } from "./draftEdits";
 import { EquipmentTurntable } from "./EquipmentTurntable";
 import { ExperimentFlow } from "./experiment/ExperimentFlow";
+import { usePartFamilies } from "./experiment/partsLibrary";
 import { useExperimentDraft } from "./experiment/useExperimentDraft";
 import { FlowView } from "./FlowView";
 import { Inspector, type DragPreview, type InspectorTab } from "./Inspector";
@@ -62,6 +63,7 @@ export const Studio3D = () => {
   const [editing, setEditingState] = useState<StudioEditing>(initialUi.editing);
   const experiment = useExperimentDraft(editing === "experiment");
   const inExperiment = editing === "experiment";
+  const partFamilies = usePartFamilies(experiment.catalogue, experiment.resolve);
   const [tab, setTab] = useState<InspectorTab>("selected");
   const [expanded, setExpanded] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
@@ -90,6 +92,7 @@ export const Studio3D = () => {
     return () => window.clearTimeout(t);
   }, [toast]);
   useEffect(() => { if (studio.message) setToast({ text: studio.message.text, ...(studio.message.tone === "error" ? { tone: "error" as const } : {}) }); }, [studio.message]);
+  useEffect(() => { if (experiment.message) setToast({ text: experiment.message.text, ...(experiment.message.tone === "error" ? { tone: "error" as const } : {}) }); }, [experiment.message]);
 
   // Status (clarity rule 4): the readiness chip, the stage badge and the inspector footer.
   const failures = readiness.diagnostics.filter((d) => d.severity === "fail").length;
@@ -154,6 +157,16 @@ export const Studio3D = () => {
       const inserted = result.draft.process.nodes.find((n) => !before.has(n.id));
       if (inserted) setSelection({ kind: "node", id: inserted.id });
     }
+  };
+  /** An experiment's part from the library: at `index` among the parts, else after the selected part, else at the end. */
+  const addPart = (entryId: string, index?: number) => {
+    const selected = experiment.selection?.kind === "part" ? experiment.selection.id : undefined;
+    const after = selected ? experiment.document.parts.findIndex((part) => part.instanceId === selected) : -1;
+    void experiment.addFromLibrary(entryId, index ?? (after >= 0 ? after + 1 : undefined));
+  };
+  const addToExperiment = (item: LibraryDrag) => {
+    if (item.kind === "part") addPart(item.id);
+    else showToast("Equipment is arranged in the Starting bench view.");
   };
   const appendWorkflow = (technique: TechniqueDefinition, values: Record<string, string>, approved: boolean): string | undefined => {
     const before = new Set(draft.process.nodes.map((n) => n.id));
@@ -262,7 +275,7 @@ export const Studio3D = () => {
   };
 
   const flowView = inExperiment
-    ? <ExperimentFlow experiment={experiment} onInspect={() => setTab("selected")} onToast={showToast} focusVersion={flowFocusVersion} onOpen={() => setDialog({ kind: "open" })} />
+    ? <ExperimentFlow experiment={experiment} onInspect={() => setTab("selected")} onToast={showToast} onAddPart={addPart} focusVersion={flowFocusVersion} onOpen={() => setDialog({ kind: "open" })} />
     : <FlowView studio={studio} onInspect={() => setTab("selected")} onAddFromLibrary={addFromLibrary} onToast={showToast} onHotEdge={setHotEdge} focusVersion={flowFocusVersion} />;
   const empty = draft.process.nodes.length === 0;
   const splitPreview = view === "preview" && width >= SPLIT_FROM;
@@ -355,8 +368,9 @@ export const Studio3D = () => {
         </div>
       </div>
       <div className={`s3d-studio-work${splitPreview ? " is-split" : ""}`}>
-        <LibraryPanel artifactKind={artifactKind} view={view} techniques={techniques} loading={loading} readOnly={Boolean(readOnly)}
-          onAdd={(item) => { addFromLibrary(item); setLibraryOpen(false); }}
+        <LibraryPanel artifactKind={artifactKind} view={view} techniques={techniques} loading={loading} readOnly={!inExperiment && Boolean(readOnly)}
+          parts={inExperiment ? { families: partFamilies, ...(experiment.libraryError ? { error: experiment.libraryError } : {}) } : undefined}
+          onAdd={(item) => { if (inExperiment) addToExperiment(item); else addFromLibrary(item); setLibraryOpen(false); }}
           onDragItem={(item) => { setDragItem(item); if (!item) setHotEdge(undefined); }}
           onRailOpen={() => setLibraryOpen(true)} />
         {splitPreview ? (
