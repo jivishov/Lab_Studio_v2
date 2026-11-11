@@ -10,7 +10,7 @@ Technique mode works as it did.
 Commits: `7d881d7` (the changes, as pure functions), `28b385b` (the draft, with undo, autosave, build and check),
 `2e9f2d1` (the canvas), `653e2bf` (the library), `ac79c1b` (the inspector), `fb471a4` (starting bench and preview),
 `92dc3d6` (the verdict, open and save), `9e5967a` (New, then Experiment), `143754d` (three layout faults the browser
-look found), and the commit that adds this note.
+look found), `030dee6` (this note), and the commit with the changes Emil approved afterwards (the last section).
 
 ## How to look at it
 
@@ -76,8 +76,9 @@ All new code is in `src/studio3d/studio/experiment/`.
   you start" page shows where it is set.
 - **Preview** (`ExperimentPreview.tsx`). `Player3D` with the built experiment. **Preview from here** plays the
   experiment to the part's first step with `playTo` and the model answers, and opens the player in that state.
-  `Player3D` could not start from a given state, so it can now (`startState`; Restart goes back to it), through a 3D
-  runtime hook in `src/studio3d/player/`.
+  `Player3D` could not start from a given state, so it can now (`startState`; Restart goes back to it). Since Emil's
+  yes, the player's own runtime hook (`src/player/usePlayerRuntime.ts`) takes the starting state, and the 3D copy of
+  it is gone.
 - **The top bar.** The verdict in one sentence, shared with the Checks tab: "Students can complete this: 33 steps";
   "Stops at Transfer Liquid, step 2: the step was refused (...)" with **Select the part**; "Plays through N steps, but
   a problem needs fixing first: ..." while an error stands; or "Does not build: ...". The save status and the issues
@@ -139,13 +140,13 @@ All three were layout, all in experiment mode, and all are fixed in `143754d`; t
 - **The "Playing from ..." notice was hidden behind the player's step card.** The experiment preview's notices now
   sit at the top right, on a solid ground above the panels.
 
-Technique mode's rules were left as they were. Its cards and its preview notice use the same layout, so a technique
-step with a long eyebrow, or a notice in a narrow preview, would show the same faults. None did in this look.
+Technique mode's cards and preview notices had the same layout, so a technique step with a long eyebrow, or a notice
+in a narrow preview, could show the same faults. After Emil's yes they share the fixed rules (the last section).
 
 ## Where this departs from the handoff
 
-`UI_UX_HANDOFF.md` is unchanged. These are the places the experiment mode does something else, for you to accept or
-change:
+`UI_UX_HANDOFF.md` is unchanged. These are the places the experiment mode does something else. Emil accepted all four
+on 2026-11-11:
 
 - **4.3, the library.** The handoff gives chips for Techniques, Steps and Equipment, and technique cards marked "Not
   yet in 3D". In experiment mode the library lists the parts library's parts and presets only, by family, as the brief
@@ -176,8 +177,8 @@ change:
   1 mL" (S07's `offset`). The inspector shows such a value, but a teacher building from nothing cannot create one: the
   sample line and the pour are two separate values, 20 and 19. A teacher who changes the line to 15 must change the
   pour to 14 by hand; nothing ties the two together. I have not tried what the automatic player makes of a pour above
-  the line. S07's note asked S09 and S10 not to leave this to the teacher. I left it for S10, which brings result
-  connections, unless you want a small change here.
+  the line. S07's note asked S09 and S10 not to leave this to the teacher. It is left for S10, which brings result
+  connections, as Emil agreed on 2026-11-11.
 - **Bench items are not added or removed in experiment mode.** Each comes with a part and goes with the last part that
   uses it, so the bench's Remove is not offered there.
 - **Double-clicking an item on the Starting bench** opens the equipment inspection dialog (handoff 4.8) only in
@@ -186,7 +187,7 @@ change:
 
 ## Changes outside the brief's file list
 
-Each was needed by the stage, and none is in the 2D code:
+Each was needed by the stage. Only the last touches the 2D code, and only after Emil's yes:
 
 - `src/studio3d/experiment/compose.ts`: a draft with no description or audience is now refused in plain words. Before,
   the compiler refused it in its own terms on the teacher's path.
@@ -200,18 +201,18 @@ Each was needed by the stage, and none is in the 2D code:
 - `src/studio3d/labs3d.ts`: `load3DExampleDocument`, which reads a shipped document for Open….
 - `StudioDialogs.tsx`: the replace dialog takes an experiment wording, and the technique Open dialog lists the
   experiment kept in this browser. That is a small change to technique mode: one more row in its Open dialog.
-- `src/studio3d/player/usePlayerRuntime3D.ts` (new) and `Player3D.tsx`, `usePlayer3D.ts`: the start-from-a-state
-  ability. The hook is a copy of the 2D player's `usePlayerRuntime`, because `src/player/` was not to be changed. If
-  you allow one small change there (a starting state for the 2D hook), the copy can go.
+- `Player3D.tsx`, `usePlayer3D.ts`: the start-from-a-state ability. It was first a 3D copy of the player's
+  `usePlayerRuntime`, because `src/player/` was not to be changed. With Emil's yes, `src/player/usePlayerRuntime.ts`
+  now takes an optional starting state and the copy is gone (the last section).
 
-## One defect found, not fixed
+## One defect found in technique mode, fixed after Emil's yes
 
-In technique mode, the Undo on a "Deleted ..." or "Removed ..." toast (and "Connection deleted.") runs the draft's
-`undo` as it was before the deletion, so it reads the undo list without the deletion on it. If the deletion was the
-first change, the toast's Undo does nothing. Otherwise it goes back to before the change made just before the
-deletion: the deleted thing returns, but that earlier change is lost too. Ctrl+Z and the footer's Undo are not
-affected. I found this by reading the code, not by trying it. It is in `useStudio3DDraft.ts`, which this stage does
-not own, so I left it; the fix is to read the lists through a ref, as the experiment's draft does.
+In technique mode, the Undo on a "Deleted ..." or "Removed ..." toast (and "Connection deleted.") ran the draft's
+`undo` as it was before the deletion, so it read the undo list without the deletion on it. If the deletion was the
+first change, the toast's Undo did nothing. Otherwise it went back to before the change made just before the
+deletion: the deleted thing returned, but that earlier change was lost too. Ctrl+Z and the footer's Undo were not
+affected. I found this by reading the code; it is in `useStudio3DDraft.ts`, which this stage does not own, so I asked
+first. The fix is in the last section.
 
 ## Checks
 
@@ -227,3 +228,41 @@ not own, so I left it; the fix is to read the lists through a ref, as the experi
 
 Not run, as the brief and the repository's validation policy say: the rest of the test suite, `c3d:check`, the
 content check, browser matrices and any performance measurement.
+
+## After Emil's answers (2026-11-11)
+
+Emil said yes to all five questions this note raised: accept the four departures from the handoff, leave the
+worked-out value for S10, allow one small change in `src/player`, fix the toast Undo, and give technique mode the
+layout fixes. The last three are in the commit after `030dee6`:
+
+- **The player's runtime hook takes a starting state.** `src/player/usePlayerRuntime.ts` has one more argument, and
+  it is optional: a state to start from and to reset back to. A different one starts the player again. The 2D player
+  does not pass it, and with nothing passed the hook does what it did before: the restart check compares the
+  definition's id and the starting state, and the starting state is always empty for the 2D player. `usePlayer3D`
+  calls this hook again, and `usePlayerRuntime3D.ts` is deleted. The 3D player now also receives the hook's
+  `performIntents`, which it does not use.
+- **The toast Undo.** `useStudio3DDraft` keeps the last render's draft and its undo and redo lists in a ref, and
+  `undo` and `redo` read them there. An Undo made in an earlier render now undoes the latest change. Each change still
+  records the state it was made on, as before.
+- **Technique mode's layout.** The card rule (one column, the card's width) is now on every flow card, not only the
+  experiment's. The notice stack moved into the preview both modes share, so technique mode's notices ("Preview uses
+  current bench state ..." and "Showing the last runnable preview ...") also sit at the top right, on a solid ground,
+  one under the other. The old rules that centred a notice over the scene and pushed a second one down are gone. In
+  technique mode a notice is no longer tinted yellow; it is white with the warning colour's text and border, as in
+  experiment mode.
+
+Checks for these:
+
+- Type-check: no errors.
+- A new test file, `previewStartAndToastUndo.test.tsx`, run alone: 4 tests pass. The hook starts from a state, resets
+  to it in the current mode, starts fresh when the state is taken away, and starts fresh with nothing passed. The
+  toast's Undo undoes the deletion only, and Redo brings it back. Run once against the old `useStudio3DDraft.ts`, the
+  toast test fails as the fault predicts: it went back to "Untitled technique", the state before the earlier change.
+- A browser look at the experiment preview after the move: "Playing from ..." sits at the top right, clear of the step
+  card, with nothing over it, and there were no errors.
+- I could not bring up a technique-mode notice in the headless browser. Of the techniques I tried, Filter a
+  Precipitate needs teacher setup before it previews, Gravimetric Vacuum Filtration is not yet in 3D, and the setup
+  dialog for Thermal decomposition wanted values I would have had to make up. The technique notices are the same
+  element in the same stack, so they should sit the same way, but I have not seen one.
+- The 2D-untouched diff now shows `src/player/usePlayerRuntime.ts` only, as approved. The shipped 3D files are still
+  unchanged.

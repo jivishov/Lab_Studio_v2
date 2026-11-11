@@ -15,7 +15,7 @@ import { nearestClearPoint, stablePlacementPoint } from "../adapters/stableBench
 import { parkPointAfterInteraction } from "../adapters/twoDPlacement";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import { stepFlow, type StepFlow, placedInstanceId } from "./stepRules";
-import { usePlayerRuntime3D, type RuntimeStart } from "./usePlayerRuntime3D";
+import { usePlayerRuntime } from "../../player/usePlayerRuntime";
 
 /**
  * Player3D's controller: the same runtime hook and the same intent path as the 2D player
@@ -153,6 +153,16 @@ const contentsIn = (state: RuntimeState, instanceId: string): SceneContents => {
 
 const nodeCompletedIn = (state: RuntimeState, nodeId: string) => state.completedNodes.includes(nodeId);
 
+/** Where the Studio preview starts the player. */
+export interface RuntimeStart {
+  /** Start at this step, with an otherwise fresh state (the technique preview's focus, plan §4.6). */
+  nodeId?: string;
+  /** A new version moves to `nodeId` again. */
+  version?: number;
+  /** Start from this state instead of a fresh one; Restart returns to it. */
+  state?: RuntimeState;
+}
+
 /**
  * `authoredDefinition` is the definition as written, before teacher setup; it tells a value the
  * setup supplied (a `{{config.x}}` binding) from one the bench recorded, for provenance chips.
@@ -162,8 +172,8 @@ export const usePlayer3D = (definition: RuntimeDefinition, initialMode: RuntimeS
    * The Studio preview starts at a step (plan §4.6: `focusNodeId`, `focusVersion`), as the 2D preview does, or from a
    * given state (S09: an experiment played to the first step of a part).
    */
-  start?: RuntimeStart) => {
-  const runtime = usePlayerRuntime3D(definition, initialMode, start);
+  start: RuntimeStart = {}) => {
+  const runtime = usePlayerRuntime(definition, initialMode, start.nodeId, start.version, start.state);
   const [inputValues, setInputValues] = useState<Record<string, string>>({});
   const [selectedSource, setSelectedSource] = useState<string>();
   const [selectedTarget, setSelectedTarget] = useState<string>();

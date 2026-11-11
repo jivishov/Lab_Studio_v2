@@ -26,7 +26,7 @@ export const hasIncompleteInboundStep = (process: LabDefinition["process"], node
 
 /**
  * The player in preview chrome, with the preview toolbar: Restart, Guided or Assessment, which step
- * the run is on, and the full player. `children` are notices drawn above the player.
+ * the run is on, and the full player. `children` are notices, stacked with the preview's own above the player.
  */
 export const PreviewPlayer = ({ definition, authoredDefinition, parts, fallbackHash, focusNodeId, focusVersion, startState, onFocus, expanded, onExpand, children }: {
   definition: LabDefinition;
@@ -65,11 +65,14 @@ export const PreviewPlayer = ({ definition, authoredDefinition, parts, fallbackH
     : undefined;
   return (
     <div className="s3d-preview">
-      {children}
+      {/* The notices stack at the top right, clear of the player's step card at the top left. */}
+      <div className="s3d-preview__notices">
+        {children}
+        {notice ? <div className="s3d-preview__notice" role="status"><Icon name="info" />{notice}</div> : null}
+      </div>
       <Player3D definition={definition} title={definition.title} sourceTag="PREVIEW" backHref="#/3d/studio" variant="preview"
         {...(authoredDefinition ? { authoredDefinition } : {})} {...(parts ? { parts } : {})} {...(fallbackHash ? { fallbackHash } : {})}
         focusNodeId={focusNodeId} focusVersion={focusVersion} startState={startState} onPlayer={onPlayer} />
-      {notice ? <div className="s3d-preview__notice" role="status"><Icon name="info" />{notice}</div> : null}
       <div className="s3d-tbar s3d-tbar--stage s3d-tbar--preview" role="toolbar" aria-label="Preview tools">
         <button type="button" onClick={() => player?.restart()}><Icon name="reset" />Restart</button>
         <i />
@@ -125,7 +128,7 @@ export const PreviewView = ({ studio, lastRunnable, focusNodeId, focusVersion, o
   }
   return (
     <PreviewPlayer definition={draft} fallbackHash="#/studio" focusNodeId={focusNodeId} focusVersion={focusVersion} onFocus={onFocus} expanded={expanded} onExpand={onExpand}>
-      {stale ? <div className="s3d-preview__notice s3d-preview__notice--stale" role="status"><Icon name="warn" />Showing the last runnable preview while the current draft is {readiness.label.toLowerCase()}.</div> : null}
+      {stale ? <div className="s3d-preview__notice" role="status"><Icon name="warn" />Showing the last runnable preview while the current draft is {readiness.label.toLowerCase()}.</div> : null}
     </PreviewPlayer>
   );
 };

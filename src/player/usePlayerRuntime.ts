@@ -16,6 +16,12 @@ export const usePlayerRuntime = (
   initialMode: RuntimeState["mode"] = "guided",
   focusNodeId?: string,
   focusVersion = 0,
+  /**
+   * Start from this state instead of a fresh one, and reset back to it; another starting state starts again. Studio
+   * 3D's "Preview from here" passes an experiment played to a part's first step. Every change is still
+   * `performRuntimeAction`.
+   */
+  startState?: RuntimeState,
 ) => {
   const focusedNodeId = useCallback(
     () => {
@@ -29,11 +35,11 @@ export const usePlayerRuntime = (
 
   const createFocusedState = useCallback(
     (nextMode: RuntimeState["mode"]) => {
-      const nextState = createRuntimeState(definition, nextMode);
+      const nextState = startState ? { ...startState, mode: nextMode } : createRuntimeState(definition, nextMode);
       const nodeId = focusedNodeId();
       return nodeId ? { ...nextState, currentNodeId: nodeId } : nextState;
     },
-    [definition, focusedNodeId],
+    [definition, focusedNodeId, startState],
   );
   const [mode, setMode] = useState<RuntimeState["mode"]>(initialMode);
   const [state, setState] = useState(() => createFocusedState(initialMode));
@@ -45,17 +51,17 @@ export const usePlayerRuntime = (
   }, []);
   stateRef.current = state;
   const definitionKey = definition.id;
-  const previousDefinitionKey = useRef(definitionKey);
+  const previousStart = useRef({ definitionKey, startState });
   const process = useMemo(() => getProcess(definition), [definition]);
   const actions = useMemo(() => getActions(definition), [definition]);
   const currentNode = process.nodes.find((node) => node.id === state.currentNodeId) ?? process.nodes[0];
   const expectedAction = actions.find((action) => action.id === currentNode?.actionId);
 
   useLayoutEffect(() => {
-    if (previousDefinitionKey.current === definitionKey) return;
-    previousDefinitionKey.current = definitionKey;
+    if (previousStart.current.definitionKey === definitionKey && previousStart.current.startState === startState) return;
+    previousStart.current = { definitionKey, startState };
     commitState(createFocusedState(stateRef.current.mode));
-  }, [commitState, createFocusedState, definitionKey]);
+  }, [commitState, createFocusedState, definitionKey, startState]);
 
   useLayoutEffect(() => {
     const process = getProcess(definition);

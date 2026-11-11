@@ -70,9 +70,17 @@ export const useStudio3DDraft = () => {
   const readiness = useMemo(() => assessStudioReadiness(draft), [draft]);
   const lastChange = activity[0];
 
-  const snapshot = (label: string): Snapshot => ({ draft, artifactKind, revision, label, selection, ...(readOnly ? { readOnly } : {}) });
+  // The draft and the stacks as the last render left them. The Undo on a "Deleted" toast is the `undo` of the render
+  // before the deletion; reading these, it still undoes the deletion, and puts the deleted state on the redo stack.
+  const rendered = { draft, artifactKind, revision, selection, readOnly, undoStack, redoStack };
+  const latest = useRef(rendered);
+  latest.current = rendered;
+
+  const snapshot = (label: string, from: typeof rendered): Snapshot =>
+    ({ draft: from.draft, artifactKind: from.artifactKind, revision: from.revision, label, selection: from.selection, ...(from.readOnly ? { readOnly: from.readOnly } : {}) });
   const pushHistory = (label: string) => {
-    setUndoStack((stack) => [...stack, snapshot(label)]);
+    const entry = snapshot(label, rendered);
+    setUndoStack((stack) => [...stack, entry]);
     setRedoStack([]);
   };
 
@@ -116,7 +124,8 @@ export const useStudio3DDraft = () => {
   const restore = (from: Snapshot[], to: (update: (stack: Snapshot[]) => Snapshot[]) => void, drop: (update: (stack: Snapshot[]) => Snapshot[]) => void, verb: string) => {
     const entry = from.at(-1);
     if (!entry) return;
-    to((stack) => [...stack, snapshot(entry.label)]);
+    const current = snapshot(entry.label, latest.current);
+    to((stack) => [...stack, current]);
     drop((stack) => stack.slice(0, -1));
     setDraft(entry.draft);
     setRevision(entry.revision);
@@ -125,8 +134,8 @@ export const useStudio3DDraft = () => {
     setReadOnly(entry.readOnly);
     setActivity((items) => [`${verb} ${entry.label}`, ...items].slice(0, 50));
   };
-  const undo = () => restore(undoStack, setRedoStack, setUndoStack, "Undid");
-  const redo = () => restore(redoStack, setUndoStack, setRedoStack, "Redid");
+  const undo = () => restore(latest.current.undoStack, setRedoStack, setUndoStack, "Undid");
+  const redo = () => restore(latest.current.redoStack, setUndoStack, setRedoStack, "Redid");
 
   /** New (handoff §4.8): a blank technique or experiment. An open draft's kind is never flipped. */
   const createNew = (kind: StudioArtifactKind) => {
