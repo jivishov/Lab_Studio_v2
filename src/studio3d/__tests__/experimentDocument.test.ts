@@ -1,12 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { TechniqueDefinition } from "../../domain/types";
 import { buildFromDocument, type BuildDiagnostic, type BuildResult, type ExperimentAuthority } from "../experiment/build";
 import { loadCatalogue, resolvePart } from "../experiment/catalogue";
 import { resolveDocumentParts, validateExperimentDocument } from "../experiment/compose";
 import { documentShapeProblems, type ExperimentDocument } from "../experiment/document";
+import { EXPERIMENT_DRAFT_KEY, loadExperimentDraft, saveExperimentDraft } from "../experiment/draftStore";
 import type { ResolvePart } from "../experiment/partChoices";
+import { STUDIO3D_DRAFT_KEY } from "../studio/useStudio3DDraft";
 import { fingerprint, recorded } from "./support/fingerprint";
 
 /**
@@ -14,7 +16,8 @@ import { fingerprint, recorded } from "./support/fingerprint";
  * (`public/labs-3d/documents/<id>.json`) builds through `buildFromDocument`, with the parts library as it ships, to
  * the fingerprint `goldenLabs.test.ts` holds for the shipped experiment, for a teacher as for the bundled file. A
  * choice the part allows is made in the part; one it does not allow, a document that is not one, and every problem
- * in a document that is come back as plain sentences, all at once, never as an exception.
+ * in a document that is come back as plain sentences, all at once, never as an exception. The draft a teacher is
+ * building is kept in the browser under its own key, and reads back unfinished (`draftStore.ts`).
  */
 const readPublic = async (folder: string, file: string): Promise<unknown> =>
   JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
@@ -187,5 +190,49 @@ describe("checking an experiment document", () => {
     expect(diagnostics.find((entry) => entry.message.includes("beaker-150ml"))).toMatchObject({ instanceId: "transfer" });
     expect(diagnostics.find((entry) => entry.message.includes("count-masses"))).toMatchObject({ nodeId: "count-masses-node" });
     expect(diagnostics.find((entry) => entry.message.includes("drying--precipitate-mass"))).toMatchObject({ nodeId: "count-dried-node" });
+  });
+});
+
+describe("the experiment draft in this browser", () => {
+  /** A store like the browser's, with what it holds open to the test. */
+  const memoryStore = (held: Map<string, string>) => ({
+    getItem: (key: string) => held.get(key) ?? null,
+    setItem: (key: string, value: string) => void held.set(key, String(value)),
+    removeItem: (key: string) => void held.delete(key),
+  });
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it("keeps an unfinished draft under its own key and reads it back as it was, leaving the technique draft alone", async () => {
+    const held = new Map([[STUDIO3D_DRAFT_KEY, "the technique draft"]]);
+    vi.stubGlobal("localStorage", memoryStore(held));
+    const draft: ExperimentDocument = { ...await shippedDocument("intro-filtration-demo"), title: "", parts: [], layout: { transfer: { x: 40, y: 120 } } };
+    expect(loadExperimentDraft()).toBeUndefined();
+    expect(saveExperimentDraft(draft)).toBe(true);
+    expect(loadExperimentDraft()).toEqual(draft);
+    expect([...held.keys()]).toEqual([STUDIO3D_DRAFT_KEY, EXPERIMENT_DRAFT_KEY]);
+    expect(EXPERIMENT_DRAFT_KEY).toBe("lab-studio:3d:v1:experiment-draft");
+    expect(held.get(STUDIO3D_DRAFT_KEY)).toBe("the technique draft");
+  });
+
+  it("reads nothing from a value that is not JSON or not an experiment document", () => {
+    const held = new Map<string, string>();
+    vi.stubGlobal("localStorage", memoryStore(held));
+    for (const stored of ["{\"format\": \"lab-studio-exp", "{\"format\": \"lab-studio-technique\"}", "null"]) {
+      held.set(EXPERIMENT_DRAFT_KEY, stored);
+      expect(loadExperimentDraft(), stored).toBeUndefined();
+    }
+  });
+
+  it("neither throws nor saves when the store refuses or is missing", async () => {
+    const draft = await shippedDocument("intro-filtration-demo");
+    vi.stubGlobal("localStorage", {
+      getItem: () => { throw new Error("The store is blocked."); },
+      setItem: () => { throw new Error("The store is full."); },
+    });
+    expect(saveExperimentDraft(draft)).toBe(false);
+    expect(loadExperimentDraft()).toBeUndefined();
+    vi.stubGlobal("localStorage", undefined);
+    expect(saveExperimentDraft(draft)).toBe(false);
+    expect(loadExperimentDraft()).toBeUndefined();
   });
 });
