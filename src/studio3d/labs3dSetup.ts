@@ -69,6 +69,10 @@ export const withOffset = (value: number, offset: number): number => Math.round(
 const targetValue = (value: number | string, target: Lab3DSetupTarget): number | string =>
   target.offset && typeof value === "number" ? withOffset(value, target.offset) : value;
 
+/** The setup page's values before the teacher changes any: each field's default, as the page holds it (text). */
+export const lab3DDefaults = (summary: Pick<Lab3DSummary, "setup">): Record<string, string> =>
+  Object.fromEntries(summary.setup.map((field) => [field.id, String(field.defaultValue)]));
+
 /** The page's values as the lab takes them; throws with a message for the teacher naming the field. */
 export const parseLab3DValues = (summary: Lab3DSummary, values: Record<string, string>): Record<string, number | string> => {
   const parsed: Record<string, number | string> = {};

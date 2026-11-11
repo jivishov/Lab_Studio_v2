@@ -56,6 +56,7 @@ export interface ComposedExperiment {
 const round4 = (value: number) => Math.round(value * 1e4) / 1e4;
 
 const partName = (part: DocumentPart) => (part.title ? `The part "${part.title}"` : `The part "${part.instanceId}"`);
+const fieldName = (field: { id: string; label: string }) => `The setup field "${field.label || field.id}"`;
 
 /** Every string under a value, at any depth. */
 const strings = (value: unknown): string[] => (typeof value === "string" ? [value] : Array.isArray(value) ? value.flatMap(strings)
@@ -101,10 +102,14 @@ interface Checked {
 const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFor): Checked => {
   const problems: BuildDiagnostic[] = [];
   const problem = (message: string, at: Omit<BuildDiagnostic, "severity" | "message"> = {}) => problems.push({ severity: "error", message, ...at });
+  // What a draft may still lack (`documentShapeProblems` lets it read back without them).
+  for (const key of ["id", "title"] as const) if (!document[key]) problem(`The experiment has no ${key}.`);
+  if (document.parts.length === 0) problem("The experiment has no parts.");
 
   const fields = new Map(document.setup.map((field) => [field.id, { ...field, targets: [] as Lab3DSetupTarget[] } as Lab3DSetupField]));
   for (const field of fields.values()) {
-    if (typeof field.defaultValue !== (field.kind === "number" ? "number" : "string")) problem(`The setup field "${field.label}" has no starting value.`);
+    if (!field.label) problem(`The setup field "${field.id}" has no label.`);
+    if (typeof field.defaultValue !== (field.kind === "number" ? "number" : "string")) problem(`${fieldName(field)} has no starting value.`);
   }
   /** A value with a setup value's default in place, its target noted. */
   const fill = (value: unknown, target: Lab3DSetupTarget, where: string, at: Omit<BuildDiagnostic, "severity" | "message"> = {}): unknown => {
@@ -119,7 +124,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       return field.defaultValue;
     }
     if (field.kind !== "number" || typeof value.offset !== "number" || !Number.isFinite(value.offset)) {
-      problem(`${where} adds an amount to the setup field "${field.label}": that needs a number field and a number to add.`, at);
+      problem(`${where} adds an amount to the setup field "${field.label || field.id}": that needs a number field and a number to add.`, at);
       return 0;
     }
     field.targets.push({ ...target, offset: value.offset });
@@ -213,7 +218,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     if (!mapped.has(entry.id)) problem(`No part uses the bench item "${entry.label}" (${entry.id}).`);
   }
   for (const field of fields.values()) {
-    if (field.targets.length === 0) problem(`The setup field "${field.label}" is not used anywhere.`);
+    if (field.targets.length === 0) problem(`${fieldName(field)} is not used anywhere.`);
   }
   for (const rule of document.rules) {
     for (const id of [...rule.fields, ...(typeof rule.atMost === "string" ? [rule.atMost] : [])]) {
@@ -312,19 +317,23 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
 /**
  * Everything wrong with a document, each a plain sentence naming what it is about: first its shape, then, if the
  * shape holds, each part against its technique (`techniqueFor`, by the part's instance id), the bench, the setup
- * fields, the rules and the lab steps. Empty when it composes.
+ * fields, the rules and the lab steps. When there is nothing, also what it composes to.
  */
-export const validateExperimentDocument = (document: unknown, techniqueFor: TechniqueFor): BuildDiagnostic[] => {
+export const checkExperiment = (document: unknown, techniqueFor: TechniqueFor): { diagnostics: BuildDiagnostic[]; composed?: ComposedExperiment } => {
   const shape = documentShapeProblems(document);
-  if (shape.length) return shape.map((message) => ({ severity: "error", message }));
-  return checkAndCompose(document as ExperimentDocument, techniqueFor).problems;
+  if (shape.length) return { diagnostics: shape.map((message) => ({ severity: "error", message })) };
+  const { problems, composed } = checkAndCompose(document as ExperimentDocument, techniqueFor);
+  return { diagnostics: problems, ...(composed ? { composed } : {}) };
 };
+
+/** Everything wrong with a document (`checkExperiment`); empty when it composes. */
+export const validateExperimentDocument = (document: unknown, techniqueFor: TechniqueFor): BuildDiagnostic[] =>
+  checkExperiment(document, techniqueFor).diagnostics;
 
 /** The composition source and its summary; throws, with every problem's sentence, when the document has any. */
 export const composeExperiment = (document: ExperimentDocument, techniqueFor: TechniqueFor): ComposedExperiment => {
-  const shape = documentShapeProblems(document);
-  const { problems, composed } = shape.length ? { problems: shape.map((message) => ({ message })), composed: undefined } : checkAndCompose(document, techniqueFor);
-  if (!composed) throw new Error(`Experiment "${String((document as Partial<ExperimentDocument>)?.id)}" cannot be composed. ${problems.map((entry) => entry.message).join(" ")}`);
+  const { diagnostics, composed } = checkExperiment(document, techniqueFor);
+  if (!composed) throw new Error(`Experiment "${String((document as Partial<ExperimentDocument>)?.id)}" cannot be composed. ${diagnostics.map((entry) => entry.message).join(" ")}`);
   return composed;
 };
 

@@ -3,8 +3,11 @@ import { compileLabComposition } from "../../data/compileLabComposition";
 import { PER_COPY_PARAMETER_NAMES } from "../../domain/compositionValidation";
 import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../../domain/types";
 import { validateLabCompositionSource } from "../../domain/validation";
-import { applyLab3DSetup, type Lab3DSummary } from "../labs3dSetup";
+import { applyLab3DSetup, lab3DDefaults, type Lab3DSummary } from "../labs3dSetup";
 import { preparedLab3DSource, withLabStopDistances } from "../prepared3d";
+import { checkExperiment, resolveDocumentParts } from "./compose";
+import { documentShapeProblems, type ExperimentDocument } from "./document";
+import type { ResolvePart } from "./partChoices";
 import { authoredLabView, fillStepText, inRunOrder, labPartLabels } from "./repairs";
 import type { Lab3DPartLabel } from "./types";
 
@@ -169,4 +172,43 @@ export const buildExperiment = async (input: BuildInput): Promise<BuildResult> =
     }
     return { ok: false, diagnostics: [diagnostic] };
   }
+};
+
+export interface DocumentBuildInput {
+  /** An experiment document (`document.ts`). It may come from a file, a link or a saved draft, so its shape is checked. */
+  document: ExperimentDocument;
+  /** The parts library, bound (`resolvePart` in `catalogue.ts`). */
+  resolvePart: ResolvePart;
+  /** The setup page's strings; each field's default where one is left out. */
+  values?: Record<string, string>;
+  authority: ExperimentAuthority;
+}
+
+/**
+ * An experiment document to the lab the player plays (stage S07 of the composable 3D plan, 2026-11-10): each part
+ * resolved through the parts library with the document's choices (`resolveDocumentParts`), the document checked
+ * against what they resolved to and composed (`compose.ts`), then built as `buildExperiment` builds a source. A
+ * problem at any step comes back as diagnostics, never as an exception: the document's shape, a part the library
+ * cannot make, every problem the check finds, or the compiler's.
+ */
+export const buildFromDocument = async (input: DocumentBuildInput): Promise<BuildResult> => {
+  const { document, authority } = input;
+  const shape = documentShapeProblems(document);
+  if (shape.length) return { ok: false, diagnostics: shape.map((message) => ({ severity: "error", message })) };
+  const resolved = await resolveDocumentParts(document, input.resolvePart);
+  if (resolved.diagnostics.length) return { ok: false, diagnostics: resolved.diagnostics };
+  const { diagnostics, composed } = checkExperiment(document, (instanceId) => resolved.techniques.get(instanceId));
+  if (!composed) return { ok: false, diagnostics };
+  const byId = new Map([...resolved.techniques.values()].map((technique) => [technique.id, technique]));
+  return buildExperiment({
+    source: composed.source,
+    summary: composed.summary,
+    values: { ...lab3DDefaults(composed.summary), ...input.values },
+    resolveTechnique: async (id) => {
+      const technique = byId.get(id);
+      if (!technique) throw new Error(`No part of the experiment is the technique "${id}".`);
+      return technique;
+    },
+    authority,
+  });
 };

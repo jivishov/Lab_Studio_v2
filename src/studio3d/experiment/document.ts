@@ -147,15 +147,16 @@ const named = (noun: string, entry: unknown, index: number, key = "id"): string 
 
 /**
  * What stops a value from being read as an experiment document at all, in plain sentences: the format, the fields
- * every check after this one relies on, and ids used twice. Empty when the checks against the parts can run.
+ * every check after this one relies on, and ids used twice. Empty when the checks against the parts can run. It
+ * asks only whether the document can be read, not whether it is finished (a title, at least one part, a label for
+ * each setup field: `compose.ts` checks those), so an unfinished draft still reads back (`draftStore.ts`).
  */
 export const documentShapeProblems = (raw: unknown): string[] => {
   if (!isObj(raw) || raw.format !== EXPERIMENT_FORMAT || raw.formatVersion !== 1) {
     return [`This is not an experiment document: it needs the format "${EXPERIMENT_FORMAT}", version 1.`];
   }
   const problems: string[] = [];
-  for (const key of ["id", "title"] as const) if (!isText(raw[key])) problems.push(`The experiment has no ${key}.`);
-  for (const key of ["description", "audience"] as const) if (typeof raw[key] !== "string") problems.push(`The experiment has no ${key}.`);
+  for (const key of ["id", "title", "description", "audience"] as const) if (typeof raw[key] !== "string") problems.push(`The experiment's ${key} must be text.`);
   for (const key of ["learningGoals", "safetyNotes"] as const) if (!isTextList(raw[key])) problems.push(`The experiment's ${key} must be a list of sentences.`);
   for (const key of ["bench", "parts", "setup", "rules"] as const) if (!Array.isArray(raw[key])) problems.push(`The experiment has no list of ${key}.`);
   for (const key of ["steps", "chromatographyModels"] as const) if (raw[key] !== undefined && !Array.isArray(raw[key])) problems.push(`The experiment's ${key} must be a list.`);
@@ -179,7 +180,6 @@ export const documentShapeProblems = (raw: unknown): string[] => {
   });
   twice("bench items", (raw.bench as unknown[]).map((entry) => (isObj(entry) ? entry.id : undefined)));
   const parts = raw.parts as unknown[];
-  if (parts.length === 0) problems.push("The experiment has no parts.");
   parts.forEach((entry, index) => {
     const name = named("part", entry, index, "instanceId");
     if (!isObj(entry) || !isText(entry.instanceId) || !isText(entry.part)) return void problems.push(`${name} needs an id and a part from the library.`);
@@ -192,7 +192,7 @@ export const documentShapeProblems = (raw: unknown): string[] => {
   twice("parts", parts.map((entry) => (isObj(entry) ? entry.instanceId : undefined)));
   (raw.setup as unknown[]).forEach((entry, index) => {
     const name = named("setup field", entry, index);
-    if (!isObj(entry) || !isText(entry.id) || !isText(entry.label) || (entry.kind !== "number" && entry.kind !== "text")) {
+    if (!isObj(entry) || !isText(entry.id) || typeof entry.label !== "string" || (entry.kind !== "number" && entry.kind !== "text")) {
       problems.push(`${name} needs an id, a label, and a kind that is "number" or "text".`);
     }
   });

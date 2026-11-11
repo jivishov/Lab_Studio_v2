@@ -1,12 +1,10 @@
-import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, writeFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import type { RuntimeState } from "../../domain/types";
 import { autoPlay } from "../check/autoPlay";
 import type * as Labs3D from "../labs3d";
-import type { Lab3DSummary, Loaded3DLab } from "../labs3d";
+import { lab3DDefaults as defaults } from "../labs3dSetup";
 import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
+import { canonical, endStateFingerprint, fingerprint, type Fingerprint, GOLDEN, recorded } from "./support/fingerprint";
 import { modelAnswers } from "./support/modelAnswers";
 
 /**
@@ -16,9 +14,10 @@ import { modelAnswers } from "./support/modelAnswers";
  * hashed. Later work on composing experiments must leave these three compiling exactly as they did.
  *
  * Stage S02 (2026-11-10) adds how each one ends: played to the end by the automatic player with the same values
- * and the model answers (each document's own, read by `support/modelAnswers.ts`), the number of steps completed and a fingerprint of the
- * measurements, calculations, notebook entries and every item's contents it left. A notebook entry's clock time
- * is left out; it is when the run happened, not what it did.
+ * and the model answers (each document's own, read by `support/modelAnswers.ts`), the number of steps completed and
+ * a fingerprint of the measurements, calculations, notebook entries and every item's contents it left. A notebook
+ * entry's clock time is left out; it is when the run happened, not what it did. The hashing is in
+ * `support/fingerprint.ts`, which `experimentDocument.test.ts` uses too (S07).
  *
  * `golden/labs.json` holds, per experiment, the SHA-256, the number of steps and the number of bench items,
  * then the steps completed and the end state's SHA-256. To rewrite it from what the experiments do now:
@@ -28,18 +27,6 @@ import { modelAnswers } from "./support/modelAnswers";
  * Rewriting an existing entry needs Emil's yes: a different fingerprint means a shipped experiment changed.
  * Adding the entry for a new experiment changes no existing one.
  */
-const GOLDEN = join(process.cwd(), "src", "studio3d", "__tests__", "golden", "labs.json");
-
-interface Fingerprint {
-  sha256: string;
-  steps: number;
-  benchItems: number;
-  completedSteps: number;
-  endState: string;
-}
-
-const recorded = (): Record<string, Partial<Fingerprint>> =>
-  existsSync(GOLDEN) ? JSON.parse(readFileSync(GOLDEN, "utf8")) as Record<string, Partial<Fingerprint>> : {};
 
 /**
  * Under UPDATE_GOLDEN=1, rewrites golden/labs.json with an entry for each experiment in `actual`, its fields from
@@ -51,47 +38,6 @@ const update = (actual: Record<string, Partial<Fingerprint>>) => {
   const entries = Object.entries(actual).map(([id, fields]) => [id, { ...golden[id], ...fields }]);
   writeFileSync(GOLDEN, `${JSON.stringify(Object.fromEntries(entries), null, 2)}\n`);
 };
-
-const byCodeUnits = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
-
-/**
- * The value as plain JSON data with every object's keys sorted. A `Map` becomes the list of its entries sorted
- * by key (JSON would write it as `{}` and drop it). Anything else that JSON would not write faithfully is refused,
- * so nothing can drop out of the fingerprint unnoticed.
- */
-const canonical =(value: unknown): unknown => {
-  if (value instanceof Map) {
-    return [...value.entries()].map(([key, entry]) => [String(key), canonical(entry)] as const)
-      .sort(([a], [b]) => byCodeUnits(a, b));
-  }
-  if (Array.isArray(value)) return value.map(canonical);
-  if (value !== null && typeof value === "object") {
-    const prototype = Object.getPrototypeOf(value);
-    if (prototype !== Object.prototype && prototype !== null) {
-      throw new Error(`The fingerprint cannot hold a ${prototype?.constructor?.name ?? "non-plain object"}.`);
-    }
-    const record = value as Record<string, unknown>;
-    return Object.fromEntries(Object.keys(record).sort(byCodeUnits).map((key) => [key, canonical(record[key])]));
-  }
-  if (typeof value === "function" || typeof value === "symbol" || typeof value === "bigint") {
-    throw new Error(`The fingerprint cannot hold a ${typeof value}.`);
-  }
-  return value;
-};
-
-const hash = (value: unknown): string => createHash("sha256").update(JSON.stringify(canonical(value))).digest("hex");
-
-const fingerprint = ({ lab, authored, parts }: Pick<Loaded3DLab, "lab" | "authored" | "parts">): string => hash({ lab, authored, parts });
-
-const endStateFingerprint = (state: RuntimeState): string => hash({
-  measurements: state.measurements,
-  calculations: state.calculations,
-  notebook: state.notebook.map(({ timestamp, ...entry }) => entry),
-  contents: state.equipmentInstances.map((item) => [item.id, item.contents]),
-});
-
-const defaults = (summary: Lab3DSummary) =>
-  Object.fromEntries(summary.setup.map((field) => [field.id, String(field.defaultValue)]));
 
 let labs3d: typeof Labs3D;
 beforeEach(async () => { ({ labs3d } = await useBundledFiles()); });
