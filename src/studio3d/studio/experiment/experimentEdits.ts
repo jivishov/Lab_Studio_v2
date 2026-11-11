@@ -356,11 +356,19 @@ export const addStepGroup = (document: ExperimentDocument, group: { title: strin
 const groupOf = (document: ExperimentDocument, groupId: string): DocumentStepGroup =>
   document.steps?.find((group) => group.id === groupId) ?? refuse(`The experiment has no group of lab steps "${groupId}".`);
 
+/** Removes a group of lab steps, with its place on the canvas and the model answers to its steps. */
 export const removeStepGroup = (document: ExperimentDocument, groupId: string): ExperimentDocument => {
   const removed = groupOf(document, groupId);
   const steps = document.steps!.filter((group) => group !== removed);
   const { steps: _steps, ...rest } = document;
-  return steps.length ? { ...document, steps } : rest;
+  const next: ExperimentDocument = steps.length ? { ...document, steps } : rest;
+  const stepIds = new Set(removed.steps.map((step) => step.id));
+  if (document.modelAnswers) next.modelAnswers = Object.fromEntries(Object.entries(document.modelAnswers).filter(([id]) => !stepIds.has(id)));
+  if (document.layout) {
+    const { [groupId]: _place, ...layout } = document.layout;
+    next.layout = layout;
+  }
+  return next;
 };
 
 /** Changes a group's title, or one of its steps' title and description. */
@@ -392,3 +400,10 @@ export const setExperimentInfo = (document: ExperimentDocument, patch: Partial<E
 /** Where the canvas draws a part or a group; the build never reads it. */
 export const placeOnCanvas = (document: ExperimentDocument, id: string, at: { x: number; y: number }): ExperimentDocument =>
   ({ ...document, layout: { ...document.layout, [id]: { x: Math.round(at.x), y: Math.round(at.y) } } });
+
+/** Forgets every place on the canvas, so the cards line up in the order they run. */
+export const clearLayout = (document: ExperimentDocument): ExperimentDocument => {
+  if (!document.layout) return document;
+  const { layout: _layout, ...rest } = document;
+  return rest;
+};

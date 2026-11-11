@@ -342,6 +342,12 @@
 .s3d-raw-json summary { cursor: pointer; color: var(--ink-2); font-weight: 500; }
 .s3d-raw-json textarea { width: 100%; min-height: 160px; border: 1px solid var(--line-strong); border-radius: var(--radius-input); padding: 6px 8px; font-size: 11px; resize: vertical; background: var(--panel-solid); color: var(--ink); }
 
+/* ------------------------------------------------------------------ experiment mode (S09) */
+/* One card per part (a stacked card, as a technique) or per group of lab steps (dashed), with the check's word. */
+.s3d-flowview .react-flow__node-run { padding: 0; border: 0; background: transparent; box-shadow: none; }
+.s3d-xnode--steps { border-style: dashed; }
+.s3d-xnode__reason { margin: 0; font-size: 12px; line-height: 1.4; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
 /* ------------------------------------------------------------------ smaller widths (§4.10) */
 @media (max-width: 1439px) {
   .s3d-studio-work { grid-template-columns: 224px minmax(0, 1fr) 296px; }

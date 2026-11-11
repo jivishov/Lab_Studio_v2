@@ -12,13 +12,15 @@ import { THEME_LABELS, useStudio3DTheme } from "../ui/theme";
 import { addStartingItem, BenchInventory, BenchSetupView, EquipmentInspector, nudgeStartingItem, returnStartingItemToShelf, startingState } from "./BenchSetupView";
 import { removeConnection } from "./draftEdits";
 import { EquipmentTurntable } from "./EquipmentTurntable";
+import { ExperimentFlow } from "./experiment/ExperimentFlow";
+import { useExperimentDraft } from "./experiment/useExperimentDraft";
 import { FlowView } from "./FlowView";
 import { Inspector, type DragPreview, type InspectorTab } from "./Inspector";
 import { LibraryPanel } from "./LibraryPanel";
 import type { LibraryDrag } from "./libraryDrag";
 import { PreviewView } from "./PreviewView";
 import { ConfigureWorkflowDialog, Dialog, HelpDialog, ImportErrorsDialog, OpenDialog, OriginalStudioDialog, ReplaceDraftDialog } from "./StudioDialogs";
-import { readStudioUi, updateStudioUi, type StageView } from "./studioUi";
+import { readStudioUi, updateStudioUi, type StageView, type StudioEditing } from "./studioUi";
 import { needsTeacherSetup, useTechniqueCatalogue } from "./techniqueCatalog";
 import { useStudio3DDraft } from "./useStudio3DDraft";
 
@@ -27,6 +29,11 @@ import { useStudio3DDraft } from "./useStudio3DDraft";
  * left, make in the centre, understand and adjust on the right (clarity rule 1). Every edit is one
  * Studio transaction; the draft lives under its own storage key. Stage preferences are kept under
  * `lab-studio:3d:v1:studio-ui` (§3.8), never with the draft.
+ *
+ * It edits two kinds of thing (stage S09, 2026-11-10): the draft it has always kept, a technique or
+ * an older flat experiment, unchanged; and an experiment built from parts, a document of its own
+ * (`experiment/useExperimentDraft.ts`) that the Studio builds and plays as the teacher works. One
+ * shell shows either; the experiment's own regions live in `experiment/`.
  */
 type Pill = { label: string; tone: "ok" | "warn" | "neutral" | "err"; icon: string };
 type DialogState =
@@ -52,6 +59,9 @@ export const Studio3D = () => {
   const { techniques, loading } = useTechniqueCatalogue();
   const initialUi = useMemo(readStudioUi, []);
   const [view, setViewState] = useState<StageView>(initialUi.view);
+  const [editing, setEditingState] = useState<StudioEditing>(initialUi.editing);
+  const experiment = useExperimentDraft(editing === "experiment");
+  const inExperiment = editing === "experiment";
   const [tab, setTab] = useState<InspectorTab>("selected");
   const [expanded, setExpanded] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
@@ -71,6 +81,7 @@ export const Studio3D = () => {
   const width = useWindowWidth();
 
   const setView = (next: StageView) => { setViewState(next); updateStudioUi({ view: next }); };
+  const setEditing = (next: StudioEditing) => { setEditingState(next); updateStudioUi({ editing: next }); };
   const setSheetHeight = (share: number) => { setSheet(share); updateStudioUi({ sheet: share }); };
   const showToast = useCallback((text: string, action?: { label: string; run: () => void }) => setToast({ text, ...(action ? { action } : {}) }), []);
   useEffect(() => {
@@ -233,7 +244,10 @@ export const Studio3D = () => {
       return { bench: 0, shelf: 0 };
     }
   }, [draft]);
-  const badge = view === "bench"
+  const experimentSteps = experiment.good?.built.lab.process.nodes.length;
+  const badge = inExperiment
+    ? `Experiment · ${experiment.document.parts.length} part${experiment.document.parts.length === 1 ? "" : "s"}${experimentSteps !== undefined ? ` · ${experimentSteps} steps` : ""}`
+    : view === "bench"
     ? `Starting bench · ${benchCounts.bench} on bench · ${benchCounts.shelf} on shelf`
     : view === "preview" ? `Preview · ${readiness.label}`
       : flattened ? `Experiment · Flattened · ${draft.process.nodes.length} steps`
@@ -247,12 +261,14 @@ export const Studio3D = () => {
     if (result.ok) showToast(`Removed ${authored.label}.`, { label: "Undo", run: studio.undo });
   };
 
-  const flowView = <FlowView studio={studio} onInspect={() => setTab("selected")} onAddFromLibrary={addFromLibrary} onToast={showToast} onHotEdge={setHotEdge} focusVersion={flowFocusVersion} />;
+  const flowView = inExperiment
+    ? <ExperimentFlow experiment={experiment} onInspect={() => setTab("selected")} onToast={showToast} focusVersion={flowFocusVersion} onOpen={() => setDialog({ kind: "open" })} />
+    : <FlowView studio={studio} onInspect={() => setTab("selected")} onAddFromLibrary={addFromLibrary} onToast={showToast} onHotEdge={setHotEdge} focusVersion={flowFocusVersion} />;
   const empty = draft.process.nodes.length === 0;
   const splitPreview = view === "preview" && width >= SPLIT_FROM;
   const stage = (
     <section className={`s3d-stage${view !== "flow" ? " is-dark" : ""}`} aria-label="Stage">
-      <div className="s3d-gbadge"><span className={`s3d-gbadge__t${issues && view === "flow" ? " is-warn" : ""}`}>{badge}</span></div>
+      <div className="s3d-gbadge"><span className={`s3d-gbadge__t${issues && view === "flow" && !inExperiment ? " is-warn" : ""}`}>{badge}</span></div>
       <div className="s3d-seg" role="tablist" aria-label="Stage view">
         {(["flow", "bench", "preview"] as const).map((id) => (
           <button key={id} type="button" role="tab" aria-selected={view === id} className={view === id ? "is-on" : ""} onClick={() => setView(id)}>
@@ -261,13 +277,13 @@ export const Studio3D = () => {
         ))}
       </div>
       <button type="button" className="s3d-stage__expand" aria-label={expanded ? "Leave expanded view" : "Expand the stage"} aria-pressed={expanded} onClick={() => setExpanded((v) => !v)}><Icon name="expand" /></button>
-      {readOnly ? (
+      {inExperiment ? null : readOnly ? (
         <div className="s3d-banner" role="status"><Icon name="lock" /><span><b>Published technique · read-only.</b></span>
           <button type="button" className="s3d-button s3d-button--primary" onClick={() => { studio.editCopy(); setTab("selected"); }}>Edit a copy</button></div>
       ) : draft.compositionManifest?.status === "detached" ? (
         <div className="s3d-banner" role="status"><Icon name="link" /><span><b>Detached from the compiler.</b> Edits are not compiled until the compiler runs again.</span></div>
       ) : null}
-      {view === "flow" ? (
+      {inExperiment ? flowView : view === "flow" ? (
         empty ? (
           <div className="s3d-stage-empty">
             <div className="s3d-glass-card">

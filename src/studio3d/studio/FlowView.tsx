@@ -1,16 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import {
-  Background, BackgroundVariant, BaseEdge, EdgeLabelRenderer, Handle, MiniMap, Panel, Position, ReactFlow, ReactFlowProvider, getBezierPath, useNodesInitialized, useReactFlow,
-  type Connection, type Edge, type EdgeProps, type Node, type NodeProps, type OnNodeDrag, type Viewport,
-} from "@xyflow/react";
-import type { EdgeConditionType, ProcessNode } from "../../domain/types";
-import { equipment3dAssetUrl, equipment3dEntry } from "../equipment3d/readiness";
+import { useCallback, useMemo, useRef, useState, type DragEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { Handle, Panel, Position, ReactFlow, ReactFlowProvider, type Connection, type Node, type NodeProps, type OnNodeDrag } from "@xyflow/react";
+import type { ProcessNode } from "../../domain/types";
 import { Icon } from "../ui/Icon";
 import { ProvenanceChip } from "../ui/ProvenanceChip";
 import { removeConnection } from "./draftEdits";
+import {
+  EDGE_MARKER, EDGE_TYPES, FLOW_PROPS, FlowBackdrop, LONG_TITLE, Thumbs, ZoomTools, edgeIndexUnder, onGrid, useFlowNodeChanges, useFlowPrefs, useFlowView, viewKey,
+  type CondEdge,
+} from "./flowKit";
 import { CONDITION_GLYPH, CONDITION_LABEL, NODE_WIDTH, neighbourAlongEdges, nodeCards, type NodeCard } from "./flowModel";
 import { LIBRARY_DRAG_TYPE, readLibraryDrag, type LibraryDrag } from "./libraryDrag";
-import { readStudioUi, updateStudioUi } from "./studioUi";
 import type { Studio3DController } from "./useStudio3DDraft";
 
 /**
@@ -19,7 +18,6 @@ import type { Studio3DController } from "./useStudio3DDraft";
  * `addBranchEdge` or a retry, dropping a library step on an edge is `appendTemplateStep` with that
  * edge's anchor. Nothing is edited while the draft is read-only.
  */
-const GRID = 24;
 /**
  * Stored layouts are in the original Studio's units (its generated grid is 230 × 128 px, sized for
  * its smaller nodes). The Flow view draws them spread to fit 232 px cards and divides back on
@@ -28,22 +26,9 @@ const GRID = 24;
 const FLOW_SCALE = Object.freeze({ x: 1.3, y: 1.7 });
 const toView = (p: { x: number; y: number }) => ({ x: p.x * FLOW_SCALE.x, y: p.y * FLOW_SCALE.y });
 const toStored = (p: { x: number; y: number }) => ({ x: p.x / FLOW_SCALE.x, y: p.y / FLOW_SCALE.y });
-/** A title longer than about two card lines gets its full text in a hover callout (§4.4). */
-const LONG_TITLE = 44;
-
 type CardNode = Node<{ card: NodeCard; compact: boolean; ringIn: boolean }, "card">;
 type FrameNode = Node<{ label: string; width: number; height: number }, "frame">;
 type FlowNode = CardNode | FrameNode;
-type CondEdge = Edge<{ condition: EdgeConditionType; label: string; hot: boolean; hovered: boolean; insertText?: string; selfLoop: boolean }, "condition">;
-
-const Thumb = ({ definitionId, size = 28 }: { definitionId: string; size?: number }) => {
-  const entry = equipment3dEntry(definitionId);
-  return (
-    <span className="s3d-node__thumb" style={{ width: size, height: size }} title={definitionId}>
-      {entry ? <img src={equipment3dAssetUrl(entry.thumbnail)} alt="" width={size - 2} height={size - 2} draggable={false} /> : <Icon name="cube" size={14} />}
-    </span>
-  );
-};
 
 const CardNodeView = ({ data, selected }: NodeProps<CardNode>) => {
   const { card, compact, ringIn } = data;
@@ -61,12 +46,7 @@ const CardNodeView = ({ data, selected }: NodeProps<CardNode>) => {
       </div>
       <div className="s3d-node__title">{card.title}</div>
       {card.title.length > LONG_TITLE ? <span className="s3d-node__callout" role="tooltip">{card.title}</span> : null}
-      {!compact && card.equipment.length ? (
-        <div className="s3d-node__eq">
-          {card.equipment.slice(0, 3).map((id) => <Thumb key={id} definitionId={id} />)}
-          {card.equipment.length > 3 ? <span className="s3d-small">+{card.equipment.length - 3}</span> : null}
-        </div>
-      ) : null}
+      {!compact ? <Thumbs definitionIds={card.equipment} /> : null}
       {outs.length ? (
         <div className="s3d-node__outs">
           {outs.map((condition, i) => (
@@ -99,52 +79,7 @@ const FrameNodeView = ({ data }: NodeProps<FrameNode>) => (
   </div>
 );
 
-const ConditionEdge = ({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data, selected, markerEnd }: EdgeProps<CondEdge>) => {
-  const condition = data?.condition ?? "always";
-  let path: string;
-  let labelX: number;
-  let labelY: number;
-  if (data?.selfLoop) {
-    // A retry to the same step loops under it (§4.4 "routed back").
-    const drop = 70;
-    path = `M${sourceX} ${sourceY} C${sourceX + 60} ${sourceY + drop}, ${targetX - 60} ${targetY + drop}, ${targetX} ${targetY}`;
-    labelX = (sourceX + targetX) / 2;
-    labelY = sourceY + drop * 0.75;
-  } else if (condition === "retry" && targetX < sourceX) {
-    const drop = 90;
-    path = `M${sourceX} ${sourceY} C${sourceX + 80} ${sourceY + drop}, ${targetX - 80} ${targetY + drop}, ${targetX} ${targetY}`;
-    labelX = (sourceX + targetX) / 2;
-    labelY = Math.max(sourceY, targetY) + drop * 0.75;
-  } else {
-    [path, labelX, labelY] = getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition });
-  }
-  const glyph = CONDITION_GLYPH[condition];
-  // The label pill opens on hover or selection (§4.4); the condition glyph is always shown.
-  const open = Boolean(selected || data?.hovered);
-  return (
-    <>
-      <BaseEdge id={id} path={path} markerEnd={markerEnd} className={`s3d-edge s3d-edge--${condition}${data?.hot ? " is-hot" : ""}${selected ? " is-selected" : ""}`} interactionWidth={18} />
-      <EdgeLabelRenderer>
-        <div className="s3d-edge-labels nodrag nopan" style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)` }}>
-          {data?.hot ? (
-            <>
-              <span className="s3d-insert-marker"><Icon name="plus" size={16} /></span>
-              {data.insertText ? <span className="s3d-callout s3d-callout--insert">{data.insertText}</span> : null}
-            </>
-          ) : glyph || open ? (
-            <span className={`s3d-edge-pill${open ? " is-open" : ""}`}>
-              {glyph ? <Icon name={glyph} size={12} /> : null}
-              {open ? <span>{data?.label || CONDITION_LABEL[condition]}</span> : null}
-            </span>
-          ) : null}
-        </div>
-      </EdgeLabelRenderer>
-    </>
-  );
-};
-
 const nodeTypes = { card: CardNodeView, frame: FrameNodeView };
-const edgeTypes = { condition: ConditionEdge };
 
 export interface FlowViewProps {
   studio: Studio3DController;
@@ -162,25 +97,16 @@ const acceptsDrag = (types: readonly string[]) =>
 
 const FlowCanvas = ({ studio, onInspect, onAddFromLibrary, onToast, onHotEdge, focusVersion }: FlowViewProps) => {
   const { draft, readiness, selection, setSelection, readOnly, commit } = studio;
-  const flow = useReactFlow<FlowNode, CondEdge>();
   const wrapRef = useRef<HTMLDivElement>(null);
-  const initialUi = useMemo(() => readStudioUi().flow, []);
   const [mode, setMode] = useState<"select" | "connect">("select");
-  const [snap, setSnap] = useState(initialUi.snap);
-  const [minimap, setMinimap] = useState(initialUi.minimap);
-  const [compact, setCompact] = useState(initialUi.compact);
-  const [zoom, setZoom] = useState(1);
+  const { snap, setSnap, minimap, setMinimap, compact, setCompact } = useFlowPrefs();
   const [hotEdge, setHotEdgeState] = useState<number>();
   const [hoveredEdge, setHoveredEdge] = useState<string>();
   const [connectFrom, setConnectFrom] = useState<string>();
   const [connectMenu, setConnectMenu] = useState<{ from: string; to: string; x: number; y: number }>();
-  const [dragPositions, setDragPositions] = useState<Record<string, { x: number; y: number }>>({});
-  // The nodes are controlled, so React Flow's measured sizes are kept here and given back to them;
-  // without them the minimap and fitting treat every card as unmeasured.
-  const [sizes, setSizes] = useState<Record<string, { width: number; height: number }>>({});
+  const { sizes, dragPositions, onNodesChange, endDrag } = useFlowNodeChanges();
   const handleDrag = useRef(false);
 
-  useEffect(() => { updateStudioUi({ flow: { snap, minimap, compact } }); }, [snap, minimap, compact]);
   const hotRef = useRef<number | undefined>(undefined);
   const setHotEdge = (index: number | undefined) => {
     if (hotRef.current === index) return;
@@ -224,6 +150,9 @@ const FlowCanvas = ({ studio, onInspect, onAddFromLibrary, onToast, onHotEdge, f
     return [...frames, ...cardNodes];
   }, [cards, compact, connectFrom, dragPositions, draft.techniques, readOnly, selectedNodeId, sizes]);
 
+  // Fit once React Flow has measured the cards, and again when steps are added or the draft changes.
+  const { flow, zoom, fit, frame, onMove } = useFlowView(`${draft.process.nodes.length}:${focusVersion}`);
+
   const edges = useMemo<CondEdge[]>(() => draft.process.edges.map((edge, index) => {
     const decisionOuts = draft.process.nodes.find((n) => n.id === edge.from)?.type === "decision"
       ? draft.process.edges.filter((e) => e.from === edge.from) : undefined;
@@ -235,7 +164,7 @@ const FlowCanvas = ({ studio, onInspect, onAddFromLibrary, onToast, onHotEdge, f
       ...(decisionOuts ? { sourceHandle: `out-${decisionOuts.indexOf(edge)}` } : {}),
       type: "condition",
       selected: selection?.kind === "edge" && selection.index === index,
-      markerEnd: { type: "arrowclosed" as never, width: 16, height: 16 },
+      markerEnd: EDGE_MARKER,
       data: {
         condition: edge.condition.type,
         label: edge.label,
@@ -247,16 +176,6 @@ const FlowCanvas = ({ studio, onInspect, onAddFromLibrary, onToast, onHotEdge, f
     };
   }), [draft.process.edges, draft.process.nodes, hotEdge, hoveredEdge, selection, titleOf]);
 
-  const fit = useCallback(() => window.requestAnimationFrame(() => flow.fitView({ padding: 0.2, duration: 200 })), [flow]);
-  // Fit once React Flow has measured the cards, and again when steps are added or the draft changes.
-  const measured = useNodesInitialized();
-  useEffect(() => { if (measured) fit(); }, [draft.process.nodes.length, fit, focusVersion, measured]);
-
-  const frameSelection = () => {
-    if (!selectedNodeId) { fit(); return; }
-    flow.fitView({ nodes: [{ id: selectedNodeId }], padding: 1.2, duration: 200, maxZoom: 1.2 });
-  };
-
   const setLayout = (node: ProcessNode, x: number, y: number, label: string) => {
     const index = draft.process.nodes.findIndex((n) => n.id === node.id);
     const current = cards[index]?.position ?? { x: 0, y: 0 };
@@ -264,14 +183,11 @@ const FlowCanvas = ({ studio, onInspect, onAddFromLibrary, onToast, onHotEdge, f
   };
 
   const onNodeDragStop: OnNodeDrag<FlowNode> = (event, node) => {
-    setDragPositions({});
+    endDrag();
     const processNode = draft.process.nodes.find((n) => n.id === node.id);
     if (!processNode || readOnly) return;
     // Alt bypasses grid snapping (§4.4).
-    const snapIt = snap && !(event as unknown as MouseEvent).altKey;
-    const x = snapIt ? Math.round(node.position.x / GRID) * GRID : node.position.x;
-    const y = snapIt ? Math.round(node.position.y / GRID) * GRID : node.position.y;
-    const stored = toStored({ x, y });
+    const stored = toStored(onGrid(node.position, snap, (event as unknown as MouseEvent).altKey));
     setLayout(processNode, stored.x, stored.y, `Move ${processNode.title}`);
   };
 
@@ -330,8 +246,7 @@ const FlowCanvas = ({ studio, onInspect, onAddFromLibrary, onToast, onHotEdge, f
     if ((event.target as HTMLElement).closest("input, textarea, select")) return;
     const key = event.key;
     if (key === "Escape") { endConnection(); setHotEdge(undefined); return; }
-    if (key === "Home") { event.preventDefault(); fit(); return; }
-    if (key === "f" || key === "F") { event.preventDefault(); frameSelection(); return; }
+    if (viewKey(key, { fit, frame: () => frame(selectedNodeId) })) { event.preventDefault(); return; }
     if (key === "Delete" || key === "Backspace") {
       event.preventDefault();
       if (selection?.kind === "edge") removeEdge(selection.index);
@@ -362,17 +277,11 @@ const FlowCanvas = ({ studio, onInspect, onAddFromLibrary, onToast, onHotEdge, f
   };
 
   // Library drops (§4.4 magnetic editing): over an edge, insert there; elsewhere, after the selection.
-  const edgeUnder = (clientX: number, clientY: number): number | undefined => {
-    const element = document.elementFromPoint(clientX, clientY)?.closest(".react-flow__edge");
-    const id = element?.getAttribute("data-id") ?? element?.getAttribute("data-testid")?.replace("rf__edge-", "");
-    const index = id?.startsWith("edge-") ? Number(id.slice(5)) : undefined;
-    return index !== undefined && Number.isInteger(index) ? index : undefined;
-  };
   const onDragOver = (event: DragEvent<HTMLDivElement>) => {
     if (readOnly || !acceptsDrag(event.dataTransfer.types)) return;
     event.preventDefault();
     event.dataTransfer.dropEffect = "copy";
-    setHotEdge(event.dataTransfer.types.includes(`${LIBRARY_DRAG_TYPE}+step`) ? edgeUnder(event.clientX, event.clientY) : undefined);
+    setHotEdge(event.dataTransfer.types.includes(`${LIBRARY_DRAG_TYPE}+step`) ? edgeIndexUnder(event.clientX, event.clientY) : undefined);
   };
   const onDrop = (event: DragEvent<HTMLDivElement>) => {
     const item = readLibraryDrag(event.dataTransfer);
@@ -385,7 +294,6 @@ const FlowCanvas = ({ studio, onInspect, onAddFromLibrary, onToast, onHotEdge, f
     else onAddFromLibrary(item);
   };
 
-  const onMove = (_: unknown, viewport: Viewport) => setZoom(viewport.zoom);
   const menuSelf = connectMenu ? connectMenu.from === connectMenu.to : false;
 
   return (
@@ -396,15 +304,8 @@ const FlowCanvas = ({ studio, onInspect, onAddFromLibrary, onToast, onHotEdge, f
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
-        edgeTypes={edgeTypes}
-        onNodesChange={(changes) => {
-          const moved: Record<string, { x: number; y: number }> = {};
-          const measuredNow: Record<string, { width: number; height: number }> = {};
-          for (const change of changes) if (change.type === "dimensions" && change.dimensions) measuredNow[change.id] = change.dimensions;
-          if (Object.keys(measuredNow).length) setSizes((current) => ({ ...current, ...measuredNow }));
-          for (const change of changes) if (change.type === "position" && change.position) moved[change.id] = change.position;
-          if (Object.keys(moved).length) setDragPositions((current) => ({ ...current, ...moved }));
-        }}
+        edgeTypes={EDGE_TYPES}
+        onNodesChange={onNodesChange}
         onNodeDragStop={onNodeDragStop}
         onNodeClick={onNodeClick}
         onEdgeClick={(_, edge) => setSelection({ kind: "edge", index: Number(edge.id.slice(5)) })}
@@ -424,23 +325,9 @@ const FlowCanvas = ({ studio, onInspect, onAddFromLibrary, onToast, onHotEdge, f
         onMove={onMove}
         nodesDraggable={!readOnly}
         nodesConnectable={!readOnly}
-        connectOnClick={false}
-        elementsSelectable
-        snapToGrid={false}
-        minZoom={0.3}
-        maxZoom={1.6}
-        zoomOnDoubleClick={false}
-        deleteKeyCode={null}
-        selectionKeyCode={null}
-        multiSelectionKeyCode={null}
-        panOnDrag
-        panActivationKeyCode="Space"
-        proOptions={{ hideAttribution: true }}
-        fitView
+        {...FLOW_PROPS}
       >
-        {/* The 24 px dot grid moves with the canvas (§4.4). */}
-        <Background variant={BackgroundVariant.Dots} gap={GRID} size={1.2} color="var(--canvas-dot)" bgColor="var(--canvas)" />
-        {minimap ? <MiniMap className="s3d-minimap" style={{ width: 150, height: 92 }} pannable zoomable nodeColor={(n) => (n.type === "frame" ? "transparent" : n.selected ? "var(--brand)" : "var(--line-strong)")} nodeStrokeWidth={0} maskColor="var(--canvas-mask)" /> : null}
+        <FlowBackdrop minimap={minimap} />
         <Panel position="bottom-center" className="s3d-tbar-panel">
           <div className="s3d-tbar" role="toolbar" aria-label="Flow tools">
             <button type="button" className={mode === "select" ? "is-on" : ""} aria-pressed={mode === "select"} onClick={() => { setMode("select"); endConnection(); }}><Icon name="cursor" />Select</button>
@@ -451,11 +338,7 @@ const FlowCanvas = ({ studio, onInspect, onAddFromLibrary, onToast, onHotEdge, f
             <button type="button" className={minimap ? "is-on" : ""} aria-pressed={minimap} onClick={() => setMinimap((v) => !v)}><Icon name="map" />Minimap</button>
             <button type="button" className={compact ? "" : "is-on"} aria-pressed={!compact} onClick={() => setCompact((v) => !v)} title={compact ? "Show full details" : "Show compact cards"}><Icon name="details" />Details</button>
             <i />
-            <button type="button" aria-label="Zoom out" onClick={() => flow.zoomOut({ duration: 150 })}><Icon name="minus" /></button>
-            <button type="button" className="s3d-mono" aria-label="Zoom to 100%" onClick={() => flow.zoomTo(1, { duration: 150 })}>{Math.round(zoom * 100)}%</button>
-            <button type="button" aria-label="Zoom in" onClick={() => flow.zoomIn({ duration: 150 })}><Icon name="plus" /></button>
-            <i />
-            <button type="button" onClick={fit}><Icon name="fit" />Fit</button>
+            <ZoomTools zoom={zoom} onFit={fit} />
           </div>
         </Panel>
       </ReactFlow>

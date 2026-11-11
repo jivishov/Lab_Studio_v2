@@ -10,12 +10,15 @@ import {
   addPart,
   addStepGroup,
   blankExperiment,
+  clearLayout,
   EditRefused,
   exposeValue,
   movePart,
   newPartId,
+  placeOnCanvas,
   removeBenchItem,
   removePart,
+  removeStepGroup,
   renamePart,
   setExperimentInfo,
   setSetupField,
@@ -23,6 +26,8 @@ import {
   unexposeValue,
   writeBenchItem,
 } from "../studio/experiment/experimentEdits";
+import { runCards } from "../studio/experiment/experimentFlowModel";
+import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
 
 /**
  * The experiment mode's changes (stage S09 of the composable 3D plan, 2026-11-10), against the parts library and the
@@ -35,6 +40,15 @@ const library = async () => {
   const catalogue = await loadCatalogue(readPublic);
   const resolve = (part: string, choices: Parameters<typeof resolvePart>[2]) => resolvePart(catalogue, part, choices);
   return {
+    catalogue,
+    /** What the Studio's draft hook keeps after a change: the parts made, the build, and the automatic player's verdict. */
+    studioCheck: async (document: ExperimentDocument): Promise<ExperimentCheck> => {
+      const { techniques, refusals } = await resolveDocumentParts(document, resolve);
+      const result = await buildFromDocument({ document, resolvePart: resolve, authority: "teacher" });
+      if (!result.ok) return { revision: 0, techniques, refusals, diagnostics: result.diagnostics };
+      const verdict = checkExperiment(result.built, { answers: document.modelAnswers ?? {} });
+      return { revision: 0, techniques, refusals, diagnostics: result.diagnostics, built: result.built, verdict };
+    },
     /** A library entry as the Studio adds it: the entry and its technique with nothing chosen. */
     toAdd: async (id: string) => ({ entry: catalogueTechnique(catalogue, id)!, technique: await resolvePart(catalogue, id, {}) }),
     check: async (document: ExperimentDocument) => {
@@ -190,5 +204,71 @@ describe("Experiment mode's changes", () => {
 
     expect(() => writeBenchItem(intro, { ...drawn, definitionId: "beaker-250ml" })).toThrow(/another kind of equipment/);
     expect(() => removeBenchItem(intro, "beaker-250ml-1")).toThrow(/does a job in "Transfer the sample", "Precipitate the calcium" and "Filter the precipitate"/);
+  });
+});
+
+describe("The experiment canvas's cards", () => {
+  it("shows a shipped example's parts in run order, and what the automatic player made of each", async () => {
+    const { catalogue, studioCheck } = await library();
+    const intro = await shipped("intro-filtration-demo");
+    const unchecked = runCards(intro, catalogue, undefined);
+    expect(unchecked.map((card) => [card.kind, card.id, card.title, card.eyebrow])).toEqual([
+      ["part", "measuring-volume", "Measure the sample", "Measure Liquid Volume"],
+      ["part", "transfer", "Transfer the sample", "Transfer Liquid"],
+      ["part", "hard-water-precipitation", "Precipitate the calcium", "Hard-Water Calcium Carbonate Precipitation"],
+      ["part", "filtration", "Filter the precipitate", "Filter a Precipitate"],
+    ]);
+    // Nothing is claimed before the first check; the cards stand in a row.
+    expect(unchecked.every((card) => card.status.label === "Not checked yet" && card.steps === undefined)).toBe(true);
+    expect(unchecked.map((card) => card.position.y)).toEqual([0, 0, 0, 0]);
+    expect(new Set(unchecked.map((card) => card.position.x)).size).toBe(4);
+
+    // Built as a teacher's experiment, the shipped example plays through. Its one warning (the wash water that wets
+    // the filter paper goes nowhere) sits on the part whose step it names, with the check's own sentence.
+    const check = await studioCheck(intro);
+    expect(check.verdict?.completes).toBe(true);
+    const warnings = check.verdict!.findings.filter((finding) => finding.severity === "warning");
+    expect(warnings.map((finding) => finding.kind)).toEqual(["vanishes"]);
+    const cards = runCards(intro, catalogue, check);
+    expect(cards.map((card) => card.status)).toEqual([
+      { tone: "ok", label: "Plays through" },
+      { tone: "ok", label: "Plays through" },
+      { tone: "ok", label: "Plays through" },
+      { tone: "warn", label: "1 warning", reason: warnings[0].message },
+    ]);
+    expect(cards.reduce((sum, card) => sum + card.steps!, 0)).toBe(check.built!.lab.process.nodes.length);
+    expect(cards[3].equipment).toContain("filter-paper");
+  });
+
+  it("marks where a part built from nothing stops, with the reason, and what the player never reached", async () => {
+    const { catalogue, toAdd, studioCheck } = await library();
+    let document = described();
+    for (const id of INTRO) document = addPart(document, await toAdd(id));
+    const cards = runCards(document, catalogue, await studioCheck(document));
+    expect(cards.map((card) => card.status.label)).toEqual(["Plays through", "Stops here", "Not reached", "Not reached"]);
+    expect(cards[1].status).toMatchObject({ tone: "err", reason: expect.stringMatching(/^The automatic player stopped at /) });
+
+    // A document that does not build plays nothing; an error that names no part stays off the cards.
+    const undescribed = { ...document, description: "" };
+    const refused = runCards(undescribed, catalogue, await studioCheck(undescribed));
+    expect(refused.map((card) => card.status.label)).toEqual(["Not played", "Not played", "Not played", "Not played"]);
+  });
+
+  it("places lab steps after the part they follow, and keeps the canvas's places only for what is still there", async () => {
+    const { catalogue } = await library();
+    const intro = await shipped("intro-filtration-demo");
+    const withSteps = addStepGroup(intro, { title: "Check the beaker", after: "transfer", steps: [
+      { kind: "record", id: "check-beaker", title: "Check the beaker", description: "Look at the beaker and confirm nothing was spilled." },
+    ] });
+    const cards = runCards(withSteps, catalogue, undefined);
+    expect(cards.map((card) => card.id)).toEqual(["measuring-volume", "transfer", "check-the-beaker", "hard-water-precipitation", "filtration"]);
+    expect(cards[2]).toMatchObject({ kind: "group", eyebrow: "Lab steps", steps: 1, equipment: [] });
+
+    const placed = placeOnCanvas(placeOnCanvas(withSteps, "check-the-beaker", { x: 300.4, y: 220.6 }), "filtration", { x: 0, y: 400 });
+    expect(runCards(placed, catalogue, undefined)[2].position).toEqual({ x: 300, y: 221 });
+    expect(removeStepGroup(placed, "check-the-beaker").layout).toEqual({ filtration: { x: 0, y: 400 } });
+    expect(removePart(placed, "filtration").layout).toEqual({ "check-the-beaker": { x: 300, y: 221 } });
+    expect(clearLayout(placed)).not.toHaveProperty("layout");
+    expect(clearLayout(intro)).toBe(intro);
   });
 });
