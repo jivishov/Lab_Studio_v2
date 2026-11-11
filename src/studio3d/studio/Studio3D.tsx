@@ -9,11 +9,13 @@ import { workflowSourceId } from "../../studio/workflowConfiguration";
 import { equipment3dReadiness } from "../equipment3d/readiness";
 import { Icon } from "../ui/Icon";
 import { THEME_LABELS, useStudio3DTheme } from "../ui/theme";
-import { addStartingItem, BenchInventory, BenchSetupView, EquipmentInspector, nudgeStartingItem, returnStartingItemToShelf, startingState } from "./BenchSetupView";
+import { addStartingItem, StartingBench, StartingInventory, StartingItemInspector, startingState, techniqueBench } from "./BenchSetupView";
 import { removeConnection } from "./draftEdits";
 import { EquipmentTurntable } from "./EquipmentTurntable";
+import { useExperimentBench } from "./experiment/experimentBench";
 import { ExperimentFlow } from "./experiment/ExperimentFlow";
 import { ExperimentInspector } from "./experiment/ExperimentInspector";
+import { ExperimentPreview, type PreviewFrom } from "./experiment/ExperimentPreview";
 import { usePartFamilies } from "./experiment/partsLibrary";
 import { useExperimentDraft } from "./experiment/useExperimentDraft";
 import { FlowView } from "./FlowView";
@@ -76,6 +78,7 @@ export const Studio3D = () => {
   const otherTheme = theme === "hud" ? "light" : "hud";
   const [toast, setToast] = useState<{ text: string; action?: { label: string; run: () => void }; tone?: "error" }>();
   const [focus, setFocus] = useState<{ nodeId?: string; version: number }>({ version: 0 });
+  const [partPreview, setPartPreview] = useState<PreviewFrom>();
   const [flowFocusVersion, setFlowFocusVersion] = useState(0);
   const [dragItem, setDragItem] = useState<LibraryDrag>();
   const [hotEdge, setHotEdge] = useState<number>();
@@ -167,7 +170,6 @@ export const Studio3D = () => {
   };
   const addToExperiment = (item: LibraryDrag) => {
     if (item.kind === "part") addPart(item.id);
-    else showToast("Equipment is arranged in the Starting bench view.");
   };
   const appendWorkflow = (technique: TechniqueDefinition, values: Record<string, string>, approved: boolean): string | undefined => {
     const before = new Set(draft.process.nodes.map((n) => n.id));
@@ -245,23 +247,32 @@ export const Studio3D = () => {
     setFocus((f) => ({ nodeId, version: f.version + 1 }));
     setView("preview");
   };
+  const previewPart = (instanceId: string) => {
+    setPartPreview((from) => ({ instanceId, version: (from?.version ?? 0) + 1 }));
+    setView("preview");
+  };
   // In the Preview view the preview follows the selected step (§4.6).
   useEffect(() => {
     if (view === "preview" && selectedNodeId) setFocus((f) => (f.nodeId === selectedNodeId ? f : { nodeId: selectedNodeId, version: f.version + 1 }));
   }, [selectedNodeId, view]);
 
   // The badge counts what the learner starts with, including items the runtime adds (§4.5).
+  const techBench = techniqueBench(studio, showToast);
+  const experimentBench = useExperimentBench(experiment);
+  const benchLab = inExperiment ? experimentBench.lab : draft;
   const benchCounts = useMemo(() => {
     try {
-      const instances = startingState(draft).equipmentInstances;
+      const instances = benchLab ? startingState(benchLab).equipmentInstances : [];
       return { bench: instances.filter((i) => i.location === "workbench" || i.location === "snapZone").length, shelf: instances.filter((i) => i.location === "shelf").length };
     } catch {
       return { bench: 0, shelf: 0 };
     }
-  }, [draft]);
+  }, [benchLab]);
   const experimentSteps = experiment.good?.built.lab.process.nodes.length;
   const badge = inExperiment
-    ? `Experiment · ${experiment.document.parts.length} part${experiment.document.parts.length === 1 ? "" : "s"}${experimentSteps !== undefined ? ` · ${experimentSteps} steps` : ""}`
+    ? view === "bench" ? `Starting bench · ${benchCounts.bench} on bench · ${benchCounts.shelf} on shelf`
+      : view === "preview" ? `Preview${experimentSteps !== undefined ? ` · ${experimentSteps} steps` : ""}`
+        : `Experiment · ${experiment.document.parts.length} part${experiment.document.parts.length === 1 ? "" : "s"}${experimentSteps !== undefined ? ` · ${experimentSteps} steps` : ""}`
     : view === "bench"
     ? `Starting bench · ${benchCounts.bench} on bench · ${benchCounts.shelf} on shelf`
     : view === "preview" ? `Preview · ${readiness.label}`
@@ -269,12 +280,6 @@ export const Studio3D = () => {
         : `Process · ${draft.process.nodes.length} step${draft.process.nodes.length === 1 ? "" : "s"} · ${issues} issue${issues === 1 ? "" : "s"}`;
 
   const selectedEquipment = selection?.kind === "equipment" ? selection.id : undefined;
-  const removeStartingItem = (instanceId: string) => {
-    const authored = draft.initialState?.equipment.find((i) => i.id === instanceId);
-    if (!authored) { showToast("This item is added by the runtime because the draft requires it. Remove it from Required equipment in Setup."); return; }
-    const result = commit(`Remove ${authored.label} from the starting setup`, [{ type: "removeInitialEquipment", instanceId }], { selection: undefined });
-    if (result.ok) showToast(`Removed ${authored.label}.`, { label: "Undo", run: studio.undo });
-  };
 
   const flowView = inExperiment
     ? <ExperimentFlow experiment={experiment} onInspect={() => setTab("selected")} onToast={showToast} onAddPart={addPart} focusVersion={flowFocusVersion} onOpen={() => setDialog({ kind: "open" })} />
@@ -298,7 +303,11 @@ export const Studio3D = () => {
       ) : draft.compositionManifest?.status === "detached" ? (
         <div className="s3d-banner" role="status"><Icon name="link" /><span><b>Detached from the compiler.</b> Edits are not compiled until the compiler runs again.</span></div>
       ) : null}
-      {inExperiment ? flowView : view === "flow" ? (
+      {inExperiment ? (
+        view === "flow" ? flowView
+          : view === "bench" ? <StartingBench source={experimentBench} onInspect={(id) => { experiment.setSelection({ kind: "item", id }); setTab("selected"); }} />
+            : <ExperimentPreview experiment={experiment} from={partPreview} onFromStart={() => setPartPreview(undefined)} expanded={expanded} onExpand={setExpanded} />
+      ) : view === "flow" ? (
         empty ? (
           <div className="s3d-stage-empty">
             <div className="s3d-glass-card">
@@ -310,7 +319,7 @@ export const Studio3D = () => {
           </div>
         ) : flowView
       ) : view === "bench" ? (
-        <BenchSetupView studio={studio} onToast={showToast} onInspectEquipment={(instanceId) => setDialog({ kind: "inspect-equipment", instanceId })} />
+        <StartingBench source={techBench} onInspect={(instanceId) => setDialog({ kind: "inspect-equipment", instanceId })} />
       ) : (
         <PreviewView studio={studio} lastRunnable={lastRunnable} focusNodeId={focus.nodeId} focusVersion={focus.version}
           onFocus={(nodeId) => { setSelection({ kind: "node", id: nodeId }); setFocus((f) => ({ nodeId, version: f.version + 1 })); }}
@@ -381,16 +390,14 @@ export const Studio3D = () => {
             {stage}
           </div>
         ) : stage}
-        {inExperiment ? <ExperimentInspector experiment={experiment} tab={tab} onTab={setTab} onToast={showToast} onSheetHeight={setSheetHeight} /> : <Inspector studio={studio} tab={tab} onTab={setTab} onPreview={previewFrom} onImport={() => fileRef.current?.click()} onExport={exportDraft}
+        {inExperiment ? <ExperimentInspector experiment={experiment} tab={tab} onTab={setTab} onToast={showToast} onPreview={previewPart}
+          bench={experimentBench} showInventory={view === "bench"} onSheetHeight={setSheetHeight} /> : <Inspector studio={studio} tab={tab} onTab={setTab} onPreview={previewFrom} onImport={() => fileRef.current?.click()} onExport={exportDraft}
           onToast={showToast} dragPreview={dragPreview} onSheetHeight={setSheetHeight}
           onDeleteEdge={(index) => { if (removeConnection(studio, index)) showToast("Connection deleted.", { label: "Undo", run: studio.undo }); }}
           benchSelected={selectedEquipment ? (
-            <EquipmentInspector studio={studio} instanceId={selectedEquipment}
-              onNudge={(dx, dy) => nudgeStartingItem(studio, selectedEquipment, dx, dy)}
-              onToShelf={() => returnStartingItemToShelf(studio, selectedEquipment)}
-              onRemove={() => removeStartingItem(selectedEquipment)} />
+            <StartingItemInspector source={techBench} instanceId={selectedEquipment} />
           ) : undefined}
-          benchNothing={view === "bench" ? <BenchInventory studio={studio} /> : undefined} />}
+          benchNothing={view === "bench" ? <StartingInventory source={techBench} /> : undefined} />}
       </div>
       <footer className="s3d-studio-foot">
         <span>Lab Studio 3D · Studio{publishedPack ? ` · Pack ${publishedPack}` : ""}</span>

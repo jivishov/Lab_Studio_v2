@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { catalogueTechnique } from "../../experiment/catalogue";
 import type { DocumentLabStep, DocumentPart, DocumentSetupField } from "../../experiment/document";
 import { Icon } from "../../ui/Icon";
+import { StartingInventory, StartingItemInspector, type StartingBenchSource } from "../BenchSetupView";
 import { CommitField, InspectorShell, Section, type InspectorTab } from "../Inspector";
 import { Thumbnail } from "../LibraryPanel";
 import { SlotControl, SlotField } from "../SetupSlotsForm";
@@ -15,8 +16,9 @@ import type { ExperimentController } from "./useExperimentDraft";
 
 /**
  * The inspector in experiment mode (stage S09 of the composable 3D plan, 2026-11-10; handoff §4.7 with a part where
- * the technique inspector has a step). Selected: a part's title, values and equipment, or a group of lab steps; with
- * nothing selected, the run in order. Setup: what the experiment is for, and the "Before you start" page. Checks:
+ * the technique inspector has a step). Selected: a part's title, values and equipment, a group of lab steps, or a
+ * starting bench item (the starting bench's own inspector, with the jobs the item does); with nothing selected, the
+ * run in order, or in the Starting bench view every item on the bench and the shelf. Setup: what the experiment is for, and the "Before you start" page. Checks:
  * everything the last build and automatic run said. Every change is one labelled `edit`, and a value is shown with
  * the same field pieces as the technique's setup form.
  */
@@ -219,6 +221,31 @@ const GroupInspector = ({ experiment, card, cards, onToast }: { experiment: Expe
   );
 };
 
+/** A starting bench item: what the starting bench's inspector shows, with the jobs it does in the parts that use it. */
+const ItemInspector = ({ experiment, bench, cards, id }: { experiment: ExperimentController; bench: StartingBenchSource; cards: RunCard[]; id: string }) => {
+  const { document, catalogue } = experiment;
+  const jobs = document.parts.flatMap((part) => Object.entries(part.items).filter(([, benchId]) => benchId === id).map(([itemId]) => {
+    const entry = catalogue ? catalogueTechnique(catalogue, part.part) : undefined;
+    return { part, label: entry?.part.jobs.find((job) => job.itemId === itemId)?.label ?? itemId };
+  }));
+  const about = (
+    <section className="s3d-ins-sec">
+      <div className="s3d-ins-sec__head is-static">Jobs</div>
+      <ul className="s3d-eq-list">
+        {jobs.map(({ part, label }) => (
+          <li key={`${part.instanceId}:${label}`}>
+            <button type="button" className="s3d-eq-list__button" onClick={() => experiment.setSelection({ kind: "part", id: part.instanceId })}>
+              <Icon name="cards" /><span>{label}<br /><span className="s3d-small">in {cards.find((card) => card.id === part.instanceId)?.title ?? part.instanceId}</span></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="s3d-small">It came with {jobs.length > 1 ? "these parts" : "this part"} and leaves the bench with the last part that uses it.</p>
+    </section>
+  );
+  return <StartingItemInspector source={bench} instanceId={id} about={about} />;
+};
+
 /** With nothing selected: the experiment's parts and lab steps in the order they run. */
 const RunOutline = ({ experiment, cards }: { experiment: ExperimentController; cards: RunCard[] }) => (
   <>
@@ -324,13 +351,17 @@ const ExperimentChecks = ({ experiment, cards, onGoTo }: { experiment: Experimen
   );
 };
 
-export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview, onSheetHeight }: {
+export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview, bench, showInventory, onSheetHeight }: {
   experiment: ExperimentController;
   tab: InspectorTab;
   onTab: (tab: InspectorTab) => void;
   onToast: Toast;
   /** Plays the experiment from the start of a part. */
   onPreview?: (instanceId: string) => void;
+  /** The starting bench, for a selected bench item. */
+  bench?: StartingBenchSource;
+  /** With nothing selected, list the starting bench's items instead of the run (the Starting bench view). */
+  showInventory?: boolean;
   onSheetHeight?: (share: number) => void;
 }) => {
   const { document, selection, catalogue, check } = experiment;
@@ -344,7 +375,9 @@ export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview
   };
   const selected = card?.kind === "part" ? <PartInspector key={card.id} experiment={experiment} card={card} cards={cards} onToast={onToast} {...(onPreview ? { onPreview } : {})} />
     : card?.kind === "group" ? <GroupInspector key={card.id} experiment={experiment} card={card} cards={cards} onToast={onToast} />
-      : <RunOutline experiment={experiment} cards={cards} />;
+      : selection?.kind === "item" && bench ? <ItemInspector key={selection.id} experiment={experiment} bench={bench} cards={cards} id={selection.id} />
+        : showInventory && bench ? <StartingInventory source={bench} />
+          : <RunOutline experiment={experiment} cards={cards} />;
   return (
     <InspectorShell tab={tab} onTab={onTab} {...(onSheetHeight ? { onSheetHeight } : {})} warn={cards.some((entry) => entry.status.tone === "err")}
       {...(experiment.lastChange ? { lastChange: experiment.lastChange } : {})} canUndo={experiment.canUndo} canRedo={experiment.canRedo} onUndo={experiment.undo} onRedo={experiment.redo}>

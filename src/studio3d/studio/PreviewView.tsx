@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
-import type { LabDefinition } from "../../domain/types";
+import { useRef, useState, type ReactNode } from "react";
+import type { LabDefinition, RuntimeState } from "../../domain/types";
 import { equipmentById } from "../../equipment/catalog";
 import { isRunnableReadiness } from "../../studio/studioReadiness";
 import { collectStudioEquipmentIds } from "../../studio/studioValidation";
 import { equipment3dReadiness } from "../equipment3d/readiness";
+import type { Lab3DPartLabel } from "../labs3d";
 import { Player3D } from "../player/Player3D";
 import type { Player3DController } from "../player/usePlayer3D";
 import { Icon } from "../ui/Icon";
@@ -13,12 +14,76 @@ import type { Studio3DController } from "./useStudio3DDraft";
  * Stage: Preview (handoff §4.6): Player3D runs the draft in preview chrome, starting at the
  * selected step (`focusNodeId` / `focusVersion`). Preview runs are never saved. A draft that is
  * not runnable, or not 3D-ready, says so and links to the original Studio's 2D preview.
+ *
+ * The player and its toolbar (`PreviewPlayer`) are shared with the experiment's preview (S09).
  */
 
 /** StudentPlayer's preview-notice rule (a copy: the 2D helper is private to StudentPlayer.tsx). */
 export const hasIncompleteInboundStep = (process: LabDefinition["process"], nodeId: string, completedNodes: string[]): boolean => {
   const completed = new Set(completedNodes);
   return process.edges.some((edge) => edge.to === nodeId && edge.condition.type !== "retry" && !completed.has(edge.from));
+};
+
+/**
+ * The player in preview chrome, with the preview toolbar: Restart, Guided or Assessment, which step
+ * the run is on, and the full player. `children` are notices drawn above the player.
+ */
+export const PreviewPlayer = ({ definition, authoredDefinition, parts, fallbackHash, focusNodeId, focusVersion, startState, onFocus, expanded, onExpand, children }: {
+  definition: LabDefinition;
+  /** The definition before teacher setup, for the provenance chips. */
+  authoredDefinition?: LabDefinition;
+  /** An experiment's: each compiled step's part, which the step card names. */
+  parts?: ReadonlyMap<string, Lab3DPartLabel>;
+  /** The 2D route that plays the same steps; none for an experiment built from parts. */
+  fallbackHash?: string;
+  focusNodeId?: string;
+  focusVersion?: number;
+  /** Start from this state; Restart returns to it. */
+  startState?: RuntimeState;
+  /** Moves the preview to another step; without it, the toolbar only says which step the run is on. */
+  onFocus?: (nodeId: string) => void;
+  expanded: boolean;
+  onExpand: (expanded: boolean) => void;
+  children?: ReactNode;
+}) => {
+  // The controller is a new object on every render, so it is kept in a ref; the toolbar re-renders
+  // only when the step, the mode or the progress changes.
+  const playerRef = useRef<Player3DController | undefined>(undefined);
+  const keyRef = useRef("");
+  const [, setTick] = useState(0);
+  const player = playerRef.current;
+  const onPlayer = (p: Player3DController) => {
+    playerRef.current = p;
+    const key = `${p.runtime.currentNode.id}|${p.showGuidance}|${p.runtime.state.completedNodes.length}`;
+    if (key !== keyRef.current) { keyRef.current = key; setTick((t) => t + 1); }
+  };
+  const nodes = definition.process.nodes;
+  const currentId = player?.runtime.currentNode.id;
+  const index = Math.max(0, nodes.findIndex((n) => n.id === currentId));
+  const notice = player && hasIncompleteInboundStep(definition.process, player.runtime.currentNode.id, player.runtime.state.completedNodes)
+    ? "Preview uses current bench state; complete prior steps to supply this source."
+    : undefined;
+  return (
+    <div className="s3d-preview">
+      {children}
+      <Player3D definition={definition} title={definition.title} sourceTag="PREVIEW" backHref="#/3d/studio" variant="preview"
+        {...(authoredDefinition ? { authoredDefinition } : {})} {...(parts ? { parts } : {})} {...(fallbackHash ? { fallbackHash } : {})}
+        focusNodeId={focusNodeId} focusVersion={focusVersion} startState={startState} onPlayer={onPlayer} />
+      {notice ? <div className="s3d-preview__notice" role="status"><Icon name="info" />{notice}</div> : null}
+      <div className="s3d-tbar s3d-tbar--stage s3d-tbar--preview" role="toolbar" aria-label="Preview tools">
+        <button type="button" onClick={() => player?.restart()}><Icon name="reset" />Restart</button>
+        <i />
+        <button type="button" className={player?.showGuidance ? "is-on" : ""} aria-pressed={Boolean(player?.showGuidance)} onClick={() => player?.runtime.setMode("guided")}>Guided</button>
+        <button type="button" className={player && !player.showGuidance ? "is-on" : ""} aria-pressed={Boolean(player && !player.showGuidance)} onClick={() => player?.runtime.setMode("assessment")}>Assessment</button>
+        <i />
+        {onFocus ? <button type="button" aria-label="Previous step" disabled={index <= 0} onClick={() => onFocus(nodes[index - 1].id)}>◂</button> : null}
+        <span className="s3d-tbar__text">Step {index + 1} of {nodes.length}</span>
+        {onFocus ? <button type="button" aria-label="Next step" disabled={index >= nodes.length - 1} onClick={() => onFocus(nodes[index + 1].id)}>▸</button> : null}
+        <i />
+        <button type="button" onClick={() => onExpand(!expanded)}><Icon name="expand" />{expanded ? "Back to the Studio" : "Open full player"}</button>
+      </div>
+    </div>
+  );
 };
 
 export const PreviewView = ({ studio, lastRunnable, focusNodeId, focusVersion, onFocus, expanded, onExpand }: {
@@ -35,17 +100,6 @@ export const PreviewView = ({ studio, lastRunnable, focusNodeId, focusVersion, o
   const runnable = isRunnableReadiness(readiness);
   const draft = runnable ? studio.draft : lastRunnable;
   const stale = !runnable && Boolean(lastRunnable);
-  // The controller is a new object on every render, so it is kept in a ref; the toolbar re-renders
-  // only when the step, the mode or the progress changes.
-  const playerRef = useRef<Player3DController | undefined>(undefined);
-  const keyRef = useRef("");
-  const [, setTick] = useState(0);
-  const player = playerRef.current;
-  const onPlayer = (p: Player3DController) => {
-    playerRef.current = p;
-    const key = `${p.runtime.currentNode.id}|${p.showGuidance}|${p.runtime.state.completedNodes.length}`;
-    if (key !== keyRef.current) { keyRef.current = key; setTick((t) => t + 1); }
-  };
   const models = equipment3dReadiness(draft ? collectStudioEquipmentIds(draft) : []);
   if (!draft) {
     return (
@@ -69,30 +123,9 @@ export const PreviewView = ({ studio, lastRunnable, focusNodeId, focusVersion, o
       </div>
     );
   }
-  const nodes = draft.process.nodes;
-  const currentId = player?.runtime.currentNode.id;
-  const index = Math.max(0, nodes.findIndex((n) => n.id === currentId));
-  const notice = player && hasIncompleteInboundStep(draft.process, player.runtime.currentNode.id, player.runtime.state.completedNodes)
-    ? "Preview uses current bench state; complete prior steps to supply this source."
-    : undefined;
   return (
-    <div className="s3d-preview">
+    <PreviewPlayer definition={draft} fallbackHash="#/studio" focusNodeId={focusNodeId} focusVersion={focusVersion} onFocus={onFocus} expanded={expanded} onExpand={onExpand}>
       {stale ? <div className="s3d-preview__notice s3d-preview__notice--stale" role="status"><Icon name="warn" />Showing the last runnable preview while the current draft is {readiness.label.toLowerCase()}.</div> : null}
-      <Player3D definition={draft} title={draft.title} sourceTag="PREVIEW" fallbackHash="#/studio" backHref="#/3d/studio"
-        variant="preview" focusNodeId={focusNodeId} focusVersion={focusVersion} onPlayer={onPlayer} />
-      {notice ? <div className="s3d-preview__notice" role="status"><Icon name="info" />{notice}</div> : null}
-      <div className="s3d-tbar s3d-tbar--stage s3d-tbar--preview" role="toolbar" aria-label="Preview tools">
-        <button type="button" onClick={() => player?.restart()}><Icon name="reset" />Restart</button>
-        <i />
-        <button type="button" className={player?.showGuidance ? "is-on" : ""} aria-pressed={Boolean(player?.showGuidance)} onClick={() => player?.runtime.setMode("guided")}>Guided</button>
-        <button type="button" className={player && !player.showGuidance ? "is-on" : ""} aria-pressed={Boolean(player && !player.showGuidance)} onClick={() => player?.runtime.setMode("assessment")}>Assessment</button>
-        <i />
-        <button type="button" aria-label="Previous step" disabled={index <= 0} onClick={() => onFocus(nodes[index - 1].id)}>◂</button>
-        <span className="s3d-tbar__text">Step {index + 1} of {nodes.length}</span>
-        <button type="button" aria-label="Next step" disabled={index >= nodes.length - 1} onClick={() => onFocus(nodes[index + 1].id)}>▸</button>
-        <i />
-        <button type="button" onClick={() => onExpand(!expanded)}><Icon name="expand" />{expanded ? "Back to the Studio" : "Open full player"}</button>
-      </div>
-    </div>
+    </PreviewPlayer>
   );
 };

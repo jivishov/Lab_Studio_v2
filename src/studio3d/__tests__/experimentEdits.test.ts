@@ -6,6 +6,8 @@ import { buildFromDocument } from "../experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart } from "../experiment/catalogue";
 import { checkDocument, resolveDocumentParts } from "../experiment/compose";
 import type { ExperimentDocument } from "../experiment/document";
+import { benchLab, setBeforeText, startingInstance } from "../studio/experiment/experimentBench";
+import { partEntryNode, previewStart } from "../studio/experiment/ExperimentPreview";
 import {
   addPart,
   addStepGroup,
@@ -386,5 +388,70 @@ describe("The experiment inspector's values and checks", () => {
     const undescribed = { ...document, description: "" };
     const refused = checkItems(undescribed, await studioCheck(undescribed));
     expect(refused.some((item) => item.severity === "error" && item.owner === undefined)).toBe(true);
+  });
+});
+
+describe("The experiment's starting bench and preview", () => {
+  it("draws the last build's starting bench with each item as the document has it now", async () => {
+    const { studioCheck } = await library();
+    const intro = frozen(await shipped("intro-filtration-demo"));
+    const lab = (await studioCheck(intro)).built!.lab;
+    const built = lab.initialState!.equipment;
+    const drawn = benchLab(intro, lab);
+    expect(drawn.process).toBe(lab.process);
+    expect(drawn.initialState!.equipment.map((item) => item.id)).toEqual(built.map((item) => item.id));
+    const reagent = drawn.initialState!.equipment.find((item) => item.id === "reagent-beaker-1")!;
+    expect(reagent.contents.volumeMl).toBe(50);
+
+    // A move shows before the next build; the volume still comes from the "Before you start" page.
+    const moved = benchLab(writeBenchItem(intro, { ...reagent, x: 120, y: 80 }), lab).initialState!.equipment.find((item) => item.id === "reagent-beaker-1")!;
+    expect(moved).toMatchObject({ x: 120, y: 80, contents: { volumeMl: 50 } });
+
+    // An item the document has dropped since the build is not drawn; one it has gained comes last.
+    const rod = intro.bench.find((item) => item.id === "stirring-rod-1")!;
+    const without = { ...intro, bench: intro.bench.filter((item) => item !== rod) };
+    expect(benchLab(without, lab).initialState!.equipment.map((item) => item.id)).not.toContain("stirring-rod-1");
+    const gained = { ...intro, bench: [...intro.bench, { ...rod, id: "stirring-rod-2" }] };
+    expect(benchLab(gained, lab).initialState!.equipment.at(-1)!.id).toBe("stirring-rod-2");
+  });
+
+  it("fills a starting volume from the \"Before you start\" page and says where it is set", async () => {
+    const intro = frozen(await shipped("intro-filtration-demo"));
+    const item = intro.bench.find((entry) => entry.id === "reagent-beaker-1")!;
+    expect(setBeforeText(intro, item)).toBe("Set on the “Before you start” page: “Sodium carbonate working portion”.");
+    expect(setBeforeText(intro, intro.bench.find((entry) => entry.id === "sample-bottle-1"))).toBeUndefined();
+    expect(setBeforeText(intro, undefined)).toBeUndefined();
+
+    const changed = { ...intro, setup: intro.setup.map((field) => (field.id === "workingPortionMl" ? { ...field, defaultValue: 60 } : field)) };
+    expect(startingInstance(changed, item).contents.volumeMl).toBe(60);
+
+    const offset = { ...item, contents: { ...item.contents, volumeMl: { setup: "workingPortionMl", offset: -5 } } };
+    expect(setBeforeText(intro, offset)).toBe("Worked out from “Sodium carbonate working portion” on the “Before you start” page: minus 5 mL.");
+    expect(startingInstance(intro, offset).contents.volumeMl).toBe(45);
+  });
+
+  it("starts the preview at a part's first step, with the earlier parts played by the automatic player", async () => {
+    const { toAdd, studioCheck } = await library();
+    const intro = await shipped("intro-filtration-demo");
+    const lab = (await studioCheck(intro)).built!.lab;
+    expect(partEntryNode(lab, "measuring-volume")).toBe(lab.process.startNodeId);
+    const entry = partEntryNode(lab, "filtration")!;
+    expect(entry.startsWith("filtration--")).toBe(true);
+    expect(lab.process.edges.some((edge) => edge.to === entry && !edge.from.startsWith("filtration--"))).toBe(true);
+    expect(partEntryNode(lab, "no-such-part")).toBeUndefined();
+
+    const start = previewStart(lab, "filtration", intro.modelAnswers);
+    if (!("state" in start)) throw new Error(start.error);
+    expect(start.nodeId).toBe(entry);
+    expect(start.state.currentNodeId).toBe(entry);
+    for (const earlier of ["measuring-volume", "transfer", "hard-water-precipitation"]) expect(start.state.completedNodes).toContain(partEntryNode(lab, earlier));
+    expect(start.state.completedNodes.some((id) => id.startsWith("filtration--"))).toBe(false);
+    expect(previewStart(lab, "no-such-part")).toEqual({ error: "The last build has no steps for this part yet." });
+
+    // Where the run stops before the part, the preview says why and plays from the start.
+    let document = described();
+    for (const id of INTRO) document = addPart(document, await toAdd(id));
+    const stops = (await studioCheck(document)).built!.lab;
+    expect(previewStart(stops, "filtration")).toEqual({ error: expect.stringMatching(/^transfer--/) });
   });
 });

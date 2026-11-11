@@ -3,7 +3,6 @@ import type { RuntimeActionRequest, RuntimeState } from "../../domain/types";
 import { resolveActionInteraction } from "../../domain/interactions";
 import { equipmentById } from "../../equipment/catalog";
 import { getBenchSize } from "../../equipment/visualCatalog";
-import { usePlayerRuntime } from "../../player/usePlayerRuntime";
 import type { RuntimeDefinition } from "../../runtime";
 import { resolveInteractionIntent, type InteractionInvalidFeedback, type RuntimeInteractionIntent } from "../../runtime/interactionIntents";
 import { fromBench, benchPositionWords, runtimeBenchPointsMm, toBench } from "../adapters/benchCoordinates";
@@ -16,6 +15,7 @@ import { nearestClearPoint, stablePlacementPoint } from "../adapters/stableBench
 import { parkPointAfterInteraction } from "../adapters/twoDPlacement";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import { stepFlow, type StepFlow, placedInstanceId } from "./stepRules";
+import { usePlayerRuntime3D, type RuntimeStart } from "./usePlayerRuntime3D";
 
 /**
  * Player3D's controller: the same runtime hook and the same intent path as the 2D player
@@ -158,9 +158,12 @@ const nodeCompletedIn = (state: RuntimeState, nodeId: string) => state.completed
  * setup supplied (a `{{config.x}}` binding) from one the bench recorded, for provenance chips.
  */
 export const usePlayer3D = (definition: RuntimeDefinition, initialMode: RuntimeState["mode"] = "guided", authoredDefinition?: RuntimeDefinition,
-  /** The Studio preview starts at a step (plan §4.6: `focusNodeId`, `focusVersion`), as the 2D preview does. */
-  focus?: { nodeId?: string; version?: number }) => {
-  const runtime = usePlayerRuntime(definition, initialMode, focus?.nodeId, focus?.version ?? 0);
+  /**
+   * The Studio preview starts at a step (plan §4.6: `focusNodeId`, `focusVersion`), as the 2D preview does, or from a
+   * given state (S09: an experiment played to the first step of a part).
+   */
+  start?: RuntimeStart) => {
+  const runtime = usePlayerRuntime3D(definition, initialMode, start);
   const [inputValues, setInputValues] = useState<Record<string, string>>({});
   const [selectedSource, setSelectedSource] = useState<string>();
   const [selectedTarget, setSelectedTarget] = useState<string>();

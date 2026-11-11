@@ -18,7 +18,9 @@ import { TECHNIQUE_STATUS, type CatalogueTechnique } from "./techniqueCatalog";
  * card can be dragged onto the stage, or clicked (or Enter) to add it at the default place.
  *
  * An experiment built from parts (stage S09) is offered the parts library instead of techniques
- * and steps: each part and preset under its family, with the catalogue's description.
+ * and steps: each part and preset under its family, with the catalogue's description. It is not
+ * offered equipment: each part brings the equipment it uses, and a bench item no part uses stops
+ * the build. Choosing other equipment for a part's job comes in S10.
  */
 export type LibraryTab = "techniques" | "steps" | "equipment" | "parts";
 export type { StageView };
@@ -133,7 +135,7 @@ export const LibraryPanel = ({ artifactKind, view, techniques, loading, readOnly
   onRailOpen?: () => void;
 }) => {
   const experiment = artifactKind === "lab";
-  const sections: LibraryTab[] = parts ? ["parts", "equipment"] : experiment ? ["techniques", "steps", "equipment"] : ["steps", "equipment"];
+  const sections: LibraryTab[] = parts ? ["parts"] : experiment ? ["techniques", "steps", "equipment"] : ["steps", "equipment"];
   const [tab, setTab] = useState<LibraryTab>(sections[0]);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
@@ -185,7 +187,7 @@ export const LibraryPanel = ({ artifactKind, view, techniques, loading, readOnly
         <div className="s3d-lib-title">Library <span className="s3d-count">{count}</span></div>
         <label className="s3d-search">
           <Icon name="search" />
-          <input type="search" placeholder={parts ? "Find a part or equipment…" : "Find a step or equipment…"} value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Find in the library" />
+          <input type="search" placeholder={parts ? "Find a part…" : "Find a step or equipment…"} value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Find in the library" />
         </label>
         <div className="s3d-lib-chips" role="tablist" aria-label="Library sections">
           {sections.map((id) => (

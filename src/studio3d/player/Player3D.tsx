@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { RuntimeState } from "../../domain/types";
 import type { RuntimeDefinition } from "../../runtime";
 import { BenchView } from "../bench/BenchView";
 import { safeRects, type Rect } from "../bench/camera/benchCamera";
@@ -57,7 +58,7 @@ const windowSize = () => ({ width: window.innerWidth, height: window.innerHeight
 /** Under reduced motion, how long a filter's portion takes to drain before the next can go in (the drawn drain's time). */
 const REDUCED_MOTION_DRAIN_MS = 2600;
 
-export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fallbackHash, backHref, variant = "full", focusNodeId, focusVersion, onPlayer, simulationId, parts }: {
+export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fallbackHash, backHref, variant = "full", focusNodeId, focusVersion, startState, onPlayer, simulationId, parts }: {
   definition: RuntimeDefinition;
   /** The definition before teacher setup, for provenance chips (see usePlayer3D). */
   authoredDefinition?: RuntimeDefinition;
@@ -70,6 +71,8 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
   variant?: "full" | "preview";
   focusNodeId?: string;
   focusVersion?: number;
+  /** Start from this state, and Restart returns to it (S09: "Preview from here" on a part of an experiment). */
+  startState?: RuntimeState;
   /** The Studio's preview toolbar drives restart, mode and step through the controller. */
   onPlayer?: (player: Player3DController) => void;
   /** A standalone technique: its title opens the switcher between the 3D simulations. */
@@ -77,7 +80,7 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
   /** A 3D experiment (D8): each compiled node's part, which the step card names. */
   parts?: ReadonlyMap<string, Lab3DPartLabel>;
 }) => {
-  const player = usePlayer3D(definition, "guided", authoredDefinition, { nodeId: focusNodeId, version: focusVersion });
+  const player = usePlayer3D(definition, "guided", authoredDefinition, { nodeId: focusNodeId, version: focusVersion, state: startState });
   // The Studio's preview Restart also stops the camera tracks, as the player's own Restart does.
   useEffect(() => { onPlayer?.({ ...player, restart: () => { stopHandControl(); player.restart(); } }); });
   const { runtime, scene, flow, showGuidance } = player;
