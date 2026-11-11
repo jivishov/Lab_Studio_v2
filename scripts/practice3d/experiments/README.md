@@ -53,18 +53,19 @@ decision 9). It runs the 2D lab's six parts in the 2D lab's order, as 3D parts, 
 - Then come Dry and Weigh and Calculate Hardness. The analytical balance reads to 0.0001 g from Filtration's paper on
   (decision 9), so the default run reaches 375 mg/L.
 
-Names written by hand:
+Results one part reads from another:
 
-- The parts meet through plain values. A text value under a slot whose name ends in `MeasurementId` or
-  `CalculationId` passes through the compiler unchanged, so each names another part's result by its compiled name,
-  `<part's instanceId>--<result id>`:
-  - Dry and Weigh's `filterPaperMassMeasurementId` is `filtration--filter-paper-mass`, Filtration's paper mass;
-  - Calculate Hardness's `sampleVolumeMeasurementId` is `measuring-volume--sample-volume`, Measure Liquid Volume's
-    sample volume;
-  - Calculate Hardness's `precipitateMassCalculationId` is `drying--precipitate-mass`, Dry and Weigh's precipitate
-    mass, which is a calculation.
-  Renaming one of those parts, or the result in its technique, means changing the name here too. Nothing checks it
-  yet.
+- Since S08 (2026-11-11) each is a connection, `{ "from": { "part": <instanceId>, "output": <result name> } }`, and
+  compose writes the name the compiler gives that result (`src/studio3d/experiment/connections.ts`). Until then they
+  were the compiled names typed out, which composed to the same lab:
+  - Dry and Weigh's `filterPaperMassMeasurementId` comes from Filtration's `filter-paper-mass` (was
+    `filtration--filter-paper-mass`);
+  - Calculate Hardness's `sampleVolumeMeasurementId` comes from Measure Liquid Volume's `sample-volume` (was
+    `measuring-volume--sample-volume`);
+  - Calculate Hardness's `precipitateMassCalculationId` comes from Dry and Weigh's `precipitate-mass`, which is a
+    calculation (was `drying--precipitate-mass`).
+  The check refuses a connection to a part or result that is not there, of the wrong kind or unit, or from a part
+  that runs later, and the build refuses a shipped experiment that names a result by hand.
 - Calculate Hardness's `calculationTolerance` is fixed at 0.5 mg/L as CaCO3, not a setup field.
 
 ## paper-chromatography
