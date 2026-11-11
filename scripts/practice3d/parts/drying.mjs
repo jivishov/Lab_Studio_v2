@@ -341,8 +341,8 @@ const built = partFrom(template, {
   capacity: [],
   // The values the experiments' setup page offers first (experiments/intro-filtration-demo.json).
   values: { precipitateMassG: 0.0075, paperMassG: 0.553 },
-  // Labels and limits follow the experiments' setup fields that fill the slot (experiments/intro-filtration-demo.json and
-  // labs/hardWaterDemo.mjs); a slot no experiment fills has no limits yet.
+  // Labels and limits follow the experiments' setup fields that fill the slot (experiments/intro-filtration-demo.json
+  // and experiments/hard-water-demo.json); a slot no experiment fills has no limits yet.
   settings: [
     { slot: "precipitateMassG", label: "Precipitate mass (the model's value)", unit: "g",
       help: "Only when the part is played alone: the solid on the paper. It is never shown to the student as a measurement." },

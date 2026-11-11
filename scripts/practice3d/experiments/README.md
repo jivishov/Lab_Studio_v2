@@ -41,3 +41,28 @@ Numbers worked out by hand:
   - 0.05 mL, one drop at the completeness test;
   - 18 mL, three squirts each into the funnel and onto the solid (Filter a Precipitate).
 - The second rule's `plus` is 1 mL, the dropping pipette's fill from the working portion.
+
+## hard-water-demo
+
+Determine Water Hardness (Pack 3a, decided 2026-10-10; `proposals/PACK3_ATOMIZATION.md`, "Calculate Hardness" and
+decision 9). It runs the 2D lab's six parts in the 2D lab's order, as 3D parts, under the 2D lab's instance ids. The
+2D lab with the same id is not read.
+
+- The first four parts are `intro-filtration-demo`'s, with its bench, setup fields and rules. A document stands on
+  its own, so this one repeats them: a fix to any of them is made in both documents.
+- Then come Dry and Weigh and Calculate Hardness. The analytical balance reads to 0.0001 g from Filtration's paper on
+  (decision 9), so the default run reaches 375 mg/L.
+
+Names written by hand:
+
+- The parts meet through plain values. A text value under a slot whose name ends in `MeasurementId` or
+  `CalculationId` passes through the compiler unchanged, so each names another part's result by its compiled name,
+  `<part's instanceId>--<result id>`:
+  - Dry and Weigh's `filterPaperMassMeasurementId` is `filtration--filter-paper-mass`, Filtration's paper mass;
+  - Calculate Hardness's `sampleVolumeMeasurementId` is `measuring-volume--sample-volume`, Measure Liquid Volume's
+    sample volume;
+  - Calculate Hardness's `precipitateMassCalculationId` is `drying--precipitate-mass`, Dry and Weigh's precipitate
+    mass, which is a calculation.
+  Renaming one of those parts, or the result in its technique, means changing the name here too. Nothing checks it
+  yet.
+- Calculate Hardness's `calculationTolerance` is fixed at 0.5 mg/L as CaCO3, not a setup field.

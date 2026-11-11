@@ -145,8 +145,8 @@ const built = partFrom(template, {
   capacity: [],
   // Every setting has a default in the technique file.
   values: {},
-  // No experiment's setup page fills these slots (labs/hardWaterDemo.mjs binds the two names and fixes the
-  // tolerance at 0.5), so none has limits yet.
+  // No experiment's setup page fills these slots (experiments/hard-water-demo.json binds the two names and fixes
+  // the tolerance at 0.5), so none has limits yet.
   settings: [
     { slot: "sampleVolumeMl", label: "Sample volume", unit: "mL",
       help: "Only when the part is played alone; in an experiment the measuring records it." },

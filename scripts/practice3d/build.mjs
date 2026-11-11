@@ -49,7 +49,7 @@ const PRACTICE = [
 const TWINS = [{ module: "./parts/measuringVolume.mjs", basedOn: "measuring-volume" }];
 
 /** The 3D labs, in the order the switcher's Experiments group shows them: a document, or a lab module not yet one. */
-const LABS = ["./experiments/intro-filtration-demo.json", "./labs/hardWaterDemo.mjs", "./labs/paperChromatography.mjs"];
+const LABS = ["./experiments/intro-filtration-demo.json", "./experiments/hard-water-demo.json", "./labs/paperChromatography.mjs"];
 const here = dirname(fileURLToPath(import.meta.url));
 const readDocument = async (path) => (path.endsWith(".json")
   ? { document: JSON.parse(readFileSync(join(here, path), "utf8")), shipped: true }
