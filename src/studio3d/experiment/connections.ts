@@ -239,29 +239,48 @@ const partTitle = (document: Pick<ExperimentDocument, "parts">, partId: string):
 };
 
 /**
+ * Why a connection cannot work, in one sentence naming both ends, or undefined when it can: the producing part is in
+ * the experiment, runs before the reader, could be made, and records that result, of the kind and unit the reader
+ * wants. Without `producers` (the Studio, before it makes a connection) whether the part could be made is not asked;
+ * with the parts library's declarations nothing else needs a made part. `resolveReference` asks the same, in order.
+ */
+export const connectionProblem = (
+  context: Omit<ConnectionContext, "producers"> & { producers?: ConnectionContext["producers"] },
+  reference: ResultReference,
+  reader: ResultReader,
+): string | undefined => {
+  const { part: partId, output } = reference.from;
+  const what = `"${reader.label ?? output}"`;
+  if (!context.document.parts.some((entry) => entry.instanceId === partId)) {
+    return `${reader.name} reads ${what} from "${partId}", which is not a part of this experiment.`;
+  }
+  const producerName = `the part ${partTitle(context.document, partId)}`;
+  if ("part" in reader.place && reader.place.part === partId) return `${reader.name} reads ${what} from itself; it can read only a part that runs before it.`;
+  if (!partsRunBefore(context.document, reader.place).includes(partId)) {
+    return `${reader.name} reads ${what} from ${producerName}, which runs after it. Move that part earlier, or connect a result of a part before it.`;
+  }
+  if (context.producers && !context.producers.get(partId)) return `${reader.name} reads ${what} from ${producerName}, which could not be made.`;
+  const { result, known } = resultOf({ ...context, producers: context.producers ?? new Map() }, partId, output);
+  if (!known || (context.declared && !result)) return `${reader.name} reads ${what} from ${producerName}, which records no result "${output}".`;
+  if (result && reader.kind && !fits({ kind: reader.kind, unit: reader.unit }, result)) {
+    const wanted = recordText({ kind: reader.kind, ...(reader.unit ? { unit: reader.unit } : {}) });
+    return `${reader.name} reads ${what} (${wanted}), but ${producerName} gives "${result.label}" (${recordText(result)}).`;
+  }
+  return undefined;
+};
+
+/**
  * The compiled name a reference stands for, or the one sentence that says why it cannot work, naming both ends: the
  * producing part is in the experiment, has run before the reader, could be made, and records that result, of the
  * kind and unit the reader wants.
  */
 export const resolveReference = (context: ConnectionContext, reference: ResultReference, reader: ResultReader): { name: string } | { problem: string } => {
+  const problem = connectionProblem(context, reference, reader);
+  if (problem) return { problem };
   const { part: partId, output } = reference.from;
-  const what = `"${reader.label ?? output}"`;
-  if (!context.document.parts.some((entry) => entry.instanceId === partId)) {
-    return { problem: `${reader.name} reads ${what} from "${partId}", which is not a part of this experiment.` };
-  }
+  const producer = context.producers.get(partId)!;
   const producerName = `the part ${partTitle(context.document, partId)}`;
-  if ("part" in reader.place && reader.place.part === partId) return { problem: `${reader.name} reads ${what} from itself; it can read only a part that runs before it.` };
-  if (!partsRunBefore(context.document, reader.place).includes(partId)) {
-    return { problem: `${reader.name} reads ${what} from ${producerName}, which runs after it. Move that part earlier, or connect a result of a part before it.` };
-  }
-  const producer = context.producers.get(partId);
-  if (!producer) return { problem: `${reader.name} reads ${what} from ${producerName}, which could not be made.` };
-  const { result, known } = resultOf(context, partId, output);
-  if (!known || (context.declared && !result)) return { problem: `${reader.name} reads ${what} from ${producerName}, which records no result "${output}".` };
-  if (result && reader.kind && !fits({ kind: reader.kind, unit: reader.unit }, result)) {
-    const wanted = recordText({ kind: reader.kind, ...(reader.unit ? { unit: reader.unit } : {}) });
-    return { problem: `${reader.name} reads ${what} (${wanted}), but ${producerName} gives "${result.label}" (${recordText(result)}).` };
-  }
+  const what = `"${reader.label ?? output}"`;
   try {
     return { name: compiledReferenceName(producer, output) };
   } catch (error) {

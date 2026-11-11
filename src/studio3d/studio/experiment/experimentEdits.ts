@@ -1,7 +1,14 @@
+import { sentenceEquipmentLabel } from "../../../domain/equipmentLabels";
 import type { EquipmentInstance, TechniqueConfigurationValue, TechniqueDefinition } from "../../../domain/types";
-import type { CatalogueTechnique } from "../../experiment/catalogue";
+import { equipmentById } from "../../../equipment/catalog";
+import { visualStateById } from "../../../equipment/registries";
+import { catalogueTechnique, type CatalogueFile, type CatalogueJob, type CatalogueTechnique } from "../../experiment/catalogue";
+import { connectionProblem, declaredIn, suggestConnections } from "../../experiment/connections";
+import type { ContentsMaterial } from "../../experiment/partChoices";
+import type { PartContentsMaterial, PartWord } from "../../experiment/partSheet";
 import {
   EXPERIMENT_FORMAT,
+  isResultReference,
   isSetupValue,
   type DocumentBenchItem,
   type DocumentChromatographyModel,
@@ -11,6 +18,7 @@ import {
   type DocumentStepGroup,
   type DocumentValue,
   type ExperimentDocument,
+  type ResultReference,
   type SetupValue,
 } from "../../experiment/document";
 import { withOffset } from "../../labs3dSetup";
@@ -24,8 +32,9 @@ import { withOffset } from "../../labs3dSetup";
  * stays as it was. A change that leaves the experiment unfinished (a part with no value for a slot, a lab step
  * naming a part that has gone) is made, and the checks (`compose.ts`, `checkExperiment.ts`) say what it still needs.
  *
- * Bench items are not shared between parts here: adding a part gives each item of the part's own starting bench a
- * bench item of its own. Sharing by default, and choosing which item does a job, are stage S10's.
+ * Adding a part gives each item of the part's own starting bench a bench item of its own, except (S10, 2026-11-11,
+ * with the parts library given) the vessel it receives the work in, which is the one the part before hands on.
+ * Stage S10 also added choosing which bench item does a job, materials, wording and result connections.
  */
 export class EditRefused extends Error {}
 
@@ -100,15 +109,25 @@ export const startingValue = (entry: CatalogueTechnique, slot: { id: string; def
  * part's own starting bench becomes a bench item of the experiment's, its id made free (`beaker-250ml-2`) and its
  * label kept, and does that job in the part. Each slot gets its starting value (`startingValue`). A model slot gets
  * the technique's own model, added to the experiment's models unless one with its id is already there.
+ *
+ * With the parts library (`library`, S10): the part shares the vessel the part before it hands on (`handedOn`), and
+ * each result it reads is connected to the nearest earlier part's result that fits (`suggestConnections`), marked as
+ * a guess when another would have fitted as well.
  */
-export const addPart = (document: ExperimentDocument, { entry, technique }: PartToAdd, index = document.parts.length): ExperimentDocument => {
+export const addPart = (document: ExperimentDocument, { entry, technique }: PartToAdd, index = document.parts.length, library?: CatalogueFile): ExperimentDocument => {
   const contract = technique.composition;
   if (!contract || !entry.composable) refuse(`"${technique.title}" cannot be put into an experiment.`);
   const instanceId = newPartId(document, entry);
+  const at = Math.max(0, Math.min(index, document.parts.length));
+  const shared = library ? handedOn(document, at, entry, technique, library) : undefined;
   const taken = new Set(document.bench.map((item) => item.id));
   const items: Record<string, string> = {};
   const bench: DocumentBenchItem[] = [];
   for (const item of technique.initialState.equipment) {
+    if (shared?.itemId === item.id) {
+      items[item.id] = shared.benchId;
+      continue;
+    }
     const id = freeId(item.id, taken);
     taken.add(id);
     items[item.id] = id;
@@ -133,13 +152,45 @@ export const addPart = (document: ExperimentDocument, { entry, technique }: Part
   }
   const part: DocumentPart = { instanceId, part: entry.id, items, values, ...(Object.keys(models).length ? { models } : {}) };
   const parts = [...document.parts];
-  parts.splice(Math.max(0, Math.min(index, parts.length)), 0, part);
-  return {
+  parts.splice(at, 0, part);
+  const next: ExperimentDocument = {
     ...document,
     bench: [...document.bench, ...bench],
     parts,
     ...(added.length ? { chromatographyModels: [...(document.chromatographyModels ?? []), ...added] } : {}),
   };
+  return library ? connectSuggested(next, instanceId, library) : next;
+};
+
+/**
+ * The bench item a part added at `index` takes its work over in: the vessel the part before it hands on (the parts
+ * library's `handsOn.passes`), for the job the new part receives in (`handsOn.receives`), when that job allows the
+ * vessel's kind. Undefined when there is no part before, either part says nothing, or the kind does not fit; the
+ * part then gets an item of its own.
+ */
+export const handedOn = (
+  document: ExperimentDocument,
+  index: number,
+  entry: CatalogueTechnique,
+  technique: TechniqueDefinition,
+  library: CatalogueFile,
+): { itemId: string; benchId: string } | undefined => {
+  const before = document.parts[index - 1];
+  const receives = entry.part.handsOn.receives;
+  if (!before || !receives || !technique.initialState.equipment.some((item) => item.id === receives)) return undefined;
+  const passes = catalogueTechnique(library, before.part)?.part.handsOn.passes;
+  const benchId = passes ? before.items[passes] : undefined;
+  const item = benchId ? document.bench.find((candidate) => candidate.id === benchId) : undefined;
+  const job = entry.part.jobs.find((candidate) => candidate.itemId === receives);
+  return item && job?.allowedKinds.includes(item.definitionId) ? { itemId: receives, benchId: item.id } : undefined;
+};
+
+/** Connects each result a part reads, and that is not connected yet, as `suggestConnections` suggests. */
+const connectSuggested = (document: ExperimentDocument, instanceId: string, library: CatalogueFile): ExperimentDocument => {
+  const mine = suggestConnections(document, library).filter((suggestion) => suggestion.part === instanceId);
+  if (!mine.length) return document;
+  const connections = Object.fromEntries(mine.map((suggestion): [string, ResultReference] => [suggestion.slot, { from: suggestion.from, ...(suggestion.guess ? { guess: true as const } : {}) }]));
+  return withPart(document, instanceId, (part) => ({ ...part, values: { ...part.values, ...connections } }));
 };
 
 /** The setup fields a value, a bench item's volume or a model's distance names. */
@@ -409,4 +460,187 @@ export const clearLayout = (document: ExperimentDocument): ExperimentDocument =>
   if (!document.layout) return document;
   const { layout: _layout, ...rest } = document;
   return rest;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Equipment: which bench item does each job (stage S10, 2026-11-11).
+
+/** A kind of equipment as a teacher reads it, from the catalogue's name: "a 250 mL beaker", "an Erlenmeyer flask". */
+export const kindText = (definitionId: string): string => {
+  const label = equipmentById.get(definitionId)?.label;
+  const noun = label ? sentenceEquipmentLabel(label) : definitionId;
+  return `${/^[aeiou8]/i.test(noun) ? "an" : "a"} ${noun}`;
+};
+
+/** "a, b or c". */
+export const orList = (items: string[]): string => (items.length > 1 ? `${items.slice(0, -1).join(", ")} or ${items.at(-1)}` : items[0] ?? "");
+
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** A job of a part as the parts library declares it: the part's own item, what it is for, and the kinds that can do it. */
+export type JobOf = Pick<CatalogueJob, "itemId" | "label" | "allowedKinds" | "excludes">;
+
+/** Why a kind cannot do a job, with the parts library's reason when it gives one; undefined when it can. */
+export const jobRefusal = (part: DocumentPart, job: JobOf, kind: string): string | undefined => {
+  if (job.allowedKinds.includes(kind)) return undefined;
+  const excluded = job.excludes?.find((entry) => entry.kind === kind);
+  const can = job.allowedKinds.length === 1 ? `only ${kindText(job.allowedKinds[0])}` : orList(job.allowedKinds.map(kindText));
+  return `${capital(kindText(kind))} cannot be "${job.label}" in ${partName(part)}${excluded ? ` (${excluded.reason})` : ""}; it can be ${can}.`;
+};
+
+/** Drops the bench items among `candidates` that no part uses any more, with the setup fields only they used. */
+const dropUnusedItems = (document: ExperimentDocument, candidates: string[]): ExperimentDocument => {
+  const used = new Set(document.parts.flatMap((part) => Object.values(part.items)));
+  const gone = document.bench.filter((item) => candidates.includes(item.id) && !used.has(item.id));
+  if (!gone.length) return document;
+  return dropUnusedFields({ ...document, bench: document.bench.filter((item) => !gone.includes(item)) }, gone.flatMap((item) => setupNames(item.contents.volumeMl)));
+};
+
+const jobOf = (part: DocumentPart, job: JobOf): string =>
+  part.items[job.itemId] ?? refuse(`${partName(part)} has no job "${job.label}".`);
+
+/**
+ * Gives a job to a bench item already on the bench, whose kind the job allows; one item does one job in a part. The
+ * item that did the job leaves the bench when no part uses it any more (with a starting volume set only for it on
+ * the "Before you start" page). The part is then made for the item's kind (`documentChoices` in `compose.ts`).
+ */
+export const assignJob = (document: ExperimentDocument, instanceId: string, job: JobOf, benchId: string): ExperimentDocument => {
+  const part = partOf(document, instanceId);
+  const before = jobOf(part, job);
+  const item = itemOf(document, benchId);
+  if (before === benchId) return document;
+  const refusal = jobRefusal(part, job, item.definitionId);
+  if (refusal) refuse(refusal);
+  const other = Object.entries(part.items).find(([itemId, id]) => id === benchId && itemId !== job.itemId);
+  if (other) refuse(`"${item.label}" already does another job in ${partName(part)}; one bench item does one job in a part.`);
+  return dropUnusedItems(withPart(document, instanceId, (entry) => ({ ...entry, items: { ...entry.items, [job.itemId]: benchId } })), [before]);
+};
+
+/**
+ * Gives a job a new bench item of `kind`, one the job allows: the item that did the job, as it starts (its place and
+ * contents), made that kind and named by the catalogue, just after it on the bench. The old item leaves the bench
+ * when no part uses it any more.
+ */
+export const newItemForJob = (document: ExperimentDocument, instanceId: string, job: JobOf, kind: string): ExperimentDocument => {
+  const part = partOf(document, instanceId);
+  const refusal = jobRefusal(part, job, kind);
+  if (refusal) refuse(refusal);
+  const before = itemOf(document, jobOf(part, job));
+  const id = freeId(`${kind}-1`, new Set(document.bench.map((item) => item.id)));
+  const { snapZoneId: _zone, ...rest } = structuredClone(before);
+  const item: DocumentBenchItem = { ...rest, ...(before.definitionId === kind && before.snapZoneId ? { snapZoneId: before.snapZoneId } : {}),
+    id, definitionId: kind, label: equipmentById.get(kind)?.label ?? kind };
+  const bench = [...document.bench];
+  bench.splice(bench.indexOf(before) + 1, 0, item);
+  return dropUnusedItems(withPart({ ...document, bench }, instanceId, (entry) => ({ ...entry, items: { ...entry.items, [job.itemId]: id } })), [before.id]);
+};
+
+/** The bench items no part uses: the check refuses them, and the Studio offers to remove each. */
+export const unusedBenchItems = (document: ExperimentDocument): DocumentBenchItem[] => {
+  const used = new Set(document.parts.flatMap((part) => Object.values(part.items)));
+  return document.bench.filter((item) => !used.has(item.id));
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Results one part reads from another (S10, on S08's connections).
+
+/**
+ * Connects a result a part reads (one of its needs, by slot) to a result of a part before it. A connection the
+ * check would refuse is not made: the refusal is the check's own sentence (`connectionProblem`).
+ */
+export const connectResult = (document: ExperimentDocument, instanceId: string, slot: string, from: ResultReference["from"], library: CatalogueFile): ExperimentDocument => {
+  const part = partOf(document, instanceId);
+  const declared = declaredIn(library);
+  const need = declared(part.part)?.needs.find((entry) => entry.slot === slot) ?? refuse(`${partName(part)} reads no result through "${slot}".`);
+  const reference: ResultReference = { from: { part: from.part, output: from.output } };
+  const problem = connectionProblem({ document, declared }, reference, { name: `The part ${partName(part)}`, place: { part: instanceId }, label: need.label, kind: need.kind, unit: need.unit });
+  if (problem) refuse(problem);
+  const current = part.values[slot];
+  if (isResultReference(current) && current.from.part === from.part && current.from.output === from.output && !current.guess) return document;
+  return withPart(document, instanceId, (entry) => ({ ...entry, values: { ...entry.values, [slot]: reference } }));
+};
+
+/** Takes a connection (or a name typed by hand) off a result a part reads; the check then says nothing is connected. */
+export const disconnectResult = (document: ExperimentDocument, instanceId: string, slot: string): ExperimentDocument => {
+  const part = partOf(document, instanceId);
+  if (!(slot in part.values)) return document;
+  return withPart(document, instanceId, (entry) => {
+    const { [slot]: _gone, ...values } = entry.values;
+    return { ...entry, values };
+  });
+};
+
+/** Takes the "guess" mark off a connection the Studio made: the teacher has looked at it and keeps it. */
+export const confirmConnection = (document: ExperimentDocument, instanceId: string, slot: string): ExperimentDocument => {
+  const value = partOf(document, instanceId).values[slot];
+  if (!isResultReference(value) || !value.guess) return document;
+  return withPart(document, instanceId, (entry) => ({ ...entry, values: { ...entry.values, [slot]: { from: value.from } } }));
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Materials and wording (S10).
+
+/** The looks a liquid can have: those the liquid colour resolver (`resolveLiquidStyle`) can draw, by id. */
+export const liquidLooks = (): string[] => [...visualStateById.values()].filter((entry) => entry.disposition === "liquid-style").map((entry) => entry.id);
+
+const sameMaterial = (a: ContentsMaterial, b: ContentsMaterial) =>
+  a.label === b.label && a.kind === b.kind && a.visualState === b.visualState && JSON.stringify(a.solutes ?? []) === JSON.stringify(b.solutes ?? []);
+
+/**
+ * What a part's vessel starts holding (a contents material input): its name, kind and look. The part's text then
+ * names it, and every bench item the part starts it in that holds something is written with it (not an empty one,
+ * and not one it receives from a part before). Only a kind the input accepts and a look
+ * the liquid colour resolver draws can be chosen; a new look is content, not a choice here. The default again takes
+ * the choice away.
+ */
+export const setContentsMaterial = (document: ExperimentDocument, instanceId: string, input: PartContentsMaterial, value: ContentsMaterial): ExperimentDocument => {
+  const part = partOf(document, instanceId);
+  const label = value.label.trim();
+  if (!label) refuse(`${capital(input.label)} needs a name.`);
+  const merged: ContentsMaterial = { ...input.defaultValue, ...value, label };
+  if (merged.kind && !input.accepts.includes(merged.kind)) refuse(`${capital(input.label)} can be ${orList(input.accepts.map((kind) => `a ${kind}`))}, not a ${merged.kind}.`);
+  if (merged.visualState && visualStateById.get(merged.visualState)?.disposition !== "liquid-style") {
+    refuse(`The Studio cannot draw a liquid that looks "${merged.visualState}"; choose one of the looks it offers.`);
+  }
+  const { [input.id]: _old, ...others } = (part.materials ?? {}) as Record<string, unknown>;
+  const materials = sameMaterial(merged, input.defaultValue) ? others : { ...others, [input.id]: merged };
+  // A vessel the part receives from a part before it holds what that part left, so only the part's own are written.
+  const earlier = new Set(document.parts.slice(0, document.parts.indexOf(part)).flatMap((entry) => Object.values(entry.items)));
+  // An empty vessel (one filled on the bench later) keeps its contents: a name with no liquid would be a false label.
+  const holders = new Set(input.items.map((itemId) => part.items[itemId]).filter((id) => id && !earlier.has(id)
+    && document.bench.find((item) => item.id === id)?.contents.kind !== "empty"));
+  const bench = document.bench.map((item) => (holders.has(item.id)
+    ? { ...item, contents: { ...item.contents, label: merged.label, ...(merged.kind ? { kind: merged.kind } : {}), ...(merged.visualState ? { visualState: merged.visualState } : {}),
+      ...(merged.solutes ? { solutes: structuredClone(merged.solutes) } : {}) } }
+    : item));
+  return withPart({ ...document, bench }, instanceId, (entry) => {
+    const { materials: _materials, ...rest } = entry;
+    return Object.keys(materials).length ? { ...rest, materials } : rest;
+  });
+};
+
+/** A wording input's text in a part; empty, or the default, gives the part its own wording back. */
+export const setWord = (document: ExperimentDocument, instanceId: string, word: PartWord, text: string): ExperimentDocument =>
+  withPart(document, instanceId, (part) => {
+    const { [word.id]: _old, ...others } = part.words ?? {};
+    const trimmed = text.trim();
+    const words = trimmed && trimmed !== word.defaultValue ? { ...others, [word.id]: trimmed } : others;
+    const { words: _words, ...rest } = part;
+    return Object.keys(words).length ? { ...rest, words } : rest;
+  });
+
+/**
+ * Works a number value out from a number field on the "Before you start" page, plus `offset` (the intro's pour, 1 mL
+ * under the sample's line: offset -1), so it follows whatever the teacher sets there before class.
+ */
+export const workOutFrom = (document: ExperimentDocument, instanceId: string, slotId: string, fieldId: string, offset: number): ExperimentDocument => {
+  const part = partOf(document, instanceId);
+  const field = document.setup.find((entry) => entry.id === fieldId) ?? refuse(`The "Before you start" page has no field "${fieldId}".`);
+  if (field.kind !== "number") refuse(`"${field.label}" is text, so no number can be worked out from it.`);
+  if (!Number.isFinite(offset)) refuse("The amount to add needs to be a number.");
+  const before = part.values[slotId];
+  const numeric = typeof before === "number" || (isSetupValue(before) && document.setup.find((entry) => entry.id === before.setup)?.kind === "number");
+  if (!numeric) refuse(`${partName(part)}'s "${slotId}" is not a number.`);
+  const next = withPart(document, instanceId, (entry) => ({ ...entry, values: { ...entry.values, [slotId]: offset ? { setup: fieldId, offset } : { setup: fieldId } } }));
+  return isSetupValue(before) && before.setup !== fieldId ? dropUnusedFields(next, [before.setup]) : next;
 };

@@ -3,29 +3,43 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkExperiment } from "../check/checkExperiment";
 import { buildFromDocument } from "../experiment/build";
-import { catalogueTechnique, loadCatalogue, resolvePart } from "../experiment/catalogue";
+import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
+import { declaredIn } from "../experiment/connections";
 import { checkDocument, resolveDocumentParts } from "../experiment/compose";
 import type { ExperimentDocument } from "../experiment/document";
+import type { PartContentsMaterial } from "../experiment/partSheet";
 import { benchLab, setBeforeText, startingInstance } from "../studio/experiment/experimentBench";
 import { partEntryNode, previewStart } from "../studio/experiment/ExperimentPreview";
 import {
+  addBenchItem,
   addPart,
   addStepGroup,
+  assignJob,
   blankExperiment,
   clearLayout,
+  confirmConnection,
+  connectResult,
+  disconnectResult,
   EditRefused,
   exposeValue,
+  jobRefusal,
+  liquidLooks,
   movePart,
+  newItemForJob,
   newPartId,
   placeOnCanvas,
   removeBenchItem,
   removePart,
   removeStepGroup,
   renamePart,
+  setContentsMaterial,
   setExperimentInfo,
   setSetupField,
   setValue,
+  setWord,
   unexposeValue,
+  unusedBenchItems,
+  workOutFrom,
   writeBenchItem,
 } from "../studio/experiment/experimentEdits";
 import { experimentFileName, experimentFileText, readExperimentFile } from "../studio/experiment/experimentFiles";
@@ -61,6 +75,11 @@ const library = async () => {
       return checkDocument(document, (instanceId) => techniques.get(instanceId), refusals);
     },
     build: (document: ExperimentDocument) => buildFromDocument({ document, resolvePart: resolve, authority: "teacher" }),
+    /** The check as the Studio runs it, with what the parts library declares each part reads and records (S08). */
+    checkDeclared: async (document: ExperimentDocument) => {
+      const { techniques, refusals } = await resolveDocumentParts(document, resolve);
+      return checkDocument(document, (instanceId) => techniques.get(instanceId), refusals, declaredIn(catalogue));
+    },
   };
 };
 
@@ -501,5 +520,188 @@ describe("The experiment's verdict, and its file", () => {
     expect(readExperimentFile("notes.txt", "not json")).toEqual({ refusal: "“notes.txt” is not a JSON file, so the Studio cannot read it.", problems: [] });
     const other = readExperimentFile("other.json", JSON.stringify({ format: "something-else" }));
     expect(other).toMatchObject({ refusal: "“other.json” cannot be opened as an experiment built from parts.", problems: [expect.stringMatching(/^This is not an experiment document/)] });
+  });
+});
+
+/** Stage S10 (2026-11-11): which bench item does each job, materials and wording, and result connections. */
+describe("Experiment mode's equipment choices and result connections", () => {
+  const CHAIN = [...INTRO, "drying-3d", "hard-water-calculation-3d"];
+
+  /** The parts, added one after another as the Studio adds them: with the parts library, so vessels are shared. */
+  const chain = async (ids: string[]) => {
+    const tools = await library();
+    let document = frozen(described());
+    for (const id of ids) document = frozen(addPart(document, await tools.toAdd(id), undefined, tools.catalogue));
+    return { ...tools, document };
+  };
+  const jobIn = (catalogue: Catalogue, entryId: string, itemId: string) => catalogueTechnique(catalogue, entryId)!.part.jobs.find((job) => job.itemId === itemId)!;
+  const materialIn = (catalogue: Catalogue, entryId: string, id: string) =>
+    catalogueTechnique(catalogue, entryId)!.part.materials.find((input) => input.id === id) as PartContentsMaterial;
+  const wordIn = (catalogue: Catalogue, entryId: string, id: string) => catalogueTechnique(catalogue, entryId)!.part.words.find((word) => word.id === id)!;
+  /** The 150 mL beaker of carbonate, filled as the shipped intro fills it: a composed precipitation part leaves it empty. */
+  const withReagent = (document: ExperimentDocument) => writeBenchItem(document, {
+    ...document.bench.find((item) => item.id === "reagent-beaker-1")!,
+    contents: { kind: "solution", label: "Sodium carbonate solution", solutes: [], contamination: [], wetState: "wet", visualState: "clear-solution", volumeMl: 50 },
+  });
+
+  it("shares the vessel each part hands on, and connects each result a part reads to the part before that gives it", async () => {
+    const { document, check, studioCheck } = await chain(CHAIN);
+    const items = Object.fromEntries(document.parts.map((part) => [part.instanceId, part.items]));
+    expect(items.transfer["graduated-cylinder-1"]).toBe(items["measuring-volume"]["graduated-cylinder-1"]);
+    expect(items["hard-water-precipitation"]["beaker-250ml-1"]).toBe(items.transfer["beaker-250ml-1"]);
+    expect(items.filtration["beaker-250ml-1"]).toBe(items.transfer["beaker-250ml-1"]);
+    expect(items.drying["filter-paper-1"]).toBe(items.filtration["filter-paper-1"]);
+    // The calculation is handed nothing: its watch glass and paper are its own stand-ins.
+    expect(items["hard-water-calculation"]["filter-paper-1"]).toBe("filter-paper-2");
+    // 4 + 3 + 5 + 9 + 10 + 3 items of the parts' own benches, less the four shared.
+    expect(document.bench).toHaveLength(30);
+    expect(document.parts.find((part) => part.instanceId === "drying")!.values.filterPaperMassMeasurementId).toEqual({ from: { part: "filtration", output: "filter-paper-mass" } });
+    expect(document.parts.at(-1)!.values).toMatchObject({
+      sampleVolumeMeasurementId: { from: { part: "measuring-volume", output: "sample-volume" } },
+      precipitateMassCalculationId: { from: { part: "drying", output: "precipitate-mass" } },
+    });
+    expect((await check(document)).diagnostics).toEqual([]);
+
+    // The intro's four parts, with the carbonate poured: the sample the transfer pours is the one the precipitation
+    // treats and the filtration filters, so the automatic player gets past the transfer (S09's stop).
+    const intro = withReagent((await chain(INTRO)).document);
+    const result = await studioCheck(intro);
+    expect(result.diagnostics).toEqual([]);
+    expect(result.verdict!.findings.find((finding) => finding.kind === "stops")?.instanceId).not.toBe("transfer");
+  });
+
+  it("marks a connection as a guess when another result fits as well, until the teacher confirms or changes it", async () => {
+    const { document, catalogue, checkDeclared } = await chain(["measuring-volume-3d", "measuring-volume-3d", "hard-water-calculation-3d"]);
+    const values = document.parts[2].values;
+    expect(values.sampleVolumeMeasurementId).toEqual({ from: { part: "measuring-volume-2", output: "sample-volume" }, guess: true });
+    // Nothing gives a precipitate mass, so the slot keeps its stand-in name and the check asks for a connection.
+    expect(values.precipitateMassCalculationId).toBe(catalogueTechnique(catalogue, "hard-water-calculation-3d")!.part.needs[1].defaultValue);
+    expect((await checkDeclared(document)).diagnostics).toEqual([expect.objectContaining({ severity: "warning",
+      message: expect.stringMatching(/names a result by hand: .* No part before it records a result by that name/) })]);
+
+    const confirmed = confirmConnection(document, "hard-water-calculation", "sampleVolumeMeasurementId");
+    expect(confirmed.parts[2].values.sampleVolumeMeasurementId).toEqual({ from: { part: "measuring-volume-2", output: "sample-volume" } });
+    expect(confirmConnection(confirmed, "hard-water-calculation", "sampleVolumeMeasurementId")).toBe(confirmed);
+    const changed = connectResult(document, "hard-water-calculation", "sampleVolumeMeasurementId", { part: "measuring-volume", output: "sample-volume" }, catalogue);
+    expect(changed.parts[2].values.sampleVolumeMeasurementId).toEqual({ from: { part: "measuring-volume", output: "sample-volume" } });
+  });
+
+  it("refuses a connection the check would refuse, with the check's own sentence, and takes one off", async () => {
+    const { document, catalogue, checkDeclared } = await chain(CHAIN);
+    const connect = (part: string, slot: string, from: { part: string; output: string }) => () => connectResult(document, part, slot, from, catalogue);
+    expect(connect("drying", "filterPaperMassMeasurementId", { part: "hard-water-calculation", output: "hardness-mg-l" }))
+      .toThrow(/^The part "drying" reads ".+" from the part "hard-water-calculation", which runs after it\./);
+    expect(connect("hard-water-calculation", "sampleVolumeMeasurementId", { part: "filtration", output: "filter-paper-mass" }))
+      .toThrow(/^The part "hard-water-calculation" reads ".+" \(.+mL.*\), but the part "filtration" gives ".+" \(.+g.*\)\.$/);
+    expect(connect("drying", "filterPaperMassMeasurementId", { part: "filtration", output: "mixture-weighed" })).toThrow(/records no result "mixture-weighed"/);
+    expect(connect("drying", "filterPaperMassMeasurementId", { part: "nowhere", output: "x" })).toThrow(/which is not a part of this experiment/);
+    expect(connect("transfer", "sampleVolumeMeasurementId", { part: "measuring-volume", output: "sample-volume" })).toThrow(/reads no result through/);
+    // A refused connection is never made: the document is the one it was.
+    expect(document.parts.find((part) => part.instanceId === "drying")!.values.filterPaperMassMeasurementId).toEqual({ from: { part: "filtration", output: "filter-paper-mass" } });
+    expect(connect("drying", "filterPaperMassMeasurementId", { part: "filtration", output: "filter-paper-mass" })()).toBe(document);
+
+    const off = disconnectResult(document, "hard-water-calculation", "sampleVolumeMeasurementId");
+    expect(off.parts.at(-1)!.values).not.toHaveProperty("sampleVolumeMeasurementId");
+    expect((await checkDeclared(document)).diagnostics).toEqual([]);
+    expect((await checkDeclared(off)).diagnostics.map((entry) => entry.message)).toEqual([expect.stringMatching(/reads ".+" \(a measurement in mL\), and no result is connected to it\./)]);
+    expect(connectResult(off, "hard-water-calculation", "sampleVolumeMeasurementId", { part: "measuring-volume", output: "sample-volume" }, catalogue)).toEqual(document);
+  });
+
+  it("gives a job a bench item already on the bench, or a new one of another kind the job allows, and nothing else", async () => {
+    const { document, catalogue, check, studioCheck, toAdd } = await chain(INTRO);
+    const wash = jobIn(catalogue, "hard-water-precipitation-3d", "wash-bottle-1");
+    // The precipitation's own wash bottle leaves the bench when the transfer's does its job.
+    const oneBottle = assignJob(document, "hard-water-precipitation", wash, "wash-bottle-1");
+    expect(oneBottle.parts[2].items["wash-bottle-1"]).toBe("wash-bottle-1");
+    expect(oneBottle.bench.map((item) => item.id)).not.toContain("wash-bottle-2");
+    expect((await check(oneBottle)).diagnostics).toEqual([]);
+    expect(assignJob(oneBottle, "hard-water-precipitation", wash, "wash-bottle-1")).toBe(oneBottle);
+    expect(() => assignJob(document, "hard-water-precipitation", wash, "beaker-250ml-1")).toThrow(/^A 250 mL beaker cannot be ".+" in "hard-water-precipitation"; it can be /);
+    const reagentBeaker = jobIn(catalogue, "hard-water-precipitation-3d", "reagent-beaker-1");
+    expect(() => assignJob(document, "hard-water-precipitation", reagentBeaker, "beaker-250ml-1")).toThrow(/already does another job in "hard-water-precipitation"; one bench item does one job in a part\./);
+
+    // A job the parts library keeps from a kind says why.
+    const flask = jobIn(catalogue, "filtration-3d", "erlenmeyer-flask-250ml-1");
+    const reason = flask.excludes!.find((entry) => entry.kind === "beaker-250ml")!.reason;
+    expect(() => newItemForJob(document, "filtration", flask, "beaker-250ml")).toThrow(`(${reason})`);
+    expect(jobRefusal(document.parts[3], flask, "erlenmeyer-flask-250ml")).toBeUndefined();
+
+    // The transfer pours into a flask instead: a new bench item of that kind, named by the catalogue, and the part's
+    // steps are made for it (the bench item's kind and its name in the step text).
+    const pour = jobIn(catalogue, "transfer-3d", "beaker-250ml-1");
+    const solo = frozen(addPart(described(), await toAdd("transfer-3d")));
+    const flasked = newItemForJob(solo, "transfer", pour, "erlenmeyer-flask-250ml");
+    expect(flasked.bench.map((item) => [item.id, item.definitionId])).toEqual([
+      ["graduated-cylinder-1", "graduated-cylinder-25ml"], ["erlenmeyer-flask-250ml-1", "erlenmeyer-flask-250ml"], ["wash-bottle-1", "wash-bottle"],
+    ]);
+    expect(flasked.parts[0].items["beaker-250ml-1"]).toBe("erlenmeyer-flask-250ml-1");
+    const made = (await studioCheck(flasked)).techniques.get("transfer")!;
+    expect(made.initialState.equipment.find((item) => item.id === "beaker-250ml-1")!.definitionId).toBe("erlenmeyer-flask-250ml");
+    expect(JSON.stringify(made.actions)).toMatch(/flask/i);
+    expect((await studioCheck(flasked)).diagnostics).toEqual([]);
+
+    // An item no part uses is reported, for the Studio to offer to remove.
+    const stray = addBenchItem(oneBottle, { ...document.bench.find((item) => item.id === "wash-bottle-2")!, id: "wash-bottle-9" });
+    expect(unusedBenchItems(stray).map((item) => item.id)).toEqual(["wash-bottle-9"]);
+    expect(unusedBenchItems(removeBenchItem(stray, "wash-bottle-9"))).toEqual([]);
+  });
+
+  it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {
+    const { document, catalogue, check } = await chain(INTRO);
+    const reagent = materialIn(catalogue, "hard-water-precipitation-3d", "reagentSolution");
+    const looks = liquidLooks();
+    expect(looks).toEqual(expect.arrayContaining(["clear-solution", "clear-liquid"]));
+    expect(looks).not.toContain("cooled-dry-precipitate");
+
+    // The composed precipitation part's carbonate beaker starts empty, so it keeps its contents until it is filled.
+    const named = setContentsMaterial(document, "hard-water-precipitation", reagent, { label: "Sodium carbonate, 0.10 mol/L" });
+    expect(named.parts[2].materials).toEqual({ reagentSolution: { ...reagent.defaultValue, label: "Sodium carbonate, 0.10 mol/L" } });
+    expect(named.bench).toEqual(document.bench);
+
+    const filled = withReagent(document);
+    const relabelled = setContentsMaterial(filled, "hard-water-precipitation", reagent, { label: "Sodium carbonate, 0.10 mol/L" });
+    expect(relabelled.bench.find((item) => item.id === "reagent-beaker-1")!.contents).toMatchObject({ label: "Sodium carbonate, 0.10 mol/L", kind: "solution", volumeMl: 50 });
+    expect((await check(relabelled)).diagnostics).toEqual([]);
+    // The default again takes the choice away.
+    const back = setContentsMaterial(relabelled, "hard-water-precipitation", reagent, reagent.defaultValue);
+    expect(back.parts[2]).not.toHaveProperty("materials");
+    expect(back.bench).toEqual(filled.bench);
+
+    // The beaker the precipitation receives holds what the transfer poured: naming the sample leaves it alone.
+    const sample = materialIn(catalogue, "hard-water-precipitation-3d", "sampleLiquid");
+    expect(setContentsMaterial(filled, "hard-water-precipitation", sample, { label: "Tap water sample" }).bench).toEqual(filled.bench);
+
+    expect(() => setContentsMaterial(filled, "hard-water-precipitation", reagent, { label: "Carbonate", visualState: "cooled-dry-precipitate" })).toThrow(/cannot draw a liquid that looks "cooled-dry-precipitate"/);
+    const rinse = materialIn(catalogue, "hard-water-precipitation-3d", "rinseWater");
+    expect(() => setContentsMaterial(filled, "hard-water-precipitation", rinse, { label: "Water", kind: "solution" })).toThrow(/^The rinse water can be a liquid, not a solution\.$/);
+    expect(() => setContentsMaterial(filled, "hard-water-precipitation", rinse, { label: "  " })).toThrow(/^The rinse water needs a name\.$/);
+  });
+
+  it("sets a part's wording, and the steps follow it", async () => {
+    const { document, catalogue, studioCheck } = await chain(["measuring-volume-3d", "transfer-3d"]);
+    const sample = wordIn(catalogue, "transfer-3d", "sample");
+    const worded = setWord(document, "transfer", sample, "  tap-water sample ");
+    expect(worded.parts[1].words).toEqual({ sample: "tap-water sample" });
+    expect(JSON.stringify((await studioCheck(worded)).techniques.get("transfer")!.actions)).toContain("tap-water sample");
+    expect(setWord(worded, "transfer", sample, sample.defaultValue).parts[1]).not.toHaveProperty("words");
+    expect(setWord(worded, "transfer", sample, "").parts[1]).toEqual(document.parts[1]);
+  });
+
+  it("works a value out from a number on the \"Before you start\" page", async () => {
+    const { document, check } = await chain(["measuring-volume-3d", "transfer-3d"]);
+    const line = exposeValue(document, "measuring-volume", "targetVolumeMl", { label: "Sample volume", unit: "mL", min: 5, max: 25 });
+    const ownPour = exposeValue(line, "measuring-volume", "pourVolumeMl", { label: "Pour to", unit: "mL" });
+    // The pour follows the sample's line, 1 mL under it, and the field the pour had of its own goes.
+    const worked = workOutFrom(ownPour, "measuring-volume", "pourVolumeMl", "targetVolumeMl", -1);
+    expect(worked.parts[0].values).toEqual({ targetVolumeMl: { setup: "targetVolumeMl" }, pourVolumeMl: { setup: "targetVolumeMl", offset: -1 } });
+    expect(worked.setup.map((field) => field.id)).toEqual(["targetVolumeMl"]);
+    expect((await check(worked)).diagnostics).toEqual([]);
+    expect(workOutFrom(line, "measuring-volume", "pourVolumeMl", "targetVolumeMl", 0).parts[0].values.pourVolumeMl).toEqual({ setup: "targetVolumeMl" });
+
+    const noted = exposeValue(worked, "transfer", "transferObservation", { label: "Observation" });
+    expect(() => workOutFrom(noted, "measuring-volume", "pourVolumeMl", "transferObservation", -1)).toThrow(/"Observation" is text/);
+    expect(() => workOutFrom(noted, "transfer", "transferObservation", "targetVolumeMl", 0)).toThrow(/is not a number/);
+    expect(() => workOutFrom(noted, "measuring-volume", "pourVolumeMl", "nothing", 0)).toThrow(/has no field "nothing"/);
+    expect(() => workOutFrom(noted, "measuring-volume", "pourVolumeMl", "targetVolumeMl", Number.NaN)).toThrow(/needs to be a number/);
   });
 });

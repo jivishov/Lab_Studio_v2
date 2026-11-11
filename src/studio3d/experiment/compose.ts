@@ -462,14 +462,20 @@ export const composeExperiment = (document: ExperimentDocument, techniqueFor: Te
  * jobs, and the part's own words and materials. `own` is the part's item kinds with nothing chosen; a bench item of
  * the part's own kind is no choice (specialising drops it anyway), and a part not yet generic takes no choice at all,
  * not even one that changes nothing. A bench item the document does not have is left to the validator.
+ *
+ * A bench item of another kind also lends the part its label (S10, 2026-11-11), so the step text names the item on
+ * the bench ("the 150 mL beaker"), not the part's own. An item of the part's own kind does not, so a part sharing a
+ * vessel of its own kind, and every shipped experiment, is made exactly as before.
  */
 export const documentChoices = (document: ExperimentDocument, part: DocumentPart, own: Map<string, string>): PartChoices => {
-  const kinds = new Map(document.bench.map((entry) => [entry.id, entry.definitionId]));
-  const items = Object.fromEntries(Object.entries(part.items)
-    .map(([itemId, benchId]) => [itemId, kinds.get(benchId)] as const)
-    .filter((entry): entry is readonly [string, string] => entry[1] !== undefined && entry[1] !== own.get(entry[0])));
+  const byId = new Map(document.bench.map((entry) => [entry.id, entry]));
+  const changed = Object.entries(part.items)
+    .map(([itemId, benchId]) => [itemId, byId.get(benchId)] as const)
+    .filter((entry): entry is readonly [string, NonNullable<typeof entry[1]>] => entry[1] !== undefined && entry[1].definitionId !== own.get(entry[0]));
+  const items = Object.fromEntries(changed.map(([itemId, item]) => [itemId, item.definitionId]));
+  const labels = Object.fromEntries(changed.filter(([, item]) => item.label.trim()).map(([itemId, item]) => [itemId, item.label]));
   return {
-    ...(Object.keys(items).length ? { items } : {}),
+    ...(Object.keys(items).length ? { items, ...(Object.keys(labels).length ? { labels } : {}) } : {}),
     ...(part.words && Object.keys(part.words).length ? { words: part.words } : {}),
     ...(part.materials && Object.keys(part.materials).length ? { materials: part.materials as PartChoices["materials"] } : {}),
   };

@@ -28,6 +28,11 @@ export interface SetupValue {
  */
 export interface ResultReference {
   from: { part: string; output: string };
+  /**
+   * Set when the Studio made the connection itself and another result would have fitted as well (S10): the teacher
+   * has not confirmed it yet. The build reads the connection the same either way.
+   */
+  guess?: true;
 }
 
 /** A part's value for one of its configuration slots. */
