@@ -12,6 +12,7 @@ import {
   validateTechniqueCompositionContract,
 } from "./compositionValidation";
 import { structurallyExclusiveMassOutputIds } from "./bundledCatalogPolicy";
+import { FORMULA_OPERATIONS, formulaTakesArgumentCount, isFormulaOperation } from "./types";
 import type {
   ActionDefinition,
   ActionInteractionSpec,
@@ -650,6 +651,106 @@ const validateEvidenceReference = (value: unknown, path: string, errors: string[
   for (const key of Object.keys(value)) if (key !== "source" && key !== "referenceId") {
     errors.push(`${path} contains unsupported field "${key}".`);
   }
+};
+
+/**
+ * A calculation whose arithmetic is declared as data (`ActionFormulaContract`; stage S06 of the composable 3D plan, B3
+ * item 2, approved by Emil on 2026-11-09). The `formula` template and the contract imply each other. The tree names
+ * only declared inputs and constants and uses every one; each input reads exactly one recorded value; each constant
+ * has a value, a label and a source. The step names its result, its unit and its tolerance in its parameters.
+ */
+const validateFormulaContract = (
+  input: Record<string, unknown>, path: string, errors: string[], actionVerb: ActionVerb | undefined,
+): void => {
+  const parameters = isObject(input.parameters) ? input.parameters : {};
+  if (input.formula === undefined) {
+    if (parameters.template === "formula") errors.push(`${path} uses the formula template but declares no formula.`);
+    return;
+  }
+  const p = `${path}.formula`;
+  if (parameters.template !== "formula") errors.push(`${p} requires parameters.template "formula".`);
+  if (actionVerb !== "calculate") errors.push(`${p} is legal only on calculate actions.`);
+  if (input.analysis !== undefined) errors.push(`${p} cannot be combined with an analysis contract.`);
+  requireString(errors, parameters.calculationId, `${path}.parameters.calculationId`);
+  requireString(errors, parameters.unit, `${path}.parameters.unit`);
+  const tolerance = parameters.tolerance;
+  if (!(isNumber(tolerance) && tolerance >= 0) && !(typeof tolerance === "string" && configuredSlotReference.test(tolerance))) {
+    errors.push(`${path}.parameters.tolerance must be a non-negative number or a "{{config.<slot>}}" reference.`);
+  }
+  if (!isObject(input.formula)) {
+    errors.push(`${p} must be a typed formula contract.`);
+    return;
+  }
+  const contract = input.formula;
+  const unsupported = (value: Record<string, unknown>, allowed: readonly string[], at: string) => {
+    for (const key of Object.keys(value)) if (!allowed.includes(key)) errors.push(`${at} contains unsupported field "${key}".`);
+  };
+  unsupported(contract, ["tree", "inputs", "constants", "decimalPlaces"], p);
+
+  const inputNames: string[] = [];
+  if (!isObject(contract.inputs)) errors.push(`${p}.inputs must name the recorded values the formula reads.`);
+  else for (const [name, entry] of Object.entries(contract.inputs)) {
+    const q = `${p}.inputs.${name}`;
+    inputNames.push(name);
+    if (!isObject(entry)) {
+      errors.push(`${q} must be a typed formula input.`);
+      continue;
+    }
+    const references = (["sourceMeasurementId", "sourceCalculationId"] as const).filter((key) => entry[key] !== undefined);
+    if (references.length !== 1) errors.push(`${q} must name exactly one of sourceMeasurementId and sourceCalculationId.`);
+    for (const key of references) requireString(errors, entry[key], `${q}.${key}`);
+    if (entry.label !== undefined) requireString(errors, entry.label, `${q}.label`);
+    unsupported(entry, ["sourceMeasurementId", "sourceCalculationId", "label"], q);
+  }
+
+  const constantNames: string[] = [];
+  if (contract.constants !== undefined && !isObject(contract.constants)) errors.push(`${p}.constants must name the formula's fixed numbers.`);
+  else for (const [name, entry] of Object.entries(contract.constants ?? {})) {
+    const q = `${p}.constants.${name}`;
+    constantNames.push(name);
+    if (!isObject(entry)) {
+      errors.push(`${q} must be a typed formula constant.`);
+      continue;
+    }
+    requireNumber(errors, entry.value, `${q}.value`);
+    requireString(errors, entry.label, `${q}.label`);
+    requireString(errors, entry.source, `${q}.source`);
+    unsupported(entry, ["value", "label", "source"], q);
+    if (inputNames.includes(name)) errors.push(`${q} has the same name as an input.`);
+  }
+
+  if (contract.decimalPlaces !== undefined
+    && !(isNumber(contract.decimalPlaces) && Number.isInteger(contract.decimalPlaces) && contract.decimalPlaces >= 0 && contract.decimalPlaces <= 12)) {
+    errors.push(`${p}.decimalPlaces must be a whole number from 0 to 12.`);
+  }
+
+  const used = new Set<string>();
+  const walk = (node: unknown, at: string): void => {
+    if (!isObject(node)) {
+      errors.push(`${at} must be an operation, a number, an input or a constant.`);
+    } else if ("number" in node) {
+      if (!isNumber(node.number)) errors.push(`${at}.number must be a finite number.`);
+      unsupported(node, ["number"], at);
+    } else if ("input" in node || "constant" in node) {
+      const kind = "input" in node ? "input" : "constant";
+      const name = node[kind];
+      if (!(kind === "input" ? inputNames : constantNames).includes(String(name))) {
+        errors.push(`${at}.${kind} "${String(name)}" is not one of the formula's ${kind === "input" ? "inputs" : "constants"}.`);
+      } else used.add(`${kind}:${String(name)}`);
+      unsupported(node, [kind], at);
+    } else if (!isFormulaOperation(node.op)) {
+      errors.push(`${at}.op must be one of ${Object.keys(FORMULA_OPERATIONS).join(", ")}.`);
+    } else if (!Array.isArray(node.args) || !formulaTakesArgumentCount(node.op, node.args.length)) {
+      const { minArgs, maxArgs } = FORMULA_OPERATIONS[node.op];
+      errors.push(`${at}.args must hold ${minArgs === maxArgs ? `exactly ${minArgs}` : `at least ${minArgs}`} arguments for "${node.op}".`);
+    } else {
+      node.args.forEach((arg, index) => walk(arg, `${at}.args[${index}]`));
+      unsupported(node, ["op", "args"], at);
+    }
+  };
+  walk(contract.tree, `${p}.tree`);
+  for (const name of inputNames) if (!used.has(`input:${name}`)) errors.push(`${p}.inputs.${name} is declared but the formula does not use it.`);
+  for (const name of constantNames) if (!used.has(`constant:${name}`)) errors.push(`${p}.constants.${name} is declared but the formula does not use it.`);
 };
 
 const validateActionContract15 = (
@@ -2180,6 +2281,7 @@ export const validateActionDefinition = (
     if (!isString(operation) || !units[operation] || input.parameters.unit !== units[operation] || input.parameters.inputMode !== "numeric" || actionVerb !== "observe" || !isObject(input.interaction) || input.interaction.type !== "readInstrument") errors.push(`${path} requires a recognized numeric instrument operation, matching units and readInstrument endpoint.`);
   }
   validateActionContract15(input, path, errors, actionVerb);
+  validateFormulaContract(input, path, errors, actionVerb);
   if (input.volume !== undefined && input.mass !== undefined) {
     errors.push(`${path} cannot declare both volume and mass contracts on one action.`);
   }

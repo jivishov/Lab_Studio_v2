@@ -82,6 +82,7 @@ import {
   WATER_SPECIFIC_HEAT_J_PER_G_C,
 } from "./calculations";
 import { actionInputRequestError } from "./actionInputs";
+import { evaluateFormula } from "./formula";
 import {
   isOrdinaryLiquidContent,
   legacySolidInventoryMassG,
@@ -6859,6 +6860,60 @@ const executeAction = (
     }
     const calculationId = String(params.calculationId ?? action.calculationId ?? "calculation");
     const template = String(params.template ?? "");
+    if (template === "formula") {
+      // Arithmetic declared as data beside the parameters (`ActionFormulaContract`; stage S06 of the composable 3D
+      // plan, B3 item 2, approved by Emil on 2026-11-09), worked out by `evaluateFormula`. The answer is marked and
+      // recorded as the templates below mark and record theirs. As they do, an input reads the value recorded for an
+      // earlier calculation even if it was marked wrong, so a student's own slip carries into the expected answer.
+      const contract = actionDefinition.formula;
+      if (!contract) {
+        return fail(state, "This calculation has no formula.", "Ask your teacher to check this step.", nodeId);
+      }
+      const values: Record<string, number> = {};
+      for (const [name, input] of Object.entries(contract.inputs)) {
+        const record = input.sourceCalculationId !== undefined
+          ? state.calculations.find((entry) => entry.id === input.sourceCalculationId)
+          : state.measurements.find((entry) => entry.id === input.sourceMeasurementId);
+        if (!record || !Number.isFinite(record.value)) {
+          return fail(
+            state,
+            input.label
+              ? `${input.label.charAt(0).toUpperCase()}${input.label.slice(1)} has not been recorded yet.`
+              : `The formula's input "${name}" has not been recorded yet.`,
+            "Complete and record every named operand before submitting this calculation.",
+            nodeId,
+          );
+        }
+        values[name] = record.value;
+      }
+      const constants = Object.fromEntries(
+        Object.entries(contract.constants ?? {}).map(([name, constant]) => [name, constant.value]),
+      );
+      const outcome = evaluateFormula(contract.tree, values, constants);
+      if (!outcome.ok) {
+        return fail(state, outcome.message, "Recheck the recorded evidence this calculation names, then submit it again.", nodeId);
+      }
+      const expected = contract.decimalPlaces === undefined
+        ? outcome.value
+        : Number(outcome.value.toFixed(contract.decimalPlaces));
+      const value = Number(action.value ?? expected);
+      // The validator requires a tolerance; one missing anyway accepts only the exact answer.
+      const tolerance = Number(params.tolerance ?? 0);
+      const unit = String(params.unit ?? "");
+      const passed = isWithinTolerance(value, expected, tolerance);
+      const next = {
+        ...state,
+        calculations: [
+          ...state.calculations.filter((calculation) => calculation.id !== calculationId),
+          { id: calculationId, label: actionDefinition.label, value, unit, expected, tolerance, passed, nodeId },
+        ],
+      };
+      return {
+        ok: true,
+        state: addNotebook(next, nodeId, actionDefinition.label, `${value} ${unit}`, ["calculate", calculationId], "calculation"),
+        message: actionDefinition.feedback.success,
+      };
+    }
     if (
       template === "measurementCount" ||
       template === "nitricAcidVolumeFromBrassMass" ||
