@@ -9,27 +9,10 @@
  */
 
 import { presetOf } from "../../src/studio3d/experiment/specialise.ts";
+import { action, INVALID_CASES, node } from "../../src/studio3d/experiment/labSteps.ts";
 
-export const INVALID_CASES = [
-  {
-    id: "wrong-order",
-    when: "current node expects a different action",
-    message: "That action is out of sequence for the current technique step.",
-    recovery: "Check the process map and perform the highlighted step first.",
-  },
-  {
-    id: "missing-source",
-    when: "source equipment or contents are missing",
-    message: "The selected source does not contain the material required for this action.",
-    recovery: "Select equipment that contains the required liquid, solid, solution, or precipitate.",
-  },
-  {
-    id: "overflow",
-    when: "target capacity would be exceeded",
-    message: "The target equipment cannot hold the requested volume.",
-    recovery: "Use a larger container or transfer a smaller measured amount.",
-  },
-];
+/** The step builders, shared with the experiments' lab steps since stage S07 (2026-11-10): one implementation, in `labSteps.ts`. */
+export { action, INVALID_CASES, node };
 
 export const emptyContents = () => ({
   kind: "empty",
@@ -48,56 +31,6 @@ export const item = (id, definitionId, label, contents = emptyContents(), locati
   location,
   contents,
 });
-
-/**
- * One action. `options.roles` is the atom's role bindings (role → definition id); the composition's
- * equipment roles are derived from them. `options.interaction` is authored when the verb's default
- * interaction is not the one the step uses.
- */
-export const action = (id, verb, label, parameters, options = {}) => ({
-  id,
-  verb,
-  label,
-  parameters,
-  prerequisites: options.prerequisites ?? [],
-  stateChanges: [`${label}: changes the named equipment and contents only.`],
-  invalidCases: INVALID_CASES,
-  feedback: {
-    success: options.success ?? `${label} complete.`,
-    invalid: "The simulator could not complete that action. Review the step requirements.",
-  },
-  evidence: options.evidence ?? [verb],
-  ...(options.interaction ? { interaction: { accessibleLabel: label, ...options.interaction } } : {}),
-  ...(options.atomId ? { atomId: options.atomId } : {}),
-  ...(options.roles ? { equipmentRoleBindings: options.roles } : {}),
-});
-
-/**
- * One process node. `validation` is either an action id (judged by its evidence), or
- * `{ notebookTag }`, or `{ measurementId }`, or `{ calculationId }`: a step that should finish only
- * on acceptance is judged by what it records, never by `actionEvidence` (SESSION_HANDOFF.md).
- */
-export const node = (actionId, title, description, validation = { action: actionId }, type = "action") => {
-  const id = `${actionId}-node`;
-  const rule = validation.notebookTag
-    ? { id: `${id}-done`, type: "notebookEntry", label: `${title} was completed.`, notebookTag: validation.notebookTag }
-    : validation.measurementId
-      ? { id: `${id}-done`, type: "measurementRecorded", label: `${title} was recorded.`, measurementId: validation.measurementId }
-      : validation.calculationId
-        ? { id: `${id}-done`, type: "calculationWithinTolerance", label: `${title} was submitted.`, calculationId: validation.calculationId }
-        : { id: `${id}-done`, type: "actionEvidence", label: `Action ${actionId} was completed.`, actionId };
-  return {
-    id,
-    type,
-    title,
-    description,
-    actionId,
-    config: {},
-    validation: [rule],
-    hints: [],
-    feedback: { success: `${title} complete.`, retry: `Review ${title} and try again.` },
-  };
-};
 
 /**
  * The whole technique. Process edges run node to node in order; the composition's roles come from
@@ -217,53 +150,28 @@ export const twinOf = (practice, { id, dropSteps = [], dropSlots = [] }) =>
  */
 export const setup = (fieldId, offset) => ({ setup: fieldId, ...(offset ? { offset } : {}) });
 
-/** A Pack 1 original a 3D lab composes as it is, read from `public/techniques/` by the build. */
-export const original = (techniqueId) => ({ original: techniqueId });
-
 /**
- * Lab steps: the records, calculations and teacher checkpoints a 3D lab module runs between its parts
- * (Pack 3, decided 2026-10-10; `proposals/PACK3_ATOMIZATION.md`, "Lab steps in 3D labs"). Each returns
- * `{ action, node }` for a group in the module's `steps` (`composeLab.mjs`). A lab step is not scoped: its ids
- * stay as written, and it names a part's evidence by the part's scoped id (`<instanceId>--<id>`), which
- * `composeLab` checks against the parts. Each action carries its own effect, as a lab-local action must.
+ * A 3D lab module's content as an experiment document (`src/studio3d/experiment/document.ts`, stage S07,
+ * 2026-11-10): each part names its technique by id and gives its slots' `values`. The modules go once the
+ * documents under `experiments/` replace them.
  */
-const labAction = (id, verb, label, parameters, effect, options = {}) => ({ ...action(id, verb, label, parameters, options), effect });
-
-/** A notebook record: a note to read and confirm, or, with `input`, the student's own words or choice. */
-export const labRecord = (id, title, description, { note = description, input, tag = `${id}-recorded` } = {}) => ({
-  action: labAction(id, "observe", title, { note, tag, ...(input ?? {}) },
-    { classes: ["evidence-recording"], targets: [{ domain: "evidence", reference: tag }] },
-    { evidence: ["observe", "notebook", tag], success: `${title} recorded.` }),
-  node: node(id, title, description, { notebookTag: tag }, "observation"),
+export const experiment = (module) => ({
+  format: "lab-studio-experiment",
+  formatVersion: 1,
+  ...module,
+  // A part already in the document's shape (hard water spreads intro's) stays as it is.
+  parts: module.parts.map((part) => {
+    if (!part.technique) return part;
+    const { instanceId, title, technique, items, configuration, models, preserveIds } = part;
+    return { instanceId, ...(title ? { title } : {}), part: technique.id, items, values: configuration, ...(models ? { models } : {}),
+      ...(preserveIds ? { preserveIds } : {}) };
+  }),
 });
 
 /**
- * A calculation on the parts' evidence. The effect names its result and every id it reads (each
- * `…measurementId(s)` and `…calculationId(s)` parameter, in any case).
+ * Lab steps, as the experiment document describes them (`DocumentLabStep`); `expandLabStep` in
+ * `src/studio3d/experiment/labSteps.ts` turns each into its action and node when the experiment is composed.
  */
-export const labCalculation = (id, title, description, parameters) => {
-  const read = Object.entries(parameters)
-    .filter(([key]) => key !== "calculationId" && /(measurementids?|calculationids?)$/i.test(key))
-    .flatMap(([, value]) => (Array.isArray(value) ? value : [value]));
-  return {
-    action: labAction(id, "calculate", title, parameters, {
-      classes: ["calculation-analysis"],
-      targets: [{ domain: "analysis", reference: parameters.calculationId },
-        ...(read.length ? read.map((reference) => ({ domain: "evidence", reference })) : [{ domain: "evidence" }])],
-    }, { evidence: ["calculate"], success: `${title} worked out.` }),
-    node: node(id, title, description, { calculationId: parameters.calculationId }, "calculation"),
-  };
-};
-
-/**
- * A teacher checkpoint: the teacher approves what the student has planned before the next part. At run time
- * it is a record the teacher confirms; a composition's approval gates (`enabledWhen`) are chosen when
- * compiling, not here.
- */
-export const labApproval = (id, title, description, { option = "Approved by the teacher", tag = `${id}-approved` } = {}) => ({
-  action: labAction(id, "observe", title,
-    { note: description, tag, inputMode: "choice", inputLabel: title, inputOptions: [option] },
-    { classes: ["evidence-recording", "pedagogical-orchestration"], targets: [{ domain: "evidence", reference: tag }, { domain: "approval", reference: tag }] },
-    { evidence: ["observe", "notebook", tag], success: `${title}: approved.` }),
-  node: node(id, title, description, { notebookTag: tag }, "observation"),
-});
+export const labRecord = (id, title, description, options = {}) => ({ kind: "record", id, title, description, ...options });
+export const labCalculation = (id, title, description, parameters) => ({ kind: "calculation", id, title, description, parameters });
+export const labApproval = (id, title, description, options = {}) => ({ kind: "approval", id, title, description, ...options });

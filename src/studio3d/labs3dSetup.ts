@@ -62,9 +62,12 @@ export interface Lab3DSummary {
 
 const formatNumber = (value: number, unit?: string): string => `${value}${unit ? ` ${unit}` : ""}`;
 
-/** A value as a target takes it: plus its offset, without float noise (20.3 - 1 is 19.299999999999997). */
+/** A number plus an offset, without float noise (20.3 - 1 is 19.299999999999997). Composing an experiment uses it too. */
+export const withOffset = (value: number, offset: number): number => Math.round((value + offset) * 1e6) / 1e6;
+
+/** A value as a target takes it: plus its offset. */
 const targetValue = (value: number | string, target: Lab3DSetupTarget): number | string =>
-  target.offset && typeof value === "number" ? Math.round((value + target.offset) * 1e6) / 1e6 : value;
+  target.offset && typeof value === "number" ? withOffset(value, target.offset) : value;
 
 /** The page's values as the lab takes them; throws with a message for the teacher naming the field. */
 export const parseLab3DValues = (summary: Lab3DSummary, values: Record<string, string>): Record<string, number | string> => {

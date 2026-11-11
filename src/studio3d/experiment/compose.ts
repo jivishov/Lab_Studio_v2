@@ -1,0 +1,371 @@
+import type {
+  ChromatographyModelDefinition,
+  ContentState,
+  CompositionEndpoint,
+  EquipmentInstance,
+  LabCompositionSourceDefinition,
+  TechniqueCompositionConnection,
+  TechniqueConfigurationValue,
+  TechniqueDefinition,
+  TechniqueInstanceRef,
+} from "../../domain/types";
+import { withOffset, type Lab3DPart, type Lab3DSetupField, type Lab3DSetupTarget, type Lab3DSummary } from "../labs3dSetup";
+import type { BuildDiagnostic } from "./build";
+import {
+  documentShapeProblems,
+  isSetupValue,
+  type DocumentLabStep,
+  type DocumentPart,
+  type DocumentStepGroup,
+  type ExperimentDocument,
+} from "./document";
+import { expandLabStep, type ExpandedLabStep } from "./labSteps";
+import type { PartChoices, ResolvePart } from "./partChoices";
+
+/**
+ * Checking and composing an experiment document (stage S07 of the composable 3D plan, 2026-11-10): the compose
+ * step that `scripts/practice3d/composeLab.mjs` was (D8, decided 2026-10-10; `proposals/D8_EXPERIMENT_ASSEMBLY.md`,
+ * "E0 design"), moved into the product so the browser runs it too, and reading a document (`document.ts`).
+ *
+ * - Every role of every part is bound from the part's item map (the part's item -> a bench item).
+ * - Every slot a part's technique declares gets a value, and nothing else does.
+ * - A setup value (`{ setup, offset? }`) is written as the field's default (plus the offset), and the summary names
+ *   where each field goes, so the 3D loader puts the teacher's value there (`labs3dSetup.ts`).
+ * - A part's short `title` is for the step card and the intro; the summary keeps the technique's own as
+ *   `techniqueTitle`.
+ * - The parts run in the order written, exit port to entry port. Groups of lab steps run before the first part or
+ *   after the part they name; a lab step to a lab step is a process edge, into or out of a part a composition
+ *   connection. The summary lists each group among the parts, in run order, with its node ids.
+ * - Chromatography models are the experiment's own, and a part binds its model slots to them through `models`. Each
+ *   band's `expectedRf` is written as its distance over the front, and the 3D loader works it out again from the
+ *   teacher's values (`prepared3d.ts`).
+ *
+ * The checks and the composing are one pass (`checkAndCompose`), so a check is written once: it records every
+ * problem as a plain sentence naming the part, bench item, field or step, and carries on with what it can.
+ * `validateExperimentDocument` returns those problems; `composeExperiment` throws them.
+ */
+
+/** The technique a part of the document resolved to, by the part's instance id. */
+export type TechniqueFor = (instanceId: string) => TechniqueDefinition | undefined;
+
+export interface ComposedExperiment {
+  source: LabCompositionSourceDefinition;
+  summary: Lab3DSummary;
+}
+
+const round4 = (value: number) => Math.round(value * 1e4) / 1e4;
+
+const partName = (part: DocumentPart) => (part.title ? `The part "${part.title}"` : `The part "${part.instanceId}"`);
+
+/** Every string under a value, at any depth. */
+const strings = (value: unknown): string[] => (typeof value === "string" ? [value] : Array.isArray(value) ? value.flatMap(strings)
+  : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
+
+const INPUT_MODES = ["numeric", "text", "choice"];
+
+/** What is wrong with one lab step's description, before it is expanded. */
+const stepProblems = (step: DocumentLabStep, group: string): string[] => {
+  const raw = step as unknown as Record<string, unknown>;
+  const name = typeof raw.id === "string" && raw.id ? `The lab step "${raw.id}"` : `A lab step in "${group}"`;
+  if (!["record", "calculation", "approval"].includes(raw.kind as string)) return [`${name} is not a record, a calculation or a teacher's check.`];
+  if ([raw.id, raw.title, raw.description].some((text) => typeof text !== "string" || !text)) return [`${name} needs an id, a title and a description.`];
+  const problems: string[] = [];
+  for (const key of ["note", "tag", "option"]) {
+    if (raw[key] !== undefined && (typeof raw[key] !== "string" || !raw[key])) problems.push(`${name}'s ${key} must be text.`);
+  }
+  if (step.kind === "record" && step.input !== undefined) {
+    const { input } = step;
+    if (typeof input !== "object" || input === null || !INPUT_MODES.includes(input.inputMode) || typeof input.inputLabel !== "string" || !input.inputLabel
+      || (input.inputMode === "choice" && !(Array.isArray(input.inputOptions) && input.inputOptions.length > 0))) {
+      problems.push(`${name} asks a question without a kind of answer (numeric, text or choice), a label, and for a choice its options.`);
+    }
+  }
+  if (step.kind === "calculation") {
+    const { parameters } = step;
+    if (typeof parameters !== "object" || parameters === null || typeof parameters.calculationId !== "string" || !parameters.calculationId) {
+      problems.push(`${name} names no result: it needs parameters with a calculationId.`);
+    }
+  }
+  return problems;
+};
+
+interface Checked {
+  problems: BuildDiagnostic[];
+  composed?: ComposedExperiment;
+}
+
+/**
+ * The one pass: every check, and when nothing is wrong, the composition source and its summary. Expects a value
+ * `documentShapeProblems` accepts.
+ */
+const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFor): Checked => {
+  const problems: BuildDiagnostic[] = [];
+  const problem = (message: string, at: Omit<BuildDiagnostic, "severity" | "message"> = {}) => problems.push({ severity: "error", message, ...at });
+
+  const fields = new Map(document.setup.map((field) => [field.id, { ...field, targets: [] as Lab3DSetupTarget[] } as Lab3DSetupField]));
+  for (const field of fields.values()) {
+    if (typeof field.defaultValue !== (field.kind === "number" ? "number" : "string")) problem(`The setup field "${field.label}" has no starting value.`);
+  }
+  /** A value with a setup value's default in place, its target noted. */
+  const fill = (value: unknown, target: Lab3DSetupTarget, where: string, at: Omit<BuildDiagnostic, "severity" | "message"> = {}): unknown => {
+    if (!isSetupValue(value)) return value;
+    const field = fields.get(value.setup);
+    if (!field) {
+      problem(`${where} uses the setup field "${value.setup}", which the experiment does not have.`, at);
+      return 0;
+    }
+    if (!value.offset) {
+      field.targets.push(target);
+      return field.defaultValue;
+    }
+    if (field.kind !== "number" || typeof value.offset !== "number" || !Number.isFinite(value.offset)) {
+      problem(`${where} adds an amount to the setup field "${field.label}": that needs a number field and a number to add.`, at);
+      return 0;
+    }
+    field.targets.push({ ...target, offset: value.offset });
+    return typeof field.defaultValue === "number" ? withOffset(field.defaultValue, value.offset) : 0;
+  };
+
+  const chromatographyModels: ChromatographyModelDefinition[] = (document.chromatographyModels ?? []).map((model) => {
+    const solventFrontMm = Number(fill(model.solventFrontMm, { modelId: model.id }, `The model "${model.id}"'s solvent front`));
+    if (!(solventFrontMm > 0)) problem(`The model "${model.id}"'s solvent front must be a distance above zero.`);
+    return {
+      ...model,
+      solventFrontMm,
+      bands: model.bands.map((band) => {
+        const distanceMm = Number(fill(band.distanceMm, { modelId: model.id, bandId: band.id }, `The model "${model.id}"'s band "${band.id}"`));
+        if (!Number.isFinite(distanceMm)) problem(`The model "${model.id}"'s band "${band.id}" needs a distance.`);
+        return { ...band, distanceMm, expectedRf: round4(distanceMm / solventFrontMm) };
+      }),
+    };
+  });
+  const modelIds = new Set(chromatographyModels.map((model) => model.id));
+
+  const benchById = new Map(document.bench.map((entry) => [entry.id, entry]));
+  const bench = document.bench.map((entry): EquipmentInstance => ({
+    ...entry,
+    contents: { ...entry.contents, ...(entry.contents.volumeMl !== undefined
+      ? { volumeMl: Number(fill(entry.contents.volumeMl, { itemId: entry.id, contents: "volumeMl" }, `The bench item "${entry.label}"'s starting volume`)) } : {}) } as ContentState,
+  }));
+
+  const parts: Lab3DPart[] = [];
+  const techniqueInstances: TechniqueInstanceRef[] = [];
+  for (const part of document.parts) {
+    const name = partName(part);
+    const at = { instanceId: part.instanceId };
+    const technique = techniqueFor(part.instanceId);
+    if (!technique) {
+      problem(`${name} uses "${part.part}", which could not be found in the parts library.`, at);
+      continue;
+    }
+    const contract = technique.composition;
+    if (!contract) {
+      problem(`${name} uses "${technique.title}", which cannot be put into an experiment.`, at);
+      continue;
+    }
+    const itemsById = new Map(technique.initialState.equipment.map((entry) => [entry.id, entry]));
+    for (const [from, to] of Object.entries(part.items)) {
+      const source = itemsById.get(from);
+      const target = benchById.get(to);
+      if (!source) problem(`${name} puts a bench item in for "${from}", which the part does not have.`, at);
+      else if (!target) problem(`${name} puts "${to}" in for its "${from}", but the bench has no item "${to}".`, at);
+      else if (source.definitionId !== target.definitionId) {
+        problem(`${name} needs a ${source.definitionId} for its "${from}", but the bench item "${target.label}" is a ${target.definitionId}.`, at);
+      }
+    }
+    const equipment: TechniqueInstanceRef["bindings"]["equipment"] = {};
+    for (const role of contract.equipmentRoles) {
+      equipment[role.roleId] = {
+        sourceInstances: (role.sourceInstanceIds ?? []).flatMap((sourceInstanceId) => {
+          const instanceId = part.items[sourceInstanceId];
+          const definitionId = itemsById.get(sourceInstanceId)?.definitionId ?? "";
+          if (!instanceId) {
+            problem(`${name} needs a bench item for its "${sourceInstanceId}" (${definitionId}), and none is chosen.`, at);
+            return [];
+          }
+          return [{ sourceInstanceId, definitionId, instanceId }];
+        }),
+      };
+    }
+    const slots = contract.configurationSlots;
+    for (const slot of slots) {
+      if (!(slot.id in part.values)) problem(`${name} has no value for "${slot.id}".`, { ...at, slotId: slot.id });
+    }
+    for (const slotId of Object.keys(part.values)) {
+      if (!slots.some((slot) => slot.id === slotId)) problem(`${name} has a value for "${slotId}", which the part does not have.`, { ...at, slotId });
+    }
+    const configuration = Object.fromEntries(Object.entries(part.values).map(([slotId, value]) =>
+      [slotId, fill(value, { instanceId: part.instanceId, slotId }, `${name}'s value for "${slotId}"`, { ...at, slotId }) as TechniqueConfigurationValue]));
+    const models = part.models ?? {};
+    const modelSlots = contract.modelSlots.map((slot) => slot.id);
+    for (const slot of modelSlots) if (!(slot in models)) problem(`${name} has no model for "${slot}".`, at);
+    for (const [slot, modelId] of Object.entries(models)) {
+      if (!modelSlots.includes(slot)) problem(`${name} binds a model to "${slot}", which the part does not have.`, at);
+      else if (!modelIds.has(modelId)) problem(`${name} uses the model "${modelId}", which the experiment does not have.`, at);
+    }
+    parts.push({ instanceId: part.instanceId, techniqueId: technique.id, title: part.title ?? technique.title, techniqueTitle: technique.title });
+    techniqueInstances.push({ instanceId: part.instanceId, techniqueId: technique.id, version: technique.metadata.version,
+      bindings: { equipment, models, configuration }, ...(part.preserveIds ? { preserveIds: part.preserveIds } : {}) });
+  }
+
+  const mapped = new Set(document.parts.flatMap((part) => Object.values(part.items)));
+  for (const entry of document.bench) {
+    if (!mapped.has(entry.id)) problem(`No part uses the bench item "${entry.label}" (${entry.id}).`);
+  }
+  for (const field of fields.values()) {
+    if (field.targets.length === 0) problem(`The setup field "${field.label}" is not used anywhere.`);
+  }
+  for (const rule of document.rules) {
+    for (const id of [...rule.fields, ...(typeof rule.atMost === "string" ? [rule.atMost] : [])]) {
+      if (!fields.has(id)) problem(`A rule ("${rule.message}") names "${id}", which is not a setup field.`);
+    }
+  }
+
+  const groups = document.steps ?? [];
+  const partIds = new Set(document.parts.map((part) => part.instanceId));
+  const runIds = new Set(partIds);
+  const stepIds = new Set<string>();
+  const namesNoPart = (value: string) => value.includes("--") && !partIds.has(value.split("--")[0]);
+  const expanded = new Map<DocumentStepGroup, ExpandedLabStep[]>();
+  for (const group of groups) {
+    const title = typeof group.title === "string" && group.title ? group.title : group.id;
+    const groupName = `The group of lab steps "${title}"`;
+    if (runIds.has(group.id)) problem(`${groupName} has the id "${group.id}", which a part or another group already has.`);
+    runIds.add(group.id);
+    if (group.after !== undefined && !partIds.has(group.after)) problem(`${groupName} comes after "${group.after}", which is not a part.`);
+    if (!group.title || !group.steps.length) problem(`${groupName} needs a title and at least one step.`);
+    const steps: ExpandedLabStep[] = [];
+    for (const step of group.steps) {
+      const formed = stepProblems(step, title);
+      if (formed.length) {
+        formed.forEach((message) => problem(message, typeof step.id === "string" ? { nodeId: `${step.id}-node` } : {}));
+        continue;
+      }
+      const { action, node } = expandLabStep(step);
+      for (const id of [action.id, node.id]) {
+        if (stepIds.has(id)) problem(`The lab step id "${id}" is used twice.`, { nodeId: node.id });
+        stepIds.add(id);
+      }
+      const stray = [...new Set(strings([action.parameters, action.effect.targets, node.validation]).filter(namesNoPart))];
+      if (stray.length) problem(`The lab step "${step.title}" names ${stray.join(", ")}, which no part in the experiment makes.`, { nodeId: node.id });
+      steps.push({ action, node });
+    }
+    expanded.set(group, steps);
+  }
+  if (problems.length) return { problems };
+
+  /** The run: groups before the first part, then each part followed by its groups. */
+  type RunEntry = { part: DocumentPart } | { group: DocumentStepGroup };
+  type Stop = { instanceId: string } | { nodeId: string };
+  const placed = (after?: string): RunEntry[] => groups.filter((group) => group.after === after).map((group) => ({ group }));
+  const run: RunEntry[] = [...placed(undefined), ...document.parts.flatMap((part): RunEntry[] => [{ part }, ...placed(part.instanceId)])];
+  const stops: Stop[] = run.flatMap((entry): Stop[] => ("part" in entry ? [{ instanceId: entry.part.instanceId }]
+    : expanded.get(entry.group)!.map(({ node }) => ({ nodeId: node.id }))));
+  const endpoint = (stop: Stop, portId: string): CompositionEndpoint =>
+    ("nodeId" in stop ? { kind: "lab-node", nodeId: stop.nodeId } : { kind: "technique-port", instanceId: stop.instanceId, portId });
+  const next = { label: "Next", condition: { type: "validationPassed" as const } };
+  const pairs = stops.slice(1).map((stop, i): [Stop, Stop] => [stops[i], stop]);
+  const isNode = (stop: Stop): stop is { nodeId: string } => "nodeId" in stop;
+  const labPairs = pairs.filter(([from, to]) => isNode(from) && isNode(to)) as Array<[{ nodeId: string }, { nodeId: string }]>;
+  const crossPairs = pairs.filter(([from, to]) => !(isNode(from) && isNode(to)));
+  const stopId = (stop: Stop) => (isNode(stop) ? stop.nodeId : stop.instanceId);
+  const steps = groups.flatMap((group) => expanded.get(group)!);
+  const source = {
+    id: document.id,
+    title: document.title,
+    description: document.description,
+    audience: document.audience,
+    learningGoals: document.learningGoals,
+    safetyNotes: document.safetyNotes,
+    equipment: [...new Set(bench.map((entry) => entry.definitionId))],
+    techniques: [],
+    initialState: { equipment: bench },
+    ...(chromatographyModels.length ? { chromatographyModels } : {}),
+    actions: steps.map(({ action }) => action),
+    process: {
+      startNodeId: isNode(stops[0]) ? stops[0].nodeId : `${document.parts[0].instanceId}--start`,
+      nodes: steps.map(({ node }) => node),
+      edges: labPairs.map(([from, to]) => ({ from: from.nodeId, to: to.nodeId, ...next })),
+    },
+    assessments: [],
+    metadata: { version: "1.0.0", author: "Lab Studio", updatedAt: "2026-10-10T00:00:00.000Z", tags: ["lab", "lab-3d"] },
+    techniqueInstances,
+    compositionStart: endpoint(stops[0], "entry"),
+    compositionConnections: crossPairs.map(([from, to]): TechniqueCompositionConnection => ({
+      id: `${stopId(from)}-to-${stopId(to)}`, from: endpoint(from, "exit"), to: endpoint(to, "entry"), ...next,
+    })),
+    reachabilityWitnesses: [{ id: "default", configuration: {}, approvalGates: {} }],
+  } satisfies LabCompositionSourceDefinition;
+  const summary: Lab3DSummary = {
+    id: document.id,
+    title: document.title,
+    description: document.description,
+    file: `${document.id}.json`,
+    parts: run.map((entry) => ("part" in entry ? parts.find((part) => part.instanceId === entry.part.instanceId)!
+      : { instanceId: entry.group.id, title: entry.group.title, nodeIds: expanded.get(entry.group)!.map(({ node }) => node.id) })),
+    setup: [...fields.values()],
+    rules: document.rules,
+  };
+  return { problems, composed: { source, summary } };
+};
+
+/**
+ * Everything wrong with a document, each a plain sentence naming what it is about: first its shape, then, if the
+ * shape holds, each part against its technique (`techniqueFor`, by the part's instance id), the bench, the setup
+ * fields, the rules and the lab steps. Empty when it composes.
+ */
+export const validateExperimentDocument = (document: unknown, techniqueFor: TechniqueFor): BuildDiagnostic[] => {
+  const shape = documentShapeProblems(document);
+  if (shape.length) return shape.map((message) => ({ severity: "error", message }));
+  return checkAndCompose(document as ExperimentDocument, techniqueFor).problems;
+};
+
+/** The composition source and its summary; throws, with every problem's sentence, when the document has any. */
+export const composeExperiment = (document: ExperimentDocument, techniqueFor: TechniqueFor): ComposedExperiment => {
+  const shape = documentShapeProblems(document);
+  const { problems, composed } = shape.length ? { problems: shape.map((message) => ({ message })), composed: undefined } : checkAndCompose(document, techniqueFor);
+  if (!composed) throw new Error(`Experiment "${String((document as Partial<ExperimentDocument>)?.id)}" cannot be composed. ${problems.map((entry) => entry.message).join(" ")}`);
+  return composed;
+};
+
+/**
+ * What a part of the document chooses in its library part: the kind of each bench item that does one of the part's
+ * jobs, and the part's own words and materials. `own` is the part's item kinds with nothing chosen; a bench item of
+ * the part's own kind is no choice (specialising drops it anyway), and a part not yet generic takes no choice at all,
+ * not even one that changes nothing. A bench item the document does not have is left to the validator.
+ */
+export const documentChoices = (document: ExperimentDocument, part: DocumentPart, own: Map<string, string>): PartChoices => {
+  const kinds = new Map(document.bench.map((entry) => [entry.id, entry.definitionId]));
+  const items = Object.fromEntries(Object.entries(part.items)
+    .map(([itemId, benchId]) => [itemId, kinds.get(benchId)] as const)
+    .filter((entry): entry is readonly [string, string] => entry[1] !== undefined && entry[1] !== own.get(entry[0])));
+  return {
+    ...(Object.keys(items).length ? { items } : {}),
+    ...(part.words && Object.keys(part.words).length ? { words: part.words } : {}),
+    ...(part.materials && Object.keys(part.materials).length ? { materials: part.materials as PartChoices["materials"] } : {}),
+  };
+};
+
+/**
+ * Each part of the document as a technique, through the parts library: first with nothing chosen, then, if the
+ * document chooses anything, with its choices. A part that cannot be resolved is one diagnostic naming it.
+ */
+export const resolveDocumentParts = async (
+  document: ExperimentDocument,
+  resolvePart: ResolvePart,
+): Promise<{ techniques: Map<string, TechniqueDefinition>; diagnostics: BuildDiagnostic[] }> => {
+  const techniques = new Map<string, TechniqueDefinition>();
+  const diagnostics: BuildDiagnostic[] = [];
+  for (const part of document.parts) {
+    try {
+      const plain = await resolvePart(part.part, {});
+      const own = new Map(plain.initialState.equipment.map((item) => [item.id, item.definitionId]));
+      const choices = documentChoices(document, part, own);
+      techniques.set(part.instanceId, Object.keys(choices).length ? await resolvePart(part.part, choices) : plain);
+    } catch (error) {
+      diagnostics.push({ severity: "error", instanceId: part.instanceId,
+        message: `${partName(part)} could not be made from "${part.part}": ${error instanceof Error ? error.message : String(error)}` });
+    }
+  }
+  return { techniques, diagnostics };
+};

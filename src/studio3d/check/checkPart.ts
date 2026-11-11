@@ -123,8 +123,11 @@ const copyConfiguration = (setup: PartSetup, ownNames: string[], instanceId: str
 
 /**
  * An experiment of copies of the part, one after the other, each with its own bench items (`id`, `id-2`), in the
- * shape `scripts/practice3d/composeLab.mjs` writes. S07 moves composing into `src/studio3d/experiment/`; this
- * should then use it.
+ * shape an experiment composes to (`src/studio3d/experiment/compose.ts`). It is not built from an experiment document
+ * on purpose (stage S07): it copies a part with any kind of model list (titration, kinetics, chromatography), renames
+ * each copy's own names, and keeps each model's expected values as the part wrote them, while a document holds
+ * chromatography models only and compose works each Rf out again. Composing through a document would change what
+ * the part check judges.
  */
 const experimentSource = (part: TechniqueDefinition, setup: PartSetup, ownNames: string[], instanceIds: string[]): LabCompositionSourceDefinition => {
   const contract = part.composition!;

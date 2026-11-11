@@ -1,4 +1,4 @@
-import { item, setup } from "../common.mjs";
+import { experiment, item, setup } from "../common.mjs";
 import { twin as drying } from "../dryingPractice.mjs";
 import { twin as hardness } from "../hardWaterCalculationPractice.mjs";
 import intro from "./introFiltrationDemo.mjs";
@@ -14,7 +14,7 @@ import intro from "./introFiltrationDemo.mjs";
  * reads Measure Liquid Volume's sample volume and Dry and Weigh's precipitate mass, a calculation. The analytical
  * balance reads to 0.0001 g from Filtration's paper on (decision 9), so the default run reaches 375 mg/L.
  */
-export default {
+export default experiment({
   ...intro,
   id: "hard-water-demo",
   title: "Determine Water Hardness",
@@ -81,4 +81,4 @@ export default {
     { id: "firstDryingMinutes", label: "First drying stage", unit: "min", kind: "number", defaultValue: 12, min: 10, max: 15,
       help: "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes." },
   ],
-};
+});

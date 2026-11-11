@@ -14,15 +14,16 @@
  * - each composed practice version's twin, `public/techniques-3d/<original>-3d.json`, a preset in the catalogue
  *   (never in the practice list, so the switcher never offers one), and the twins with no practice version
  *   (`TWINS`);
- * - the 3D labs, `public/labs-3d/<labId>.json` (composition sources) and `public/labs-3d/index.json`
- *   (their parts and setup fields), from `labs/*.mjs`. A Pack 1 original a lab composes as it is
- *   (`original(id)`) is read from `public/techniques/`; the 2D labs are not read.
+ * - the 3D experiments, `public/labs-3d/<labId>.json` (composition sources) and `public/labs-3d/index.json`
+ *   (their parts and setup fields), composed from the experiment documents (`labs/*.mjs`) by
+ *   `src/studio3d/experiment/compose.ts`, each part resolved through the parts library this build has just
+ *   written (stage S07). The 2D labs and techniques are not read.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { catalogueVersion, cataloguePart, fixedCataloguePart } from "../../src/studio3d/experiment/catalogue.ts";
-import { composeLab } from "./composeLab.mjs";
+import { catalogueVersion, cataloguePart, fixedCataloguePart, loadCatalogue, resolvePart } from "../../src/studio3d/experiment/catalogue.ts";
+import { composeExperiment, resolveDocumentParts } from "../../src/studio3d/experiment/compose.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -54,7 +55,6 @@ const check = process.argv.includes("--check");
 const files = new Map();
 const index = [];
 const parts = [];
-const twinsById = new Map();
 for (const entry of PRACTICE) {
   const module = await import(entry.module);
   const definition = module.default;
@@ -66,7 +66,6 @@ for (const entry of PRACTICE) {
   const presets = module.twins ?? (module.twin ? [module.twin] : []);
   for (const twin of presets) {
     files.set(`techniques-3d/${twin.id}.json`, json(twin));
-    twinsById.set(twin.id, twin);
   }
   // A generic part (stages S04 and S05, `parts/`) enters the catalogue with its sheet, and its twins are its presets.
   if (module.sheet) {
@@ -80,22 +79,26 @@ for (const entry of PRACTICE) {
 for (const entry of TWINS) {
   const { default: definition, sheet } = await import(entry.module);
   files.set(`techniques-3d/${definition.id}.json`, json(definition));
-  twinsById.set(definition.id, definition);
   parts.push(cataloguePart(definition, sheet, entry.basedOn));
 }
 files.set("techniques-3d/index.json", json(index));
 const written = Object.fromEntries([...files].map(([name, text]) => [name.replace(/^techniques-3d\//, ""), text]));
 files.set("techniques-3d/catalogue.json", json({ schemaVersion: 1, version: catalogueVersion(parts, written), parts }));
 
+// The parts library as this build wrote it, read from memory: an experiment composes only what ships.
+const catalogue = await loadCatalogue(async (folder, file) => {
+  const text = files.get(`${folder}/${file}`);
+  if (text === undefined) throw new Error(`This build writes no public/${folder}/${file}.`);
+  return JSON.parse(text);
+});
 const labIndex = [];
 for (const path of LABS) {
-  const { source, entry } = composeLab((await import(path)).default, (part) => {
-    if (part.technique.original) return JSON.parse(readFileSync(join(root, "public", "techniques", `${part.technique.original}.json`), "utf8"));
-    if (!twinsById.has(part.technique.id)) throw new Error(`Lab part "${part.instanceId}" composes "${part.technique.id}", which is not a written twin.`);
-    return part.technique;
-  });
-  files.set(`labs-3d/${entry.file}`, json(source));
-  labIndex.push(entry);
+  const document = (await import(path)).default;
+  const { techniques, diagnostics } = await resolveDocumentParts(document, (part, choices) => resolvePart(catalogue, part, choices));
+  if (diagnostics.length) throw new Error(`Experiment "${document.id}" cannot be built. ${diagnostics.map((entry) => entry.message).join(" ")}`);
+  const { source, summary } = composeExperiment(document, (instanceId) => techniques.get(instanceId));
+  files.set(`labs-3d/${summary.file}`, json(source));
+  labIndex.push(summary);
 }
 files.set("labs-3d/index.json", json(labIndex));
 

@@ -1,4 +1,4 @@
-import { emptyContents, item, setup } from "../common.mjs";
+import { emptyContents, experiment, item, setup } from "../common.mjs";
 import { twin as filtration } from "../filtrationPractice.mjs";
 import { twin as measuring } from "../measuringVolumeTwin.mjs";
 import { twin as precipitation } from "../parts/precipitation.mjs";
@@ -30,7 +30,7 @@ const DROP_TEST_ML = 0.05; // one drop at the completeness test
 const BEAKER_RINSE_AND_WASH_ML = 18; // three squirts each into the funnel and onto the solid (filtration)
 const PIPETTE_FILL_ML = 1; // the dropping pipette's fill from the working portion
 
-export default {
+export default experiment({
   id: "intro-filtration-demo",
   title: "Precipitate and Filter Calcium Carbonate",
   description: "Measure a hard-water sample, pour it into a beaker, precipitate its calcium as calcium carbonate, and collect the solid by gravity filtration.",
@@ -147,4 +147,4 @@ export default {
     { fields: ["reagentVolumeMl"], plus: PIPETTE_FILL_ML, atMost: "workingPortionMl",
       message: "The working portion must hold the reagent added and 1 mL more for the dropping pipette." },
   ],
-};
+});

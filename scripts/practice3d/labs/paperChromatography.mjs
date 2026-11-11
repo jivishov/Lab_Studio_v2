@@ -1,4 +1,4 @@
-import { labApproval, labRecord, setup } from "../common.mjs";
+import { experiment, labApproval, labRecord, setup } from "../common.mjs";
 import { twins } from "../paperChromatographyPractice.mjs";
 
 /**
@@ -65,7 +65,7 @@ const readings = (technique) => ({
     .filter((output) => output.kind === "measurement").map((output) => [output.referenceId, output.referenceId]))),
 });
 
-export default {
+export default experiment({
   id: "paper-chromatography",
   title: "Paper Chromatography",
   description: "Predict how water and 2-propanol will move a food-dye mixture up paper, run both trials, measure each band's Rf, and explain the separation from intermolecular attractions.",
@@ -222,4 +222,4 @@ export default {
       message: "Each band's centre must lie below the solvent front, at least 1 mm under it.",
     })),
   ],
-};
+});

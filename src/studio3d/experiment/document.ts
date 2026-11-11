@@ -1,0 +1,216 @@
+import type { ActionParameterValue, ChromatographyBandModel, ContentState, EquipmentInstance, TechniqueInstanceIdBindings } from "../../domain/types";
+import type { ActionInputMode } from "../../runtime/actionInputs";
+import type { Lab3DRule, Lab3DSetupField } from "../labs3dSetup";
+
+/**
+ * An experiment as one document (stage S07 of the composable 3D plan, 2026-11-10): the bench, the parts, which bench
+ * item does which job in each part, the values, the lab steps between the parts, and the fields a teacher can change
+ * before class. It is what the 3D lab modules (`scripts/practice3d/labs/*.mjs`) held, as plain data, in their own
+ * field names wherever they had one. `compose.ts` checks it and turns it into the compiler's input; the shipped
+ * experiments are documents under `scripts/practice3d/experiments/`, copied to `public/labs-3d/documents/`.
+ *
+ * Nothing the build works out is written here: a band's expected Rf, the setup fields' targets and the parts'
+ * equipment bindings are made by compose. `layout` is the one field the build never reads.
+ */
+
+export const EXPERIMENT_FORMAT = "lab-studio-experiment";
+
+/** A value the setup page sets: the field's value, plus `offset` for a number field. */
+export interface SetupValue {
+  setup: string;
+  offset?: number;
+}
+
+/** A part's value for one of its configuration slots. S08 adds a reference to an earlier part's result. */
+export type DocumentValue = string | number | boolean | SetupValue;
+
+/** A starting item on the bench, as the compiler takes it, except that its starting volume may be a setup value. */
+export interface DocumentBenchItem extends Omit<EquipmentInstance, "contents"> {
+  contents: Omit<ContentState, "volumeMl"> & { volumeMl?: number | SetupValue };
+}
+
+export interface DocumentPart {
+  /** The part's id in this experiment; its compiled steps are named `<instanceId>--<step>`. */
+  instanceId: string;
+  /** A short title for the step card and the intro; the technique's own title when left out. */
+  title?: string;
+  /** A part or preset the parts library knows (`public/techniques-3d/catalogue.json`). */
+  part: string;
+  /** The part's own item id -> the bench item that does its job. Every bench item is used by some part. */
+  items: Record<string, string>;
+  /** A value for each of the part's configuration slots, and nothing else. */
+  values: Record<string, DocumentValue>;
+  /** The teacher's wording, by the part's wording inputs. */
+  words?: Record<string, string>;
+  /** The teacher's materials, by the part's material inputs (`MaterialChoice` in `partChoices.ts`). */
+  materials?: Record<string, unknown>;
+  /** The part's model slot -> one of the experiment's models. */
+  models?: Record<string, string>;
+  /** Ids the part keeps as its technique wrote them, as the compiler defines it. */
+  preserveIds?: TechniqueInstanceIdBindings;
+}
+
+/** A note to read and confirm, or with `input`, a question the student answers in words or by a choice. */
+export interface DocumentRecordStep {
+  kind: "record";
+  id: string;
+  title: string;
+  description: string;
+  /** What the notebook entry says; the description when left out. */
+  note?: string;
+  /** The notebook tag its node waits for; `<id>-recorded` when left out. */
+  tag?: string;
+  input?: { inputMode: ActionInputMode; inputLabel: string; inputOptions?: string[] };
+}
+
+/** A calculation on the parts' evidence, with the template's parameters as the runtime reads them. */
+export interface DocumentCalculationStep {
+  kind: "calculation";
+  id: string;
+  title: string;
+  description: string;
+  parameters: Record<string, ActionParameterValue> & { calculationId: string };
+}
+
+/** A teacher's check: the teacher confirms before the class goes on. */
+export interface DocumentApprovalStep {
+  kind: "approval";
+  id: string;
+  title: string;
+  description: string;
+  /** The one choice the teacher confirms; "Approved by the teacher" when left out. */
+  option?: string;
+  /** `<id>-approved` when left out. */
+  tag?: string;
+}
+
+export type DocumentLabStep = DocumentRecordStep | DocumentCalculationStep | DocumentApprovalStep;
+
+/**
+ * Lab steps that run together: before the first part, or after the part named by `after`. Groups with the same
+ * place run in the order written. Lab steps keep their ids; one that names a part's evidence uses the part's
+ * compiled name (`<instanceId>--<id>`).
+ */
+export interface DocumentStepGroup {
+  id: string;
+  title: string;
+  after?: string;
+  steps: DocumentLabStep[];
+}
+
+/** A field on the setup page; compose works out where its value goes. */
+export type DocumentSetupField = Omit<Lab3DSetupField, "targets">;
+
+/** A capacity limit across setup fields: the fields' sum plus `plus` may not exceed `atMost`. */
+export type DocumentRule = Lab3DRule;
+
+/** A paper chromatography model of the experiment's; compose works each band's expected Rf out from the distances. */
+export interface DocumentChromatographyModel {
+  id: string;
+  solventFrontMm: number | SetupValue;
+  bands: Array<Omit<ChromatographyBandModel, "distanceMm" | "expectedRf"> & { distanceMm: number | SetupValue }>;
+}
+
+export interface ExperimentDocument {
+  format: typeof EXPERIMENT_FORMAT;
+  formatVersion: 1;
+  id: string;
+  title: string;
+  description: string;
+  audience: string;
+  learningGoals: string[];
+  safetyNotes: string[];
+  bench: DocumentBenchItem[];
+  /** In the order they run. */
+  parts: DocumentPart[];
+  steps?: DocumentStepGroup[];
+  setup: DocumentSetupField[];
+  rules: DocumentRule[];
+  chromatographyModels?: DocumentChromatographyModel[];
+  /** What a student writes in the free-text steps, by compiled action id: the automatic player's answers. */
+  modelAnswers?: Record<string, string>;
+  /** Where the Studio draws each part; the build never reads it. */
+  layout?: Record<string, { x: number; y: number }>;
+}
+
+export const isSetupValue = (value: unknown): value is SetupValue =>
+  typeof value === "object" && value !== null && typeof (value as Record<string, unknown>).setup === "string";
+
+const isObj = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+const isText = (value: unknown): value is string => typeof value === "string" && value.length > 0;
+const isTextList = (value: unknown): value is string[] => Array.isArray(value) && value.every((entry) => typeof entry === "string");
+const isTextRecord = (value: unknown): boolean => isObj(value) && Object.values(value).every((entry) => typeof entry === "string");
+
+/** How a list entry is named in a message: by its id when it has one, else by its place. */
+const named = (noun: string, entry: unknown, index: number, key = "id"): string =>
+  isObj(entry) && isText(entry[key]) ? `The ${noun} "${entry[key]}"` : `${noun[0].toUpperCase()}${noun.slice(1)} ${index + 1}`;
+
+/**
+ * What stops a value from being read as an experiment document at all, in plain sentences: the format, the fields
+ * every check after this one relies on, and ids used twice. Empty when the checks against the parts can run.
+ */
+export const documentShapeProblems = (raw: unknown): string[] => {
+  if (!isObj(raw) || raw.format !== EXPERIMENT_FORMAT || raw.formatVersion !== 1) {
+    return [`This is not an experiment document: it needs the format "${EXPERIMENT_FORMAT}", version 1.`];
+  }
+  const problems: string[] = [];
+  for (const key of ["id", "title"] as const) if (!isText(raw[key])) problems.push(`The experiment has no ${key}.`);
+  for (const key of ["description", "audience"] as const) if (typeof raw[key] !== "string") problems.push(`The experiment has no ${key}.`);
+  for (const key of ["learningGoals", "safetyNotes"] as const) if (!isTextList(raw[key])) problems.push(`The experiment's ${key} must be a list of sentences.`);
+  for (const key of ["bench", "parts", "setup", "rules"] as const) if (!Array.isArray(raw[key])) problems.push(`The experiment has no list of ${key}.`);
+  for (const key of ["steps", "chromatographyModels"] as const) if (raw[key] !== undefined && !Array.isArray(raw[key])) problems.push(`The experiment's ${key} must be a list.`);
+  if (raw.modelAnswers !== undefined && !isTextRecord(raw.modelAnswers)) problems.push("The experiment's model answers must each be text.");
+  if (problems.length) return problems;
+
+  const twice = (noun: string, ids: unknown[]) => {
+    const seen = new Set<unknown>();
+    for (const id of ids) {
+      if (seen.has(id) && isText(id)) problems.push(`Two ${noun} have the id "${id}".`);
+      seen.add(id);
+    }
+  };
+  (raw.bench as unknown[]).forEach((entry, index) => {
+    const name = named("bench item", entry, index);
+    if (!isObj(entry) || !isText(entry.id) || !isText(entry.definitionId) || typeof entry.label !== "string") {
+      problems.push(`${name} needs an id, a kind of equipment and a label.`);
+    } else if (!isObj(entry.contents)) {
+      problems.push(`${name} has no contents.`);
+    }
+  });
+  twice("bench items", (raw.bench as unknown[]).map((entry) => (isObj(entry) ? entry.id : undefined)));
+  const parts = raw.parts as unknown[];
+  if (parts.length === 0) problems.push("The experiment has no parts.");
+  parts.forEach((entry, index) => {
+    const name = named("part", entry, index, "instanceId");
+    if (!isObj(entry) || !isText(entry.instanceId) || !isText(entry.part)) return void problems.push(`${name} needs an id and a part from the library.`);
+    if (entry.title !== undefined && !isText(entry.title)) problems.push(`${name}'s title must be text.`);
+    if (!isTextRecord(entry.items)) problems.push(`${name} needs its items, each the id of a bench item.`);
+    if (!isObj(entry.values)) problems.push(`${name} needs its values.`);
+    for (const key of ["words", "models"] as const) if (entry[key] !== undefined && !isTextRecord(entry[key])) problems.push(`${name}'s ${key} must each be text.`);
+    for (const key of ["materials", "preserveIds"] as const) if (entry[key] !== undefined && !isObj(entry[key])) problems.push(`${name}'s ${key} must be a set of named values.`);
+  });
+  twice("parts", parts.map((entry) => (isObj(entry) ? entry.instanceId : undefined)));
+  (raw.setup as unknown[]).forEach((entry, index) => {
+    const name = named("setup field", entry, index);
+    if (!isObj(entry) || !isText(entry.id) || !isText(entry.label) || (entry.kind !== "number" && entry.kind !== "text")) {
+      problems.push(`${name} needs an id, a label, and a kind that is "number" or "text".`);
+    }
+  });
+  twice("setup fields", (raw.setup as unknown[]).map((entry) => (isObj(entry) ? entry.id : undefined)));
+  (raw.rules as unknown[]).forEach((entry, index) => {
+    if (!isObj(entry) || !isTextList(entry.fields) || entry.fields.length === 0 || typeof entry.plus !== "number"
+      || (typeof entry.atMost !== "number" && typeof entry.atMost !== "string") || !isText(entry.message)) {
+      problems.push(`Rule ${index + 1} needs its fields, an amount added, a limit and a message.`);
+    }
+  });
+  (raw.steps as unknown[] | undefined)?.forEach((entry, index) => {
+    if (!isObj(entry) || !isText(entry.id) || !Array.isArray(entry.steps)) problems.push(`${named("group of lab steps", entry, index)} needs an id and a list of steps.`);
+  });
+  (raw.chromatographyModels as unknown[] | undefined)?.forEach((entry, index) => {
+    if (!isObj(entry) || !isText(entry.id) || !Array.isArray(entry.bands) || !entry.bands.every((band) => isObj(band) && isText(band.id))) {
+      problems.push(`${named("chromatography model", entry, index)} needs an id and a list of bands, each with an id.`);
+    }
+  });
+  twice("chromatography models", ((raw.chromatographyModels as unknown[] | undefined) ?? []).map((entry) => (isObj(entry) ? entry.id : undefined)));
+  return problems;
+};
