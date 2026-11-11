@@ -74,16 +74,19 @@ export const ExperimentPreview = ({ experiment, from, onFromStart, expanded, onE
   const startState = start && "state" in start ? start.state : undefined;
   return (
     <PreviewPlayer definition={lab} authoredDefinition={good.built.authored} parts={good.built.parts} startState={startState} expanded={expanded} onExpand={onExpand}>
-      {good.revision !== revision && !checking ? (
-        <div className="s3d-preview__notice s3d-preview__notice--stale" role="status"><Icon name="warn" />Showing the last build: the experiment as it is now does not build. See Checks.</div>
-      ) : null}
-      {start && "state" in start ? (
-        <div className="s3d-preview__notice" role="status"><Icon name="play" />Playing from “{partTitle}”. The automatic player did the steps before it.
-          <button type="button" className="s3d-link" onClick={onFromStart}>Play from the start</button></div>
-      ) : start ? (
-        <div className="s3d-preview__notice s3d-preview__notice--stale" role="status"><Icon name="warn" />The preview cannot start at “{partTitle}”, so it plays from the start. {start.error}
-          <button type="button" className="s3d-link" onClick={onFromStart}>Dismiss</button></div>
-      ) : null}
+      {/* The notices stack at the top right, clear of the player's step card at the top left. */}
+      <div className="s3d-xpreview-notices">
+        {good.revision !== revision && !checking ? (
+          <div className="s3d-preview__notice s3d-preview__notice--stale" role="status"><Icon name="warn" />Showing the last build: the experiment as it is now does not build. See Checks.</div>
+        ) : null}
+        {start && "state" in start ? (
+          <div className="s3d-preview__notice" role="status"><Icon name="play" />Playing from “{partTitle}”. The automatic player did the steps before it.
+            <button type="button" className="s3d-link" onClick={onFromStart}>Play from the start</button></div>
+        ) : start ? (
+          <div className="s3d-preview__notice s3d-preview__notice--stale" role="status"><Icon name="warn" />The preview cannot start at “{partTitle}”, so it plays from the start. {start.error}
+            <button type="button" className="s3d-link" onClick={onFromStart}>Dismiss</button></div>
+        ) : null}
+      </div>
     </PreviewPlayer>
   );
 };

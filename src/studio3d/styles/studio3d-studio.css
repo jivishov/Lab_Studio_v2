@@ -13,7 +13,9 @@
 .s3d-studio button { font: inherit; }
 
 /* ------------------------------------------------------------------ top bar and heading */
-.s3d-studio-top { display: flex; align-items: center; gap: 14px; padding: 0 20px; border-bottom: 1px solid var(--line); background: var(--panel); position: relative; z-index: var(--z-bar); }
+.s3d-studio-top { display: flex; align-items: center; gap: 14px; padding: 0 20px; border-bottom: 1px solid var(--line); background: var(--panel); position: relative; z-index: var(--z-bar); min-width: 0; }
+/* A long verdict is cut short with an ellipsis; the brand and context keep one line (min-width above stops the page's one column growing to the verdict's full length). */
+.s3d-studio-top > .s3d-brand, .s3d-studio-top > .s3d-context, .s3d-studio-top > .s3d-divider { flex: none; white-space: nowrap; }
 .s3d-studio-top__library { display: none; }
 .s3d-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -0.3px; }
 .s3d-brand .s3d-mark { width: 30px; height: 30px; }
@@ -356,9 +358,16 @@
 /* One card per part (a stacked card, as a technique) or per group of lab steps (dashed), with the check's word. */
 .s3d-flowview .react-flow__node-run { padding: 0; border: 0; background: transparent; box-shadow: none; }
 .s3d-xnode--steps { border-style: dashed; }
-/* A part's description in the library: two lines, the rest on hover. */
+/* The card's one column stays the card's width: a long part name ellipsises in the eyebrow and the title wraps to two lines. */
+.s3d-xnode { grid-template-columns: minmax(0, 1fr); }
+/* The experiment preview's notices: top right, one under the other, on a solid ground over the scene and above the panels. */
+.s3d-xpreview-notices { position: absolute; z-index: var(--z-panel); top: 58px; right: 16px; display: grid; gap: 8px; justify-items: end; max-width: min(440px, calc(100% - 420px)); pointer-events: none; }
+.s3d-xpreview-notices .s3d-preview__notice { position: static; transform: none; display: block; line-height: 1.5; background: var(--panel-solid); pointer-events: auto; }
+.s3d-xpreview-notices .s3d-preview__notice > svg { vertical-align: -2px; margin-right: 6px; }
+.s3d-xpreview-notices .s3d-preview__notice .s3d-link { margin-left: 6px; }
 .s3d-xcheck { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--ink-2); }
 .s3d-xcheck:has(input:disabled) { color: var(--muted); }
+/* A part's description in the library: two lines, the rest on hover. */
 .s3d-lib-card__desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .s3d-xnode__reason { margin: 0; font-size: 12px; line-height: 1.4; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
