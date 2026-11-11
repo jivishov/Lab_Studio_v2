@@ -208,7 +208,7 @@ export interface ResultReader {
   /** `The part "Calculate the hardness"`, `The lab step "Count the readings"`. */
   name: string;
   place: { part: string } | { after: string | undefined };
-  /** What it reads, as a teacher reads it: the need's label; the output's name when none is known. */
+  /** What it reads, as a teacher reads it: the need's label; the result's name when none is known. */
   label?: string;
   kind?: PartRecordKind;
   /** The need's unit; undefined to check the kind alone. */
@@ -245,7 +245,7 @@ const partTitle = (document: Pick<ExperimentDocument, "parts">, partId: string):
  */
 export const resolveReference = (context: ConnectionContext, reference: ResultReference, reader: ResultReader): { name: string } | { problem: string } => {
   const { part: partId, output } = reference.from;
-  const what = reader.label ?? `"${output}"`;
+  const what = `"${reader.label ?? output}"`;
   if (!context.document.parts.some((entry) => entry.instanceId === partId)) {
     return { problem: `${reader.name} reads ${what} from "${partId}", which is not a part of this experiment.` };
   }
@@ -260,7 +260,7 @@ export const resolveReference = (context: ConnectionContext, reference: ResultRe
   if (!known || (context.declared && !result)) return { problem: `${reader.name} reads ${what} from ${producerName}, which records no result "${output}".` };
   if (result && reader.kind && !fits({ kind: reader.kind, unit: reader.unit }, result)) {
     const wanted = recordText({ kind: reader.kind, ...(reader.unit ? { unit: reader.unit } : {}) });
-    return { problem: `${reader.name} reads ${what}, ${wanted}, but ${result.label} from ${producerName} is ${recordText(result)}.` };
+    return { problem: `${reader.name} reads ${what} (${wanted}), but ${producerName} gives "${result.label}" (${recordText(result)}).` };
   }
   try {
     return { name: compiledReferenceName(producer, output) };

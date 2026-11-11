@@ -1,6 +1,8 @@
 import type { LabCompositionSourceDefinition, TechniqueDefinition } from "../../domain/types";
 import { buildExperiment, type BuildResult } from "../experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue, type CataloguePart, type PublicReader } from "../experiment/catalogue";
+import { needLandingProblems } from "../experiment/connections";
+import type { PartNeed } from "../experiment/partSheet";
 import { asComposable, capacityProblems } from "../experiment/specialise";
 import type { Lab3DSummary } from "../labs3dSetup";
 import { checkExperiment, formatVerdict, type ExperimentVerdict, type Finding } from "./checkExperiment";
@@ -114,6 +116,11 @@ interface KindChoice { itemId: string; kind: string }
  * reads that part's results, so `judgeExperiments` judges it where it is composed. A part that is not generic yet
  * offers no choices; each preset of it that experiments compose is judged from that file's own defaults, as in S03.
  */
+/** Each result a part reads that the compiler would rename, so that no connection can reach it (S08): a fault in the part. */
+const unreadableNeeds = (technique: TechniqueDefinition, needs: readonly PartNeed[]): Finding[] =>
+  needs.flatMap((need) => needLandingProblems(technique, need.slot, need.standIn)
+    .map((message): Finding => ({ severity: "error", kind: "unreadable-need", message })));
+
 export const judgeParts = async (read: PublicReader, answers: AnswersByExperiment = {}): Promise<JudgedSubject[]> => {
   const content = await shipped(read);
   const judged: JudgedSubject[] = [];
@@ -121,10 +128,9 @@ export const judgeParts = async (read: PublicReader, answers: AnswersByExperimen
     if (!part.generic) {
       for (const preset of part.presets.filter((entry) => entry.composable)) {
         const technique = await resolvePart(content.catalogue, preset.id, {});
-        judged.push({
-          name: `${technique.title} (${preset.id})`,
-          verdict: await checkPart(technique, { answers: partAnswers(content, [preset.id], answers) }),
-        });
+        const verdict = await checkPart(technique, { answers: partAnswers(content, [preset.id], answers) });
+        verdict.findings.push(...unreadableNeeds(technique, part.needs.filter((need) => preset.needs.includes(need.slot))));
+        judged.push({ name: `${technique.title} (${preset.id})`, verdict });
       }
       continue;
     }
@@ -150,6 +156,7 @@ const judgeGenericPart = async (content: Shipped, part: CataloguePart, answers: 
     for (const problem of capacityProblems(technique, part, values)) {
       verdict.findings.push({ severity: "error", kind: "overfull", message: problem });
     }
+    verdict.findings.push(...unreadableNeeds(technique, part.needs));
     judged.push({
       name: `${part.title} (${part.techniqueId}${choice ? `, ${choice.itemId} as ${choice.kind}` : ""})`,
       verdict,

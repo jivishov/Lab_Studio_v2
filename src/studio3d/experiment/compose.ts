@@ -268,8 +268,10 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       const need = needs.get(slotId);
       if (!slot) continue;
       if (declared && !need) problem(`${name} connects a result to "${slotId}", which is one of its settings, not a result it reads.`, slotAt);
-      else if (slot.valueType !== "string") problem(`${name} connects a result to "${slotId}", which holds a ${slot.valueType}, not a result's name.`, slotAt);
-      reading.add(slotId);
+      else {
+        if (slot.valueType !== "string") problem(`${name} connects a result to "${slotId}", which holds a ${slot.valueType}, not a result's name.`, slotAt);
+        reading.add(slotId);
+      }
       configuration[slotId] = connected(value, { name, place, ...(need ? { label: need.label, kind: need.kind, unit: need.unit } : {}) }, slotAt);
     }
     for (const slotId of reading) {
@@ -280,9 +282,9 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       const typed = configuration[need.slot];
       const slotAt = { ...at, slotId: need.slot };
       if (typeof typed !== "string" || !typed) {
-        problem(`${name} reads ${need.label} (${recordText(need)}), and no result is connected to it. Connect it to a result of a part before it.`, slotAt);
+        problem(`${name} reads "${need.label}" (${recordText(need)}), and no result is connected to it. Connect it to a result of a part before it.`, slotAt);
       } else {
-        warning(`${name} names a result by hand: it reads ${need.label} as "${typed}". ${namesRecordedBefore(context, place).has(typed)
+        warning(`${name} names a result by hand: it reads "${need.label}" as "${typed}". ${namesRecordedBefore(context, place).has(typed)
           ? "Connect it to that part's result instead."
           : "No part before it records a result by that name, so the experiment may not be finishable. Connect it to a part's result instead."}`, slotAt);
       }

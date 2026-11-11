@@ -27,6 +27,7 @@ export const FINDING_KINDS = [
   "no-defaults", // a part that cannot build from its own bench and values
   "lost-result", // a copy of a part finished without its own result
   "overfull", // a choice of vessel that the part's own amounts do not fit (S05)
+  "unreadable-need", // a result a part reads lands where the compiler renames it, so no connection can reach it (S08)
 ] as const;
 
 export type FindingKind = (typeof FINDING_KINDS)[number];
