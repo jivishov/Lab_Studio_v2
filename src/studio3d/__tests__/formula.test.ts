@@ -180,6 +180,14 @@ describe("the formula template against hardnessMgLAsCaCO3", () => {
     }
   });
 
+  it.each(SETUPS)("is answered by the automatic player, unaided, with $hardness ($setup)", ({ setup, hardness }) => {
+    const formula = applyTechniqueConfiguration(asFormula(raw), { ...base, ...setup });
+    const played = autoPlay(formula);
+    expect(played.stop).toBeUndefined();
+    expect(played.state.completedNodes).toHaveLength(formula.process.nodes.length);
+    expect(played.state.calculations.find((entry) => entry.id === "hardness-mg-l")).toMatchObject({ value: hardness, expected: hardness, passed: true });
+  });
+
   it("refuses the step, in the input's own words, until its inputs are recorded", () => {
     const formula = applyTechniqueConfiguration(asFormula(raw), base);
     const before = stopped(formula);
