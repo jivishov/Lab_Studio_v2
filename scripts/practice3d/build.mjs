@@ -15,9 +15,10 @@
  *   (never in the practice list, so the switcher never offers one), and the twins with no practice version
  *   (`TWINS`);
  * - the 3D experiments, `public/labs-3d/<labId>.json` (composition sources) and `public/labs-3d/index.json`
- *   (their parts and setup fields), composed from the experiment documents (`labs/*.mjs`) by
- *   `src/studio3d/experiment/compose.ts`, each part resolved through the parts library this build has just
- *   written (stage S07). The 2D labs and techniques are not read.
+ *   (their parts and setup fields), composed from the experiment documents (`experiments/<labId>.json`, stage S07)
+ *   by `src/studio3d/experiment/compose.ts`, each part resolved through the parts library this build has just
+ *   written, and each document as it ships, `public/labs-3d/documents/<labId>.json`. The 2D labs and techniques
+ *   are not read.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -47,8 +48,12 @@ const PRACTICE = [
 /** Twins with no practice version of their own, composed by the 3D labs only (you, 2026-10-10). */
 const TWINS = [{ module: "./parts/measuringVolume.mjs", basedOn: "measuring-volume" }];
 
-/** The 3D labs, in the order the switcher's Experiments group shows them. */
-const LABS = ["./labs/introFiltrationDemo.mjs", "./labs/hardWaterDemo.mjs", "./labs/paperChromatography.mjs"];
+/** The 3D labs, in the order the switcher's Experiments group shows them: a document, or a lab module not yet one. */
+const LABS = ["./experiments/intro-filtration-demo.json", "./labs/hardWaterDemo.mjs", "./labs/paperChromatography.mjs"];
+const here = dirname(fileURLToPath(import.meta.url));
+const readDocument = async (path) => (path.endsWith(".json")
+  ? { document: JSON.parse(readFileSync(join(here, path), "utf8")), shipped: true }
+  : { document: (await import(path)).default, shipped: false });
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const check = process.argv.includes("--check");
@@ -93,11 +98,12 @@ const catalogue = await loadCatalogue(async (folder, file) => {
 });
 const labIndex = [];
 for (const path of LABS) {
-  const document = (await import(path)).default;
+  const { document, shipped } = await readDocument(path);
   const { techniques, diagnostics } = await resolveDocumentParts(document, (part, choices) => resolvePart(catalogue, part, choices));
   if (diagnostics.length) throw new Error(`Experiment "${document.id}" cannot be built. ${diagnostics.map((entry) => entry.message).join(" ")}`);
   const { source, summary } = composeExperiment(document, (instanceId) => techniques.get(instanceId));
   files.set(`labs-3d/${summary.file}`, json(source));
+  if (shipped) files.set(`labs-3d/documents/${document.id}.json`, json(document));
   labIndex.push(summary);
 }
 files.set("labs-3d/index.json", json(labIndex));

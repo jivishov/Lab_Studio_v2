@@ -121,9 +121,9 @@ const built = partFrom(template, {
     { id: "rinseWater", label: "the rinse water", type: "contents", accepts: ["liquid"], defaultValue: rinseWater, items: ["wash-bottle-1"] },
   ],
   capacity: [{ itemId: BEAKER, slots: ["transferVolumeMl"] }],
-  // The observation the experiments' setup page offers first (labs/introFiltrationDemo.mjs).
+  // The observation the experiments' setup page offers first (experiments/intro-filtration-demo.json).
   values: { transferObservation: "The sample is clear and colourless, and none was spilled." },
-  // Labels and limits follow the experiments' setup fields that fill the slot (labs/introFiltrationDemo.mjs); a
+  // Labels and limits follow the experiments' setup fields that fill the slot (experiments/intro-filtration-demo.json); a
   // slot no experiment fills has no limits yet.
   settings: [
     { slot: "transferVolumeMl", label: "The sample in the cylinder", unit: "mL",

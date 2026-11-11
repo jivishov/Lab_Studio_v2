@@ -181,10 +181,10 @@ const built = partFrom(template, {
     },
   ],
   capacity: [{ itemId: CYLINDER, slots: ["targetVolumeMl"] }],
-  // The values the experiments' setup page offers first (labs/introFiltrationDemo.mjs): a 20 mL line, poured to 1 mL
+  // The values the experiments' setup page offers first (experiments/intro-filtration-demo.json): a 20 mL line, poured to 1 mL
   // under it.
   values: { targetVolumeMl: 20, pourVolumeMl: 19 },
-  // Labels and limits follow the experiments' setup field that fills the slots (labs/introFiltrationDemo.mjs).
+  // Labels and limits follow the experiments' setup field that fills the slots (experiments/intro-filtration-demo.json).
   settings: [
     { slot: "targetVolumeMl", label: "The line the sample is measured to", unit: "mL", min: 5, max: 25,
       help: "The line the student fills the cylinder to: poured to just below it, then drop by drop." },

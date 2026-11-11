@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import { compileLabComposition } from "../../data/compileLabComposition";
 import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../../domain/types";
@@ -21,11 +20,8 @@ import { inRunOrder, labPartLabels } from "../labs3d";
 const readPublic = async (folder: string, file: string): Promise<unknown> =>
   JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
-const introDocument = async (): Promise<ExperimentDocument> =>
-  (await import(/* @vite-ignore */ pathToFileURL(join(process.cwd(), "scripts", "practice3d", "labs", "introFiltrationDemo.mjs")).href)).default;
-
 const fixture = async () => {
-  const base = await introDocument();
+  const base = await readPublic("labs-3d/documents", "intro-filtration-demo.json") as ExperimentDocument;
   const parts = base.parts.slice(0, 2);
   const used = new Set(parts.flatMap((part) => Object.values(part.items)));
   const document: ExperimentDocument = {

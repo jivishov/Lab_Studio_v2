@@ -339,9 +339,9 @@ const built = partFrom(template, {
   // The washed solid is not offered: in an experiment the paper holds what the filtration collected.
   materials: [],
   capacity: [],
-  // The values the experiments' setup page offers first (labs/introFiltrationDemo.mjs).
+  // The values the experiments' setup page offers first (experiments/intro-filtration-demo.json).
   values: { precipitateMassG: 0.0075, paperMassG: 0.553 },
-  // Labels and limits follow the experiments' setup fields that fill the slot (labs/introFiltrationDemo.mjs and
+  // Labels and limits follow the experiments' setup fields that fill the slot (experiments/intro-filtration-demo.json and
   // labs/hardWaterDemo.mjs); a slot no experiment fills has no limits yet.
   settings: [
     { slot: "precipitateMassG", label: "Precipitate mass (the model's value)", unit: "g",

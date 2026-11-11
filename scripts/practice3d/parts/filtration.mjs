@@ -265,9 +265,9 @@ const built = partFrom(template, {
     { id: "rinseWater", label: "the rinse water", type: "contents", accepts: ["liquid"], defaultValue: rinseWater, items: [BOTTLE] },
   ],
   capacity: [],
-  // The values the experiments' setup page offers first (labs/introFiltrationDemo.mjs).
+  // The values the experiments' setup page offers first (experiments/intro-filtration-demo.json).
   values: { precipitateMassG: 0.0075, paperMassG: 0.553 },
-  // Labels and limits follow the experiments' setup fields that fill the slot (labs/introFiltrationDemo.mjs); a
+  // Labels and limits follow the experiments' setup fields that fill the slot (experiments/intro-filtration-demo.json); a
   // slot no experiment fills has no limits yet.
   settings: [
     { slot: "mixtureVolumeMl", label: "The settled mixture in the beaker", unit: "mL",

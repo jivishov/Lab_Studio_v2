@@ -1,7 +1,7 @@
 import { experiment, item, setup } from "../common.mjs";
 import { twin as drying } from "../dryingPractice.mjs";
 import { twin as hardness } from "../hardWaterCalculationPractice.mjs";
-import intro from "./introFiltrationDemo.mjs";
+import intro from "../experiments/intro-filtration-demo.json";
 
 /**
  * Determine Water Hardness in 3D (Pack 3a, decided 2026-10-10; `proposals/PACK3_ATOMIZATION.md`, "Calculate Hardness"

@@ -244,14 +244,14 @@ const built = partFrom(template, {
     },
   ],
   capacity: [{ itemId: VESSEL, slots: ["sampleVolumeMl", "reagentVolumeMl"] }],
-  // The values the experiments' setup page offers first (labs/introFiltrationDemo.mjs).
+  // The values the experiments' setup page offers first (experiments/intro-filtration-demo.json).
   values: {
     reagentVolumeMl: 20,
     precipitateMassG: 0.0075,
     precipitateObservation: "A white precipitate forms where the carbonate meets the sample.",
     completenessObservation: "No new cloudiness where the drop meets the clear liquid.",
   },
-  // Labels and limits follow the experiments' setup fields that fill the slot (labs/introFiltrationDemo.mjs), with
+  // Labels and limits follow the experiments' setup fields that fill the slot (experiments/intro-filtration-demo.json), with
   // the reagent unnamed; a slot no experiment fills has no limits yet.
   settings: [
     { slot: "sampleVolumeMl", label: "The sample in the beaker", unit: "mL",
