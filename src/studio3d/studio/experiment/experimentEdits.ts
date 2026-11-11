@@ -1,7 +1,7 @@
 import { sentenceEquipmentLabel } from "../../../domain/equipmentLabels";
 import type { EquipmentInstance, TechniqueConfigurationValue, TechniqueDefinition } from "../../../domain/types";
 import { equipmentById } from "../../../equipment/catalog";
-import { visualStateById } from "../../../equipment/registries";
+import { liquidStyleKeys } from "../../../equipment/liquidRendering/styles";
 import { catalogueTechnique, type CatalogueFile, type CatalogueJob, type CatalogueTechnique } from "../../experiment/catalogue";
 import { connectionProblem, declaredIn, suggestConnections } from "../../experiment/connections";
 import type { ContentsMaterial } from "../../experiment/partChoices";
@@ -465,17 +465,22 @@ export const clearLayout = (document: ExperimentDocument): ExperimentDocument =>
 // ---------------------------------------------------------------------------------------------------------------
 // Equipment: which bench item does each job (stage S10, 2026-11-11).
 
-/** A kind of equipment as a teacher reads it, from the catalogue's name: "a 250 mL beaker", "an Erlenmeyer flask". */
-export const kindText = (definitionId: string): string => {
+/** A kind of equipment by the catalogue's name, as a sentence uses it: "250 mL beaker", "Erlenmeyer flask". */
+export const kindName = (definitionId: string): string => {
   const label = equipmentById.get(definitionId)?.label;
-  const noun = label ? sentenceEquipmentLabel(label) : definitionId;
+  return label ? sentenceEquipmentLabel(label) : definitionId;
+};
+
+/** A kind of equipment as a teacher reads it, with its article: "a 250 mL beaker", "an Erlenmeyer flask". */
+export const kindText = (definitionId: string): string => {
+  const noun = kindName(definitionId);
   return `${/^[aeiou8]/i.test(noun) ? "an" : "a"} ${noun}`;
 };
 
 /** "a, b or c". */
 export const orList = (items: string[]): string => (items.length > 1 ? `${items.slice(0, -1).join(", ")} or ${items.at(-1)}` : items[0] ?? "");
 
-const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+export const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** A job of a part as the parts library declares it: the part's own item, what it is for, and the kinds that can do it. */
 export type JobOf = Pick<CatalogueJob, "itemId" | "label" | "allowedKinds" | "excludes">;
@@ -580,8 +585,8 @@ export const confirmConnection = (document: ExperimentDocument, instanceId: stri
 // ---------------------------------------------------------------------------------------------------------------
 // Materials and wording (S10).
 
-/** The looks a liquid can have: those the liquid colour resolver (`resolveLiquidStyle`) can draw, by id. */
-export const liquidLooks = (): string[] => [...visualStateById.values()].filter((entry) => entry.disposition === "liquid-style").map((entry) => entry.id);
+/** The looks a liquid can have: those the liquid colour resolver (`resolveLiquidStyle`) draws, by id. */
+export const liquidLooks = (): string[] => [...liquidStyleKeys()];
 
 const sameMaterial = (a: ContentsMaterial, b: ContentsMaterial) =>
   a.label === b.label && a.kind === b.kind && a.visualState === b.visualState && JSON.stringify(a.solutes ?? []) === JSON.stringify(b.solutes ?? []);
@@ -599,7 +604,7 @@ export const setContentsMaterial = (document: ExperimentDocument, instanceId: st
   if (!label) refuse(`${capital(input.label)} needs a name.`);
   const merged: ContentsMaterial = { ...input.defaultValue, ...value, label };
   if (merged.kind && !input.accepts.includes(merged.kind)) refuse(`${capital(input.label)} can be ${orList(input.accepts.map((kind) => `a ${kind}`))}, not a ${merged.kind}.`);
-  if (merged.visualState && visualStateById.get(merged.visualState)?.disposition !== "liquid-style") {
+  if (merged.visualState && !liquidStyleKeys().includes(merged.visualState)) {
     refuse(`The Studio cannot draw a liquid that looks "${merged.visualState}"; choose one of the looks it offers.`);
   }
   const { [input.id]: _old, ...others } = (part.materials ?? {}) as Record<string, unknown>;

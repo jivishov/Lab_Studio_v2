@@ -44,6 +44,7 @@ import {
 } from "../studio/experiment/experimentEdits";
 import { experimentFileName, experimentFileText, readExperimentFile } from "../studio/experiment/experimentFiles";
 import { checkItems, runCards, runVerdict } from "../studio/experiment/experimentFlowModel";
+import { chooseForJob, jobRows, jobsWithChoice } from "../studio/experiment/partEquipment";
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
 import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText } from "../studio/experiment/partValues";
 import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
@@ -644,6 +645,37 @@ describe("Experiment mode's equipment choices and result connections", () => {
     const stray = addBenchItem(oneBottle, { ...document.bench.find((item) => item.id === "wash-bottle-2")!, id: "wash-bottle-9" });
     expect(unusedBenchItems(stray).map((item) => item.id)).toEqual(["wash-bottle-9"]);
     expect(unusedBenchItems(removeBenchItem(stray, "wash-bottle-9"))).toEqual([]);
+  });
+
+  it("lists each job with the bench item doing it, and a choice only where the parts library allows another kind", async () => {
+    const { document, catalogue } = await chain(INTRO);
+    const entry = catalogueTechnique(catalogue, "hard-water-precipitation-3d")!;
+    const rows = jobRows(document, "hard-water-precipitation", entry, (id) => id);
+    expect(rows.map((row) => [row.job.itemId, row.benchId, row.sharedWith])).toEqual([
+      ["beaker-250ml-1", "beaker-250ml-1", ["transfer", "filtration"]], ["reagent-beaker-1", "reagent-beaker-1", []],
+      ["stirring-rod-1", "stirring-rod-1", []], ["beral-pipette-1", "beral-pipette-2", []], ["wash-bottle-1", "wash-bottle-2", []],
+    ]);
+    // One kind only: no list, so no pretended choice.
+    expect(rows[0]).not.toHaveProperty("choices");
+    // Bench items of a kind the job allows (not the beaker doing another job here), then a new item of the other kind.
+    expect(rows[1].choices).toEqual([
+      { value: "item:sample-portion-1", label: "Sample for the dropper · 150 mL beaker · in measuring-volume" },
+      { value: "item:reagent-beaker-1", label: "Sodium carbonate solution · 150 mL beaker" },
+      { value: "new:beaker-250ml", label: "Add a new 250 mL beaker" },
+    ]);
+    expect(rows[4].choices!.map((choice) => choice.value)).toEqual(["item:wash-bottle-1", "item:wash-bottle-2", "item:wash-bottle-3", "new:distilled-water-bottle"]);
+    // A shared item can be swapped for a new one of its own kind, which stops the sharing.
+    const transfer = jobRows(document, "transfer", catalogueTechnique(catalogue, "transfer-3d")!, (id) => id);
+    expect(transfer[1].choices!.filter((choice) => choice.value.startsWith("new:")).map((choice) => choice.value))
+      .toEqual(["new:beaker-150ml", "new:beaker-250ml", "new:erlenmeyer-flask-250ml"]);
+
+    expect(chooseForJob(document, "hard-water-precipitation", rows[4].job, "item:wash-bottle-1"))
+      .toEqual(assignJob(document, "hard-water-precipitation", rows[4].job, "wash-bottle-1"));
+    const bigger = chooseForJob(document, "hard-water-precipitation", rows[1].job, "new:beaker-250ml");
+    expect(bigger.parts[2].items["reagent-beaker-1"]).toBe("beaker-250ml-2");
+    expect(bigger.bench.map((item) => item.id)).not.toContain("reagent-beaker-1");
+    // The figure the evidence note gives Emil: how many of the library's jobs offer a real choice of kind.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 11, all: 34 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

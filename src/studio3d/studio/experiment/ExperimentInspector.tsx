@@ -10,6 +10,7 @@ import {
   exposeValue, movePart, removePart, removeStepGroup, renamePart, setExperimentInfo, setSetupField, unexposeValue, type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
+import { EquipmentSection } from "./PartSections";
 import { checkItems, plural, runCards, runVerdict, type CheckItem, type RunCard } from "./experimentFlowModel";
 import { changeValue, connectionText, fieldUses, limitsText, parseValue, partValueRows, rowText, type PartValueRow } from "./partValues";
 import type { ExperimentController } from "./useExperimentDraft";
@@ -122,7 +123,6 @@ const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
   const technique = check?.techniques.get(part.instanceId);
   const rows = entry && technique ? partValueRows(document, part.instanceId, entry, technique) : undefined;
   const titleOf = (instanceId: string) => cards.find((candidate) => candidate.id === instanceId)?.title ?? instanceId;
-  const jobs = entry?.part.jobs ?? [];
   const settings = rows?.filter((row) => row.role === "setting") ?? [];
   const records = rows?.filter((row) => row.role !== "setting") ?? [];
   const remove = () => {
@@ -163,22 +163,8 @@ const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
               </div>
             )}
       </Section>
-      <Section title="Equipment">
-        <ul className="s3d-eq-list">
-          {Object.entries(part.items).map(([itemId, benchId]) => {
-            const item = document.bench.find((candidate) => candidate.id === benchId);
-            const job = jobs.find((candidate) => candidate.itemId === itemId);
-            const sharedWith = document.parts.filter((other) => other !== part && Object.values(other.items).includes(benchId)).map((other) => titleOf(other.instanceId));
-            return (
-              <li key={itemId}>
-                {item ? <Thumbnail definitionId={item.definitionId} size={28} /> : <Icon name="warn" />}
-                <span>{item?.label ?? benchId}<br /><span className="s3d-small">{job?.label ?? itemId}{sharedWith.length ? ` · Also used by ${sharedWith.join(", ")}` : ""}</span></span>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="s3d-small">Read-only for now: each job keeps the equipment the part came with.</p>
-      </Section>
+      {entry ? <EquipmentSection experiment={experiment} part={part} entry={entry} titleOf={titleOf} />
+        : <Section title="Equipment"><p className="s3d-small">Reading the parts library…</p></Section>}
       <div className="s3d-row s3d-ins-actions">
         {onPreview ? <button type="button" className="s3d-button" disabled={!experiment.good} onClick={() => onPreview(part.instanceId)}><Icon name="play" />Preview from here</button> : null}
         <button type="button" className="s3d-button s3d-button--danger-quiet" onClick={remove}>Remove part</button>
