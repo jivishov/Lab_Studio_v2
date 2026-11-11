@@ -7,10 +7,10 @@ import { CommitField, InspectorShell, Section, type InspectorTab } from "../Insp
 import { Thumbnail } from "../LibraryPanel";
 import { SlotControl, SlotField } from "../SetupSlotsForm";
 import {
-  exposeValue, movePart, removePart, removeStepGroup, renamePart, setExperimentInfo, setSetupField, unexposeValue, type SetupFieldText,
+  exposeValue, movePart, removePart, removeStepGroup, renamePart, setExperimentInfo, setSetupField, unexposeValue, workOutFrom, type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
-import { EquipmentSection } from "./PartSections";
+import { EquipmentSection, MaterialsSection, WordingSection } from "./PartSections";
 import { checkItems, plural, runCards, runVerdict, type CheckItem, type RunCard } from "./experimentFlowModel";
 import { sharedItems } from "./partEquipment";
 import { changeValue, connectionText, fieldUses, limitsText, parseValue, partValueRows, rowText, type PartValueRow } from "./partValues";
@@ -74,6 +74,38 @@ const ReadOnlyValue = ({ id, value, text, unit }: { id: string; value: PartValue
   </output>
 );
 
+/**
+ * A number value worked out from a number field on the "Before you start" page plus an amount (S09's question 2,
+ * built in S10): the intro pours 1 mL under the sample's line, so its pour is the line minus 1 mL and follows it.
+ */
+const WorkOutFrom = ({ experiment, part, row }: { experiment: ExperimentController; part: DocumentPart; row: PartValueRow }) => {
+  const fields = experiment.document.setup.filter((field) => field.kind === "number");
+  const [fieldId, setFieldId] = useState(row.field?.id ?? fields[0]?.id ?? "");
+  const [amount, setAmount] = useState(String(row.offset ?? 0));
+  if (!fields.length) return null;
+  const chosen = fields.find((field) => field.id === fieldId) ?? fields[0];
+  const id = `xwork-${part.instanceId}-${row.slot}`;
+  const apply = () => {
+    const offset = amount.trim() ? Number(amount) : 0;
+    const how = offset ? ` ${offset < 0 ? "minus" : "plus"} ${Math.abs(offset)}` : "";
+    experiment.edit(`Work ${rowText(row).label} out from ${chosen.label}${how}`, (current) => workOutFrom(current, part.instanceId, row.slot, chosen.id, offset));
+  };
+  return (
+    <details className="s3d-workout">
+      <summary>Work it out from a “Before you start” value</summary>
+      <div className="s3d-workout__row">
+        <select id={`${id}-field`} aria-label="The value it follows" value={chosen.id} onChange={(event) => setFieldId(event.target.value)}>
+          {fields.map((field) => <option key={field.id} value={field.id}>{field.label}</option>)}
+        </select>
+        <span>plus</span>
+        <input id={`${id}-amount`} type="number" step="any" aria-label="Amount to add; a minus amount takes away" value={amount} onChange={(event) => setAmount(event.target.value)} />
+        <button type="button" className="s3d-button" onClick={apply}>Apply</button>
+      </div>
+      <p className="s3d-small">A minus amount takes away: the intro's pour is the sample's line minus 1 mL.</p>
+    </details>
+  );
+};
+
 const ValueRowView = ({ experiment, part, partTitle, row }: { experiment: ExperimentController; part: DocumentPart; partTitle: string; row: PartValueRow }) => {
   const { edit } = experiment;
   const text = rowText(row);
@@ -109,6 +141,7 @@ const ValueRowView = ({ experiment, part, partTitle, row }: { experiment: Experi
         <input type="checkbox" checked={Boolean(row.field)} disabled={!row.field && Boolean(cannotShow)} onChange={(event) => show(event.target.checked)} />
         <span>The teacher can change this before class</span>
       </label>
+      {row.role === "setting" && row.valueType === "number" ? <WorkOutFrom experiment={experiment} part={part} row={row} /> : null}
     </SlotField>
   );
 };
@@ -165,8 +198,13 @@ const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
               </div>
             )}
       </Section>
-      {entry ? <EquipmentSection experiment={experiment} part={part} entry={entry} titleOf={titleOf} />
-        : <Section title="Equipment"><p className="s3d-small">Reading the parts library…</p></Section>}
+      {entry ? (
+        <>
+          <EquipmentSection experiment={experiment} part={part} entry={entry} titleOf={titleOf} />
+          <MaterialsSection experiment={experiment} part={part} entry={entry} titleOf={titleOf} />
+          <WordingSection experiment={experiment} part={part} entry={entry} />
+        </>
+      ) : <Section title="Equipment"><p className="s3d-small">Reading the parts library…</p></Section>}
       <div className="s3d-row s3d-ins-actions">
         {onPreview ? <button type="button" className="s3d-button" disabled={!experiment.good} onClick={() => onPreview(part.instanceId)}><Icon name="play" />Preview from here</button> : null}
         <button type="button" className="s3d-button s3d-button--danger-quiet" onClick={remove}>Remove part</button>

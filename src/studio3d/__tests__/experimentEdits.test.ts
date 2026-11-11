@@ -45,6 +45,7 @@ import {
 import { experimentFileName, experimentFileText, readExperimentFile } from "../studio/experiment/experimentFiles";
 import { checkItems, runCards, runVerdict } from "../studio/experiment/experimentFlowModel";
 import { capacityWarnings, chooseForJob, jobRows, jobsWithChoice, listText, sharedItems, takenOver } from "../studio/experiment/partEquipment";
+import { amountText, contentsFill, lookName, materialRows, wordRows } from "../studio/experiment/partMaterials";
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
 import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText } from "../studio/experiment/partValues";
 import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
@@ -608,6 +609,41 @@ describe("Experiment mode's equipment choices and result connections", () => {
     expect(capacityWarnings(field, "hard-water-precipitation", entry)).toEqual([sentence]);
     // A slot with no number leaves the declaration unchecked rather than guessed.
     expect(capacityWarnings(precipitation({ sampleVolumeMl: { from: { part: "transfer", output: "transfer-observation" } } }, over), "hard-water-precipitation", entry)).toEqual([]);
+  });
+
+  it("shows what each vessel starts with, how much, its label and look, and the part's wording with its own", async () => {
+    const { document, catalogue } = await chain(INTRO);
+    const entry = catalogueTechnique(catalogue, "hard-water-precipitation-3d")!;
+    const rows = materialRows(document, "hard-water-precipitation", entry);
+    expect(rows.contents.map((row) => row.input.id)).toEqual(["sampleLiquid", "reagentSolution", "rinseWater"]);
+    const [sample, reagent, rinse] = rows.contents;
+    // The sample's beaker comes from the transfer, so it holds what the transfer leaves, not a material of its own.
+    expect(sample.holders).toEqual([expect.objectContaining({ from: "transfer" })]);
+    // The composed reagent beaker starts empty: the teacher fills it on the starting bench.
+    expect(reagent.holders).toEqual([expect.objectContaining({ benchId: "reagent-beaker-1", empty: true })]);
+    expect(rinse.holders[0].from).toBeUndefined();
+    expect(amountText(document, rinse.holders[0].item)).toMatch(/^\d+(\.\d+)? mL$/);
+    expect(contentsFill(rinse.holders[0].item)).toEqual(expect.any(String));
+    expect(contentsFill(reagent.holders[0].item)).toBeUndefined();
+    expect(rows.products).toEqual([expect.objectContaining({ value: { substance: "Calcium carbonate", soluteId: "calcium-carbonate" } })]);
+    expect(lookName("clear-solution")).toBe("clear solution");
+
+    // A material chosen shows as changed, and on a filled reagent beaker its name is written onto the bench item.
+    const filled = withReagent(document);
+    const iodide = setContentsMaterial(filled, "hard-water-precipitation", materialIn(catalogue, "hard-water-precipitation-3d", "reagentSolution"),
+      { label: "Sodium carbonate, 0.5 M", kind: "solution", visualState: "clear-solution" });
+    const after = materialRows(iodide, "hard-water-precipitation", entry).contents[1];
+    expect(after.changed).toBe(true);
+    expect(after.value.label).toBe("Sodium carbonate, 0.5 M");
+    expect(after.holders[0].item.contents.label).toBe("Sodium carbonate, 0.5 M");
+    expect(materialRows(filled, "hard-water-precipitation", entry).contents[1].changed).toBe(false);
+
+    // Wording: each input with the part's own, until the teacher changes it.
+    const words = wordRows(document, "hard-water-precipitation", entry);
+    expect(words.map((row) => [row.word.id, row.changed])).toEqual(entry.part.words.map((word) => [word.id, false]));
+    const colour = wordIn(catalogue, "hard-water-precipitation-3d", "colour");
+    const changed = wordRows(setWord(document, "hard-water-precipitation", colour, "pale"), "hard-water-precipitation", entry).find((row) => row.word.id === "colour")!;
+    expect(changed).toMatchObject({ text: "pale", changed: true });
   });
 
   it("marks a connection as a guess when another result fits as well, until the teacher confirms or changes it", async () => {
