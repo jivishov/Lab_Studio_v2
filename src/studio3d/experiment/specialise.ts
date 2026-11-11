@@ -5,6 +5,7 @@ import { interactionZoneById, v1InteractionZones } from "../../domain/interactio
 import { emptyContents } from "../../domain/types";
 import type {
   ActionDefinition,
+  ActionFormulaContract,
   EquipmentInstance,
   InteractionZone,
   TechniqueConfigurationSlot,
@@ -13,8 +14,8 @@ import type {
 } from "../../domain/types";
 import { equipmentById } from "../../equipment/catalog";
 import { equipment3dEntry } from "../equipment3d/readiness";
-import type { ContentsMaterial, MaterialChoice, PartChoices, ProductMaterial } from "./partChoices";
-import type { PartPreset, PartRecordKind, PartSheet } from "./partSheet";
+import type { ContentsMaterial, FormulaChoice, MaterialChoice, PartChoices, ProductMaterial } from "./partChoices";
+import type { PartNeed, PartPreset, PartRecordKind, PartSheet } from "./partSheet";
 
 /**
  * Turns a generic part and a teacher's choices into a technique that reads as if it had been written for them
@@ -497,6 +498,54 @@ const dropFrom = (technique: TechniqueDefinition, name: string, dropSteps: strin
 };
 
 // ---------------------------------------------------------------------------------------------------------------
+// A teacher's formula (stage S06).
+
+/** The need a value names through its slot (`{{config.precipitateMassCalculationId}}`), if it names one. */
+const needNamedBy = (sheet: PartSheet, value: unknown): PartNeed | undefined => {
+  const slot = typeof value === "string" ? /^\{\{config\.([A-Za-z0-9_-]+)\}\}$/.exec(value)?.[1] : undefined;
+  return slot === undefined ? undefined : sheet.needs.find((need) => need.slot === slot);
+};
+
+/**
+ * Writes a teacher's formula into the step the sheet's formula input names: the step takes the `formula` template
+ * and the formula's unit, and each input reads its need through the need's slot, so an experiment connects it as it
+ * connects the need. The step keeps its result's name, its tolerance and its other parameters; the ones that named
+ * needs for the old template go, because the formula's inputs name them now. Every need the step read must still be
+ * read, or a preset that drops the need's stand-in would keep a slot nothing uses.
+ */
+const applyFormula = (technique: TechniqueDefinition, sheet: PartSheet, formula: FormulaChoice): void => {
+  const where = sheet.id;
+  const step = technique.actions.find((action) => action.id === sheet.formula!.actionId)!;
+  const unread = new Set<PartNeed>();
+  const kept = Object.fromEntries(Object.entries(parametersOf(step)).filter(([key, value]) => {
+    const need = needNamedBy(sheet, value);
+    if (need) unread.add(need);
+    return !need && key !== "template" && key !== "unit";
+  }));
+  const inputs: ActionFormulaContract["inputs"] = {};
+  for (const [name, input] of Object.entries(formula.inputs)) {
+    const need = sheet.needs.find((entry) => entry.slot === input.need);
+    if (!need) throw new Error(`${where}: the formula's "${name}" reads "${input.need}", which is not one of the values the part needs.`);
+    const source = `{{config.${need.slot}}}`;
+    inputs[name] = {
+      ...(need.kind === "measurement" ? { sourceMeasurementId: source } : { sourceCalculationId: source }),
+      ...(input.label !== undefined ? { label: input.label } : {}),
+    };
+    unread.delete(need);
+  }
+  if (unread.size) {
+    throw new Error(`${where}: the formula does not read ${[...unread].map((need) => need.label).join(" or ")}, which the step read; a formula here reads every one.`);
+  }
+  step.parameters = { ...kept, template: "formula", unit: formula.unit } as ActionDefinition["parameters"];
+  step.formula = {
+    tree: structuredClone(formula.tree),
+    inputs,
+    ...(formula.constants !== undefined ? { constants: structuredClone(formula.constants) } : {}),
+    ...(formula.decimalPlaces !== undefined ? { decimalPlaces: formula.decimalPlaces } : {}),
+  };
+};
+
+// ---------------------------------------------------------------------------------------------------------------
 // Choices, ids and the public functions.
 
 const sortKeys = (value: unknown): unknown =>
@@ -538,6 +587,7 @@ const normalise = (part: TechniqueDefinition, sheet: PartSheet, choices: PartCho
     const merged = input.type === "product" ? value : { ...input.defaultValue, ...value };
     return canonical(merged) !== canonical(input.defaultValue);
   });
+  if (choices.formula !== undefined && !sheet.formula) throw new Error(`${where}: the part takes no formula.`);
   const list = (values: string[] | undefined) => [...new Set(values ?? [])].sort();
   const dropSteps = list(choices.dropSteps);
   const dropSlots = list(choices.dropSlots);
@@ -546,6 +596,7 @@ const normalise = (part: TechniqueDefinition, sheet: PartSheet, choices: PartCho
     ...(Object.keys(labels).length ? { labels } : {}),
     ...(Object.keys(words).length ? { words } : {}),
     ...(Object.keys(materials).length ? { materials } : {}),
+    ...(choices.formula !== undefined ? { formula: choices.formula } : {}),
     ...(dropSteps.length ? { dropSteps } : {}),
     ...(dropSlots.length ? { dropSlots } : {}),
   };
@@ -602,6 +653,7 @@ const apply = (part: TechniqueDefinition, sheet: PartSheet, choices: PartChoices
       }
     }
   }
+  if (choices.formula) applyFormula(technique, sheet, choices.formula);
   dropFrom(technique, sheet.id, choices.dropSteps ?? [], choices.dropSlots ?? []);
   eachString(technique, "", (path, text) => {
     if (hasPlaceholder(text)) throw new Error(`${sheet.id}: "${text}" at ${path} still holds a placeholder.`);
@@ -633,6 +685,7 @@ export const presetOf = (part: TechniqueDefinition, sheet: PartSheet | undefined
     labels: { ...preset.choices.labels, ...extra.labels },
     words: { ...preset.choices.words, ...extra.words },
     materials: { ...preset.choices.materials, ...extra.materials },
+    formula: extra.formula ?? preset.choices.formula,
     dropSteps: [...(preset.choices.dropSteps ?? []), ...(extra.dropSteps ?? [])],
     dropSlots: [...(preset.choices.dropSlots ?? []), ...(extra.dropSlots ?? [])],
   };
@@ -730,6 +783,17 @@ const checkDeclarations = (part: TechniqueDefinition, sheet: PartSheet): void =>
   }
   for (const itemId of [sheet.handsOn.receives, sheet.handsOn.passes]) {
     if (itemId !== undefined && !sheet.jobs.some((job) => job.itemId === itemId)) throw new Error(`${where}: the hand-on mark "${itemId}" is not a job.`);
+  }
+  if (sheet.formula) {
+    const { actionId, label, tolerance } = sheet.formula;
+    const action = step(actionId, "the formula input");
+    if (!label.trim()) throw new Error(`${where}: the formula input has no label for teachers.`);
+    if (action.verb !== "calculate" || part.process.nodes.at(-1)?.actionId !== actionId) {
+      throw new Error(`${where}: a formula replaces the part's last step, a calculation; "${actionId}" is not that step.`);
+    }
+    if (!sheet.settings.some((setting) => setting.slot === tolerance) || parametersOf(action).tolerance !== `{{config.${tolerance}}}`) {
+      throw new Error(`${where}: the formula's tolerance "${tolerance}" is not the setting "${actionId}" reads its tolerance from.`);
+    }
   }
 };
 

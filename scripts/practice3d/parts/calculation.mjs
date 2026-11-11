@@ -4,8 +4,10 @@ import { action, emptyContents, item, node, technique } from "../common.mjs";
 /**
  * Calculate Hardness, a generic part (stage S05, 2026-11-10; `proposals/C3D_GENERIC_PARTS_DESIGN.md`). Before, the
  * practice version (Pack 3, decided 2026-10-10; `proposals/PACK3_ATOMIZATION.md`, "Calculate Hardness"; decisions 1, 7
- * and 9) and its twin were written for one bench. Its two calculations keep their fixed templates; a formula a
- * teacher types is stage S06's.
+ * and 9) and its twin were written for one bench. Its two calculations keep their fixed templates unless a teacher
+ * gives a formula (stage S06, 2026-11-10): the sheet's formula input lets one replace the hardness step, the last,
+ * reading the same two needs, and the wording inputs let its step say what it works out. The mass by difference
+ * stays as it is. Every preset keeps the template, so the shipped files do not change.
  *
  * Not source-derived (the registry: "Original demo technique"): its step is the teacher's (T), with Investigation 3's
  * INQ-08 as context; the demo does not preconcentrate, so the runtime's `preconcentrationFactor` stays 1.
@@ -70,7 +72,7 @@ const actions = [
     filterPaperMassMeasurementId: "filter-paper-mass",
     tolerance: 0.001,
   }, { evidence: ["calculate"], success: "Precipitate mass worked out." }),
-  action("calculate-hardness", "calculate", "Calculate the hardness", {
+  action("calculate-hardness", "calculate", "{{word.step}}", {
     calculationId: "hardness-mg-l",
     template: "hardnessMgLAsCaCO3",
     sampleVolumeMeasurementId: "{{config.sampleVolumeMeasurementId}}",
@@ -78,7 +80,7 @@ const actions = [
     tolerance: "{{config.calculationTolerance}}",
     requireStudentValue: true,
     unit: "mg/L as CaCO3",
-  }, { evidence: ["calculate"], success: "The hardness is within tolerance." }),
+  }, { evidence: ["calculate"], success: "{{word.done}}" }),
 ];
 
 const nodes = [
@@ -88,9 +90,7 @@ const nodes = [
   node("note-combined-mass", "Note the dry assembly's mass", "Note the mass of the cool watch glass with the paper and the dry precipitate.", { measurementId: "combined-mass" }, "observation"),
   node("precipitate-by-difference", "Work out the precipitate's mass",
     "Subtract the watch glass's mass and the paper's mass from the combined mass.", { calculationId: "{{config.precipitateMassCalculationId}}" }, "calculation"),
-  node("calculate-hardness", "Calculate the hardness",
-    "Calculate the water's hardness in mg/L as CaCO3: the precipitate's mass in grams × 1,000,000 ÷ the sample's volume in millilitres. Enter it.",
-    { calculationId: "hardness-mg-l" }, "calculation"),
+  node("calculate-hardness", "{{word.step}}", "{{word.question}}", { calculationId: "hardness-mg-l" }, "calculation"),
 ];
 
 const template = technique({
@@ -121,7 +121,7 @@ const template = technique({
   ],
 });
 // The technique is done when the hardness is right, not merely submitted (a wrong one is corrected in the step).
-template.successCriteria = [{ id: `${template.id}-success`, type: "calculationWithinTolerance", label: "The hardness is within tolerance.", calculationId: "hardness-mg-l" }];
+template.successCriteria = [{ id: `${template.id}-success`, type: "calculationWithinTolerance", label: "{{word.done}}", calculationId: "hardness-mg-l" }];
 
 const built = partFrom(template, {
   schemaVersion: 1,
@@ -134,7 +134,13 @@ const built = partFrom(template, {
     { itemId: "watch-glass-1", label: "the watch glass the solid was dried on" },
     { itemId: "filter-paper-1", label: "the filter paper with the dry solid" },
   ],
-  words: [],
+  // The calculation's wording, so a formula's step can say what it works out (S06).
+  words: [
+    { id: "step", label: "the step's name", defaultValue: "Calculate the hardness" },
+    { id: "question", label: "what the student is asked to work out",
+      defaultValue: "Calculate the water's hardness in mg/L as CaCO3: the precipitate's mass in grams × 1,000,000 ÷ the sample's volume in millilitres. Enter it." },
+    { id: "done", label: "what the student reads when the answer is right", defaultValue: "The hardness is within tolerance." },
+  ],
   materials: [],
   capacity: [],
   // Every setting has a default in the technique file.
@@ -159,6 +165,8 @@ const built = partFrom(template, {
   results: [
     { name: "hardness-mg-l", kind: "calculation", unit: "mg/L as CaCO3", label: "the water's hardness", actionId: "calculate-hardness" },
   ],
+  // A teacher's formula replaces the hardness step; its inputs read the two needs, and its tolerance is the setting.
+  formula: { actionId: "calculate-hardness", label: "the calculation the student answers", tolerance: "calculationTolerance" },
   // Nothing on the bench is handled: the part works from the records.
   handsOn: {},
   presets: [{

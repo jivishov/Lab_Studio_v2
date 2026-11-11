@@ -122,6 +122,7 @@ export const cataloguePart = (part: TechniqueDefinition, sheet: PartSheet, based
     settings: sheet.settings.map((setting) => ({ ...setting, valueType: slots.get(setting.slot)!.valueType, defaultValue: startingValue(setting.slot) })),
     needs: sheet.needs.map((need) => ({ ...need, defaultValue: String(startingValue(need.slot)) })),
     results: sheet.results,
+    ...(sheet.formula ? { formula: sheet.formula } : {}),
     handsOn: sheet.handsOn,
     capacity: sheet.capacity,
     values: sheet.values,
@@ -212,6 +213,9 @@ export const catalogueProblems = (raw: unknown): string[] => {
     for (const key of LISTS) if (!Array.isArray(part[key])) problems.push(`${name} has no list of ${key}.`);
     for (const key of ["handsOn", "values", "templates"] as const) if (!isObj(part[key])) problems.push(`${name} has no ${key}.`);
     if (typeof part.generic !== "boolean" || typeof part.composable !== "boolean") problems.push(`${name} does not say whether it is generic and composable.`);
+    if (part.formula !== undefined && !(isObj(part.formula) && (["actionId", "label", "tolerance"] as const).every((key) => typeof (part.formula as Record<string, unknown>)[key] === "string"))) {
+      problems.push(`${name} has a formula input without its step, label or tolerance.`);
+    }
     if (problems.length > before) return;
     claim(part.id as string);
     if (part.techniqueId !== part.id) claim(part.techniqueId as string);

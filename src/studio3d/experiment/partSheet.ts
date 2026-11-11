@@ -36,6 +36,8 @@ export interface PartSheet {
   results: PartResult[];
   /** Which items carry the work from the part before and on to the next (S05). */
   handsOn: PartHandsOn;
+  /** Where a teacher's formula may replace the part's calculation (S06); a part without one takes no formula. */
+  formula?: PartFormula;
   presets: PartPreset[];
   /**
    * Every string in the technique that holds a placeholder, by where it sits (`actions/#place-beaker/label`;
@@ -138,6 +140,19 @@ export interface PartNeed {
   label: string;
   /** The step that records the value when the part is played alone. A preset composed after the real part drops it. */
   standIn?: string;
+}
+
+/**
+ * A formula input (S06): the calculate step a formula replaces, which is the part's last step, and the setting that
+ * holds how far the student's answer may be from the formula's. Without a formula the step keeps its template.
+ */
+export interface PartFormula {
+  /** The step: "calculate-hardness". */
+  actionId: string;
+  /** What a teacher reads beside it: "the calculation the student answers". */
+  label: string;
+  /** The setting's configuration slot: "calculationTolerance". */
+  tolerance: string;
 }
 
 /** Which jobs carry the work along: the item that takes the part before's product, and the one that holds this part's. */

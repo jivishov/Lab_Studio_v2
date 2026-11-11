@@ -7,6 +7,9 @@ import { validateTechniqueDefinition } from "../../domain/validation";
 import { evaluateFormula } from "../../runtime/formula";
 import { attemptStep, autoPlay } from "../check/autoPlay";
 import { buildExperiment } from "../experiment/build";
+import { loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
+import { parseFormula } from "../experiment/formulaText";
+import type { FormulaChoice } from "../experiment/partChoices";
 import type * as Labs3D from "../labs3d";
 import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
 
@@ -246,5 +249,66 @@ describe("a formula reading another part's results", () => {
       return copy;
     }));
     expect(step.formula!.inputs.volume).toEqual({ sourceMeasurementId: "hard-water-calculation--sample-volume" });
+  });
+});
+
+/**
+ * The calculating part's formula input (step 5): a teacher's formula, given as a choice, replaces the hardness step.
+ * Each of its names reads one of the part's two needs, so it is connected as the needs are. The shipped presets keep
+ * the template (the catalogue tests hold every shipped file to its bytes).
+ */
+describe("the calculating part's formula input", () => {
+  const library = (): Promise<Catalogue> => loadCatalogue(async (folder, file) => read(`public/${folder}/${file}`));
+  const parsed = parseFormula("mass × 1000000 ÷ volume", ["mass", "volume"], []);
+  if (!parsed.ok) throw new Error(parsed.message);
+  /** The hardness, as a teacher gives it: typed, read by the parser, and each name connected to one of the part's needs. */
+  const HARDNESS: FormulaChoice = {
+    tree: parsed.tree,
+    inputs: { mass: { need: "precipitateMassCalculationId", label: "the precipitate mass" }, volume: { need: "sampleVolumeMeasurementId", label: "the sample volume" } },
+    decimalPlaces: 2,
+    unit: "mg/L as CaCO3",
+  };
+
+  it("is listed in the parts library for the calculating part only, with the step's wording", async () => {
+    const catalogue = await library();
+    expect(catalogue.parts.filter((part) => part.formula).map((part) => part.id)).toEqual(["calculation"]);
+    const part = catalogue.parts.find((entry) => entry.id === "calculation")!;
+    expect(part.formula).toEqual({ actionId: "calculate-hardness", label: "the calculation the student answers", tolerance: "calculationTolerance" });
+    expect(part.words.map((word) => word.id)).toEqual(["step", "question", "done"]);
+  });
+
+  it.each([
+    ["the practice version", "calculation", "hard-water-calculation-practice"],
+    ["the composable twin", "hard-water-calculation-3d", "hard-water-calculation-3d"],
+  ])("writes %s with the hardness formula exactly as the step proved above", async (_, partOrPreset, shipped) => {
+    const technique = await resolvePart(await library(), partOrPreset, { formula: HARDNESS });
+    expect(technique.id).toMatch(new RegExp(`^${shipped}_[0-9a-f]{8}$`));
+    expect({ ...technique, id: shipped }).toEqual(asFormula(read(`public/techniques-3d/${shipped}.json`) as TechniqueDefinition));
+  });
+
+  it("plays to 375 mg/L when played alone with the formula", async () => {
+    const technique = applyTechniqueConfiguration(await resolvePart(await library(), "calculation", { formula: HARDNESS }), {});
+    const played = autoPlay(technique);
+    expect(played.stop).toBeUndefined();
+    expect(played.state.calculations.find((entry) => entry.id === "hardness-mg-l")).toMatchObject({ value: 375, expected: 375, passed: true });
+  });
+
+  it("words the step in the teacher's words", async () => {
+    const words = { step: "Calculate the result", question: "Work the result out with the formula on the board. Enter it.", done: "The result is within tolerance." };
+    const technique = await resolvePart(await library(), "hard-water-calculation-3d", { formula: HARDNESS, words });
+    const step = technique.actions.find((action) => action.id === "calculate-hardness")!;
+    const node = technique.process.nodes.find((entry) => entry.actionId === "calculate-hardness")!;
+    expect([step.label, step.feedback.success, node.title, node.description]).toEqual([words.step, words.done, words.step, words.question]);
+    expect(technique.successCriteria[0].label).toBe(words.done);
+  });
+
+  it("refuses, in a sentence, a formula it cannot place", async () => {
+    const catalogue = await library();
+    await expect(resolvePart(catalogue, "transfer", { formula: HARDNESS })).rejects.toThrow("transfer: the part takes no formula.");
+    await expect(resolvePart(catalogue, "calculation", { formula: { ...HARDNESS, inputs: { ...HARDNESS.inputs, volume: { need: "sampleVolumeMl" } } } }))
+      .rejects.toThrow('calculation: the formula\'s "volume" reads "sampleVolumeMl", which is not one of the values the part needs.');
+    const massOnly: FormulaChoice = { tree: { op: "mul", args: [input("mass"), n(1000)] }, inputs: { mass: HARDNESS.inputs.mass }, unit: "mg" };
+    await expect(resolvePart(catalogue, "hard-water-calculation-3d", { formula: massOnly }))
+      .rejects.toThrow("calculation: the formula does not read the sample's volume, as measured, which the step read; a formula here reads every one.");
   });
 });
