@@ -8,7 +8,7 @@ import {
 import { NODE_WIDTH } from "../flowModel";
 import { LIBRARY_DRAG_TYPE, readLibraryDrag } from "../libraryDrag";
 import { clearLayout, placeOnCanvas, removePart, removeStepGroup } from "./experimentEdits";
-import { runCards, type RunCard } from "./experimentFlowModel";
+import { runCards, type RunCard, type RunStatus } from "./experimentFlowModel";
 import type { ExperimentController, ExperimentSelection } from "./useExperimentDraft";
 
 /**
@@ -22,9 +22,14 @@ type RunNode = Node<{ card: RunCard; isStart: boolean }, "run">;
 
 const STATUS_ICON = { ok: "check", warn: "warn", err: "x", neutral: undefined } as const;
 
+/** What the last check said about a part or group, as a chip: on its card and in the inspector. */
+export const RunStatusChip = ({ status }: { status: RunStatus }) => {
+  const icon = STATUS_ICON[status.tone];
+  return <span className={`s3d-chip s3d-chip--${status.tone}`}>{icon ? <Icon name={icon} size={12} /> : null}{status.label}</span>;
+};
+
 const RunNodeView = ({ data, selected }: NodeProps<RunNode>) => {
   const { card, isStart } = data;
-  const icon = STATUS_ICON[card.status.tone];
   const classes = ["s3d-node", "s3d-xnode", card.kind === "part" ? "s3d-node--technique" : "s3d-xnode--steps", selected ? "is-selected" : "",
     card.status.tone === "err" ? "has-issue" : ""].filter(Boolean).join(" ");
   return (
@@ -40,7 +45,7 @@ const RunNodeView = ({ data, selected }: NodeProps<RunNode>) => {
       <Thumbs definitionIds={card.equipment} />
       <div className="s3d-node__chips">
         {card.steps !== undefined ? <span className="s3d-chip s3d-chip--neutral">{card.steps} step{card.steps === 1 ? "" : "s"}</span> : null}
-        <span className={`s3d-chip s3d-chip--${card.status.tone}`}>{icon ? <Icon name={icon} size={12} /> : null}{card.status.label}</span>
+        <RunStatusChip status={card.status} />
       </div>
       {card.status.reason ? <p className="s3d-xnode__reason" title={card.status.reason}>{card.status.reason}</p> : null}
       <Handle type="source" position={Position.Right} className="s3d-handle s3d-handle--out" isConnectable={false} />

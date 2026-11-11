@@ -555,6 +555,60 @@ const ChecksTab = ({ studio, onGoTo, onImport, onExport }: { studio: Studio3DCon
 
 // ------------------------------------------------------------------ Shell
 
+/**
+ * The inspector's frame (§4.7, §4.10): the sheet grip on a tablet, the three tabs, the body, and the
+ * footer with the last change and undo and redo. The technique inspector and the experiment's
+ * (stage S09) both draw in it.
+ */
+export const InspectorShell = ({ tab, onTab, onSheetHeight, warn, lastChange, canUndo, canRedo, onUndo, onRedo, children }: {
+  tab: InspectorTab;
+  onTab: (tab: InspectorTab) => void;
+  onSheetHeight?: (share: number) => void;
+  /** Whether the footer's dot warns: something blocks the draft. */
+  warn: boolean;
+  lastChange?: string;
+  canUndo: boolean;
+  canRedo: boolean;
+  onUndo: () => void;
+  onRedo: () => void;
+  children: ReactNode;
+}) => {
+  const startSheetDrag = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (!onSheetHeight) return;
+    const grip = event.currentTarget;
+    grip.setPointerCapture(event.pointerId);
+    const move = (e: PointerEvent) => onSheetHeight(Math.min(0.8, Math.max(0.2, (window.innerHeight - e.clientY) / window.innerHeight)));
+    const up = () => { grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); };
+    grip.addEventListener("pointermove", move);
+    grip.addEventListener("pointerup", up);
+  };
+  return (
+    <aside className="s3d-panel s3d-inspector" aria-label="Inspector">
+      <button type="button" className="s3d-sheet-grip" aria-label="Resize the inspector" onPointerDown={startSheetDrag}
+        onKeyDown={(e) => {
+          if (!onSheetHeight) return;
+          const current = (e.currentTarget.parentElement?.getBoundingClientRect().height ?? 0) / window.innerHeight;
+          if (e.key === "ArrowUp") { e.preventDefault(); onSheetHeight(Math.min(0.8, current + 0.05)); }
+          if (e.key === "ArrowDown") { e.preventDefault(); onSheetHeight(Math.max(0.2, current - 0.05)); }
+        }}><span /></button>
+      <div className="s3d-tabs" role="tablist">
+        {(["selected", "setup", "checks"] as const).map((id) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? "is-on" : ""} onClick={() => onTab(id)}>
+            {id === "selected" ? "Selected" : id === "setup" ? "Setup" : "Checks"}
+          </button>
+        ))}
+      </div>
+      <div className="s3d-ins-body" role="tabpanel">{children}</div>
+      <div className="s3d-ins-foot">
+        <span className={`s3d-dot${warn ? " is-warn" : ""}`} aria-hidden="true" />
+        <span className="s3d-ins-foot__last" title={lastChange}>{lastChange ?? "No changes yet"}</span>
+        <button type="button" className="s3d-button s3d-button--icon s3d-button--quiet" aria-label="Undo" title="Undo (Ctrl+Z)" disabled={!canUndo} onClick={onUndo}><Icon name="undo" /></button>
+        <button type="button" className="s3d-button s3d-button--icon s3d-button--quiet" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled={!canRedo} onClick={onRedo}><Icon name="redo" /></button>
+      </div>
+    </aside>
+  );
+};
+
 export const Inspector = ({ studio, tab, onTab, onPreview, onImport, onExport, onDeleteEdge, onToast, benchSelected, benchNothing, dragPreview, onSheetHeight }: {
   studio: Studio3DController;
   tab: InspectorTab;
@@ -585,40 +639,10 @@ export const Inspector = ({ studio, tab, onTab, onPreview, onImport, onExport, o
           : edge && selection?.kind === "edge" ? <EdgeInspector studio={studio} index={selection.index} edge={edge} onDelete={onDeleteEdge} />
             : selection?.kind === "technique" ? <TechniqueInstanceInspector studio={studio} instanceId={selection.id} />
               : <StepOutline studio={studio} />;
-  const startSheetDrag = (event: React.PointerEvent<HTMLButtonElement>) => {
-    if (!onSheetHeight) return;
-    const grip = event.currentTarget;
-    grip.setPointerCapture(event.pointerId);
-    const move = (e: PointerEvent) => onSheetHeight(Math.min(0.8, Math.max(0.2, (window.innerHeight - e.clientY) / window.innerHeight)));
-    const up = () => { grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); };
-    grip.addEventListener("pointermove", move);
-    grip.addEventListener("pointerup", up);
-  };
   return (
-    <aside className="s3d-panel s3d-inspector" aria-label="Inspector">
-      <button type="button" className="s3d-sheet-grip" aria-label="Resize the inspector" onPointerDown={startSheetDrag}
-        onKeyDown={(e) => {
-          if (!onSheetHeight) return;
-          const current = (e.currentTarget.parentElement?.getBoundingClientRect().height ?? 0) / window.innerHeight;
-          if (e.key === "ArrowUp") { e.preventDefault(); onSheetHeight(Math.min(0.8, current + 0.05)); }
-          if (e.key === "ArrowDown") { e.preventDefault(); onSheetHeight(Math.max(0.2, current - 0.05)); }
-        }}><span /></button>
-      <div className="s3d-tabs" role="tablist">
-        {(["selected", "setup", "checks"] as const).map((id) => (
-          <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? "is-on" : ""} onClick={() => onTab(id)}>
-            {id === "selected" ? "Selected" : id === "setup" ? "Setup" : "Checks"}
-          </button>
-        ))}
-      </div>
-      <div className="s3d-ins-body" role="tabpanel">
-        {tab === "selected" ? selected : tab === "setup" ? <SetupTab studio={studio} /> : <ChecksTab studio={studio} onGoTo={goTo} onImport={onImport} onExport={onExport} />}
-      </div>
-      <div className="s3d-ins-foot">
-        <span className={`s3d-dot${studio.readiness.diagnostics.some((d) => d.severity === "fail") ? " is-warn" : ""}`} aria-hidden="true" />
-        <span className="s3d-ins-foot__last" title={studio.lastChange}>{studio.lastChange ?? "No changes yet"}</span>
-        <button type="button" className="s3d-button s3d-button--icon s3d-button--quiet" aria-label="Undo" title="Undo (Ctrl+Z)" disabled={!studio.canUndo} onClick={studio.undo}><Icon name="undo" /></button>
-        <button type="button" className="s3d-button s3d-button--icon s3d-button--quiet" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled={!studio.canRedo} onClick={studio.redo}><Icon name="redo" /></button>
-      </div>
-    </aside>
+    <InspectorShell tab={tab} onTab={onTab} {...(onSheetHeight ? { onSheetHeight } : {})} warn={studio.readiness.diagnostics.some((d) => d.severity === "fail")}
+      {...(studio.lastChange ? { lastChange: studio.lastChange } : {})} canUndo={studio.canUndo} canRedo={studio.canRedo} onUndo={studio.undo} onRedo={studio.redo}>
+      {tab === "selected" ? selected : tab === "setup" ? <SetupTab studio={studio} /> : <ChecksTab studio={studio} onGoTo={goTo} onImport={onImport} onExport={onExport} />}
+    </InspectorShell>
   );
 };

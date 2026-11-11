@@ -13,6 +13,7 @@ import { addStartingItem, BenchInventory, BenchSetupView, EquipmentInspector, nu
 import { removeConnection } from "./draftEdits";
 import { EquipmentTurntable } from "./EquipmentTurntable";
 import { ExperimentFlow } from "./experiment/ExperimentFlow";
+import { ExperimentInspector } from "./experiment/ExperimentInspector";
 import { usePartFamilies } from "./experiment/partsLibrary";
 import { useExperimentDraft } from "./experiment/useExperimentDraft";
 import { FlowView } from "./FlowView";
@@ -232,8 +233,9 @@ export const Studio3D = () => {
       if (event.key === "Escape" && expanded && !dialog) { setExpanded(false); return; }
       if (!(event.ctrlKey || event.metaKey)) return;
       const key = event.key.toLowerCase();
-      if (key === "z" && !event.shiftKey) { event.preventDefault(); studio.undo(); }
-      else if (key === "y" || (key === "z" && event.shiftKey)) { event.preventDefault(); studio.redo(); }
+      const history = inExperiment ? experiment : studio;
+      if (key === "z" && !event.shiftKey) { event.preventDefault(); history.undo(); }
+      else if (key === "y" || (key === "z" && event.shiftKey)) { event.preventDefault(); history.redo(); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -379,7 +381,7 @@ export const Studio3D = () => {
             {stage}
           </div>
         ) : stage}
-        <Inspector studio={studio} tab={tab} onTab={setTab} onPreview={previewFrom} onImport={() => fileRef.current?.click()} onExport={exportDraft}
+        {inExperiment ? <ExperimentInspector experiment={experiment} tab={tab} onTab={setTab} onToast={showToast} onSheetHeight={setSheetHeight} /> : <Inspector studio={studio} tab={tab} onTab={setTab} onPreview={previewFrom} onImport={() => fileRef.current?.click()} onExport={exportDraft}
           onToast={showToast} dragPreview={dragPreview} onSheetHeight={setSheetHeight}
           onDeleteEdge={(index) => { if (removeConnection(studio, index)) showToast("Connection deleted.", { label: "Undo", run: studio.undo }); }}
           benchSelected={selectedEquipment ? (
@@ -388,7 +390,7 @@ export const Studio3D = () => {
               onToShelf={() => returnStartingItemToShelf(studio, selectedEquipment)}
               onRemove={() => removeStartingItem(selectedEquipment)} />
           ) : undefined}
-          benchNothing={view === "bench" ? <BenchInventory studio={studio} /> : undefined} />
+          benchNothing={view === "bench" ? <BenchInventory studio={studio} /> : undefined} />}
       </div>
       <footer className="s3d-studio-foot">
         <span>Lab Studio 3D · Studio{publishedPack ? ` · Pack ${publishedPack}` : ""}</span>

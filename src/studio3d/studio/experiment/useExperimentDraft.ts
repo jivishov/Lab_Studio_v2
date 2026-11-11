@@ -111,6 +111,10 @@ export const useExperimentDraft = (active: boolean) => {
   // event, builds on the one before it rather than on what the last render saw.
   const latest = useRef({ document, selection });
   latest.current = { document, selection };
+  // The stacks as the last render left them, for the same reason: the Undo on a "Removed" toast is the undo of the
+  // render before the removal, and must still undo the removal.
+  const stacks = useRef({ undoStack, redoStack });
+  stacks.current = { undoStack, redoStack };
 
   const record = (label: string, next: ExperimentDocument, nextSelection: ExperimentSelection) => {
     const before = latest.current;
@@ -175,8 +179,8 @@ export const useExperimentDraft = (active: boolean) => {
     setLastChange(`${verb} ${entry.label}`);
     setMessage(undefined);
   };
-  const undo = () => restore(undoStack, setRedoStack, setUndoStack, "Undid");
-  const redo = () => restore(redoStack, setUndoStack, setRedoStack, "Redid");
+  const undo = () => restore(stacks.current.undoStack, setRedoStack, setUndoStack, "Undid");
+  const redo = () => restore(stacks.current.redoStack, setUndoStack, setRedoStack, "Redid");
 
   // Saving: automatic, in this browser only, and only once the teacher has changed something.
   useEffect(() => {

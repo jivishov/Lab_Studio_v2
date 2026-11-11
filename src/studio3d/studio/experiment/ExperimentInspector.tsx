@@ -1,0 +1,354 @@
+import { useEffect, useMemo, useState } from "react";
+import { catalogueTechnique } from "../../experiment/catalogue";
+import type { DocumentLabStep, DocumentPart, DocumentSetupField } from "../../experiment/document";
+import { Icon } from "../../ui/Icon";
+import { CommitField, InspectorShell, Section, type InspectorTab } from "../Inspector";
+import { Thumbnail } from "../LibraryPanel";
+import { SlotControl, SlotField } from "../SetupSlotsForm";
+import {
+  exposeValue, movePart, removePart, removeStepGroup, renamePart, setExperimentInfo, setSetupField, unexposeValue, type SetupFieldText,
+} from "./experimentEdits";
+import { RunStatusChip } from "./ExperimentFlow";
+import { checkItems, plural, runCards, type CheckItem, type RunCard } from "./experimentFlowModel";
+import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText, type PartValueRow } from "./partValues";
+import type { ExperimentController } from "./useExperimentDraft";
+
+/**
+ * The inspector in experiment mode (stage S09 of the composable 3D plan, 2026-11-10; handoff §4.7 with a part where
+ * the technique inspector has a step). Selected: a part's title, values and equipment, or a group of lab steps; with
+ * nothing selected, the run in order. Setup: what the experiment is for, and the "Before you start" page. Checks:
+ * everything the last build and automatic run said. Every change is one labelled `edit`, and a value is shown with
+ * the same field pieces as the technique's setup form.
+ */
+type Toast = (text: string, action?: { label: string; run: () => void }) => void;
+
+const lines = (text: string) => text.split("\n").map((line) => line.trim()).filter(Boolean);
+
+/**
+ * A value's control that takes what was typed once, when the field is left or a choice is made, and only when it
+ * is a value of the right kind inside its limits; otherwise it says what is wanted and changes nothing.
+ */
+const CommittedValue = ({ id, value, valueType, allowedValues, text, onCommit }: {
+  id: string;
+  value: PartValueRow["value"];
+  valueType: PartValueRow["valueType"];
+  allowedValues?: PartValueRow["allowedValues"];
+  text: SetupFieldText;
+  onCommit: (value: number | string | boolean) => void;
+}) => {
+  const shown = value === undefined ? "" : String(value);
+  const [draft, setDraft] = useState(shown);
+  const [error, setError] = useState<string>();
+  useEffect(() => { setDraft(shown); setError(undefined); }, [shown]);
+  const take = (input: string) => {
+    if (input === shown) { setError(undefined); return; }
+    const parsed = parseValue(input, { valueType, ...(allowedValues ? { allowedValues } : {}), text });
+    if ("error" in parsed) { setError(parsed.error); return; }
+    setError(undefined);
+    onCommit(parsed.value);
+  };
+  const list = Boolean(allowedValues?.length) || valueType === "boolean";
+  return (
+    <>
+      <SlotControl id={id} mode={valueType === "number" ? "numeric" : valueType === "boolean" ? "boolean" : "text"} {...(allowedValues ? { allowedValues } : {})}
+        value={draft} {...(text.unit ? { unit: text.unit } : {})} {...(list && value === undefined ? { placeholder: "No value yet" } : {})}
+        onChange={(next) => { setDraft(next); if (list) take(next); }} {...(list ? {} : { onBlur: () => take(draft) })} />
+      {error ? <p className="s3d-field__error" role="alert">{error}</p> : null}
+    </>
+  );
+};
+
+/** A value shown, not typed: a record the part reads, a name the Studio gives, or a value worked out from a field. */
+const ReadOnlyValue = ({ id, value, unit }: { id: string; value: PartValueRow["value"]; unit?: string }) => (
+  <output id={id} className="s3d-input s3d-input--readonly">
+    <span className={typeof value === "string" ? "s3d-mono" : undefined}>{value === undefined ? "No value" : String(value)}</span>
+    {unit ? <span className="s3d-input__unit s3d-mono">{unit}</span> : null}
+  </output>
+);
+
+const ValueRowView = ({ experiment, part, partTitle, row }: { experiment: ExperimentController; part: DocumentPart; partTitle: string; row: PartValueRow }) => {
+  const { edit } = experiment;
+  const text = rowText(row);
+  const id = `xvalue-${part.instanceId}-${row.slot}`;
+  const unit = text.unit ? ` ${text.unit}` : "";
+  // A value the "Before you start" page sets with an offset follows that field and is changed there.
+  const derived = Boolean(row.field) && row.offset !== undefined;
+  const editable = row.role === "setting" && !derived;
+  const cannotShow = row.role === "need" ? "The part reads this record; it is not a value the teacher sets."
+    : row.role === "name" ? "The Studio names this record; nobody types it."
+      : row.valueType === "boolean" ? "A yes-or-no value cannot go on the “Before you start” page."
+        : row.value === undefined ? "Give it a value first." : undefined;
+  const others = row.sharedUses ? ` The same field sets ${plural(row.sharedUses, "other value")}.` : "";
+  const hint = row.role === "need" ? "For now the part records this itself, in a stand-in step."
+    : row.role === "name" ? "The Studio names this record; nobody types it."
+      : derived ? `Worked out from “${row.field!.label}” on the “Before you start” page: ${row.offset! < 0 ? "minus" : "plus"} ${Math.abs(row.offset!)}${unit}.${others}`
+        : [row.field ? `Set on the “Before you start” page as “${row.field.label}”.${others}` : undefined, text.help, limitsText(text)].filter(Boolean).join(" ");
+  const commit = (value: number | string | boolean) => edit(
+    row.field ? `Set ${row.field.label} to ${String(value)}${unit}` : `Set ${text.label} of ${partTitle} to ${String(value)}${unit}`,
+    (current) => changeValue(current, part.instanceId, row, value),
+  );
+  const show = (on: boolean) => (on
+    ? edit(`Show ${text.label} before class`, (current) => exposeValue(current, part.instanceId, row.slot, text))
+    : edit(`Keep ${text.label} fixed`, (current) => unexposeValue(current, part.instanceId, row.slot)));
+  return (
+    <SlotField fieldId={id} label={text.label} slotId={row.slot} {...(hint ? { hint } : {})}>
+      {editable
+        ? <CommittedValue id={id} value={row.value} valueType={row.valueType} {...(row.allowedValues ? { allowedValues: row.allowedValues } : {})} text={text} onCommit={commit} />
+        : <ReadOnlyValue id={id} value={row.value} {...(text.unit ? { unit: text.unit } : {})} />}
+      <label className="s3d-xcheck" title={!row.field ? cannotShow : undefined}>
+        <input type="checkbox" checked={Boolean(row.field)} disabled={!row.field && Boolean(cannotShow)} onChange={(event) => show(event.target.checked)} />
+        <span>The teacher can change this before class</span>
+      </label>
+    </SlotField>
+  );
+};
+
+const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
+  experiment: ExperimentController; card: RunCard; cards: RunCard[]; onToast: Toast; onPreview?: (instanceId: string) => void;
+}) => {
+  const { document, edit, catalogue, check } = experiment;
+  const part = document.parts.find((candidate) => candidate.instanceId === card.id);
+  if (!part) return null;
+  const index = document.parts.indexOf(part);
+  const entry = catalogue ? catalogueTechnique(catalogue, part.part) : undefined;
+  const technique = check?.techniques.get(part.instanceId);
+  const rows = entry && technique ? partValueRows(document, part.instanceId, entry, technique) : undefined;
+  const titleOf = (instanceId: string) => cards.find((candidate) => candidate.id === instanceId)?.title ?? instanceId;
+  const jobs = entry?.part.jobs ?? [];
+  const settings = rows?.filter((row) => row.role === "setting") ?? [];
+  const records = rows?.filter((row) => row.role !== "setting") ?? [];
+  const remove = () => {
+    if (edit(`Remove ${card.title}`, (current) => removePart(current, part.instanceId), { selection: undefined })) {
+      onToast(`Removed ${card.title}.`, { label: "Undo", run: experiment.undo });
+    }
+  };
+  return (
+    <>
+      <div className="s3d-eyebrow">Part · {card.eyebrow}</div>
+      <div className="s3d-ins-title">{card.title}</div>
+      <div className="s3d-chips">
+        {card.steps !== undefined ? <span className="s3d-chip s3d-chip--neutral">{plural(card.steps, "step")}</span> : null}
+        <RunStatusChip status={card.status} />
+      </div>
+      {card.status.reason && (card.status.tone === "err" || card.status.tone === "warn") ? (
+        <div className={`s3d-diag is-${card.status.tone === "err" ? "fail" : "warning"}`}><Icon name={card.status.tone === "err" ? "x" : "warn"} /><div>{card.status.reason}</div></div>
+      ) : null}
+      <Section title="Part">
+        <CommitField label="Title on the step cards" value={part.title ?? ""}
+          onCommit={(title) => edit(title.trim() ? `Rename ${card.title} to ${title.trim()}` : `Give ${card.title} its own title back`, (current) => renamePart(current, part.instanceId, title))} />
+        <p className="s3d-small">Left empty, the part keeps its own title{technique ? `: “${technique.title}”` : ""}.</p>
+        <div className="s3d-row">
+          <button type="button" className="s3d-button" disabled={index === 0}
+            onClick={() => edit(`Move ${card.title} earlier`, (current) => movePart(current, part.instanceId, index - 1))}><Icon name="chevron-up" />Earlier</button>
+          <button type="button" className="s3d-button" disabled={index === document.parts.length - 1}
+            onClick={() => edit(`Move ${card.title} later`, (current) => movePart(current, part.instanceId, index + 1))}><Icon name="chevron-down" />Later</button>
+        </div>
+      </Section>
+      <Section title="Values">
+        {!entry ? <p className="s3d-small">Reading the parts library…</p>
+          : !rows ? <p className="s3d-small">{check?.refusals.has(part.instanceId) ? "This part could not be made, so its values cannot be shown." : "Making the part…"}</p>
+            : (
+              <div className="s3d-setup-form">
+                {settings.length === 0 ? <p className="s3d-small">This part has no values to set.</p> : null}
+                {settings.map((row) => <ValueRowView key={row.slot} experiment={experiment} part={part} partTitle={card.title} row={row} />)}
+                {records.map((row) => <ValueRowView key={row.slot} experiment={experiment} part={part} partTitle={card.title} row={row} />)}
+              </div>
+            )}
+      </Section>
+      <Section title="Equipment">
+        <ul className="s3d-eq-list">
+          {Object.entries(part.items).map(([itemId, benchId]) => {
+            const item = document.bench.find((candidate) => candidate.id === benchId);
+            const job = jobs.find((candidate) => candidate.itemId === itemId);
+            const sharedWith = document.parts.filter((other) => other !== part && Object.values(other.items).includes(benchId)).map((other) => titleOf(other.instanceId));
+            return (
+              <li key={itemId}>
+                {item ? <Thumbnail definitionId={item.definitionId} size={28} /> : <Icon name="warn" />}
+                <span>{item?.label ?? benchId}<br /><span className="s3d-small">{job?.label ?? itemId}{sharedWith.length ? ` · Also used by ${sharedWith.join(", ")}` : ""}</span></span>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="s3d-small">Read-only for now: each job keeps the equipment the part came with.</p>
+      </Section>
+      <div className="s3d-row s3d-ins-actions">
+        {onPreview ? <button type="button" className="s3d-button" disabled={!experiment.good} onClick={() => onPreview(part.instanceId)}><Icon name="play" />Preview from here</button> : null}
+        <button type="button" className="s3d-button s3d-button--danger-quiet" onClick={remove}>Remove part</button>
+      </div>
+    </>
+  );
+};
+
+const LAB_STEP: Record<DocumentLabStep["kind"], { label: string; icon: "note" | "calc" | "check" }> = {
+  record: { label: "Notebook entry", icon: "note" },
+  calculation: { label: "Calculation", icon: "calc" },
+  approval: { label: "Teacher's check", icon: "check" },
+};
+
+const GroupInspector = ({ experiment, card, cards, onToast }: { experiment: ExperimentController; card: RunCard; cards: RunCard[]; onToast: Toast }) => {
+  const group = experiment.document.steps?.find((candidate) => candidate.id === card.id);
+  if (!group) return null;
+  const after = group.after ? cards.find((candidate) => candidate.id === group.after)?.title ?? group.after : undefined;
+  const remove = () => {
+    if (experiment.edit(`Remove ${card.title}`, (current) => removeStepGroup(current, group.id), { selection: undefined })) {
+      onToast(`Removed ${card.title}.`, { label: "Undo", run: experiment.undo });
+    }
+  };
+  return (
+    <>
+      <div className="s3d-eyebrow">Lab steps</div>
+      <div className="s3d-ins-title">{card.title}</div>
+      <div className="s3d-chips">
+        <span className="s3d-chip s3d-chip--neutral">{plural(group.steps.length, "step")}</span>
+        <RunStatusChip status={card.status} />
+      </div>
+      {card.status.reason && (card.status.tone === "err" || card.status.tone === "warn") ? (
+        <div className={`s3d-diag is-${card.status.tone === "err" ? "fail" : "warning"}`}><Icon name={card.status.tone === "err" ? "x" : "warn"} /><div>{card.status.reason}</div></div>
+      ) : null}
+      <p className="s3d-small">{after ? `Runs after “${after}”.` : "Runs before the first part."}</p>
+      <ul className="s3d-eq-list">
+        {group.steps.map((step) => (
+          <li key={step.id}><Icon name={LAB_STEP[step.kind].icon} /><span>{step.title}<br /><span className="s3d-small">{LAB_STEP[step.kind].label}</span></span></li>
+        ))}
+      </ul>
+      <p className="s3d-small">These steps came with the experiment. They can be removed here, but not yet written or changed.</p>
+      <div className="s3d-row s3d-ins-actions">
+        <button type="button" className="s3d-button s3d-button--danger-quiet" onClick={remove}>Remove these steps</button>
+      </div>
+    </>
+  );
+};
+
+/** With nothing selected: the experiment's parts and lab steps in the order they run. */
+const RunOutline = ({ experiment, cards }: { experiment: ExperimentController; cards: RunCard[] }) => (
+  <>
+    <div className="s3d-eyebrow">Experiment</div>
+    <div className="s3d-ins-title">{experiment.document.title}</div>
+    <div className="s3d-eyebrow">Run order</div>
+    {cards.length === 0 ? <p className="s3d-small">No parts yet. Add one from the library, or drag it onto the canvas.</p> : null}
+    <ol className="s3d-outline">
+      {cards.map((card, index) => (
+        <li key={card.id}>
+          <button type="button" onClick={() => experiment.setSelection({ kind: card.kind, id: card.id })}>
+            <span className="s3d-count">{index + 1}</span>
+            <Icon name={card.kind === "part" ? "cards" : "list"} />
+            <span className="s3d-outline__title">{card.title}</span>
+            <RunStatusChip status={card.status} />
+          </button>
+        </li>
+      ))}
+    </ol>
+    <div className="s3d-note">Select a part to change its title and values here.</div>
+  </>
+);
+
+const SetupFieldView = ({ experiment, field }: { experiment: ExperimentController; field: DocumentSetupField }) => {
+  const id = `xsetup-${field.id}`;
+  const uses = fieldUses(experiment.document, field.id);
+  const text: SetupFieldText = {
+    label: field.label, ...(field.unit ? { unit: field.unit } : {}), ...(field.min !== undefined ? { min: field.min } : {}), ...(field.max !== undefined ? { max: field.max } : {}),
+  };
+  const hint = [field.help, limitsText(text)].filter(Boolean).join(" ");
+  return (
+    <SlotField fieldId={id} label={field.label} slotId={field.id} aside={`Sets ${plural(uses, "value")}`} {...(hint ? { hint } : {})}>
+      <CommittedValue id={id} value={field.defaultValue} valueType={field.kind === "number" ? "number" : "string"} text={text}
+        onCommit={(value) => experiment.edit(`Set ${field.label} to ${String(value)}${field.unit ? ` ${field.unit}` : ""}`,
+          (current) => setSetupField(current, field.id, { defaultValue: value as number | string }))} />
+    </SlotField>
+  );
+};
+
+const ExperimentSetup = ({ experiment }: { experiment: ExperimentController }) => {
+  const { document, edit } = experiment;
+  return (
+    <>
+      <Section title="About this experiment">
+        <CommitField label="Title" value={document.title} onCommit={(title) => edit(`Rename the experiment to ${title.trim()}`, (current) => setExperimentInfo(current, { title }))} />
+        <CommitField label="Description" multiline value={document.description} onCommit={(description) => edit("Edit the description", (current) => setExperimentInfo(current, { description }))} />
+        <CommitField label="Audience" value={document.audience} onCommit={(audience) => edit("Edit the audience", (current) => setExperimentInfo(current, { audience }))} />
+        <CommitField label="Learning goals (one per line)" multiline value={document.learningGoals.join("\n")}
+          onCommit={(text) => edit("Edit the learning goals", (current) => setExperimentInfo(current, { learningGoals: lines(text) }))} />
+        <CommitField label="Safety notes (one per line)" multiline value={document.safetyNotes.join("\n")}
+          onCommit={(text) => edit("Edit the safety notes", (current) => setExperimentInfo(current, { safetyNotes: lines(text) }))} />
+      </Section>
+      <Section title="Before you start">
+        {document.setup.length === 0
+          ? <p className="s3d-small">Nothing is set before class yet. Tick “The teacher can change this before class” beside a part's value to put it here.</p>
+          : <p className="s3d-small">What the teacher sees before class, with the values the experiment starts from.</p>}
+        <div className="s3d-setup-form">
+          {document.setup.map((field) => <SetupFieldView key={field.id} experiment={experiment} field={field} />)}
+        </div>
+        {document.rules.length ? (
+          <>
+            <div className="s3d-eyebrow">Checked before class</div>
+            {document.rules.map((rule, index) => <p className="s3d-small" key={`${index}-${rule.message}`}>{rule.message}</p>)}
+          </>
+        ) : null}
+      </Section>
+    </>
+  );
+};
+
+const ExperimentChecks = ({ experiment, cards, onGoTo }: { experiment: ExperimentController; cards: RunCard[]; onGoTo: (id: string) => void }) => {
+  const { document, check, checking, libraryError } = experiment;
+  const items = useMemo(() => checkItems(document, check), [check, document]);
+  const problems = items.filter((item) => item.severity === "error");
+  const warnings = items.filter((item) => item.severity === "warning");
+  const verdict = !check ? undefined
+    : !check.built || !check.verdict ? { tone: "err", label: "Does not build" }
+      : check.verdict.completes ? { tone: "ok", label: `Plays through: ${plural(check.verdict.steps, "step")}` }
+        : { tone: "err", label: `Stops after ${plural(check.verdict.steps, "step")}` };
+  const item = (entry: CheckItem, index: number) => {
+    const owner = entry.owner ? cards.find((card) => card.id === entry.owner) : undefined;
+    return (
+      <div className={`s3d-diag is-${entry.severity === "error" ? "fail" : "warning"}`} key={`${index}-${entry.message}`}>
+        <Icon name={entry.severity === "error" ? "x" : "warn"} />
+        <div>{entry.message}{owner ? <div><button type="button" className="s3d-link" onClick={() => onGoTo(owner.id)}>Go to {owner.title} →</button></div> : null}</div>
+      </div>
+    );
+  };
+  return (
+    <>
+      <div className="s3d-chips">
+        <span className="s3d-chip s3d-chip--err"><Icon name="x" size={12} />{plural(problems.length, "problem")}</span>
+        <span className="s3d-chip s3d-chip--warn"><Icon name="warn" size={12} />{plural(warnings.length, "warning")}</span>
+        {verdict ? <span className={`s3d-chip s3d-chip--${verdict.tone}`}>{verdict.label}</span> : null}
+        {checking && !libraryError ? <span className="s3d-chip s3d-chip--neutral">Checking…</span> : null}
+      </div>
+      <p className="s3d-small">After every change the Studio builds the experiment and plays it with the automatic player.</p>
+      {libraryError ? <div className="s3d-diag is-fail"><Icon name="x" /><div>{libraryError}</div></div> : null}
+      {problems.length ? <><div className="s3d-eyebrow">Problems</div>{problems.map(item)}</> : null}
+      {warnings.length ? <><div className="s3d-eyebrow">Warnings</div>{warnings.map(item)}</> : null}
+      {check && items.length === 0 ? <div className="s3d-small"><Icon name="check" size={12} /> The build and the automatic player found nothing to fix.</div> : null}
+    </>
+  );
+};
+
+export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview, onSheetHeight }: {
+  experiment: ExperimentController;
+  tab: InspectorTab;
+  onTab: (tab: InspectorTab) => void;
+  onToast: Toast;
+  /** Plays the experiment from the start of a part. */
+  onPreview?: (instanceId: string) => void;
+  onSheetHeight?: (share: number) => void;
+}) => {
+  const { document, selection, catalogue, check } = experiment;
+  const cards = useMemo(() => runCards(document, catalogue, check), [catalogue, check, document]);
+  const card = selection && selection.kind !== "item" ? cards.find((candidate) => candidate.kind === selection.kind && candidate.id === selection.id) : undefined;
+  const goTo = (id: string) => {
+    const target = cards.find((candidate) => candidate.id === id);
+    if (!target) return;
+    experiment.setSelection({ kind: target.kind, id });
+    onTab("selected");
+  };
+  const selected = card?.kind === "part" ? <PartInspector key={card.id} experiment={experiment} card={card} cards={cards} onToast={onToast} {...(onPreview ? { onPreview } : {})} />
+    : card?.kind === "group" ? <GroupInspector key={card.id} experiment={experiment} card={card} cards={cards} onToast={onToast} />
+      : <RunOutline experiment={experiment} cards={cards} />;
+  return (
+    <InspectorShell tab={tab} onTab={onTab} {...(onSheetHeight ? { onSheetHeight } : {})} warn={cards.some((entry) => entry.status.tone === "err")}
+      {...(experiment.lastChange ? { lastChange: experiment.lastChange } : {})} canUndo={experiment.canUndo} canRedo={experiment.canRedo} onUndo={experiment.undo} onRedo={experiment.redo}>
+      {tab === "selected" ? selected : tab === "setup" ? <ExperimentSetup experiment={experiment} /> : <ExperimentChecks experiment={experiment} cards={cards} onGoTo={goTo} />}
+    </InspectorShell>
+  );
+};

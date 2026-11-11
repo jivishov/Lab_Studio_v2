@@ -58,7 +58,7 @@ export const entryId = (entry: RunEntry): string => ("part" in entry ? entry.par
 const ROW_STEP = NODE_WIDTH + 72;
 
 /** Where something the check names belongs on the canvas: a part's instance id or a group's id. */
-const ownerOf = (document: ExperimentDocument, check: ExperimentCheck | undefined, at: { instanceId?: string; nodeId?: string }): string | undefined => {
+export const ownerOf = (document: ExperimentDocument, check: ExperimentCheck | undefined, at: { instanceId?: string; nodeId?: string }): string | undefined => {
   const groups = document.steps ?? [];
   if (at.instanceId && (document.parts.some((part) => part.instanceId === at.instanceId) || groups.some((group) => group.id === at.instanceId))) return at.instanceId;
   const nodeId = at.nodeId;
@@ -71,7 +71,34 @@ const ownerOf = (document: ExperimentDocument, check: ExperimentCheck | undefine
   return groups.find((group) => group.steps.some((step) => `${step.id}-node` === nodeId))?.id;
 };
 
-const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
+export const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
+
+/** One thing the last check said, with the part or group it belongs to when it names one. */
+export interface CheckItem {
+  severity: "error" | "warning";
+  message: string;
+  owner?: string;
+}
+
+/**
+ * Everything the last check said, once each and in the order it was found: the parts the library would not make,
+ * the build's own words, then the automatic player's findings.
+ */
+export const checkItems = (document: ExperimentDocument, check: ExperimentCheck | undefined): CheckItem[] => {
+  if (!check) return [];
+  const items: CheckItem[] = [];
+  const seen = new Set<string>();
+  const add = (severity: CheckItem["severity"], message: string, owner: string | undefined) => {
+    const key = `${severity}\u0000${owner ?? ""}\u0000${message}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    items.push({ severity, message, ...(owner ? { owner } : {}) });
+  };
+  for (const [owner, message] of check.refusals) add("error", message, owner);
+  for (const diagnostic of check.diagnostics) add(diagnostic.severity, diagnostic.message, ownerOf(document, check, diagnostic));
+  for (const finding of check.verdict?.findings ?? []) add(finding.severity, finding.message, ownerOf(document, check, finding));
+  return items;
+};
 
 /**
  * Each card's status from the last check: a part the library would not make; an error that stops the build; where

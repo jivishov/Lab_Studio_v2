@@ -26,8 +26,9 @@ import {
   unexposeValue,
   writeBenchItem,
 } from "../studio/experiment/experimentEdits";
-import { runCards } from "../studio/experiment/experimentFlowModel";
+import { checkItems, runCards } from "../studio/experiment/experimentFlowModel";
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
+import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText } from "../studio/experiment/partValues";
 import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
 
 /**
@@ -300,5 +301,90 @@ describe("The parts library in experiment mode", () => {
     expect(cards.get("filtration-3d")).toMatchObject({ steps: filtration.process.nodes.length, equipment: expect.arrayContaining(["filter-paper", "funnel"]) });
     // Before they are made, the cards use the part's title and claim no step count.
     expect(before.flatMap((family) => family.cards).every((card) => card.steps === undefined)).toBe(true);
+  });
+});
+
+describe("The experiment inspector's values and checks", () => {
+  it("shows each of a part's values with the library's label and the limits of the field that sets it", async () => {
+    const { toAdd } = await library();
+    const intro = frozen(await shipped("intro-filtration-demo"));
+    const { entry, technique } = await toAdd("measuring-volume-3d");
+    const rows = partValueRows(intro, "measuring-volume", entry, technique);
+    // One row per configuration slot of the part's technique, in its order.
+    expect(rows.map((row) => row.slot)).toEqual(technique.composition!.configurationSlots!.map((slot) => slot.id));
+    const target = rows.find((row) => row.slot === "targetVolumeMl")!;
+    const pour = rows.find((row) => row.slot === "pourVolumeMl")!;
+    // Both are set by the sample volume on the "Before you start" page; the pour stops 1 mL under the line.
+    expect(target).toMatchObject({ role: "setting", value: 20, field: { id: "sampleVolumeMl" }, sharedUses: 1 });
+    expect(target.offset).toBeUndefined();
+    expect(pour).toMatchObject({ role: "setting", value: 19, offset: -1, field: { id: "sampleVolumeMl" }, sharedUses: 1 });
+    // The library's label, with the field's own unit and limits.
+    expect(target.text.label).toBe(entry.part.settings.find((setting) => setting.slot === "targetVolumeMl")!.label);
+    expect(rowText(target)).toMatchObject({ label: target.text.label, unit: "mL", min: 5, max: 25 });
+    expect(limitsText(rowText(target))).toBe("From 5 to 25 mL.");
+    // A field counts every value it sets: two in the parts, or one in the bench's contents.
+    expect(fieldUses(intro, "sampleVolumeMl")).toBe(2);
+    expect(fieldUses(intro, "workingPortionMl")).toBe(1);
+
+    // A part that reads earlier records shows them as records, with the library's words, not as values to type.
+    const calculation = await toAdd("hard-water-calculation-3d");
+    const withCalculation = addPart(described(), calculation);
+    const records = partValueRows(withCalculation, withCalculation.parts[0].instanceId, calculation.entry, calculation.technique).filter((row) => row.role === "need");
+    expect(records.map((row) => [row.slot, row.text.label])).toEqual(calculation.entry.part.needs.map((need) => [need.slot, need.label]));
+  });
+
+  it("changes a value through the field that sets it, and leaves a value worked out from a field alone", async () => {
+    const { toAdd } = await library();
+    const intro = frozen(await shipped("intro-filtration-demo"));
+    const { entry, technique } = await toAdd("measuring-volume-3d");
+    const [target, pour] = ["targetVolumeMl", "pourVolumeMl"].map((slot) => partValueRows(intro, "measuring-volume", entry, technique).find((row) => row.slot === slot)!);
+    const changed = changeValue(intro, "measuring-volume", target, 22);
+    expect(changed.setup.find((field) => field.id === "sampleVolumeMl")!.defaultValue).toBe(22);
+    expect(changed.parts).toBe(intro.parts);
+    expect(partValueRows(changed, "measuring-volume", entry, technique).find((row) => row.slot === "pourVolumeMl")!.value).toBe(21);
+    expect(changeValue(intro, "measuring-volume", pour, 30)).toBe(intro);
+
+    // A value of the part's own is set on the part.
+    const filtration = await toAdd("filtration-3d");
+    const base = frozen(addPart(described(), filtration));
+    const paper = partValueRows(base, "filtration", filtration.entry, filtration.technique).find((row) => row.slot === "paperMassG")!;
+    expect(paper).toMatchObject({ role: "setting", value: 0.553, sharedUses: 0 });
+    expect(paper.field).toBeUndefined();
+    expect(changeValue(base, "filtration", paper, 0.6).parts[0].values.paperMassG).toBe(0.6);
+  });
+
+  it("takes only a value of the right kind inside its limits, and otherwise says what is wanted", () => {
+    const volume = { valueType: "number" as const, text: { label: "Sample volume", unit: "mL", min: 5, max: 25 } };
+    expect(parseValue(" 12.5 ", volume)).toEqual({ value: 12.5 });
+    expect(parseValue("30", volume)).toEqual({ error: "Sample volume: From 5 to 25 mL." });
+    expect(parseValue("twenty", volume)).toEqual({ error: "Sample volume needs a number in mL." });
+    expect(parseValue("", volume)).toEqual({ error: "Sample volume needs a number in mL." });
+    expect(parseValue("", { valueType: "string", text: { label: "Observation" } })).toEqual({ error: "Observation needs a value." });
+    expect(parseValue("c", { valueType: "string", allowedValues: ["a", "b"], text: { label: "Choice" } })).toEqual({ error: "Choose one of: a, b." });
+    expect(parseValue("false", { valueType: "boolean", text: { label: "Rinse" } })).toEqual({ value: false });
+    expect(limitsText({ min: 0.1, unit: "g" })).toBe("At least 0.1 g.");
+    expect(limitsText({})).toBeUndefined();
+  });
+
+  it("lists what the last check said once each, with the part or group it belongs to", async () => {
+    const { toAdd, studioCheck } = await library();
+    const intro = await shipped("intro-filtration-demo");
+    const introCheck = await studioCheck(intro);
+    const vanishes = introCheck.verdict!.findings.find((finding) => finding.kind === "vanishes")!;
+    expect(checkItems(intro, introCheck)).toEqual([{ severity: "warning", message: vanishes.message, owner: "filtration" }]);
+    expect(checkItems(intro, undefined)).toEqual([]);
+
+    let document = described();
+    for (const id of INTRO) document = addPart(document, await toAdd(id));
+    const check = await studioCheck(document);
+    const items = checkItems(document, check);
+    const stop = check.verdict!.findings.find((finding) => finding.kind === "stops")!;
+    expect(items).toContainEqual({ severity: "error", message: stop.message, owner: "transfer" });
+    expect(new Set(items.map((item) => `${item.severity}|${item.owner}|${item.message}`)).size).toBe(items.length);
+
+    // A document that does not build lists the build's words; one that names no part has no owner.
+    const undescribed = { ...document, description: "" };
+    const refused = checkItems(undescribed, await studioCheck(undescribed));
+    expect(refused.some((item) => item.severity === "error" && item.owner === undefined)).toBe(true);
   });
 });
