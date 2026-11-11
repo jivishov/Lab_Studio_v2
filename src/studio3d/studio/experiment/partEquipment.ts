@@ -1,3 +1,4 @@
+import { definiteEquipmentLabel } from "../../../domain/equipmentLabels";
 import type { CatalogueFile, CatalogueJob, CatalogueTechnique } from "../../experiment/catalogue";
 import type { DocumentBenchItem, DocumentPart, ExperimentDocument } from "../../experiment/document";
 import { assignJob, kindName, newItemForJob } from "./experimentEdits";
@@ -71,6 +72,54 @@ export const jobRows = (document: ExperimentDocument, instanceId: string, entry:
     };
   });
 };
+
+/** A bench item a part takes over from an earlier part: the item, and the nearest part before it that used it. */
+export interface TakenOver {
+  benchId: string;
+  item?: DocumentBenchItem;
+  /** The earlier part, by instance id. */
+  from: string;
+}
+
+/** The bench items a part takes over from the parts before it, in the order of the part's own items. */
+export const takenOver = (document: ExperimentDocument, instanceId: string): TakenOver[] => {
+  const index = document.parts.findIndex((candidate) => candidate.instanceId === instanceId);
+  if (index < 0) return [];
+  const earlier = document.parts.slice(0, index).reverse();
+  return [...new Set(Object.values(document.parts[index].items))].flatMap((benchId) => {
+    const from = earlier.find((other) => Object.values(other.items).includes(benchId));
+    if (!from) return [];
+    const item = document.bench.find((candidate) => candidate.id === benchId);
+    return [{ benchId, ...(item ? { item } : {}), from: from.instanceId }];
+  });
+};
+
+/** "a", "a and b", "a, b and c". */
+export const listText = (words: string[]): string =>
+  words.length < 2 ? (words[0] ?? "") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
+
+/**
+ * One sentence for a part's card: what it takes over and from which part, such as "Takes over the 250 mL beaker
+ * from “Transfer the sample”." Undefined when the part takes nothing over.
+ */
+export const takesOverText = (document: ExperimentDocument, instanceId: string, titleOf: (instanceId: string) => string): string | undefined => {
+  const byPart = new Map<string, string[]>();
+  for (const entry of takenOver(document, instanceId)) {
+    byPart.set(entry.from, [...(byPart.get(entry.from) ?? []), definiteEquipmentLabel(entry.item?.label ?? entry.benchId)]);
+  }
+  if (!byPart.size) return undefined;
+  return `Takes over ${listText([...byPart].map(([from, labels]) => `${listText(labels)} from “${titleOf(from)}”`))}.`;
+};
+
+/** A bench item more than one part uses, with those parts in the order they run (by instance id). */
+export interface SharedItem {
+  item: DocumentBenchItem;
+  parts: string[];
+}
+
+/** Every bench item more than one part uses, in the bench's order: how material moves through the experiment. */
+export const sharedItems = (document: ExperimentDocument): SharedItem[] =>
+  document.bench.map((item) => ({ item, parts: usersOf(document, item.id).map((part) => part.instanceId) })).filter((entry) => entry.parts.length > 1);
 
 /** The change a job's list makes: the bench item chosen (`item:<id>`), or a new one of the kind chosen (`new:<kind>`). */
 export const chooseForJob = (document: ExperimentDocument, instanceId: string, job: CatalogueJob, value: string): ExperimentDocument =>

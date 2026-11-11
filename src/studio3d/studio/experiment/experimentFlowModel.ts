@@ -2,6 +2,7 @@ import { stepName } from "../../check/checkExperiment";
 import { catalogueTechnique, type Catalogue } from "../../experiment/catalogue";
 import type { DocumentPart, DocumentStepGroup, ExperimentDocument } from "../../experiment/document";
 import { NODE_WIDTH } from "../flowModel";
+import { takesOverText } from "./partEquipment";
 import type { ExperimentCheck } from "./useExperimentDraft";
 
 /**
@@ -32,6 +33,8 @@ export interface RunCard {
   /** The kinds of equipment a part uses, for the card's thumbnails. */
   equipment: string[];
   status: RunStatus;
+  /** What a part takes over from the parts before it, as one sentence (S10), such as "Takes over the 250 mL beaker from “Transfer the sample”." */
+  takesOver?: string;
   /** Where the canvas draws it: the teacher's place for it, or its place in the row. */
   position: { x: number; y: number };
 }
@@ -196,7 +199,7 @@ export const runCards = (document: ExperimentDocument, catalogue: Catalogue | un
   const run = runOrder(document);
   const status = statuses(document, run, check);
   const kinds = new Map(document.bench.map((item) => [item.id, item.definitionId]));
-  return run.map((entry, index): RunCard => {
+  const cards = run.map((entry, index): RunCard => {
     const id = entryId(entry);
     const position = document.layout?.[id] ?? { x: index * ROW_STEP, y: 0 };
     if ("group" in entry) {
@@ -216,5 +219,10 @@ export const runCards = (document: ExperimentDocument, catalogue: Catalogue | un
       status: status.get(id)!,
       position,
     };
+  });
+  const titleOf = (instanceId: string) => cards.find((card) => card.id === instanceId)?.title ?? instanceId;
+  return cards.map((card) => {
+    const takesOver = card.kind === "part" ? takesOverText(document, card.id, titleOf) : undefined;
+    return takesOver ? { ...card, takesOver } : card;
   });
 };

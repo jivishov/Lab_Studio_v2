@@ -152,7 +152,10 @@ export const useExperimentDraft = (active: boolean) => {
   /** A whole document in place of the open one (New, Open): undoable like any change. */
   const replace = (label: string, next: ExperimentDocument) => record(label, next, undefined);
 
-  /** A library entry, made with nothing chosen and added where the teacher put it (at the end by default). */
+  /**
+   * A library entry, made with nothing chosen and added where the teacher put it (at the end by default). It shares
+   * the vessel the part before it hands on, and its results are connected as the library suggests (S10).
+   */
   const addFromLibrary = async (entryId: string, index?: number): Promise<string | undefined> => {
     const entry = catalogue && catalogueTechnique(catalogue, entryId);
     if (!entry || !resolve) return undefined;
@@ -164,7 +167,7 @@ export const useExperimentDraft = (active: boolean) => {
       return undefined;
     }
     const added = newPartId(latest.current.document, entry);
-    return edit(`Add ${technique.title}`, (current) => addPart(current, { entry, technique }, index),
+    return edit(`Add ${technique.title}`, (current) => addPart(current, { entry, technique }, index, catalogue),
       { selection: { kind: "part", id: added } }) ? added : undefined;
   };
 

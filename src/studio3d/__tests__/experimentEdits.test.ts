@@ -44,7 +44,7 @@ import {
 } from "../studio/experiment/experimentEdits";
 import { experimentFileName, experimentFileText, readExperimentFile } from "../studio/experiment/experimentFiles";
 import { checkItems, runCards, runVerdict } from "../studio/experiment/experimentFlowModel";
-import { chooseForJob, jobRows, jobsWithChoice } from "../studio/experiment/partEquipment";
+import { chooseForJob, jobRows, jobsWithChoice, listText, sharedItems, takenOver } from "../studio/experiment/partEquipment";
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
 import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText } from "../studio/experiment/partValues";
 import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
@@ -569,6 +569,26 @@ describe("Experiment mode's equipment choices and result connections", () => {
     const result = await studioCheck(intro);
     expect(result.diagnostics).toEqual([]);
     expect(result.verdict!.findings.find((finding) => finding.kind === "stops")?.instanceId).not.toBe("transfer");
+  });
+
+  it("shows on each card what the part takes over, and lists every shared item with the parts it goes through", async () => {
+    const { document, catalogue } = await chain(CHAIN);
+    const cards = runCards(document, catalogue, undefined);
+    const titleOf = (id: string) => cards.find((card) => card.id === id)!.title;
+    const beaker = document.parts[1].items["beaker-250ml-1"];
+    expect(takenOver(document, "hard-water-precipitation")).toEqual([expect.objectContaining({ benchId: beaker, from: "transfer" })]);
+    expect(cards.find((card) => card.id === "hard-water-precipitation")!.takesOver).toBe(`Takes over the 250 mL beaker from “${titleOf("transfer")}”.`);
+    // The filtration takes the beaker from the nearest part before it that used it, not from the transfer.
+    expect(takenOver(document, "filtration").map((entry) => entry.from)).toEqual(["hard-water-precipitation"]);
+    // The first part and the calculation take nothing over.
+    expect(cards[0].takesOver).toBeUndefined();
+    expect(cards.at(-1)!.takesOver).toBeUndefined();
+    expect(sharedItems(document).map(({ item, parts }) => [item.id, parts])).toEqual([
+      [document.parts[0].items["graduated-cylinder-1"], ["measuring-volume", "transfer"]],
+      [beaker, ["transfer", "hard-water-precipitation", "filtration"]],
+      [document.parts[3].items["filter-paper-1"], ["filtration", "drying"]],
+    ]);
+    expect(listText(["a", "b", "c"])).toBe("a, b and c");
   });
 
   it("marks a connection as a guess when another result fits as well, until the teacher confirms or changes it", async () => {
