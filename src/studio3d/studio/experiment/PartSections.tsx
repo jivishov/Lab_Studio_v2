@@ -3,17 +3,22 @@ import type { CatalogueTechnique } from "../../experiment/catalogue";
 import type { DocumentPart } from "../../experiment/document";
 import type { ContentsMaterial, ContentsMaterialKind } from "../../experiment/partChoices";
 import { Icon } from "../../ui/Icon";
+import { ProvenanceChip } from "../../ui/ProvenanceChip";
 import { CommitField, Section } from "../Inspector";
 import { Thumbnail } from "../LibraryPanel";
-import { capital, kindName, liquidLooks, setContentsMaterial, setWord } from "./experimentEdits";
+import { capital, confirmConnection, connectResult, disconnectResult, kindName, liquidLooks, setContentsMaterial, setWord } from "./experimentEdits";
 import { plural } from "./experimentFlowModel";
-import { chooseForJob, jobRows, type JobRow } from "./partEquipment";
+import {
+  choicesFor, connectionRowText, needPoints, needText, resultFor, resultPoints, resultProvenance, type NeedPoint, type ResultChoice,
+} from "./partConnections";
+import { chooseForJob, jobRows, listText, type JobRow } from "./partEquipment";
 import { amountText, contentsFill, lookFill, lookName, materialRows, wordRows, type ContentsMaterialRow, type WordRow } from "./partMaterials";
 import type { ExperimentController } from "./useExperimentDraft";
 
 /**
  * The experiment inspector's sections about what a part works with (stage S10 of the composable 3D plan,
- * 2026-11-11): which bench item does each job, what its vessels start with, and the words its steps use. Each
+ * 2026-11-11): which bench item does each job, what its vessels start with, the words its steps use, and the results
+ * it reads from parts before it. Each
  * change is one labelled `edit`; a change the edits refuse says why in the experiment's message line and changes
  * nothing.
  */
@@ -176,6 +181,103 @@ export const WordingSection = ({ experiment, part, entry }: { experiment: Experi
     <Section title="Wording" defaultOpen={false}>
       <p className="s3d-small">The words the part's steps use. Left empty, a word goes back to the part's own.</p>
       {rows.map((row) => <WordView key={row.word.id} experiment={experiment} part={part} row={row} />)}
+    </Section>
+  );
+};
+
+/** A result's place in the list of choices: the part that records it and the result's name. */
+const choiceValue = (from: ResultChoice["from"]) => JSON.stringify([from.part, from.output]);
+
+/**
+ * One value the part reads, as a plain row: where it comes from, the provenance chip the value takes (its result's),
+ * a guess to confirm, and a list of the results that fit, nearest part first.
+ */
+const ConnectionRow = ({ experiment, part, partTitle, point, titleOf }: {
+  experiment: ExperimentController; part: DocumentPart; partTitle: string; point: NeedPoint; titleOf: (instanceId: string) => string;
+}) => {
+  const { document, catalogue } = experiment;
+  if (!catalogue) return null;
+  const { need } = point;
+  const choices = choicesFor(document, part.instanceId, need, catalogue);
+  const current = point.from ? choiceValue(point.from) : "";
+  const result = point.from ? resultFor(document, point.from, catalogue) : undefined;
+  // A connection the list would not offer (an older document) stays shown, so the list never lies about it.
+  const listed = point.from && result && !choices.some((choice) => choiceValue(choice.from) === current) ? [{ from: point.from, result }, ...choices] : choices;
+  const id = `xconn-${part.instanceId}-${need.slot}`;
+  const choose = (value: string) => {
+    if (!value) {
+      experiment.edit(`Disconnect ${need.label} in ${partTitle}`, (current) => disconnectResult(current, part.instanceId, need.slot));
+      return;
+    }
+    const [from, output] = JSON.parse(value) as [string, string];
+    experiment.edit(`Connect ${need.label} in ${partTitle} to ${titleOf(from)}`, (current) => connectResult(current, part.instanceId, need.slot, { part: from, output }, catalogue));
+  };
+  return (
+    <li className="s3d-conn">
+      <span className="s3d-conn__text">{connectionRowText(point, titleOf)}</span>
+      <span className="s3d-conn__chips">
+        {result ? <ProvenanceChip kind={resultProvenance(result.kind)} /> : point.typed ? <ProvenanceChip kind="teacher" /> : null}
+        {!result && point.standIn ? <span className="s3d-small">default</span> : null}
+        {point.guess ? <span className="s3d-chip s3d-chip--warn">Guess</span> : null}
+        {point.guess ? (
+          <button type="button" className="s3d-link" onClick={() => experiment.edit(`Confirm ${need.label} in ${partTitle}`, (current) => confirmConnection(current, part.instanceId, need.slot))}>
+            Confirm
+          </button>
+        ) : null}
+      </span>
+      <div className="s3d-field">
+        <label htmlFor={id}>Comes from</label>
+        <select id={id} value={current} onChange={(event) => choose(event.target.value)}>
+          <option value="">Not connected</option>
+          {listed.map((choice) => (
+            <option key={choiceValue(choice.from)} value={choiceValue(choice.from)}>{capital(choice.result.label)} · {titleOf(choice.from.part)}</option>
+          ))}
+        </select>
+      </div>
+      {point.guess ? <p className="s3d-small">The Studio chose this because more than one earlier result fits. Confirm it, or choose another.</p> : null}
+      {!choices.length ? <p className="s3d-small">No part before this one records {needText(need)}. Add one earlier in the run, or move this part later.</p> : null}
+    </li>
+  );
+};
+
+/**
+ * The results the part reads from parts before it, each a plain row with a list to change it, and the results it
+ * records that a later part can read, with the parts that read them. The canvas shows the same connections as lines
+ * between the cards' points. Nothing to read or record, no section.
+ */
+export const ConnectionsSection = ({ experiment, part, partTitle, titleOf }: {
+  experiment: ExperimentController; part: DocumentPart; partTitle: string; titleOf: (instanceId: string) => string;
+}) => {
+  const { document, catalogue } = experiment;
+  if (!catalogue) return null;
+  const needs = needPoints(document, part.instanceId, catalogue);
+  const results = resultPoints(document, part.instanceId, catalogue);
+  if (!needs.length && !results.length) return null;
+  return (
+    <Section title="Connections">
+      {needs.length ? (
+        <>
+          <p className="s3d-small">What this part reads from parts before it. On the canvas, drag from a result to the value that reads it.</p>
+          <ul className="s3d-conns">
+            {needs.map((point) => <ConnectionRow key={point.need.slot} experiment={experiment} part={part} partTitle={partTitle} point={point} titleOf={titleOf} />)}
+          </ul>
+        </>
+      ) : null}
+      {results.length ? (
+        <>
+          <div className="s3d-eyebrow">Records</div>
+          <ul className="s3d-conns">
+            {results.map(({ result, readBy }) => (
+              <li className="s3d-conn" key={result.name}>
+                <span className="s3d-conn__text">
+                  {capital(result.label)}: {readBy.length ? `read by ${listText([...new Set(readBy.map((reader) => titleOf(reader.part)))])}` : "no later part reads it"}
+                </span>
+                <span className="s3d-conn__chips"><ProvenanceChip kind={resultProvenance(result.kind)} /></span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </Section>
   );
 };

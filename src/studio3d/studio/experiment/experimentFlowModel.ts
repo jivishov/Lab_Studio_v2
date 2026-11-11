@@ -2,6 +2,7 @@ import { stepName } from "../../check/checkExperiment";
 import { catalogueTechnique, type Catalogue } from "../../experiment/catalogue";
 import type { DocumentPart, DocumentStepGroup, ExperimentDocument } from "../../experiment/document";
 import { NODE_WIDTH } from "../flowModel";
+import { needPoints, resultPoints, type NeedPoint, type ResultPoint } from "./partConnections";
 import { capacityWarnings, takesOverText } from "./partEquipment";
 import type { ExperimentCheck } from "./useExperimentDraft";
 
@@ -37,6 +38,10 @@ export interface RunCard {
   takesOver?: string;
   /** Where the part puts more into a vessel than it holds, one sentence each with both numbers (S10). */
   capacity?: string[];
+  /** The values a part reads from a part before it, as points on the card's left (S10). */
+  needs?: NeedPoint[];
+  /** The results a part records that a later part can read, as points on the card's right (S10). */
+  results?: ResultPoint[];
   /** Where the canvas draws it: the teacher's place for it, or its place in the row. */
   position: { x: number; y: number };
 }
@@ -212,6 +217,8 @@ export const runCards = (document: ExperimentDocument, catalogue: Catalogue | un
     const library = catalogue ? catalogueTechnique(catalogue, part.part) : undefined;
     const equipment = [...new Set(Object.values(part.items).map((benchId) => kinds.get(benchId)).filter((kind): kind is string => Boolean(kind)))];
     const capacity = library ? capacityWarnings(document, id, library) : [];
+    const needs = catalogue ? needPoints(document, id, catalogue) : [];
+    const results = catalogue ? resultPoints(document, id, catalogue) : [];
     return {
       kind: "part",
       id,
@@ -221,6 +228,8 @@ export const runCards = (document: ExperimentDocument, catalogue: Catalogue | un
       equipment,
       status: status.get(id)!,
       ...(capacity.length ? { capacity } : {}),
+      ...(needs.length ? { needs } : {}),
+      ...(results.length ? { results } : {}),
       position,
     };
   });

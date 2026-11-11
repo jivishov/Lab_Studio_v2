@@ -44,6 +44,9 @@ import {
 } from "../studio/experiment/experimentEdits";
 import { experimentFileName, experimentFileText, readExperimentFile } from "../studio/experiment/experimentFiles";
 import { checkItems, runCards, runVerdict } from "../studio/experiment/experimentFlowModel";
+import {
+  choicesFor, connectionRowText, connectionsOf, needHandle, needPoints, resultFor, resultHandle, resultPoints, resultProvenance,
+} from "../studio/experiment/partConnections";
 import { capacityWarnings, chooseForJob, jobRows, jobsWithChoice, listText, sharedItems, takenOver } from "../studio/experiment/partEquipment";
 import { amountText, contentsFill, lookName, materialRows, wordRows } from "../studio/experiment/partMaterials";
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
@@ -681,6 +684,55 @@ describe("Experiment mode's equipment choices and result connections", () => {
     expect((await checkDeclared(document)).diagnostics).toEqual([]);
     expect((await checkDeclared(off)).diagnostics.map((entry) => entry.message)).toEqual([expect.stringMatching(/reads ".+" \(a measurement in mL\), and no result is connected to it\./)]);
     expect(connectResult(off, "hard-water-calculation", "sampleVolumeMeasurementId", { part: "measuring-volume", output: "sample-volume" }, catalogue)).toEqual(document);
+  });
+
+  it("shows a part's results and the values it reads as points to connect, and each connection as a plain row with its result's chip", async () => {
+    const { document, catalogue } = await chain(CHAIN);
+    const titleOf = (instanceId: string) => `“${instanceId}”`;
+    // A notebook entry is not a point: no part reads one.
+    expect(resultPoints(document, "transfer", catalogue)).toEqual([]);
+    expect(resultPoints(document, "filtration", catalogue)).toEqual([
+      { result: expect.objectContaining({ name: "filter-paper-mass" }), readBy: [{ part: "drying", slot: "filterPaperMassMeasurementId" }] },
+    ]);
+    expect(resultPoints(document, "drying", catalogue).map((point) => [point.result.name, point.readBy.length]))
+      .toEqual([["watch-glass-mass", 0], ["combined-mass", 0], ["precipitate-mass", 1]]);
+    const needs = needPoints(document, "hard-water-calculation", catalogue);
+    expect(needs.map((point) => [point.need.slot, point.from, point.guess])).toEqual([
+      ["sampleVolumeMeasurementId", { part: "measuring-volume", output: "sample-volume" }, false],
+      ["precipitateMassCalculationId", { part: "drying", output: "precipitate-mass" }, false],
+    ]);
+    expect(connectionsOf(document)).toHaveLength(3);
+    expect(connectionsOf(document)).toContainEqual({ reader: "drying", slot: "filterPaperMassMeasurementId", from: { part: "filtration", output: "filter-paper-mass" }, guess: false });
+    expect([needHandle("x"), resultHandle("y")]).toEqual(["need:x", "result:y"]);
+
+    // The plain row, and the chip a connected value takes: its result's.
+    const [paper] = needPoints(document, "drying", catalogue);
+    expect(connectionRowText(paper, titleOf)).toBe("The dry filter paper's mass, weighed before filtering: from “filtration”");
+    expect(resultProvenance(resultFor(document, paper.from!, catalogue)!.kind)).toBe("bench");
+    expect(resultProvenance(resultFor(document, needs[1].from!, catalogue)!.kind)).toBe("calculated");
+    expect(resultProvenance("notebook")).toBe("entry");
+    const off = disconnectResult(document, "drying", "filterPaperMassMeasurementId");
+    expect(connectionRowText(needPoints(off, "drying", catalogue)[0], titleOf)).toBe("The dry filter paper's mass, weighed before filtering: not connected");
+
+    // The results a need can take: of a part before it, of its kind and unit, nearest first.
+    expect(choicesFor(document, "drying", paper.need, catalogue).map((choice) => choice.from)).toEqual([{ part: "filtration", output: "filter-paper-mass" }]);
+    expect(choicesFor(document, "hard-water-calculation", needs[0].need, catalogue).map((choice) => choice.from)).toEqual([{ part: "measuring-volume", output: "sample-volume" }]);
+    expect(choicesFor(document, "hard-water-calculation", needs[1].need, catalogue).map((choice) => choice.from)).toEqual([{ part: "drying", output: "precipitate-mass" }]);
+    const moved = movePart(document, "hard-water-calculation", 0);
+    expect(choicesFor(moved, "hard-water-calculation", needs[0].need, catalogue)).toEqual([]);
+
+    // The cards carry the same points.
+    const cards = runCards(document, catalogue, undefined);
+    const drying = cards.find((card) => card.id === "drying")!;
+    expect(drying.needs?.map((point) => point.need.slot)).toEqual(["filterPaperMassMeasurementId"]);
+    expect(drying.results?.map((point) => point.result.name)).toEqual(["watch-glass-mass", "combined-mass", "precipitate-mass"]);
+    expect(cards.find((card) => card.id === "transfer")).not.toHaveProperty("needs");
+    expect(cards.find((card) => card.id === "transfer")).not.toHaveProperty("results");
+
+    // A guess, and a stand-in name nobody chose.
+    const guessed = (await chain(["measuring-volume-3d", "measuring-volume-3d", "hard-water-calculation-3d"])).document;
+    expect(needPoints(guessed, "hard-water-calculation", catalogue).map((point) => [point.guess, point.typed !== undefined, point.standIn]))
+      .toEqual([[true, false, false], [false, true, true]]);
   });
 
   it("gives a job a bench item already on the bench, or a new one of another kind the job allows, and nothing else", async () => {

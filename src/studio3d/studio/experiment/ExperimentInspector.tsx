@@ -7,18 +7,19 @@ import { CommitField, InspectorShell, Section, type InspectorTab } from "../Insp
 import { Thumbnail } from "../LibraryPanel";
 import { SlotControl, SlotField } from "../SetupSlotsForm";
 import {
-  exposeValue, movePart, removePart, removeStepGroup, renamePart, setExperimentInfo, setSetupField, unexposeValue, workOutFrom, type SetupFieldText,
+  exposeValue, movePart, removeBenchItem, removePart, removeStepGroup, renamePart, setExperimentInfo, setSetupField, unexposeValue, unusedBenchItems, workOutFrom,
+  type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
-import { EquipmentSection, MaterialsSection, WordingSection } from "./PartSections";
+import { ConnectionsSection, EquipmentSection, MaterialsSection, WordingSection } from "./PartSections";
 import { checkItems, plural, runCards, runVerdict, type CheckItem, type RunCard } from "./experimentFlowModel";
 import { sharedItems } from "./partEquipment";
-import { changeValue, connectionText, fieldUses, limitsText, parseValue, partValueRows, rowText, type PartValueRow } from "./partValues";
+import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText, type PartValueRow } from "./partValues";
 import type { ExperimentController } from "./useExperimentDraft";
 
 /**
  * The inspector in experiment mode (stage S09 of the composable 3D plan, 2026-11-10; handoff §4.7 with a part where
- * the technique inspector has a step). Selected: a part's title, values and equipment, a group of lab steps, or a
+ * the technique inspector has a step). Selected: a part's title, values, connections and equipment, a group of lab steps, or a
  * starting bench item (the starting bench's own inspector, with the jobs the item does); with nothing selected, the
  * run in order, or in the Starting bench view every item on the bench and the shelf. Setup: what the experiment is for, and the "Before you start" page. Checks:
  * everything the last build and automatic run said. Every change is one labelled `edit`, and a value is shown with
@@ -63,13 +64,12 @@ const CommittedValue = ({ id, value, valueType, allowedValues, text, onCommit }:
 };
 
 /**
- * A value shown, not typed: a record the part reads, a name the Studio gives, or a value worked out from a field.
- * `text` shows words in place of the value: where a connected value comes from.
+ * A value shown, not typed: a name the Studio gives, or a value worked out from a field. (A record the part reads
+ * from an earlier part is in the Connections section.)
  */
-const ReadOnlyValue = ({ id, value, text, unit }: { id: string; value: PartValueRow["value"]; text?: string; unit?: string }) => (
+const ReadOnlyValue = ({ id, value, unit }: { id: string; value: PartValueRow["value"]; unit?: string }) => (
   <output id={id} className="s3d-input s3d-input--readonly">
-    {text !== undefined ? <span>{text}</span>
-      : <span className={typeof value === "string" ? "s3d-mono" : undefined}>{value === undefined ? "No value" : String(value)}</span>}
+    <span className={typeof value === "string" ? "s3d-mono" : undefined}>{value === undefined ? "No value" : String(value)}</span>
     {unit ? <span className="s3d-input__unit s3d-mono">{unit}</span> : null}
   </output>
 );
@@ -114,14 +114,11 @@ const ValueRowView = ({ experiment, part, partTitle, row }: { experiment: Experi
   // A value the "Before you start" page sets with an offset follows that field and is changed there.
   const derived = Boolean(row.field) && row.offset !== undefined;
   const editable = row.role === "setting" && !derived;
-  const cannotShow = row.role === "need" ? "The part reads this record; it is not a value the teacher sets."
-    : row.role === "name" ? "The Studio names this record; nobody types it."
+  const cannotShow = row.role === "name" ? "The Studio names this record; nobody types it."
       : row.valueType === "boolean" ? "A yes-or-no value cannot go on the “Before you start” page."
         : row.value === undefined ? "Give it a value first." : undefined;
   const others = row.sharedUses ? ` The same field sets ${plural(row.sharedUses, "other value")}.` : "";
-  const hint = row.role === "need" ? (row.from ? "Comes from an earlier part's result." : row.value === undefined
-    ? "Not connected to an earlier part's result yet." : "Named by hand, not connected to an earlier part's result.")
-    : row.role === "name" ? "The Studio names this record; nobody types it."
+  const hint = row.role === "name" ? "The Studio names this record; nobody types it."
       : derived ? `Worked out from “${row.field!.label}” on the “Before you start” page: ${row.offset! < 0 ? "minus" : "plus"} ${Math.abs(row.offset!)}${unit}.${others}`
         : [row.field ? `Set on the “Before you start” page as “${row.field.label}”.${others}` : undefined, text.help, limitsText(text)].filter(Boolean).join(" ");
   const commit = (value: number | string | boolean) => edit(
@@ -135,8 +132,7 @@ const ValueRowView = ({ experiment, part, partTitle, row }: { experiment: Experi
     <SlotField fieldId={id} label={text.label} slotId={row.slot} {...(hint ? { hint } : {})}>
       {editable
         ? <CommittedValue id={id} value={row.value} valueType={row.valueType} {...(row.allowedValues ? { allowedValues: row.allowedValues } : {})} text={text} onCommit={commit} />
-        : <ReadOnlyValue id={id} value={row.value} {...(row.from ? { text: connectionText(experiment.document, experiment.catalogue, row.from) } : {})}
-          {...(text.unit ? { unit: text.unit } : {})} />}
+        : <ReadOnlyValue id={id} value={row.value} {...(text.unit ? { unit: text.unit } : {})} />}
       <label className="s3d-xcheck" title={!row.field ? cannotShow : undefined}>
         <input type="checkbox" checked={Boolean(row.field)} disabled={!row.field && Boolean(cannotShow)} onChange={(event) => show(event.target.checked)} />
         <span>The teacher can change this before class</span>
@@ -158,7 +154,8 @@ const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
   const rows = entry && technique ? partValueRows(document, part.instanceId, entry, technique) : undefined;
   const titleOf = (instanceId: string) => cards.find((candidate) => candidate.id === instanceId)?.title ?? instanceId;
   const settings = rows?.filter((row) => row.role === "setting") ?? [];
-  const records = rows?.filter((row) => row.role !== "setting") ?? [];
+  // The values the part reads from earlier parts are in the Connections section, not here.
+  const records = rows?.filter((row) => row.role === "name") ?? [];
   const remove = () => {
     if (edit(`Remove ${card.title}`, (current) => removePart(current, part.instanceId), { selection: undefined })) {
       onToast(`Removed ${card.title}.`, { label: "Undo", run: experiment.undo });
@@ -198,6 +195,7 @@ const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
               </div>
             )}
       </Section>
+      <ConnectionsSection experiment={experiment} part={part} partTitle={card.title} titleOf={titleOf} />
       {entry ? (
         <>
           <EquipmentSection experiment={experiment} part={part} entry={entry} titleOf={titleOf} />
@@ -260,6 +258,31 @@ const ItemInspector = ({ experiment, bench, cards, id }: { experiment: Experimen
     const entry = catalogue ? catalogueTechnique(catalogue, part.part) : undefined;
     return { part, label: entry?.part.jobs.find((job) => job.itemId === itemId)?.label ?? itemId };
   }));
+  const remove = (itemId: string) => {
+    const item = document.bench.find((entry) => entry.id === itemId);
+    experiment.edit(`Remove ${item?.label ?? itemId} from the bench`, (current) => removeBenchItem(current, itemId), { selection: undefined });
+  };
+  if (!jobs.length) {
+    const item = document.bench.find((entry) => entry.id === id);
+    const unused = (
+      <section className="s3d-ins-sec">
+        <div className="s3d-ins-sec__head is-static">Jobs</div>
+        <div className="s3d-diag is-warning"><Icon name="warn" /><div>No part uses it, so the experiment will not build while it is on the bench. Give it a job in a part, or remove it.</div></div>
+      </section>
+    );
+    // The bench draws it once the experiment has built; until then, its name and the Remove button are enough.
+    if (!bench.lab || !item) {
+      return (
+        <>
+          <div className="s3d-eyebrow">Starting equipment</div>
+          <div className="s3d-ins-title">{item?.label ?? id}</div>
+          {unused}
+          {item ? <div className="s3d-row"><button type="button" className="s3d-button s3d-button--danger-quiet" onClick={() => remove(id)}>Remove</button></div> : null}
+        </>
+      );
+    }
+    return <StartingItemInspector source={{ ...bench, remove }} instanceId={id} about={unused} />;
+  }
   const about = (
     <section className="s3d-ins-sec">
       <div className="s3d-ins-sec__head is-static">Jobs</div>
@@ -282,6 +305,7 @@ const ItemInspector = ({ experiment, bench, cards, id }: { experiment: Experimen
 const RunOutline = ({ experiment, cards }: { experiment: ExperimentController; cards: RunCard[] }) => {
   const titleOf = (instanceId: string) => cards.find((card) => card.id === instanceId)?.title ?? instanceId;
   const shared = sharedItems(experiment.document);
+  const unused = unusedBenchItems(experiment.document);
   return (
     <>
       <div className="s3d-eyebrow">Experiment</div>
@@ -311,6 +335,24 @@ const RunOutline = ({ experiment, cards }: { experiment: ExperimentController; c
                   <Thumbnail definitionId={item.definitionId} size={28} />
                   <span>{item.label}<span className="s3d-shared__path">{parts.map(titleOf).join(" → ")}</span></span>
                 </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      {unused.length ? (
+        <>
+          <div className="s3d-eyebrow">Not used by any part</div>
+          <p className="s3d-small">The experiment will not build while these are on the bench. Give each a job in a part, or remove it.</p>
+          <ul className="s3d-shared">
+            {unused.map((item) => (
+              <li key={item.id} className="s3d-shared__unused">
+                <button type="button" onClick={() => experiment.setSelection({ kind: "item", id: item.id })}>
+                  <Thumbnail definitionId={item.definitionId} size={28} />
+                  <span>{item.label}</span>
+                </button>
+                <button type="button" className="s3d-button s3d-button--danger-quiet"
+                  onClick={() => experiment.edit(`Remove ${item.label} from the bench`, (current) => removeBenchItem(current, item.id), { selection: undefined })}>Remove</button>
               </li>
             ))}
           </ul>

@@ -1,8 +1,7 @@
 import { configurationSlots } from "../../../data/techniqueConfiguration";
 import type { TechniqueConfigurationValue, TechniqueDefinition } from "../../../domain/types";
 import { slotLabel } from "../../copy/slotLabels";
-import type { CatalogueFile, CatalogueTechnique } from "../../experiment/catalogue";
-import { declaredIn } from "../../experiment/connections";
+import type { CatalogueTechnique } from "../../experiment/catalogue";
 import { isResultReference, isSetupValue, type DocumentSetupField, type ExperimentDocument, type ResultReference } from "../../experiment/document";
 import { setSetupField, setValue, setupValueOf, type SetupFieldText } from "./experimentEdits";
 
@@ -71,13 +70,6 @@ export const partValueRows = (document: ExperimentDocument, instanceId: string, 
     if (isResultReference(stored)) return { ...base, value: undefined, from: stored.from, sharedUses: 0 };
     return { ...base, value: stored, sharedUses: 0 };
   });
-};
-
-/** Where a connected value comes from, in words: `From “Filter”: the filter paper's mass`. */
-export const connectionText = (document: ExperimentDocument, catalogue: Pick<CatalogueFile, "parts"> | undefined, from: ResultReference["from"]): string => {
-  const producer = document.parts.find((part) => part.instanceId === from.part);
-  const result = producer && catalogue ? declaredIn(catalogue)(producer.part)?.results.find((entry) => entry.name === from.output) : undefined;
-  return `From “${producer?.title ?? from.part}”: ${result?.label ?? from.output}`;
 };
 
 /** The limits in words: "From 5 to 25 mL." */

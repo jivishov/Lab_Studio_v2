@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type DragEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { Handle, Panel, Position, ReactFlow, ReactFlowProvider, type Node, type NodeProps, type OnNodeDrag } from "@xyflow/react";
+import { Handle, Panel, Position, ReactFlow, ReactFlowProvider, type Connection, type Edge, type Node, type NodeProps, type OnNodeDrag } from "@xyflow/react";
 import { Icon } from "../../ui/Icon";
 import {
   EDGE_MARKER, EDGE_TYPES, FLOW_PROPS, FlowBackdrop, LONG_TITLE, Thumbs, ZoomTools, edgeIndexUnder, onGrid, useFlowNodeChanges, useFlowPrefs, useFlowView, viewKey,
@@ -7,18 +7,28 @@ import {
 } from "../flowKit";
 import { NODE_WIDTH } from "../flowModel";
 import { LIBRARY_DRAG_TYPE, readLibraryDrag } from "../libraryDrag";
-import { clearLayout, placeOnCanvas, removePart, removeStepGroup } from "./experimentEdits";
+import { capital, clearLayout, connectResult, placeOnCanvas, removePart, removeStepGroup } from "./experimentEdits";
 import { runCards, type RunCard, type RunStatus } from "./experimentFlowModel";
+import { connectionsOf, needHandle, needText, resultHandle } from "./partConnections";
 import type { ExperimentController, ExperimentSelection } from "./useExperimentDraft";
 
 /**
  * The experiment's canvas (stage S09 of the composable 3D plan, 2026-11-10; handoff §4.4 with one card per part
  * instead of one per step): the parts and the groups of lab steps in the order they run, each with its step count
  * and what the last check said about it. Every change is one labelled `edit`; the arrows show the run order, which
- * the inspector changes, so the cards connect to nothing by hand. A part dragged from the library onto an arrow that
- * leads to a part is inserted before that part; anywhere else on the canvas, it is added at the end.
+ * the inspector changes. A part dragged from the library onto an arrow that leads to a part is inserted before that
+ * part; anywhere else on the canvas, it is added at the end.
+ *
+ * Result connections (S10): a part's card has its results on the right and the values it reads on the left. Dragging
+ * from a result to a need connects them; a connection the check would refuse is not made, and its sentence shows.
+ * A connection the Studio guessed is drawn as one until the teacher confirms or changes it in the inspector.
  */
 type RunNode = Node<{ card: RunCard; isStart: boolean }, "run">;
+/** A connection from a result to a need: dashed, and amber while it is a guess. */
+type LinkEdge = Edge<{ reader: string }, "smoothstep">;
+
+const RUN_IN = "run-in";
+const RUN_OUT = "run-out";
 
 const STATUS_ICON = { ok: "check", warn: "warn", err: "x", neutral: undefined } as const;
 
@@ -35,7 +45,7 @@ const RunNodeView = ({ data, selected }: NodeProps<RunNode>) => {
   return (
     <div className={classes} style={{ width: NODE_WIDTH }}>
       {isStart ? <span className="s3d-node__start"><Icon name="flag" size={11} />START</span> : null}
-      <Handle type="target" position={Position.Left} className="s3d-handle" isConnectable={false} />
+      <Handle type="target" id={RUN_IN} position={Position.Left} className="s3d-handle" isConnectable={false} />
       <div className="s3d-node__head">
         <span className="s3d-node__icon"><Icon name={card.kind === "part" ? "cards" : "list"} size={14} /></span>
         <span className="s3d-eyebrow s3d-node__eyebrow">{card.eyebrow}</span>
@@ -50,7 +60,26 @@ const RunNodeView = ({ data, selected }: NodeProps<RunNode>) => {
       {card.capacity?.length ? <p className="s3d-xnode__capacity" title={card.capacity.join(" ")}><Icon name="warn" size={11} />{card.capacity[0]}</p> : null}
       {card.takesOver ? <p className="s3d-xnode__shared" title={card.takesOver}><Icon name="link" size={11} />{card.takesOver}</p> : null}
       {card.status.reason ? <p className="s3d-xnode__reason" title={card.status.reason}>{card.status.reason}</p> : null}
-      <Handle type="source" position={Position.Right} className="s3d-handle s3d-handle--out" isConnectable={false} />
+      {card.needs?.length || card.results?.length ? (
+        <div className="s3d-xnode__points">
+          {card.needs?.map((point) => (
+            <div key={point.need.slot} className={`s3d-xnode__point is-need${point.from ? " is-linked" : ""}${point.guess ? " is-guess" : ""}`}
+              title={`Reads ${point.need.label} (${needText(point.need)})${point.from ? "" : ". Drag a result of an earlier part here."}`}>
+              <Handle type="target" id={needHandle(point.need.slot)} position={Position.Left} className="s3d-handle s3d-handle--point" isConnectable />
+              <span className="s3d-xnode__point-label">{capital(point.need.label)}</span>
+              {point.guess ? <span className="s3d-xnode__mark is-guess">Guess</span> : !point.from ? <span className="s3d-xnode__mark is-open">Not connected</span> : null}
+            </div>
+          ))}
+          {card.results?.map((point) => (
+            <div key={point.result.name} className={`s3d-xnode__point is-result${point.readBy.length ? " is-linked" : ""}`}
+              title={`Records ${point.result.label}. Drag from here to a value a later part reads.`}>
+              <span className="s3d-xnode__point-label">{capital(point.result.label)}</span>
+              <Handle type="source" id={resultHandle(point.result.name)} position={Position.Right} className="s3d-handle s3d-handle--point" isConnectable />
+            </div>
+          ))}
+        </div>
+      ) : null}
+      <Handle type="source" id={RUN_OUT} position={Position.Right} className="s3d-handle s3d-handle--out" isConnectable={false} />
     </div>
   );
 };
@@ -90,7 +119,6 @@ const ExperimentCanvas = ({ experiment, onInspect, onToast, onAddPart, focusVers
       ...(sizes[id] ? { measured: sizes[id] } : {}),
       data: { card, isStart: index === 0 },
       selected: selectedNodeId === id,
-      connectable: false,
       ariaLabel: `${card.eyebrow}: ${card.title}. ${card.status.label}.`,
     };
   }), [cards, dragPositions, selectedNodeId, sizes]);
@@ -111,7 +139,9 @@ const ExperimentCanvas = ({ experiment, onInspect, onToast, onAddPart, focusVers
     return {
       id,
       source: nodeIdOf(cards[index]),
+      sourceHandle: RUN_OUT,
       target: nodeIdOf(card),
+      targetHandle: RUN_IN,
       type: "condition",
       selectable: false,
       markerEnd: EDGE_MARKER,
@@ -120,7 +150,36 @@ const ExperimentCanvas = ({ experiment, onInspect, onToast, onAddPart, focusVers
     };
   }), [cards, hotEdge, hoveredEdge]);
 
+  // Result connections: drawn only between points both cards show.
+  const links = useMemo<LinkEdge[]>(() => connectionsOf(document).flatMap((link): LinkEdge[] => {
+    const source = cards.find((card) => card.kind === "part" && card.id === link.from.part);
+    const target = cards.find((card) => card.kind === "part" && card.id === link.reader);
+    if (!source?.results?.some((point) => point.result.name === link.from.output) || !target?.needs?.some((point) => point.need.slot === link.slot)) return [];
+    return [{
+      id: `link:${link.reader}:${link.slot}`,
+      source: nodeIdOf(source),
+      sourceHandle: resultHandle(link.from.output),
+      target: nodeIdOf(target),
+      targetHandle: needHandle(link.slot),
+      type: "smoothstep",
+      className: `s3d-link-edge${link.guess ? " is-guess" : ""}`,
+      ...(link.guess ? { label: "Guess" } : {}),
+      data: { reader: link.reader },
+    }];
+  }), [cards, document]);
+
   const cardOf = (nodeId: string) => cards.find((card) => nodeIdOf(card) === nodeId);
+
+  /** A drag from a result to a need: one labelled `edit`, refused with the check's own sentence when it cannot work. */
+  const onConnect = (connection: Connection) => {
+    const producer = cardOf(connection.source);
+    const reader = cardOf(connection.target);
+    const output = connection.sourceHandle?.startsWith("result:") ? connection.sourceHandle.slice("result:".length) : undefined;
+    const slot = connection.targetHandle?.startsWith("need:") ? connection.targetHandle.slice("need:".length) : undefined;
+    if (!producer || !reader || !output || !slot || !catalogue) return;
+    const need = reader.needs?.find((point) => point.need.slot === slot)?.need.label ?? slot;
+    edit(`Connect ${need} in ${reader.title} to ${producer.title}`, (current) => connectResult(current, reader.id, slot, { part: producer.id, output }, catalogue));
+  };
 
   const onNodeDragStop: OnNodeDrag<RunNode> = (event, node) => {
     endDrag();
@@ -184,20 +243,23 @@ const ExperimentCanvas = ({ experiment, onInspect, onToast, onAddPart, focusVers
       onDragLeave={(e) => { if (!wrapRef.current?.contains(e.relatedTarget as globalThis.Node | null)) setHotEdge(undefined); }}
       tabIndex={0} role="application" aria-roledescription="experiment run"
       aria-label="The experiment's parts in the order they run. Arrow keys move along the run; Enter opens the part.">
-      <ReactFlow<RunNode, CondEdge>
+      <ReactFlow<RunNode, CondEdge | LinkEdge>
         nodes={nodes}
-        edges={edges}
+        edges={[...edges, ...links]}
         nodeTypes={nodeTypes}
         edgeTypes={EDGE_TYPES}
         onNodesChange={onNodesChange}
         onNodeDragStop={onNodeDragStop}
         onNodeClick={(_, node) => { const card = cardOf(node.id); if (card) setSelection(selectionOf(card)); }}
+        onConnect={onConnect}
+        isValidConnection={(connection) => Boolean(connection.sourceHandle?.startsWith("result:") && connection.targetHandle?.startsWith("need:"))}
+        onEdgeClick={(_, edge) => { if (edge.type === "smoothstep" && edge.data && "reader" in edge.data) { setSelection({ kind: "part", id: edge.data.reader }); onInspect(); } }}
         onEdgeMouseEnter={(_, edge) => setHoveredEdge(edge.id)}
         onEdgeMouseLeave={() => setHoveredEdge(undefined)}
         onPaneClick={() => setSelection(undefined)}
         onMove={onMove}
         nodesDraggable
-        nodesConnectable={false}
+        nodesConnectable
         {...FLOW_PROPS}
       >
         <FlowBackdrop minimap={minimap} />
