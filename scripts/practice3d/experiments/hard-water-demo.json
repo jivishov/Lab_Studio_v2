@@ -430,7 +430,12 @@
         "firstDryingMinutes": {
           "setup": "firstDryingMinutes"
         },
-        "filterPaperMassMeasurementId": "filtration--filter-paper-mass"
+        "filterPaperMassMeasurementId": {
+          "from": {
+            "part": "filtration",
+            "output": "filter-paper-mass"
+          }
+        }
       }
     },
     {
@@ -439,8 +444,18 @@
       "part": "hard-water-calculation-3d",
       "items": {},
       "values": {
-        "sampleVolumeMeasurementId": "measuring-volume--sample-volume",
-        "precipitateMassCalculationId": "drying--precipitate-mass",
+        "sampleVolumeMeasurementId": {
+          "from": {
+            "part": "measuring-volume",
+            "output": "sample-volume"
+          }
+        },
+        "precipitateMassCalculationId": {
+          "from": {
+            "part": "drying",
+            "output": "precipitate-mass"
+          }
+        },
         "calculationTolerance": 0.5
       }
     }
