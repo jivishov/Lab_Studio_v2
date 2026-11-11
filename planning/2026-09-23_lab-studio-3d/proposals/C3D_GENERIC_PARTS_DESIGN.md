@@ -101,3 +101,19 @@ S05 made filtering, drying, the hardness calculation and measuring a volume gene
 - **`resolvePart` takes three kinds of id**: a part's id (`transfer`), its default technique's id (`transfer-practice`), or a preset's id (`transfer-3d`). `resolve3DTechnique` asks the library only by technique id, because four part ids are also the ids of Pack 1 originals in `public/techniques/`.
 - **`loadCatalogue` takes a reader**, so the build, the tests and the browser each supply their own way to read a file. `load3DCatalogue()` in `labs3d.ts` is the browser's form with no arguments.
 - **The part checks judge parts from their own defaults.** `npm run c3d:check -- --parts` judges each generic part in its composable form, once as it is and once for every other kind of every job. It no longer borrows a bench and values from a shipped experiment, and a part that lacks a default is refused. The presets of generic parts start from what the part before hands them, so they are judged where they are composed, in the shipped experiments.
+
+## What changed in S06 (2026-11-10)
+
+S06 let the calculating part take a teacher's formula for its last step. The design above held; it gained two
+fields and nothing was rewritten. The evidence note is `evidence/C3D_S06_FORMULA_CALCULATIONS_EVIDENCE.md`.
+
+- **A formula is one more choice** (`PartChoices.formula`): the tree as `parseFormula` reads it from what the teacher
+  typed, the unit, any constants, the decimal places, and for each name in the tree the part's need that holds its
+  value. Because each input reads a need's configuration slot, an experiment connects it exactly as it connects the
+  need, and the teacher never types an internal name.
+- **A sheet may have a formula input** (`PartSheet.formula`): the step a formula replaces, a label for teachers, and
+  the setting that holds the tolerance. The build checks that the step is the part's last, that it is a calculation,
+  and that its tolerance reads that setting. Only the calculating part has one.
+- **A formula must read every need the step read.** A preset keeps a need's slot after dropping its stand-in step,
+  and a slot nothing uses is refused, so a formula that left a need unread could not be specialised.
+- **The step's wording goes through the wording inputs**, as every part's does, not through new formula fields.
