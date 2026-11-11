@@ -104,11 +104,13 @@ export const ConfigureWorkflowDialog = ({ technique, pack, onAdd, onClose }: {
  * this browser; other drafts come in as files. A published technique opens read-only until
  * "Edit a copy".
  */
-export const OpenDialog = ({ techniques, loading, draft, onOpen, onImport, onClose }: {
+export const OpenDialog = ({ techniques, loading, draft, experiment, onOpen, onImport, onClose }: {
   techniques: CatalogueTechnique[];
   loading: boolean;
   /** The draft kept in this browser, unless a published technique is open read-only in its place. */
   draft?: { title: string; kind: string; steps: number };
+  /** The experiment built from parts, kept in this browser apart from the draft (S09), to switch to. */
+  experiment?: { title: string; parts: number; onOpen: () => void };
   onOpen: (technique: TechniqueDefinition) => void;
   onImport: () => void;
   onClose: () => void;
@@ -124,6 +126,13 @@ export const OpenDialog = ({ techniques, loading, draft, onOpen, onImport, onClo
             <div className="s3d-open-draft">
               <Icon name={draft.kind === "technique" ? "cards" : "flask"} />
               <span><b>{draft.title}</b><br /><span className="s3d-small">{draft.kind === "technique" ? "Technique" : "Experiment"} · {draft.steps} step{draft.steps === 1 ? "" : "s"} · open now, kept in this browser</span></span>
+            </div>
+          ) : null}
+          {experiment ? (
+            <div className="s3d-open-draft">
+              <Icon name="flask" />
+              <span><b>{experiment.title}</b><br /><span className="s3d-small">Experiment built from parts · {experiment.parts} part{experiment.parts === 1 ? "" : "s"} · kept in this browser</span></span>
+              <button type="button" className="s3d-button" onClick={experiment.onOpen}>Open</button>
             </div>
           ) : null}
           <button type="button" className="s3d-button" onClick={onImport}><Icon name="upload" />Import a draft file…</button>

@@ -20,7 +20,7 @@ import { experimentFileName, experimentFileText } from "./experiment/experimentF
 import { checkItems, runCards, runVerdict } from "./experiment/experimentFlowModel";
 import { ExperimentOpenDialog } from "./experiment/ExperimentOpenDialog";
 import { ExperimentPreview, type PreviewFrom } from "./experiment/ExperimentPreview";
-import { setExperimentInfo } from "./experiment/experimentEdits";
+import { blankExperiment, setExperimentInfo } from "./experiment/experimentEdits";
 import { usePartFamilies } from "./experiment/partsLibrary";
 import { useExperimentDraft } from "./experiment/useExperimentDraft";
 import { FlowView } from "./FlowView";
@@ -207,11 +207,39 @@ export const Studio3D = () => {
       setFlowFocusVersion((v) => v + 1);
     });
   };
-  const createNew = (kind: StudioArtifactKind) => guardReplace(kind === "technique" ? "Start a new technique" : "Start a new experiment", () => {
-    studio.createNew(kind);
+  /**
+   * New (§4.8). A technique replaces the technique draft. An experiment is always one built from parts (S09): it
+   * replaces the experiment kept in this browser and never touches the technique draft, so nothing in the Studio
+   * starts a flat experiment any more; one already in the technique draft still opens there.
+   */
+  const createNew = (kind: "technique" | "experiment") => {
+    if (kind === "technique") {
+      guardReplace("Start a new technique", () => {
+        studio.createNew("technique");
+        setDialog(undefined);
+        setEditing("draft");
+        setView("flow");
+      });
+      return;
+    }
+    const run = () => {
+      const blank = blankExperiment();
+      if (JSON.stringify(experiment.document) !== JSON.stringify(blank)) experiment.replace("New experiment", blank);
+      setPartPreview(undefined);
+      setEditing("experiment");
+      setView("flow");
+    };
+    if (experiment.isEmpty) run();
+    else setDialog({ kind: "replace", action: "Start a new experiment", run, experiment: true });
+  };
+  /** The other draft kept in this browser: the experiment built from parts, or the technique draft. */
+  const switchTo = (next: StudioEditing) => {
     setDialog(undefined);
+    setEditing(next);
     setView("flow");
-  });
+    setTab("selected");
+    setFlowFocusVersion((v) => v + 1);
+  };
   const exportDraft = () => {
     try {
       downloadJson(studioArtifactFilename(artifactKind, draft), serializeStudioArtifact(artifactKind, draft));
@@ -445,7 +473,7 @@ export const Studio3D = () => {
             {newOpen ? (
               <div className="s3d-popmenu s3d-popmenu--right" role="menu" onClick={() => setNewOpen(false)}>
                 <button type="button" role="menuitem" onClick={() => createNew("technique")}><Icon name="cards" />Technique</button>
-                <button type="button" role="menuitem" onClick={() => createNew("lab")}><Icon name="flask" />Experiment</button>
+                <button type="button" role="menuitem" onClick={() => createNew("experiment")}><Icon name="flask" />Experiment</button>
               </div>
             ) : null}
           </span>
@@ -487,7 +515,8 @@ export const Studio3D = () => {
 
       {dialog?.kind === "open" ? (
         <OpenDialog techniques={techniques} loading={loading} onOpen={openPublished} onImport={() => fileRef.current?.click()} onClose={() => setDialog(undefined)}
-          {...(!readOnly ? { draft: { title: draft.title, kind: artifactKind, steps: draft.process.nodes.length } } : {})} />
+          {...(!readOnly ? { draft: { title: draft.title, kind: artifactKind, steps: draft.process.nodes.length } } : {})}
+          experiment={{ title: experiment.document.title, parts: experiment.document.parts.length, onOpen: () => switchTo("experiment") }} />
       ) : null}
       {dialog?.kind === "help" ? <HelpDialog onClose={() => setDialog(undefined)} /> : null}
       {dialog?.kind === "original" ? <OriginalStudioDialog onExport={exportDraft} onClose={() => setDialog(undefined)} /> : null}
@@ -498,7 +527,8 @@ export const Studio3D = () => {
           onConfirm={() => { const run = dialog.run; setDialog(undefined); run(); }} />
       ) : null}
       {dialog?.kind === "open-experiment" ? (
-        <ExperimentOpenDialog current={{ title: experiment.document.title, parts: experiment.document.parts.length }} onOpen={openExperiment} onClose={() => setDialog(undefined)} />
+        <ExperimentOpenDialog current={{ title: experiment.document.title, parts: experiment.document.parts.length }} onOpen={openExperiment} onClose={() => setDialog(undefined)}
+          other={{ title: draft.title, kind: artifactKind, steps: draft.process.nodes.length, readOnly: Boolean(readOnly), onOpen: () => switchTo("draft") }} />
       ) : null}
       {dialog?.kind === "configure" ? (
         <ConfigureWorkflowDialog technique={dialog.technique} pack={dialog.pack} onClose={() => setDialog(undefined)}

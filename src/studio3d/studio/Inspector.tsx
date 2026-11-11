@@ -289,11 +289,15 @@ const EdgeInspector = ({ studio, index, edge, onDelete }: { studio: Studio3DCont
  */
 const ExperimentSummary = ({ studio }: { studio: Studio3DController }) => {
   const { draft } = studio;
-  if (studio.artifactKind !== "lab" || draft.techniques.length === 0 || draft.compositionManifest) return null;
+  if (studio.artifactKind !== "lab" || draft.compositionManifest) return null;
+  // S09: the one added line. A flat draft still opens here as it always has; it is never turned into parts.
+  const older = <p className="s3d-small">This is an older kind of experiment draft, a list of copied steps. New experiments are built from parts: choose New, then Experiment.</p>;
+  if (draft.techniques.length === 0) return older;
   return (
     <>
       <div className="s3d-eyebrow">Experiment draft</div>
       <div className="s3d-ins-title">Flattened from {draft.techniques.length} technique{draft.techniques.length === 1 ? "" : "s"}</div>
+      {older}
       <div className="s3d-note"><b>Techniques are copied with their own equipment.</b> A vessel does not carry across techniques. The compiled path in Phase B does this.</div>
       <ul className="s3d-eq-list">
         {draft.techniques.map((t) => (

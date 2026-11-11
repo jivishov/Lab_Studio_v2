@@ -15,9 +15,11 @@ import { plural } from "./experimentFlowModel";
 
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
-export const ExperimentOpenDialog = ({ current, onOpen, onClose }: {
+export const ExperimentOpenDialog = ({ current, other, onOpen, onClose }: {
   /** The experiment open now. */
   current: { title: string; parts: number };
+  /** The technique draft kept in this browser (which may be an older, flat experiment), to switch to. */
+  other: { title: string; kind: string; steps: number; readOnly: boolean; onOpen: () => void };
   /** Opens a document in place of the current one; `action` names the change, as "Open …". */
   onOpen: (document: ExperimentDocument, action: string) => void;
   onClose: () => void;
@@ -64,6 +66,13 @@ export const ExperimentOpenDialog = ({ current, onOpen, onClose }: {
           <div className="s3d-open-draft">
             <Icon name="flask" />
             <span><b>{current.title}</b><br /><span className="s3d-small">Experiment · {plural(current.parts, "part")} · open now, kept in this browser</span></span>
+          </div>
+          <div className="s3d-open-draft">
+            <Icon name={other.kind === "technique" ? "cards" : "flask"} />
+            <span><b>{other.title}</b><br /><span className="s3d-small">
+              {other.readOnly ? "Published technique, read-only" : other.kind === "technique" ? "Technique draft" : "Older kind of experiment draft"} · {plural(other.steps, "step")}
+            </span></span>
+            <button type="button" className="s3d-button" onClick={other.onOpen}>Open</button>
           </div>
           <button type="button" className="s3d-button" onClick={() => fileRef.current?.click()}><Icon name="upload" />Open a file…</button>
           <input ref={fileRef} type="file" accept=".json,application/json" hidden
