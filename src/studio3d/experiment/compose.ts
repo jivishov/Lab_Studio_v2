@@ -114,8 +114,9 @@ interface Checked {
 const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFor, refusals: Refusals): Checked => {
   const problems: BuildDiagnostic[] = [];
   const problem = (message: string, at: Omit<BuildDiagnostic, "severity" | "message"> = {}) => problems.push({ severity: "error", message, ...at });
-  // What a draft may still lack (`documentShapeProblems` lets it read back without them).
-  for (const key of ["id", "title"] as const) if (!document[key]) problem(`The experiment has no ${key}.`);
+  // What a draft may still lack (`documentShapeProblems` lets it read back without them). The compiler refuses a
+  // teacher's experiment without a description or an audience, in its own words; this says it in the teacher's.
+  for (const key of ["id", "title", "description", "audience"] as const) if (!document[key]) problem(`The experiment has no ${key}.`);
   if (document.parts.length === 0) problem("The experiment has no parts.");
 
   const fields = new Map(document.setup.map((field) => [field.id, { ...field, targets: [] as Lab3DSetupTarget[] } as Lab3DSetupField]));

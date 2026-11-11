@@ -1,0 +1,194 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { checkExperiment } from "../check/checkExperiment";
+import { buildFromDocument } from "../experiment/build";
+import { catalogueTechnique, loadCatalogue, resolvePart } from "../experiment/catalogue";
+import { checkDocument, resolveDocumentParts } from "../experiment/compose";
+import type { ExperimentDocument } from "../experiment/document";
+import {
+  addPart,
+  addStepGroup,
+  blankExperiment,
+  EditRefused,
+  exposeValue,
+  movePart,
+  newPartId,
+  removeBenchItem,
+  removePart,
+  renamePart,
+  setExperimentInfo,
+  setSetupField,
+  setValue,
+  unexposeValue,
+  writeBenchItem,
+} from "../studio/experiment/experimentEdits";
+
+/**
+ * The experiment mode's changes (stage S09 of the composable 3D plan, 2026-11-10), against the parts library and the
+ * shipped experiment documents as they are on disk.
+ */
+const readPublic = async (folder: string, file: string): Promise<unknown> =>
+  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
+
+const library = async () => {
+  const catalogue = await loadCatalogue(readPublic);
+  const resolve = (part: string, choices: Parameters<typeof resolvePart>[2]) => resolvePart(catalogue, part, choices);
+  return {
+    /** A library entry as the Studio adds it: the entry and its technique with nothing chosen. */
+    toAdd: async (id: string) => ({ entry: catalogueTechnique(catalogue, id)!, technique: await resolvePart(catalogue, id, {}) }),
+    check: async (document: ExperimentDocument) => {
+      const { techniques, refusals } = await resolveDocumentParts(document, resolve);
+      return checkDocument(document, (instanceId) => techniques.get(instanceId), refusals);
+    },
+    build: (document: ExperimentDocument) => buildFromDocument({ document, resolvePart: resolve, authority: "teacher" }),
+  };
+};
+
+const shipped = async (id: string) => readPublic("labs-3d/documents", `${id}.json`) as Promise<ExperimentDocument>;
+
+/** Freezes a document all the way down, so a change that writes into the document it is given throws. */
+const frozen = <T>(value: T): T => {
+  if (value && typeof value === "object") {
+    Object.values(value).forEach(frozen);
+    Object.freeze(value);
+  }
+  return value;
+};
+
+const ABOUT = { description: "Measure a hard water sample, then precipitate and filter its calcium.", audience: "Grade 10 chemistry" };
+/** A new experiment with the two things the compiler asks of every teacher's experiment before its parts. */
+const described = () => setExperimentInfo(blankExperiment(), ABOUT);
+
+const INTRO = ["measuring-volume-3d", "transfer-3d", "hard-water-precipitation-3d", "filtration-3d"];
+
+describe("Experiment mode's changes", () => {
+  it("builds the intro filtration's four parts from nothing, each with its own bench and the library's values", async () => {
+    const { toAdd, check, build } = await library();
+    let document = frozen(blankExperiment());
+    for (const id of INTRO) document = frozen(addPart(document, await toAdd(id)));
+    expect(document.parts.map((part) => [part.instanceId, part.part])).toEqual([
+      ["measuring-volume", "measuring-volume-3d"], ["transfer", "transfer-3d"],
+      ["hard-water-precipitation", "hard-water-precipitation-3d"], ["filtration", "filtration-3d"],
+    ]);
+    // Every item of each part's own starting bench, none shared: 4 + 3 + 5 + 9.
+    expect(document.bench).toHaveLength(21);
+    expect(document.parts[1].items).toEqual({ "graduated-cylinder-1": "graduated-cylinder-2", "beaker-250ml-1": "beaker-250ml-1", "wash-bottle-1": "wash-bottle-1" });
+    expect(document.parts[3].items["beaker-250ml-1"]).toBe("beaker-250ml-3");
+    expect(document.parts.map((part) => part.values)).toEqual([
+      { targetVolumeMl: 20, pourVolumeMl: 19 },
+      { transferObservation: "The sample is clear and colourless, and none was spilled." },
+      { reagentVolumeMl: 20, precipitateMassG: 0.0075, precipitateObservation: "A white precipitate forms where the carbonate meets the sample.",
+        completenessObservation: "No new cloudiness where the drop meets the clear liquid." },
+      { paperMassG: 0.553 },
+    ]);
+    expect((await check(document)).diagnostics.map((entry) => entry.message)).toEqual(["The experiment has no description.", "The experiment has no audience."]);
+    document = setExperimentInfo(document, ABOUT);
+    expect((await check(document)).diagnostics).toEqual([]);
+
+    // It builds, and the check plays it honestly: the transfer's own cylinder starts empty, because nothing hands the
+    // measured sample on until bench items are shared (S10).
+    const result = await build(document);
+    if (!result.ok) expect(result.diagnostics).toEqual([]);
+    const verdict = checkExperiment((result as Extract<typeof result, { ok: true }>).built, { answers: {} });
+    expect(verdict.completes).toBe(false);
+    expect(verdict.findings.find((finding) => finding.kind === "stops")).toMatchObject({ instanceId: "transfer" });
+  });
+
+  it("adds a second copy of a part with its own id and bench items, and adds between two parts", async () => {
+    const { toAdd, check } = await library();
+    const transfer = await toAdd("transfer-3d");
+    const once = addPart(described(), transfer);
+    expect(newPartId(once, transfer.entry)).toBe("transfer-2");
+    const twice = addPart(once, transfer);
+    expect(twice.parts.map((part) => part.instanceId)).toEqual(["transfer", "transfer-2"]);
+    expect(Object.values(twice.parts[1].items)).toEqual(["graduated-cylinder-2", "beaker-250ml-2", "wash-bottle-2"]);
+    expect((await check(twice)).diagnostics).toEqual([]);
+
+    const between = addPart(twice, await toAdd("measuring-volume-3d"), 1);
+    expect(between.parts.map((part) => part.instanceId)).toEqual(["transfer", "measuring-volume", "transfer-2"]);
+    expect(movePart(between, "measuring-volume", 0).parts.map((part) => part.instanceId)).toEqual(["measuring-volume", "transfer", "transfer-2"]);
+    expect(renamePart(between, "transfer-2", "  Pour it again ").parts[2].title).toBe("Pour it again");
+    expect(renamePart(renamePart(between, "transfer-2", "Pour"), "transfer-2", " ").parts[2]).not.toHaveProperty("title");
+  });
+
+  it("copies a chromatography preset's model into the experiment, and takes it away with the part", async () => {
+    const { toAdd, check } = await library();
+    const water = await toAdd("paper-chromatography-water-3d");
+    const document = addPart(addPart(described(), water), water);
+    expect(document.chromatographyModels?.map((model) => model.id)).toEqual(["water-food-dyes-paper"]);
+    expect(document.chromatographyModels![0].bands[0]).not.toHaveProperty("expectedRf");
+    expect(document.parts.map((part) => part.models)).toEqual([
+      { "chromatography-water-food-dyes-paper": "water-food-dyes-paper" }, { "chromatography-water-food-dyes-paper": "water-food-dyes-paper" },
+    ]);
+    expect((await check(document)).diagnostics).toEqual([]);
+    expect(removePart(document, "paper-chromatography-water").chromatographyModels).toHaveLength(1);
+    expect(removePart(removePart(document, "paper-chromatography-water"), "paper-chromatography-water-2")).not.toHaveProperty("chromatographyModels");
+  });
+
+  it("removes a part with only what it alone used, and moves the lab steps after it to the part before", async () => {
+    const { check } = await library();
+    const intro = frozen(await shipped("intro-filtration-demo"));
+    const withSteps = frozen(addStepGroup(intro, { title: "Check the beaker", after: "transfer", steps: [
+      { kind: "record", id: "check-beaker", title: "Check the beaker", description: "Look at the beaker and confirm nothing was spilled." },
+    ] }));
+    expect(withSteps.steps).toEqual([expect.objectContaining({ id: "check-the-beaker", after: "transfer" })]);
+    expect((await check(withSteps)).diagnostics).toEqual([]);
+
+    const without = removePart(withSteps, "transfer");
+    // The cylinder, the beaker and the wash bottle do jobs in other parts; only the transfer read its observation.
+    expect(without.bench).toEqual(intro.bench);
+    expect(without.setup.map((field) => field.id)).not.toContain("transferObservation");
+    expect(without.rules).toEqual(intro.rules);
+    expect(without.steps![0].after).toBe("measuring-volume");
+    expect((await check(without)).diagnostics).toEqual([]);
+
+    const noFiltration = removePart(intro, "filtration");
+    expect(noFiltration.bench.map((item) => item.id)).toEqual(intro.bench.map((item) => item.id).filter((id) =>
+      !["analytical-balance-1", "ring-stand-1", "funnel-1", "funnel-stand-1", "filter-paper-1", "erlenmeyer-flask-250ml-1"].includes(id)));
+    expect(noFiltration.setup.map((field) => field.id)).not.toContain("paperMassG");
+    expect((await check(noFiltration)).diagnostics).toEqual([]);
+  });
+
+  it("puts a value on the \"Before you start\" page and takes it off again", async () => {
+    const { toAdd, check } = await library();
+    const base = frozen(addPart(addPart(described(), await toAdd("filtration-3d")), await toAdd("filtration-3d")));
+    const text = { label: "Dry filter paper's mass", unit: "g", min: 0.1, max: 2 };
+    const exposed = exposeValue(base, "filtration", "paperMassG", text);
+    expect(exposed.setup).toEqual([{ id: "paperMassG", label: "Dry filter paper's mass", kind: "number", defaultValue: 0.553, unit: "g", min: 0.1, max: 2 }]);
+    expect(exposed.parts[0].values.paperMassG).toEqual({ setup: "paperMassG" });
+    expect(exposeValue(exposed, "filtration", "paperMassG", text)).toBe(exposed);
+    // The second copy's field gets a free id.
+    const both = exposeValue(exposed, "filtration-2", "paperMassG", text);
+    expect(both.setup.map((field) => field.id)).toEqual(["paperMassG", "paperMassG-2"]);
+    expect((await check(both)).diagnostics).toEqual([]);
+
+    expect(() => setValue(exposed, "filtration", "paperMassG", 0.6)).toThrow(EditRefused);
+    const changed = setSetupField(exposed, "paperMassG", { defaultValue: 0.61 });
+    expect(() => setSetupField(exposed, "paperMassG", { defaultValue: "heavy" })).toThrow(/takes a number/);
+    // Taken off, the slot keeps the value the page gave it, and the field goes.
+    expect(unexposeValue(changed, "filtration", "paperMassG")).toEqual(setValue(base, "filtration", "paperMassG", 0.61));
+    expect(unexposeValue(exposed, "filtration", "paperMassG")).toEqual(base);
+  });
+
+  it("writes a bench item's place and contents, keeping a starting volume set from the setup page while it is unchanged", async () => {
+    const { check } = await library();
+    const intro = frozen(await shipped("intro-filtration-demo"));
+    const stored = intro.bench.find((item) => item.id === "reagent-beaker-1")!;
+    expect(stored.contents.volumeMl).toEqual({ setup: "workingPortionMl" });
+    const drawn = { ...stored, x: 120, y: 80, contents: { ...stored.contents, volumeMl: 50 } };
+    const moved = writeBenchItem(intro, drawn);
+    expect(moved.bench.find((item) => item.id === "reagent-beaker-1")).toEqual({ ...drawn, contents: { ...drawn.contents, volumeMl: { setup: "workingPortionMl" } } });
+    expect(moved.setup).toEqual(intro.setup);
+
+    // A different volume replaces the setup value; the field and the rule about it go, since nothing else reads it.
+    const refilled = writeBenchItem(intro, { ...drawn, contents: { ...drawn.contents, volumeMl: 60 } });
+    expect(refilled.bench.find((item) => item.id === "reagent-beaker-1")!.contents.volumeMl).toBe(60);
+    expect(refilled.setup.map((field) => field.id)).not.toContain("workingPortionMl");
+    expect(refilled.rules).toEqual([intro.rules[0]]);
+    expect((await check(refilled)).diagnostics).toEqual([]);
+
+    expect(() => writeBenchItem(intro, { ...drawn, definitionId: "beaker-250ml" })).toThrow(/another kind of equipment/);
+    expect(() => removeBenchItem(intro, "beaker-250ml-1")).toThrow(/does a job in "Transfer the sample", "Precipitate the calcium" and "Filter the precipitate"/);
+  });
+});
