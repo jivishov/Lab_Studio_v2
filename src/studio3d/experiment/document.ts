@@ -5,8 +5,8 @@ import type { Lab3DRule, Lab3DSetupField } from "../labs3dSetup";
 /**
  * An experiment as one document (stage S07 of the composable 3D plan, 2026-11-10): the bench, the parts, which bench
  * item does which job in each part, the values, the lab steps between the parts, and the fields a teacher can change
- * before class. It is what the 3D lab modules (`scripts/practice3d/labs/*.mjs`) held, as plain data, in their own
- * field names wherever they had one. `compose.ts` checks it and turns it into the compiler's input; the shipped
+ * before class. It is what the 3D lab modules held (`scripts/practice3d/labs/*.mjs`, which it replaced and which are
+ * gone), as plain data, in their own field names wherever they had one. `compose.ts` checks it and turns it into the compiler's input; the shipped
  * experiments are documents under `scripts/practice3d/experiments/`, copied to `public/labs-3d/documents/`.
  *
  * Nothing the build works out is written here: a band's expected Rf, the setup fields' targets and the parts'

@@ -12,7 +12,7 @@ import { presetOf } from "../../src/studio3d/experiment/specialise.ts";
 import { action, INVALID_CASES, node } from "../../src/studio3d/experiment/labSteps.ts";
 
 /** The step builders, shared with the experiments' lab steps since stage S07 (2026-11-10): one implementation, in `labSteps.ts`. */
-export { action, INVALID_CASES, node };
+export { action, node };
 
 export const emptyContents = () => ({
   kind: "empty",
@@ -143,35 +143,3 @@ export const evidenceEffect = (actionId) => ({
  */
 export const twinOf = (practice, { id, dropSteps = [], dropSlots = [] }) =>
   presetOf(practice, undefined, { id, composable: true, choices: { dropSteps, dropSlots } });
-
-/**
- * A setup field's value in a 3D lab module: a part's slot or a bench volume filled from the setup page.
- * `offset` is added to a number field's value: Measure Liquid Volume's pour stops 1 mL under the sample's line.
- */
-export const setup = (fieldId, offset) => ({ setup: fieldId, ...(offset ? { offset } : {}) });
-
-/**
- * A 3D lab module's content as an experiment document (`src/studio3d/experiment/document.ts`, stage S07,
- * 2026-11-10): each part names its technique by id and gives its slots' `values`. The modules go once the
- * documents under `experiments/` replace them.
- */
-export const experiment = (module) => ({
-  format: "lab-studio-experiment",
-  formatVersion: 1,
-  ...module,
-  // A part already in the document's shape (hard water spreads intro's) stays as it is.
-  parts: module.parts.map((part) => {
-    if (!part.technique) return part;
-    const { instanceId, title, technique, items, configuration, models, preserveIds } = part;
-    return { instanceId, ...(title ? { title } : {}), part: technique.id, items, values: configuration, ...(models ? { models } : {}),
-      ...(preserveIds ? { preserveIds } : {}) };
-  }),
-});
-
-/**
- * Lab steps, as the experiment document describes them (`DocumentLabStep`); `expandLabStep` in
- * `src/studio3d/experiment/labSteps.ts` turns each into its action and node when the experiment is composed.
- */
-export const labRecord = (id, title, description, options = {}) => ({ kind: "record", id, title, description, ...options });
-export const labCalculation = (id, title, description, parameters) => ({ kind: "calculation", id, title, description, parameters });
-export const labApproval = (id, title, description, options = {}) => ({ kind: "approval", id, title, description, ...options });
