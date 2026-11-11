@@ -1,4 +1,5 @@
 import type {
+  ActionParameterValue,
   ChromatographyModelDefinition,
   ContentState,
   CompositionEndpoint,
@@ -14,14 +15,27 @@ import { equipmentById } from "../../equipment/catalog";
 import { withOffset, type Lab3DPart, type Lab3DSetupField, type Lab3DSetupTarget, type Lab3DSummary } from "../labs3dSetup";
 import type { BuildDiagnostic } from "./build";
 import {
+  namesRecordedBefore,
+  needLandingProblems,
+  recordText,
+  resolveReference,
+  type ConnectionContext,
+  type DeclaredFor,
+  type Producer,
+  type ResultReader,
+} from "./connections";
+import {
   documentShapeProblems,
+  isResultReference,
   isSetupValue,
+  type DocumentCalculationStep,
   type DocumentLabStep,
   type DocumentPart,
   type DocumentStepGroup,
   type ExperimentDocument,
+  type ResultReference,
 } from "./document";
-import { expandLabStep, type ExpandedLabStep } from "./labSteps";
+import { expandLabStep, readsRecord, type ExpandedLabStep } from "./labSteps";
 import type { PartChoices, ResolvePart } from "./partChoices";
 
 /**
@@ -41,10 +55,15 @@ import type { PartChoices, ResolvePart } from "./partChoices";
  * - Chromatography models are the experiment's own, and a part binds its model slots to them through `models`. Each
  *   band's `expectedRf` is written as its distance over the front, and the 3D loader works it out again from the
  *   teacher's values (`prepared3d.ts`).
+ * - A value that comes from an earlier part's result (`{ from: { part, output } }`, stage S08, 2026-11-11), in a
+ *   part's values or a calculation lab step's parameters, is written as the result's compiled name
+ *   (`connections.ts`), after checking that the connection can work. With the parts library's declarations
+ *   (`declared`), each result a part reads must be connected; one named by hand still works, with a warning.
  *
  * The checks and the composing are one pass (`checkAndCompose`), so a check is written once: it records every
  * problem as a plain sentence naming the part, bench item, field or step, and carries on with what it can, past a
- * part the parts library refused. `validateExperimentDocument` returns those problems; `composeExperiment` throws them.
+ * part the parts library refused. `validateExperimentDocument` returns those problems; `composeExperiment` throws
+ * them when any is an error. A warning alone does not stop the composing.
  */
 
 /** The technique a part of the document resolved to, by the part's instance id. */
@@ -95,7 +114,9 @@ const stepProblems = (step: DocumentLabStep, group: string): string[] => {
   }
   if (step.kind === "calculation") {
     const { parameters } = step;
-    if (typeof parameters !== "object" || parameters === null || typeof parameters.calculationId !== "string" || !parameters.calculationId) {
+    if (typeof parameters === "object" && parameters !== null && isResultReference(parameters.calculationId)) {
+      problems.push(`${name} records its result under another part's result; its calculationId must be a name of its own.`);
+    } else if (typeof parameters !== "object" || parameters === null || typeof parameters.calculationId !== "string" || !parameters.calculationId) {
       problems.push(`${name} names no result: it needs parameters with a calculationId.`);
     }
   }
@@ -107,13 +128,16 @@ interface Checked {
   composed?: ComposedExperiment;
 }
 
+type At = Omit<BuildDiagnostic, "severity" | "message">;
+
 /**
  * The one pass: every check, and when nothing is wrong, the composition source and its summary. Expects a value
  * `documentShapeProblems` accepts.
  */
-const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFor, refusals: Refusals): Checked => {
+const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFor, refusals: Refusals, declared?: DeclaredFor): Checked => {
   const problems: BuildDiagnostic[] = [];
-  const problem = (message: string, at: Omit<BuildDiagnostic, "severity" | "message"> = {}) => problems.push({ severity: "error", message, ...at });
+  const problem = (message: string, at: At = {}) => problems.push({ severity: "error", message, ...at });
+  const warning = (message: string, at: At = {}) => problems.push({ severity: "warning", message, ...at });
   // What a draft may still lack (`documentShapeProblems` lets it read back without them). The compiler refuses a
   // teacher's experiment without a description or an audience, in its own words; this says it in the teacher's.
   for (const key of ["id", "title", "description", "audience"] as const) if (!document[key]) problem(`The experiment has no ${key}.`);
@@ -166,6 +190,19 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       ? { volumeMl: Number(fill(entry.contents.volumeMl, { itemId: entry.id, contents: "volumeMl" }, `The bench item "${entry.label}"'s starting volume`)) } : {}) } as ContentState,
   }));
 
+  /** Each part composed so far, as its results are named once compiled. */
+  const producers = new Map<string, Producer>();
+  const context: ConnectionContext = { document, producers, ...(declared ? { declared } : {}) };
+  /** The compiled name a reference stands for; when the connection cannot work, its sentence and an empty name. */
+  const connected = (reference: ResultReference, reader: ResultReader, at: At): string => {
+    const resolved = resolveReference(context, reference, reader);
+    if ("problem" in resolved) {
+      problem(resolved.problem, at);
+      return "";
+    }
+    return resolved.name;
+  };
+
   const parts: Lab3DPart[] = [];
   const techniqueInstances: TechniqueInstanceRef[] = [];
   for (const part of document.parts) {
@@ -209,14 +246,48 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       };
     }
     const slots = contract.configurationSlots;
+    /** The results the part reads, as the parts library declares them; a need's own sentence says when one is missing. */
+    const needs = new Map((declared?.(part.part)?.needs ?? []).map((need) => [need.slot, need]));
     for (const slot of slots) {
-      if (!(slot.id in part.values)) problem(`${name} has no value for "${slot.id}".`, { ...at, slotId: slot.id });
+      if (!(slot.id in part.values) && !needs.has(slot.id)) problem(`${name} has no value for "${slot.id}".`, { ...at, slotId: slot.id });
     }
     for (const slotId of Object.keys(part.values)) {
       if (!slots.some((slot) => slot.id === slotId)) problem(`${name} has a value for "${slotId}", which the part does not have.`, { ...at, slotId });
     }
-    const configuration = Object.fromEntries(Object.entries(part.values).map(([slotId, value]) =>
-      [slotId, fill(value, { instanceId: part.instanceId, slotId }, `${name}'s value for "${slotId}"`, { ...at, slotId }) as TechniqueConfigurationValue]));
+    const place = { part: part.instanceId };
+    /** The slots that read another part's result: each must carry the name through the compiler as written. */
+    const reading = new Set(needs.keys());
+    const configuration: Record<string, TechniqueConfigurationValue> = {};
+    for (const [slotId, value] of Object.entries(part.values)) {
+      const slotAt = { ...at, slotId };
+      if (!isResultReference(value)) {
+        configuration[slotId] = fill(value, { instanceId: part.instanceId, slotId }, `${name}'s value for "${slotId}"`, slotAt) as TechniqueConfigurationValue;
+        continue;
+      }
+      const slot = slots.find((entry) => entry.id === slotId);
+      const need = needs.get(slotId);
+      if (!slot) continue;
+      if (declared && !need) problem(`${name} connects a result to "${slotId}", which is one of its settings, not a result it reads.`, slotAt);
+      else if (slot.valueType !== "string") problem(`${name} connects a result to "${slotId}", which holds a ${slot.valueType}, not a result's name.`, slotAt);
+      reading.add(slotId);
+      configuration[slotId] = connected(value, { name, place, ...(need ? { label: need.label, kind: need.kind, unit: need.unit } : {}) }, slotAt);
+    }
+    for (const slotId of reading) {
+      for (const message of needLandingProblems(technique, slotId, needs.get(slotId)?.standIn)) problem(message, { ...at, slotId });
+    }
+    for (const need of needs.values()) {
+      if (isResultReference(part.values[need.slot])) continue;
+      const typed = configuration[need.slot];
+      const slotAt = { ...at, slotId: need.slot };
+      if (typeof typed !== "string" || !typed) {
+        problem(`${name} reads ${need.label} (${recordText(need)}), and no result is connected to it. Connect it to a result of a part before it.`, slotAt);
+      } else {
+        warning(`${name} names a result by hand: it reads ${need.label} as "${typed}". ${namesRecordedBefore(context, place).has(typed)
+          ? "Connect it to that part's result instead."
+          : "No part before it records a result by that name, so the experiment may not be finishable. Connect it to a part's result instead."}`, slotAt);
+      }
+    }
+    producers.set(part.instanceId, { instanceId: part.instanceId, technique, values: configuration, ...(part.preserveIds ? { preserveIds: part.preserveIds } : {}) });
     const models = part.models ?? {};
     const modelSlots = contract.modelSlots.map((slot) => slot.id);
     for (const slot of modelSlots) if (!(slot in models)) problem(`${name} has no model for "${slot}".`, at);
@@ -247,6 +318,29 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
   const runIds = new Set(partIds);
   const stepIds = new Set<string>();
   const namesNoPart = (value: string) => value.includes("--") && !partIds.has(value.split("--")[0]);
+  /**
+   * A calculation lab step with each result it reads by reference written as the result's compiled name. Lab steps
+   * are the experiment's own, which the compiler does not rename, so the name is used exactly as written.
+   */
+  const resolveLabStep = (step: DocumentLabStep, after: string | undefined): DocumentLabStep<ActionParameterValue> => {
+    if (step.kind !== "calculation") return step;
+    const at = { nodeId: `${step.id}-node` };
+    const place = { after };
+    const read = (key: string, value: string | ResultReference): string => {
+      const kind = readsRecord(key);
+      if (isResultReference(value)) return connected(value, { name: `The lab step "${step.title}"`, place, ...(kind ? { kind } : {}) }, at);
+      if (kind && namesRecordedBefore(context, place).has(value)) {
+        warning(`The lab step "${step.title}" names a result by hand ("${value}"). Connect it to that part's result instead.`, at);
+      }
+      return value;
+    };
+    const parameters = Object.fromEntries(Object.entries(step.parameters).map(([key, value]) => [key,
+      key === "calculationId" ? value
+        : typeof value === "string" || isResultReference(value) ? read(key, value)
+          : Array.isArray(value) ? (value as Array<unknown>).map((entry) => (typeof entry === "string" || isResultReference(entry) ? read(key, entry) : entry))
+            : value]));
+    return { ...step, parameters: parameters as DocumentCalculationStep<ActionParameterValue>["parameters"] };
+  };
   const expanded = new Map<DocumentStepGroup, ExpandedLabStep[]>();
   for (const group of groups) {
     const title = typeof group.title === "string" && group.title ? group.title : group.id;
@@ -262,7 +356,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
         formed.forEach((message) => problem(message, typeof step.id === "string" ? { nodeId: `${step.id}-node` } : {}));
         continue;
       }
-      const { action, node } = expandLabStep(step);
+      const { action, node } = expandLabStep(resolveLabStep(step, group.after));
       for (const id of [action.id, node.id]) {
         if (stepIds.has(id)) problem(`The lab step id "${id}" is used twice.`, { nodeId: node.id });
         stepIds.add(id);
@@ -273,7 +367,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     }
     expanded.set(group, steps);
   }
-  if (problems.length) return { problems };
+  if (problems.some((entry) => entry.severity === "error")) return { problems };
 
   /** The run: groups before the first part, then each part followed by its groups. */
   type RunEntry = { part: DocumentPart } | { group: DocumentStepGroup };
@@ -333,27 +427,30 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
 /**
  * Everything wrong with a document, each a plain sentence naming what it is about: first its shape, then, if the
  * shape holds, each part against its technique (`techniqueFor`, by the part's instance id, or why the library
- * refused it, `refusals`), the bench, the setup fields, the rules and the lab steps. When there is nothing, also what
- * it composes to. (Not the player's acceptance check, `check/checkExperiment.ts`, which judges a built lab.)
+ * refused it, `refusals`), the connections between parts (with the parts library's declarations, `declared`, also
+ * that each result a part reads is connected), the bench, the setup fields, the rules and the lab steps. When no
+ * problem is an error, also what it composes to. (Not the player's acceptance check, `check/checkExperiment.ts`,
+ * which judges a built lab.)
  */
 export const checkDocument = (
   document: unknown,
   techniqueFor: TechniqueFor,
   refusals: Refusals = new Map(),
+  declared?: DeclaredFor,
 ): { diagnostics: BuildDiagnostic[]; composed?: ComposedExperiment } => {
   const shape = documentShapeProblems(document);
   if (shape.length) return { diagnostics: shape.map((message) => ({ severity: "error", message })) };
-  const { problems, composed } = checkAndCompose(document as ExperimentDocument, techniqueFor, refusals);
+  const { problems, composed } = checkAndCompose(document as ExperimentDocument, techniqueFor, refusals, declared);
   return { diagnostics: problems, ...(composed ? { composed } : {}) };
 };
 
-/** Everything wrong with a document (`checkDocument`); empty when it composes. */
-export const validateExperimentDocument = (document: unknown, techniqueFor: TechniqueFor, refusals?: Refusals): BuildDiagnostic[] =>
-  checkDocument(document, techniqueFor, refusals).diagnostics;
+/** Everything wrong with a document (`checkDocument`), warnings among them; empty when it composes cleanly. */
+export const validateExperimentDocument = (document: unknown, techniqueFor: TechniqueFor, refusals?: Refusals, declared?: DeclaredFor): BuildDiagnostic[] =>
+  checkDocument(document, techniqueFor, refusals, declared).diagnostics;
 
-/** The composition source and its summary; throws, with every problem's sentence, when the document has any. */
-export const composeExperiment = (document: ExperimentDocument, techniqueFor: TechniqueFor, refusals?: Refusals): ComposedExperiment => {
-  const { diagnostics, composed } = checkDocument(document, techniqueFor, refusals);
+/** The composition source and its summary; throws, with every problem's sentence, when any problem is an error. */
+export const composeExperiment = (document: ExperimentDocument, techniqueFor: TechniqueFor, refusals?: Refusals, declared?: DeclaredFor): ComposedExperiment => {
+  const { diagnostics, composed } = checkDocument(document, techniqueFor, refusals, declared);
   if (!composed) throw new Error(`Experiment "${String((document as Partial<ExperimentDocument>)?.id)}" cannot be composed. ${diagnostics.map((entry) => entry.message).join(" ")}`);
   return composed;
 };

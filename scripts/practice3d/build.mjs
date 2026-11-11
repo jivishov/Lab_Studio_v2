@@ -24,7 +24,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { catalogueVersion, cataloguePart, fixedCataloguePart, loadCatalogue, resolvePart } from "../../src/studio3d/experiment/catalogue.ts";
-import { composeExperiment, resolveDocumentParts } from "../../src/studio3d/experiment/compose.ts";
+import { checkDocument, resolveDocumentParts } from "../../src/studio3d/experiment/compose.ts";
+import { declaredIn } from "../../src/studio3d/experiment/connections.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -97,7 +98,10 @@ for (const id of EXPERIMENTS) {
   const document = JSON.parse(readFileSync(join(root, "scripts", "practice3d", "experiments", `${id}.json`), "utf8"));
   if (document.id !== id) throw new Error(`experiments/${id}.json holds the experiment "${document.id}".`);
   const { techniques, refusals } = await resolveDocumentParts(document, (part, choices) => resolvePart(catalogue, part, choices));
-  const { source, summary } = composeExperiment(document, (instanceId) => techniques.get(instanceId), refusals);
+  // A shipped experiment composes with no problem at all, a warning included: no result named by hand (S08).
+  const { diagnostics, composed } = checkDocument(document, (instanceId) => techniques.get(instanceId), refusals, declaredIn(catalogue));
+  if (!composed || diagnostics.length) throw new Error(`experiments/${id}.json: ${diagnostics.map((entry) => entry.message).join(" ")}`);
+  const { source, summary } = composed;
   files.set(`labs-3d/${summary.file}`, json(source));
   files.set(`labs-3d/documents/${id}.json`, json(document));
   labIndex.push(summary);

@@ -11,7 +11,7 @@ import {
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
 import { checkItems, plural, runCards, runVerdict, type CheckItem, type RunCard } from "./experimentFlowModel";
-import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText, type PartValueRow } from "./partValues";
+import { changeValue, connectionText, fieldUses, limitsText, parseValue, partValueRows, rowText, type PartValueRow } from "./partValues";
 import type { ExperimentController } from "./useExperimentDraft";
 
 /**
@@ -60,10 +60,14 @@ const CommittedValue = ({ id, value, valueType, allowedValues, text, onCommit }:
   );
 };
 
-/** A value shown, not typed: a record the part reads, a name the Studio gives, or a value worked out from a field. */
-const ReadOnlyValue = ({ id, value, unit }: { id: string; value: PartValueRow["value"]; unit?: string }) => (
+/**
+ * A value shown, not typed: a record the part reads, a name the Studio gives, or a value worked out from a field.
+ * `text` shows words in place of the value: where a connected value comes from.
+ */
+const ReadOnlyValue = ({ id, value, text, unit }: { id: string; value: PartValueRow["value"]; text?: string; unit?: string }) => (
   <output id={id} className="s3d-input s3d-input--readonly">
-    <span className={typeof value === "string" ? "s3d-mono" : undefined}>{value === undefined ? "No value" : String(value)}</span>
+    {text !== undefined ? <span>{text}</span>
+      : <span className={typeof value === "string" ? "s3d-mono" : undefined}>{value === undefined ? "No value" : String(value)}</span>}
     {unit ? <span className="s3d-input__unit s3d-mono">{unit}</span> : null}
   </output>
 );
@@ -81,7 +85,8 @@ const ValueRowView = ({ experiment, part, partTitle, row }: { experiment: Experi
       : row.valueType === "boolean" ? "A yes-or-no value cannot go on the “Before you start” page."
         : row.value === undefined ? "Give it a value first." : undefined;
   const others = row.sharedUses ? ` The same field sets ${plural(row.sharedUses, "other value")}.` : "";
-  const hint = row.role === "need" ? "For now the part records this itself, in a stand-in step."
+  const hint = row.role === "need" ? (row.from ? "Comes from an earlier part's result." : row.value === undefined
+    ? "Not connected to an earlier part's result yet." : "Named by hand, not connected to an earlier part's result.")
     : row.role === "name" ? "The Studio names this record; nobody types it."
       : derived ? `Worked out from “${row.field!.label}” on the “Before you start” page: ${row.offset! < 0 ? "minus" : "plus"} ${Math.abs(row.offset!)}${unit}.${others}`
         : [row.field ? `Set on the “Before you start” page as “${row.field.label}”.${others}` : undefined, text.help, limitsText(text)].filter(Boolean).join(" ");
@@ -96,7 +101,8 @@ const ValueRowView = ({ experiment, part, partTitle, row }: { experiment: Experi
     <SlotField fieldId={id} label={text.label} slotId={row.slot} {...(hint ? { hint } : {})}>
       {editable
         ? <CommittedValue id={id} value={row.value} valueType={row.valueType} {...(row.allowedValues ? { allowedValues: row.allowedValues } : {})} text={text} onCommit={commit} />
-        : <ReadOnlyValue id={id} value={row.value} {...(text.unit ? { unit: text.unit } : {})} />}
+        : <ReadOnlyValue id={id} value={row.value} {...(row.from ? { text: connectionText(experiment.document, experiment.catalogue, row.from) } : {})}
+          {...(text.unit ? { unit: text.unit } : {})} />}
       <label className="s3d-xcheck" title={!row.field ? cannotShow : undefined}>
         <input type="checkbox" checked={Boolean(row.field)} disabled={!row.field && Boolean(cannotShow)} onChange={(event) => show(event.target.checked)} />
         <span>The teacher can change this before class</span>

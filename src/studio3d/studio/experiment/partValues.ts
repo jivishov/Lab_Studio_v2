@@ -1,8 +1,9 @@
 import { configurationSlots } from "../../../data/techniqueConfiguration";
 import type { TechniqueConfigurationValue, TechniqueDefinition } from "../../../domain/types";
 import { slotLabel } from "../../copy/slotLabels";
-import type { CatalogueTechnique } from "../../experiment/catalogue";
-import { isSetupValue, type DocumentSetupField, type ExperimentDocument } from "../../experiment/document";
+import type { CatalogueFile, CatalogueTechnique } from "../../experiment/catalogue";
+import { declaredIn } from "../../experiment/connections";
+import { isResultReference, isSetupValue, type DocumentSetupField, type ExperimentDocument, type ResultReference } from "../../experiment/document";
 import { setSetupField, setValue, setupValueOf, type SetupFieldText } from "./experimentEdits";
 
 /**
@@ -14,15 +15,17 @@ import { setSetupField, setValue, setupValueOf, type SetupFieldText } from "./ex
 export interface PartValueRow {
   slot: string;
   /**
-   * A setting the teacher sets; a record the part reads, which for now its own stand-in step records (S10 connects
-   * it to an earlier part's result); or a record name the Studio gives, which nobody types.
+   * A setting the teacher sets; a record the part reads, from an earlier part's result (`from`) or named by hand;
+   * or a record name the Studio gives, which nobody types.
    */
   role: "setting" | "need" | "name";
   text: SetupFieldText;
   valueType: "string" | "number" | "boolean";
   allowedValues?: readonly TechniqueConfigurationValue[];
-  /** The value the part plays with now; undefined when it has none. */
+  /** The value the part plays with now; undefined when it has none, or when it comes from another part (`from`). */
   value: number | string | boolean | undefined;
+  /** The earlier part's result the value comes from (S08); the build writes the result's name. */
+  from?: ResultReference["from"];
   /** The "Before you start" field that sets it, when it is on that page. */
   field?: DocumentSetupField;
   /** What is added to the field's value: the pour stops 1 mL under the sample's line. */
@@ -65,8 +68,16 @@ export const partValueRows = (document: ExperimentDocument, instanceId: string, 
       return { ...base, value: setupValueOf(document, stored), ...(field ? { field } : {}), ...(stored.offset !== undefined ? { offset: stored.offset } : {}),
         sharedUses: Math.max(0, fieldUses(document, stored.setup) - 1) };
     }
+    if (isResultReference(stored)) return { ...base, value: undefined, from: stored.from, sharedUses: 0 };
     return { ...base, value: stored, sharedUses: 0 };
   });
+};
+
+/** Where a connected value comes from, in words: `From “Filter”: the filter paper's mass`. */
+export const connectionText = (document: ExperimentDocument, catalogue: Pick<CatalogueFile, "parts"> | undefined, from: ResultReference["from"]): string => {
+  const producer = document.parts.find((part) => part.instanceId === from.part);
+  const result = producer && catalogue ? declaredIn(catalogue)(producer.part)?.results.find((entry) => entry.name === from.output) : undefined;
+  return `From “${producer?.title ?? from.part}”: ${result?.label ?? from.output}`;
 };
 
 /** The limits in words: "From 5 to 25 mL." */

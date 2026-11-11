@@ -6,6 +6,7 @@ import { validateLabCompositionSource } from "../../domain/validation";
 import { applyLab3DSetup, lab3DDefaults, type Lab3DSummary } from "../labs3dSetup";
 import { preparedLab3DSource, withLabStopDistances } from "../prepared3d";
 import { checkDocument, resolveDocumentParts } from "./compose";
+import type { DeclaredFor } from "./connections";
 import { documentShapeProblems, type ExperimentDocument } from "./document";
 import type { ResolvePart } from "./partChoices";
 import { authoredLabView, fillStepText, inRunOrder, labPartLabels } from "./repairs";
@@ -179,6 +180,11 @@ export interface DocumentBuildInput {
   document: ExperimentDocument;
   /** The parts library, bound (`resolvePart` in `catalogue.ts`). */
   resolvePart: ResolvePart;
+  /**
+   * What each part records and reads, as the parts library declares it (`declaredIn` in `connections.ts`). With it
+   * the check also wants every result a part reads connected, and warns about one named by hand.
+   */
+  declared?: DeclaredFor;
   /** The setup page's strings; each field's default where one is left out. */
   values?: Record<string, string>;
   authority: ExperimentAuthority;
@@ -189,17 +195,18 @@ export interface DocumentBuildInput {
  * resolved through the parts library with the document's choices (`resolveDocumentParts`), the document checked
  * against what they resolved to and composed (`compose.ts`), then built as `buildExperiment` builds a source. A
  * problem at any step comes back as diagnostics, never as an exception: the document's shape; or every problem the
- * check finds, a part the library cannot make among them; or the compiler's.
+ * check finds, a part the library cannot make among them; or the compiler's. The check's warnings come back with
+ * the build's diagnostics.
  */
 export const buildFromDocument = async (input: DocumentBuildInput): Promise<BuildResult> => {
   const { document, authority } = input;
   const shape = documentShapeProblems(document);
   if (shape.length) return { ok: false, diagnostics: shape.map((message) => ({ severity: "error", message })) };
   const { techniques, refusals } = await resolveDocumentParts(document, input.resolvePart);
-  const { diagnostics, composed } = checkDocument(document, (instanceId) => techniques.get(instanceId), refusals);
+  const { diagnostics, composed } = checkDocument(document, (instanceId) => techniques.get(instanceId), refusals, input.declared);
   if (!composed) return { ok: false, diagnostics };
   const byId = new Map([...techniques.values()].map((technique) => [technique.id, technique]));
-  return buildExperiment({
+  const built = await buildExperiment({
     source: composed.source,
     summary: composed.summary,
     values: { ...lab3DDefaults(composed.summary), ...input.values },
@@ -210,4 +217,5 @@ export const buildFromDocument = async (input: DocumentBuildInput): Promise<Buil
     },
     authority,
   });
+  return diagnostics.length ? { ...built, diagnostics: [...diagnostics, ...built.diagnostics] } : built;
 };

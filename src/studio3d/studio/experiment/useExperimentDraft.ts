@@ -4,6 +4,7 @@ import { checkExperiment, type ExperimentVerdict } from "../../check/checkExperi
 import { buildFromDocument, type BuildDiagnostic, type BuildResult, type BuiltExperiment } from "../../experiment/build";
 import { catalogueTechnique, resolvePart, type Catalogue } from "../../experiment/catalogue";
 import { resolveDocumentParts } from "../../experiment/compose";
+import { declaredIn } from "../../experiment/connections";
 import type { ExperimentDocument } from "../../experiment/document";
 import { loadExperimentDraft, saveExperimentDraft } from "../../experiment/draftStore";
 import type { PartChoices, ResolvePart } from "../../experiment/partChoices";
@@ -106,6 +107,7 @@ export const useExperimentDraft = (active: boolean) => {
   }, [active, catalogue]);
 
   const resolve = useMemo(() => (catalogue ? resolverFor(catalogue) : undefined), [catalogue]);
+  const declared = useMemo(() => (catalogue ? declaredIn(catalogue) : undefined), [catalogue]);
 
   // The document and selection as the last change left them, so a change made after an await, or two in one
   // event, builds on the one before it rather than on what the last render saw.
@@ -208,7 +210,7 @@ export const useExperimentDraft = (active: boolean) => {
         const { techniques, refusals } = await resolveDocumentParts(document, resolve);
         let result: BuildResult;
         try {
-          result = await buildFromDocument({ document, resolvePart: resolve, authority: "teacher" });
+          result = await buildFromDocument({ document, resolvePart: resolve, ...(declared ? { declared } : {}), authority: "teacher" });
         } catch (error) {
           result = { ok: false, diagnostics: [{ severity: "error", message: `The experiment could not be built: ${messageOf(error)}` }] };
         }
@@ -228,7 +230,7 @@ export const useExperimentDraft = (active: boolean) => {
       })();
     }, CHECK_PAUSE_MS);
     return () => window.clearTimeout(timer);
-  }, [active, check?.revision, document, resolve, revision]);
+  }, [active, check?.revision, declared, document, resolve, revision]);
 
   const clearMessage = useCallback(() => setMessage(undefined), []);
 

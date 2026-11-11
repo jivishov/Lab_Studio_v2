@@ -21,8 +21,20 @@ export interface SetupValue {
   offset?: number;
 }
 
-/** A part's value for one of its configuration slots. S08 adds a reference to an earlier part's result. */
-export type DocumentValue = string | number | boolean | SetupValue;
+/**
+ * A value that comes from another part's result (stage S08, 2026-11-11): `part` is a part's instance id in this
+ * document, `output` the name of one of its results in the parts library (`results[].name` in the catalogue). Compose
+ * writes the result's compiled name in its place (`connections.ts`), so nobody types `filtration--filter-paper-mass`.
+ */
+export interface ResultReference {
+  from: { part: string; output: string };
+}
+
+/** A part's value for one of its configuration slots. */
+export type DocumentValue = string | number | boolean | SetupValue | ResultReference;
+
+/** A lab step's parameter: as the runtime reads it, except that a name it reads may be a reference to a part's result. */
+export type DocumentStepParameter = ActionParameterValue | ResultReference | Array<string | ResultReference>;
 
 /** A starting item on the bench, as the compiler takes it, except that its starting volume may be a setup value. */
 export interface DocumentBenchItem extends Omit<EquipmentInstance, "contents"> {
@@ -63,13 +75,16 @@ export interface DocumentRecordStep {
   input?: { inputMode: ActionInputMode; inputLabel: string; inputOptions?: string[] };
 }
 
-/** A calculation on the parts' evidence, with the template's parameters as the runtime reads them. */
-export interface DocumentCalculationStep {
+/**
+ * A calculation on the parts' evidence, with the template's parameters as the runtime reads them; a name it reads
+ * may be a reference to a part's result instead (`P` is the parameter type: compose resolves the references).
+ */
+export interface DocumentCalculationStep<P = DocumentStepParameter> {
   kind: "calculation";
   id: string;
   title: string;
   description: string;
-  parameters: Record<string, ActionParameterValue> & { calculationId: string };
+  parameters: Record<string, P> & { calculationId: string };
 }
 
 /** A teacher's check: the teacher confirms before the class goes on. */
@@ -84,12 +99,13 @@ export interface DocumentApprovalStep {
   tag?: string;
 }
 
-export type DocumentLabStep = DocumentRecordStep | DocumentCalculationStep | DocumentApprovalStep;
+export type DocumentLabStep<P = DocumentStepParameter> = DocumentRecordStep | DocumentCalculationStep<P> | DocumentApprovalStep;
 
 /**
  * Lab steps that run together: before the first part, or after the part named by `after`. Groups with the same
- * place run in the order written. Lab steps keep their ids; one that names a part's evidence uses the part's
- * compiled name (`<instanceId>--<id>`).
+ * place run in the order written. Lab steps keep their ids; one that reads a part's result names it by a
+ * reference (`{ from: { part, output } }`), or, as older documents do, by the part's compiled name
+ * (`<instanceId>--<id>`).
  */
 export interface DocumentStepGroup {
   id: string;
@@ -135,6 +151,12 @@ export interface ExperimentDocument {
 
 export const isSetupValue = (value: unknown): value is SetupValue =>
   typeof value === "object" && value !== null && typeof (value as Record<string, unknown>).setup === "string";
+
+export const isResultReference = (value: unknown): value is ResultReference => {
+  const from = typeof value === "object" && value !== null ? (value as Record<string, unknown>).from : undefined;
+  return typeof from === "object" && from !== null
+    && typeof (from as Record<string, unknown>).part === "string" && typeof (from as Record<string, unknown>).output === "string";
+};
 
 const isObj = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const isText = (value: unknown): value is string => typeof value === "string" && value.length > 0;

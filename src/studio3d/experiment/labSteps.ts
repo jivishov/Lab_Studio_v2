@@ -132,16 +132,21 @@ const labAction = (
   options: ActionOptions,
 ): ExpandedLabStep["action"] => ({ ...action(id, verb, label, parameters, options), effect });
 
-/** The parameters whose values a calculation reads: each `…measurementId(s)` and `…calculationId(s)`, in any case. */
-const READS = /(measurementids?|calculationids?)$/i;
+/**
+ * The kind of record a calculation's parameter reads, by the parameter's name in any case: each `…measurementId(s)`
+ * a measurement, each `…calculationId(s)` a calculation, except `calculationId`, the calculation's own result.
+ */
+export const readsRecord = (key: string): "measurement" | "calculation" | undefined =>
+  (key === "calculationId" ? undefined : /measurementids?$/i.test(key) ? "measurement" : /calculationids?$/i.test(key) ? "calculation" : undefined);
 
 /**
  * The action and node of a lab step. A record is a note to read and confirm, or, with `input`, the student's own
  * words or choice. A calculation works on the parts' evidence; its effect names its result and every id it reads.
  * A teacher check is a record the teacher confirms; a composition's approval gates are chosen when compiling, not
- * here.
+ * here. A step that reads a result by reference (`{ from }`) is expanded once compose has put the result's compiled
+ * name in its place (`compose.ts`).
  */
-export const expandLabStep = (step: DocumentLabStep): ExpandedLabStep => {
+export const expandLabStep = (step: DocumentLabStep<ActionParameterValue>): ExpandedLabStep => {
   const { id, title, description } = step;
   if (step.kind === "record") {
     const tag = step.tag ?? `${id}-recorded`;
@@ -155,7 +160,7 @@ export const expandLabStep = (step: DocumentLabStep): ExpandedLabStep => {
   if (step.kind === "calculation") {
     const { parameters } = step;
     const read = Object.entries(parameters)
-      .filter(([key]) => key !== "calculationId" && READS.test(key))
+      .filter(([key]) => readsRecord(key) !== undefined)
       .flatMap(([, value]) => (Array.isArray(value) ? value : [value]))
       .filter((value): value is string => typeof value === "string");
     return {
