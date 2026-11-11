@@ -47,6 +47,7 @@ const RunNodeView = ({ data, selected }: NodeProps<RunNode>) => {
         {card.steps !== undefined ? <span className="s3d-chip s3d-chip--neutral">{card.steps} step{card.steps === 1 ? "" : "s"}</span> : null}
         <RunStatusChip status={card.status} />
       </div>
+      {card.capacity?.length ? <p className="s3d-xnode__capacity" title={card.capacity.join(" ")}><Icon name="warn" size={11} />{card.capacity[0]}</p> : null}
       {card.takesOver ? <p className="s3d-xnode__shared" title={card.takesOver}><Icon name="link" size={11} />{card.takesOver}</p> : null}
       {card.status.reason ? <p className="s3d-xnode__reason" title={card.status.reason}>{card.status.reason}</p> : null}
       <Handle type="source" position={Position.Right} className="s3d-handle s3d-handle--out" isConnectable={false} />

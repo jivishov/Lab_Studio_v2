@@ -44,7 +44,7 @@ import {
 } from "../studio/experiment/experimentEdits";
 import { experimentFileName, experimentFileText, readExperimentFile } from "../studio/experiment/experimentFiles";
 import { checkItems, runCards, runVerdict } from "../studio/experiment/experimentFlowModel";
-import { chooseForJob, jobRows, jobsWithChoice, listText, sharedItems, takenOver } from "../studio/experiment/partEquipment";
+import { capacityWarnings, chooseForJob, jobRows, jobsWithChoice, listText, sharedItems, takenOver } from "../studio/experiment/partEquipment";
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
 import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText } from "../studio/experiment/partValues";
 import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
@@ -589,6 +589,25 @@ describe("Experiment mode's equipment choices and result connections", () => {
       [document.parts[3].items["filter-paper-1"], ["filtration", "drying"]],
     ]);
     expect(listText(["a", "b", "c"])).toBe("a, b and c");
+  });
+
+  it("says on the part when what it puts into a vessel is more than the vessel holds, with both numbers", async () => {
+    const { document, catalogue } = await chain(INTRO);
+    const entry = catalogueTechnique(catalogue, "hard-water-precipitation-3d")!;
+    const precipitation = (values: ExperimentDocument["parts"][number]["values"], from = document) =>
+      ({ ...from, parts: from.parts.map((part) => (part.instanceId === "hard-water-precipitation" ? { ...part, values: { ...part.values, ...values } } : part)) });
+    // The library's values fit: 20 mL of sample and 20 mL of reagent in the 250 mL beaker.
+    expect(capacityWarnings(document, "hard-water-precipitation", entry)).toEqual([]);
+    expect(runCards(document, catalogue, undefined).some((card) => card.capacity)).toBe(false);
+    const over = precipitation({ sampleVolumeMl: 130, reagentVolumeMl: 140 });
+    const sentence = "The 250 mL beaker holds 250 mL, but this part puts 270 mL in it (“The sample in the beaker”: 130 mL, “Reagent added”: 140 mL).";
+    expect(capacityWarnings(over, "hard-water-precipitation", entry)).toEqual([sentence]);
+    expect(runCards(over, catalogue, undefined).find((card) => card.id === "hard-water-precipitation")!.capacity).toEqual([sentence]);
+    // A value the "Before you start" page sets counts with its offset.
+    const field = exposeValue(over, "hard-water-precipitation", "sampleVolumeMl", { label: "Sample", unit: "mL" });
+    expect(capacityWarnings(field, "hard-water-precipitation", entry)).toEqual([sentence]);
+    // A slot with no number leaves the declaration unchecked rather than guessed.
+    expect(capacityWarnings(precipitation({ sampleVolumeMl: { from: { part: "transfer", output: "transfer-observation" } } }, over), "hard-water-precipitation", entry)).toEqual([]);
   });
 
   it("marks a connection as a guess when another result fits as well, until the teacher confirms or changes it", async () => {

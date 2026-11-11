@@ -142,6 +142,7 @@ const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
       {card.status.reason && (card.status.tone === "err" || card.status.tone === "warn") ? (
         <div className={`s3d-diag is-${card.status.tone === "err" ? "fail" : "warning"}`}><Icon name={card.status.tone === "err" ? "x" : "warn"} /><div>{card.status.reason}</div></div>
       ) : null}
+      {card.capacity?.map((text) => <div className="s3d-diag is-warning" key={text}><Icon name="warn" /><div>{text}</div></div>)}
       <Section title="Part">
         <CommitField label="Title on the step cards" value={part.title ?? ""}
           onCommit={(title) => edit(title.trim() ? `Rename ${card.title} to ${title.trim()}` : `Give ${card.title} its own title back`, (current) => renamePart(current, part.instanceId, title))} />

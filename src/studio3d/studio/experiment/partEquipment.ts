@@ -1,7 +1,8 @@
 import { definiteEquipmentLabel } from "../../../domain/equipmentLabels";
+import { equipmentById } from "../../../equipment/catalog";
 import type { CatalogueFile, CatalogueJob, CatalogueTechnique } from "../../experiment/catalogue";
-import type { DocumentBenchItem, DocumentPart, ExperimentDocument } from "../../experiment/document";
-import { assignJob, kindName, newItemForJob } from "./experimentEdits";
+import { isSetupValue, type DocumentBenchItem, type DocumentPart, type ExperimentDocument } from "../../experiment/document";
+import { assignJob, capital, kindName, newItemForJob, setupValueOf } from "./experimentEdits";
 
 /**
  * What the experiment inspector shows about a part's equipment (stage S10 of the composable 3D plan, 2026-11-11):
@@ -120,6 +121,34 @@ export interface SharedItem {
 /** Every bench item more than one part uses, in the bench's order: how material moves through the experiment. */
 export const sharedItems = (document: ExperimentDocument): SharedItem[] =>
   document.bench.map((item) => ({ item, parts: usersOf(document, item.id).map((part) => part.instanceId) })).filter((entry) => entry.parts.length > 1);
+
+/**
+ * Where a part puts more into a vessel than the vessel holds, one sentence each with both numbers. The figures are
+ * the parts library's capacity declarations (the slots whose values go into an item, added together) and the
+ * capacity of the bench item's kind in the equipment catalogue, which is the 3D model's fill capacity too. A
+ * declaration with a slot that has no number here (a connected result, a value not given yet) is not checked.
+ */
+export const capacityWarnings = (document: ExperimentDocument, instanceId: string, entry: CatalogueTechnique): string[] => {
+  const part = document.parts.find((candidate) => candidate.instanceId === instanceId);
+  if (!part) return [];
+  const numberOf = (slot: string): number | undefined => {
+    const stored = part.values[slot];
+    const value = isSetupValue(stored) ? setupValueOf(document, stored) : stored;
+    return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+  };
+  const labelOf = (slot: string) => entry.part.settings.find((setting) => setting.slot === slot)?.label ?? slot;
+  return entry.part.capacity.flatMap(({ itemId, slots }) => {
+    const item = document.bench.find((candidate) => candidate.id === part.items[itemId]);
+    const capacity = item ? equipmentById.get(item.definitionId)?.capacity : undefined;
+    if (!item || !capacity || capacity.unit !== "mL" || !(capacity.amount > 0) || !slots.length) return [];
+    const amounts = slots.map((slot) => ({ slot, amount: numberOf(slot) }));
+    if (amounts.some(({ amount }) => amount === undefined)) return [];
+    const total = Math.round(amounts.reduce((sum, { amount }) => sum + amount!, 0) * 1e6) / 1e6;
+    if (total <= capacity.amount) return [];
+    const what = amounts.map(({ slot, amount }) => `“${labelOf(slot)}”: ${amount} mL`).join(", ");
+    return [`${capital(definiteEquipmentLabel(item.label))} holds ${capacity.amount} mL, but this part puts ${total} mL in it (${what}).`];
+  });
+};
 
 /** The change a job's list makes: the bench item chosen (`item:<id>`), or a new one of the kind chosen (`new:<kind>`). */
 export const chooseForJob = (document: ExperimentDocument, instanceId: string, job: CatalogueJob, value: string): ExperimentDocument =>

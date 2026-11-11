@@ -2,7 +2,7 @@ import { stepName } from "../../check/checkExperiment";
 import { catalogueTechnique, type Catalogue } from "../../experiment/catalogue";
 import type { DocumentPart, DocumentStepGroup, ExperimentDocument } from "../../experiment/document";
 import { NODE_WIDTH } from "../flowModel";
-import { takesOverText } from "./partEquipment";
+import { capacityWarnings, takesOverText } from "./partEquipment";
 import type { ExperimentCheck } from "./useExperimentDraft";
 
 /**
@@ -35,6 +35,8 @@ export interface RunCard {
   status: RunStatus;
   /** What a part takes over from the parts before it, as one sentence (S10), such as "Takes over the 250 mL beaker from “Transfer the sample”." */
   takesOver?: string;
+  /** Where the part puts more into a vessel than it holds, one sentence each with both numbers (S10). */
+  capacity?: string[];
   /** Where the canvas draws it: the teacher's place for it, or its place in the row. */
   position: { x: number; y: number };
 }
@@ -209,6 +211,7 @@ export const runCards = (document: ExperimentDocument, catalogue: Catalogue | un
     const technique = check?.techniques.get(id);
     const library = catalogue ? catalogueTechnique(catalogue, part.part) : undefined;
     const equipment = [...new Set(Object.values(part.items).map((benchId) => kinds.get(benchId)).filter((kind): kind is string => Boolean(kind)))];
+    const capacity = library ? capacityWarnings(document, id, library) : [];
     return {
       kind: "part",
       id,
@@ -217,6 +220,7 @@ export const runCards = (document: ExperimentDocument, catalogue: Catalogue | un
       ...(technique ? { steps: technique.process.nodes.length } : {}),
       equipment,
       status: status.get(id)!,
+      ...(capacity.length ? { capacity } : {}),
       position,
     };
   });

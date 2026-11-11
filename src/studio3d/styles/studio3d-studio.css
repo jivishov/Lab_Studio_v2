@@ -383,7 +383,9 @@
 .s3d-shared { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
 .s3d-shared button { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: center; width: 100%; padding: 4px; border: 0; border-radius: 6px; background: transparent; text-align: left; color: var(--ink); cursor: pointer; font-size: 13px; }
 .s3d-shared button:hover { background: var(--bg); }
-.s3d-xnode__shared .s3d-icon { vertical-align: -1px; margin-right: 4px; }
+.s3d-xnode__shared .s3d-icon, .s3d-xnode__capacity .s3d-icon { vertical-align: -1px; margin-right: 4px; }
+/* A part that puts more into a vessel than it holds: the first sentence on the card, all of them in the inspector. */
+.s3d-xnode__capacity { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--warn); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .s3d-shared__path { display: block; font-size: 11.5px; color: var(--ink-2); }
 
 /* ------------------------------------------------------------------ smaller widths (§4.10) */
