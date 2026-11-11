@@ -1,0 +1,764 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "paper-chromatography",
+  "title": "Paper Chromatography",
+  "description": "Predict how water and 2-propanol will move a food-dye mixture up paper, run both trials, measure each band's Rf, and explain the separation from intermolecular attractions.",
+  "audience": "AP Chemistry students",
+  "learningGoals": [
+    "Predict a separation from the attractions among the dyes, the cellulose paper and the solvent",
+    "Run a paper chromatogram with water and with 2-propanol",
+    "Measure the front and each band's centre from the baseline, and calculate each Rf",
+    "Explain the separation with claim, evidence and reasoning"
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles at all times.",
+    "Wash any solution off your skin with plenty of water, and follow your teacher's handling rules for each solvent.",
+    "2-Propanol is flammable: no flames or hot plates near it.",
+    "Keep each chamber closed while it develops, to limit evaporation.",
+    "Used water and food dye go to the sink stream; used 2-propanol goes to the organic waste, never down the sink."
+  ],
+  "bench": [
+    {
+      "id": "water-chamber",
+      "definitionId": "chromatography-chamber",
+      "label": "Chamber for water",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty",
+        "developingChamberClosed": false
+      }
+    },
+    {
+      "id": "propanol-chamber",
+      "definitionId": "chromatography-chamber",
+      "label": "Chamber for 2-propanol",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty",
+        "developingChamberClosed": false
+      }
+    },
+    {
+      "id": "water-strip",
+      "definitionId": "chromatography-paper",
+      "label": "Strip for water",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "paper-unspotted"
+      }
+    },
+    {
+      "id": "propanol-strip",
+      "definitionId": "chromatography-paper",
+      "label": "Strip for 2-propanol",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "paper-unspotted"
+      }
+    },
+    {
+      "id": "water-bottle-1",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "propanol-bottle-1",
+      "definitionId": "propanol-bottle",
+      "label": "2-Propanol",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "2-Propanol",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 200
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder",
+      "label": "100 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "pencil-1",
+      "definitionId": "pencil",
+      "label": "Pencil",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "capillary-1",
+      "definitionId": "capillary-spotter",
+      "label": "Capillary tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "dye-vial-1",
+      "definitionId": "small-vial",
+      "label": "Food dye mixture",
+      "location": "shelf",
+      "contents": {
+        "kind": "mixture",
+        "label": "Food dye mixture",
+        "solutes": [
+          {
+            "id": "teacher-food-dye-mixture",
+            "label": "Teacher-provided food dye mixture",
+            "amount": 1,
+            "unit": "mg"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "food-dye-mixture",
+        "volumeMl": 5
+      }
+    },
+    {
+      "id": "ruler-1",
+      "definitionId": "metric-ruler",
+      "label": "Metric ruler",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "sink-waste-1",
+      "definitionId": "waste-beaker",
+      "label": "Sink waste",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "organic-waste-1",
+      "definitionId": "waste-beaker",
+      "label": "Organic waste",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "chromatographyModels": [
+    {
+      "id": "water-food-dyes-paper",
+      "solventFrontMm": {
+        "setup": "frontMm"
+      },
+      "bands": [
+        {
+          "id": "purple-overlap",
+          "label": "Purple unresolved overlap",
+          "color": "#7e22ce",
+          "distanceMm": {
+            "setup": "waterPurpleOverlapMm"
+          }
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow",
+          "color": "#facc15",
+          "distanceMm": {
+            "setup": "waterYellowMm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "propanol-food-dyes-paper",
+      "solventFrontMm": {
+        "setup": "frontMm"
+      },
+      "bands": [
+        {
+          "id": "blue",
+          "label": "Blue",
+          "color": "#2563eb",
+          "distanceMm": {
+            "setup": "propanolBlueMm"
+          }
+        },
+        {
+          "id": "red",
+          "label": "Red",
+          "color": "#dc2626",
+          "distanceMm": {
+            "setup": "propanolRedMm"
+          }
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow",
+          "color": "#facc15",
+          "distanceMm": {
+            "setup": "propanolYellowMm"
+          }
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "trial-water",
+      "title": "Water trial",
+      "part": "paper-chromatography-water-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "pencil-1": "pencil-1",
+        "capillary-1": "capillary-1",
+        "dye-vial-1": "dye-vial-1",
+        "ruler-1": "ruler-1",
+        "chamber-1": "water-chamber",
+        "paper-1": "water-strip",
+        "water-bottle-1": "water-bottle-1",
+        "sink-waste-1": "sink-waste-1"
+      },
+      "values": {
+        "solventVolumeMl": {
+          "setup": "solventVolumeMl"
+        },
+        "solventDepthMm": 5,
+        "baselineHeightMm": {
+          "setup": "baselineHeightMm"
+        },
+        "spotterLoadVolumeMl": {
+          "setup": "spotterLoadVolumeMl"
+        },
+        "spotVolumeMl": {
+          "setup": "spotVolumeMl"
+        },
+        "spotDryMinutes": {
+          "setup": "spotDryMinutes"
+        },
+        "developMinutes": {
+          "setup": "developMinutes"
+        },
+        "stripDryMinutes": {
+          "setup": "stripDryMinutes"
+        }
+      },
+      "models": {
+        "chromatography-water-food-dyes-paper": "water-food-dyes-paper"
+      },
+      "preserveIds": {
+        "references": {
+          "water": "water",
+          "water-solvent-front": "water-solvent-front",
+          "water-band-purple-overlap": "water-band-purple-overlap",
+          "water-band-yellow": "water-band-yellow"
+        }
+      }
+    },
+    {
+      "instanceId": "trial-propanol",
+      "title": "2-Propanol trial",
+      "part": "paper-chromatography-propanol-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "pencil-1": "pencil-1",
+        "capillary-1": "capillary-1",
+        "dye-vial-1": "dye-vial-1",
+        "ruler-1": "ruler-1",
+        "chamber-1": "propanol-chamber",
+        "paper-1": "propanol-strip",
+        "propanol-bottle-1": "propanol-bottle-1",
+        "organic-waste-1": "organic-waste-1"
+      },
+      "values": {
+        "solventVolumeMl": {
+          "setup": "solventVolumeMl"
+        },
+        "solventDepthMm": 5,
+        "baselineHeightMm": {
+          "setup": "baselineHeightMm"
+        },
+        "spotterLoadVolumeMl": {
+          "setup": "spotterLoadVolumeMl"
+        },
+        "spotVolumeMl": {
+          "setup": "spotVolumeMl"
+        },
+        "spotDryMinutes": {
+          "setup": "spotDryMinutes"
+        },
+        "developMinutes": {
+          "setup": "developMinutes"
+        },
+        "stripDryMinutes": {
+          "setup": "stripDryMinutes"
+        }
+      },
+      "models": {
+        "chromatography-propanol-food-dyes-paper": "propanol-food-dyes-paper"
+      },
+      "preserveIds": {
+        "references": {
+          "propanol": "propanol",
+          "propanol-solvent-front": "propanol-solvent-front",
+          "propanol-band-blue": "propanol-band-blue",
+          "propanol-band-red": "propanol-band-red",
+          "propanol-band-yellow": "propanol-band-yellow"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "prelab",
+      "title": "Safety and prelab",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "review-challenge-safety",
+          "title": "Review the safety notes",
+          "description": "Goggles on at all times. Wash any solution off your skin with plenty of water, and follow your teacher's handling rules for each solvent. 2-Propanol is flammable: no flames nearby. Keep each chamber closed while it develops. Water and food dye go to the sink stream; 2-propanol goes to the organic waste.",
+          "tag": "safety-review"
+        },
+        {
+          "kind": "record",
+          "id": "prelab-capillary-demo",
+          "title": "Watch the capillary demonstration",
+          "description": "Your teacher shows a demonstration: water creeping up a strip of paper. Watch how the water climbs.",
+          "tag": "prelab-demonstration"
+        },
+        {
+          "kind": "record",
+          "id": "prelab-questions",
+          "title": "Answer Prelab Part I",
+          "description": "Answer Prelab Part I. 1: Why does the water creep up the paper? Draw the molecular attractions behind it. 2: Baking powder is sodium bicarbonate, sodium bitartrate and cornstarch. How are the three alike, and how do they differ? Draw how each would sit among water molecules. 3: How would you separate baking powder into its three parts?",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your answers to questions 1 to 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Plan the trials",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "review-molecular-structures",
+          "title": "Review the dye and solvent structures",
+          "description": "Look at the supplied structures of the three dyes, the solvents and cellulose. Mark where each can hydrogen bond, where dipole-dipole attractions or charges act, and where only dispersion forces do. The structures are evidence for a prediction, not a result.",
+          "tag": "structure-evidence"
+        },
+        {
+          "kind": "record",
+          "id": "record-imf-hypothesis",
+          "title": "Record your hypothesis",
+          "description": "Before any trial, predict how each solvent will move the dyes, and why: connect each prediction to the attractions among the dye, the cellulose paper and the solvent.",
+          "tag": "imf-hypothesis",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your hypothesis"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "select-solvents",
+          "title": "Give a reason for each solvent",
+          "description": "Your teacher has chosen water and 2-propanol for these two trials. For each, write a reason it could test your hypothesis, before you see a result.",
+          "tag": "solvent-selection",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "A reason for each solvent"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "configure-repeatable-procedure",
+          "title": "Write the procedure",
+          "description": "Write the steps another student could repeat, with the strip's size, the baseline's height, the solvent's volume and depth, the spotting, and where the front stops: label the chamber, measure and pour the solvent, draw the pencil baseline, spot and dry three times, hang the strip with its foot in the solvent and the spot above it, close the lid, let the front reach the stop distance, mark it at once, and read to the nearest millimetre. Use a fresh strip and fresh solvent for each trial.",
+          "tag": "procedure-design",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your procedure"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "design-data-table",
+          "title": "Design the data table",
+          "description": "Make columns for the solvent and why you chose it, the settings (baseline, solvent volume), the front's distance in mm, each band's colour and centre distance in mm, its Rf, overlap and streaking, where the solvent went, and notes.",
+          "tag": "data-table-design",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your table's columns"
+          }
+        },
+        {
+          "kind": "approval",
+          "id": "submit-procedure-approval",
+          "title": "Teacher's approval",
+          "description": "Your teacher checks that another student could repeat your procedure, from the solvent and labelling to the stop distance, the measuring, the Rf and the disposal, without inventing a step.",
+          "tag": "procedure-approved"
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Compare and explain",
+      "after": "trial-propanol",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "compare-separation",
+          "title": "Compare the two separations",
+          "description": "Compare only what you measured: the number of bands, overlap and spacing, streaking, and each Rf to two significant figures. An Rf holds only for this paper, solvent, temperature and procedure.",
+          "tag": "separation-comparison"
+        },
+        {
+          "kind": "record",
+          "id": "evaluate-hypothesis",
+          "title": "Evaluate your hypothesis",
+          "description": "Does your evidence support, partly support or refute your hypothesis? Tell an unexpected result apart from a trial that went wrong.",
+          "tag": "hypothesis-evaluation",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Supports, partly supports or refutes, and why"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "explain-phase-interactions",
+          "title": "Explain the phases' attractions",
+          "description": "Explain, from each dye's structure, how its attraction to the cellulose (the stationary phase) against its attraction to the solvent (the mobile phase) set how far it moved. Name the band that moved least in each trial: it spent the most time in the stationary phase. Say why.",
+          "tag": "phase-interactions"
+        },
+        {
+          "kind": "record",
+          "id": "draw-process-model",
+          "title": "Draw a model of the chromatogram",
+          "description": "Draw how the chromatography worked: the pencil baseline, the shallow solvent below it, the solvent rising through the cellulose, the front, the separated or overlapping bands, and the two distances each Rf uses. Explain it with the terms stationary phase, mobile phase and intermolecular forces.",
+          "tag": "chromatography-model"
+        },
+        {
+          "kind": "record",
+          "id": "evaluate-green-chemistry",
+          "title": "Weigh the solvents' greenness",
+          "description": "Using only the solvent-guide evidence your teacher supplies (the 2011 GSK guide, a historical reference, not a ranking from memory), decide which of your solvents is greener. Name the attractions it forms with the three dyes.",
+          "tag": "green-chemistry-evidence"
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclude",
+      "after": "trial-propanol",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "write-cer-conclusion",
+          "title": "Write your claim, evidence and reasoning",
+          "description": "Claim which solvent separated this mixture better. Cite the band count, overlap and spacing, your distances and Rf values, and reason from the attractions among dye, cellulose and solvent. An Rf alone does not identify a dye.",
+          "tag": "cer-claim",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your CER"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "record-interpretation-limits",
+          "title": "Record the limits of your results",
+          "description": "Note what limits your results: where you drew the baseline and the front, judging a band's centre, the ruler's millimetre, the spot's size, the lid's seal, the strip touching the wall, evaporation, the solvent's composition, and repeating the trial. An Rf depends on the solvent system: identifying a dye needs more evidence.",
+          "tag": "interpretation-limits"
+        },
+        {
+          "kind": "record",
+          "id": "complete-postlab-solubility",
+          "title": "Complete the Postlab Assessment",
+          "description": "Explain which intermolecular forces make pyridine soluble in water and leave benzene insoluble. Relate it to chromatography, without taking solubility alone as proof of a band's identity.",
+          "tag": "postlab-solubility",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your postlab answer"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "solventVolumeMl",
+      "label": "Solvent in each chamber",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 4,
+      "min": 2,
+      "max": 6,
+      "help": "Measured in the graduated cylinder and poured in. Its depth up the strip is worked out from the chamber's shape and must stay below the baseline."
+    },
+    {
+      "id": "baselineHeightMm",
+      "label": "Baseline height",
+      "unit": "mm",
+      "kind": "number",
+      "defaultValue": 15,
+      "min": 10,
+      "max": 25,
+      "help": "How far above the strip's lower edge the pencil baseline is drawn."
+    },
+    {
+      "id": "spotterLoadVolumeMl",
+      "label": "Dye drawn into the capillary",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 0.03,
+      "min": 0.01,
+      "max": 0.05,
+      "help": "The 1 mm bore capillary holds 0.059 mL when full."
+    },
+    {
+      "id": "spotVolumeMl",
+      "label": "Dye left by each touch",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 0.005,
+      "min": 0.001,
+      "max": 0.02,
+      "help": "Three touches, each dried before the next."
+    },
+    {
+      "id": "spotDryMinutes",
+      "label": "Time for a spot to dry",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 1,
+      "min": 0.5,
+      "max": 5,
+      "help": "Run fast on the step clock."
+    },
+    {
+      "id": "developMinutes",
+      "label": "Development time",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 10,
+      "min": 3,
+      "max": 30,
+      "help": "Run fast on the step clock while the solvent rises."
+    },
+    {
+      "id": "stripDryMinutes",
+      "label": "Time for the strip to dry",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 5,
+      "min": 1,
+      "max": 15,
+      "help": "Run fast on the step clock."
+    },
+    {
+      "id": "frontMm",
+      "label": "Solvent front, from the baseline",
+      "unit": "mm",
+      "kind": "number",
+      "defaultValue": 80,
+      "min": 40,
+      "max": 85,
+      "help": "Where each strip's front stops. The student reads it with the ruler; it is the denominator of every Rf."
+    },
+    {
+      "id": "waterPurpleOverlapMm",
+      "label": "Water: purple overlap's centre",
+      "unit": "mm",
+      "kind": "number",
+      "defaultValue": 59,
+      "min": 1,
+      "max": 85,
+      "help": "From the baseline, on the water strip. The student reads it; its Rf is this over the front."
+    },
+    {
+      "id": "waterYellowMm",
+      "label": "Water: yellow band's centre",
+      "unit": "mm",
+      "kind": "number",
+      "defaultValue": 66,
+      "min": 1,
+      "max": 85,
+      "help": "From the baseline, on the water strip."
+    },
+    {
+      "id": "propanolBlueMm",
+      "label": "2-Propanol: blue band's centre",
+      "unit": "mm",
+      "kind": "number",
+      "defaultValue": 28,
+      "min": 1,
+      "max": 85,
+      "help": "From the baseline, on the 2-propanol strip."
+    },
+    {
+      "id": "propanolRedMm",
+      "label": "2-Propanol: red band's centre",
+      "unit": "mm",
+      "kind": "number",
+      "defaultValue": 49,
+      "min": 1,
+      "max": 85,
+      "help": "From the baseline, on the 2-propanol strip."
+    },
+    {
+      "id": "propanolYellowMm",
+      "label": "2-Propanol: yellow band's centre",
+      "unit": "mm",
+      "kind": "number",
+      "defaultValue": 68,
+      "min": 1,
+      "max": 85,
+      "help": "From the baseline, on the 2-propanol strip."
+    }
+  ],
+  "rules": [
+    {
+      "fields": [
+        "frontMm",
+        "baselineHeightMm"
+      ],
+      "plus": 0,
+      "atMost": 100,
+      "message": "The front must stop at least 10 mm below the top of the 110 mm strip: lower the front or the baseline."
+    },
+    {
+      "fields": [
+        "spotVolumeMl",
+        "spotVolumeMl",
+        "spotVolumeMl"
+      ],
+      "plus": 0,
+      "atMost": "spotterLoadVolumeMl",
+      "message": "The capillary must hold the three touches: draw up more dye or leave less with each touch."
+    },
+    {
+      "fields": [
+        "waterPurpleOverlapMm"
+      ],
+      "plus": 1,
+      "atMost": "frontMm",
+      "message": "Each band's centre must lie below the solvent front, at least 1 mm under it."
+    },
+    {
+      "fields": [
+        "waterYellowMm"
+      ],
+      "plus": 1,
+      "atMost": "frontMm",
+      "message": "Each band's centre must lie below the solvent front, at least 1 mm under it."
+    },
+    {
+      "fields": [
+        "propanolBlueMm"
+      ],
+      "plus": 1,
+      "atMost": "frontMm",
+      "message": "Each band's centre must lie below the solvent front, at least 1 mm under it."
+    },
+    {
+      "fields": [
+        "propanolRedMm"
+      ],
+      "plus": 1,
+      "atMost": "frontMm",
+      "message": "Each band's centre must lie below the solvent front, at least 1 mm under it."
+    },
+    {
+      "fields": [
+        "propanolYellowMm"
+      ],
+      "plus": 1,
+      "atMost": "frontMm",
+      "message": "Each band's centre must lie below the solvent front, at least 1 mm under it."
+    }
+  ],
+  "modelAnswers": {
+    "prelab-questions": "The water climbs the paper by capillary action; cellulose hydrogen bonds to water; a dye held by the paper lags.",
+    "record-imf-hypothesis": "2-Propanol will separate the dyes more than water, because the dyes differ in how strongly they hold to the paper against it.",
+    "select-solvents": "Water: very polar, hydrogen bonds strongly. 2-Propanol: less polar, so the dyes' attraction to the paper matters more.",
+    "configure-repeatable-procedure": "Label, measure 4 mL, pour, baseline at 15 mm, spot and dry three times, hang, close, develop, mark the front, read.",
+    "design-data-table": "Solvent | front (mm) | band | centre (mm) | Rf | separation | waste",
+    "evaluate-hypothesis": "Supports it: 2-propanol gave three bands, water an overlap.",
+    "write-cer-conclusion": "2-Propanol separated the mixture better: three bands at Rf 0.35, 0.61 and 0.85, against water's overlap.",
+    "complete-postlab-solubility": "Pyridine hydrogen bonds with water through its nitrogen; benzene cannot, so pyridine is far more soluble.",
+    "trial-water--identify-bands": "Purple overlap, then yellow",
+    "trial-water--record-quality": "Overlapping",
+    "trial-propanol--identify-bands": "Blue, red, yellow"
+  }
+}

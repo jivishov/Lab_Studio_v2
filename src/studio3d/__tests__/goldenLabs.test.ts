@@ -16,7 +16,7 @@ import { modelAnswers } from "./support/modelAnswers";
  * hashed. Later work on composing experiments must leave these three compiling exactly as they did.
  *
  * Stage S02 (2026-11-10) adds how each one ends: played to the end by the automatic player with the same values
- * and the model answers (`support/modelAnswers.ts`), the number of steps completed and a fingerprint of the
+ * and the model answers (each document's own, read by `support/modelAnswers.ts`), the number of steps completed and a fingerprint of the
  * measurements, calculations, notebook entries and every item's contents it left. A notebook entry's clock time
  * is left out; it is when the run happened, not what it did.
  *

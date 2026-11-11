@@ -48,12 +48,8 @@ const PRACTICE = [
 /** Twins with no practice version of their own, composed by the 3D labs only (you, 2026-10-10). */
 const TWINS = [{ module: "./parts/measuringVolume.mjs", basedOn: "measuring-volume" }];
 
-/** The 3D labs, in the order the switcher's Experiments group shows them: a document, or a lab module not yet one. */
-const LABS = ["./experiments/intro-filtration-demo.json", "./experiments/hard-water-demo.json", "./labs/paperChromatography.mjs"];
-const here = dirname(fileURLToPath(import.meta.url));
-const readDocument = async (path) => (path.endsWith(".json")
-  ? { document: JSON.parse(readFileSync(join(here, path), "utf8")), shipped: true }
-  : { document: (await import(path)).default, shipped: false });
+/** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */
+const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromatography"];
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const check = process.argv.includes("--check");
@@ -97,13 +93,14 @@ const catalogue = await loadCatalogue(async (folder, file) => {
   return JSON.parse(text);
 });
 const labIndex = [];
-for (const path of LABS) {
-  const { document, shipped } = await readDocument(path);
+for (const id of EXPERIMENTS) {
+  const document = JSON.parse(readFileSync(join(root, "scripts", "practice3d", "experiments", `${id}.json`), "utf8"));
+  if (document.id !== id) throw new Error(`experiments/${id}.json holds the experiment "${document.id}".`);
   const { techniques, diagnostics } = await resolveDocumentParts(document, (part, choices) => resolvePart(catalogue, part, choices));
   if (diagnostics.length) throw new Error(`Experiment "${document.id}" cannot be built. ${diagnostics.map((entry) => entry.message).join(" ")}`);
   const { source, summary } = composeExperiment(document, (instanceId) => techniques.get(instanceId));
   files.set(`labs-3d/${summary.file}`, json(source));
-  if (shipped) files.set(`labs-3d/documents/${document.id}.json`, json(document));
+  files.set(`labs-3d/documents/${id}.json`, json(document));
   labIndex.push(summary);
 }
 files.set("labs-3d/index.json", json(labIndex));

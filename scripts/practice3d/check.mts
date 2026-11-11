@@ -16,7 +16,7 @@ if (args.some((arg) => arg !== "--parts")) {
 const read = async (folder: string, file: string): Promise<unknown> =>
   JSON.parse(await readFile(new URL(`../../public/${folder}/${file}`, import.meta.url), "utf8"));
 
-// The free-text answers live with the tests until S07 gives each experiment document a place for them.
+// The free-text answers are each experiment document's own (S07); the tests' support file reads them from the shipped documents.
 const subjects = args.includes("--parts") ? await judgeParts(read, modelAnswers) : await judgeExperiments(read, modelAnswers);
 const { lines, failed } = report(subjects);
 console.log(lines.join("\n"));

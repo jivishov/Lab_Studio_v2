@@ -66,3 +66,39 @@ Names written by hand:
   Renaming one of those parts, or the result in its technique, means changing the name here too. Nothing checks it
   yet.
 - Calculate Hardness's `calculationTolerance` is fixed at 0.5 mg/L as CaCO3, not a setup field.
+
+## paper-chromatography
+
+Paper Chromatography (Pack 3a, decided 2026-10-10; `proposals/PACK3_ATOMIZATION.md`, "Paper Chromatography", "The
+lab"). The two trials, water then 2-propanol, are two parts, each with its own chamber, strip, solvent bottle and
+waste beaker; the pencil, ruler, cylinder, capillary and dye vial are shared. Seventeen lab steps run around them:
+safety and Prelab Part I, the plan up to the teacher's approval, then the comparison, the CER and the Postlab
+Assessment. The 2D lab with the same id is not read; its lab step ids are kept where the step is the same.
+
+- The setup page holds the prepared strip: the front's distance and each band's centre, from the baseline. The
+  experiment carries the two models (`chromatographyModels`), bound through each trial's model slot. Compose writes
+  each band's expected Rf as its distance over the front. The 3D loader (`prepared3d.ts`) works each Rf out again
+  from the teacher's distances, and stops each development at the teacher's front.
+- `modelAnswers` holds what a student writes in the free-text steps, for the automatic player. The water trial's
+  answer records its bands as overlapping, which is what they do; the player's first choice would be "Resolved", which
+  the step accepts ungraded.
+
+Copied by hand from the trials' own techniques (`paper-chromatography-water-3d` and
+`paper-chromatography-propanol-3d`), so a change there must be made here too:
+
+- The bench items: each is the trial's own starting item, renamed where the two trials each have one (the chambers
+  and the strips). Compose checks only that each is the right kind of equipment.
+- The two models' ids, band ids, labels and colours.
+- Each trial's `preserveIds`: its measurement prefix (`water`, `propanol`) and each reading it records (the front and
+  each band). These ids are kept as the technique wrote them. The 3D build gives a prefix a per-copy name as it does a
+  reading (B3 item 5, decided 2026-11-10), so keeping one without the other would break the Rf step. The two trials'
+  ids differ by solvent, so nothing collides.
+
+Numbers and values written by hand:
+
+- Both trials take the same values; each part repeats them.
+- `solventDepthMm` is 5 in both. The 3D loader (`prepared3d.ts`) replaces it with the depth the solvent's volume
+  gives, so it is not a setup field.
+- The first rule's limit is 100 mm: the front plus the baseline must leave 10 mm at the top of the 110 mm strip.
+- The second rule lists `spotVolumeMl` three times: the capillary must hold three touches.
+- Each band rule's `plus` is 1 mm: a band's centre lies at least 1 mm under the front.
