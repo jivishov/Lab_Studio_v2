@@ -41,8 +41,8 @@ const messages = (diagnostics: BuildDiagnostic[]) => diagnostics.map((diagnostic
 
 /** The techniques the shipped document's parts resolve to, by instance id, for checking a changed copy of it. */
 const shippedTechniques = async (document: ExperimentDocument) => {
-  const { techniques, diagnostics } = await resolveDocumentParts(document, await library());
-  expect(diagnostics).toEqual([]);
+  const { techniques, refusals } = await resolveDocumentParts(document, await library());
+  expect([...refusals]).toEqual([]);
   return (instanceId: string): TechniqueDefinition | undefined => techniques.get(instanceId);
 };
 
@@ -78,16 +78,30 @@ describe("buildFromDocument", () => {
     expect(result.lab.initialState?.equipment.find((item) => item.id === "sample-bottle-1")?.definitionId).toBe("sample-bottle-1l");
   });
 
+  const funnelRefused = "The part \"Measure the sample\" could not be made from \"measuring-volume-3d\": measuring-volume: a funnel cannot do the job of "
+    + "\"sample-bottle-1\" here; it can be reagent-bottle, sample-bottle, sample-bottle-1l, wash-bottle.";
+
   it("names the part when the library refuses a choice it does not allow", async () => {
     const document = structuredClone(await shippedDocument("intro-filtration-demo"));
     document.bench.find((item) => item.id === "sample-bottle-1")!.definitionId = "funnel";
     const result = await build(document);
-    expect(result).toEqual({ ok: false, diagnostics: [{
-      severity: "error",
-      instanceId: "measuring-volume",
-      message: "The part \"Measure the sample\" could not be made from \"measuring-volume-3d\": measuring-volume: a funnel cannot do the job of "
-        + "\"sample-bottle-1\" here; it can be reagent-bottle, sample-bottle, sample-bottle-1l, wash-bottle.",
-    }] });
+    // Only the refusal: the refused part's setup values still count as used.
+    expect(result).toEqual({ ok: false, diagnostics: [{ severity: "error", instanceId: "measuring-volume", message: funnelRefused }] });
+  });
+
+  it("keeps checking the other parts when the library refuses one", async () => {
+    const document = structuredClone(await shippedDocument("intro-filtration-demo"));
+    document.bench.find((item) => item.id === "sample-bottle-1")!.definitionId = "funnel";
+    const [, transfer, , filtration] = document.parts;
+    delete transfer.values.transferObservation;
+    delete filtration.items["analytical-balance-1"];
+    expect(messages((await build(document)).diagnostics)).toEqual([
+      funnelRefused,
+      "The part \"Transfer the sample\" has no value for \"transferObservation\".",
+      "The part \"Filter the precipitate\" needs an analytical balance for its \"analytical-balance-1\", and no bench item is chosen.",
+      "No part uses the bench item \"Analytical balance\" (analytical-balance-1).",
+      "The setup field \"Observation after the transfer\" is not used anywhere.",
+    ]);
   });
 
   it("returns the shape's problems without asking the library for any part", async () => {
@@ -167,7 +181,7 @@ describe("checking an experiment document", () => {
       "The model \"spots\"'s solvent front must be a distance above zero.",
       "The model \"spots\"'s band \"red\" uses the setup field \"redMm\", which the experiment does not have.",
       "The part \"Measure the sample\" has a value for \"colour\", which the part does not have.",
-      "The part \"Transfer the sample\" needs a beaker-250ml for its \"beaker-250ml-1\", but the bench item \"Sodium carbonate solution\" is a beaker-150ml.",
+      "The part \"Transfer the sample\" needs a 250 mL beaker for its \"beaker-250ml-1\", but the bench item \"Sodium carbonate solution\" is a 150 mL beaker.",
       "The part \"Transfer the sample\" has no value for \"transferObservation\".",
       "The part \"Precipitate the calcium\"'s value for \"precipitateMassG\" uses the setup field \"precipitateMg\", which the experiment does not have.",
       "The part \"Filter the precipitate\" puts \"funnel-1\" in for its \"funnel-1\", but the bench has no item \"funnel-1\".",
@@ -187,7 +201,7 @@ describe("checking an experiment document", () => {
     // Each is placed where a part, a slot or a lab step has it.
     expect(diagnostics.find((entry) => entry.message.includes("no value for"))).toMatchObject({ instanceId: "transfer", slotId: "transferObservation" });
     expect(diagnostics.find((entry) => entry.message.includes("\"colour\""))).toMatchObject({ instanceId: "measuring-volume", slotId: "colour" });
-    expect(diagnostics.find((entry) => entry.message.includes("beaker-150ml"))).toMatchObject({ instanceId: "transfer" });
+    expect(diagnostics.find((entry) => entry.message.includes("150 mL beaker"))).toMatchObject({ instanceId: "transfer" });
     expect(diagnostics.find((entry) => entry.message.includes("count-masses"))).toMatchObject({ nodeId: "count-masses-node" });
     expect(diagnostics.find((entry) => entry.message.includes("drying--precipitate-mass"))).toMatchObject({ nodeId: "count-dried-node" });
   });

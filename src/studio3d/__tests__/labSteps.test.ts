@@ -48,8 +48,8 @@ const fixture = async () => {
     ],
   };
   const catalogue = await loadCatalogue(readPublic);
-  const { techniques, diagnostics } = await resolveDocumentParts(document, (part, choices) => resolvePart(catalogue, part, choices));
-  expect(diagnostics).toEqual([]);
+  const { techniques, refusals } = await resolveDocumentParts(document, (part, choices) => resolvePart(catalogue, part, choices));
+  expect([...refusals]).toEqual([]);
   return { document, techniques, compose: (value: ExperimentDocument) => composeExperiment(value, (instanceId) => techniques.get(instanceId)) };
 };
 

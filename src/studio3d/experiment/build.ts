@@ -5,7 +5,7 @@ import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition
 import { validateLabCompositionSource } from "../../domain/validation";
 import { applyLab3DSetup, lab3DDefaults, type Lab3DSummary } from "../labs3dSetup";
 import { preparedLab3DSource, withLabStopDistances } from "../prepared3d";
-import { checkExperiment, resolveDocumentParts } from "./compose";
+import { checkDocument, resolveDocumentParts } from "./compose";
 import { documentShapeProblems, type ExperimentDocument } from "./document";
 import type { ResolvePart } from "./partChoices";
 import { authoredLabView, fillStepText, inRunOrder, labPartLabels } from "./repairs";
@@ -188,18 +188,17 @@ export interface DocumentBuildInput {
  * An experiment document to the lab the player plays (stage S07 of the composable 3D plan, 2026-11-10): each part
  * resolved through the parts library with the document's choices (`resolveDocumentParts`), the document checked
  * against what they resolved to and composed (`compose.ts`), then built as `buildExperiment` builds a source. A
- * problem at any step comes back as diagnostics, never as an exception: the document's shape, a part the library
- * cannot make, every problem the check finds, or the compiler's.
+ * problem at any step comes back as diagnostics, never as an exception: the document's shape; or every problem the
+ * check finds, a part the library cannot make among them; or the compiler's.
  */
 export const buildFromDocument = async (input: DocumentBuildInput): Promise<BuildResult> => {
   const { document, authority } = input;
   const shape = documentShapeProblems(document);
   if (shape.length) return { ok: false, diagnostics: shape.map((message) => ({ severity: "error", message })) };
-  const resolved = await resolveDocumentParts(document, input.resolvePart);
-  if (resolved.diagnostics.length) return { ok: false, diagnostics: resolved.diagnostics };
-  const { diagnostics, composed } = checkExperiment(document, (instanceId) => resolved.techniques.get(instanceId));
+  const { techniques, refusals } = await resolveDocumentParts(document, input.resolvePart);
+  const { diagnostics, composed } = checkDocument(document, (instanceId) => techniques.get(instanceId), refusals);
   if (!composed) return { ok: false, diagnostics };
-  const byId = new Map([...resolved.techniques.values()].map((technique) => [technique.id, technique]));
+  const byId = new Map([...techniques.values()].map((technique) => [technique.id, technique]));
   return buildExperiment({
     source: composed.source,
     summary: composed.summary,

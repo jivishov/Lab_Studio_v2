@@ -86,9 +86,11 @@ by what the teacher sees, and none stops the others from being found. In the ord
   field and a number to add."
 - A part's item that does not exist, a bench item that does not exist, and a bench item of the wrong kind: "The part
   "..." puts a bench item in for "...", which the part does not have."; "... puts "funnel-1" in for its "funnel-1",
-  but the bench has no item "funnel-1"."; "... needs a beaker-250ml for its "beaker-250ml-1", but the bench item
-  "Sodium carbonate solution" is a beaker-150ml."
-- A job left without a bench item: "... needs a bench item for its "..." (...), and none is chosen."
+  but the bench has no item "funnel-1"."; "... needs a 250 mL beaker for its "beaker-250ml-1", but the bench item
+  "Sodium carbonate solution" is a 150 mL beaker." Kinds of equipment are named by the equipment catalogue's own
+  names, so a teacher never reads an internal id such as `beaker-150ml`.
+- A job left without a bench item: "... needs an analytical balance for its "analytical-balance-1", and no bench
+  item is chosen."
 - Settings missing and settings the part does not have, one sentence each where the old script gave one list: "...
   has no value for "transferObservation"."; "... has a value for "colour", which the part does not have."
 - Model slots: "... has no model for "..."."; "... binds a model to "...", which the part does not have."; "... uses
@@ -105,8 +107,8 @@ Both were mistakes a hand-written module could make; a document describes a step
 and its step together.
 
 New refusals, for what a document can get wrong that a module could not: the shape problems above; a part the library
-does not have ("... uses "...", which could not be found in the parts library."); a part that cannot be put into an
-experiment; an experiment with no id, no title or no parts; a setup field with no label; a model with no solvent front
+refused to make, in the library's words (next section), or, when the check is run without the library's reasons, "...
+uses "...", which could not be found in the parts library."; a part that cannot be put into an experiment; an experiment with no id, no title or no parts; a setup field with no label; a model with no solvent front
 above zero or a band with no distance; and a lab step that is not one of the three kinds, lacks its id, title or
 description, asks a question with no kind of answer, label or (for a choice) options, or is a calculation that names
 no result.
@@ -125,9 +127,11 @@ with the same function. No labels are chosen, because they would change the ship
 
 A choice the library refuses comes back as one sentence naming the part, for example: "The part "Measure the sample"
 could not be made from "measuring-volume-3d": measuring-volume: a funnel cannot do the job of "sample-bottle-1" here;
-it can be reagent-bottle, sample-bottle, sample-bottle-1l, wash-bottle." A choice it allows is made in the part: with
-a 1 L sample bottle on the bench, the measuring part becomes a specialised technique whose bottle is the 1 L one, and
-the built bench has it. Both are tested.
+it can be reagent-bottle, sample-bottle, sample-bottle-1l, wash-bottle." The check carries on past a refused part, so
+the other parts' problems come back with it, and the refused part's setup values still count as used (a field only it
+reads is not reported as unused). A choice it allows is made in the part: with a 1 L sample bottle on the bench, the
+measuring part becomes a specialised technique whose bottle is the 1 L one, and the built bench has it. All three are
+tested.
 
 ## What the brief asked me to find out
 
@@ -184,13 +188,13 @@ needed no change. Nothing under `src/player`, `src/studio`, `src/domain`, `src/d
 
 ## Limits
 
-- **A refused part stops the check.** When the library cannot make a part, `buildFromDocument` returns that refusal
-  (one sentence per refused part) and does not run the full check, because the check needs every part's technique.
-  A document with a refused choice and a missing value shows the refusal first and the missing value once the choice
-  is fixed.
-- **Equipment is named by its id.** A sentence about the wrong kind of item says "a beaker-150ml", and for some kinds
-  reads badly ("a erlenmeyer-flask-250ml"). The library's own refusal starts with the part's id
-  ("measuring-volume:"). The Studio should name equipment by its display name when S09 shows these sentences.
+- **A refused part is checked only so far.** The check cannot compare a refused part's items, values and models with
+  a technique it does not have, so those problems in that part show once the refusal is fixed. Every other part is
+  checked in full.
+- **The library's own refusal names kinds by their ids** and starts with the part's id ("measuring-volume: a funnel
+  cannot do the job of ...; it can be reagent-bottle, sample-bottle, ..."). That sentence is written in the parts
+  library (`specialise.ts`), not here. S10, which reads that file and offers only the kinds a job allows, is where a
+  teacher would meet it and where to word it.
 - **Not yet run in a browser page.** Nothing in `buildFromDocument`, `compose.ts` or `draftStore.ts` is Node-only,
   and the builder they call is the one the 3D player already uses, but no page calls them until S09.
 - **Parts run in the order written**, as the brief says. There is no connection list yet.
@@ -202,10 +206,28 @@ needed no change. Nothing under `src/player`, `src/studio`, `src/domain`, `src/d
   and nothing else under `public/` changed. Run after each of steps 2, 3 (three times), 4 and 6.
 - `goldenLabs.test.ts`: its assertions and `golden/labs.json` are unchanged since `8145506` (only its helpers moved);
   run alone, its 4 tests pass.
-- `experimentDocument.test.ts`, alone: 10 tests pass. `lab3d.test.ts`, alone: 24 pass. `labSteps.test.ts`, alone: 3
-  pass.
+- `experimentDocument.test.ts`, alone: 10 tests pass (11 after the review below). `lab3d.test.ts`, alone: 24 pass.
+  `labSteps.test.ts`, alone: 3 pass.
 - `npm run c3d:check`: exit 0. The three experiments complete in 33, 59 and 81 steps, with the same warnings as
   before.
 
 Not run, as the brief and the repository's validation policy say: the rest of the test suite, `c3d:check --parts`,
 the content check, any browser check and any performance measurement.
+
+## Fidelity review, 2026-11-10
+
+Read against the brief again before S09. Three things fell short and are fixed in the commit after this note's first
+version:
+
+- The brief asks the check to return all problems instead of stopping at the first, but a part the library refused
+  stopped it: `buildFromDocument` returned the refusal alone. The refusal is now one of the check's own sentences
+  (`resolveDocumentParts` hands the library's reasons to the check), so it comes back beside every other problem, and
+  the build script reports refusals through the same sentence. A new test makes one refusal and three other mistakes
+  and gets all five sentences.
+- Sentences named kinds of equipment by internal id, some ungrammatically ("a erlenmeyer-flask-250ml"). They now use
+  the catalogue's names, with "a" or "an" to match.
+- The document check was exported as `checkExperiment`, the same name as the player's acceptance check in
+  `check/checkExperiment.ts`, which does something else. It is now `checkDocument`.
+
+After the fixes: type-check clean; `npm run practice3d:check` exit 0 (generated files unchanged);
+`experimentDocument.test.ts` 11 of 11 and `labSteps.test.ts` 3 of 3, each alone.

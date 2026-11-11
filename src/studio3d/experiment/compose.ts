@@ -9,6 +9,8 @@ import type {
   TechniqueDefinition,
   TechniqueInstanceRef,
 } from "../../domain/types";
+import { sentenceEquipmentLabel } from "../../domain/equipmentLabels";
+import { equipmentById } from "../../equipment/catalog";
 import { withOffset, type Lab3DPart, type Lab3DSetupField, type Lab3DSetupTarget, type Lab3DSummary } from "../labs3dSetup";
 import type { BuildDiagnostic } from "./build";
 import {
@@ -41,12 +43,15 @@ import type { PartChoices, ResolvePart } from "./partChoices";
  *   teacher's values (`prepared3d.ts`).
  *
  * The checks and the composing are one pass (`checkAndCompose`), so a check is written once: it records every
- * problem as a plain sentence naming the part, bench item, field or step, and carries on with what it can.
- * `validateExperimentDocument` returns those problems; `composeExperiment` throws them.
+ * problem as a plain sentence naming the part, bench item, field or step, and carries on with what it can, past a
+ * part the parts library refused. `validateExperimentDocument` returns those problems; `composeExperiment` throws them.
  */
 
 /** The technique a part of the document resolved to, by the part's instance id. */
 export type TechniqueFor = (instanceId: string) => TechniqueDefinition | undefined;
+
+/** Why the parts library could not make a part, in its own words, by the part's instance id. */
+export type Refusals = ReadonlyMap<string, string>;
 
 export interface ComposedExperiment {
   source: LabCompositionSourceDefinition;
@@ -57,6 +62,13 @@ const round4 = (value: number) => Math.round(value * 1e4) / 1e4;
 
 const partName = (part: DocumentPart) => (part.title ? `The part "${part.title}"` : `The part "${part.instanceId}"`);
 const fieldName = (field: { id: string; label: string }) => `The setup field "${field.label || field.id}"`;
+
+/** A kind of equipment as a teacher reads it, from the catalogue's name: "a 250 mL beaker", "an analytical balance". */
+const kindName = (definitionId: string) => {
+  const label = equipmentById.get(definitionId)?.label;
+  const noun = label ? sentenceEquipmentLabel(label) : definitionId;
+  return `${/^[aeiou8]/i.test(noun) ? "an" : "a"} ${noun}`;
+};
 
 /** Every string under a value, at any depth. */
 const strings = (value: unknown): string[] => (typeof value === "string" ? [value] : Array.isArray(value) ? value.flatMap(strings)
@@ -99,7 +111,7 @@ interface Checked {
  * The one pass: every check, and when nothing is wrong, the composition source and its summary. Expects a value
  * `documentShapeProblems` accepts.
  */
-const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFor): Checked => {
+const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFor, refusals: Refusals): Checked => {
   const problems: BuildDiagnostic[] = [];
   const problem = (message: string, at: Omit<BuildDiagnostic, "severity" | "message"> = {}) => problems.push({ severity: "error", message, ...at });
   // What a draft may still lack (`documentShapeProblems` lets it read back without them).
@@ -159,13 +171,16 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     const name = partName(part);
     const at = { instanceId: part.instanceId };
     const technique = techniqueFor(part.instanceId);
-    if (!technique) {
-      problem(`${name} uses "${part.part}", which could not be found in the parts library.`, at);
-      continue;
-    }
-    const contract = technique.composition;
-    if (!contract) {
-      problem(`${name} uses "${technique.title}", which cannot be put into an experiment.`, at);
+    const contract = technique?.composition;
+    if (!technique || !contract) {
+      const refusal = refusals.get(part.instanceId);
+      problem(refusal !== undefined ? `${name} could not be made from "${part.part}": ${refusal}`
+        : !technique ? `${name} uses "${part.part}", which could not be found in the parts library.`
+          : `${name} uses "${technique.title}", which cannot be put into an experiment.`, at);
+      // Its setup values are still checked and still count as used, so a field only this part reads is not reported unused.
+      for (const [slotId, value] of Object.entries(part.values)) {
+        fill(value, { instanceId: part.instanceId, slotId }, `${name}'s value for "${slotId}"`, { ...at, slotId });
+      }
       continue;
     }
     const itemsById = new Map(technique.initialState.equipment.map((entry) => [entry.id, entry]));
@@ -175,7 +190,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       if (!source) problem(`${name} puts a bench item in for "${from}", which the part does not have.`, at);
       else if (!target) problem(`${name} puts "${to}" in for its "${from}", but the bench has no item "${to}".`, at);
       else if (source.definitionId !== target.definitionId) {
-        problem(`${name} needs a ${source.definitionId} for its "${from}", but the bench item "${target.label}" is a ${target.definitionId}.`, at);
+        problem(`${name} needs ${kindName(source.definitionId)} for its "${from}", but the bench item "${target.label}" is ${kindName(target.definitionId)}.`, at);
       }
     }
     const equipment: TechniqueInstanceRef["bindings"]["equipment"] = {};
@@ -185,7 +200,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
           const instanceId = part.items[sourceInstanceId];
           const definitionId = itemsById.get(sourceInstanceId)?.definitionId ?? "";
           if (!instanceId) {
-            problem(`${name} needs a bench item for its "${sourceInstanceId}" (${definitionId}), and none is chosen.`, at);
+            problem(`${name} needs ${definitionId ? kindName(definitionId) : "a bench item"} for its "${sourceInstanceId}", and no bench item is chosen.`, at);
             return [];
           }
           return [{ sourceInstanceId, definitionId, instanceId }];
@@ -316,23 +331,28 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
 
 /**
  * Everything wrong with a document, each a plain sentence naming what it is about: first its shape, then, if the
- * shape holds, each part against its technique (`techniqueFor`, by the part's instance id), the bench, the setup
- * fields, the rules and the lab steps. When there is nothing, also what it composes to.
+ * shape holds, each part against its technique (`techniqueFor`, by the part's instance id, or why the library
+ * refused it, `refusals`), the bench, the setup fields, the rules and the lab steps. When there is nothing, also what
+ * it composes to. (Not the player's acceptance check, `check/checkExperiment.ts`, which judges a built lab.)
  */
-export const checkExperiment = (document: unknown, techniqueFor: TechniqueFor): { diagnostics: BuildDiagnostic[]; composed?: ComposedExperiment } => {
+export const checkDocument = (
+  document: unknown,
+  techniqueFor: TechniqueFor,
+  refusals: Refusals = new Map(),
+): { diagnostics: BuildDiagnostic[]; composed?: ComposedExperiment } => {
   const shape = documentShapeProblems(document);
   if (shape.length) return { diagnostics: shape.map((message) => ({ severity: "error", message })) };
-  const { problems, composed } = checkAndCompose(document as ExperimentDocument, techniqueFor);
+  const { problems, composed } = checkAndCompose(document as ExperimentDocument, techniqueFor, refusals);
   return { diagnostics: problems, ...(composed ? { composed } : {}) };
 };
 
-/** Everything wrong with a document (`checkExperiment`); empty when it composes. */
-export const validateExperimentDocument = (document: unknown, techniqueFor: TechniqueFor): BuildDiagnostic[] =>
-  checkExperiment(document, techniqueFor).diagnostics;
+/** Everything wrong with a document (`checkDocument`); empty when it composes. */
+export const validateExperimentDocument = (document: unknown, techniqueFor: TechniqueFor, refusals?: Refusals): BuildDiagnostic[] =>
+  checkDocument(document, techniqueFor, refusals).diagnostics;
 
 /** The composition source and its summary; throws, with every problem's sentence, when the document has any. */
-export const composeExperiment = (document: ExperimentDocument, techniqueFor: TechniqueFor): ComposedExperiment => {
-  const { diagnostics, composed } = checkExperiment(document, techniqueFor);
+export const composeExperiment = (document: ExperimentDocument, techniqueFor: TechniqueFor, refusals?: Refusals): ComposedExperiment => {
+  const { diagnostics, composed } = checkDocument(document, techniqueFor, refusals);
   if (!composed) throw new Error(`Experiment "${String((document as Partial<ExperimentDocument>)?.id)}" cannot be composed. ${diagnostics.map((entry) => entry.message).join(" ")}`);
   return composed;
 };
@@ -357,14 +377,15 @@ export const documentChoices = (document: ExperimentDocument, part: DocumentPart
 
 /**
  * Each part of the document as a technique, through the parts library: first with nothing chosen, then, if the
- * document chooses anything, with its choices. A part that cannot be resolved is one diagnostic naming it.
+ * document chooses anything, with its choices. A part the library cannot make is in `refusals` with the library's
+ * words, for the check to report beside every other problem.
  */
 export const resolveDocumentParts = async (
   document: ExperimentDocument,
   resolvePart: ResolvePart,
-): Promise<{ techniques: Map<string, TechniqueDefinition>; diagnostics: BuildDiagnostic[] }> => {
+): Promise<{ techniques: Map<string, TechniqueDefinition>; refusals: Map<string, string> }> => {
   const techniques = new Map<string, TechniqueDefinition>();
-  const diagnostics: BuildDiagnostic[] = [];
+  const refusals = new Map<string, string>();
   for (const part of document.parts) {
     try {
       const plain = await resolvePart(part.part, {});
@@ -372,9 +393,8 @@ export const resolveDocumentParts = async (
       const choices = documentChoices(document, part, own);
       techniques.set(part.instanceId, Object.keys(choices).length ? await resolvePart(part.part, choices) : plain);
     } catch (error) {
-      diagnostics.push({ severity: "error", instanceId: part.instanceId,
-        message: `${partName(part)} could not be made from "${part.part}": ${error instanceof Error ? error.message : String(error)}` });
+      refusals.set(part.instanceId, error instanceof Error ? error.message : String(error));
     }
   }
-  return { techniques, diagnostics };
+  return { techniques, refusals };
 };

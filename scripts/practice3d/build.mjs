@@ -96,9 +96,8 @@ const labIndex = [];
 for (const id of EXPERIMENTS) {
   const document = JSON.parse(readFileSync(join(root, "scripts", "practice3d", "experiments", `${id}.json`), "utf8"));
   if (document.id !== id) throw new Error(`experiments/${id}.json holds the experiment "${document.id}".`);
-  const { techniques, diagnostics } = await resolveDocumentParts(document, (part, choices) => resolvePart(catalogue, part, choices));
-  if (diagnostics.length) throw new Error(`Experiment "${document.id}" cannot be built. ${diagnostics.map((entry) => entry.message).join(" ")}`);
-  const { source, summary } = composeExperiment(document, (instanceId) => techniques.get(instanceId));
+  const { techniques, refusals } = await resolveDocumentParts(document, (part, choices) => resolvePart(catalogue, part, choices));
+  const { source, summary } = composeExperiment(document, (instanceId) => techniques.get(instanceId), refusals);
   files.set(`labs-3d/${summary.file}`, json(source));
   files.set(`labs-3d/documents/${id}.json`, json(document));
   labIndex.push(summary);
