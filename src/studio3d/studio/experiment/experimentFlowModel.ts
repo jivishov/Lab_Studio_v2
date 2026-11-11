@@ -1,3 +1,4 @@
+import { stepName } from "../../check/checkExperiment";
 import { catalogueTechnique, type Catalogue } from "../../experiment/catalogue";
 import type { DocumentPart, DocumentStepGroup, ExperimentDocument } from "../../experiment/document";
 import { NODE_WIDTH } from "../flowModel";
@@ -141,6 +142,54 @@ const statuses = (document: ExperimentDocument, run: RunEntry[], check: Experime
     else result.set(id, { tone: "ok", label: "Plays through" });
   });
   return result;
+};
+
+/** What the last check means for students (handoff §4.2's top bar), and the part or group it points at. */
+export interface RunVerdict {
+  tone: RunStatusTone;
+  /** A few words, for a chip. */
+  label: string;
+  /** One sentence, for the top bar. */
+  text: string;
+  /** The part or group to select, when the verdict names one on the canvas. */
+  owner?: string;
+}
+
+/**
+ * The last check in one sentence: students can complete it, with how many steps; where the automatic player stops,
+ * as the part, the step within it and the reason; that it plays through but a problem still needs fixing; or that it
+ * does not build, with the first error. Nothing is claimed before the first check, and a failing verdict is never
+ * softened: "Students can complete this" is said only when the player completes and no error was found.
+ */
+export const runVerdict = (document: ExperimentDocument, check: ExperimentCheck | undefined, cards: RunCard[]): RunVerdict => {
+  if (!check) return { tone: "neutral", label: "Not checked yet", text: "Not checked yet." };
+  const titleOf = (owner: string | undefined) => cards.find((card) => card.id === owner)?.title;
+  const pointing = (owner: string | undefined) => (owner && titleOf(owner) ? { owner } : {});
+  const { built, verdict } = check;
+  if (!built || !verdict) {
+    const first = checkItems(document, check).find((item) => item.severity === "error");
+    return { tone: "err", label: "Does not build", text: first ? `Does not build: ${first.message}` : "Does not build.", ...pointing(first?.owner) };
+  }
+  const steps = plural(verdict.steps, "step");
+  const stop = verdict.findings.find((finding) => finding.kind === "stops");
+  if (stop?.nodeId) {
+    const owner = ownerOf(document, check, stop);
+    // The step's place among its part's or group's steps, in the order the experiment runs them.
+    const index = built.lab.process.nodes.filter((node) => ownerOf(document, check, { nodeId: node.id }) === owner).findIndex((node) => node.id === stop.nodeId);
+    const where = [titleOf(owner), owner && index >= 0 ? `step ${index + 1}` : undefined].filter(Boolean).join(", ");
+    const prefix = `The automatic player stopped at ${stepName(built, stop.nodeId)}: `;
+    const reason = stop.message.startsWith(prefix) ? stop.message.slice(prefix.length) : stop.message;
+    return { tone: "err", label: `Stops after ${steps}`, text: `Stops at ${where || stepName(built, stop.nodeId)}: ${reason}`, ...pointing(owner) };
+  }
+  const problems = verdict.findings.filter((finding) => finding.severity === "error");
+  if (!verdict.completes) {
+    return { tone: "err", label: `Stops after ${steps}`, text: problems[0]?.message ?? `The automatic player stopped after ${steps}.`, ...pointing(problems[0] && ownerOf(document, check, problems[0])) };
+  }
+  if (problems.length) {
+    const needs = problems.length === 1 ? "a problem needs" : `${problems.length} problems need`;
+    return { tone: "err", label: "Not ready for students", text: `Plays through ${steps}, but ${needs} fixing first: ${problems[0].message}`, ...pointing(ownerOf(document, check, problems[0])) };
+  }
+  return { tone: "ok", label: `Plays through: ${steps}`, text: `Students can complete this: ${steps}` };
 };
 
 export const runCards = (document: ExperimentDocument, catalogue: Catalogue | undefined, check: ExperimentCheck | undefined): RunCard[] => {

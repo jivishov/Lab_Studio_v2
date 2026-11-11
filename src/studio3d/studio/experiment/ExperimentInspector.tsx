@@ -10,7 +10,7 @@ import {
   exposeValue, movePart, removePart, removeStepGroup, renamePart, setExperimentInfo, setSetupField, unexposeValue, type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
-import { checkItems, plural, runCards, type CheckItem, type RunCard } from "./experimentFlowModel";
+import { checkItems, plural, runCards, runVerdict, type CheckItem, type RunCard } from "./experimentFlowModel";
 import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText, type PartValueRow } from "./partValues";
 import type { ExperimentController } from "./useExperimentDraft";
 
@@ -316,15 +316,18 @@ const ExperimentSetup = ({ experiment }: { experiment: ExperimentController }) =
   );
 };
 
-const ExperimentChecks = ({ experiment, cards, onGoTo }: { experiment: ExperimentController; cards: RunCard[]; onGoTo: (id: string) => void }) => {
+/** Saving the experiment to a file and opening one, as the technique's Checks tab has them. */
+export interface ExperimentFiles {
+  onSave: () => void;
+  onOpen: () => void;
+}
+
+const ExperimentChecks = ({ experiment, cards, files, onGoTo }: { experiment: ExperimentController; cards: RunCard[]; files?: ExperimentFiles; onGoTo: (id: string) => void }) => {
   const { document, check, checking, libraryError } = experiment;
   const items = useMemo(() => checkItems(document, check), [check, document]);
   const problems = items.filter((item) => item.severity === "error");
   const warnings = items.filter((item) => item.severity === "warning");
-  const verdict = !check ? undefined
-    : !check.built || !check.verdict ? { tone: "err", label: "Does not build" }
-      : check.verdict.completes ? { tone: "ok", label: `Plays through: ${plural(check.verdict.steps, "step")}` }
-        : { tone: "err", label: `Stops after ${plural(check.verdict.steps, "step")}` };
+  const verdict = check ? runVerdict(document, check, cards) : undefined;
   const item = (entry: CheckItem, index: number) => {
     const owner = entry.owner ? cards.find((card) => card.id === entry.owner) : undefined;
     return (
@@ -347,11 +350,20 @@ const ExperimentChecks = ({ experiment, cards, onGoTo }: { experiment: Experimen
       {problems.length ? <><div className="s3d-eyebrow">Problems</div>{problems.map(item)}</> : null}
       {warnings.length ? <><div className="s3d-eyebrow">Warnings</div>{warnings.map(item)}</> : null}
       {check && items.length === 0 ? <div className="s3d-small"><Icon name="check" size={12} /> The build and the automatic player found nothing to fix.</div> : null}
+      {files ? (
+        <Section title="Save and open">
+          <div className="s3d-row">
+            <button type="button" className="s3d-button" onClick={files.onSave}><Icon name="download" />Save to file</button>
+            <button type="button" className="s3d-button" onClick={files.onOpen}><Icon name="upload" />Open…</button>
+          </div>
+          <p className="s3d-small">The experiment is also kept in this browser, apart from the technique draft.</p>
+        </Section>
+      ) : null}
     </>
   );
 };
 
-export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview, bench, showInventory, onSheetHeight }: {
+export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview, bench, showInventory, files, onSheetHeight }: {
   experiment: ExperimentController;
   tab: InspectorTab;
   onTab: (tab: InspectorTab) => void;
@@ -362,6 +374,7 @@ export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview
   bench?: StartingBenchSource;
   /** With nothing selected, list the starting bench's items instead of the run (the Starting bench view). */
   showInventory?: boolean;
+  files?: ExperimentFiles;
   onSheetHeight?: (share: number) => void;
 }) => {
   const { document, selection, catalogue, check } = experiment;
@@ -381,7 +394,7 @@ export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview
   return (
     <InspectorShell tab={tab} onTab={onTab} {...(onSheetHeight ? { onSheetHeight } : {})} warn={cards.some((entry) => entry.status.tone === "err")}
       {...(experiment.lastChange ? { lastChange: experiment.lastChange } : {})} canUndo={experiment.canUndo} canRedo={experiment.canRedo} onUndo={experiment.undo} onRedo={experiment.redo}>
-      {tab === "selected" ? selected : tab === "setup" ? <ExperimentSetup experiment={experiment} /> : <ExperimentChecks experiment={experiment} cards={cards} onGoTo={goTo} />}
+      {tab === "selected" ? selected : tab === "setup" ? <ExperimentSetup experiment={experiment} /> : <ExperimentChecks experiment={experiment} cards={cards} onGoTo={goTo} {...(files ? { files } : {})} />}
     </InspectorShell>
   );
 };

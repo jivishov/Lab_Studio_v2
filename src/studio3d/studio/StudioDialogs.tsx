@@ -155,21 +155,31 @@ export const OpenDialog = ({ techniques, loading, draft, onOpen, onImport, onClo
 /**
  * Before a draft with content is replaced (New, Open, Import): Studio 3D keeps one draft in this
  * browser, so the honest note says what happens and offers an export first. Undo also brings it back
- * during this session.
+ * during this session. An experiment built from parts is kept apart from that draft, one at a time
+ * too (S09), and is saved to a file rather than exported.
  */
-export const ReplaceDraftDialog = ({ title, action, onExport, onConfirm, onClose }: {
-  title: string; action: string; onExport: () => void; onConfirm: () => void; onClose: () => void;
+export const ReplaceDraftDialog = ({ title, action, experiment, onExport, onConfirm, onClose }: {
+  title: string; action: string; experiment?: boolean; onExport: () => void; onConfirm: () => void; onClose: () => void;
 }) => (
-  <Dialog eyebrow="Replace the draft" title={`${action}?`} onClose={onClose}
+  <Dialog eyebrow={experiment ? "Replace the experiment" : "Replace the draft"} title={`${action}?`} onClose={onClose}
     footer={(
       <>
-        <button type="button" className="s3d-button" onClick={onExport}><Icon name="download" />Export first</button>
+        <button type="button" className="s3d-button" onClick={onExport}><Icon name="download" />{experiment ? "Save to a file first" : "Export first"}</button>
         <button type="button" className="s3d-button" onClick={onClose}>Cancel</button>
         <button type="button" className="s3d-button s3d-button--primary" onClick={onConfirm}>{action}</button>
       </>
     )}>
-    <p>“{title}” is the one draft Studio 3D keeps in this browser. It will be replaced.</p>
-    <p className="s3d-small">Undo brings it back while this page stays open. To keep a copy, export it first.</p>
+    {experiment ? (
+      <>
+        <p>“{title}” is the one experiment Studio 3D keeps in this browser. It will be replaced.</p>
+        <p className="s3d-small">Undo brings it back while this page stays open. To keep a copy, save it to a file first.</p>
+      </>
+    ) : (
+      <>
+        <p>“{title}” is the one draft Studio 3D keeps in this browser. It will be replaced.</p>
+        <p className="s3d-small">Undo brings it back while this page stays open. To keep a copy, export it first.</p>
+      </>
+    )}
   </Dialog>
 );
 

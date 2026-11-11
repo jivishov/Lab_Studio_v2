@@ -333,9 +333,12 @@ export const writeBenchItem = (document: ExperimentDocument, instance: Equipment
 // ---------------------------------------------------------------------------------------------------------------
 // Lab steps.
 
+/** Words as an id or a file name: "Check the reading" -> "check-the-reading"; `fallback` when no letter or digit is left. */
+export const slugOf = (text: string, fallback: string): string =>
+  text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || fallback;
+
 /** A group's id from its title, free among the parts and groups: "Check the reading" -> "check-the-reading". */
-export const newGroupId = (document: ExperimentDocument, title: string): string =>
-  freeId(title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "lab-steps", runIds(document));
+export const newGroupId = (document: ExperimentDocument, title: string): string => freeId(slugOf(title, "lab-steps"), runIds(document));
 
 /**
  * Adds a group of lab steps after the part `after` (before the first part when left out), after any groups already

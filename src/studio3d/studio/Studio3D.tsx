@@ -7,6 +7,7 @@ import { studioTemplates } from "../../studio/studioState";
 import { collectStudioEquipmentIds } from "../../studio/studioValidation";
 import { workflowSourceId } from "../../studio/workflowConfiguration";
 import { equipment3dReadiness } from "../equipment3d/readiness";
+import type { ExperimentDocument } from "../experiment/document";
 import { Icon } from "../ui/Icon";
 import { THEME_LABELS, useStudio3DTheme } from "../ui/theme";
 import { addStartingItem, StartingBench, StartingInventory, StartingItemInspector, startingState, techniqueBench } from "./BenchSetupView";
@@ -15,7 +16,11 @@ import { EquipmentTurntable } from "./EquipmentTurntable";
 import { useExperimentBench } from "./experiment/experimentBench";
 import { ExperimentFlow } from "./experiment/ExperimentFlow";
 import { ExperimentInspector } from "./experiment/ExperimentInspector";
+import { experimentFileName, experimentFileText } from "./experiment/experimentFiles";
+import { checkItems, runCards, runVerdict } from "./experiment/experimentFlowModel";
+import { ExperimentOpenDialog } from "./experiment/ExperimentOpenDialog";
 import { ExperimentPreview, type PreviewFrom } from "./experiment/ExperimentPreview";
+import { setExperimentInfo } from "./experiment/experimentEdits";
 import { usePartFamilies } from "./experiment/partsLibrary";
 import { useExperimentDraft } from "./experiment/useExperimentDraft";
 import { FlowView } from "./FlowView";
@@ -43,7 +48,7 @@ type Pill = { label: string; tone: "ok" | "warn" | "neutral" | "err"; icon: stri
 type DialogState =
   | { kind: "open" } | { kind: "help" } | { kind: "original" } | { kind: "import-errors"; errors: string[] }
   | { kind: "configure"; technique: TechniqueDefinition; pack?: number } | { kind: "inspect-equipment"; instanceId: string }
-  | { kind: "replace"; action: string; run: () => void };
+  | { kind: "replace"; action: string; run: () => void; experiment?: boolean } | { kind: "open-experiment" };
 
 /** The split Preview view (§4.6) appears from 1600 px; the value follows the window. */
 const SPLIT_FROM = 1600;
@@ -224,9 +229,30 @@ export const Studio3D = () => {
     guardReplace(`Import ${file.name}`, () => {
       commit(`Import ${file.name}`, [{ type: "replaceDraft", draft: next }], { artifactKind: kind, selection: undefined, readOnly: null });
       setDialog(undefined);
+      if (inExperiment) { setEditing("draft"); setView("flow"); }
       setFlowFocusVersion((v) => v + 1);
     });
   };
+
+  // ------------------------------------------------------------------ the experiment's file and examples
+  const saveExperimentFile = () => {
+    const name = experimentFileName(experiment.document);
+    downloadJson(name, experimentFileText(experiment.document));
+    showToast(`Saved ${name}.`);
+  };
+  /** An example or a file in place of the experiment: undoable, and confirmed first when it has anything in it. */
+  const openExperiment = (next: ExperimentDocument, action: string) => {
+    const run = () => {
+      experiment.replace(action, next);
+      setPartPreview(undefined);
+      setView("flow");
+      setFlowFocusVersion((v) => v + 1);
+    };
+    setDialog(undefined);
+    if (experiment.isEmpty) run();
+    else setDialog({ kind: "replace", action, run, experiment: true });
+  };
+  const openDialog = () => setDialog({ kind: inExperiment ? "open-experiment" : "open" });
 
   // Undo and redo everywhere but in text fields (§4.9); Esc leaves expanded mode.
   useEffect(() => {
@@ -281,8 +307,23 @@ export const Studio3D = () => {
 
   const selectedEquipment = selection?.kind === "equipment" ? selection.id : undefined;
 
+  // The experiment's verdict in words (§4.2), with the part or group it points at.
+  const experimentCards = useMemo(() => runCards(experiment.document, experiment.catalogue, experiment.check), [experiment.catalogue, experiment.check, experiment.document]);
+  const verdict = runVerdict(experiment.document, experiment.check, experimentCards);
+  const verdictCard = experimentCards.find((card) => card.id === verdict.owner);
+  const experimentIssues = checkItems(experiment.document, experiment.check).length;
+  const selectCard = (id: string) => {
+    const card = experimentCards.find((candidate) => candidate.id === id);
+    if (!card) return;
+    experiment.setSelection({ kind: card.kind, id });
+    setTab("selected");
+  };
+  const topSaveStatus = inExperiment ? experiment.saveStatus : studio.saveStatus;
+  const topSaveText = !inExperiment ? saveText
+    : topSaveStatus === "saving" ? "Saving…" : topSaveStatus === "unavailable" ? "Not saved: storage is unavailable" : "Saved in this browser";
+
   const flowView = inExperiment
-    ? <ExperimentFlow experiment={experiment} onInspect={() => setTab("selected")} onToast={showToast} onAddPart={addPart} focusVersion={flowFocusVersion} onOpen={() => setDialog({ kind: "open" })} />
+    ? <ExperimentFlow experiment={experiment} onInspect={() => setTab("selected")} onToast={showToast} onAddPart={addPart} focusVersion={flowFocusVersion} onOpen={openDialog} />
     : <FlowView studio={studio} onInspect={() => setTab("selected")} onAddFromLibrary={addFromLibrary} onToast={showToast} onHotEdge={setHotEdge} focusVersion={flowFocusVersion} />;
   const empty = draft.process.nodes.length === 0;
   const splitPreview = view === "preview" && width >= SPLIT_FROM;
@@ -335,20 +376,38 @@ export const Studio3D = () => {
         <div className="s3d-brand"><span className="s3d-mark"><Icon name="flask" size={18} /></span>Lab Studio</div>
         <span className="s3d-divider" />
         <span className="s3d-context">Studio 3D</span>
+        {inExperiment ? (
+          <>
+            <span className="s3d-divider" />
+            <span className={`s3d-verdict is-${verdict.tone}${experiment.checking ? " is-checking" : ""}`} role="status" title={verdict.text}>
+              <Icon name={verdict.tone === "ok" ? "check" : verdict.tone === "err" ? "x" : "info"} size={14} />
+              <span className="s3d-verdict__text">{verdict.text}</span>
+              {verdictCard ? <button type="button" className="s3d-link" onClick={() => selectCard(verdictCard.id)}>Select {verdictCard.kind === "part" ? "the part" : "the lab steps"}</button> : null}
+            </span>
+          </>
+        ) : null}
         <span className="s3d-grow" />
-        <span className={`s3d-save${studio.saveStatus === "unavailable" ? " is-warn" : readOnly ? " is-off" : ""}`} role="status">{saveText}</span>
-        <button type="button" className={`s3d-chip s3d-chip-button s3d-chip--${issues ? "err" : "ok"}`} onClick={() => setTab("checks")} title="Open Checks">
-          <Icon name={issues ? "x" : "check"} size={12} />{issues ? `${issues} issue${issues === 1 ? "" : "s"}` : "Ready"}
-        </button>
+        <span className={`s3d-save${topSaveStatus === "unavailable" ? " is-warn" : readOnly && !inExperiment ? " is-off" : ""}`} role="status">{topSaveText}</span>
+        {inExperiment ? (
+          <button type="button" className={`s3d-chip s3d-chip-button s3d-chip--${!experiment.check ? "neutral" : experimentIssues ? "err" : "ok"}`} onClick={() => setTab("checks")} title="Open Checks">
+            {!experiment.check ? "Checking…" : <><Icon name={experimentIssues ? "x" : "check"} size={12} />{experimentIssues ? `${experimentIssues} issue${experimentIssues === 1 ? "" : "s"}` : "Ready"}</>}
+          </button>
+        ) : (
+          <button type="button" className={`s3d-chip s3d-chip-button s3d-chip--${issues ? "err" : "ok"}`} onClick={() => setTab("checks")} title="Open Checks">
+            <Icon name={issues ? "x" : "check"} size={12} />{issues ? `${issues} issue${issues === 1 ? "" : "s"}` : "Ready"}
+          </button>
+        )}
         <button type="button" className="s3d-button s3d-button--primary" onClick={() => setView("preview")}><Icon name="play" />Preview</button>
-        <button type="button" className="s3d-button" onClick={exportDraft}>Export</button>
+        {inExperiment
+          ? <button type="button" className="s3d-button" onClick={saveExperimentFile}>Save to file</button>
+          : <button type="button" className="s3d-button" onClick={exportDraft}>Export</button>}
         <button type="button" className="s3d-button s3d-button--icon s3d-button--quiet" aria-label="Help" onClick={() => setDialog({ kind: "help" })}><Icon name="help" /></button>
         <span className="s3d-popover-anchor">
           <button type="button" className="s3d-button s3d-button--icon s3d-button--quiet" aria-label="More" aria-expanded={moreOpen} onClick={() => setMoreOpen((v) => !v)}><Icon name="dots" /></button>
           {moreOpen ? (
             <div className="s3d-popmenu s3d-popmenu--right" role="menu" onClick={() => setMoreOpen(false)}>
               <button type="button" role="menuitem" onClick={() => fileRef.current?.click()}><Icon name="upload" />Import…</button>
-              <button type="button" role="menuitem" onClick={() => setDialog({ kind: "original" })}><Icon name="link" />Open in the original Studio…</button>
+              {inExperiment ? null : <button type="button" role="menuitem" onClick={() => setDialog({ kind: "original" })}><Icon name="link" />Open in the original Studio…</button>}
               <button type="button" role="menuitem" onClick={() => setDialog({ kind: "help" })}><Icon name="help" />Keyboard shortcuts</button>
               <button type="button" role="menuitem" onClick={() => setTheme(otherTheme)}><Icon name="eye" />Use the {THEME_LABELS[otherTheme]} theme</button>
             </div>
@@ -358,15 +417,29 @@ export const Studio3D = () => {
       </header>
       <div className="s3d-studio-head">
         <div className="s3d-studio-head__text">
-          <div className="s3d-eyebrow">{eyebrow}</div>
-          <h1>
-            <TitleField value={draft.title} disabled={Boolean(readOnly)} onCommit={(title) => commit(`Rename to ${title}`, [{ type: "updateLabSettings", patch: { title } }])} />
-            <span className={`s3d-chip s3d-chip--${pill.tone} s3d-pill`}><Icon name={pill.icon} size={12} />{pill.label}</span>
-          </h1>
-          <p>{draft.techniques[0]?.learningGoal && artifactKind === "technique" ? draft.techniques[0].learningGoal : draft.learningGoals[0] ?? draft.description}</p>
+          {inExperiment ? (
+            <>
+              <div className="s3d-eyebrow">Experiment / Draft</div>
+              <h1>
+                <TitleField value={experiment.document.title} disabled={false}
+                  onCommit={(title) => experiment.edit(`Rename to ${title}`, (current) => setExperimentInfo(current, { title }))} />
+                <span className="s3d-chip s3d-chip--neutral s3d-pill"><Icon name="cards" size={12} />Built from parts</span>
+              </h1>
+              <p>{experiment.document.learningGoals[0] ?? experiment.document.description}</p>
+            </>
+          ) : (
+            <>
+              <div className="s3d-eyebrow">{eyebrow}</div>
+              <h1>
+                <TitleField value={draft.title} disabled={Boolean(readOnly)} onCommit={(title) => commit(`Rename to ${title}`, [{ type: "updateLabSettings", patch: { title } }])} />
+                <span className={`s3d-chip s3d-chip--${pill.tone} s3d-pill`}><Icon name={pill.icon} size={12} />{pill.label}</span>
+              </h1>
+              <p>{draft.techniques[0]?.learningGoal && artifactKind === "technique" ? draft.techniques[0].learningGoal : draft.learningGoals[0] ?? draft.description}</p>
+            </>
+          )}
         </div>
         <div className="s3d-row">
-          <button type="button" className="s3d-button" onClick={() => setDialog({ kind: "open" })}>Open…</button>
+          <button type="button" className="s3d-button" onClick={openDialog}>Open…</button>
           <span className="s3d-popover-anchor">
             <button type="button" className="s3d-button" aria-expanded={newOpen} onClick={() => setNewOpen((v) => !v)}>New<Icon name="chev" /></button>
             {newOpen ? (
@@ -391,7 +464,7 @@ export const Studio3D = () => {
           </div>
         ) : stage}
         {inExperiment ? <ExperimentInspector experiment={experiment} tab={tab} onTab={setTab} onToast={showToast} onPreview={previewPart}
-          bench={experimentBench} showInventory={view === "bench"} onSheetHeight={setSheetHeight} /> : <Inspector studio={studio} tab={tab} onTab={setTab} onPreview={previewFrom} onImport={() => fileRef.current?.click()} onExport={exportDraft}
+          bench={experimentBench} showInventory={view === "bench"} files={{ onSave: saveExperimentFile, onOpen: openDialog }} onSheetHeight={setSheetHeight} /> : <Inspector studio={studio} tab={tab} onTab={setTab} onPreview={previewFrom} onImport={() => fileRef.current?.click()} onExport={exportDraft}
           onToast={showToast} dragPreview={dragPreview} onSheetHeight={setSheetHeight}
           onDeleteEdge={(index) => { if (removeConnection(studio, index)) showToast("Connection deleted.", { label: "Undo", run: studio.undo }); }}
           benchSelected={selectedEquipment ? (
@@ -420,8 +493,12 @@ export const Studio3D = () => {
       {dialog?.kind === "original" ? <OriginalStudioDialog onExport={exportDraft} onClose={() => setDialog(undefined)} /> : null}
       {dialog?.kind === "import-errors" ? <ImportErrorsDialog errors={dialog.errors} onClose={() => setDialog(undefined)} /> : null}
       {dialog?.kind === "replace" ? (
-        <ReplaceDraftDialog title={draft.title} action={dialog.action} onExport={exportDraft} onClose={() => setDialog(undefined)}
+        <ReplaceDraftDialog title={dialog.experiment ? experiment.document.title : draft.title} action={dialog.action} experiment={dialog.experiment}
+          onExport={dialog.experiment ? saveExperimentFile : exportDraft} onClose={() => setDialog(undefined)}
           onConfirm={() => { const run = dialog.run; setDialog(undefined); run(); }} />
+      ) : null}
+      {dialog?.kind === "open-experiment" ? (
+        <ExperimentOpenDialog current={{ title: experiment.document.title, parts: experiment.document.parts.length }} onOpen={openExperiment} onClose={() => setDialog(undefined)} />
       ) : null}
       {dialog?.kind === "configure" ? (
         <ConfigureWorkflowDialog technique={dialog.technique} pack={dialog.pack} onClose={() => setDialog(undefined)}

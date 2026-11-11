@@ -5,6 +5,7 @@ import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition
 import { validateBundledLabSource, validateTechniqueDefinition } from "../domain/validation";
 import { buildExperiment } from "./experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart } from "./experiment/catalogue";
+import { documentShapeProblems, type ExperimentDocument } from "./experiment/document";
 import type { Lab3DPartLabel } from "./experiment/types";
 import type { Lab3DSummary } from "./labs3dSetup";
 
@@ -73,6 +74,17 @@ export const loadLab3DSummaries = cachedList(async () => {
 
 /** The parts library, read once; a library that cannot be read is not kept, so the next call asks again. */
 export const load3DCatalogue = cachedList(() => loadCatalogue(fetchJson));
+
+/**
+ * A 3D lab's experiment document (`public/labs-3d/documents/<id>.json`, written by the practice3d script), which the
+ * Studio opens as an example to build on (S09). A file that cannot be read as a document throws its problems.
+ */
+export const load3DExampleDocument = async (id: string): Promise<ExperimentDocument> => {
+  const raw = await fetchJson("labs-3d/documents", `${id}.json`);
+  const problems = documentShapeProblems(raw);
+  if (problems.length) throw new Error(problems.join(" "));
+  return raw as ExperimentDocument;
+};
 
 const resolvedCache = new Map<string, Promise<TechniqueDefinition>>();
 

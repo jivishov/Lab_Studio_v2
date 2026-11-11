@@ -24,6 +24,14 @@
 .s3d-save::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 .s3d-save.is-warn::before { background: var(--warn); }
 .s3d-save.is-off::before { background: var(--line-strong); }
+/* The experiment's verdict (S09): one line that gives way to the buttons; the whole sentence is its tooltip. */
+.s3d-verdict { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; font-size: 13px; color: var(--ink-2); transition: opacity var(--dur-hover) ease-out; }
+.s3d-verdict > svg { flex: none; }
+.s3d-verdict.is-ok > svg { color: var(--ok); }
+.s3d-verdict.is-err > svg, .s3d-verdict.is-err .s3d-verdict__text { color: var(--error); }
+.s3d-verdict__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s3d-verdict .s3d-link { flex: none; white-space: nowrap; }
+.s3d-verdict.is-checking { opacity: .6; }
 .s3d-studio .s3d-chip-button { border: 0; cursor: pointer; }
 .s3d-studio .s3d-chip--err { background: var(--error-tint); color: var(--error); }
 .s3d-studio .s3d-chip--warn { background: var(--warn-tint); color: var(--warn); }
@@ -298,6 +306,8 @@
 .s3d-open-pack { display: grid; gap: 8px; }
 .s3d-open-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .s3d-open-grid .s3d-lib-card { cursor: pointer; }
+.s3d-open-example { align-content: start; padding: 10px; }
+.s3d-open-example:disabled { cursor: progress; opacity: .7; }
 .s3d-errors { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 12px; color: var(--ink-2); }
 .s3d-help-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
 .s3d-help-list b { color: var(--ink); }

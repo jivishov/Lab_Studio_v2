@@ -28,7 +28,8 @@ import {
   unexposeValue,
   writeBenchItem,
 } from "../studio/experiment/experimentEdits";
-import { checkItems, runCards } from "../studio/experiment/experimentFlowModel";
+import { experimentFileName, experimentFileText, readExperimentFile } from "../studio/experiment/experimentFiles";
+import { checkItems, runCards, runVerdict } from "../studio/experiment/experimentFlowModel";
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
 import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText } from "../studio/experiment/partValues";
 import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
@@ -453,5 +454,52 @@ describe("The experiment's starting bench and preview", () => {
     for (const id of INTRO) document = addPart(document, await toAdd(id));
     const stops = (await studioCheck(document)).built!.lab;
     expect(previewStart(stops, "filtration")).toEqual({ error: expect.stringMatching(/^transfer--/) });
+  });
+});
+
+describe("The experiment's verdict, and its file", () => {
+  it("says in one sentence whether students can complete the experiment, and where it stops if not", async () => {
+    const { catalogue, toAdd, studioCheck } = await library();
+    const intro = await shipped("intro-filtration-demo");
+    const introCheck = await studioCheck(intro);
+    const plays = runVerdict(intro, introCheck, runCards(intro, catalogue, introCheck));
+    expect(plays).toEqual({ tone: "ok", label: `Plays through: ${introCheck.verdict!.steps} steps`, text: `Students can complete this: ${introCheck.verdict!.steps} steps` });
+    expect(runVerdict(intro, undefined, [])).toEqual({ tone: "neutral", label: "Not checked yet", text: "Not checked yet." });
+
+    // Built from nothing, the run stops in the transfer: the verdict names the part, the step within it and the reason.
+    let document = described();
+    for (const id of INTRO) document = addPart(document, await toAdd(id));
+    const check = await studioCheck(document);
+    const cards = runCards(document, catalogue, check);
+    const stop = check.verdict!.findings.find((finding) => finding.kind === "stops")!;
+    const steps = check.built!.lab.process.nodes.filter((node) => node.id.startsWith("transfer--")).map((node) => node.id);
+    const stops = runVerdict(document, check, cards);
+    expect(stops).toMatchObject({ tone: "err", label: `Stops after ${check.verdict!.steps} steps`, owner: "transfer" });
+    expect(stops.text).toBe(`Stops at ${cards[1].title}, step ${steps.indexOf(stop.nodeId!) + 1}: ${stop.message.split(`of "${cards[1].title}": `)[1]}`);
+    expect(stops.text).toMatch(/^Stops at .+, step \d+: the /);
+
+    // A player that completes is still not ready for students while an error stands, and one that does not build says so.
+    const missing = { ...check, verdict: { completes: true, steps: 12, findings: [{ severity: "error" as const, kind: "no-model" as const, message: "There is no 3D model for X.", instanceId: "filtration" }] } };
+    expect(runVerdict(document, missing, cards)).toEqual({ tone: "err", label: "Not ready for students", text: "Plays through 12 steps, but a problem needs fixing first: There is no 3D model for X.", owner: "filtration" });
+    const undescribed = { ...document, description: "" };
+    const refused = runVerdict(undescribed, await studioCheck(undescribed), cards);
+    expect(refused).toMatchObject({ tone: "err", label: "Does not build", text: expect.stringMatching(/^Does not build: /) });
+  });
+
+  it("saves the experiment as it is and opens only experiment documents, saying what any other file is", async () => {
+    const { toAdd, studioCheck } = await library();
+    const intro = await shipped("intro-filtration-demo");
+    expect(experimentFileName(intro)).toBe("precipitate-and-filter-calcium-carbonate.experiment.json");
+    expect(experimentFileName({ ...intro, title: "!!" })).toBe("intro-filtration-demo.experiment.json");
+    const text = experimentFileText(intro);
+    expect(readExperimentFile("intro.json", text)).toEqual({ document: intro });
+
+    const compiled = readExperimentFile("compiled.json", JSON.stringify((await studioCheck(intro)).built!.lab));
+    expect(compiled).toEqual({ refusal: expect.stringMatching(/^“compiled\.json” is a compiled experiment \(“.+”\): a list of steps, not an experiment built from parts\. Import…, in the More menu, opens it/), problems: [] });
+    const technique = readExperimentFile("transfer.json", JSON.stringify((await toAdd("transfer-3d")).technique));
+    expect(technique).toEqual({ refusal: expect.stringMatching(/^“transfer\.json” is a technique \(“.+”\), not an experiment\. Import…/), problems: [] });
+    expect(readExperimentFile("notes.txt", "not json")).toEqual({ refusal: "“notes.txt” is not a JSON file, so the Studio cannot read it.", problems: [] });
+    const other = readExperimentFile("other.json", JSON.stringify({ format: "something-else" }));
+    expect(other).toMatchObject({ refusal: "“other.json” cannot be opened as an experiment built from parts.", problems: [expect.stringMatching(/^This is not an experiment document/)] });
   });
 });
