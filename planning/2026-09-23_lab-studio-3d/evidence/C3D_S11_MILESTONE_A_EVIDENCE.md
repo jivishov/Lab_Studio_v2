@@ -148,23 +148,28 @@ rules.
 Left as they are: 8 the bench order (cosmetic, but students see it), 9 fields cannot be moved on the page (slows),
 10 a new part keeps its own bench places (slows), 11 no button puts a shelf item on the bench (slows), 12 making two
 values follow one field needs a trick (slows, and needs knowledge), 13 the parts are only in the Flow view
-(cosmetic), 14 the shipped experiment's own warning (not the Studio's).
+(cosmetic), 14 the shipped experiment's own warning (not the Studio's; its fix was already decided as C2).
 
 Each with what happened, how serious and where the fix belongs: `C3D_S11_FRICTION.md`.
 
-## Questions for Emil
+## Questions for Emil, and his answers
+
+Emil accepted the recommended answer to each on 2026-11-11 ("Yes, take them"); they are recorded in `DECISIONS.md`.
 
 1. **The bench order.** Should a teacher be able to reorder the starting bench, should the bench's plan place items by
-   kind rather than by list order, or is a different layout of the same items fine? (Friction item 8.)
+   kind rather than by list order, or is a different layout of the same items fine? (Friction item 8.) **Answer:
+   leave it; a different layout of the same items is fine, and the order does not count toward "the same".**
 2. **A new part's own bench places.** When a part is added, should the items it brings keep the places the part gives
-   them, or be left to the bench's plan? (Item 10.)
+   them, or be left to the bench's plan? (Item 10.) **Answer: keep them; "Let the bench place it" gives one back.**
 3. **What counts toward "the same".** Wording (names, help, step text) and the bench order are reported apart today and
    do not make two experiments different. Should either count? (The second pass has no wording differences either
-   way.)
+   way.) **Answer: keep both apart.**
 4. **One-kind jobs now have a list.** Item 1 changes S10's rule that a job taking one kind of item shows no list.
-   Is that right?
+   Is that right? **Answer: keep the list.**
 5. **The shipped warning.** The "5 mL of liquid vanished" warning at "Wet the paper" is the shipped experiment's own.
-   Should a later stage look at it? (Item 14.)
+   Should a later stage look at it? (Item 14.) **Answer: yes. This had in fact been decided already, on 2026-11-10, as
+   C2 in `DECISIONS.md`: a later stage names the flask under the funnel as the step's receiver. I missed that when
+   asking, so nothing new was decided.**
 
 ## Checks
 

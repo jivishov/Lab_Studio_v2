@@ -24,7 +24,8 @@ How serious each one is uses the brief's three words: **blocks a teacher**, **sl
   part each is in ("Stirring rod · in Precipitate the calcium"), then "Add a new …". A job with nothing else on the
   bench that could do it still shows its item with no control. Commit `f5d9921`.
 - **Note for Emil.** This changes S10's rule that a one-kind job has no list (S10 note, point 4). Sharing by default
-  still shares what the parts library says a part hands on; the list is for the rest.
+  still shares what the parts library says a part hands on; the list is for the rest. Emil kept it on 2026-11-11
+  (`DECISIONS.md`).
 
 ### 2. A bench item could not be named
 
@@ -99,7 +100,8 @@ How serious each one is uses the brief's three words: **blocks a teacher**, **sl
   differences, as the brief asks.
 - **How serious.** Cosmetic, but a student sees it: the bench is laid out differently.
 - **Where the fix belongs.** Either the starting bench (a way to move an item up or down its list) or the bench's plan
-  (placing by kind rather than by list order). A question for Emil.
+  (placing by kind rather than by list order). **Decided 2026-11-11 (`DECISIONS.md`): leave it.** A different layout of
+  the same items is fine, and the order does not count toward "the same".
 
 ### 9. The fields on the page stay in the order they were put there
 
@@ -114,8 +116,8 @@ How serious each one is uses the brief's three words: **blocks a teacher**, **sl
 - **What happened.** The drying part brings the oven, the pad and the sink with places of their own, which the 3D bench
   keeps. Matching the shipped bench took three clicks of "Let the bench place it".
 - **How serious.** Slows a teacher.
-- **Where the fix belongs.** Adding a part (`addPart`). Whether a part's own places should be kept or left to the
-  bench's plan is a question for Emil.
+- **Where the fix belongs.** Adding a part (`addPart`). **Decided 2026-11-11 (`DECISIONS.md`): keep the part's own
+  places.** "Let the bench place it" gives one back when a teacher wants to.
 
 ### 11. No button puts a shelf item on the bench
 
@@ -149,5 +151,6 @@ How serious each one is uses the brief's three words: **blocks a teacher**, **sl
   for both, so it is not something the Studio did.
 - **How serious.** Not friction for the rebuild. It is about the filtration part: the water squirted to wet the paper
   leaves the bottle, and the check finds nothing on the bench that received it.
-- **Where the fix belongs.** The filtration part in the parts library, or how the check counts liquid a paper soaks
-  up. Out of S11's scope; listed for Emil.
+- **Where the fix belongs.** Already decided on 2026-11-10, before this stage (`DECISIONS.md`, C2, which S11 missed
+  when it asked): a later stage names the flask under the funnel as the step's receiver, since the water drains
+  through the paper into it. Not built yet.
