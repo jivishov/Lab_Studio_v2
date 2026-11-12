@@ -201,14 +201,15 @@ Emil accepted the recommended answer to each on 2026-11-11 ("Yes, take them"); t
    C2 in `DECISIONS.md`: a later stage names the flask under the funnel as the step's receiver. I missed that when
    asking, so nothing new was decided.**
 
-### A question from the fidelity review, not yet answered
+### A question from the fidelity review, and his answer
 
 6. **A setup field's id.** The Studio names a new field after the value it sets ("targetVolumeMl", or
    "reagent-beaker-1-volume" for a bench item's volume), and a teacher cannot change it. Two of the shipped file's ids
    were written by hand ("sampleVolumeMl", "workingPortionMl"). The page shows the id as a grey tag beside the field's
    name. Nothing saved outside the experiment refers to it yet: the lab page keeps the values a teacher types, by id,
    only while it is open. Should a different id make two experiments different? **Recommended: no, keep it apart**,
-   like the wording and the bench order. If ids ever name stored values, the question comes back.
+   like the wording and the bench order. If ids ever name stored values, the question comes back. **Answer
+   (2026-11-11, "No, keep it apart"): keep it apart, as `fieldIds` does; recorded in `DECISIONS.md`.**
 
 ## The fidelity review
 
