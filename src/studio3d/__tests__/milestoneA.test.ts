@@ -18,7 +18,7 @@ import {
   exposeValue,
   renamePart,
   setExperimentInfo,
-  setSetupField,
+  setFieldWords,
   workOutFrom,
   writeBenchItem,
 } from "../studio/experiment/experimentEdits";
@@ -128,9 +128,10 @@ const rebuild = async (): Promise<ExperimentDocument> => {
   }
 
   // 6. The "Before you start" page, in the worksheet's order: each value ticked "The teacher can change this before
-  //    class" (with the parts library's words, as the inspector offers them), then the field's words and limits
-  //    as the worksheet has them. A value worked out from a field (the pour, 1 mL under the line; the drying
-  //    part's paper mass, the filtration's) is set from it.
+  //    class" (with the parts library's words, as the inspector offers them), then the field's name, unit, limits
+  //    and help as the worksheet has them, typed into the boxes under "Name, unit, limits and help"
+  //    (`setFieldWords`, which refuses what those boxes refuse). A value worked out from a field (the pour, 1 mL
+  //    under the line; the drying part's paper mass, the filtration's) is set from it.
   const sheet = new Map(worksheet.setup.map((field) => [field.id, field]));
   const expose = async (part: string, slot: string, worksheetField: string) => {
     const entry = catalogueTechnique(catalogue, part)!;
@@ -139,8 +140,8 @@ const rebuild = async (): Promise<ExperimentDocument> => {
     tidy(worksheetField);
   };
   const tidy = (worksheetField: string) => {
-    const { id: _id, kind: _kind, defaultValue: _value, ...words } = sheet.get(worksheetField)!;
-    change((current) => setSetupField(current, current.setup.at(-1)!.id, words));
+    const { label, unit, min, max, help } = sheet.get(worksheetField)!;
+    change((current) => setFieldWords(current, current.setup.at(-1)!.id, { label, unit, min, max, help }));
   };
   const fieldFor = (label: string) => document.setup.find((field) => field.label === label)!.id;
   await expose("measuring-volume-3d", "targetVolumeMl", "sampleVolumeMl");
