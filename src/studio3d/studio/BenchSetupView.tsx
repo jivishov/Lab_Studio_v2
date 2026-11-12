@@ -495,7 +495,9 @@ const ContentsEditor = ({ source, instance }: { source: StartingBenchSource; ins
   };
   const volumeSet = source.setBefore(instance, "volumeMl");
   const massSet = source.setBefore(instance, "massG");
-  // The looks the liquid palette draws; a look it does not know (an older file) stays listed, so the list never lies.
+  // The looks the liquid palette draws; a look it does not know (an older file) stays listed, and contents with no
+  // look say so, so the list never lies. Without that entry the list showed the palette's first look for contents
+  // that had none, and choosing that look changed nothing (found in S11's fidelity review).
   const looks = useMemo(() => [...liquidStyleKeys()], []);
   const look = contents.visualState ?? "";
   return (
@@ -508,6 +510,7 @@ const ContentsEditor = ({ source, instance }: { source: StartingBenchSource; ins
       <CommitField label="Contents label" disabled={disabled} value={contents.label} onCommit={(label) => commitContents({ label }, "contents label")} />
       <label className="s3d-field"><span>Look</span>
         <select disabled={disabled} value={look} onChange={(e) => commitContents({ visualState: e.target.value }, "look")}>
+          {look ? null : <option value="">No look set</option>}
           {look && !looks.includes(look) ? <option value={look}>{look.replace(/[-_]+/g, " ")}</option> : null}
           {looks.map((key) => <option key={key} value={key}>{key.replace(/[-_]+/g, " ")}</option>)}
         </select>

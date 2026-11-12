@@ -85,6 +85,25 @@ describe("the starting bench's item inspector", () => {
     expect(writes[0][1]).toEqual({ ...before, contents: { ...before.contents, visualState: "clear-solution" } });
   });
 
+  it("says when contents have no look, and gives them the palette's first look when it is chosen", () => {
+    // Without the "No look set" entry the list showed the palette's first look, and choosing it changed nothing.
+    const bare = withItem("reagent-beaker-1", (instance) => {
+      const { visualState: _look, ...contents } = instance.contents!;
+      return { ...instance, contents };
+    });
+    const { source, writes } = sourceFor(bare);
+    render(<StartingItemInspector source={source} instanceId="reagent-beaker-1" />);
+    fireEvent.click(screen.getByRole("button", { name: "Starting contents" }));
+    const look = screen.getByLabelText("Look") as HTMLSelectElement;
+    expect(look.value).toBe("");
+    expect(look.options[0].textContent).toBe("No look set");
+    const first = look.options[1].value;
+    fireEvent.change(look, { target: { value: first } });
+    expect(writes).toHaveLength(1);
+    const before = source.authored("reagent-beaker-1")!;
+    expect(writes[0][1]).toEqual({ ...before, contents: { ...before.contents, visualState: first } });
+  });
+
   it("puts a starting volume on the \"Before you start\" page, and takes it off again", () => {
     // The working portion of sodium carbonate is a value the teacher sets before class; the bench had no control for it.
     const calls: Array<[string, boolean]> = [];
