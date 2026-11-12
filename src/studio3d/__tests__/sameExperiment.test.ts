@@ -80,13 +80,19 @@ describe("sameExperiment", () => {
   });
 
   it("finds an experiment the same as itself, with nothing to report", () => {
-    expect(sameExperiment(shipped, copy())).toEqual({ same: true, differences: [], wording: [], benchOrder: [] });
+    expect(sameExperiment(shipped, copy())).toEqual({ same: true, differences: [], wording: [], benchOrder: [], fieldIds: [] });
   });
 
-  it("finds it the same when every part, bench item and setup field has another name", () => {
+  it("finds it the same when every part, bench item and setup field has another name, and names each field apart", () => {
+    // A setup field's id shows on the "Before you start" page as a grey tag, so a renamed field is reported, apart.
     const renamed = renamedEverywhere();
     expect(JSON.stringify(renamed)).not.toContain("graduated-cylinder-1\"");
-    expect(sameExperiment(shipped, renamed)).toEqual({ same: true, differences: [], wording: [], benchOrder: [] });
+    const fields = shipped.summary.setup;
+    expect(sameExperiment(shipped, renamed)).toEqual({
+      same: true, differences: [], wording: [], benchOrder: [],
+      fieldIds: fields.map((field, index) =>
+        `Setup field ${index + 1} (“${field.label}”) is called “${field.id}” in the first experiment and “teachers-field-${fields.length - index}” in the second.`),
+    });
   });
 
   it("finds it the same when the bench holds its items in another order, and says so apart", () => {

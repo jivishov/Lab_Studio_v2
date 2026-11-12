@@ -14,9 +14,11 @@ import type { Lab3DSummary } from "../labs3dSetup";
  *   its place among the unused items of that kind ("unused funnel-stand 1"). An item's id is matched only as a
  *   whole value, which is how the compiler writes it;
  * - each step the experiment itself adds, outside any part, by its place in the run ("lab step 1");
- * - each setup field, by its place on the "Before you start" page ("setup field 1"), in the rules too. The Studio
- *   makes a field's id from the value it sets, and a teacher never sees it (added in S11's step 2, when the
- *   rebuild's "targetVolumeMl" met the shipped file's hand-written "sampleVolumeMl").
+ * - each setup field, by its place on the "Before you start" page ("setup field 1"), in the rules too (added in S11's
+ *   step 2, when the rebuild's "targetVolumeMl" met the shipped file's hand-written "sampleVolumeMl"). The Studio
+ *   makes a new field's id from the value it sets, and a teacher cannot change it, but the page does show it, as a
+ *   grey tag beside the field's name. So a field whose id differs is reported apart, in `fieldIds` (the stage's
+ *   fidelity review).
  *
  * What is compared: the parts' kinds in order; the steps in run order with their actions and parameters; how the
  * steps lead from one to the next; the starting bench (kinds, places, contents, amounts) as a set; the kinds of
@@ -28,7 +30,8 @@ import type { Lab3DSummary } from "../labs3dSetup";
  * Text a student or teacher reads (step titles and descriptions, labels, hints, feedback, questions, notes,
  * learning goals, safety notes) is compared too, but reported apart, in `wording`, because whether wording belongs
  * in "the same" is Emil's to decide (the stage brief's known unknowns). So is a bench holding the same items in
- * another order, in `benchOrder`. `same` reads `differences` alone. Each entry is one plain sentence.
+ * another order, in `benchOrder`, and a setup field with another id, in `fieldIds`. `same` reads `differences`
+ * alone. Each entry is one plain sentence.
  */
 export interface SameExperimentResult {
   same: boolean;
@@ -38,6 +41,8 @@ export interface SameExperimentResult {
   wording: string[];
   /** The bench's items in another order, where the items are the same. */
   benchOrder: string[];
+  /** Setup fields, matched by their place on the page, whose ids differ. */
+  fieldIds: string[];
 }
 
 export type ComparedExperiment = { lab: LabDefinition; summary: Pick<Lab3DSummary, "parts" | "setup" | "rules"> };
@@ -243,6 +248,7 @@ export const sameExperiment = (first: ComparedExperiment, second: ComparedExperi
   const differences: string[] = [];
   const wording: string[] = [];
   const benchOrder: string[] = [];
+  const fieldIds: string[] = [];
   const report = (where: string, field: (path: string[]) => string, a: unknown, b: unknown) => {
     for (const change of diff(a, b)) (change.wording ? wording : differences).push(changeText(where, field(change.path), change));
   };
@@ -356,7 +362,8 @@ export const sameExperiment = (first: ComparedExperiment, second: ComparedExperi
   report("The experiment", plainPath, own(first.lab), own(second.lab));
 
   // The setup fields and the rules, in order. A field's id is a name as well: the Studio makes it from the value the
-  // field sets ("targetVolumeMl"), and a teacher never sees or chooses it, so each field is named by its place.
+  // field sets ("targetVolumeMl") and a teacher cannot choose it, so each field is named by its place. The page shows
+  // the id as a grey tag, so an id that differs is reported apart.
   const fieldNames = [first, second].map((experiment) => new Map(experiment.summary.setup.map((field, index) => [field.id, `setup field ${index + 1}`])));
   const fieldName = (side: number, id: string) => fieldNames[side].get(id) ?? id;
   const setups = [first, second].map((experiment, side) => names[side].rename(experiment.summary.setup.map((field) => ({ ...field, id: fieldName(side, field.id) }))));
@@ -365,6 +372,12 @@ export const sameExperiment = (first: ComparedExperiment, second: ComparedExperi
   }
   setups[0].forEach((field, index) => {
     if (setups[1][index]) report(`Setup field ${index + 1} (“${field.label}”)`, plainPath, field, setups[1][index]);
+  });
+  first.summary.setup.forEach((field, index) => {
+    const other = second.summary.setup[index];
+    if (other && other.id !== field.id) {
+      fieldIds.push(`Setup field ${index + 1} (“${field.label}”) is called “${field.id}” in the first experiment and “${other.id}” in the second.`);
+    }
   });
   const rules = [first, second].map((experiment, side) => experiment.summary.rules.map((rule) => ({
     ...rule,
@@ -378,5 +391,5 @@ export const sameExperiment = (first: ComparedExperiment, second: ComparedExperi
     if (rules[1][index]) report(`Rule ${index + 1}`, plainPath, rule, rules[1][index]);
   });
 
-  return { same: differences.length === 0, differences, wording, benchOrder };
+  return { same: differences.length === 0, differences, wording, benchOrder, fieldIds };
 };

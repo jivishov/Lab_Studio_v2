@@ -203,6 +203,13 @@ describe("Milestone A: the shipped hard-water experiment rebuilt in the Studio",
     expect(result.benchOrder).toEqual([
       "The starting bench holds the same items in another order, from the 1st place on: the 2nd item the run uses (sample-bottle) in the first experiment, the 1st item the run uses (graduated-cylinder-25ml) in the second.",
     ]);
+    // The Studio names a new field after the value it sets (a slot's own id, or a bench item and what it holds), and
+    // two of the shipped file's fields have hand-written ids. The page shows the id as a grey tag, so these are
+    // reported apart.
+    expect(result.fieldIds).toEqual([
+      "Setup field 1 (“Sample volume”) is called “sampleVolumeMl” in the first experiment and “targetVolumeMl” in the second.",
+      "Setup field 3 (“Sodium carbonate working portion”) is called “workingPortionMl” in the first experiment and “reagent-beaker-1-volume” in the second.",
+    ]);
   });
 
   it("plays to the same end as the shipped experiment", () => {
