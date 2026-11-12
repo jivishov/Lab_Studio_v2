@@ -1,0 +1,59 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import type { EquipmentInstance, LabDefinition } from "../../domain/types";
+import { StartingItemInspector, type StartingBenchSource } from "../studio/BenchSetupView";
+
+/**
+ * The starting bench's item inspector, as a teacher rebuilding the shipped hard-water experiment by hand needed it
+ * (stage S11 of the composable 3D plan, 2026-11-11). It is drawn from the shipped lab's starting bench; each change
+ * it makes is caught as the write it hands the bench source, which is where the technique and the experiment differ.
+ */
+const lab = JSON.parse(readFileSync(join(process.cwd(), "public", "labs-3d", "hard-water-demo.json"), "utf8")) as LabDefinition;
+
+const sourceFor = (bench: LabDefinition = lab, extra: Partial<StartingBenchSource> = {}) => {
+  const writes: Array<[string, EquipmentInstance]> = [];
+  const source: StartingBenchSource = {
+    lab: bench,
+    readOnly: false,
+    selectedId: undefined,
+    select: () => undefined,
+    authored: (id) => bench.initialState?.equipment.find((instance) => instance.id === id),
+    write: (label, instance) => { writes.push([label, instance]); return true; },
+    setBefore: () => undefined,
+    cannotDraw: "",
+    ...extra,
+  };
+  return { source, writes };
+};
+
+/** The shipped lab with one starting item changed. */
+const withItem = (id: string, change: (instance: EquipmentInstance) => EquipmentInstance): LabDefinition => ({
+  ...lab,
+  initialState: { ...lab.initialState!, equipment: lab.initialState!.equipment.map((instance) => (instance.id === id ? change(instance) : instance)) },
+});
+
+const commit = (field: HTMLElement, value: string) => {
+  fireEvent.change(field, { target: { value } });
+  fireEvent.blur(field);
+};
+
+afterEach(cleanup);
+
+describe("the starting bench's item inspector", () => {
+  it("renames an item, and does not take an empty name", () => {
+    const { source, writes } = sourceFor();
+    render(<StartingItemInspector source={source} instanceId="beral-pipette-1" />);
+    const name = screen.getByLabelText("Name") as HTMLInputElement;
+    expect(name.value).toBe("Dropping pipette (carbonate)");
+    commit(name, "  Carbonate pipette ");
+    expect(writes).toHaveLength(1);
+    expect(writes[0][0]).toBe("Rename Dropping pipette (carbonate) to Carbonate pipette");
+    expect(writes[0][1]).toEqual({ ...source.authored("beral-pipette-1"), label: "Carbonate pipette" });
+
+    commit(screen.getByLabelText("Name"), "   ");
+    expect(writes).toHaveLength(1);
+    expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("Dropping pipette (carbonate)");
+  });
+});

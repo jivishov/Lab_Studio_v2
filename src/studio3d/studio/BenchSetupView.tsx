@@ -514,6 +514,8 @@ export const StartingItemInspector = ({ source, instanceId, about }: {
   about?: ReactNode;
 }) => {
   const state = useMemo(() => startingStateOf(source.lab), [source.lab]);
+  // An empty name is not taken: the field shows the name again (a new key resets what was typed).
+  const [refused, setRefused] = useState(0);
   const instance = state?.equipmentInstances.find((i) => i.id === instanceId);
   if (!instance) return <p className="s3d-small">This item is no longer in the starting setup.</p>;
   const definition = equipmentById.get(instance.definitionId);
@@ -522,6 +524,11 @@ export const StartingItemInspector = ({ source, instanceId, about }: {
   const style = definition ? resolveLiquidStyle(instance.contents, definition) : undefined;
   const authored = source.authored(instanceId);
   const disabled = source.readOnly;
+  const rename = (typed: string) => {
+    const label = typed.trim();
+    if (!label) { setRefused((count) => count + 1); return; }
+    source.write(`Rename ${instance.label} to ${label}`, { ...(authored ?? instance), label });
+  };
   const pad = (icon: string, dx: number, dy: number, text: string, flip = false) => (
     <button type="button" className="s3d-button s3d-button--icon" aria-label={text} disabled={disabled || instance.location !== "workbench"} onClick={() => nudgeItem(source, instanceId, dx, dy)}
       style={flip ? { transform: "scaleX(-1)" } : undefined}><Icon name={icon} /></button>
@@ -531,6 +538,7 @@ export const StartingItemInspector = ({ source, instanceId, about }: {
       <div className="s3d-eyebrow">Starting equipment</div>
       <div className="s3d-eq-preview"><Thumbnail definitionId={instance.definitionId} size={110} /></div>
       <div className="s3d-ins-title">{instance.label}</div>
+      <CommitField key={`${instanceId}:${refused}`} label="Name" disabled={disabled} value={(authored ?? instance).label} onCommit={rename} />
       <dl className="s3d-kv">
         <dt>Instance</dt><dd className="s3d-mono">{instance.id}</dd>
         <dt>Location</dt><dd>{instance.location === "snapZone" ? `seated on ${holder ? equipmentById.get(holder)?.label ?? holder : "its holder"}` : instance.location}</dd>
