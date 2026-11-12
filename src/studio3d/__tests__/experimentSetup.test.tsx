@@ -104,4 +104,25 @@ describe("the experiment's \"Before you start\" page in the Studio", () => {
     fireEvent.click(form.getByRole("button", { name: "Add the rule" }));
     expect(kept[2]![1].rules.at(-1)).toEqual({ fields: ["reagentVolumeMl"], plus: 1, atMost: "workingPortionMl", message: "The portion must hold it." });
   });
+
+  it("goes back to a number for the limit when the field chosen as the limit leaves the page", () => {
+    // The form kept the field: the list showed "A number" with no box for it, and adding the rule was refused.
+    const { experiment, kept, refused } = controllerFor(shipped);
+    const { container, rerender } = render(<ExperimentSetup experiment={experiment} />);
+    const form = () => within(container.querySelector<HTMLElement>("details.s3d-rule-new")!);
+    fireEvent.change(form().getByLabelText("What the sum must not pass"), { target: { value: "workingPortionMl" } });
+    expect(form().queryByLabelText("The limit")).toBeNull();
+
+    const without = { ...shipped, setup: shipped.setup.filter((field) => field.id !== "workingPortionMl"), rules: [] };
+    const after = controllerFor(without);
+    rerender(<ExperimentSetup experiment={after.experiment} />);
+    expect((form().getByLabelText("What the sum must not pass") as HTMLSelectElement).value).toBe("");
+    fireEvent.click(form().getByRole("checkbox", { name: "Sodium carbonate added" }));
+    fireEvent.change(form().getByLabelText("The limit"), { target: { value: "50" } });
+    fireEvent.change(form().getByLabelText("What the teacher reads when the values break it"), { target: { value: "Too much carbonate." } });
+    fireEvent.click(form().getByRole("button", { name: "Add the rule" }));
+    expect(after.refused).toEqual([]);
+    expect(after.kept[0]![1].rules).toEqual([{ fields: ["reagentVolumeMl"], plus: 0, atMost: 50, message: "Too much carbonate." }]);
+    expect([kept, refused]).toEqual([[], []]);
+  });
 });

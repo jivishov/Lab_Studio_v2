@@ -422,6 +422,10 @@ const RulesEditor = ({ experiment }: { experiment: ExperimentController }) => {
   const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
   const [plus, setPlus] = useState("0");
   const [limitField, setLimitField] = useState("");
+  // A field chosen as the limit that has since left the page falls back to "A number". The list had shown "A number"
+  // with no box for the number, and adding the rule was refused for a field the page no longer has (S11's fidelity
+  // review).
+  const limitOn = numbers.some((field) => field.id === limitField) ? limitField : "";
   const [limit, setLimit] = useState("");
   const [message, setMessage] = useState("");
   const tick = (id: string, on: boolean) => setTicked((current) => {
@@ -432,7 +436,7 @@ const RulesEditor = ({ experiment }: { experiment: ExperimentController }) => {
   const add = () => {
     // The fields are added up in the order the page lists them, whatever order they were ticked in.
     const fields = numbers.filter((field) => ticked.has(field.id)).map((field) => field.id);
-    const atMost = limitField || (limit.trim() ? Number(limit) : Number.NaN);
+    const atMost = limitOn || (limit.trim() ? Number(limit) : Number.NaN);
     const added = edit("Add a rule to the “Before you start” page",
       (current) => addRule(current, { fields, plus: plus.trim() ? Number(plus) : 0, atMost, message }));
     if (!added) return;
@@ -479,12 +483,12 @@ const RulesEditor = ({ experiment }: { experiment: ExperimentController }) => {
             <div className="s3d-rule-new__row">
               <label className="s3d-field">
                 <span>What the sum must not pass</span>
-                <select value={limitField} onChange={(event) => setLimitField(event.target.value)}>
+                <select value={limitOn} onChange={(event) => setLimitField(event.target.value)}>
                   <option value="">A number</option>
                   {numbers.map((field) => <option key={field.id} value={field.id}>{field.label}</option>)}
                 </select>
               </label>
-              {limitField ? null : (
+              {limitOn ? null : (
                 <label className="s3d-field">
                   <span>The limit</span>
                   <input type="number" step="any" value={limit} onChange={(event) => setLimit(event.target.value)} />
