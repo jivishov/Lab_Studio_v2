@@ -415,6 +415,10 @@
 .s3d-material__pair > .s3d-field > label { font-size: 12px; font-weight: 500; color: var(--ink-2); }
 .s3d-word { display: grid; gap: 2px; }
 .s3d-word > .s3d-small { margin: 0; }
+/* A part's formula: the short names its inputs are typed by, and each constant with its value, label and source. */
+.s3d-formula__name { font: 500 12px var(--font-mono); color: var(--brand); padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; margin-right: 4px; }
+.s3d-formula__constant { display: grid; gap: 8px; padding: 8px 0 10px; border-bottom: 1px solid var(--line); }
+.s3d-formula__constant > .s3d-link { justify-self: start; }
 /* A number value worked out from a "Before you start" field plus an amount. */
 .s3d-workout { font-size: 12px; color: var(--ink-2); }
 .s3d-workout > summary { cursor: pointer; width: fit-content; }

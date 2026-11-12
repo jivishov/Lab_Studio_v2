@@ -4,17 +4,17 @@ Built 2026-11-10 on `claude/lab-studio-3d`, starting from `cdf2e97` (S05's last 
 calculation a student answers was marked by code written for that one calculation. Now a calculate step can carry
 its arithmetic as data: a formula of named inputs, constants and the four operations. The runtime works it out and
 marks the student's answer as every other calculation is marked, and the automatic player answers it unaided. The
-calculating part of the hard-water chain accepts a teacher's formula for its last step. Every shipped 3D technique
-and lab file is byte for byte the same; only the parts library, `catalogue.json`, was regenerated.
+calculating part of the hard-water chain accepts a teacher's formula for its last step, and a teacher types it in
+the experiment's inspector. Every shipped 3D technique and lab file is byte for byte the same; only the parts
+library, `catalogue.json`, was regenerated.
 
-Step 6 of the brief is not built: the formula's section in the inspector, and its browser look. It needs S08's
-connections and S09's experiment inspector, and neither has started. Emil asked for S06 to go ahead ("Continue with
-S06"), so steps 1 to 5 and step 7 are done and step 6 waits. Of the brief's "Done means", the first and the third
-are met. The second, a teacher typing a formula in the inspector, is not met yet.
+Steps 1 to 5 and 7 were done on 2026-11-10. Step 6, the formula's section in the inspector, needed S08's connections
+and S09's experiment inspector, so it waited for them. It was built on 2026-11-11, after S08, S09 and S10 were done,
+at Emil's "Finish S06 step 6", and is described under "Step 6". All three of the brief's "Done means" are met.
 
 Commits: `ed48808` (the declaration, the evaluator and the text parser), `be1c42e` (the runtime, the validation and
-the proofs), `2b00957` (the automatic player), `54247f2` (the calculating part's formula input), and the commit
-that adds this note.
+the proofs), `2b00957` (the automatic player), `54247f2` (the calculating part's formula input), `8145506` (this
+note), and the `[S06]` commit of 2026-11-11 that adds step 6 and its part of this note.
 
 ## What was built
 
@@ -38,7 +38,10 @@ that adds this note.
   the runtime only ever sees the tree.
 - **The calculating part's formula input** (`scripts/practice3d/parts/calculation.mjs`, `partChoices.ts`,
   `partSheet.ts`, `specialise.ts` and `catalogue.ts` under `src/studio3d/experiment/`). Described below.
-- **Tests**: `src/studio3d/__tests__/formula.test.ts` (32) and `formulaText.test.ts` (9), described under "Checks".
+- **The formula in the inspector** (step 6): a Formula section for the calculating part in the experiment's inspector,
+  described under "Step 6".
+- **Tests**: `src/studio3d/__tests__/formula.test.ts` (32) and `formulaText.test.ts` (9), described under "Checks",
+  and two tests for step 6 in `experimentEdits.test.ts`.
 
 ## Where the formula lives, and why not in the parameters
 
@@ -141,8 +144,8 @@ part's last step), gives a label for teachers, and names the tolerance setting.
 
 - **Each input reads one of the part's needs.** The calculating part needs the sample's volume and the precipitate's
   mass from earlier parts, through two configuration slots. Each name in the formula reads its value through one of
-  those slots. An experiment therefore connects it exactly as it connects the need (S08 will offer those
-  connections), and its kind and unit are the need's. A teacher never types an internal name.
+  those slots. An experiment therefore connects it exactly as it connects the need (through S08's connections),
+  and its kind and unit are the need's. A teacher never types an internal name.
 - **A formula reads every need the step read.** A preset drops the step that stands in for a need and keeps the
   need's slot. A formula that left a need unread would leave a slot nothing uses, which `specialise` refuses, so the
   formula is refused first, in plain words.
@@ -181,24 +184,115 @@ practice and twin technique file is byte for byte the same.
 
 ## Limits
 
-- **The result is still named and described as the hardness.** Whatever the formula works out, the step's result
-  keeps the name `hardness-mg-l`, and the library describes it as "the water's hardness" in mg/L as CaCO3. The part's
-  title ("Calculate Hardness"), its learning goal, and the tolerance setting's label and unit are the hardness's
-  too. A teacher who writes a formula for something else sees hardness wording in those places. Making them follow
-  the formula touches the library's results and the connections, so it belongs with step 6 or with S08.
+- **The result is still named and described as the hardness.** Step 6 was to settle this, and does not; it is a
+  question for Emil. Whatever a formula works out, the step's result keeps the name `hardness-mg-l`. The canvas card
+  and the connections call it "the water's hardness" in mg/L as CaCO3, whatever unit the formula gives. The part's
+  title ("Calculate Hardness"), its learning goal, and the tolerance setting's label are the hardness's too. The
+  reason it stays: a part's results are declared once, in the parts library, for every experiment (`declaredIn` in
+  `src/studio3d/experiment/connections.ts`), and a later part's need is checked against the declared result's kind
+  and unit. For a formula to rename its result or change its unit, an experiment would have to override what the
+  library declares, which changes how S08's connections work. Nothing reads the calculating part's result today, so
+  no wrong connection can follow. But a teacher who writes a formula for something else sees hardness wording, and
+  the student is asked the question in the part's own words unless the teacher rewrites them under Wording.
+- **Input names come from the needs' words.** "The sample's volume, as measured" gives `volume`, and "the dry solid's
+  mass, by difference" gives `mass`. A teacher cannot rename them. A saved formula keeps the names it was saved
+  with.
 - **Only the part's two needs.** A formula here can read the sample's volume and the precipitate's mass, and must
   read both. It cannot read a third earlier result.
 - **No order check for inputs.** Formula inputs do not join the check that a value is produced before it is read.
   The brief does not ask for it, and that check knows only some producers. A missing input is already caught twice:
   the automatic player stops, and the runtime refuses the step in the input's own words.
-- **Units are labels.** There is no unit arithmetic, as the brief says.
+- **Units are labels.** There is no unit arithmetic, as the brief says. The formula's unit is what the student reads;
+  nothing compares it with the unit the library declares for the result (see the first limit).
 
-## Not built: step 6
+## Step 6: the formula in the inspector
 
-The formula's section in the inspector, and its browser look, wait for S08 and S09. The pieces it needs from this
-stage are ready: `parseFormula` gives the parser's error as a sentence to show under the field, `formulaToText`
-shows a saved formula, and `FormulaChoice` is what the section hands to `specialise`. Until then, a formula can be
-given only in code, as the tests do.
+Built 2026-11-11 on top of S10's last commit, `3f4372e`, by the session that did S10. Step 6 adds no shared code: every
+file it touches is 3D code under `src/studio3d/`.
+
+**What a teacher sees.** Selecting the calculating part in an experiment shows a Formula section under Connections.
+It is shown only for a part whose library entry has a formula input, which today is only the calculating part.
+
+- **What it can use.** One row per input. Each input is one of the part's needs, shown with the short name the formula
+  uses in a box (`volume`, `mass`), the need's words, where its value comes from ("from Measure the sample"), and the
+  same chip the Connections rows show for that kind of value ("From the bench", "Calculated"). Nothing here is typed.
+  Where a value comes from is changed under Connections or by dragging on the canvas, which S08 and S10 built, and
+  the row's words come from the same function the Connections rows use.
+- **Formula.** One text field. When the teacher leaves the field, a fault shows as one sentence under it. Examples
+  are an unclosed bracket ("A “(” is never closed."), a name that is not an input or a constant, and a need the
+  formula leaves out. The first two sentences come from `parseFormula`, and the last from the step's new
+  `partFormula.ts`.
+- **Constants.** There are none until the teacher adds one. Each has a name, a value, what it is and where it comes
+  from, and all four are required. A constant the formula does not use is refused. No constant was shipped or
+  invented.
+- **Unit of the answer**, filled in with the result's unit (mg/L as CaCO3), and **decimal places**, where empty
+  means not rounded.
+- **The tolerance** is not a new field. A line names the part's own tolerance setting, which stays under Values, and
+  says that the question's wording is under Wording.
+- **"Use this formula"** makes one edit, with its own line in the history ("Use the formula mass × 1000000 ÷ volume in
+  Calculate the hardness"), so undo and redo work as for any other edit. Until it is pressed the fields are a draft,
+  so a half-typed formula or an unused constant never leaves the experiment unbuildable. "Go back to the part's own
+  calculation" removes the formula, again in one edit.
+
+**How it is stored.** A part in an experiment document gains an optional `formula` (`document.ts`). It holds the
+`FormulaChoice` that step 5 defined, and `compose.ts` hands it to `specialise` with the part's other choices. When a
+document is opened, a formula without its arithmetic, its inputs and its unit is refused. `setFormula`
+(`experimentEdits.ts`) refuses three things, each in a sentence and before `specialise` would: a formula for a part
+that takes none, an input that is not one of the part's needs, and a formula that leaves a need unread.
+
+**The files.** New are `FormulaSection.tsx` (the section) and `partFormula.ts` (the inputs, the draft and the reading
+of a draft), both under `src/studio3d/studio/experiment/`. Changed are:
+
+- `experimentEdits.ts`, which gains `setFormula`;
+- `PartSections.tsx`, where the Connections row's chips moved into `SourceChips`, so the Connections row and the
+  formula's rows share one;
+- `ExperimentInspector.tsx`, with the line that mounts the section;
+- `studio3d-studio.css`, with three rules;
+- `document.ts` and `compose.ts` under `src/studio3d/experiment/`, with the `formula` field.
+
+The brief named one new file and its mount line. The rest belong to S07, S09 and S10, which are all done; a formula
+saved in an experiment needs a place in its document, and the section needs an edit to make.
+
+**Tests.** `experimentEdits.test.ts` has two new tests:
+
+- The first works on the shipped hard-water example. It checks:
+  - the inputs and where each comes from;
+  - that "mass × 1000000 ÷ volume" is read into the formula, connected through the two needs;
+  - that the built hardness step uses the `formula` template with that tree;
+  - that the verdict still says students can complete it;
+  - that going back gives the document exactly as it was;
+  - `setFormula`'s three refusals, and the opening check.
+- The second checks each sentence a draft can give, and the field it is shown under.
+
+**The browser look**, at 1536×864 (`S06_formula_section_as_shipped.jpg`, `S06_formula_parser_sentence.jpg` and
+`S06_formula_in_use.jpg` under `evidence/renders/`):
+
+1. I opened "Determine Water Hardness" from Open… under Examples. It has six parts, and the verdict said "Students
+   can complete this: 59 steps". Filter the precipitate kept its one shipped warning: 5 mL of wash water vanishes at
+   "Wet the paper".
+2. Calculate Hardness's Formula section listed:
+   - `volume`, from Measure the sample, From the bench;
+   - `mass`, from Dry and weigh the solid, Calculated;
+   - an empty formula and no constants;
+   - the unit mg/L as CaCO3;
+   - the tolerance line, naming "How far the student's hardness may be from the computed one".
+3. I typed three faulty formulas, and each gave one sentence under the field:
+   - "mass × 1000000": "The formula does not use “volume” (the sample's volume, as measured). The part's own
+     calculation reads it, so a formula here reads it too."
+   - "mass × k ÷ volume": "“k” is not one of this formula's inputs or constants (volume, mass)."
+   - "mass × (1000000 ÷ volume": "A “(” is never closed."
+4. I typed "mass × 1000000 ÷ volume" with 2 decimal places, the hardness template's own rounding, and pressed Use this
+   formula:
+   - the verdict settled again at "Students can complete this: 59 steps";
+   - the Checks tab showed 0 problems and the same one warning;
+   - the history's last line read "Use the formula mass × 1000000 ÷ volume in Calculate the hardness";
+   - the page did not scroll sideways.
+5. I pressed "Go back to the part's own calculation". The verdict stayed at 59 steps, and the section went back to
+   the part's own calculation.
+
+There were no console errors and no page errors. I did not open the 3D preview of the formula step in the browser.
+The verdict comes from the automatic player playing the built experiment, formula step included, and the test above
+shows that the built step uses the formula.
 
 ## Shared code: the whole diff
 
@@ -568,6 +662,8 @@ index 7114bbb..1d5628f 100644
 
 ## Checks
 
+Steps 1 to 5 and 7, 2026-11-10:
+
 - Type-check (`npx tsc -p tsconfig.app.json --noEmit`, which includes the tests): no errors.
 - `formula.test.ts`, alone: 32 tests pass. `formulaText.test.ts`, alone: 9 pass.
 - `goldenLabs.test.ts`: not changed since `cdf2e97`; run alone, its 4 tests pass, so the three experiments'
@@ -584,5 +680,22 @@ index 7114bbb..1d5628f 100644
 - `git diff --stat cdf2e97 -- src/player src/studio src/styles/app.css src/data src/domain/atomRegistry.ts
   src/runtime/calculations.ts src/studio3d/check/answers.ts public/techniques public/labs` prints nothing.
 
+Step 6, 2026-11-11, with step 6 in the working tree:
+
+- Type-check: no errors.
+- `experimentEdits.test.ts`, alone: 33 tests pass, two of them new. `formula.test.ts`, alone: 32 pass.
+  `formulaText.test.ts`, alone: 9 pass.
+- `goldenLabs.test.ts`, alone: its 4 tests pass. The recorded fingerprints, `src/studio3d/__tests__/golden/labs.json`,
+  have not changed since S02. S07 moved the test's helpers into `support/fingerprint.ts`, so the test file's own
+  diff since `cdf2e97` is S07's, not this stage's.
+- `npm run practice3d:check`: exit 0. `npm run c3d:check`: exit 0, with the same warnings as before.
+- The 3D tests, once: 48 files, 539 tests, all passed.
+- The content check: exit 1 with 22 violations, the baseline.
+- `git diff --stat 3f4372e -- src/domain src/runtime src/compiler scripts public` prints nothing, and neither do
+  `src/player`, `src/studio`, `src/styles/app.css`, `src/studio3d/studio/flowKit.tsx` and `src/studio3d/check/answers.ts`
+  against `3f4372e`. Two of those, `src/player/usePlayerRuntime.ts` and `flowKit.tsx`, changed after `cdf2e97`, both
+  in S09 (`596d2a8` and `2e9f2d1`); step 6 touches neither.
+- The browser look, under "Step 6".
+
 Not run, as the brief and the repository's validation policy say: the rest of the test suite and any performance
-measurement. The browser look belongs to step 6.
+measurement.

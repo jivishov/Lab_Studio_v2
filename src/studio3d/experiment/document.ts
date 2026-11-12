@@ -1,6 +1,7 @@
 import type { ActionParameterValue, ChromatographyBandModel, ContentState, EquipmentInstance, TechniqueInstanceIdBindings } from "../../domain/types";
 import type { ActionInputMode } from "../../runtime/actionInputs";
 import type { Lab3DRule, Lab3DSetupField } from "../labs3dSetup";
+import type { FormulaChoice } from "./partChoices";
 
 /**
  * An experiment as one document (stage S07 of the composable 3D plan, 2026-11-10): the bench, the parts, which bench
@@ -61,6 +62,8 @@ export interface DocumentPart {
   words?: Record<string, string>;
   /** The teacher's materials, by the part's material inputs (`MaterialChoice` in `partChoices.ts`). */
   materials?: Record<string, unknown>;
+  /** The teacher's formula for the part's calculate step, when the part takes one (S06; `FormulaChoice`). */
+  formula?: FormulaChoice;
   /** The part's model slot -> one of the experiment's models. */
   models?: Record<string, string>;
   /** Ids the part keeps as its technique wrote them, as the compiler defines it. */
@@ -215,6 +218,9 @@ export const documentShapeProblems = (raw: unknown): string[] => {
     if (!isObj(entry.values)) problems.push(`${name} needs its values.`);
     for (const key of ["words", "models"] as const) if (entry[key] !== undefined && !isTextRecord(entry[key])) problems.push(`${name}'s ${key} must each be text.`);
     for (const key of ["materials", "preserveIds"] as const) if (entry[key] !== undefined && !isObj(entry[key])) problems.push(`${name}'s ${key} must be a set of named values.`);
+    if (entry.formula !== undefined && !(isObj(entry.formula) && isObj(entry.formula.tree) && isObj(entry.formula.inputs) && isText(entry.formula.unit))) {
+      problems.push(`${name}'s formula needs its arithmetic, its inputs and its unit.`);
+    }
   });
   twice("parts", parts.map((entry) => (isObj(entry) ? entry.instanceId : undefined)));
   (raw.setup as unknown[]).forEach((entry, index) => {

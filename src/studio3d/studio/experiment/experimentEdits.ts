@@ -4,7 +4,7 @@ import { equipmentById } from "../../../equipment/catalog";
 import { liquidStyleKeys } from "../../../equipment/liquidRendering/styles";
 import { catalogueTechnique, type CatalogueFile, type CatalogueJob, type CatalogueTechnique } from "../../experiment/catalogue";
 import { connectionProblem, declaredIn, suggestConnections } from "../../experiment/connections";
-import type { ContentsMaterial } from "../../experiment/partChoices";
+import type { ContentsMaterial, FormulaChoice } from "../../experiment/partChoices";
 import type { PartContentsMaterial, PartWord } from "../../experiment/partSheet";
 import {
   EXPERIMENT_FORMAT,
@@ -633,6 +633,28 @@ export const setWord = (document: ExperimentDocument, instanceId: string, word: 
     const { words: _words, ...rest } = part;
     return Object.keys(words).length ? { ...rest, words } : rest;
   });
+
+/**
+ * The teacher's formula for the part's calculate step (stage S06 step 6), or with none the part's own calculation
+ * back. Only a part the parts library gives a formula input takes one, each name reads one of the part's needs, and
+ * every need is read, as `specialise` asks; the draft's other rules are `readFormula`'s (`partFormula.ts`).
+ */
+export const setFormula = (document: ExperimentDocument, instanceId: string, formula: FormulaChoice | undefined, catalogue: CatalogueFile): ExperimentDocument => {
+  const part = partOf(document, instanceId);
+  if (formula) {
+    if (!catalogueTechnique(catalogue, part.part)?.part.formula) refuse(`${partName(part)} takes no formula.`);
+    const needs = declaredIn(catalogue)(part.part)?.needs ?? [];
+    for (const [name, input] of Object.entries(formula.inputs)) {
+      if (!needs.some((need) => need.slot === input.need)) refuse(`The formula's “${name}” reads “${input.need}”, which ${partName(part)} does not read.`);
+    }
+    const unread = needs.filter((need) => !Object.values(formula.inputs).some((input) => input.need === need.slot));
+    if (unread.length) refuse(`The formula does not read ${unread.map((need) => need.label).join(" or ")}, which the part's own calculation reads.`);
+  }
+  return withPart(document, instanceId, (entry) => {
+    const { formula: _old, ...rest } = entry;
+    return formula ? { ...rest, formula: structuredClone(formula) } : rest;
+  });
+};
 
 /**
  * Works a number value out from a number field on the "Before you start" page, plus `offset` (the intro's pour, 1 mL

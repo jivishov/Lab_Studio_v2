@@ -478,6 +478,7 @@ export const documentChoices = (document: ExperimentDocument, part: DocumentPart
     ...(Object.keys(items).length ? { items, ...(Object.keys(labels).length ? { labels } : {}) } : {}),
     ...(part.words && Object.keys(part.words).length ? { words: part.words } : {}),
     ...(part.materials && Object.keys(part.materials).length ? { materials: part.materials as PartChoices["materials"] } : {}),
+    ...(part.formula ? { formula: part.formula } : {}),
   };
 };
 

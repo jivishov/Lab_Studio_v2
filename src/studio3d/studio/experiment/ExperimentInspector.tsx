@@ -11,6 +11,7 @@ import {
   type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
+import { FormulaSection } from "./FormulaSection";
 import { ConnectionsSection, EquipmentSection, MaterialsSection, WordingSection } from "./PartSections";
 import { checkItems, plural, runCards, runVerdict, type CheckItem, type RunCard } from "./experimentFlowModel";
 import { sharedItems } from "./partEquipment";
@@ -196,6 +197,7 @@ const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
             )}
       </Section>
       <ConnectionsSection experiment={experiment} part={part} partTitle={card.title} titleOf={titleOf} />
+      {entry ? <FormulaSection experiment={experiment} part={part} partTitle={card.title} entry={entry} titleOf={titleOf} /> : null}
       {entry ? (
         <>
           <EquipmentSection experiment={experiment} part={part} entry={entry} titleOf={titleOf} />

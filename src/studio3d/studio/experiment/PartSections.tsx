@@ -189,6 +189,21 @@ export const WordingSection = ({ experiment, part, entry }: { experiment: Experi
 const choiceValue = (from: ResultChoice["from"]) => JSON.stringify([from.part, from.output]);
 
 /**
+ * The provenance chip a value the part reads takes: its result's when it is connected, "Teacher setting" when a name
+ * was typed, with "default" when that name is the parts library's stand-in that nobody chose.
+ */
+export const SourceChips = ({ experiment, point }: { experiment: ExperimentController; point: NeedPoint }) => {
+  const { document, catalogue } = experiment;
+  const result = point.from && catalogue ? resultFor(document, point.from, catalogue) : undefined;
+  return (
+    <>
+      {result ? <ProvenanceChip kind={resultProvenance(result.kind)} /> : point.typed ? <ProvenanceChip kind="teacher" /> : null}
+      {!result && point.standIn ? <span className="s3d-small">default</span> : null}
+    </>
+  );
+};
+
+/**
  * One value the part reads, as a plain row: where it comes from, the provenance chip the value takes (its result's),
  * a guess to confirm, and a list of the results that fit, nearest part first.
  */
@@ -216,8 +231,7 @@ const ConnectionRow = ({ experiment, part, partTitle, point, titleOf }: {
     <li className="s3d-conn">
       <span className="s3d-conn__text">{connectionRowText(point, titleOf)}</span>
       <span className="s3d-conn__chips">
-        {result ? <ProvenanceChip kind={resultProvenance(result.kind)} /> : point.typed ? <ProvenanceChip kind="teacher" /> : null}
-        {!result && point.standIn ? <span className="s3d-small">default</span> : null}
+        <SourceChips experiment={experiment} point={point} />
         {point.guess ? <span className="s3d-chip s3d-chip--warn">Guess</span> : null}
         {point.guess ? (
           <button type="button" className="s3d-link" onClick={() => experiment.edit(`Confirm ${need.label} in ${partTitle}`, (current) => confirmConnection(current, part.instanceId, need.slot))}>

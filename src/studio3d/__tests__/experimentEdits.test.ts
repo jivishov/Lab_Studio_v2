@@ -6,7 +6,7 @@ import { buildFromDocument } from "../experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
 import { declaredIn } from "../experiment/connections";
 import { checkDocument, resolveDocumentParts } from "../experiment/compose";
-import type { ExperimentDocument } from "../experiment/document";
+import { documentShapeProblems, type ExperimentDocument } from "../experiment/document";
 import type { PartContentsMaterial } from "../experiment/partSheet";
 import { benchLab, setBeforeText, startingInstance } from "../studio/experiment/experimentBench";
 import { partEntryNode, previewStart } from "../studio/experiment/ExperimentPreview";
@@ -34,6 +34,7 @@ import {
   renamePart,
   setContentsMaterial,
   setExperimentInfo,
+  setFormula,
   setSetupField,
   setValue,
   setWord,
@@ -47,6 +48,7 @@ import { checkItems, runCards, runVerdict } from "../studio/experiment/experimen
 import {
   choicesFor, connectionRowText, connectionsOf, needHandle, needPoints, resultFor, resultHandle, resultPoints, resultProvenance,
 } from "../studio/experiment/partConnections";
+import { formulaDraft, formulaInputs, readFormula, type FormulaDraft } from "../studio/experiment/partFormula";
 import { capacityWarnings, chooseForJob, jobRows, jobsWithChoice, listText, sharedItems, takenOver } from "../studio/experiment/partEquipment";
 import { amountText, contentsFill, lookName, materialRows, wordRows } from "../studio/experiment/partMaterials";
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
@@ -862,5 +864,94 @@ describe("Experiment mode's equipment choices and result connections", () => {
     expect(() => workOutFrom(noted, "transfer", "transferObservation", "targetVolumeMl", 0)).toThrow(/is not a number/);
     expect(() => workOutFrom(noted, "measuring-volume", "pourVolumeMl", "nothing", 0)).toThrow(/has no field "nothing"/);
     expect(() => workOutFrom(noted, "measuring-volume", "pourVolumeMl", "targetVolumeMl", Number.NaN)).toThrow(/needs to be a number/);
+  });
+});
+
+describe("The calculating part's formula in the inspector (S06 step 6)", () => {
+  it("reads a typed formula into the part, connected through the part's needs, and the shipped hard-water example still plays through", async () => {
+    const { catalogue, studioCheck } = await library();
+    const document = frozen(await shipped("hard-water-demo"));
+    const entry = catalogueTechnique(catalogue, "hard-water-calculation-3d")!;
+    const own = (current: ExperimentDocument) => current.parts.find((part) => part.instanceId === "hard-water-calculation")!;
+
+    // The formula's inputs are the part's needs, each named after its label and connected as the need is.
+    const inputs = formulaInputs(document, "hard-water-calculation", catalogue);
+    expect(inputs.map((row) => [row.name, row.point.need.slot, row.point.from])).toEqual([
+      ["volume", "sampleVolumeMeasurementId", { part: "measuring-volume", output: "sample-volume" }],
+      ["mass", "precipitateMassCalculationId", { part: "drying", output: "precipitate-mass" }],
+    ]);
+    const blank = formulaDraft(own(document), entry);
+    expect(blank).toEqual({ text: "", unit: "mg/L as CaCO3", places: "", constants: [] });
+
+    // The part's own hardness, typed as a formula, rounded as the hardness template rounds.
+    const read = readFormula({ ...blank, text: "mass × 1000000 ÷ volume", places: "2" }, inputs);
+    const tree = { op: "div", args: [{ op: "mul", args: [{ input: "mass" }, { number: 1000000 }] }, { input: "volume" }] };
+    expect(read).toEqual({
+      formula: {
+        tree,
+        inputs: {
+          volume: { need: "sampleVolumeMeasurementId", label: "the sample's volume, as measured" },
+          mass: { need: "precipitateMassCalculationId", label: "the dry solid's mass, by difference" },
+        },
+        decimalPlaces: 2,
+        unit: "mg/L as CaCO3",
+      },
+    });
+    const formula = "formula" in read ? read.formula : undefined;
+    const typed = frozen(setFormula(document, "hard-water-calculation", formula, catalogue));
+    expect(own(typed).formula).toEqual(formula);
+    expect(formulaDraft(own(typed), entry)).toEqual({ text: "mass × 1000000 ÷ volume", unit: "mg/L as CaCO3", places: "2", constants: [] });
+    expect(formulaInputs(typed, "hard-water-calculation", catalogue).map((row) => row.name)).toEqual(["volume", "mass"]);
+
+    // The part is made with the formula template, and students can still complete the experiment.
+    const check = await studioCheck(typed);
+    const step = check.techniques.get("hard-water-calculation")!.actions.find((action) => action.id === "calculate-hardness")!;
+    expect(step.parameters).toMatchObject({ template: "formula", unit: "mg/L as CaCO3" });
+    expect(step.formula?.tree).toEqual(tree);
+    expect(runVerdict(typed, check, runCards(typed, catalogue, check))).toMatchObject({ tone: "ok", text: expect.stringMatching(/^Students can complete this: \d+ steps$/) });
+
+    // Back to the part's own calculation: the document as it was.
+    expect(setFormula(typed, "hard-water-calculation", undefined, catalogue)).toEqual(document);
+
+    // A formula is written only for a part that takes one, reading the part's own needs, every one of them.
+    expect(() => setFormula(document, "drying", formula, catalogue)).toThrow(EditRefused);
+    expect(() => setFormula(document, "drying", formula, catalogue)).toThrow(/takes no formula/);
+    expect(() => setFormula(document, "hard-water-calculation", { ...formula!, inputs: { mass: formula!.inputs.mass } }, catalogue))
+      .toThrow("The formula does not read the sample's volume, as measured, which the part's own calculation reads.");
+    expect(() => setFormula(document, "hard-water-calculation", { ...formula!, inputs: { ...formula!.inputs, other: { need: "nothing" } } }, catalogue))
+      .toThrow(/reads “nothing”, which .+ does not read/);
+    const broken = { ...typed, parts: typed.parts.map((part) => (part.instanceId === "hard-water-calculation" ? { ...part, formula: { tree: {} } } : part)) };
+    expect(documentShapeProblems(broken)).toContainEqual(expect.stringMatching(/formula needs its arithmetic, its inputs and its unit\.$/));
+  });
+
+  it("says in one sentence what is wrong with a draft, and the field it is about, before the document changes", async () => {
+    const { catalogue } = await library();
+    const document = await shipped("hard-water-demo");
+    const inputs = formulaInputs(document, "hard-water-calculation", catalogue);
+    const blank: FormulaDraft = { text: "", unit: "mg/L as CaCO3", places: "", constants: [] };
+    const draft = (text: string, extra: Partial<FormulaDraft> = {}) => readFormula({ ...blank, text, ...extra }, inputs);
+    const constant = { name: "k", value: "1000000", label: "mg/L in 1 g/mL", source: "1 g is 1000 mg and 1 L is 1000 mL" };
+
+    expect(draft("")).toEqual({ field: "formula", message: "The formula is empty." });
+    expect(draft("mass × 1000000")).toEqual({
+      field: "formula",
+      message: "The formula does not use “volume” (the sample's volume, as measured). The part's own calculation reads it, so a formula here reads it too.",
+    });
+    expect(draft("mass × k ÷ volume")).toEqual({ field: "formula", message: "“k” is not one of this formula's inputs or constants (volume, mass)." });
+    expect(draft("mass ÷ volume", { constants: [constant] })).toEqual({ field: "constants", message: "The formula does not use the constant “k”. Use it, or remove it." });
+    expect(draft("mass × k ÷ volume", { constants: [{ ...constant, source: " " }] }))
+      .toEqual({ field: "constants", message: "The constant “k” needs a label and a source: what the number is, and where it comes from." });
+    expect(draft("mass × k ÷ volume", { constants: [{ ...constant, value: "a lot" }] })).toEqual({ field: "constants", message: "The constant “k” needs a number as its value." });
+    expect(draft("mass × k ÷ volume", { constants: [constant, constant] })).toEqual({ field: "constants", message: "Two constants are called “k”." });
+    expect(draft("mass × volume", { constants: [{ ...constant, name: "volume" }] }))
+      .toEqual({ field: "constants", message: "“volume” is already the name of an input. Give the constant another name." });
+    expect(draft("mass × volume", { constants: [{ ...constant, name: "2k" }] })).toMatchObject({ field: "constants", message: expect.stringContaining("“2k” is not") });
+    expect(draft("mass ÷ volume", { unit: " " })).toEqual({ field: "unit", message: "Give the answer's unit, as the student reads it." });
+    expect(draft("mass ÷ volume", { places: "1.5" })).toEqual({ field: "places", message: "Round to a whole number of decimal places from 0 to 12, or leave it empty." });
+
+    // A constant with its value, label and source goes into the formula as the runtime takes it.
+    expect(draft("mass × k ÷ volume", { constants: [constant] })).toMatchObject({
+      formula: { constants: { k: { value: 1000000, label: "mg/L in 1 g/mL", source: "1 g is 1000 mg and 1 L is 1000 mL" } } },
+    });
   });
 });
