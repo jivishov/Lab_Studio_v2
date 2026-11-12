@@ -86,10 +86,11 @@ describe("the starting bench's item inspector", () => {
   });
 
   it("says when contents have no look, and gives them the palette's first look when it is chosen", () => {
-    // Without the "No look set" entry the list showed the palette's first look, and choosing it changed nothing.
+    // Without the "No look set" entry the list showed the palette's first look, and choosing it changed nothing. The
+    // type says contents always have a look; a file written by hand or by an older Studio can leave it out.
     const bare = withItem("reagent-beaker-1", (instance) => {
       const { visualState: _look, ...contents } = instance.contents!;
-      return { ...instance, contents };
+      return { ...instance, contents } as EquipmentInstance;
     });
     const { source, writes } = sourceFor(bare);
     render(<StartingItemInspector source={source} instanceId="reagent-beaker-1" />);
