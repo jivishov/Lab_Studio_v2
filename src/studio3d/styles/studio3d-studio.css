@@ -363,6 +363,8 @@
 .s3d-xnode--steps { border-style: dashed; }
 .s3d-xcheck { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--ink-2); }
 .s3d-xcheck:has(input:disabled) { color: var(--muted); }
+/* The tick box keeps its own size: the field rule above would draw it as a full-width text box. */
+.s3d-studio .s3d-xcheck input { flex: none; width: auto; min-height: 0; padding: 0; margin: 0; }
 /* A part's description in the library: two lines, the rest on hover. */
 .s3d-lib-card__desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .s3d-xnode__reason { margin: 0; font-size: 12px; line-height: 1.4; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
