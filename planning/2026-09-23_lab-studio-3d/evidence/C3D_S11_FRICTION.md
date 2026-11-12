@@ -2,9 +2,13 @@
 
 Found on 2026-11-11 by rebuilding the shipped "Determine Water Hardness" experiment in the Studio, from a new empty
 experiment, through the interface only (see `C3D_S11_MILESTONE_A_EVIDENCE.md`). The first pass ran against the Studio
-as S10 and S06 left it, and recorded every moment the interface could not do what was needed: 26 of them, in 7
+as S10 and S06 left it, and recorded every moment the interface could not do what was needed: 20 of them, in 7
 kinds. The seven kinds all blocked a teacher, and each is now fixed in its own commit. A second pass after the fixes
 met none of them. The items below the fixed ones were noticed on the way and are left as they are.
+
+The first version of this list said 26. The pass logged a moment for each of the nine fields it tried to reword, but
+six of them already had the worksheet's words (item 6). The stage's fidelity review found that, and item 15, when it
+traced why the first pass stopped.
 
 How serious each one is uses the brief's three words: **blocks a teacher**, **slows a teacher**, **cosmetic**.
 
@@ -18,6 +22,7 @@ How serious each one is uses the brief's three words: **blocks a teacher**, **sl
   item (S10's rule), so these six jobs had no control, and each part kept its own copy. The bench then held a second
   balance, a second stand and so on, every item after them was numbered one later, and the automatic run stopped at
   the drying part's first weighing ("Read its mass": the balance reading for the empty watch glass was required).
+  The stop came from one of the six, the calculation part's filter paper (item 15).
 - **How serious.** Blocks a teacher: the experiment cannot be made the same, and it does not play to the end.
 - **Where the fix belongs, and the fix.** The Equipment section's list of choices (`partEquipment.ts`). A job now
   shows a list whenever another bench item could do it: the items of an allowed kind already on the bench, with the
@@ -53,7 +58,8 @@ How serious each one is uses the brief's three words: **blocks a teacher**, **sl
   look "empty", so the bench drew an empty beaker that holds 50 mL. Only the raw JSON could set the look.
 - **How serious.** Blocks a teacher: the student would see the wrong thing.
 - **Where the fix belongs, and the fix.** Starting contents: a Look list, offering exactly the looks the liquid
-  colour resolver draws (the same list as S10's Materials section). Commit `5187cf9`.
+  colour resolver draws (the same list as S10's Materials section). Commit `5187cf9`. Contents with no look say "No
+  look set"; before the fidelity review the list showed the palette's first look for them (`5832021`).
 
 ### 5. A bench item's starting volume could not go on the "Before you start" page
 
@@ -67,15 +73,20 @@ How serious each one is uses the brief's three words: **blocks a teacher**, **sl
 
 ### 6. A "Before you start" field kept the parts library's words and limits
 
-- **What happened.** Ten times, once for every field. A value put on the page takes the parts library's label, unit,
-  limits and help ("The line the sample is measured to", "Reagent added"), and the page could change only the value
-  a field starts at. The shipped worksheet has its own names ("Sample volume", "Sodium carbonate added"), its own help
-  in places, and limits for the working portion, which comes with none.
-- **How serious.** Blocks a teacher: the teacher before class would read the wrong words, with the wrong limits.
+- **What happened.** Three times. A value put on the page takes the parts library's label, unit, limits and help, and
+  the page could change only the value a field starts at. For three of the nine values the worksheet has other
+  words: "Sample volume" for "The line the sample is measured to", with its own help; "Sodium carbonate added" for
+  "Reagent added"; and its own help for the precipitate mass. The other six already matched, limits included. The
+  first pass logged all nine because the script tried every field without comparing first; the fidelity review
+  found that. The working portion, which comes onto the page with no name of its own and no limits, is item 5.
+- **How serious.** Blocks a teacher: the teacher before class would read the wrong words, and the working portion
+  would have no limits.
 - **Where the fix belongs, and the fix.** The "Before you start" page in the Setup tab: under each field, "Name, unit,
   limits and help" folds out a box for each. An empty box takes that word or limit off; the name cannot be emptied.
-  A limit that is not a number, a lowest above the highest, and limits that leave out the value the field starts at
-  are refused with the reason. A text field has no unit or limits. Commit `e1c5e0f`.
+  A limit that is not a number, a lowest above the highest, and new limits that leave out the value the field starts
+  at are refused with the reason. A text field has no unit or limits. Commit `e1c5e0f`. Since the fidelity review
+  the starting value is checked only when the limits change, so a field a file brought in with its start outside its
+  limits can still be renamed (`7a610ec`).
 
 ### 7. The page's rules could not be added
 
@@ -87,7 +98,8 @@ How serious each one is uses the brief's three words: **blocks a teacher**, **sl
 - **Where the fix belongs, and the fix.** The "Before you start" page, under "Checked before class": each rule with
   its sentence, the sum it checks in the page's own names ("Sodium carbonate added + 1 must not pass Sodium carbonate
   working portion."), and Remove; then "Add a rule": tick the fields to add up, an amount added, a number or another
-  field the sum must not pass, and the sentence. Commit `eecc0cd`.
+  field the sum must not pass, and the sentence. Commit `eecc0cd`. A field chosen as the limit that then leaves the
+  page goes back to "A number"; before the fidelity review the form kept it and refused the rule (`7f2c85a`).
 
 ## Left as they are
 
@@ -154,3 +166,22 @@ How serious each one is uses the brief's three words: **blocks a teacher**, **sl
 - **Where the fix belongs.** Already decided on 2026-11-10, before this stage (`DECISIONS.md`, C2, which S11 missed
   when it asked): a later stage names the flask under the funnel as the step's receiver, since the water drains
   through the paper into it. Not built yet.
+
+### 15. An unshared item seated on a holder lands on another part's holder
+
+- **What happened.** In the first pass the calculation part kept its own filter paper (item 1). The part's own bench
+  seats that paper, with the dried precipitate on it, on a watch glass, and says which kind of item holds it but not
+  which item. When a run starts, the runtime puts such an item on the first item of that kind on the bench
+  (`deriveLegacyAttachments` in `src/runtime/attachments.ts`). Here that was the drying part's watch glass, the one the
+  drying part weighs empty. The balance then held a paper whose mass nothing gives and showed no reading, so the
+  automatic run stopped at the drying part's "Read its mass". Traced in the fidelity review on the first pass's saved
+  file (`S11_browser_rebuild_before.experiment.json`): sharing the filter paper alone lets it play through; sharing
+  the balance alone, or any other one of the six, does not. `milestoneA.test.ts` checks this.
+- **How serious.** Slows a teacher, and needs knowledge a teacher would not have: the verdict points at the drying
+  part, the cause is in the calculation part, and nothing on screen shows the watch glass starting with the other
+  part's paper on it. A teacher who wants the calculation part to keep its own paper on its own watch glass cannot
+  have that today. It does not block this rebuild, which shares the paper as the shipped file does.
+- **Where the fix belongs.** Putting a part's bench into the experiment's (the composition, `src/studio3d/experiment/`):
+  a seated item should be given its holder by name, the item doing that job in the same part, so the run never has
+  to guess. Not the shared runtime. It may change how the shipped experiments are built, which
+  `npm run practice3d:check` would show, and any change to a shipped file needs Emil's yes. Not fixed in S11.
