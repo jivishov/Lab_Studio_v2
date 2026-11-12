@@ -422,6 +422,11 @@
 /* A number value worked out from a "Before you start" field plus an amount. */
 .s3d-workout { font-size: 12px; color: var(--ink-2); }
 .s3d-workout > summary { cursor: pointer; width: fit-content; }
+/* A "Before you start" field's name, unit, limits and help, folded under the value it starts at (S11). */
+.s3d-fieldwords { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+.s3d-fieldwords > summary { cursor: pointer; width: fit-content; }
+.s3d-fieldwords__body { display: grid; gap: 8px; margin-top: 6px; }
+.s3d-fieldwords__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .s3d-workout__row { display: grid; grid-template-columns: minmax(0, 1fr) auto 72px auto; gap: 6px; align-items: center; margin: 6px 0 4px; }
 .s3d-studio .s3d-workout__row select, .s3d-studio .s3d-workout__row input { min-height: 30px; border: 1px solid var(--line-strong); border-radius: var(--radius-input); background: var(--panel-solid); font: 13px var(--font-sans); color: var(--ink); padding: 4px 6px; min-width: 0; width: 100%; }
 /* The run outline's list of shared items: each item with the parts it passes through. */

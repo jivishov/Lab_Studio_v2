@@ -37,6 +37,7 @@ import {
   renamePart,
   setContentsMaterial,
   setExperimentInfo,
+  setFieldWords,
   setFormula,
   setSetupField,
   setValue,
@@ -1020,5 +1021,30 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
     expect(() => addRule(line, { ...rule, fields: [] })).toThrow(/at least one field/);
     expect(() => addRule(line, { ...rule, plus: Number.NaN })).toThrow(/amount added needs to be a number/);
     expect(() => addRule(line, { ...rule, message: " " })).toThrow(EditRefused);
+  });
+
+  it("rewrites a \"Before you start\" field's name, unit, limits and help, and takes empty ones off", async () => {
+    // The page took the parts library's words ("The line the sample is measured to"); the worksheet's are its own.
+    const document = frozen(await shipped("hard-water-demo"));
+    const sample = document.setup[0]!;
+    expect(sample).toMatchObject({ id: "sampleVolumeMl", label: "Sample volume", unit: "mL", min: 5, max: 25, defaultValue: 20 });
+    const worded = frozen(setFieldWords(document, sample.id, { label: "  Water sample  ", unit: " mL ", min: 10, max: 25, help: "  From the tap. " }));
+    expect(worded.setup[0]).toEqual({ ...sample, label: "Water sample", unit: "mL", min: 10, max: 25, help: "From the tap." });
+    const bare = setFieldWords(worded, sample.id, { label: "Water sample", unit: "", min: undefined, max: undefined, help: " " });
+    expect(bare.setup[0]).toEqual({ id: sample.id, label: "Water sample", kind: "number", defaultValue: 20 });
+    // The other fields and the rules are left as they were.
+    expect(bare.setup.slice(1)).toEqual(document.setup.slice(1));
+    expect(bare.rules).toEqual(document.rules);
+
+    const words = { label: "Sample volume", unit: "mL", min: 5, max: 25 };
+    expect(() => setFieldWords(document, sample.id, { ...words, label: "  " })).toThrow("A field needs a name on the page.");
+    expect(() => setFieldWords(document, sample.id, { ...words, min: 30 })).toThrow("The lowest value, 30, is above the highest, 25.");
+    expect(() => setFieldWords(document, sample.id, { ...words, max: 15 })).toThrow(/starts at 20, outside the new limits/);
+    expect(() => setFieldWords(document, sample.id, { ...words, min: Number.NaN })).toThrow("A limit must be a number.");
+    expect(() => setFieldWords(document, "nothing", words)).toThrow(/has no field "nothing"/);
+    const observation = document.setup.find((field) => field.kind === "text")!;
+    expect(() => setFieldWords(document, observation.id, { label: observation.label, unit: "mL" })).toThrow(/holds text, so it has no unit or limits/);
+    expect(setFieldWords(document, observation.id, { label: "What the transfer looks like" }).setup.find((field) => field.id === observation.id)?.label)
+      .toBe("What the transfer looks like");
   });
 });

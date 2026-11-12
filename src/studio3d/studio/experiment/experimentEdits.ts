@@ -339,6 +339,45 @@ export const unexposeValue = (document: ExperimentDocument, instanceId: string, 
   return dropUnusedFields(next, [value.setup]);
 };
 
+/** A field's words and limits as the teacher types them: an absent or empty one is taken off. */
+export interface FieldWords {
+  label: string;
+  unit?: string | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
+  help?: string | undefined;
+}
+
+/**
+ * Rewrites what the teacher reads beside a field on the "Before you start" page: its name, unit, lowest and highest
+ * value, and help. Words left empty are taken off; the name cannot be. Only a number field has a unit and limits, and
+ * the limits must hold the value the field starts at, so a teacher changes that first.
+ */
+export const setFieldWords = (document: ExperimentDocument, fieldId: string, words: FieldWords): ExperimentDocument => {
+  const field = document.setup.find((entry) => entry.id === fieldId) ?? refuse(`The "Before you start" page has no field "${fieldId}".`);
+  const label = words.label.trim();
+  if (!label) refuse("A field needs a name on the page.");
+  const unit = words.unit?.trim();
+  const help = words.help?.trim();
+  const { min, max } = words;
+  if (field.kind !== "number" && (unit || min !== undefined || max !== undefined)) refuse(`"${field.label}" holds text, so it has no unit or limits.`);
+  for (const limit of [min, max]) if (limit !== undefined && !Number.isFinite(limit)) refuse("A limit must be a number.");
+  if (min !== undefined && max !== undefined && min > max) refuse(`The lowest value, ${min}, is above the highest, ${max}.`);
+  const start = field.defaultValue;
+  if (typeof start === "number" && ((min !== undefined && start < min) || (max !== undefined && start > max))) {
+    refuse(`"${label}" starts at ${start}, outside the new limits. Change the value it starts at first.`);
+  }
+  const { unit: _unit, min: _min, max: _max, help: _help, ...rest } = field;
+  const next: DocumentSetupField = {
+    ...rest, label,
+    ...(unit ? { unit } : {}),
+    ...(min !== undefined ? { min } : {}),
+    ...(max !== undefined ? { max } : {}),
+    ...(help ? { help } : {}),
+  };
+  return { ...document, setup: document.setup.map((entry) => (entry === field ? next : entry)) };
+};
+
 /** Changes a field on the "Before you start" page: its label, unit, limits, help or starting value. */
 export const setSetupField = (document: ExperimentDocument, fieldId: string, patch: Partial<Omit<DocumentSetupField, "id" | "kind">>): ExperimentDocument => {
   const field = document.setup.find((entry) => entry.id === fieldId) ?? refuse(`The "Before you start" page has no field "${fieldId}".`);

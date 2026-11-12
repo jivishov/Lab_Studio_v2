@@ -7,8 +7,8 @@ import { CommitField, InspectorShell, Section, type InspectorTab } from "../Insp
 import { Thumbnail } from "../LibraryPanel";
 import { SlotControl, SlotField } from "../SetupSlotsForm";
 import {
-  exposeValue, movePart, removeBenchItem, removePart, removeStepGroup, renamePart, setExperimentInfo, setSetupField, unexposeValue, unusedBenchItems, workOutFrom,
-  type SetupFieldText,
+  exposeValue, movePart, removeBenchItem, removePart, removeStepGroup, renamePart, setExperimentInfo, setFieldWords, setSetupField, unexposeValue, unusedBenchItems,
+  workOutFrom, type FieldWords, type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
 import { FormulaSection } from "./FormulaSection";
@@ -372,16 +372,41 @@ const SetupFieldView = ({ experiment, field }: { experiment: ExperimentControlle
     label: field.label, ...(field.unit ? { unit: field.unit } : {}), ...(field.min !== undefined ? { min: field.min } : {}), ...(field.max !== undefined ? { max: field.max } : {}),
   };
   const hint = [field.help, limitsText(text)].filter(Boolean).join(" ");
+  // A refused change leaves the typed words in their box; drawing the boxes again puts the field's own words back.
+  const [refused, setRefused] = useState(0);
+  const words = (what: string, change: Partial<FieldWords>) => {
+    const now: FieldWords = { label: field.label, unit: field.unit, min: field.min, max: field.max, help: field.help };
+    if (!experiment.edit(what, (current) => setFieldWords(current, field.id, { ...now, ...change }))) setRefused((count) => count + 1);
+  };
+  // An empty box takes the limit off; anything that is not a number is refused by the change.
+  const limit = (typed: string) => (typed.trim() ? Number(typed.trim()) : undefined);
   return (
-    <SlotField fieldId={id} label={field.label} slotId={field.id} aside={`Sets ${plural(uses, "value")}`} {...(hint ? { hint } : {})}>
-      <CommittedValue id={id} value={field.defaultValue} valueType={field.kind === "number" ? "number" : "string"} text={text}
-        onCommit={(value) => experiment.edit(`Set ${field.label} to ${String(value)}${field.unit ? ` ${field.unit}` : ""}`,
-          (current) => setSetupField(current, field.id, { defaultValue: value as number | string }))} />
-    </SlotField>
+    <div className="s3d-fieldentry">
+      <SlotField fieldId={id} label={field.label} slotId={field.id} aside={`Sets ${plural(uses, "value")}`} {...(hint ? { hint } : {})}>
+        <CommittedValue id={id} value={field.defaultValue} valueType={field.kind === "number" ? "number" : "string"} text={text}
+          onCommit={(value) => experiment.edit(`Set ${field.label} to ${String(value)}${field.unit ? ` ${field.unit}` : ""}`,
+            (current) => setSetupField(current, field.id, { defaultValue: value as number | string }))} />
+      </SlotField>
+      <details className="s3d-fieldwords">
+        <summary>Name, unit, limits and help</summary>
+        <div className="s3d-fieldwords__body" key={refused}>
+          <CommitField label="Name on the page" value={field.label} onCommit={(label) => words(`Rename ${field.label} to ${label.trim()}`, { label })} />
+          {field.kind === "number" ? (
+            <div className="s3d-fieldwords__row">
+              <CommitField label="Unit" value={field.unit ?? ""} onCommit={(unit) => words(`Change the unit of ${field.label}`, { unit })} />
+              <CommitField label="Lowest" value={field.min === undefined ? "" : String(field.min)} onCommit={(typed) => words(`Change the lowest value of ${field.label}`, { min: limit(typed) })} />
+              <CommitField label="Highest" value={field.max === undefined ? "" : String(field.max)} onCommit={(typed) => words(`Change the highest value of ${field.label}`, { max: limit(typed) })} />
+            </div>
+          ) : null}
+          <CommitField label="Help" multiline value={field.help ?? ""} onCommit={(help) => words(`Change the help for ${field.label}`, { help })} />
+        </div>
+      </details>
+    </div>
   );
 };
 
-const ExperimentSetup = ({ experiment }: { experiment: ExperimentController }) => {
+/** The experiment's own page when no part is selected: what it is about, and the "Before you start" page. */
+export const ExperimentSetup = ({ experiment }: { experiment: ExperimentController }) => {
   const { document, edit } = experiment;
   return (
     <>
