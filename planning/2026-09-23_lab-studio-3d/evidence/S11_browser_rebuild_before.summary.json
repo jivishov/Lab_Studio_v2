@@ -1,0 +1,76 @@
+{
+  "tag": "before",
+  "elapsedMs": 140772,
+  "actions": 126,
+  "timings": [
+    [
+      "about",
+      2836,
+      8
+    ],
+    [
+      "parts",
+      16476,
+      27
+    ],
+    [
+      "sharing",
+      13170,
+      39
+    ],
+    [
+      "bench",
+      68479,
+      65
+    ],
+    [
+      "connections",
+      7669,
+      71
+    ],
+    [
+      "before you start",
+      30217,
+      119
+    ],
+    [
+      "rules",
+      1925,
+      121
+    ]
+  ],
+  "verdict": {
+    "cls": "s3d-verdict is-err",
+    "text": "Stops at Dry and weigh the solid, step 3: the step needs an answer the player was not given (\"Balance display for the empty watch glass (g) is required.\").\nSelect the part"
+  },
+  "checks": "Selected Setup Checks 1 problem 1 warning Stops after 35 steps After every change the Studio builds the experiment and plays it with the automatic player. PROBLEMS The automatic player stopped at step \"Read its mass\" of \"Dry and weigh the solid\": the step needs an answer the player was not given (\"Balance display for the empty watch glass (g) is required.\"). Go to Dry and weigh the solid → WARNINGS At step \"Wet the paper\" of \"Filter the precipitate\", 5 mL of liquid vanished (it left Wash bottle; nothing received it). Go to Filter the precipitate → Save and open Save to file Open… The experiment is also kept in this browser, apart from the technique draft. Show First drying stage before class",
+  "friction": [
+    "share stirring-rod-1 in “Filter the precipitate” with “Precipitate the calcium”: the job takes one kind, so the Equipment section shows no list",
+    "share funnel-stand-1 in “Dry and weigh the solid” with “Filter the precipitate”: the job takes one kind, so the Equipment section shows no list",
+    "share analytical-balance-1 in “Dry and weigh the solid” with “Filter the precipitate”: the job takes one kind, so the Equipment section shows no list",
+    "share graduated-cylinder-1 in “Calculate the hardness” with “Measure the sample”: the job takes one kind, so the Equipment section shows no list",
+    "share watch-glass-1 in “Calculate the hardness” with “Dry and weigh the solid”: the job takes one kind, so the Equipment section shows no list",
+    "share filter-paper-1 in “Calculate the hardness” with “Dry and weigh the solid”: the job takes one kind, so the Equipment section shows no list",
+    "rename “Dropping pipette” (beral-pipette-1 in “Measure the sample”) to “Dropping pipette (sample)”: the item inspector has no name field (only the advanced raw JSON)",
+    "rename “250 mL beaker” (beaker-250ml-1 in “Transfer the sample”) to “Sample beaker”: the item inspector has no name field (only the advanced raw JSON)",
+    "leave Wash bottle to the bench's plan: no control clears an item's own place while it stays on the bench (Return to shelf moves it to the shelf)",
+    "give “Sodium carbonate solution” the look of a clear solution: Starting contents fills the vessel but leaves its look “empty”; only the raw JSON sets it",
+    "rename “Dropping pipette” (beral-pipette-1 in “Precipitate the calcium”) to “Dropping pipette (carbonate)”: the item inspector has no name field (only the advanced raw JSON)",
+    "leave Drying oven to the bench's plan: no control clears an item's own place while it stays on the bench (Return to shelf moves it to the shelf)",
+    "leave Heat-safe pad to the bench's plan: no control clears an item's own place while it stays on the bench (Return to shelf moves it to the shelf)",
+    "leave Sink to the bench's plan: no control clears an item's own place while it stays on the bench (Return to shelf moves it to the shelf)",
+    "give the field “The line the sample is measured to targetVolumeMl Sets 1 value” the worksheet's words and limits (“Sample volume”): the “Before you start” page edits a field's starting value only",
+    "give the field “Observation after the transfer transferObservation Sets 1 value” the worksheet's words and limits (“Observation after the transfer”): the “Before you start” page edits a field's starting value only",
+    "put the starting volume of “Sodium carbonate solution” (the working portion) on the “Before you start” page: no control for a bench item's volume",
+    "give the field “Reagent added reagentVolumeMl Sets 1 value” the worksheet's words and limits (“Sodium carbonate added”): the “Before you start” page edits a field's starting value only",
+    "give the field “Precipitate mass (the model's value) precipitateMassG Sets 1 value” the worksheet's words and limits (“Precipitate mass (the model's value)”): the “Before you start” page edits a field's starting value only",
+    "give the field “Observation after the first portion precipitateObservation Sets 1 value” the worksheet's words and limits (“Observation after the first portion”): the “Before you start” page edits a field's starting value only",
+    "give the field “Observation at the drop test completenessObservation Sets 1 value” the worksheet's words and limits (“Observation at the drop test”): the “Before you start” page edits a field's starting value only",
+    "give the field “Dry filter paper's mass paperMassG Sets 1 value” the worksheet's words and limits (“Dry filter paper's mass”): the “Before you start” page edits a field's starting value only",
+    "give the field “Empty watch glass's mass watchGlassMassG Sets 1 value” the worksheet's words and limits (“Empty watch glass's mass”): the “Before you start” page edits a field's starting value only",
+    "give the field “First drying stage firstDryingMinutes Sets 1 value” the worksheet's words and limits (“First drying stage”): the “Before you start” page edits a field's starting value only",
+    "add the rule “The sample, the reagent and the rinses must fit in the 250 m…”: the page lists rules but has no control to add one",
+    "add the rule “The working portion must hold the reagent added and 1 mL mor…”: the page lists rules but has no control to add one"
+  ],
+  "errors": []
+}

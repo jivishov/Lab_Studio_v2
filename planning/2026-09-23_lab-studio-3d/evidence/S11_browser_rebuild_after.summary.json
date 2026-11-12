@@ -1,0 +1,49 @@
+{
+  "tag": "after",
+  "elapsedMs": 156349,
+  "actions": 174,
+  "timings": [
+    [
+      "about",
+      2855,
+      8
+    ],
+    [
+      "parts",
+      16948,
+      27
+    ],
+    [
+      "sharing",
+      17175,
+      45
+    ],
+    [
+      "bench",
+      80661,
+      79
+    ],
+    [
+      "connections",
+      4995,
+      85
+    ],
+    [
+      "before you start",
+      28569,
+      154
+    ],
+    [
+      "rules",
+      5146,
+      169
+    ]
+  ],
+  "verdict": {
+    "cls": "s3d-verdict is-ok",
+    "text": "Students can complete this: 59 steps"
+  },
+  "checks": "Selected Setup Checks 0 problems 1 warning Plays through: 59 steps After every change the Studio builds the experiment and plays it with the automatic player. WARNINGS At step \"Wet the paper\" of \"Filter the precipitate\", 5 mL of liquid vanished (it left Wash bottle; nothing received it). Go to Filter the precipitate → Save and open Save to file Open… The experiment is also kept in this browser, apart from the technique draft. Add a rule to the “Before you start” page",
+  "friction": [],
+  "errors": []
+}

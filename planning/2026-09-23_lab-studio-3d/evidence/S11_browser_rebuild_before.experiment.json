@@ -1,0 +1,651 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "untitled-experiment",
+  "title": "Determine Water Hardness",
+  "description": "Measure a hard-water sample, precipitate its calcium as calcium carbonate, filter, dry and weigh the solid, and calculate the hardness in mg/L as CaCO3.",
+  "audience": "Introductory chemistry students",
+  "learningGoals": [
+    "Measure a liquid sample with a graduated cylinder",
+    "Transfer it completely into a beaker",
+    "Precipitate calcium carbonate completely",
+    "Collect the precipitate by gravity filtration",
+    "Dry the precipitate and find its mass by difference",
+    "Calculate the hardness in mg/L as CaCO3"
+  ],
+  "safetyNotes": [
+    "Wear eye protection.",
+    "Sodium carbonate solution irritates the eyes; rinse any splash with plenty of water.",
+    "Wipe up spills at once.",
+    "The oven and the hot watch glass burn: handle the glass with crucible tongs, and let it cool on the heat-safe pad."
+  ],
+  "bench": [
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "sample-bottle-1",
+      "definitionId": "sample-bottle",
+      "label": "Hard water sample",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Hard water sample",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 120
+      }
+    },
+    {
+      "id": "sample-portion-1",
+      "definitionId": "beaker-150ml",
+      "label": "Sample for the dropper",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Hard water sample",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 10
+      }
+    },
+    {
+      "id": "beral-pipette-1",
+      "definitionId": "beral-pipette",
+      "label": "Dropping pipette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "beaker-250ml-1",
+      "definitionId": "beaker-250ml",
+      "label": "250 mL beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Wash bottle",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      },
+      "x": 394.4,
+      "y": 138.6
+    },
+    {
+      "id": "reagent-beaker-1",
+      "definitionId": "beaker-150ml",
+      "label": "Sodium carbonate solution",
+      "location": "workbench",
+      "contents": {
+        "kind": "solution",
+        "label": "Sodium carbonate solution",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "empty",
+        "volumeMl": 50
+      }
+    },
+    {
+      "id": "stirring-rod-1",
+      "definitionId": "stirring-rod",
+      "label": "Stirring rod",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "beral-pipette-2",
+      "definitionId": "beral-pipette",
+      "label": "Dropping pipette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "stirring-rod-2",
+      "definitionId": "stirring-rod",
+      "label": "Stirring rod",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "ring-stand-1",
+      "definitionId": "ring-stand",
+      "label": "Ring stand",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "funnel-1",
+      "definitionId": "funnel",
+      "label": "Glass funnel",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "funnel-stand-1",
+      "definitionId": "funnel-stand",
+      "label": "Funnel in the ring stand",
+      "location": "storage",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "filter-paper-1",
+      "definitionId": "filter-paper",
+      "label": "Filter paper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "erlenmeyer-flask-250ml-1",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Receiving flask",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "drying-oven-1",
+      "definitionId": "drying-oven",
+      "label": "Drying oven",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      },
+      "x": 56,
+      "y": 42
+    },
+    {
+      "id": "funnel-stand-2",
+      "definitionId": "funnel-stand",
+      "label": "Funnel in the ring stand",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      },
+      "x": 296,
+      "y": 0
+    },
+    {
+      "id": "analytical-balance-2",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      },
+      "x": 495,
+      "y": 198
+    },
+    {
+      "id": "heat-safe-pad-1",
+      "definitionId": "heat-safe-pad",
+      "label": "Heat-safe pad",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      },
+      "x": 212,
+      "y": 300
+    },
+    {
+      "id": "lab-sink-1",
+      "definitionId": "lab-sink",
+      "label": "Sink",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      },
+      "x": 604,
+      "y": 0
+    },
+    {
+      "id": "watch-glass-1",
+      "definitionId": "watch-glass",
+      "label": "Labelled watch glass",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "crucible-tongs-1",
+      "definitionId": "crucible-tongs",
+      "label": "Crucible tongs",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "scoopula-1",
+      "definitionId": "scoopula",
+      "label": "Metal scoop",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "graduated-cylinder-2",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "watch-glass-2",
+      "definitionId": "watch-glass",
+      "label": "Labelled watch glass",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "filter-paper-2",
+      "definitionId": "filter-paper",
+      "label": "Filter paper",
+      "location": "snapZone",
+      "contents": {
+        "kind": "precipitate",
+        "label": "Calcium carbonate",
+        "massG": 0.0075,
+        "solutes": [],
+        "precipitate": {
+          "substance": "Calcium carbonate",
+          "massG": 0.0075,
+          "rinsed": true,
+          "dryness": "dry",
+          "dryMassG": 0.0075
+        },
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "cooled-dry-precipitate"
+      },
+      "snapZoneId": "watch-glass-paper-seat"
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "measuring-volume",
+      "part": "measuring-volume-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "sample-bottle-1": "sample-bottle-1",
+        "sample-portion-1": "sample-portion-1",
+        "beral-pipette-1": "beral-pipette-1"
+      },
+      "values": {
+        "targetVolumeMl": {
+          "setup": "targetVolumeMl"
+        },
+        "pourVolumeMl": {
+          "setup": "targetVolumeMl",
+          "offset": -1
+        }
+      },
+      "title": "Measure the sample"
+    },
+    {
+      "instanceId": "transfer",
+      "part": "transfer-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "beaker-250ml-1": "beaker-250ml-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "transferObservation": {
+          "setup": "transferObservation"
+        }
+      },
+      "title": "Transfer the sample"
+    },
+    {
+      "instanceId": "hard-water-precipitation",
+      "part": "hard-water-precipitation-3d",
+      "items": {
+        "beaker-250ml-1": "beaker-250ml-1",
+        "reagent-beaker-1": "reagent-beaker-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "beral-pipette-1": "beral-pipette-2",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "reagentVolumeMl": {
+          "setup": "reagentVolumeMl"
+        },
+        "precipitateMassG": {
+          "setup": "precipitateMassG"
+        },
+        "precipitateObservation": {
+          "setup": "precipitateObservation"
+        },
+        "completenessObservation": {
+          "setup": "completenessObservation"
+        }
+      },
+      "title": "Precipitate the calcium"
+    },
+    {
+      "instanceId": "filtration",
+      "part": "filtration-3d",
+      "items": {
+        "beaker-250ml-1": "beaker-250ml-1",
+        "stirring-rod-1": "stirring-rod-2",
+        "analytical-balance-1": "analytical-balance-1",
+        "ring-stand-1": "ring-stand-1",
+        "funnel-1": "funnel-1",
+        "funnel-stand-1": "funnel-stand-1",
+        "filter-paper-1": "filter-paper-1",
+        "erlenmeyer-flask-250ml-1": "erlenmeyer-flask-250ml-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        }
+      },
+      "title": "Filter the precipitate"
+    },
+    {
+      "instanceId": "drying",
+      "part": "drying-3d",
+      "items": {
+        "drying-oven-1": "drying-oven-1",
+        "funnel-stand-1": "funnel-stand-2",
+        "filter-paper-1": "filter-paper-1",
+        "erlenmeyer-flask-250ml-1": "erlenmeyer-flask-250ml-1",
+        "analytical-balance-1": "analytical-balance-2",
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "lab-sink-1": "lab-sink-1",
+        "watch-glass-1": "watch-glass-1",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "scoopula-1": "scoopula-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        },
+        "watchGlassMassG": {
+          "setup": "watchGlassMassG"
+        },
+        "firstDryingMinutes": {
+          "setup": "firstDryingMinutes"
+        },
+        "filterPaperMassMeasurementId": {
+          "from": {
+            "part": "filtration",
+            "output": "filter-paper-mass"
+          }
+        }
+      },
+      "title": "Dry and weigh the solid"
+    },
+    {
+      "instanceId": "hard-water-calculation",
+      "part": "hard-water-calculation-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-2",
+        "watch-glass-1": "watch-glass-2",
+        "filter-paper-1": "filter-paper-2"
+      },
+      "values": {
+        "sampleVolumeMeasurementId": {
+          "from": {
+            "part": "measuring-volume",
+            "output": "sample-volume"
+          }
+        },
+        "precipitateMassCalculationId": {
+          "from": {
+            "part": "drying",
+            "output": "precipitate-mass"
+          }
+        },
+        "calculationTolerance": 0.5
+      },
+      "title": "Calculate the hardness"
+    }
+  ],
+  "setup": [
+    {
+      "id": "targetVolumeMl",
+      "label": "The line the sample is measured to",
+      "kind": "number",
+      "defaultValue": 20,
+      "unit": "mL",
+      "min": 5,
+      "max": 25,
+      "help": "The line the student fills the cylinder to: poured to just below it, then drop by drop."
+    },
+    {
+      "id": "transferObservation",
+      "label": "Observation after the transfer",
+      "kind": "text",
+      "defaultValue": "The sample is clear and colourless, and none was spilled."
+    },
+    {
+      "id": "reagentVolumeMl",
+      "label": "Reagent added",
+      "kind": "number",
+      "defaultValue": 20,
+      "unit": "mL",
+      "min": 3,
+      "max": 140,
+      "help": "Added in three equal portions while stirring."
+    },
+    {
+      "id": "precipitateMassG",
+      "label": "Precipitate mass (the model's value)",
+      "kind": "number",
+      "defaultValue": 0.0075,
+      "unit": "g",
+      "min": 0.0001,
+      "max": 5,
+      "help": "The precipitate the sample gives. It is never shown to the student as a measurement."
+    },
+    {
+      "id": "precipitateObservation",
+      "label": "Observation after the first portion",
+      "kind": "text",
+      "defaultValue": "A white precipitate forms where the carbonate meets the sample."
+    },
+    {
+      "id": "completenessObservation",
+      "label": "Observation at the drop test",
+      "kind": "text",
+      "defaultValue": "No new cloudiness where the drop meets the clear liquid."
+    },
+    {
+      "id": "paperMassG",
+      "label": "Dry filter paper's mass",
+      "kind": "number",
+      "defaultValue": 0.553,
+      "unit": "g",
+      "min": 0.1,
+      "max": 2,
+      "help": "What the balance shows for the dry 9 cm paper."
+    },
+    {
+      "id": "watchGlassMassG",
+      "label": "Empty watch glass's mass",
+      "kind": "number",
+      "defaultValue": 30,
+      "unit": "g",
+      "min": 1,
+      "max": 100,
+      "help": "What the balance shows for the clean, dry, labelled watch glass."
+    },
+    {
+      "id": "firstDryingMinutes",
+      "label": "First drying stage",
+      "kind": "number",
+      "defaultValue": 12,
+      "unit": "min",
+      "min": 10,
+      "max": 15,
+      "help": "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes."
+    }
+  ],
+  "rules": []
+}

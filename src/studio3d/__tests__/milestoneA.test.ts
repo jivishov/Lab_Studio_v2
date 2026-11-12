@@ -105,6 +105,10 @@ const rebuild = async (): Promise<ExperimentDocument> => {
   //    working portion of sodium carbonate poured into its beaker, and the drying part's oven, pad and sink left
   //    for the bench to place. The drying part's own bench stands those three at places of their own (x, y), which
   //    the 3D bench keeps; the shipped file leaves them to the bench's plan, as it does every other item.
+  //    Each change hands writeBenchItem the whole item with one thing changed, which is what the starting item's
+  //    inspector hands it from its Name box, its Location list, its Contents boxes, its Look list and its "Let the
+  //    bench place it" button (StartingItemInspector in BenchSetupView.tsx). The browser pass used those controls
+  //    themselves; the experiment it saved is checked below.
   const write = (part: string, job: string, edit: (instance: EquipmentInstance) => EquipmentInstance) => change((current) => {
     const item = current.bench.find((entry) => entry.id === itemDoing(part, job))!;
     return writeBenchItem(current, edit(structuredClone(startingInstance(current, item))));
@@ -218,5 +222,41 @@ describe("Milestone A: the shipped hard-water experiment rebuilt in the Studio",
     expect(played.rebuilt.stop).toBeUndefined();
     expect(played.rebuilt.completedNodeIds).toHaveLength(played.shipped.completedNodeIds.length);
     expect(ending(built.rebuilt, played.rebuilt.state)).toBe(ending(built.shipped, played.shipped.state));
+  });
+});
+
+/**
+ * The experiments the Studio itself saved in the browser pass, where a script drove its controls ("Save to file"),
+ * before and after S11's fixes. They and the script are in the plan's evidence folder (`S11_browser_rebuild*`).
+ */
+describe("Milestone A: the experiments the Studio saved in the browser pass", () => {
+  const saved = async (tag: "before" | "after") => JSON.parse(await readFile(
+    join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence", `S11_browser_rebuild_${tag}.experiment.json`), "utf8")) as ExperimentDocument;
+
+  it("after the fixes, is the shipped experiment apart from names, and plays to the same end", async () => {
+    const after = await build(await saved("after"));
+    const result = sameExperiment(built.shipped, after);
+    expect(result.differences).toEqual([]);
+    expect(result.wording).toEqual([]);
+    expect(result.same).toBe(true);
+    expect(result.fieldIds).toEqual(sameExperiment(built.shipped, built.rebuilt).fieldIds);
+    const played = { shipped: autoPlay(built.shipped.lab, { answers: {} }), after: autoPlay(after.lab, { answers: {} }) };
+    expect(played.after.stop).toBeUndefined();
+    expect(ending(after, played.after.state)).toBe(ending(built.shipped, played.shipped.state));
+  });
+
+  it("before the fixes, stopped because the calculation part's own filter paper sat on the drying part's watch glass", async () => {
+    // Friction item 15: the calculation part seats its paper on a watch glass without naming which, and a run puts
+    // such an item on the first of that kind on the bench, the drying part's, which the balance then cannot weigh.
+    const before = await saved("before");
+    const share = (part: string, job: string, from: string) => {
+      const jobOf = catalogueTechnique(catalogue, part)!.part.jobs.find((entry) => entry.itemId === job)!;
+      const of = (name: string) => before.parts.find((entry) => entry.part === name)!;
+      return assignJob(before, of(part).instanceId, jobOf, of(from).items[job]);
+    };
+    const stopOf = async (document: ExperimentDocument) => autoPlay((await build(document)).lab, { answers: {} }).stop;
+    expect(await stopOf(before)).toMatchObject({ kind: "needs-answer", instanceId: "drying", reason: expect.stringMatching(/empty watch glass/) });
+    expect(await stopOf(share("hard-water-calculation-3d", "filter-paper-1", "drying-3d"))).toBeUndefined();
+    expect(await stopOf(share("drying-3d", "analytical-balance-1", "filtration-3d"))).toMatchObject({ kind: "needs-answer", instanceId: "drying" });
   });
 });
