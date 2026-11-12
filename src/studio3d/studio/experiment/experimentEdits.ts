@@ -351,7 +351,9 @@ export interface FieldWords {
 /**
  * Rewrites what the teacher reads beside a field on the "Before you start" page: its name, unit, lowest and highest
  * value, and help. Words left empty are taken off; the name cannot be. Only a number field has a unit and limits, and
- * the limits must hold the value the field starts at, so a teacher changes that first.
+ * new limits must hold the value the field starts at, so a teacher changes that first. Limits left as they were are
+ * not checked again: a field a file brought in with its start outside its limits can still be renamed (S11's
+ * fidelity review).
  */
 export const setFieldWords = (document: ExperimentDocument, fieldId: string, words: FieldWords): ExperimentDocument => {
   const field = document.setup.find((entry) => entry.id === fieldId) ?? refuse(`The "Before you start" page has no field "${fieldId}".`);
@@ -364,7 +366,8 @@ export const setFieldWords = (document: ExperimentDocument, fieldId: string, wor
   for (const limit of [min, max]) if (limit !== undefined && !Number.isFinite(limit)) refuse("A limit must be a number.");
   if (min !== undefined && max !== undefined && min > max) refuse(`The lowest value, ${min}, is above the highest, ${max}.`);
   const start = field.defaultValue;
-  if (typeof start === "number" && ((min !== undefined && start < min) || (max !== undefined && start > max))) {
+  const limitsChanged = min !== field.min || max !== field.max;
+  if (limitsChanged && typeof start === "number" && ((min !== undefined && start < min) || (max !== undefined && start > max))) {
     refuse(`"${label}" starts at ${start}, outside the new limits. Change the value it starts at first.`);
   }
   const { unit: _unit, min: _min, max: _max, help: _help, ...rest } = field;

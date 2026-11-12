@@ -1047,4 +1047,16 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
     expect(setFieldWords(document, observation.id, { label: "What the transfer looks like" }).setup.find((field) => field.id === observation.id)?.label)
       .toBe("What the transfer looks like");
   });
+
+  it("renames a field whose start a file put outside its limits, and checks the start again only when the limits change", async () => {
+    // A rename used to be refused as "outside the new limits" though the limits were the ones the field already had.
+    const shippedDocument = await shipped("hard-water-demo");
+    const outside = frozen({ ...shippedDocument, setup: shippedDocument.setup.map((field, index) => (index === 0 ? { ...field, defaultValue: 30 } : field)) });
+    const sample = outside.setup[0]!;
+    expect(sample).toMatchObject({ min: 5, max: 25, defaultValue: 30 });
+    const renamed = setFieldWords(outside, sample.id, { label: "Water sample", unit: "mL", min: 5, max: 25 });
+    expect(renamed.setup[0]).toMatchObject({ label: "Water sample", min: 5, max: 25, defaultValue: 30 });
+    expect(() => setFieldWords(outside, sample.id, { label: "Water sample", unit: "mL", min: 5, max: 28 })).toThrow(/starts at 30, outside the new limits/);
+    expect(setFieldWords(outside, sample.id, { label: "Water sample", unit: "mL", min: 5, max: 30 }).setup[0]).toMatchObject({ max: 30 });
+  });
 });
