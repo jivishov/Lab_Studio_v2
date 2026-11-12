@@ -85,6 +85,28 @@ describe("the starting bench's item inspector", () => {
     expect(writes[0][1]).toEqual({ ...before, contents: { ...before.contents, visualState: "clear-solution" } });
   });
 
+  it("puts a starting volume on the \"Before you start\" page, and takes it off again", () => {
+    // The working portion of sodium carbonate is a value the teacher sets before class; the bench had no control for it.
+    const calls: Array<[string, boolean]> = [];
+    const volumeBeforeClass = (instance: EquipmentInstance, on: boolean) => { calls.push([instance.id, on]); };
+    const { source } = sourceFor(lab, { volumeBeforeClass });
+    render(<StartingItemInspector source={source} instanceId="reagent-beaker-1" />);
+    fireEvent.click(screen.getByRole("button", { name: "Starting contents" }));
+    const tick = screen.getByLabelText("The teacher can change this before class") as HTMLInputElement;
+    expect(tick.checked).toBe(false);
+    fireEvent.click(tick);
+    expect(calls).toEqual([["reagent-beaker-1", true]]);
+    cleanup();
+
+    const onPage = sourceFor(lab, { volumeBeforeClass, setBefore: (_instance, key) => (key === "volumeMl" ? "Set on the page" : undefined) });
+    render(<StartingItemInspector source={onPage.source} instanceId="reagent-beaker-1" />);
+    fireEvent.click(screen.getByRole("button", { name: "Starting contents" }));
+    const ticked = screen.getByLabelText("The teacher can change this before class") as HTMLInputElement;
+    expect(ticked.checked).toBe(true);
+    fireEvent.click(ticked);
+    expect(calls).toEqual([["reagent-beaker-1", true], ["reagent-beaker-1", false]]);
+  });
+
   it("has nothing to give back for an item the bench's plan already places", () => {
     const { source } = sourceFor();
     render(<StartingItemInspector source={source} instanceId="drying-oven-1" />);

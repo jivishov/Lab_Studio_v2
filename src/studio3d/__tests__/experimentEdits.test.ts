@@ -41,6 +41,7 @@ import {
   setSetupField,
   setValue,
   setWord,
+  unexposeBenchVolume,
   unexposeValue,
   unusedBenchItems,
   workOutFrom,
@@ -987,6 +988,12 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
     expect(itemOf(exposed, "sample-bottle").contents.volumeMl).toEqual({ setup: field });
     expect(setBeforeText(exposed, itemOf(exposed, "sample-bottle"))).toBe("Set on the “Before you start” page: “Sample in the bottle”.");
     expect(exposeBenchVolume(exposed, bottle.id, { label: "Again" })).toBe(exposed);
+    // Taken off again, the bottle keeps the volume the page gives it now, and the field goes.
+    const changed = frozen(setSetupField(exposed, field, { defaultValue: 90 }));
+    const kept = unexposeBenchVolume(changed, bottle.id);
+    expect(itemOf(kept, "sample-bottle").contents.volumeMl).toBe(90);
+    expect(kept.setup.map((entry) => entry.id)).not.toContain(field);
+    expect(unexposeBenchVolume(kept, bottle.id)).toBe(kept);
     expect((await tools.check(exposed)).diagnostics).toEqual([]);
     expect(() => exposeBenchVolume(document, itemOf(document, "graduated-cylinder-25ml").id, { label: "Cylinder" })).toThrow(/starts with no volume/);
     // Writing the bottle with another volume takes it off the page again.
@@ -1000,6 +1007,8 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
     expect(ruled.rules).toEqual([{ fields: ["targetVolumeMl"], plus: 0, atMost: field, message: "The bottle must hold the sample." }]);
     expect((await tools.check(ruled)).diagnostics).toEqual([]);
     expect(removeRule(ruled, 0).rules).toEqual([]);
+    // A rule about the bottle's volume goes with its field.
+    expect(unexposeBenchVolume(ruled, bottle.id).rules).toEqual([]);
     expect(() => removeRule(line, 0)).toThrow("The experiment has no rule 1.");
 
     // Only number fields on the page add up, a rule needs one at least, and a sentence for the teacher.

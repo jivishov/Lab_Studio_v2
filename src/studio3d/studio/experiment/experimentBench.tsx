@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import type { EquipmentInstance, LabDefinition } from "../../../domain/types";
 import { isSetupValue, type DocumentBenchItem, type ExperimentDocument } from "../../experiment/document";
 import type { StartingBenchSource } from "../BenchSetupView";
-import { setupValueOf, writeBenchItem } from "./experimentEdits";
+import { exposeBenchVolume, setupValueOf, unexposeBenchVolume, writeBenchItem } from "./experimentEdits";
 import type { ExperimentController } from "./useExperimentDraft";
 
 /**
@@ -63,6 +63,11 @@ export const useExperimentBench = (experiment: ExperimentController): StartingBe
     write: (label, instance, options) => edit(label, (current) => writeBenchItem(current, instance),
       options?.select ? { selection: { kind: "item", id: instance.id } } : {}),
     setBefore: (instance, key) => (key === "volumeMl" ? setBeforeText(document, itemOf(instance.id)) : undefined),
+    // The field takes the item's name until the teacher words it on the "Before you start" page.
+    volumeBeforeClass: (instance, on) => {
+      if (on) edit(`Show the starting volume of ${instance.label} before class`, (current) => exposeBenchVolume(current, instance.id, { label: `Starting volume of ${instance.label}` }));
+      else edit(`Keep the starting volume of ${instance.label} fixed`, (current) => unexposeBenchVolume(current, instance.id));
+    },
     cannotDraw: "The starting bench is drawn from the experiment once it builds. See Checks.",
   };
 };

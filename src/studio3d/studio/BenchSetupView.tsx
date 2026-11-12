@@ -57,6 +57,11 @@ export interface StartingBenchSource {
   newItem?: (definitionId: string) => EquipmentInstance;
   /** Where a starting value is set before class, when it is not typed here. */
   setBefore: (instance: EquipmentInstance, key: "volumeMl" | "massG") => ReactNode | undefined;
+  /**
+   * Puts the item's starting volume on the "Before you start" page, or takes it off, keeping the volume it has;
+   * absent where there is no such page (a technique draft).
+   */
+  volumeBeforeClass?: (instance: EquipmentInstance, on: boolean) => void;
   /** Why there is nothing to draw. */
   cannotDraw: string;
   /** A note under the item inspector and the list of items. */
@@ -511,6 +516,13 @@ const ContentsEditor = ({ source, instance }: { source: StartingBenchSource; ins
         <CommitField label="Volume mL" mono disabled={disabled} value={contents.volumeMl === undefined ? "" : String(contents.volumeMl)}
           onCommit={(v) => commitContents({ volumeMl: optionalNumber(v) }, "volume")} />
       )}
+      {source.volumeBeforeClass ? (
+        <label className="s3d-xcheck" title={!volumeSet && contents.volumeMl === undefined ? "Give it a volume first." : undefined}>
+          <input type="checkbox" checked={Boolean(volumeSet)} disabled={disabled || (!volumeSet && contents.volumeMl === undefined)}
+            onChange={(e) => source.volumeBeforeClass!(instance, e.target.checked)} />
+          <span>The teacher can change this before class</span>
+        </label>
+      ) : null}
       {massSet ? <SetBefore label="Mass g">{massSet}</SetBefore> : (
         <CommitField label="Mass g" mono disabled={disabled} value={contents.massG === undefined ? "" : String(contents.massG)}
           onCommit={(v) => commitContents({ massG: optionalNumber(v) }, "mass")} />

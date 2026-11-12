@@ -705,6 +705,19 @@ export const exposeBenchVolume = (document: ExperimentDocument, itemId: string, 
 };
 
 /**
+ * Takes a bench item's starting volume off the "Before you start" page: the item keeps the volume the page gives it
+ * now, and the field goes when nothing else uses it, with the rules that name it.
+ */
+export const unexposeBenchVolume = (document: ExperimentDocument, itemId: string): ExperimentDocument => {
+  const item = itemOf(document, itemId);
+  const volume = item.contents.volumeMl;
+  if (!isSetupValue(volume)) return document;
+  const plain = setupValueOf(document, volume) ?? refuse(`The "Before you start" page has no field "${volume.setup}".`);
+  const next = { ...document, bench: document.bench.map((entry) => (entry === item ? { ...entry, contents: { ...entry.contents, volumeMl: Number(plain) } } : entry)) };
+  return dropUnusedFields(next, [volume.setup]);
+};
+
+/**
  * Adds a rule the "Before you start" page checks before class: the number fields `fields` added up, plus `plus`,
  * may not be more than `atMost`, a number or another number field. `message` is what the teacher reads when the
  * values they set break it. Whether the starting values keep it is the check's to say, as for any other value.
