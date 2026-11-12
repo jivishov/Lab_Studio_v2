@@ -10,7 +10,7 @@ import type { ExperimentController } from "../studio/experiment/useExperimentDra
 /**
  * The experiment's "Before you start" page in the Studio, as a teacher rebuilding the shipped hard-water experiment by
  * hand needed it (stage S11 of the composable 3D plan, 2026-11-11): the worksheet's own words and limits for each
- * field. It is drawn from the shipped experiment; each change is caught as the document it would make, or the reason
+ * field, and the rules the page checks. It is drawn from the shipped experiment; each change is caught as the document it would make, or the reason
  * it was refused.
  */
 const shipped = JSON.parse(readFileSync(join(process.cwd(), "public", "labs-3d", "documents", "hard-water-demo.json"), "utf8")) as ExperimentDocument;
@@ -64,5 +64,44 @@ describe("the experiment's \"Before you start\" page in the Studio", () => {
     expect(observation.queryByLabelText("Unit")).toBeNull();
     commit(observation.getByLabelText("Help"), "  What the student sees.  ");
     expect(kept[2]![1].setup[1]!.help).toBe("What the student sees.");
+  });
+
+  it("lists the rules with their sums, removes one, and adds one from the form", () => {
+    // The page listed the rules but had no control to add one; the shipped two were written by hand.
+    const { experiment, kept, refused } = controllerFor(shipped);
+    const { container } = render(<ExperimentSetup experiment={experiment} />);
+    const sums = [...container.querySelectorAll(".s3d-rulelist li .s3d-small")].map((sum) => sum.textContent);
+    expect(sums).toEqual([
+      "Sample volume + Sodium carbonate added + 32.25 must not pass 250.",
+      "Sodium carbonate added + 1 must not pass Sodium carbonate working portion.",
+    ]);
+    fireEvent.click(within(container).getByRole("button", { name: "Remove rule 1" }));
+    expect(kept[0]![0]).toBe(`Remove the rule “${shipped.rules[0]!.message}”`);
+    expect(kept[0]![1].rules).toEqual([shipped.rules[1]]);
+
+    const form = within(container.querySelector<HTMLElement>("details.s3d-rule-new")!);
+    // Ticked in either order, the fields are added up in the page's order.
+    fireEvent.click(form.getByRole("checkbox", { name: "Sodium carbonate added" }));
+    fireEvent.click(form.getByRole("checkbox", { name: "Sample volume" }));
+    fireEvent.change(form.getByLabelText("Amount added to the sum"), { target: { value: "32.25" } });
+    fireEvent.change(form.getByLabelText("The limit"), { target: { value: "250" } });
+    fireEvent.change(form.getByLabelText("What the teacher reads when the values break it"), { target: { value: "  It must fit the flask. " } });
+    fireEvent.click(form.getByRole("button", { name: "Add the rule" }));
+    expect(kept[1]![0]).toBe("Add a rule to the “Before you start” page");
+    expect(kept[1]![1].rules.at(-1)).toEqual({ fields: ["sampleVolumeMl", "reagentVolumeMl"], plus: 32.25, atMost: 250, message: "It must fit the flask." });
+    expect((form.getByRole("checkbox", { name: "Sample volume" }) as HTMLInputElement).checked).toBe(false);
+    expect((form.getByLabelText("What the teacher reads when the values break it") as HTMLTextAreaElement).value).toBe("");
+
+    // Another field as the limit; without its sentence the rule is refused, and the form keeps what was chosen.
+    fireEvent.click(form.getByRole("checkbox", { name: "Sodium carbonate added" }));
+    fireEvent.change(form.getByLabelText("What the sum must not pass"), { target: { value: "workingPortionMl" } });
+    expect(form.queryByLabelText("The limit")).toBeNull();
+    fireEvent.change(form.getByLabelText("Amount added to the sum"), { target: { value: "1" } });
+    fireEvent.click(form.getByRole("button", { name: "Add the rule" }));
+    expect(refused).toEqual(["A rule needs the sentence the teacher reads when the values break it."]);
+    expect((form.getByRole("checkbox", { name: "Sodium carbonate added" }) as HTMLInputElement).checked).toBe(true);
+    fireEvent.change(form.getByLabelText("What the teacher reads when the values break it"), { target: { value: "The portion must hold it." } });
+    fireEvent.click(form.getByRole("button", { name: "Add the rule" }));
+    expect(kept[2]![1].rules.at(-1)).toEqual({ fields: ["reagentVolumeMl"], plus: 1, atMost: "workingPortionMl", message: "The portion must hold it." });
   });
 });

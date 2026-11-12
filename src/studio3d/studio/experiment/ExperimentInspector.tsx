@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { catalogueTechnique } from "../../experiment/catalogue";
-import type { DocumentLabStep, DocumentPart, DocumentSetupField } from "../../experiment/document";
+import type { DocumentLabStep, DocumentPart, DocumentSetupField, ExperimentDocument } from "../../experiment/document";
 import { Icon } from "../../ui/Icon";
 import { StartingInventory, StartingItemInspector, type StartingBenchSource } from "../BenchSetupView";
 import { CommitField, InspectorShell, Section, type InspectorTab } from "../Inspector";
 import { Thumbnail } from "../LibraryPanel";
 import { SlotControl, SlotField } from "../SetupSlotsForm";
 import {
-  exposeValue, movePart, removeBenchItem, removePart, removeStepGroup, renamePart, setExperimentInfo, setFieldWords, setSetupField, unexposeValue, unusedBenchItems,
-  workOutFrom, type FieldWords, type SetupFieldText,
+  addRule, exposeValue, movePart, removeBenchItem, removePart, removeRule, removeStepGroup, renamePart, setExperimentInfo, setFieldWords, setSetupField,
+  unexposeValue, unusedBenchItems, workOutFrom, type FieldWords, type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
 import { FormulaSection } from "./FormulaSection";
@@ -405,6 +405,104 @@ const SetupFieldView = ({ experiment, field }: { experiment: ExperimentControlle
   );
 };
 
+/** A rule as the teacher reads it beside its sentence: the fields added up, the amount, and what the sum may not pass. */
+const ruleSum = (document: ExperimentDocument, rule: ExperimentDocument["rules"][number]): string => {
+  const name = (id: string) => document.setup.find((field) => field.id === id)?.label ?? id;
+  const amount = rule.plus > 0 ? ` + ${rule.plus}` : rule.plus < 0 ? ` − ${-rule.plus}` : "";
+  return `${rule.fields.map(name).join(" + ")}${amount} must not pass ${typeof rule.atMost === "number" ? rule.atMost : name(rule.atMost)}.`;
+};
+
+/**
+ * The rules the "Before you start" page checks before class, each with a button to remove it, and a form that adds
+ * one: number fields ticked to add up, an amount added, and a number or another field the sum may not pass.
+ */
+const RulesEditor = ({ experiment }: { experiment: ExperimentController }) => {
+  const { document, edit } = experiment;
+  const numbers = document.setup.filter((field) => field.kind === "number");
+  const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
+  const [plus, setPlus] = useState("0");
+  const [limitField, setLimitField] = useState("");
+  const [limit, setLimit] = useState("");
+  const [message, setMessage] = useState("");
+  const tick = (id: string, on: boolean) => setTicked((current) => {
+    const next = new Set(current);
+    if (on) next.add(id); else next.delete(id);
+    return next;
+  });
+  const add = () => {
+    // The fields are added up in the order the page lists them, whatever order they were ticked in.
+    const fields = numbers.filter((field) => ticked.has(field.id)).map((field) => field.id);
+    const atMost = limitField || (limit.trim() ? Number(limit) : Number.NaN);
+    const added = edit("Add a rule to the “Before you start” page",
+      (current) => addRule(current, { fields, plus: plus.trim() ? Number(plus) : 0, atMost, message }));
+    if (!added) return;
+    setTicked(new Set());
+    setPlus("0");
+    setLimitField("");
+    setLimit("");
+    setMessage("");
+  };
+  return (
+    <>
+      <div className="s3d-eyebrow">Checked before class</div>
+      {document.rules.length ? (
+        <ul className="s3d-rulelist">
+          {document.rules.map((rule, index) => (
+            <li key={`${index}-${rule.message}`}>
+              <div>
+                <div>{rule.message}</div>
+                <div className="s3d-small">{ruleSum(document, rule)}</div>
+              </div>
+              <button type="button" className="s3d-button s3d-button--danger-quiet" aria-label={`Remove rule ${index + 1}`}
+                onClick={() => edit(`Remove the rule “${rule.message}”`, (current) => removeRule(current, index))}>Remove</button>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="s3d-small">No rules yet. A rule stops the teacher from setting values that do not fit together.</p>}
+      {numbers.length ? (
+        <details className="s3d-rule-new">
+          <summary>Add a rule</summary>
+          <div className="s3d-rule-new__body">
+            <fieldset className="s3d-rule-new__fields">
+              <legend>Add up</legend>
+              {numbers.map((field) => (
+                <label className="s3d-xcheck" key={field.id}>
+                  <input type="checkbox" checked={ticked.has(field.id)} onChange={(event) => tick(field.id, event.target.checked)} />
+                  <span>{field.label}</span>
+                </label>
+              ))}
+            </fieldset>
+            <label className="s3d-field">
+              <span>Amount added to the sum</span>
+              <input type="number" step="any" value={plus} onChange={(event) => setPlus(event.target.value)} />
+            </label>
+            <div className="s3d-rule-new__row">
+              <label className="s3d-field">
+                <span>What the sum must not pass</span>
+                <select value={limitField} onChange={(event) => setLimitField(event.target.value)}>
+                  <option value="">A number</option>
+                  {numbers.map((field) => <option key={field.id} value={field.id}>{field.label}</option>)}
+                </select>
+              </label>
+              {limitField ? null : (
+                <label className="s3d-field">
+                  <span>The limit</span>
+                  <input type="number" step="any" value={limit} onChange={(event) => setLimit(event.target.value)} />
+                </label>
+              )}
+            </div>
+            <label className="s3d-field">
+              <span>What the teacher reads when the values break it</span>
+              <textarea rows={2} value={message} onChange={(event) => setMessage(event.target.value)} />
+            </label>
+            <button type="button" className="s3d-button" onClick={add}>Add the rule</button>
+          </div>
+        </details>
+      ) : null}
+    </>
+  );
+};
+
 /** The experiment's own page when no part is selected: what it is about, and the "Before you start" page. */
 export const ExperimentSetup = ({ experiment }: { experiment: ExperimentController }) => {
   const { document, edit } = experiment;
@@ -426,12 +524,7 @@ export const ExperimentSetup = ({ experiment }: { experiment: ExperimentControll
         <div className="s3d-setup-form">
           {document.setup.map((field) => <SetupFieldView key={field.id} experiment={experiment} field={field} />)}
         </div>
-        {document.rules.length ? (
-          <>
-            <div className="s3d-eyebrow">Checked before class</div>
-            {document.rules.map((rule, index) => <p className="s3d-small" key={`${index}-${rule.message}`}>{rule.message}</p>)}
-          </>
-        ) : null}
+        {document.setup.length || document.rules.length ? <RulesEditor experiment={experiment} /> : null}
       </Section>
     </>
   );
