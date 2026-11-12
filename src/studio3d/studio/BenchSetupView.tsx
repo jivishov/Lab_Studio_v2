@@ -156,6 +156,17 @@ const nudgeItem = (source: StartingBenchSource, instanceId: string, dxMm: number
   source.write(`Move ${instance.label}`, { ...instance, location: "workbench", x: point.x, y: point.y });
 };
 
+/**
+ * Takes away an item's own place on the bench, so the bench's plan stands it in a free spot (`stableBench.ts`), as
+ * it does an item no one has placed. A part's own bench can give an item a place (the drying part's oven, pad and
+ * sink); an experiment that leaves them to the plan needs a way back (S11).
+ */
+const itemToBenchPlan = (source: StartingBenchSource, instance: EquipmentInstance) => {
+  const next: EquipmentInstance = { ...instance };
+  delete next.x; delete next.y;
+  return source.write(`Let the bench place ${instance.label}`, next);
+};
+
 const itemToShelf = (source: StartingBenchSource, instance: EquipmentInstance) => {
   const next: EquipmentInstance = { ...instance, location: "shelf" };
   delete next.x; delete next.y; delete next.snapZoneId;
@@ -529,6 +540,7 @@ export const StartingItemInspector = ({ source, instanceId, about }: {
     if (!label) { setRefused((count) => count + 1); return; }
     source.write(`Rename ${instance.label} to ${label}`, { ...(authored ?? instance), label });
   };
+  const placedByHand = Boolean(authored && (authored.x !== undefined || authored.y !== undefined));
   const pad = (icon: string, dx: number, dy: number, text: string, flip = false) => (
     <button type="button" className="s3d-button s3d-button--icon" aria-label={text} disabled={disabled || instance.location !== "workbench"} onClick={() => nudgeItem(source, instanceId, dx, dy)}
       style={flip ? { transform: "scaleX(-1)" } : undefined}><Icon name={icon} /></button>
@@ -560,8 +572,14 @@ export const StartingItemInspector = ({ source, instanceId, about }: {
           </div>
           <span className="s3d-small">Arrows move 10 mm; Shift moves 50 mm.</span>
         </div>
+        {instance.location === "workbench" ? (
+          <p className="s3d-small">{placedByHand ? "It stands where it was put." : "The bench's plan places it, in a free spot."}</p>
+        ) : null}
       </section>
       <div className="s3d-row">
+        <button type="button" className="s3d-button" disabled={disabled || instance.location !== "workbench" || !placedByHand} onClick={() => itemToBenchPlan(source, authored!)}>
+          <Icon name="reset" />Let the bench place it
+        </button>
         <button type="button" className="s3d-button" disabled={disabled || instance.location === "shelf"} onClick={() => itemToShelf(source, authored ?? instance)}><Icon name="tray" />Return to shelf</button>
         {source.remove ? <button type="button" className="s3d-button s3d-button--danger-quiet" disabled={disabled} onClick={() => source.remove!(instanceId)}>Remove</button> : null}
       </div>

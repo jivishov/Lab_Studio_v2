@@ -56,4 +56,24 @@ describe("the starting bench's item inspector", () => {
     expect(writes).toHaveLength(1);
     expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("Dropping pipette (carbonate)");
   });
+
+  it("lets the bench place an item that was put somewhere, and keeps it on the bench", () => {
+    const placed = withItem("drying-oven-1", (instance) => ({ ...instance, x: 604, y: 0 }));
+    const { source, writes } = sourceFor(placed);
+    render(<StartingItemInspector source={source} instanceId="drying-oven-1" />);
+    expect(screen.getByText("It stands where it was put.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Let the bench place it" }));
+    expect(writes).toHaveLength(1);
+    expect(writes[0][0]).toBe("Let the bench place Drying oven");
+    const { x: _x, y: _y, ...unplaced } = source.authored("drying-oven-1")!;
+    expect(writes[0][1]).toEqual(unplaced);
+    expect(writes[0][1].location).toBe("workbench");
+  });
+
+  it("has nothing to give back for an item the bench's plan already places", () => {
+    const { source } = sourceFor();
+    render(<StartingItemInspector source={source} instanceId="drying-oven-1" />);
+    expect(screen.getByText("The bench's plan places it, in a free spot.")).toBeTruthy();
+    expect((screen.getByRole("button", { name: "Let the bench place it" }) as HTMLButtonElement).disabled).toBe(true);
+  });
 });
