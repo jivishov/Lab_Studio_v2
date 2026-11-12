@@ -63,7 +63,7 @@ const JobRowView = ({ experiment, part, row, titleOf }: { experiment: Experiment
   );
 };
 
-/** Each job of the part and the bench item doing it, with a list wherever the parts library allows another kind. */
+/** Each job of the part and the bench item doing it, with a list wherever another bench item or kind could do it. */
 export const EquipmentSection = ({ experiment, part, entry, titleOf }: {
   experiment: ExperimentController; part: DocumentPart; entry: CatalogueTechnique; titleOf: (instanceId: string) => string;
 }) => {
@@ -73,8 +73,8 @@ export const EquipmentSection = ({ experiment, part, entry, titleOf }: {
     <Section title="Equipment">
       <p className="s3d-small">
         {choosing
-          ? `${plural(choosing, "job")} of ${rows.length} can be done by another bench item or another kind of equipment. The others take one kind only.`
-          : "Each job here takes one kind of equipment only, so there is nothing to choose."}
+          ? `${plural(choosing, "job")} of ${rows.length} can be done by another bench item, one an earlier part uses among them, or a new one. Nothing else on the bench could do the others.`
+          : "Nothing else on the bench could do these jobs, so there is nothing to choose."}
       </p>
       <ul className="s3d-jobs">
         {rows.map((row) => <JobRowView key={row.job.itemId} experiment={experiment} part={part} row={row} titleOf={titleOf} />)}

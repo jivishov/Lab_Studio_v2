@@ -23,7 +23,10 @@ export interface JobRow {
   item?: DocumentBenchItem;
   /** The other parts that use the same bench item, in the order they run, by instance id. */
   sharedWith: string[];
-  /** What could do the job instead; left out when the job allows one kind only, so there is no choice to offer. */
+  /**
+   * What could do the job instead; left out when nothing could: no other bench item of a kind the job allows is free,
+   * the job allows no other kind, and the item doing it is not shared.
+   */
   choices?: JobChoice[];
 }
 
@@ -45,9 +48,11 @@ const itemChoiceLabel = (document: ExperimentDocument, part: DocumentPart, item:
 };
 
 /**
- * Each job of a part, in the parts library's order. A job that allows more than one kind lists, first, the bench
- * items already on the bench of a kind it allows (not one that does another job in this part), then a new item of
- * each kind it allows; a new item of the kind it has now is offered only to stop sharing it with another part.
+ * Each job of a part, in the parts library's order, with a list of what could do it instead: first the bench items
+ * of a kind it allows (not one that does another job in this part), so a part can share an item an earlier part
+ * uses, then a new item of each kind it allows; a new item of the kind it has now is offered only to stop sharing it
+ * with another part. A job with nothing else to offer has no list. (Until S11 a job that allows one kind had no list
+ * at all, so a teacher could not share, say, the balance between two parts; the rebuild of hard water needed six.)
  */
 export const jobRows = (document: ExperimentDocument, instanceId: string, entry: CatalogueTechnique, titleOf: (instanceId: string) => string): JobRow[] => {
   const part = document.parts.find((candidate) => candidate.instanceId === instanceId);
@@ -60,17 +65,14 @@ export const jobRows = (document: ExperimentDocument, instanceId: string, entry:
     const job = declared.find((candidate) => candidate.itemId === itemId) ?? undeclaredJob(itemId, item);
     const sharedWith = usersOf(document, benchId).filter((other) => other !== part).map((other) => other.instanceId);
     const row: JobRow = { job, benchId, ...(item ? { item } : {}), sharedWith };
-    if (job.allowedKinds.length < 2) return row;
     const busy = new Set(Object.entries(part.items).filter(([other]) => other !== itemId).map(([, id]) => id));
     const onBench = document.bench.filter((candidate) => job.allowedKinds.includes(candidate.definitionId) && !busy.has(candidate.id));
     const kinds = job.allowedKinds.filter((kind) => !(item && kind === item.definitionId && !sharedWith.length));
-    return {
-      ...row,
-      choices: [
-        ...onBench.map((candidate) => ({ value: `item:${candidate.id}`, label: itemChoiceLabel(document, part, candidate, titleOf) })),
-        ...kinds.map((kind) => ({ value: `new:${kind}`, label: `Add a new ${kindName(kind)}` })),
-      ],
-    };
+    const choices = [
+      ...onBench.map((candidate) => ({ value: `item:${candidate.id}`, label: itemChoiceLabel(document, part, candidate, titleOf) })),
+      ...kinds.map((kind) => ({ value: `new:${kind}`, label: `Add a new ${kindName(kind)}` })),
+    ];
+    return choices.some((choice) => choice.value !== `item:${benchId}`) ? { ...row, choices } : row;
   });
 };
 

@@ -787,8 +787,21 @@ describe("Experiment mode's equipment choices and result connections", () => {
       ["beaker-250ml-1", "beaker-250ml-1", ["transfer", "filtration"]], ["reagent-beaker-1", "reagent-beaker-1", []],
       ["stirring-rod-1", "stirring-rod-1", []], ["beral-pipette-1", "beral-pipette-2", []], ["wash-bottle-1", "wash-bottle-2", []],
     ]);
-    // One kind only: no list, so no pretended choice.
-    expect(rows[0]).not.toHaveProperty("choices");
+    // One kind, and shared: a new one of its own kind stops the sharing.
+    expect(rows[0].choices!.map((choice) => choice.value)).toEqual(["item:beaker-250ml-1", "new:beaker-250ml"]);
+    // One kind, with another part's item of that kind on the bench: the part can share it (S11; before, a job of one
+    // kind had no list, so the rebuild of hard water could not share the balance, the stand or the cylinder).
+    expect(rows[2].choices).toEqual([
+      { value: "item:stirring-rod-1", label: "Stirring rod" },
+      { value: "item:stirring-rod-2", label: "Stirring rod · in filtration" },
+    ]);
+    const filtration = jobRows(document, "filtration", catalogueTechnique(catalogue, "filtration-3d")!, (id) => id);
+    const rod = filtration.find((row) => row.job.itemId === "stirring-rod-1")!;
+    const sharedRod = chooseForJob(document, "filtration", rod.job, "item:stirring-rod-1");
+    expect(sharedRod.parts[3].items["stirring-rod-1"]).toBe("stirring-rod-1");
+    expect(sharedRod.bench.map((item) => item.id)).not.toContain("stirring-rod-2");
+    // Nothing else on the bench could do it: no list, so no pretended choice.
+    expect(filtration.find((row) => row.job.itemId === "funnel-stand-1")).not.toHaveProperty("choices");
     // Bench items of a kind the job allows (not the beaker doing another job here), then a new item of the other kind.
     expect(rows[1].choices).toEqual([
       { value: "item:sample-portion-1", label: "Sample for the dropper · 150 mL beaker · in measuring-volume" },
