@@ -13,7 +13,10 @@ import type { Lab3DSummary } from "../labs3dSetup";
  * - each bench item, by the order the run first uses it ("item 1", "item 2"); an item no step uses, by its kind and
  *   its place among the unused items of that kind ("unused funnel-stand 1"). An item's id is matched only as a
  *   whole value, which is how the compiler writes it;
- * - each step the experiment itself adds, outside any part, by its place in the run ("lab step 1").
+ * - each step the experiment itself adds, outside any part, by its place in the run ("lab step 1");
+ * - each setup field, by its place on the "Before you start" page ("setup field 1"), in the rules too. The Studio
+ *   makes a field's id from the value it sets, and a teacher never sees it (added in S11's step 2, when the
+ *   rebuild's "targetVolumeMl" met the shipped file's hand-written "sampleVolumeMl").
  *
  * What is compared: the parts' kinds in order; the steps in run order with their actions and parameters; how the
  * steps lead from one to the next; the starting bench (kinds, places, contents, amounts) as a set; the kinds of
@@ -352,15 +355,22 @@ export const sameExperiment = (first: ComparedExperiment, second: ComparedExperi
   const own = (lab: LabDefinition) => ({ audience: lab.audience, learningGoals: lab.learningGoals, safetyNotes: lab.safetyNotes });
   report("The experiment", plainPath, own(first.lab), own(second.lab));
 
-  // The setup fields and the rules, in order.
-  const setups = [first, second].map((experiment, side) => names[side].rename(experiment.summary.setup));
+  // The setup fields and the rules, in order. A field's id is a name as well: the Studio makes it from the value the
+  // field sets ("targetVolumeMl"), and a teacher never sees or chooses it, so each field is named by its place.
+  const fieldNames = [first, second].map((experiment) => new Map(experiment.summary.setup.map((field, index) => [field.id, `setup field ${index + 1}`])));
+  const fieldName = (side: number, id: string) => fieldNames[side].get(id) ?? id;
+  const setups = [first, second].map((experiment, side) => names[side].rename(experiment.summary.setup.map((field) => ({ ...field, id: fieldName(side, field.id) }))));
   if (setups[0].length !== setups[1].length) {
     differences.push(`The first experiment has ${setups[0].length} setup fields and the second ${setups[1].length}.`);
   }
   setups[0].forEach((field, index) => {
     if (setups[1][index]) report(`Setup field ${index + 1} (“${field.label}”)`, plainPath, field, setups[1][index]);
   });
-  const rules = [first.summary.rules, second.summary.rules];
+  const rules = [first, second].map((experiment, side) => experiment.summary.rules.map((rule) => ({
+    ...rule,
+    fields: rule.fields.map((id) => fieldName(side, id)),
+    atMost: typeof rule.atMost === "string" ? fieldName(side, rule.atMost) : rule.atMost,
+  })));
   if (rules[0].length !== rules[1].length) {
     differences.push(`The first experiment has ${rules[0].length} rules and the second ${rules[1].length}.`);
   }

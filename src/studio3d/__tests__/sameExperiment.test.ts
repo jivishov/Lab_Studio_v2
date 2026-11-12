@@ -36,7 +36,11 @@ const strings = (value: unknown, key = "", out: Array<[string, string]> = []): A
   return out;
 };
 
-/** The shipped experiment with every part and every bench item given another name, in another alphabetical order. */
+/**
+ * The shipped experiment with every part, bench item and setup field given another name, in another alphabetical
+ * order. A field's id is renamed only in the setup list and the rules: it is often a slot's id as well
+ * ("paperMassG"), and the slot keeps its name.
+ */
 const renamedEverywhere = (): ComparedExperiment => {
   let text = JSON.stringify(shipped);
   partIds(shipped).forEach((id, index) => {
@@ -47,7 +51,15 @@ const renamedEverywhere = (): ComparedExperiment => {
   });
   const items = itemIds(shipped);
   items.forEach((id, index) => { text = text.replaceAll(`"${id}"`, `"bench-thing-${items.length - index}"`); });
-  return JSON.parse(text) as ComparedExperiment;
+  const renamed = JSON.parse(text) as ComparedExperiment;
+  const fields = new Map(renamed.summary.setup.map((field, index) => [field.id, `teachers-field-${renamed.summary.setup.length - index}`]));
+  renamed.summary.setup = renamed.summary.setup.map((field) => ({ ...field, id: fields.get(field.id)! }));
+  renamed.summary.rules = renamed.summary.rules.map((rule) => ({
+    ...rule,
+    fields: rule.fields.map((id) => fields.get(id)!),
+    atMost: typeof rule.atMost === "string" ? fields.get(rule.atMost)! : rule.atMost,
+  }));
+  return renamed;
 };
 
 describe("sameExperiment", () => {
@@ -71,7 +83,7 @@ describe("sameExperiment", () => {
     expect(sameExperiment(shipped, copy())).toEqual({ same: true, differences: [], wording: [], benchOrder: [] });
   });
 
-  it("finds it the same when every part and bench item has another name", () => {
+  it("finds it the same when every part, bench item and setup field has another name", () => {
     const renamed = renamedEverywhere();
     expect(JSON.stringify(renamed)).not.toContain("graduated-cylinder-1\"");
     expect(sameExperiment(shipped, renamed)).toEqual({ same: true, differences: [], wording: [], benchOrder: [] });
