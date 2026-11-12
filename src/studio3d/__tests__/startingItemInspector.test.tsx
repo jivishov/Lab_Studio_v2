@@ -70,6 +70,21 @@ describe("the starting bench's item inspector", () => {
     expect(writes[0][1].location).toBe("workbench");
   });
 
+  it("gives a vessel filled on the bench the look of what it holds, from the liquid palette", () => {
+    // Filling the carbonate beaker in Starting contents left its look "empty"; the look was set only in the raw JSON.
+    const filled = withItem("reagent-beaker-1", (instance) => ({ ...instance, contents: { ...instance.contents, visualState: "empty" } }));
+    const { source, writes } = sourceFor(filled);
+    render(<StartingItemInspector source={source} instanceId="reagent-beaker-1" />);
+    fireEvent.click(screen.getByRole("button", { name: "Starting contents" }));
+    const look = screen.getByLabelText("Look") as HTMLSelectElement;
+    expect([...look.options].map((option) => option.value)).toEqual(expect.arrayContaining(["clear-solution", "clear-liquid"]));
+    fireEvent.change(look, { target: { value: "clear-solution" } });
+    expect(writes).toHaveLength(1);
+    expect(writes[0][0]).toBe("Change look of Sodium carbonate solution");
+    const before = source.authored("reagent-beaker-1")!;
+    expect(writes[0][1]).toEqual({ ...before, contents: { ...before.contents, visualState: "clear-solution" } });
+  });
+
   it("has nothing to give back for an item the bench's plan already places", () => {
     const { source } = sourceFor();
     render(<StartingItemInspector source={source} instanceId="drying-oven-1" />);

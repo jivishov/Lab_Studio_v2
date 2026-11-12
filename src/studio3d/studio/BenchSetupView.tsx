@@ -3,6 +3,7 @@ import { emptyContents, type ContentState, type EquipmentInstance, type LabDefin
 import { getInteractionZone, v1InteractionZones } from "../../domain/interactionZones";
 import { createEquipmentInstance, equipmentById } from "../../equipment/catalog";
 import { resolveLiquidStyle } from "../../equipment/liquidRendering";
+import { liquidStyleKeys } from "../../equipment/liquidRendering/styles";
 import { formatContentLabel } from "../../player/contentDisplay";
 import { createRuntimeState } from "../../runtime";
 import { createStudioIdAllocator } from "../../studio/studioTransactions";
@@ -431,10 +432,13 @@ const optionalNumber = (value: string): number | undefined => {
   return Number.isFinite(parsed) ? parsed : undefined;
 };
 
-/** TeacherStudio's `updateContents`, as written: a patch over the contents, solutes and contamination kept. */
+/**
+ * TeacherStudio's `updateContents`, as written: a patch over the contents, solutes and contamination kept; the look
+ * (`visualState`) can be patched too since S11, which the original Studio set only in the raw JSON.
+ */
 const updateContents = (
   contents: ContentState,
-  patch: Partial<Pick<ContentState, "kind" | "label" | "volumeMl" | "massG" | "temperatureC" | "wetState">>,
+  patch: Partial<Pick<ContentState, "kind" | "label" | "volumeMl" | "massG" | "temperatureC" | "wetState" | "visualState">>,
 ): ContentState => ({
   ...contents,
   ...patch,
@@ -486,6 +490,9 @@ const ContentsEditor = ({ source, instance }: { source: StartingBenchSource; ins
   };
   const volumeSet = source.setBefore(instance, "volumeMl");
   const massSet = source.setBefore(instance, "massG");
+  // The looks the liquid palette draws; a look it does not know (an older file) stays listed, so the list never lies.
+  const looks = useMemo(() => [...liquidStyleKeys()], []);
+  const look = contents.visualState ?? "";
   return (
     <Section title="Starting contents" defaultOpen={false}>
       <label className="s3d-field"><span>Contents</span>
@@ -494,6 +501,12 @@ const ContentsEditor = ({ source, instance }: { source: StartingBenchSource; ins
         </select>
       </label>
       <CommitField label="Contents label" disabled={disabled} value={contents.label} onCommit={(label) => commitContents({ label }, "contents label")} />
+      <label className="s3d-field"><span>Look</span>
+        <select disabled={disabled} value={look} onChange={(e) => commitContents({ visualState: e.target.value }, "look")}>
+          {look && !looks.includes(look) ? <option value={look}>{look.replace(/[-_]+/g, " ")}</option> : null}
+          {looks.map((key) => <option key={key} value={key}>{key.replace(/[-_]+/g, " ")}</option>)}
+        </select>
+      </label>
       {volumeSet ? <SetBefore label="Volume mL">{volumeSet}</SetBefore> : (
         <CommitField label="Volume mL" mono disabled={disabled} value={contents.volumeMl === undefined ? "" : String(contents.volumeMl)}
           onCommit={(v) => commitContents({ volumeMl: optionalNumber(v) }, "volume")} />
