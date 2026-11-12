@@ -14,6 +14,7 @@ import {
   type DocumentChromatographyModel,
   type DocumentLabStep,
   type DocumentPart,
+  type DocumentRule,
   type DocumentSetupField,
   type DocumentStepGroup,
   type DocumentValue,
@@ -670,4 +671,59 @@ export const workOutFrom = (document: ExperimentDocument, instanceId: string, sl
   if (!numeric) refuse(`${partName(part)}'s "${slotId}" is not a number.`);
   const next = withPart(document, instanceId, (entry) => ({ ...entry, values: { ...entry.values, [slotId]: offset ? { setup: fieldId, offset } : { setup: fieldId } } }));
   return isSetupValue(before) && before.setup !== fieldId ? dropUnusedFields(next, [before.setup]) : next;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// What rebuilding the shipped hard-water experiment from nothing needed (stage S11, 2026-11-11): a bench item's
+// starting volume on the "Before you start" page, and the rules that page checks. A document could hold both, but no
+// change made them, so only a file written by hand had them.
+
+/**
+ * Puts a bench item's starting volume on the "Before you start" page, as `exposeValue` does a part's value: a new
+ * number field holding the volume as its default (in mL unless `text` says otherwise), and the item's volume set
+ * from the field. A volume already there is left as it is; writing the item with another volume
+ * (`writeBenchItem`) takes it off again. An item that starts with no volume has none to put there.
+ */
+export const exposeBenchVolume = (document: ExperimentDocument, itemId: string, text: SetupFieldText): ExperimentDocument => {
+  const item = itemOf(document, itemId);
+  const volume = item.contents.volumeMl;
+  if (isSetupValue(volume)) return document;
+  if (typeof volume !== "number") return refuse(`"${item.label}" starts with no volume to put on the "Before you start" page.`);
+  const id = freeId(`${itemId}-volume`, new Set(document.setup.map((field) => field.id)));
+  const field: DocumentSetupField = {
+    id, label: text.label, kind: "number", defaultValue: volume, unit: text.unit ?? "mL",
+    ...(text.min !== undefined ? { min: text.min } : {}),
+    ...(text.max !== undefined ? { max: text.max } : {}),
+    ...(text.help ? { help: text.help } : {}),
+  };
+  const setup: SetupValue = { setup: id };
+  return {
+    ...document,
+    setup: [...document.setup, field],
+    bench: document.bench.map((entry) => (entry === item ? { ...entry, contents: { ...entry.contents, volumeMl: setup } } : entry)),
+  };
+};
+
+/**
+ * Adds a rule the "Before you start" page checks before class: the number fields `fields` added up, plus `plus`,
+ * may not be more than `atMost`, a number or another number field. `message` is what the teacher reads when the
+ * values they set break it. Whether the starting values keep it is the check's to say, as for any other value.
+ */
+export const addRule = (document: ExperimentDocument, rule: DocumentRule): ExperimentDocument => {
+  const message = rule.message.trim();
+  if (!message) refuse("A rule needs the sentence the teacher reads when the values break it.");
+  if (!rule.fields.length) refuse("A rule needs at least one field to add up.");
+  if (!Number.isFinite(rule.plus)) refuse("The amount added needs to be a number.");
+  if (typeof rule.atMost === "number" && !Number.isFinite(rule.atMost)) refuse("The limit needs to be a number.");
+  for (const id of [...rule.fields, ...(typeof rule.atMost === "string" ? [rule.atMost] : [])]) {
+    const field = document.setup.find((entry) => entry.id === id) ?? refuse(`The "Before you start" page has no field "${id}".`);
+    if (field.kind !== "number") refuse(`"${field.label}" is text, so a rule cannot add it up.`);
+  }
+  return { ...document, rules: [...document.rules, { fields: [...rule.fields], plus: rule.plus, atMost: rule.atMost, message }] };
+};
+
+/** Removes the rule at `index`, as the "Before you start" page lists them. */
+export const removeRule = (document: ExperimentDocument, index: number): ExperimentDocument => {
+  if (!document.rules[index]) refuse(`The experiment has no rule ${index + 1}.`);
+  return { ...document, rules: document.rules.filter((_, at) => at !== index) };
 };

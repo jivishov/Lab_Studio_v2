@@ -13,6 +13,7 @@ import { partEntryNode, previewStart } from "../studio/experiment/ExperimentPrev
 import {
   addBenchItem,
   addPart,
+  addRule,
   addStepGroup,
   assignJob,
   blankExperiment,
@@ -21,6 +22,7 @@ import {
   connectResult,
   disconnectResult,
   EditRefused,
+  exposeBenchVolume,
   exposeValue,
   jobRefusal,
   liquidLooks,
@@ -30,6 +32,7 @@ import {
   placeOnCanvas,
   removeBenchItem,
   removePart,
+  removeRule,
   removeStepGroup,
   renamePart,
   setContentsMaterial,
@@ -953,5 +956,47 @@ describe("The calculating part's formula in the inspector (S06 step 6)", () => {
     expect(draft("mass × k ÷ volume", { constants: [constant] })).toMatchObject({
       formula: { constants: { k: { value: 1000000, label: "mg/L in 1 g/mL", source: "1 g is 1000 mg and 1 L is 1000 mL" } } },
     });
+  });
+});
+
+describe("What rebuilding the shipped hard water needed (S11)", () => {
+  it("puts a bench item's starting volume on the \"Before you start\" page, and adds and removes the rules that page checks", async () => {
+    const tools = await library();
+    let document = frozen(described());
+    for (const id of ["measuring-volume-3d", "transfer-3d"]) document = frozen(addPart(document, await tools.toAdd(id), undefined, tools.catalogue));
+    const itemOf = (current: ExperimentDocument, kind: string) => current.bench.find((item) => item.definitionId === kind)!;
+
+    // The sample bottle starts with 120 mL: the page takes the volume, and the bottle reads it from there.
+    const bottle = itemOf(document, "sample-bottle");
+    const field = `${bottle.id}-volume`;
+    const exposed = frozen(exposeBenchVolume(document, bottle.id, { label: "Sample in the bottle", max: 500 }));
+    expect(exposed.setup.at(-1)).toEqual({ id: field, label: "Sample in the bottle", kind: "number", defaultValue: 120, unit: "mL", max: 500 });
+    expect(itemOf(exposed, "sample-bottle").contents.volumeMl).toEqual({ setup: field });
+    expect(setBeforeText(exposed, itemOf(exposed, "sample-bottle"))).toBe("Set on the “Before you start” page: “Sample in the bottle”.");
+    expect(exposeBenchVolume(exposed, bottle.id, { label: "Again" })).toBe(exposed);
+    expect((await tools.check(exposed)).diagnostics).toEqual([]);
+    expect(() => exposeBenchVolume(document, itemOf(document, "graduated-cylinder-25ml").id, { label: "Cylinder" })).toThrow(/starts with no volume/);
+    // Writing the bottle with another volume takes it off the page again.
+    const poured = writeBenchItem(exposed, { ...startingInstance(exposed, itemOf(exposed, "sample-bottle")), contents: { ...startingInstance(exposed, itemOf(exposed, "sample-bottle")).contents, volumeMl: 100 } });
+    expect(itemOf(poured, "sample-bottle").contents.volumeMl).toBe(100);
+    expect(poured.setup.map((entry) => entry.id)).not.toContain(field);
+
+    // A rule: the sample measured may not be more than the bottle holds.
+    const line = frozen(exposeValue(exposed, "measuring-volume", "targetVolumeMl", { label: "Sample volume", unit: "mL" }));
+    const ruled = frozen(addRule(line, { fields: ["targetVolumeMl"], plus: 0, atMost: field, message: "  The bottle must hold the sample.  " }));
+    expect(ruled.rules).toEqual([{ fields: ["targetVolumeMl"], plus: 0, atMost: field, message: "The bottle must hold the sample." }]);
+    expect((await tools.check(ruled)).diagnostics).toEqual([]);
+    expect(removeRule(ruled, 0).rules).toEqual([]);
+    expect(() => removeRule(line, 0)).toThrow("The experiment has no rule 1.");
+
+    // Only number fields on the page add up, a rule needs one at least, and a sentence for the teacher.
+    const noted = exposeValue(line, "transfer", "transferObservation", { label: "Observation" });
+    const rule = { fields: ["targetVolumeMl"], plus: 0, atMost: 25, message: "Too much." };
+    expect(() => addRule(noted, { ...rule, fields: ["transferObservation"] })).toThrow(/"Observation" is text/);
+    expect(() => addRule(noted, { ...rule, atMost: "transferObservation" })).toThrow(/"Observation" is text/);
+    expect(() => addRule(line, { ...rule, fields: ["nothing"] })).toThrow(/has no field "nothing"/);
+    expect(() => addRule(line, { ...rule, fields: [] })).toThrow(/at least one field/);
+    expect(() => addRule(line, { ...rule, plus: Number.NaN })).toThrow(/amount added needs to be a number/);
+    expect(() => addRule(line, { ...rule, message: " " })).toThrow(EditRefused);
   });
 });
