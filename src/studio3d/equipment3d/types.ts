@@ -87,6 +87,15 @@ export interface Equipment3DControl {
   normalMm: Vec3Mm;
 }
 
+/**
+ * Abilities a model's Blender module declares because nothing it draws implies them (S14; the rest are
+ * read from its fields, modelAbilities.ts). "stir-with": a rod that stirs a vessel it stands in.
+ * "side-station": a bench station kept to the side of the shelf's rows (a burner, a stand).
+ * "back-of-bench": set down at the back of the bench, behind the working row (a support stand).
+ */
+export const DECLARED_MODEL_ABILITIES = ["stir-with", "side-station", "back-of-bench"] as const;
+export type DeclaredModelAbility = (typeof DECLARED_MODEL_ABILITIES)[number];
+
 export interface Equipment3DProvenance {
   blender: string;
   generator: string;
@@ -178,6 +187,13 @@ export interface Equipment3DEntry {
   controls?: Equipment3DControl[];
   /** Named visual states (for example a stopper seated or removed); presentation only. */
   states: Record<string, unknown>;
+  /** Abilities nothing drawn implies, declared by the model's module (S14, `DECLARED_MODEL_ABILITIES`). */
+  abilities?: DeclaredModelAbility[];
+  /**
+   * The approved empty mass in grams of a vessel weighed on a balance pan (decided 2026-09-25); a
+   * technique's own `supportEmptyMassG` setting overrides it. Declared by the model's module (S14).
+   */
+  emptyMassG?: number;
   /** Visual-only bench scenery (decision D9): never an equipment instance, never selectable. */
   scenery?: boolean;
   /** For scenery: the catalogue definition it supports, and where that item's origin sits. */
