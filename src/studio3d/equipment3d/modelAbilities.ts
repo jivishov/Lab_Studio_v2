@@ -62,7 +62,15 @@ type EntryLookup = (definitionId: string) => Equipment3DEntry | undefined;
 
 const BALANCE_DISPLAY_POLICY = "balance-status-and-entry";
 
-const derived = (entry: Equipment3DEntry, entryFor: EntryLookup): Record<DerivedModelAbility, boolean> => {
+/**
+ * The seat where a model hangs a paper strip: the first anchor whose zone accepts a model with a strip face.
+ * Undefined for a model with no such seat.
+ */
+export const stripSeatOf = (entry: Equipment3DEntry, entryFor: EntryLookup = equipment3dEntry): string | undefined =>
+  Object.keys(entry.anchors ?? {})
+    .find((zoneId) => getInteractionZone(zoneId)?.accepts.some((kind) => Boolean(entryFor(kind)?.stripFace)) ?? false);
+
+const derived =(entry: Equipment3DEntry, entryFor: EntryLookup): Record<DerivedModelAbility, boolean> => {
   const holdsSolid = Boolean(entry.solidRest) || Object.keys(entry.formSolidRest ?? {}).length > 0;
   const operations = new Set((entry.controls ?? []).map((control) => control.operation));
   const zones = Object.keys(entry.anchors ?? {}).map((zoneId) => getInteractionZone(zoneId));
@@ -84,7 +92,7 @@ const derived = (entry: Equipment3DEntry, entryFor: EntryLookup): Record<Derived
     "rest-on-support": Boolean(entry.requiresSupport),
     "hold-in-seat": zones.length > 0,
     "show-spots": Boolean(entry.stripFace),
-    "hang-strip": zones.some((zone) => zone?.accepts.some((kind) => Boolean(entryFor(kind)?.stripFace)) ?? false),
+    "hang-strip": stripSeatOf(entry, entryFor) !== undefined,
   };
 };
 

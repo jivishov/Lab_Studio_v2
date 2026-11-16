@@ -8,6 +8,7 @@ import {
   modelAbilities,
   needWords,
   stepNeeds,
+  stripSeatOf,
   unmetNeeds,
 } from "../equipment3d/modelAbilities";
 import registryJson from "../equipment3d/registry.json";
@@ -65,6 +66,8 @@ describe("what each 3D model can do", () => {
     expect(hasAbility("capillary-spotter", "dispense-drops")).toBe(true);
     expect(hasAbility("chromatography-paper", "show-spots")).toBe(true);
     expect(holders("hang-strip")).toEqual(["chromatography-chamber"]);
+    expect(stripSeatOf(equipment3dEntry("chromatography-chamber")!)).toBe("chromatography-chamber-paper-slot");
+    expect(stripSeatOf(equipment3dEntry("funnel-stand")!)).toBeUndefined();
     expect(hasAbility("test-tube", "rest-on-support")).toBe(true);
     expect(hasAbility("volumetric-flask", "measure-volume")).toBe(true);
     expect(hasAbility("volumetric-flask", "read-scale")).toBe(false);

@@ -249,7 +249,7 @@ describe("Paper Chromatography", () => {
     const technique = read("public/techniques-3d/paper-chromatography-practice.json") as TechniqueDefinition;
     const values = { solventVolumeMl: "4", baselineHeightMm: "15", spotterLoadVolumeMl: "0.03", spotVolumeMl: "0.005" };
     const depth = Number(withDerived3D(technique, values).solventDepthMm);
-    expect(depth).toBe(solventDepthAboveStripMm(4));
+    expect(depth).toBe(solventDepthAboveStripMm(4, "chromatography-chamber"));
     expect(depth).toBeGreaterThan(0);
     expect(depth).toBeLessThan(15);
     expect(() => withDerived3D(technique, { ...values, solventVolumeMl: "20" })).toThrow(/over its 15 mm baseline/);
