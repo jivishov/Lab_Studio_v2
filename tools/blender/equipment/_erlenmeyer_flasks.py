@@ -24,6 +24,14 @@ THUMB_ELEVATION_DEG = 15
 # outer and inner diameters, neck_h the straight neck's length, wall and floor thicknesses; print_size and
 # print_z, the capacity print's height and where it sits; scale, the first and last mL of the approximate scale.
 ERLENMEYERS = {
+    # 67 mm across the base, 114 mm tall: Corning's PYREX 125 mL narrow-mouth Erlenmeyer flask with heavy-duty rim,
+    # cat. no. 4980-125 (Corning online catalogue), which takes a No. 5 stopper. DURAN makes no 125 mL flask, and
+    # neither catalogue gives this neck: its 28 mm outside is DURAN's 150 mL narrow-neck flask's (cat. no. 21 990 27,
+    # SCHOTT DURAN laboratory glassware catalogue, p. 56), the nearest size listed there, and its 2 mm neck wall,
+    # the neck's length, the wall and the floor are the 250 mL flask's. The scale stops a step below the capacity,
+    # as on the beakers (S15, 2026-11-16).
+    125: dict(base_r=33.5, height=114.0, neck_od=28.0, neck_id=24.0, neck_h=25.0, wall=1.6, floor=2.2,
+              print_size=4.0, print_z=25.0, scale=(50, 100)),
     # 85 mm across the base, 145 mm tall, a 34 mm neck (Pack 2, 2026-10-05). The glass dimensions are shared with
     # the funnel stand that the flask stands under (_fits.ERLENMEYER_250).
     250: dict(**ERLENMEYER_250, print_size=4.5, print_z=30.0, scale=(50, 200)),

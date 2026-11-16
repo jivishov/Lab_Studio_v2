@@ -1071,6 +1071,74 @@
       }
     },
     {
+      "definitionId": "erlenmeyer-flask-125ml",
+      "model": "erlenmeyer-flask-125ml.glb",
+      "thumbnail": "thumbs/erlenmeyer-flask-125ml.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 33.5
+      },
+      "grip": {
+        "heightMm": 84.0
+      },
+      "pour": {
+        "lipMm": [
+          -15.0,
+          0.0,
+          114.0
+        ],
+        "tiltDeg": 115.0,
+        "style": "pour"
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            2.2
+          ],
+          [
+            26.9,
+            2.2
+          ],
+          [
+            31.9,
+            4.5
+          ],
+          [
+            12.0,
+            90.0
+          ],
+          [
+            12.0,
+            114.0
+          ]
+        ],
+        "capacityMl": 125,
+        "meniscus": "concave"
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -32.95,
+          -32.95,
+          0.04
+        ],
+        "max": [
+          32.95,
+          32.95,
+          113.91
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/erlenmeyer_flask_125ml.py",
+        "sourceHash": "dc339493405fb56adec2bb1f529346d73a3cc8bfa9a08e56532010e9fa0a73d8"
+      }
+    },
+    {
       "definitionId": "erlenmeyer-flask-250ml",
       "model": "erlenmeyer-flask-250ml.glb",
       "thumbnail": "thumbs/erlenmeyer-flask-250ml.png",

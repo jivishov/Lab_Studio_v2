@@ -40,7 +40,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
  */
 const EXTRA_DEFINITIONS_BY_PACK: Record<number, string[]> = {
   1: ["graduated-cylinder-10ml"],
-  2: ["beaker-100ml"],
+  2: ["beaker-100ml", "erlenmeyer-flask-125ml"],
 };
 
 /** Labs with a custom route in `src/App.tsx` (`customPlayerRoutes`); never flattened (plan E4). */

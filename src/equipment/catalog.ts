@@ -321,12 +321,21 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
       {
         id: "ring-stand-burette-receiver",
         label: "Receiving flask position beneath the burette",
-        accepts: ["erlenmeyer-flask-250ml"],
+        accepts: ["erlenmeyer-flask-125ml", "erlenmeyer-flask-250ml"],
         x: 212,
         y: 420,
       },
     ],
   ),
+  // Made for the 3D player only (S15, decided 2026-11-16): a 3D model, no 2D picture. As the 250 mL flask, but
+  // without its stopper and pH probe seats.
+  equipment("erlenmeyer-flask-125ml", "125 mL Erlenmeyer flask", "container", [
+    "draggable",
+    "fillable",
+    "pourable",
+    "measurable",
+    "recordable",
+  ], 125, 0, ["empty", "liquid", "solution", "mixture"], [], { threeDOnly: true }),
   equipment(
     "erlenmeyer-flask-250ml",
     "250 mL Erlenmeyer flask",
@@ -488,7 +497,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
       {
         id: "funnel-receiving-vessel-zone",
         label: "Receiving vessel under funnel",
-        accepts: ["beaker-250ml", "erlenmeyer-flask-250ml"],
+        accepts: ["beaker-250ml", "erlenmeyer-flask-125ml", "erlenmeyer-flask-250ml"],
         x: 127,
         y: 315,
       },

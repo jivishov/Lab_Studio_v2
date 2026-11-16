@@ -112,6 +112,8 @@ const PARTS: Record<string, ExpectedPart> = {
     // The 100 mL beaker is made for the 3D player only (S15, 2026-11-16).
     "beaker-250ml-1 as beaker-100ml",
     "beaker-250ml-1 as beaker-150ml",
+    // The 125 mL flask is made for the 3D player only too (S15, 2026-11-16).
+    "beaker-250ml-1 as erlenmeyer-flask-125ml",
     "beaker-250ml-1 as erlenmeyer-flask-250ml",
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 4 steps", []),
@@ -123,12 +125,15 @@ const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Filter a Precipitate", "filtration-practice", [
     "beaker-250ml-1 as beaker-100ml",
     "beaker-250ml-1 as beaker-150ml",
+    "beaker-250ml-1 as erlenmeyer-flask-125ml",
     "beaker-250ml-1 as erlenmeyer-flask-250ml",
+    "erlenmeyer-flask-250ml-1 as erlenmeyer-flask-125ml",
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 13 steps; 1 warning", ["warning vanishes part--wet-paper-node"]),
   // Alone, its stand-in step notes the filter paper's mass, which the filtration part records in an experiment.
   ...eachKind("FAIL", "Dry and Weigh a Precipitate", "drying-practice", [
     "erlenmeyer-flask-250ml-1 as beaker-250ml",
+    "erlenmeyer-flask-250ml-1 as erlenmeyer-flask-125ml",
     // The waste container the filtrate may go into instead of the sink (S12, 2026-11-15, DECISIONS_FOR_EMIL C4).
     "lab-sink-1 as waste-beaker",
     // Breaks up the solid by its blade's end, which its model marks (S14, Emil 2026-11-16: "Mark its blade end").

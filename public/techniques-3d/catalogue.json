@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-271a1ca2",
+  "version": "catalogue-fnv1a-fe0ef912",
   "parts": [
     {
       "schemaVersion": 1,
@@ -32,6 +32,7 @@
             "beaker-100ml",
             "beaker-150ml",
             "beaker-250ml",
+            "erlenmeyer-flask-125ml",
             "erlenmeyer-flask-250ml"
           ]
         },
@@ -506,6 +507,7 @@
             "beaker-100ml",
             "beaker-150ml",
             "beaker-250ml",
+            "erlenmeyer-flask-125ml",
             "erlenmeyer-flask-250ml"
           ]
         },
@@ -568,6 +570,7 @@
           ],
           "kind": "erlenmeyer-flask-250ml",
           "allowedKinds": [
+            "erlenmeyer-flask-125ml",
             "erlenmeyer-flask-250ml"
           ]
         },
@@ -730,6 +733,7 @@
           "kind": "erlenmeyer-flask-250ml",
           "allowedKinds": [
             "beaker-250ml",
+            "erlenmeyer-flask-125ml",
             "erlenmeyer-flask-250ml"
           ]
         },

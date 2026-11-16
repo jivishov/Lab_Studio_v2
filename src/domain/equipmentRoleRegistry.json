@@ -69,6 +69,7 @@
         "beaker-150ml",
         "beaker-250ml",
         "crucible-with-lid",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml",
         "test-tube",
         "watch-glass",
@@ -253,6 +254,7 @@
         "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml"
       ],
       "rationale": "PR-11 through PR-15 and INQ-06/INQ-07 form and age CaCO3 in the vessel that later feeds FD-06. It is distinct from reaction-vessel, whose gas-collection sealing constraint belongs to Investigation 10.",
@@ -270,6 +272,7 @@
         "beaker-150ml",
         "beaker-250ml",
         "crucible-with-lid",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml",
         "hand-warmer-calorimeter",
         "polystyrene-cup-8oz",
@@ -293,6 +296,7 @@
         "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml"
       ],
       "prohibitedEquipmentIds": [
@@ -410,6 +414,7 @@
         "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml",
         "side-arm-filter-flask"
       ],
@@ -443,6 +448,7 @@
         "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml"
       ],
       "rationale": "FD-06 requires a slow pour without overflow, so the source vessel is part of the validated behaviour."
@@ -456,6 +462,7 @@
         "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml",
         "funnel",
         "graduated-cylinder",
@@ -663,6 +670,7 @@
       },
       "allowedEquipmentIds": [
         "beaker-250ml",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml",
         "test-tube"
       ],
@@ -806,6 +814,7 @@
         "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml",
         "foam-cup-calorimeter",
         "hand-warmer-calorimeter",
@@ -956,6 +965,7 @@
       },
       "allowedEquipmentIds": [
         "beaker-250ml",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml",
         "graduated-cylinder",
         "graduated-cylinder-10ml",
@@ -976,6 +986,7 @@
       },
       "allowedEquipmentIds": [
         "beaker-250ml",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml",
         "side-arm-filter-flask",
         "test-tube"
@@ -1198,6 +1209,7 @@
       "allowedEquipmentIds": [
         "watch-glass",
         "filter-paper",
+        "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml",
         "beaker-250ml",
         "side-arm-filter-flask",
