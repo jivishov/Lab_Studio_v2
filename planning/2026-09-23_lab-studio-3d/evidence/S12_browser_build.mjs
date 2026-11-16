@@ -272,7 +272,7 @@ log("  verdict:", (await settledVerdict()).text);
   if (waste) {
     await choose(control, waste[0]);
     log(`  ${title.drying} · the filtrate goes to ${waste[1]}`);
-  } else missing(`send the filtrate to a waste beaker instead of the sink in “${title.drying}”: its job “the sink the filtrate goes down” takes the sink only${options.length ? ` (${JSON.stringify(options.map(([, text]) => text))})` : ""}`);
+  } else missing(`send the filtrate to a waste beaker instead of the sink in “${title.drying}”: its job takes the sink only${options.length ? ` (${JSON.stringify(options.map(([, text]) => text))})` : ""}`);
 }
 
 // ------------------------------------------------------------------ 6. the starting bench
@@ -330,6 +330,8 @@ const letBenchPlace = async (what) => {
   log(`  ${was}: ${flat(await inspector.locator(".s3d-kv").first().innerText()).slice(-80)}`);
 }
 await rename("precipitation", "beral-pipette-1", "Dropping pipette (barium chloride)");
+// The waste beaker the filtrate goes into carries the safety notes' label (gap 2, closed after C4).
+if (/waste/i.test(await openItem("drying", "lab-sink-1"))) await rename("drying", "lab-sink-1", "Barium waste");
 for (const job of ["drying-oven-1", "heat-safe-pad-1", "lab-sink-1"]) {
   const was = await openItem("drying", job);
   await letBenchPlace(was);

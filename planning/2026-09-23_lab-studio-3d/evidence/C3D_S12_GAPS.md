@@ -33,11 +33,11 @@ read "Calcium carbonate" on the filter paper and in the beaker.
   the shipped one does ("Barium sulfate" is "barium-sulfate"). The look stays the steps' own, since the runtime
   draws every precipitate the same way.
 
-### 2. The filtrate could only go down the sink. Open: waiting on Emil.
+### 2. The filtrate could only go down the sink. Closed in `4d7fce5`, after Emil's yes (decision C4).
 
-The drying part's step "Pour the filtrate down the sink" can only pour into a sink. The approved safety notes say
+The drying part's step "Pour the filtrate down the sink" could only pour into a sink. The approved safety notes say
 nothing that held barium chloride goes down the sink, and the design (approved 2026-11-15) asked for a waste beaker
-labelled "Barium waste". As built, the experiment's own step contradicts its own safety note.
+labelled "Barium waste". As first built, the experiment's own step contradicted its own safety note.
 
 What I found when I looked for the fix:
 
@@ -58,6 +58,28 @@ So the fix has two halves:
 - 3D-only code: the drying part offers the waste beaker for the filtrate's job. When it is chosen, the step pours
   into it under the new action, and the step's words follow. The sink stays the default, so every shipped
   technique and experiment stays byte-identical. Only the generated parts library changes.
+
+Emil said yes to the new action on 2026-11-15 ("Yes, add it"), and `4d7fce5` made both halves:
+
+- The shared action list has `atom.transfer.filtrate-to-waste-container`, "Collect the filtrate in the designated
+  waste container". Its roles are the receiving flask and the waste receiver. Nothing else in shared code changed;
+  the action list's documentation page was regenerated from it.
+- A part's sheet can now say a job may be done another way. The drying part's job "where the filtrate goes" takes
+  the sink, or a waste container in its place. Choosing the waste beaker turns the step into the new action: it
+  pours into the beaker, keeps the filtrate there, and its words name the beaker by the label the teacher gives it.
+  When the parts library is built, each such alternative is checked against the action it names: its roles, its
+  verb and kind of interaction, and every check that judges the step. A sheet that gets one of these wrong is
+  refused.
+- The sink stays the default. Every shipped technique and experiment file is byte-identical; only the generated
+  parts library changed, to list the alternative.
+
+The rebuilt sulfate experiment (`S12_browser_build_waste`) picks "Add a new waste beaker" for the filtrate and
+labels it "Barium waste". Its step reads "Pour the filtrate into the barium waste", and the bench has no sink. The
+build reported nothing it could not do, and the Studio said "Students can complete this: 59 steps", with the one
+known warning. The rerun playthrough finished all 59 steps on it.
+
+One effect to know about: the sink step wrote a notebook entry, and the pour into the waste beaker writes none,
+because the runtime's ordinary pour writes no entry. So a student's notebook no longer says where the filtrate went.
 
 ### 3. The calculation's tolerance spoke of hardness. Closed in `2976e6a`.
 
@@ -114,7 +136,9 @@ reading the result would have been checked against the wrong unit.
    that template. The shipped hard-water experiment does the same. Layer: shared runtime code. Not changed.
 5. **The sink step's notebook entry shows a long decimal.** The entry reads "Poured 72.0500000001 mL of filtrate +
    deionized water down the sink". The runtime rounds that volume to ten places, not to what a student could read.
-   Layer: shared runtime code. Not changed. If gap 2 is closed, the step no longer writes it.
+   Layer: shared runtime code. Not changed. Gone from this experiment since gap 2 closed: the filtrate now goes
+   into the waste beaker by the runtime's ordinary pour, which writes no notebook entry. The shipped hard-water
+   experiment still pours down the sink, so it still shows the long decimal.
 6. **The Studio's preview has no Notebook button, even in "Open full player".** The Studio's stylesheet hides the
    player's own top bar inside the preview (`studio3d-studio.css`, the preview block), and the preview's toolbar in
    its place has Restart, Guided, Assessment, the step arrows and "Open full player", but no Notebook and no
@@ -148,3 +172,14 @@ reading the result would have been checked against the wrong unit.
      same.
    - Found by the playthrough.
    - Layer: shared code, or a 3D-only formatter in the notebook in its place. Not changed.
+9. **The step card names the item a step expects by its kind, not by its label.** At step 39 on the waste-beaker
+   build, the step says "Pour the filtrate from the flask into the barium waste", but the step card's Target list
+   shows "Waste beaker", and its Source "250 mL Erlenmeyer flask". The Bench list calls the same two items "Barium
+   waste" and "Receiving flask".
+   - In guided mode, an empty Source or Target shows the kind of item the step expects, by its catalogue name
+     (`endpoint` in `stepRules.ts`). Once the student picks an item, the list shows the item's own label.
+   - It is not new with this experiment. Every guided step with a source or a target does it, in the shipped
+     experiments too. Here it shows more, because the teacher gave the waste beaker a name a student is meant to
+     look for.
+   - Found by the rerun playthrough, on the waste-beaker build.
+   - Layer: the 3D player. 3D-only code. Not changed.

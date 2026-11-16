@@ -17,12 +17,16 @@ import type { ExperimentDocument } from "../experiment/document";
  * - the check says students can complete it;
  * - the automatic player reaches the end, and the answer it gives is the design's 249.01 mg/L;
  * - an answer outside the 0.5 mg/L tolerance is marked wrong;
- * - another sample volume on the "Before you start" page changes the answer as the formula says.
+ * - another sample volume on the "Before you start" page changes the answer as the formula says;
+ * - the filtrate goes into the waste beaker labelled "Barium waste", never down the sink (decision C4).
  *
  * The numbers below are the design's, worked out by hand there: 0.0121 g of barium sulfate × 96.06 ÷ 233.39 ×
  * 1,000,000 ÷ the sample's volume in mL, to two decimal places.
+ *
+ * The build read here is the one made after Emil said yes to the waste-container action (2026-11-15). The earlier
+ * build, `S12_browser_build_after`, pours the filtrate down the sink and stays in the folder as the record of gap 2.
  */
-const SAVED = "S12_browser_build_after.experiment.json";
+const SAVED = "S12_browser_build_waste.experiment.json";
 /** The calculating part's result and its answer step, as the build names them. */
 const RESULT = "hard-water-calculation--hardness-mg-l";
 const ANSWER_STEP = "hard-water-calculation--calculate-hardness";
@@ -44,6 +48,22 @@ const build = async (document: ExperimentDocument, values?: Record<string, strin
 
 const resultOf = (state: RuntimeState) => state.calculations.find((entry) => entry.id === RESULT);
 const findings = (verdict: ExperimentVerdict) => verdict.findings.map((finding) => `${finding.severity} ${finding.kind} ${finding.nodeId}`);
+
+/**
+ * Every piece of text in the values given, apart from ids. Ids keep the parts library's names (friction 2); students
+ * never see an id, so they are left out: a field named as one, or a compiled id ("part--name", no spaces) wherever
+ * it is kept, as in the list of completed steps.
+ */
+const wordsIn = (...values: unknown[]): string[] => {
+  const words: string[] = [];
+  const walk = (value: unknown, key = ""): void => {
+    if (typeof value === "string") { if (!/(^id|Id|Ids)$/.test(key) && !/^[a-z0-9-]+--[a-z0-9-]+$/.test(value)) words.push(value); return; }
+    if (Array.isArray(value)) value.forEach((entry) => walk(entry, key));
+    else if (value && typeof value === "object") Object.entries(value).forEach(([name, entry]) => walk(entry, name));
+  };
+  values.forEach((value) => walk(value));
+  return words;
+};
 
 beforeAll(async () => {
   catalogue = await loadCatalogue(readPublic);
@@ -79,18 +99,28 @@ describe("Milestone B: the sulfate experiment the Studio saved", () => {
   });
 
   it("names nothing from hard water in what students read or the run records", () => {
-    // Gaps 1, 3, 4 and 5 in `C3D_S12_GAPS.md` were hard-water names left in the built experiment. Ids keep the parts
-    // library's names (friction 2); students never see an id, so ids are left out here: a field named as one, or a
-    // compiled id ("part--name", no spaces) wherever it is kept, as in the list of completed steps.
-    const words: string[] = [];
-    const walk = (value: unknown, key = ""): void => {
-      if (typeof value === "string") { if (!/(^id|Id|Ids)$/.test(key) && !/^[a-z0-9-]+--[a-z0-9-]+$/.test(value)) words.push(value); return; }
-      if (Array.isArray(value)) value.forEach((entry) => walk(entry, key));
-      else if (value && typeof value === "object") Object.entries(value).forEach(([name, entry]) => walk(entry, name));
-    };
-    walk(sulfate.lab);
-    walk(autoPlay(sulfate.lab).state);
+    // Gaps 1, 3, 4 and 5 in `C3D_S12_GAPS.md` were hard-water names left in the built experiment.
+    const words = wordsIn(sulfate.lab, autoPlay(sulfate.lab).state);
     expect(words.filter((word) => /calcium|carbonate|hardness|CaCO3|hard water/i.test(word))).toEqual([]);
+  });
+
+  it("collects the filtrate in the barium waste, not down the sink", () => {
+    // Gap 2, closed after decision C4: the drying part's filtrate job is done by a waste beaker carrying the safety
+    // notes' label, under the shared action for a filtrate that must not go down the sink. No sink is on the bench.
+    const drying = saved.parts.find((part) => part.instanceId === "drying")!;
+    expect(saved.bench.find((item) => item.id === drying.items["lab-sink-1"])).toMatchObject({ definitionId: "waste-beaker", label: "Barium waste" });
+    expect(saved.bench.filter((item) => item.definitionId === "lab-sink")).toEqual([]);
+    const pours = sulfate.lab.actions.filter((action) => action.atomId === "atom.transfer.filtrate-to-waste-container");
+    expect(pours.map((action) => action.label)).toEqual(["Pour the filtrate into the barium waste"]);
+    expect(sulfate.lab.actions.filter((action) => action.atomId === "atom.transfer.filtrate-to-drain")).toEqual([]);
+    // Only the safety notes and the learning goals speak of the sink, and both say that nothing goes down it. The
+    // step keeps its parts-library id, "filtrate-to-sink" (friction 2), and its check is labelled with that id
+    // ("Action filtrate-to-sink was completed."), as every such check is; the label is kept only in the run's record
+    // of passed checks, which the player never shows. So step ids are taken out first, as `specialise.test.ts` does.
+    const { safetyNotes: _safety, learningGoals: _goals, ...steps } = sulfate.lab;
+    const ids = sulfate.lab.actions.map((action) => action.id.split("--").pop()!).sort((a, b) => b.length - a.length);
+    const withoutIds = (word: string) => ids.reduce((text, id) => text.split(id).join(""), word);
+    expect(wordsIn(steps, autoPlay(sulfate.lab).state).map(withoutIds).filter((word) => /\bsink\b/i.test(word))).toEqual([]);
   });
 
   it("plays to the end, and the answer is the design's 249.01 mg/L", () => {

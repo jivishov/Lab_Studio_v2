@@ -1,0 +1,16 @@
+{
+  "tag": "waste",
+  "elapsedMs": 177380,
+  "actions": 231,
+  "verdict": {
+    "cls": "s3d-verdict is-ok",
+    "text": "Students can complete this: 59 steps"
+  },
+  "checks": "Selected Setup Checks 0 problems 1 warning Plays through: 59 steps After every change the Studio builds the experiment and plays it with the automatic player. WARNINGS At step \"Wet the paper\" of \"Filter the precipitate\", 5 mL of liquid vanished (it left Wash bottle; nothing received it). Go to Filter the precipitate → Save and open Save to file Open… The experiment is also kept in this browser, apart from the technique draft. Add a rule to the “Before you start” page",
+  "gaps": [],
+  "notes": [
+    "the Library lists the precipitation part as “Hard-Water Calcium Carbonate Precipitation”, after the experiment it was made for",
+    "the Library lists the calculation part as “Calculate Hardness”, after the experiment it was made for"
+  ],
+  "errors": []
+}
