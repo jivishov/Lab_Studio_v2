@@ -286,3 +286,215 @@ document.
 
 No new glassware is planned, and no change to a shipped file. The experiment's document stays under
 `planning/2026-09-23_lab-studio-3d/evidence/` until Emil says whether it ships.
+
+## The build, in the Studio alone
+
+A script drove the Studio's own controls in a browser, as S11's build did (`S12_browser_build.mjs`). It started
+from an empty experiment, took the six parts from the parts library, and filled in the rest through the inspector:
+
+- the materials' names;
+- the values and their defaults;
+- the formula and the result it reads;
+- the safety notes.
+
+It then saved the experiment with the Studio's "Save to file". Nothing in the saved experiment was written by hand
+or by the script directly.
+
+It ran twice, both times at 1536 by 864:
+
+- **Before any fix:** 223 actions in 110 seconds. The Studio said "Students can complete this: 59 steps", with no
+  problems and one warning: the wet-paper rinse, decision C2, left for later. The script could not do two things.
+  It could not name the precipitate "Barium sulfate", and it could not send the filtrate to a waste beaker.
+- **After the fixes:** 225 actions in 117 seconds, with the same verdict and the same warning. The precipitate is
+  named now. The filtrate still goes down the sink (gap 2, open).
+
+The two saved experiments, their summaries and three screenshots of each pass are in this folder, commit `1e49f15`.
+The script itself ran into gaps 1 and 2. I found the other three by reading what the saved experiment shows a
+student or a teacher. `C3D_S12_GAPS.md` has each gap.
+
+## The proof
+
+`src/studio3d/__tests__/milestoneB.test.ts` (commit `8f14669`) loads the experiment the Studio saved and holds it to
+the design. Its seven tests pass:
+
+- The experiment is the approved design: its title, its six parts and its seven values' defaults.
+- The check says students can complete it.
+  - The brief asked for no findings. There is one warning, the wet-paper rinse. The shipped hard-water experiment
+    has the same warning, because it belongs to the filtering part, not to this experiment. It is decision C2,
+    which Emil left for later.
+- Nothing a student reads, and nothing the run records, names calcium, carbonate or hardness.
+- The automatic player reaches the end. Its answer is the design's 249.01 mg/L, marked right.
+- 248.05, from rounding the molar-mass ratio to 0.41, is marked wrong, and the step stays open. 249.26 and 249.02
+  are marked right.
+- A 25 mL sample gives 199.21 mg/L and a 10 mL sample gives 498.02 mg/L. Both are marked right.
+
+## The playthrough
+
+The brief asks for one playthrough as a student, start to finish, at 1536 by 864. The experiment has not shipped,
+so the only place to play it is the Studio's preview. The playthrough opened the saved experiment there, pressed
+"Open full player", and played in guided mode, with the bench drawn by the graphics card.
+
+A script did the playing (`S12_student_playthrough.mjs`), not a person. It used only what a student can use:
+
+- the step card's controls: the source and target choices, Confirm, the step's own button and the value box;
+- the Bench list: Place for a shelf item, Examine to read the balance, and Move… with the arrow keys and Enter to
+  lift an item off.
+
+It never dragged in 3D and never reached into the page's code. Every value it typed came from what the screen
+showed, and it worked the answer out from those readings, as a student would on paper.
+
+**It finished all 59 steps in 207 seconds, with no console errors.** The results sheet reads "Determine Sulfate in
+Water · complete" and "59 of 59 steps".
+
+What it typed, and where it read each value:
+
+- **20 mL for the sample,** from the cylinder's contents in the Bench list.
+- **The three balance readings,** each from the balance's display through Examine: 0.5530 g for the filter paper,
+  30.0000 g for the watch glass, and 30.5651 g for the glass, paper and dry solid.
+- **120 °C for the oven,** because the step says between 110 and 120 °C.
+- **249.01 mg/L for the answer.** 30.5651 − 30.0000 − 0.5530 leaves 0.0121 g of barium sulfate, and
+  0.0121 × 96.06 ÷ 233.39 × 1,000,000 ÷ 20 is 249.01. The step took the answer and closed, so it was marked right.
+  A wrong answer leaves the step open, as the proof's fifth test shows.
+
+**Nothing was recorded as an attempt.** There were six corrections, all the same one, at step 31 while the mixture
+was poured through the filter: "The funnel is still full". The player does not count that one as an attempt. The
+script waited each time and then poured the next portion. The notebook records seven portions, none above the
+paper's rim.
+
+A student has to make four moves that the step card does not make for them:
+
+- **Lifting an item off the balance, twice:** the filter paper after weighing it (step 27), and the watch glass
+  (step 38). The script used Move…, the arrow keys and Enter.
+- **Fetching a tool that guided mode does not point to, twice:** the crucible tongs (step 45) and the metal scoop
+  (step 47). The script took each one because the step names it. This is friction 7.
+
+The preview has no Notebook button (friction 6), so the script opened the notebook with the N key. The notebook
+lists the four readings as 20.0 mL, 0.553 g, 30.000 g and 30.565 g. It gives the mass by difference as "0.0121"
+with no unit, and the answer as "249.01 mg/L". Those are frictions 4 and 8.
+
+What the playthrough found that the build and the proof did not:
+
+- friction 6, the missing Notebook in the preview;
+- friction 7, the tongs and the scoop;
+- friction 8, a balance reading shown to three decimals;
+- gap 2 in play. Step 39 says "Pour the filtrate from the flask down the sink", and the notebook records "Poured
+  72.0500000001 mL of filtrate + deionized water down the sink".
+
+Earlier runs stopped partway. Each stop was a move the script did not yet know: lifting an item off the balance,
+waiting for the funnel to drain, or fetching the tongs. Fetching the tongs is how friction 7 was found. Those runs
+are not kept.
+
+The eight screenshots are in `renders/`:
+
+- `S12_play_01_start.jpg`: the bench at the first step;
+- `S12_play_12_white_precipitate.jpg`: the first portion of barium chloride in, and the white solid forming in the
+  sample beaker;
+- `S12_play_31_filtering.jpg`: the mixture going through the filter;
+- `S12_play_39_filtrate.jpg`: the sink step, with the receiving flask holding 72.1 mL of filtrate;
+- `S12_play_43_oven.jpg`: the oven at 120 °C with its door open and the watch glass on its shelf;
+- `S12_play_59_answer.jpg`: 249.01 typed into the answer;
+- `S12_play_99_done.jpg`: the results sheet;
+- `S12_play_99_notebook.jpg`: the notebook, opened with N, beside the results sheet.
+
+`S12_student_playthrough_after.summary.json` has every step, what the script did at it, each correction, and the
+results and notebook as read from the screen.
+
+What this playthrough does not show:
+
+- **A script is not a student.** It knew which control to press because it reads the step card. It does not show
+  whether a student would find the Bench list, think of Move… to clear the balance, or know the N key.
+- **Only guided mode was played.** Assessment mode was not.
+- **It played the build that pours down the sink,** because gap 2 is open. If Emil says yes to the waste beaker,
+  the playthrough has to be run again on the rebuilt experiment.
+
+## Checks
+
+These ran after the last code change (`11795b6`), as the brief names them:
+
+- the type-check: clean;
+- `milestoneB.test.ts` alone: 7 of 7;
+- `goldenLabs.test.ts`: 4 of 4. `npm run practice3d:check` exits 0. No shipped experiment changed;
+- `npm run c3d:check`: exits 0, with the same warnings as before S12;
+- the 3D tests, once: 53 files and 574 tests, all passing.
+
+The content check was not run, because no shared data file changed: the four fixes are code that only the 3D Studio
+uses. Following the repository's rule, nothing else ran: no full suite, no browser matrix and no performance run.
+
+## The count
+
+**Five gaps.** A gap is something outside the Studio that had to change, or still has to, for the experiment to
+be right. By layer:
+
+- the editor: three (gaps 1, 3 and 4);
+- the check and the editor together: one (gap 5);
+- the shared action list and the drying part's sheet together: one (gap 2).
+
+**Four are closed**, each in its own commit, each with code that only the 3D Studio uses: `78d40fe`, `2976e6a`,
+`1988acb` and `11795b6`. No content changed, no shared code changed, and no shipped file changed.
+
+**One is open**, gap 2. It needs one new entry in the shared action list (decision B3, item 4, which is asked each
+time). Until it is closed, the experiment's own step pours barium waste down the sink, against its own safety note.
+So the experiment cannot ship as it is.
+
+The target was zero. The honest count is four code changes made and one waiting.
+
+None of the five would have stopped a student from finishing. Each was a wrong word or a wrong destination: the
+student would have read "Calcium carbonate", "Hard water sample" or "mg/L as CaCO3", or poured barium down the sink.
+The check cannot see any of these. It answers whether students can finish, not whether what they read is true.
+
+**Eight frictions**, none changed. Each is something the Studio or the player could do, at a cost a teacher or a
+student would notice. They are listed in `C3D_S12_GAPS.md`:
+
+1. the parts library's hard-water titles;
+2. ids that keep the library's names;
+3. the sample named three times;
+4. a mass by difference with no unit in the notebook;
+5. a poured volume written to ten decimal places;
+6. no Notebook in the Studio's preview;
+7. guided mode not pointing to the tongs or the scoop;
+8. the notebook showing a balance reading to three decimals.
+
+The last three were found by the playthrough. The seventh and eighth are the player's and are not new with this
+experiment: the shipped hard-water experiment has the same steps and the same notebook.
+
+### What I predicted, and what happened
+
+The design predicted four gaps:
+
+1. **The sink-only filtrate step.** This is gap 2, and it went deeper than predicted. I expected a change to the
+   drying part's sheet. The step's action allows a sink only, so it needs a new shared action as well.
+2. **Hardness words in the calculating part.** These are gaps 3 and 5. The fix was in the editor and the check,
+   which read the part's words as they are, not in the part's sheet.
+3. **The sample named three times.** This is friction 3, a cost, not a gap, as predicted.
+4. **Bench room.** No gap. All 22 items fitted. Nothing was refused for want of space, and no correction mentioned
+   space. The screenshots show the items in a row along the bench with room between them. Nothing checks crowding
+   yet, so this was a playthrough finding, not a checked one.
+
+Two gaps were not predicted:
+
+- gap 1: the Studio showed the precipitate's name but offered no way to change it;
+- gap 4: renaming a material did not rename the vessels labelled with its old name.
+
+### What a second new experiment would still hit
+
+- **Two of the parts library's eight parts cannot be changed in the Studio.** "Heat and Reweigh a Carbonate
+  Mixture" and "Paper Chromatography" offer no jobs and no words to change. The Studio can use them only as they
+  ship.
+- **Some kinds of procedure have no part at all.** The library has none for dissolving a solid, evaporating to
+  dryness, titrating, or reading a temperature over time. An experiment that needs one stops at once. That is new
+  parts work, which no change to the Studio closes.
+- **A job that takes only one kind of item.** The sink was one: the filtrate could go only to a sink. Gap 2's fix
+  covers that one job. I did not look through the other parts' jobs for more like it.
+- **Every precipitate looks the same.** The runtime gives every precipitate the same cloudy look, whatever the
+  substance. A coloured precipitate would look wrong. Changing that is shared code.
+- **The solid's mass is a value the teacher sets** ("the model's value"). It does not follow the sample volume or
+  the reagent amounts until S17. A different volume changes the answer only through the formula.
+- **The hard-water names stay where students never look:** the library's titles and the parts' ids (frictions 1
+  and 2).
+- **The notebook's formatting.** The notebook gives a mass by difference no unit, writes a poured volume to ten
+  decimal places, and shows a four-place balance reading to three places (frictions 4, 5 and 8). All three are
+  shared code.
+- **Guided mode leaves out tools.** Any experiment with a step handled with tongs, or a bench operation done with a
+  tool, has the guidance gap of friction 7.
+- **The preview has no Notebook (friction 6).** A teacher cannot see what students will have recorded without
+  knowing a keyboard shortcut, or shipping the experiment.
