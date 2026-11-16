@@ -1,14 +1,17 @@
-import { useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useContext, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { equipmentById } from "../../equipment/catalog";
 import { formatEvidenceValue } from "../../player/evidenceFormatting";
+import { downloadJson } from "../../studio/importExport";
 import { benchPositionWords } from "../adapters/benchCoordinates";
 import { displaySourceLabel } from "../adapters/instrumentDisplay";
 import type { SceneItem, SceneTrayItem } from "../adapters/runtimeToScene";
 import { equipment3dAssetUrl, equipment3dEntry } from "../equipment3d/readiness";
+import { collectResults, NAME_LENGTH_LIMIT, resultsFileName, resultsFileText } from "../experiment/results";
 import { Icon } from "../ui/Icon";
 import { ProvenanceChip } from "../ui/ProvenanceChip";
 import { CORNERS, clampBox, resizeBox, type Corner, type PanelBox, type PanelId, type PanelLayout, type Viewport } from "./panelLayout";
 import { measurementProvenance, notebookProvenance } from "./provenance";
+import { SharedResultsContext } from "./sharedResults";
 import { currentStepEquipmentIds, currentStepInstanceIds } from "./stepRules";
 import type { Player3DController } from "./usePlayer3D";
 
@@ -442,6 +445,9 @@ export const NotebookSheet = ({ player, width, onResize, onClose }: {
  * Results (§5.14): steps, evidence (measurements, calculations, data series and notebook entries,
  * as the 2D results and notebook hold them) and, in assessment mode, attempts per step from
  * attemptHistory. "Play again" asks first (the caller confirms before `reset`).
+ *
+ * In a shared experiment (stage S13) the student can also download the results as a file, beside Print, with the
+ * name they type. The name is kept only in that file; nothing is sent anywhere or stored in the browser.
  */
 export const ResultsSheet = ({ player, onPlayAgain, backHref }: { player: Player3DController; onPlayAgain: () => void; backHref: string }) => {
   const { state, process } = player.runtime;
@@ -454,6 +460,16 @@ export const ResultsSheet = ({ player, onPlayAgain, backHref }: { player: Player
   const steps = process.nodes.filter((n) => n.type !== "teacherNote");
   const completed = steps.filter((n) => state.completedNodes.includes(n.id)).length;
   const firstTry = steps.filter((n) => state.completedNodes.includes(n.id) && !failures.has(n.id)).length;
+  const shared = useContext(SharedResultsContext);
+  const [studentName, setStudentName] = useState("");
+  const [savedAs, setSavedAs] = useState<string>();
+  const downloadResults = () => {
+    if (!shared) return;
+    const results = collectResults({ source: shared, nodes: process.nodes, state, mode: player.runtime.mode, studentName, savedAt: new Date() });
+    const name = resultsFileName(results);
+    downloadJson(name, resultsFileText(results));
+    setSavedAs(name);
+  };
   return (
     <div className="s3d-results" role="dialog" aria-modal="true" aria-label="Results">
       <div className="s3d-results__card">
@@ -506,9 +522,20 @@ export const ResultsSheet = ({ player, onPlayAgain, backHref }: { player: Player
             <span className="s3d-nb-row__meta"><ProvenanceChip kind={provenanceForEntry(player, e)} /></span>
           </div>
         ))}
+        {shared ? (
+          <div className="s3d-results__hand-in">
+            <label htmlFor="s3d-results-name">Your name (optional)</label>
+            <input id="s3d-results-name" className="s3d-results__name" value={studentName} maxLength={NAME_LENGTH_LIMIT} autoComplete="off"
+              onChange={(event) => setStudentName(event.target.value)} />
+            <span className="s3d-small" role="status">
+              {savedAs ? `Saved ${savedAs}. Hand this file to your teacher.` : "Download your results as a file and hand it to your teacher. Nothing is sent anywhere."}
+            </span>
+          </div>
+        ) : null}
         <div className="s3d-results__actions">
-          <a className="s3d-button s3d-button--quiet" href={backHref}>Back to techniques</a>
+          <a className="s3d-button s3d-button--quiet" href={backHref}>{shared ? "Back to the start" : "Back to techniques"}</a>
           <button type="button" className="s3d-button" onClick={() => window.print()}>Print</button>
+          {shared ? <button type="button" className="s3d-button" onClick={downloadResults}><Icon name="download" size={14} />Download results</button> : null}
           <button type="button" className="s3d-button" onClick={onPlayAgain}>Play again</button>
         </div>
       </div>

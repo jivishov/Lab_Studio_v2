@@ -14,6 +14,7 @@ import { studio3DFallbackHash, studio3DRouteHash } from "../routes3d";
 import { Icon } from "../ui/Icon";
 import { PartJourney } from "./PartJourney";
 import { Player3D } from "./Player3D";
+import { SharedResultsContext } from "./sharedResults";
 
 /**
  * A shared experiment, opened by a student (stage S13): from a link (`#/3d/open/<encoded>`) or from a file chosen
@@ -28,7 +29,7 @@ import { Player3D } from "./Player3D";
 type Opening =
   | { stage: "opening" }
   | { stage: "refused"; message: string; details: string[] }
-  | { stage: "ready"; shared: SharedExperiment; opened: Extract<OpenedShared, { ok: true }> };
+  | { stage: "ready"; shared: SharedExperiment; opened: Extract<OpenedShared, { ok: true }>; catalogueVersion: string };
 
 type ShareSource = { encoded: string } | { shared: SharedExperiment };
 
@@ -47,7 +48,9 @@ const openFrom = async (source: ShareSource): Promise<Opening> => {
     return { stage: "refused", message: NO_LIBRARY, details: [messageOf(error)] };
   }
   const opened = await openShared(read.shared, catalogue);
-  return opened.ok ? { stage: "ready", shared: read.shared, opened } : { stage: "refused", message: opened.message, details: opened.details };
+  return opened.ok
+    ? { stage: "ready", shared: read.shared, opened, catalogueVersion: catalogue.version }
+    : { stage: "refused", message: opened.message, details: opened.details };
 };
 
 const GateBar = () => (
@@ -104,8 +107,14 @@ const SharedExperimentPage = ({ source, backHref }: { source: ShareSource; backH
   const { shared, opened } = opening;
   const { document } = shared;
   if (playing) {
-    return <Player3D definition={opened.built.lab} authoredDefinition={opened.built.authored} title={document.title} sourceTag="SHARED"
-      backHref={backHref} parts={opened.built.parts} />;
+    // The results file names the experiment by the share's fingerprint, and the parts library this app built it with.
+    const source = { experimentId: document.id, title: document.title, catalogueVersion: opening.catalogueVersion, fingerprint: shared.fingerprint };
+    return (
+      <SharedResultsContext.Provider value={source}>
+        <Player3D definition={opened.built.lab} authoredDefinition={opened.built.authored} title={document.title} sourceTag="SHARED"
+          backHref={backHref} parts={opened.built.parts} />
+      </SharedResultsContext.Provider>
+    );
   }
   const nodes = opened.built.lab.process.nodes;
   const readiness = equipment3dReadiness((opened.built.lab.initialState?.equipment ?? []).map((e) => e.definitionId));
