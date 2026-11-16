@@ -1,0 +1,688 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "untitled-experiment",
+  "title": "Determine Sulfate in Water",
+  "description": "Measure a water sample, precipitate its sulfate as barium sulfate, filter, dry and weigh the solid, and calculate the sulfate in mg/L.",
+  "audience": "Introductory chemistry students",
+  "learningGoals": [
+    "Measure a liquid sample with a graduated cylinder",
+    "Transfer it completely into a beaker",
+    "Precipitate the sulfate completely as barium sulfate",
+    "Collect the precipitate by gravity filtration",
+    "Dry the precipitate and find its mass by difference",
+    "Calculate the sulfate in mg/L from the barium sulfate's mass",
+    "Collect barium waste instead of pouring it down the sink"
+  ],
+  "safetyNotes": [
+    "Wear eye protection.",
+    "Barium chloride is toxic if swallowed and harmful if its dust is breathed in. Your teacher makes up the dilute solution; you never handle the solid. Do not eat or drink in the lab, and wash your hands when you finish.",
+    "Never pour anything that held barium chloride down the sink. The filtrate, any leftover barium chloride solution and the filter paper with its solid go into the container labelled \"Barium waste\". Your teacher disposes of it as hazardous waste.",
+    "Wipe up spills at once with damp paper towels and tell your teacher. The towels go into the barium waste, not the bin.",
+    "The oven and the hot watch glass burn: handle the glass with crucible tongs, and let it cool on the heat-safe pad."
+  ],
+  "bench": [
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "sample-bottle-1",
+      "definitionId": "sample-bottle",
+      "label": "Water sample",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Water sample",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 120
+      }
+    },
+    {
+      "id": "sample-portion-1",
+      "definitionId": "beaker-150ml",
+      "label": "Sample for the dropper",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Water sample",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 10
+      }
+    },
+    {
+      "id": "beral-pipette-1",
+      "definitionId": "beral-pipette",
+      "label": "Dropping pipette (sample)",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "beaker-250ml-1",
+      "definitionId": "beaker-250ml",
+      "label": "Sample beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Wash bottle",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    },
+    {
+      "id": "reagent-beaker-1",
+      "definitionId": "beaker-150ml",
+      "label": "Barium chloride solution",
+      "location": "workbench",
+      "contents": {
+        "kind": "solution",
+        "label": "Barium chloride solution",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": {
+          "setup": "reagent-beaker-1-volume"
+        }
+      }
+    },
+    {
+      "id": "stirring-rod-1",
+      "definitionId": "stirring-rod",
+      "label": "Stirring rod",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "beral-pipette-2",
+      "definitionId": "beral-pipette",
+      "label": "Dropping pipette (barium chloride)",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "ring-stand-1",
+      "definitionId": "ring-stand",
+      "label": "Ring stand",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "funnel-1",
+      "definitionId": "funnel",
+      "label": "Glass funnel",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "funnel-stand-1",
+      "definitionId": "funnel-stand",
+      "label": "Funnel in the ring stand",
+      "location": "storage",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "filter-paper-1",
+      "definitionId": "filter-paper",
+      "label": "Filter paper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "erlenmeyer-flask-250ml-1",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Receiving flask",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "drying-oven-1",
+      "definitionId": "drying-oven",
+      "label": "Drying oven",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "heat-safe-pad-1",
+      "definitionId": "heat-safe-pad",
+      "label": "Heat-safe pad",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "lab-sink-1",
+      "definitionId": "lab-sink",
+      "label": "Sink",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "watch-glass-1",
+      "definitionId": "watch-glass",
+      "label": "Labelled watch glass",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "crucible-tongs-1",
+      "definitionId": "crucible-tongs",
+      "label": "Crucible tongs",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "scoopula-1",
+      "definitionId": "scoopula",
+      "label": "Metal scoop",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "measuring-volume",
+      "part": "measuring-volume-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "sample-bottle-1": "sample-bottle-1",
+        "sample-portion-1": "sample-portion-1",
+        "beral-pipette-1": "beral-pipette-1"
+      },
+      "values": {
+        "targetVolumeMl": {
+          "setup": "targetVolumeMl"
+        },
+        "pourVolumeMl": {
+          "setup": "targetVolumeMl",
+          "offset": -1
+        }
+      },
+      "title": "Measure the sample",
+      "words": {
+        "sampleName": "water sample"
+      },
+      "materials": {
+        "sampleLiquid": {
+          "label": "Water sample",
+          "kind": "liquid",
+          "visualState": "clear-liquid",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "transfer",
+      "part": "transfer-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "beaker-250ml-1": "beaker-250ml-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "transferObservation": {
+          "setup": "transferObservation"
+        }
+      },
+      "title": "Transfer the sample",
+      "materials": {
+        "sampleLiquid": {
+          "label": "Water sample",
+          "kind": "liquid",
+          "visualState": "clear-liquid",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "hard-water-precipitation",
+      "part": "hard-water-precipitation-3d",
+      "items": {
+        "beaker-250ml-1": "beaker-250ml-1",
+        "reagent-beaker-1": "reagent-beaker-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "beral-pipette-1": "beral-pipette-2",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "reagentVolumeMl": {
+          "setup": "reagentVolumeMl"
+        },
+        "precipitateMassG": {
+          "setup": "precipitateMassG"
+        },
+        "precipitateObservation": {
+          "setup": "precipitateObservation"
+        },
+        "completenessObservation": {
+          "setup": "completenessObservation"
+        }
+      },
+      "title": "Precipitate the sulfate",
+      "words": {
+        "title": "Sulfate Precipitation as Barium Sulfate",
+        "sample": "water sample",
+        "reagent": "barium chloride solution",
+        "reagentName": "barium chloride",
+        "analyte": "sulfate"
+      },
+      "materials": {
+        "sampleLiquid": {
+          "label": "Water sample",
+          "kind": "liquid",
+          "visualState": "clear-liquid",
+          "solutes": []
+        },
+        "reagentSolution": {
+          "label": "Barium chloride solution",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        },
+        "product": {
+          "substance": "Barium sulfate",
+          "soluteId": "barium-sulfate"
+        }
+      }
+    },
+    {
+      "instanceId": "filtration",
+      "part": "filtration-3d",
+      "items": {
+        "beaker-250ml-1": "beaker-250ml-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "ring-stand-1": "ring-stand-1",
+        "funnel-1": "funnel-1",
+        "funnel-stand-1": "funnel-stand-1",
+        "filter-paper-1": "filter-paper-1",
+        "erlenmeyer-flask-250ml-1": "erlenmeyer-flask-250ml-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        }
+      },
+      "title": "Filter the precipitate"
+    },
+    {
+      "instanceId": "drying",
+      "part": "drying-3d",
+      "items": {
+        "drying-oven-1": "drying-oven-1",
+        "funnel-stand-1": "funnel-stand-1",
+        "filter-paper-1": "filter-paper-1",
+        "erlenmeyer-flask-250ml-1": "erlenmeyer-flask-250ml-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "lab-sink-1": "lab-sink-1",
+        "watch-glass-1": "watch-glass-1",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "scoopula-1": "scoopula-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        },
+        "watchGlassMassG": {
+          "setup": "watchGlassMassG"
+        },
+        "firstDryingMinutes": {
+          "setup": "firstDryingMinutes"
+        },
+        "filterPaperMassMeasurementId": {
+          "from": {
+            "part": "filtration",
+            "output": "filter-paper-mass"
+          }
+        }
+      },
+      "title": "Dry and weigh the solid"
+    },
+    {
+      "instanceId": "hard-water-calculation",
+      "part": "hard-water-calculation-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "watch-glass-1": "watch-glass-1",
+        "filter-paper-1": "filter-paper-1"
+      },
+      "values": {
+        "sampleVolumeMeasurementId": {
+          "from": {
+            "part": "measuring-volume",
+            "output": "sample-volume"
+          }
+        },
+        "precipitateMassCalculationId": {
+          "from": {
+            "part": "drying",
+            "output": "precipitate-mass"
+          }
+        },
+        "calculationTolerance": 0.5
+      },
+      "title": "Calculate the sulfate",
+      "words": {
+        "step": "Calculate the sulfate",
+        "question": "Calculate the sulfate in the water in mg/L: the barium sulfate's mass in grams × 96.06 ÷ 233.39 × 1,000,000 ÷ the sample's volume in millilitres. (96.06 g/mol is sulfate's molar mass and 233.39 g/mol is barium sulfate's.) Enter it.",
+        "done": "The sulfate concentration is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "input": "mass"
+                        },
+                        {
+                          "constant": "sulfateMolarMass"
+                        }
+                      ]
+                    },
+                    {
+                      "constant": "bariumSulfateMolarMass"
+                    }
+                  ]
+                },
+                {
+                  "number": 1000000
+                }
+              ]
+            },
+            {
+              "input": "volume"
+            }
+          ]
+        },
+        "inputs": {
+          "volume": {
+            "need": "sampleVolumeMeasurementId",
+            "label": "the sample's volume, as measured"
+          },
+          "mass": {
+            "need": "precipitateMassCalculationId",
+            "label": "the dry solid's mass, by difference"
+          }
+        },
+        "constants": {
+          "sulfateMolarMass": {
+            "value": 96.06,
+            "label": "Molar mass of sulfate, SO4 2− (g/mol)",
+            "source": "CIAAW abridged standard atomic weights (Atomic Weights 2021): S 32.06, O 15.999; 32.06 + 4 × 15.999 = 96.056, rounded to 96.06"
+          },
+          "bariumSulfateMolarMass": {
+            "value": 233.39,
+            "label": "Molar mass of barium sulfate, BaSO4 (g/mol)",
+            "source": "CIAAW abridged standard atomic weights (Atomic Weights 2021): Ba 137.33; 137.33 + 96.056 = 233.386, rounded to 233.39"
+          }
+        },
+        "decimalPlaces": 2,
+        "unit": "mg/L"
+      }
+    }
+  ],
+  "setup": [
+    {
+      "id": "targetVolumeMl",
+      "label": "Sample volume",
+      "kind": "number",
+      "defaultValue": 20,
+      "unit": "mL",
+      "min": 5,
+      "max": 25,
+      "help": "The line the student fills the 25 mL cylinder to: poured to 1 mL below it, then drop by drop."
+    },
+    {
+      "id": "transferObservation",
+      "label": "Observation after the transfer",
+      "kind": "text",
+      "defaultValue": "The sample is clear and colourless, and none was spilled."
+    },
+    {
+      "id": "reagent-beaker-1-volume",
+      "label": "Barium chloride working portion",
+      "kind": "number",
+      "defaultValue": 50,
+      "unit": "mL",
+      "min": 5,
+      "max": 150,
+      "help": "Poured from the stock into the 150 mL beaker before class."
+    },
+    {
+      "id": "reagentVolumeMl",
+      "label": "Barium chloride solution added",
+      "kind": "number",
+      "defaultValue": 20,
+      "unit": "mL",
+      "min": 3,
+      "max": 140,
+      "help": "Added in three equal portions while stirring."
+    },
+    {
+      "id": "precipitateMassG",
+      "label": "Barium sulfate mass (the model's value)",
+      "kind": "number",
+      "defaultValue": 0.0121,
+      "unit": "g",
+      "min": 0.0001,
+      "max": 5,
+      "help": "The barium sulfate the sample gives. It is never shown to the student as a measurement."
+    },
+    {
+      "id": "precipitateObservation",
+      "label": "Observation after the first portion",
+      "kind": "text",
+      "defaultValue": "A white precipitate forms where the barium chloride meets the sample."
+    },
+    {
+      "id": "completenessObservation",
+      "label": "Observation at the drop test",
+      "kind": "text",
+      "defaultValue": "No new cloudiness where the drop meets the clear liquid."
+    },
+    {
+      "id": "paperMassG",
+      "label": "Dry filter paper's mass",
+      "kind": "number",
+      "defaultValue": 0.553,
+      "unit": "g",
+      "min": 0.1,
+      "max": 2,
+      "help": "What the balance shows for the dry 9 cm paper."
+    },
+    {
+      "id": "watchGlassMassG",
+      "label": "Empty watch glass's mass",
+      "kind": "number",
+      "defaultValue": 30,
+      "unit": "g",
+      "min": 1,
+      "max": 100,
+      "help": "What the balance shows for the clean, dry, labelled watch glass."
+    },
+    {
+      "id": "firstDryingMinutes",
+      "label": "First drying stage",
+      "kind": "number",
+      "defaultValue": 12,
+      "unit": "min",
+      "min": 10,
+      "max": 15,
+      "help": "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes."
+    }
+  ],
+  "rules": [
+    {
+      "fields": [
+        "targetVolumeMl",
+        "reagentVolumeMl"
+      ],
+      "plus": 32.25,
+      "atMost": 250,
+      "message": "The sample, the reagent and the rinses must fit in the 250 mL receiving flask: lower the sample or the reagent."
+    },
+    {
+      "fields": [
+        "reagentVolumeMl"
+      ],
+      "plus": 1,
+      "atMost": "reagent-beaker-1-volume",
+      "message": "The working portion must hold the reagent added and 1 mL more for the dropping pipette."
+    }
+  ]
+}
