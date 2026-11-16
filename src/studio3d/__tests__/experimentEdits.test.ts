@@ -835,14 +835,21 @@ describe("Experiment mode's equipment choices and result connections", () => {
     expect(looks).toEqual(expect.arrayContaining(["clear-solution", "clear-liquid"]));
     expect(looks).not.toContain("cooled-dry-precipitate");
 
-    // The composed precipitation part's carbonate beaker starts empty, so it keeps its contents until it is filled.
+    // The composed precipitation part's carbonate beaker starts empty, so it keeps its contents until it is filled; the
+    // beaker is named after the reagent, so it takes the new name (S12 gap 4).
     const named = setContentsMaterial(document, "hard-water-precipitation", reagent, { label: "Sodium carbonate, 0.10 mol/L" });
     expect(named.parts[2].materials).toEqual({ reagentSolution: { ...reagent.defaultValue, label: "Sodium carbonate, 0.10 mol/L" } });
-    expect(named.bench).toEqual(document.bench);
+    const beaker = (current: ExperimentDocument) => current.bench.find((item) => item.id === "reagent-beaker-1")!;
+    expect(beaker(document).label).toBe(reagent.defaultValue.label);
+    expect(beaker(named)).toEqual({ ...beaker(document), label: "Sodium carbonate, 0.10 mol/L" });
+    expect(named.bench.filter((item) => item.id !== "reagent-beaker-1")).toEqual(document.bench.filter((item) => item.id !== "reagent-beaker-1"));
+    // A vessel the teacher named otherwise keeps its name.
+    const ownName = { ...document, bench: document.bench.map((item) => (item.id === "reagent-beaker-1" ? { ...item, label: "Reagent A" } : item)) };
+    expect(beaker(setContentsMaterial(ownName, "hard-water-precipitation", reagent, { label: "Sodium carbonate, 0.10 mol/L" })).label).toBe("Reagent A");
 
     const filled = withReagent(document);
     const relabelled = setContentsMaterial(filled, "hard-water-precipitation", reagent, { label: "Sodium carbonate, 0.10 mol/L" });
-    expect(relabelled.bench.find((item) => item.id === "reagent-beaker-1")!.contents).toMatchObject({ label: "Sodium carbonate, 0.10 mol/L", kind: "solution", volumeMl: 50 });
+    expect(beaker(relabelled)).toMatchObject({ label: "Sodium carbonate, 0.10 mol/L", contents: { label: "Sodium carbonate, 0.10 mol/L", kind: "solution", volumeMl: 50 } });
     expect((await check(relabelled)).diagnostics).toEqual([]);
     // The default again takes the choice away.
     const back = setContentsMaterial(relabelled, "hard-water-precipitation", reagent, reagent.defaultValue);

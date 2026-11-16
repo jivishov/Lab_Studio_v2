@@ -637,7 +637,8 @@ const sameMaterial = (a: ContentsMaterial, b: ContentsMaterial) =>
 /**
  * What a part's vessel starts holding (a contents material input): its name, kind and look. The part's text then
  * names it, and every bench item the part starts it in that holds something is written with it (not an empty one,
- * and not one it receives from a part before). Only a kind the input accepts and a look
+ * and not one it receives from a part before); one of those named after the material takes the new name, empty or
+ * not. Only a kind the input accepts and a look
  * the liquid colour resolver draws can be chosen; a new look is content, not a choice here. The default again takes
  * the choice away.
  */
@@ -650,17 +651,25 @@ export const setContentsMaterial = (document: ExperimentDocument, instanceId: st
   if (merged.visualState && !liquidStyleKeys().includes(merged.visualState)) {
     refuse(`The Studio cannot draw a liquid that looks "${merged.visualState}"; choose one of the looks it offers.`);
   }
-  const { [input.id]: _old, ...others } = (part.materials ?? {}) as Record<string, unknown>;
+  const { [input.id]: old, ...others } = (part.materials ?? {}) as Record<string, unknown>;
+  const before = { ...input.defaultValue, ...(old as Partial<ContentsMaterial> | undefined) };
   const materials = sameMaterial(merged, input.defaultValue) ? others : { ...others, [input.id]: merged };
   // A vessel the part receives from a part before it holds what that part left, so only the part's own are written.
   const earlier = new Set(document.parts.slice(0, document.parts.indexOf(part)).flatMap((entry) => Object.values(entry.items)));
+  const own = new Set(input.items.map((itemId) => part.items[itemId]).filter((id) => id && !earlier.has(id)));
   // An empty vessel (one filled on the bench later) keeps its contents: a name with no liquid would be a false label.
-  const holders = new Set(input.items.map((itemId) => part.items[itemId]).filter((id) => id && !earlier.has(id)
-    && document.bench.find((item) => item.id === id)?.contents.kind !== "empty"));
-  const bench = document.bench.map((item) => (holders.has(item.id)
-    ? { ...item, contents: { ...item.contents, label: merged.label, ...(merged.kind ? { kind: merged.kind } : {}), ...(merged.visualState ? { visualState: merged.visualState } : {}),
-      ...(merged.solutes ? { solutes: structuredClone(merged.solutes) } : {}) } }
-    : item));
+  const holders = new Set([...own].filter((id) => document.bench.find((item) => item.id === id)?.contents.kind !== "empty"));
+  const bench = document.bench.map((item) => {
+    if (!own.has(item.id)) return item;
+    // A vessel named after the material it is for, as the part names it, takes the new name too, empty or not: the
+    // sulfate experiment's reagent beaker kept "Sodium carbonate solution" (stage S12, gap 4 in `evidence/C3D_S12_GAPS.md`).
+    const label = item.label === before.label ? merged.label : item.label;
+    const contents = holders.has(item.id)
+      ? { ...item.contents, label: merged.label, ...(merged.kind ? { kind: merged.kind } : {}), ...(merged.visualState ? { visualState: merged.visualState } : {}),
+        ...(merged.solutes ? { solutes: structuredClone(merged.solutes) } : {}) }
+      : item.contents;
+    return label === item.label && contents === item.contents ? item : { ...item, label, contents };
+  });
   return withPart({ ...document, bench }, instanceId, (entry) => {
     const { materials: _materials, ...rest } = entry;
     return Object.keys(materials).length ? { ...rest, materials } : rest;
