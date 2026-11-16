@@ -22,6 +22,11 @@
       ],
       "radiusMm": 4.0
     },
+    "tipMm": [
+      84.0,
+      0.0,
+      0.8
+    ],
     "displays": [],
     "states": {}
   },
@@ -48,7 +53,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/spatula.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "3fa083d96a3c89ef7cec6b8afcb1b16c8f57c37ca4a8d1871deb127571fa38ed",
+    "sourceHash": "942cf96c7e6b9b2d8835f59733710e2b40db1b0c1f231c7d94165e86a2ef1d55",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

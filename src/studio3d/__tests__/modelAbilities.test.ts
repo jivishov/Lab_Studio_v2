@@ -64,6 +64,8 @@ describe("what each 3D model can do", () => {
     expect(hasAbility("bunsen-burner", "heat-on")).toBe(true);
     expect(hasAbility("beral-pipette", "dispense-drops")).toBe(true);
     expect(hasAbility("capillary-spotter", "dispense-drops")).toBe(true);
+    // The spatula's blade end is marked, so it can break up a solid in the scoop's place (S14, decided 2026-11-16).
+    expect(holders("work-by-tip").sort()).toEqual(["crucible-tongs", "pencil", "scoopula", "spatula"]);
     expect(hasAbility("chromatography-paper", "show-spots")).toBe(true);
     expect(holders("hang-strip")).toEqual(["chromatography-chamber"]);
     expect(stripSeatOf(equipment3dEntry("chromatography-chamber")!)).toBe("chromatography-chamber-paper-slot");

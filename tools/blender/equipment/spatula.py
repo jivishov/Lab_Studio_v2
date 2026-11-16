@@ -2,7 +2,10 @@
 
 Weighing's transfer uses it as its tool (decided 2026-09-25): dipped into the reagent bottle, it
 carries a scoop of powder in the spoon (`solidRest`) to the watch glass. The powder is drawn by
-the viewer, never built into the model."""
+the viewer, never built into the model.
+
+Its working end (`tipMm`) is the flat blade's, 6 mm in from its end as the scoopula's is: the end aimed
+at the watch glass when it breaks up a dried solid in the scoop's place (S14, decided 2026-11-16)."""
 import math
 
 from labeq.geometry import box_mesh, lathe, make_obj, new_root, rounded, transform_mesh, Matrix
@@ -32,6 +35,8 @@ def build(coll, M):
         'anchors': {},
         # The spoon's bowl, where a scoop of solid rests while the spatula is carried.
         'solidRest': {'centreMm': [-(L / 2 - 9), 0.0, 1.2], 'radiusMm': 4.0},
+        # The flat blade's end, on its top face: where it works a solid (S14, decided 2026-11-16).
+        'tipMm': [L / 2 - 6.0, 0.0, 0.8],
         'displays': [],
         'states': {},
     }

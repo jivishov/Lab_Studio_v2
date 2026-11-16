@@ -34,7 +34,10 @@ catalogue asks the same question when it decides which kinds a teacher may choos
 - `76c0498` `bench/input/useBenchCarry.ts`: the marking tool's hint uses its own label.
 - `c77f190` The "cannot-show" finding in `check/checkExperiment.ts`, and `canShow` in place of `offers()` in
   `experiment/specialise.ts`.
-- The evidence commit: this note.
+- `d5728c4` The evidence commit: this note.
+- The spatula's blade end, after Emil's answer (below): `tools/blender/equipment/spatula.py` marks it, the
+  registry is rebuilt, and `acceptance.test.ts` no longer expects the spatula finding. This note is updated in
+  the same commit.
 
 ## How it works, in plain words
 
@@ -66,8 +69,9 @@ shows spots and a chamber that hangs it. Any one ability in a group will do wher
 
 **The check.** For each step, `checkExperiment` asks each named item's model for what the step needs. A kind with
 no model at all stays the "no-model" finding's, and an item that never appeared is not judged. A finding reads, for
-example: `At step "Break up the solid" of "Dry and Weigh a Precipitate", Metal scoop (spatula, the step's tool) must
-work with its tip, but its 3D model cannot, so the player cannot show the step.`
+example, as it read before the spatula's blade end was marked: `At step "Break up the solid" of "Dry and Weigh a
+Precipitate", Metal scoop (spatula, the step's tool) must work with its tip, but its 3D model cannot, so the
+player cannot show the step.`
 
 **The catalogue.** S04's `offers()` asked whether a kind had a pour lip, a fill and a scale, and whether its
 attachment points matched. The first three questions are now `canShow` with the abilities `pour-from`,
@@ -119,6 +123,14 @@ before and after: only the seven `meta.json` files changed, and no `.glb` or thu
 passed for each of the seven models in each pack that has it: the stirring rod, ring stand, Bunsen burner, 250 mL
 beaker and crucible in pack 2, the watch glass in packs 1, 2 and 3, and the weigh boat in pack 1.
 
+After Emil's answer, an eighth module changed the same way: `spatula.py` gained its working end, `tipMm`
+`[L / 2 - 6.0, 0.0, 0.8]`, which is 84 mm along the handle, at the flat blade's end on its top face, 6 mm in from
+the end as the scoopula's is. Its blade is 36 by 9 by 0.8 mm; the spoon that carries a scoop of powder is at the
+other end and is not affected (`solidRest` is unchanged, and the code that aims a tool by `tipMm` is used only
+for tongs and for breaking up a solid). Rebuilt the same way, hashed before and after: only `spatula.meta.json`
+and `registry.json` changed. `validate_equipment3d.py --pack 1 --only spatula` passed; the spatula is in no other
+pack.
+
 ## Abilities of all 47 models
 
 As `__tests__/modelAbilities.test.ts` prints them (and the scratch script that prints the same list):
@@ -159,7 +171,7 @@ sample-bottle              carry, pour-from, hold-liquid, receive, hold-solid
 sample-bottle-1l           carry, pour-from, hold-liquid, receive, hold-solid
 scoopula                   carry, work-by-tip
 small-vial                 carry, pour-from, hold-liquid, receive, hold-solid
-spatula                    carry, receive, hold-solid
+spatula                    carry, receive, hold-solid, work-by-tip
 spectrophotometer          carry, show-display, hold-in-seat
 spine-rods                 (none)
 stirring-rod               carry, stir-with
@@ -181,27 +193,27 @@ whose model has the fill profile and the paper seat, so no shipped step asks the
 ## What the checks found
 
 Over all shipped 3D content, the step-needs scan asks 407 needs and finds none unmet. `npm run c3d:check` prints
-exactly what it printed before S14. `npm run c3d:check -- --parts` prints one new finding, and still exits 1 for the
+exactly what it printed before S14. `npm run c3d:check -- --parts` found one new thing, and still exits 1 for the
 known two-oven bug (C1):
 
 - **A spatula in the scoop's place.** The drying part lets the teacher swap the metal scoop for the spatula (S05).
-  The spatula's model does not mark its working end, so the player would aim it, and dip it into the solid, by its
-  middle. The check now says so at "Break up the solid". `acceptance.test.ts` lists it. Whether to mark the
-  spatula's working end in its Blender module, or have the catalogue stop offering it for that job, is a question
-  for Emil (below).
+  The spatula's model did not mark its working end, so the player would have aimed it, and dipped it into the
+  solid, by its middle. The check said so at "Break up the solid". Emil chose to mark its blade end (below), and
+  with that done, `npm run c3d:check -- --parts` prints exactly what it printed before S14.
 
 The first run also flagged the distilled-water bottle in the wash bottle's place, in every rinse step. That was the
 needs table being too strict: the player drives a rinse step the same way whatever the bottle, and the bench
 squirts a squeeze jet or tilts any other lip to pour (`planPour`). So a rinse needs a lip to pour from, which is
 what the catalogue already asked. The table was corrected and the finding went away.
 
-## Question for Emil
+## Emil's answer on the spatula
 
-**The spatula in the scoop's place.** Three ways to settle it. (1) Mark the spatula's working end (its blade end)
-in `tools/blender/equipment/spatula.py`, rebuilt meta-only as in this stage; no `.glb` changes. (2) Let the
-catalogue ask each step's needs too, so it stops offering a spatula for breaking up a solid; this changes which
-kinds a teacher is offered. (3) Leave both, and accept that a spatula breaks up the solid by its middle. My
-recommendation is (1): it is a fact about the real spatula, and it keeps the teacher's choice. Not changed here.
+Asked at the end of the session: "For the spatula in the scoop's place, which fix should a later stage make?"
+The choices were to mark its blade end in `tools/blender/equipment/spatula.py`, rebuilt without touching the
+model file, or to have the catalogue stop offering the spatula for that job. My recommendation was the first:
+it is a fact about the real spatula, and it keeps the teacher's choice. Emil answered on 2026-11-16: "Mark its
+blade end". It was done in S14 the same day ("The model data" above), and recorded in DECISIONS.md and as C9
+in the plan's DECISIONS_FOR_EMIL.md.
 
 ## Later work that needs Emil's yes: equipment named in the shared runtime
 
@@ -222,12 +234,15 @@ Run, under the repository's policy and the checks Emil allowed on 2026-11-09 (B1
 - `npm run typecheck`: clean.
 - `npm run practice3d:check`: exit 0.
 - `npm run c3d:check`: unchanged from before S14 (all four experiments ok, warnings only).
-- `npm run c3d:check -- --parts`: exit 1 as before (C1), plus the spatula finding above.
+- `npm run c3d:check -- --parts`: exit 1 as before (C1). With the spatula's blade end marked, its output is
+  identical to the output saved before S14.
 - `npm run content:check`: exit 1 with 22 violations, its accepted baseline.
 - The 3D tests once (`npx vitest run --config vite.config.ts --maxWorkers=3 src/studio3d`): 56 files, 628 tests,
   all passed. (In an earlier, narrower run of 20 files side by side, `share.test.ts`'s rebuild test once ran
   5,032 ms against its 5-second limit and failed; it passed alone in 2.4 s and in this run.)
 - Each step-3 file's own tests with `goldenLabs.test.ts`, one file at a time, with `--pool=forks`: all passed.
+- After the spatula change: `npm run typecheck` clean, and `acceptance.test.ts`, `modelAbilities.test.ts`,
+  `goldenLabs.test.ts` and `equipment3dRegistry.test.ts` with `--pool=forks`: 4 files, 30 tests, all passed.
 - `git diff --stat e226ad5 -- src/player src/studio src/styles/app.css public/techniques public/labs`: empty. No
   `.glb`, thumbnail or image in the diff, and nothing outside `src/studio3d`, `tools/blender`,
   `public/assets/equipment-3d` and `planning/`.

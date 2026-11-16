@@ -108,14 +108,9 @@ const PARTS: Record<string, ExpectedPart> = {
     "erlenmeyer-flask-250ml-1 as beaker-250ml",
     // The waste container the filtrate may go into instead of the sink (S12, 2026-11-15, DECISIONS_FOR_EMIL C4).
     "lab-sink-1 as waste-beaker",
+    // Breaks up the solid by its blade's end, which its model marks (S14, Emil 2026-11-16: "Mark its blade end").
+    "scoopula-1 as spatula",
   ], "completes in 26 steps; 1 error", [DRYING_OVENS], false),
-  // The spatula's model says nowhere where its working end is, so the player would aim and dip it by its middle to
-  // break up the solid (S14, "cannot-show"). The catalogue still offers it for the scoop's job: a question for Emil.
-  "drying-practice, scoopula-1 as spatula": {
-    line: "FAIL Dry and Weigh a Precipitate (drying-practice, scoopula-1 as spatula): completes in 26 steps; 2 errors",
-    findings: ["error cannot-show part--break-up-node", DRYING_OVENS],
-    twoCopies: false,
-  },
   // Not generic yet (S05 converts only the hard-water chain): each preset experiments compose, from its own file.
   // Both complete alone and as two copies, each copy with its own readings, since the 3D build gives each copy its
   // own `measurementPrefix` (B3 item 5, decided 2026-11-10). Before that, each stopped at "Calculate each band's Rf"
