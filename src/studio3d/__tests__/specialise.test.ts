@@ -32,7 +32,7 @@ const PARTS: Record<string, Part> = {
 /** What each job may be, worked out from what the steps ask of the item and what each 3D model offers. */
 const ALLOWED: Record<string, Record<string, string[]>> = {
   transfer: {
-    "graduated-cylinder-1": ["graduated-cylinder", "graduated-cylinder-25ml"],
+    "graduated-cylinder-1": ["graduated-cylinder", "graduated-cylinder-10ml", "graduated-cylinder-25ml"],
     "beaker-250ml-1": ["beaker-100ml", "beaker-150ml", "beaker-250ml", "erlenmeyer-flask-250ml"],
     "wash-bottle-1": ["distilled-water-bottle", "wash-bottle"],
   },

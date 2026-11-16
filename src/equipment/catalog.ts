@@ -210,6 +210,14 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     "pourable",
     "measurable",
   ], 100, 1, ["empty", "liquid", "solution"]),
+  // Made for the 3D player only (S15, decided 2026-11-16): a 3D model, no 2D picture. As the 25 mL cylinder, but
+  // 0.2 mL divisions and no filling funnel seat.
+  equipment("graduated-cylinder-10ml", "10 mL graduated cylinder", "measurement", [
+    "draggable",
+    "fillable",
+    "pourable",
+    "measurable",
+  ], 10, 0.2, ["empty", "liquid", "solution"], [], { threeDOnly: true }),
   equipment("graduated-cylinder-25ml", "25 mL graduated cylinder", "measurement", [
     "draggable",
     "fillable",

@@ -827,8 +827,9 @@ describe("Experiment mode's equipment choices and result connections", () => {
     expect(bigger.parts[2].items["reagent-beaker-1"]).toBe("beaker-250ml-2");
     expect(bigger.bench.map((item) => item.id)).not.toContain("reagent-beaker-1");
     // The figure the evidence note gives Emil: how many of the library's jobs offer a real choice of kind. S12 added
-    // one (2026-11-15): where Dry and Weigh's filtrate goes, the sink or a waste container.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 12, all: 34 });
+    // one (2026-11-15): where Dry and Weigh's filtrate goes, the sink or a waste container. S15 added one
+    // (2026-11-16): Measure Liquid Volume's cylinder, 25 mL or the new 10 mL.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 13, all: 34 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

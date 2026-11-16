@@ -39,6 +39,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
  * them (S15, decided 2026-11-16): a new glassware size joins its siblings' pack.
  */
 const EXTRA_DEFINITIONS_BY_PACK: Record<number, string[]> = {
+  1: ["graduated-cylinder-10ml"],
   2: ["beaker-100ml"],
 };
 

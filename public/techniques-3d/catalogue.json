@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-5507be02",
+  "version": "catalogue-fnv1a-271a1ca2",
   "parts": [
     {
       "schemaVersion": 1,
@@ -20,6 +20,7 @@
           "kind": "graduated-cylinder",
           "allowedKinds": [
             "graduated-cylinder",
+            "graduated-cylinder-10ml",
             "graduated-cylinder-25ml"
           ]
         },
@@ -1187,6 +1188,7 @@
           ],
           "kind": "graduated-cylinder-25ml",
           "allowedKinds": [
+            "graduated-cylinder-10ml",
             "graduated-cylinder-25ml"
           ]
         },

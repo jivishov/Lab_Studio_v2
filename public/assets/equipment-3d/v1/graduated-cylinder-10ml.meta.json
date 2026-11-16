@@ -1,0 +1,87 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "graduated-cylinder-10ml",
+  "model": "graduated-cylinder-10ml.glb",
+  "thumbnail": "thumbs/graduated-cylinder-10ml.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "circle",
+      "radius": 26.0
+    },
+    "grip": {
+      "heightMm": 85.0
+    },
+    "pour": {
+      "lipMm": [
+        -10.5,
+        0.0,
+        137.8
+      ],
+      "tiltDeg": 105.0,
+      "style": "pour"
+    },
+    "fill": {
+      "innerProfileMm": [
+        [
+          0.0,
+          8.0
+        ],
+        [
+          4.5,
+          8.0
+        ],
+        [
+          5.7,
+          9.2
+        ],
+        [
+          5.7,
+          137.0
+        ]
+      ],
+      "capacityMl": 10,
+      "meniscus": "concave"
+    },
+    "graduations": {
+      "unit": "mL",
+      "minor": 0.2,
+      "major": 1,
+      "maxMl": 10
+    },
+    "anchors": {},
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -22.52,
+        -25.5,
+        0.0
+      ],
+      "max": [
+        22.52,
+        25.5,
+        138.0
+      ]
+    },
+    "triangles": 5740,
+    "materials": [
+      "Blue print ink",
+      "Borosilicate glass",
+      "Borosilicate glass thick"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/graduated_cylinder_10ml.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "17e7684bd6aa1ea8cc90809468e8468939f1d7a354ea4a8713300203f8e035cb",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

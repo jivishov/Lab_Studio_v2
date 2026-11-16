@@ -66,18 +66,36 @@ interface ExpectedPart {
   twoCopies: boolean;
 }
 
+/** A kind that plays a part differently from the part's own kind: its choice, verdict and findings (S15). */
+interface OtherKind {
+  choice: string;
+  status: "ok" | "FAIL";
+  result: string;
+  findings: string[];
+}
+
 /**
  * A generic part as it is (`techniqueId`) and with each listed other kind ("beaker-250ml-1 as beaker-150ml"), one
- * job at a time, from the part's own defaults (S05). Every choice of a part gives the same result today.
+ * job at a time, from the part's own defaults (S05). A choice listed as a plain string gives the part's own result;
+ * one listed with its own result plays differently from the defaults.
  */
 const eachKind = (
-  status: "ok" | "FAIL", title: string, techniqueId: string, kinds: string[], result: string, findings: string[], twoCopies = true,
+  status: "ok" | "FAIL", title: string, techniqueId: string, kinds: Array<string | OtherKind>, result: string, findings: string[], twoCopies = true,
 ): Record<string, ExpectedPart> =>
-  Object.fromEntries(["", ...kinds.map((kind) => `, ${kind}`)].map((choice) => [`${techniqueId}${choice}`, {
-    line: `${status === "ok" ? "ok  " : "FAIL"} ${title} (${techniqueId}${choice}): ${result}`,
-    findings,
-    twoCopies,
-  }]));
+  Object.fromEntries([undefined, ...kinds].map((kind) => {
+    const other = typeof kind === "object" ? kind : undefined;
+    const choice = kind === undefined ? "" : `, ${other ? other.choice : kind}`;
+    return [`${techniqueId}${choice}`, {
+      line: `${(other?.status ?? status) === "ok" ? "ok  " : "FAIL"} ${title} (${techniqueId}${choice}): ${other?.result ?? result}`,
+      findings: other?.findings ?? findings,
+      twoCopies,
+    }];
+  }));
+
+// The 10 mL graduated cylinder, made for the 3D player only (S15, 2026-11-16), cannot hold these parts' own 20 mL.
+// With 8 mL each part completes with it, as two copies too. In the Studio, Measure Liquid Volume warns that the
+// amount does not fit its cylinder; Transfer Liquid's cylinder has no such warning yet (it lists only its beaker).
+const TEN_ML_CYLINDER = "graduated-cylinder-1 as graduated-cylinder-10ml";
 
 // Two copies of the drying part, each with its own oven: copy 2's "Put the watch glass in the oven" is refused,
 // "The oven door is closed", with its own oven's door open. The runtime's door check for a step that puts something
@@ -89,6 +107,7 @@ const DRYING_OVENS = "error stops copy-2--glass-into-oven-node";
 
 const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Transfer Liquid", "transfer-practice", [
+    { choice: TEN_ML_CYLINDER, status: "FAIL", result: "completes in 4 steps; 1 error", findings: ["error overfull -"] },
     "graduated-cylinder-1 as graduated-cylinder-25ml",
     // The 100 mL beaker is made for the 3D player only (S15, 2026-11-16).
     "beaker-250ml-1 as beaker-100ml",
@@ -133,6 +152,8 @@ const PARTS: Record<string, ExpectedPart> = {
   // record in an experiment. Its three items each allow one kind.
   ...eachKind("ok", "Calculate Hardness", "hard-water-calculation-practice", [], "completes in 6 steps", []),
   ...eachKind("ok", "Measure Liquid Volume", "measuring-volume-3d", [
+    { choice: TEN_ML_CYLINDER, status: "FAIL", result: "stops after 1 steps; 2 errors",
+      findings: ["error stops part--pour-below-line-node", "error overfull -"] },
     "sample-bottle-1 as reagent-bottle",
     "sample-bottle-1 as sample-bottle-1l",
     "sample-bottle-1 as wash-bottle",

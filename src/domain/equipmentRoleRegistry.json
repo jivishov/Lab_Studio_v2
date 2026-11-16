@@ -103,6 +103,7 @@
         "beaker-150ml",
         "burette-50ml",
         "graduated-cylinder",
+        "graduated-cylinder-10ml",
         "graduated-cylinder-25ml",
         "graduated-pipette-10ml",
         "luer-lock-syringe"
@@ -128,6 +129,7 @@
       ],
       "prohibitedEquipmentIds": [
         "graduated-cylinder",
+        "graduated-cylinder-10ml",
         "graduated-cylinder-25ml",
         "burette-50ml"
       ],
@@ -146,6 +148,7 @@
         "beaker-150ml",
         "burette-50ml",
         "graduated-cylinder",
+        "graduated-cylinder-10ml",
         "graduated-cylinder-25ml",
         "graduated-pipette-10ml",
         "volumetric-flask"
@@ -171,6 +174,7 @@
       "prohibitedEquipmentIds": [
         "burette-50ml",
         "graduated-cylinder",
+        "graduated-cylinder-10ml",
         "graduated-cylinder-25ml",
         "volumetric-flask"
       ],
@@ -232,6 +236,7 @@
         "beaker-250ml",
         "burette-50ml",
         "graduated-cylinder",
+        "graduated-cylinder-10ml",
         "graduated-cylinder-25ml",
         "reagent-bottle"
       ],
@@ -327,6 +332,7 @@
       },
       "allowedEquipmentIds": [
         "graduated-cylinder",
+        "graduated-cylinder-10ml",
         "graduated-cylinder-25ml",
         "graduated-pipette-10ml",
         "reagent-bottle"
@@ -453,6 +459,7 @@
         "erlenmeyer-flask-250ml",
         "funnel",
         "graduated-cylinder",
+        "graduated-cylinder-10ml",
         "graduated-cylinder-25ml",
         "test-tube",
         "weigh-boat"
@@ -951,6 +958,7 @@
         "beaker-250ml",
         "erlenmeyer-flask-250ml",
         "graduated-cylinder",
+        "graduated-cylinder-10ml",
         "graduated-cylinder-25ml",
         "reagent-bottle"
       ],
@@ -1211,6 +1219,7 @@
         "beaker-150ml",
         "beaker-250ml",
         "graduated-cylinder",
+        "graduated-cylinder-10ml",
         "graduated-cylinder-25ml",
         "graduated-pipette-10ml",
         "sample-bottle",
@@ -1291,6 +1300,7 @@
       "kind": "vessel",
       "constraints": {},
       "allowedEquipmentIds": [
+        "graduated-cylinder-10ml",
         "graduated-cylinder-25ml",
         "volumetric-flask"
       ],

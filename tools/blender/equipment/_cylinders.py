@@ -32,6 +32,17 @@ THUMB_ELEVATION_DEG = 8
 # medium and short lines; text_size and text_x the numbers' height and offset; unit_above where "mL" sits above
 # the top line. grip: the height the hand holds it at.
 CYLINDERS = {
+    # 10 mL, 0.2 mL divisions: a 14 mm tube with its rim 137 mm up, as DURAN's 10 mL measuring cylinder, tall form,
+    # hexagonal base, class B (cat. no. 21 396 08; SCHOTT DURAN laboratory glassware catalogue, p. 110). The
+    # catalogue gives neither wall nor foot: the wall is the 25 mL cylinder's 1.3 mm, and the foot, rim, floor
+    # and spout are the 25 mL cylinder's. Its print is narrower than the 25 mL cylinder's, so the numbers stay on the
+    # front of the thinner tube, and every 1 mL line is long and numbered, since 0.5 mL is not on a 0.2 mL scale
+    # (S15, 2026-11-16).
+    10: dict(R=7.0, bore=7.0 - 1.3, top=137.0, lip=0.5, floor=3.0,
+             floor_chamfer=1.2, fillets=(1.6, 0.6, 0.8), segs=112, foot_r=26.0, foot_h=5.0, foot_bevel=1.0,
+             spout=(9.0, 3.5, 0.9), pour_up=0.8, minor=0.2, mid=1, major=1,
+             ticks=((2.6, 0.2, 4), (1.9, 0.16, 3), (1.2, 0.13, 2)), text_size=2.2, text_x=3.3, unit_above=6.5,
+             grip=85.0),
     # 25 mL, 0.5 mL divisions: a 21 mm tube with an 18.4 mm bore and its rim 150 mm up. These three are shared
     # with the funnel that seats in its mouth (_fits.CYLINDER_25); the rest are the dimensions this model has
     # carried since it was first built (2026-09-26).
