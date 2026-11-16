@@ -1,6 +1,7 @@
 import type { ActionDefinition, ActionInteractionSpec, EquipmentInstance, RuntimeActionRequest } from "../../domain/types";
 import { benchOperationSpec, type BenchOperationId } from "../../domain/benchOperations";
 import { equipmentById } from "../../equipment/catalog";
+import { hasAbility } from "../equipment3d/modelAbilities";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import { getBenchSize } from "../../equipment/visualCatalog";
 import type { BenchOverlapResult } from "../../player/benchOverlap";
@@ -189,7 +190,8 @@ export const resolveTrayDrop = (
 ): { kind: "intent"; intent: RuntimeInteractionIntent } | { kind: "freeMove"; request: RuntimeActionRequest } => {
   const item = instanceId ? { sourceInstanceId: instanceId } : {};
   const expectedSource = expected?.sourceDefinitionId ?? expectedActionEquipmentDefinitionId;
-  const station = (zone: string) => (zone === "shelf" ? "shelf" : zone === "heating" || zone === "oven" || zone === "drying-oven" ? "oven" : "workbench");
+  // 2D's station rule (StudentPlayer), asking the model rather than naming it: a station that is an oven's own id is the oven.
+  const station = (zone: string) => (zone === "shelf" ? "shelf" : zone === "heating" || zone === "oven" || hasAbility(zone, "heat-in") ? "oven" : "workbench");
   const matches = !currentNodeCompleted && expected?.type === "dragToZone" && expectedSource === definitionId
     && station(expected.stationId ?? "workbench") === "workbench"
     && (!instanceId || !expectedInstanceId || instanceId === expectedInstanceId);
