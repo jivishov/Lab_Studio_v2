@@ -1,3 +1,4 @@
+import { abilitiesOf } from "../equipment3d/modelAbilities";
 import { equipment3dEntry, equipment3dRegistry } from "../equipment3d/readiness";
 import type { Equipment3DEntry } from "../equipment3d/types";
 import type { BenchPointMm } from "./benchCoordinates";
@@ -14,7 +15,8 @@ import type { BenchPointMm } from "./benchCoordinates";
  *   take one at the Home view (touch targets of at least 44 px where the count allows).
  * - **The side station** is the bench's continuation past its right end (decided 2026-10-11). The large stations
  *   (ring stand, analytical balance, Bunsen burner, spectrophotometer; decision 2 and its fidelity note) stand
- *   there in rows, back to front, in start order.
+ *   there in rows, back to front, in start order: each model that declares it, and anything too deep for a tier
+ *   (`isLargeStation`).
  *
  * As the bench's slots (stableBench.ts), every item that starts on the shelf owns its spot for the whole run, held
  * free while it is on the bench, so an item put back goes back to its own spot and nothing on the shelf moves when
@@ -44,9 +46,6 @@ export const SHELF = Object.freeze({
 
 /** The side station: the worktop past the working area's right end (bench mm). */
 export const SIDE_STATION = Object.freeze({ xMinMm: 740, xMaxMm: 1300, yMinMm: -320, yMaxMm: 540 });
-
-/** The large stations, which stand at the side station (decision 2, with the spectrophotometer). */
-export const LARGE_STATION_IDS: ReadonlySet<string> = new Set(["analytical-balance", "bunsen-burner", "ring-stand", "spectrophotometer"]);
 
 /** Clearance between items, and from the uprights and the shelf's edges. */
 const GAP_MM = 22;
@@ -140,9 +139,13 @@ const turned = (extent: Extent): Extent => ({ x: [-extent.y[1], -extent.y[0]], y
 
 const round1 = (value: number): number => Math.round(value * 10) / 10;
 
+/**
+ * Whether an item stands at the side station (decision 2, with the spectrophotometer): its model declares it
+ * (`side-station`: the ring stand and the Bunsen burner, which would fit a tier), or it is too deep for a tier either
+ * way round (the balance, the spectrophotometer, the oven, the sink).
+ */
 export const isLargeStation = (definitionId: string, entry = equipment3dEntry(definitionId)): boolean => {
-  if (LARGE_STATION_IDS.has(definitionId)) return true;
-  // Anything too deep for a tier either way round goes to the side station too.
+  if (entry && abilitiesOf(entry).includes("side-station")) return true;
   const extent = drawnExtent(entry);
   return Math.min(extent.x[1] - extent.x[0], extent.y[1] - extent.y[0]) > TIER_DEPTH_MM;
 };
