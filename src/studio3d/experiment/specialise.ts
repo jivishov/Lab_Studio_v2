@@ -13,6 +13,7 @@ import type {
   TechniqueDefinition,
 } from "../../domain/types";
 import { equipmentById } from "../../equipment/catalog";
+import { canShow, type ModelAbility } from "../equipment3d/modelAbilities";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import type { ContentsMaterial, FormulaChoice, MaterialChoice, PartChoices, ProductMaterial } from "./partChoices";
 import type { PartJob, PartJobAlternative, PartNeed, PartPreset, PartRecordKind, PartSheet } from "./partSheet";
@@ -290,15 +291,20 @@ const handledAlike = (kind: string, ownKind: string): boolean => {
     && (entry!.requiresSupport ?? "") === (own!.requiresSupport ?? "");
 };
 
-const offers = (kind: string, needs: Needs): boolean => {
-  const entry = equipment3dEntry(kind);
-  if (!entry) return false;
-  if (needs.pour && !entry.pour) return false;
-  if (needs.fill && !entry.fill) return false;
-  if (needs.scale && !entry.graduations && !entry.calibration) return false;
-  if (needs.holds.some(({ zone, childKinds }) => !(childKinds.length ? childKinds : [undefined]).every((child) => matchingZone(zone, kind, child)))) return false;
-  return needs.heldBy.every(({ zone, ownerKind }) => matchingZone(zone, ownerKind, kind));
-};
+/**
+ * What the item does in the steps, as abilities its kind's model must have (S14): a lip to pour from, a fill, a
+ * scale where a role reads a volume. `canShow` asks the model.
+ */
+const abilitiesNeeded = (needs: Needs): ModelAbility[] => [
+  ...(needs.pour ? ["pour-from" as const] : []),
+  ...(needs.fill ? ["hold-liquid" as const] : []),
+  ...(needs.scale ? ["measure-volume" as const] : []),
+];
+
+/** Whether a kind's model has the attachment points the steps and the starting bench use. */
+const fitsZones = (kind: string, needs: Needs): boolean =>
+  !needs.holds.some(({ zone, childKinds }) => !(childKinds.length ? childKinds : [undefined]).every((child) => matchingZone(zone, kind, child)))
+  && needs.heldBy.every(({ zone, ownerKind }) => matchingZone(zone, ownerKind, kind));
 
 /**
  * The kinds of equipment that can do one item's job in the part, worked out from the registries: allowed by every
@@ -329,7 +335,10 @@ const kindsPassing = (part: TechniqueDefinition, itemId: string): string[] | und
     for (const kind of entry.prohibitedEquipmentIds ?? []) prohibited.add(kind);
     if (entry.constraints?.readsQuantity === "volume") needs.scale = true;
   }
-  return (candidates ?? []).filter((kind) => !prohibited.has(kind) && handledAlike(kind, item.definitionId) && offers(kind, needs)).sort();
+  // `handledAlike` asks for a model first, so a kind with none never reaches `canShow`.
+  return (candidates ?? [])
+    .filter((kind) => !prohibited.has(kind) && handledAlike(kind, item.definitionId) && canShow(kind, abilitiesNeeded(needs)) && fitsZones(kind, needs))
+    .sort();
 };
 
 /**

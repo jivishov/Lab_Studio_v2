@@ -1,5 +1,6 @@
 import type { ProcessNode, RuntimeState } from "../../domain/types";
 import { runtimeToScene } from "../adapters/runtimeToScene";
+import { needWords, stepNeeds, unmetNeeds } from "../equipment3d/modelAbilities";
 import { equipment3dReadiness } from "../equipment3d/readiness";
 import type { BuiltExperiment } from "../experiment/build";
 import { autoPlay, type AutoPlayStop } from "./autoPlay";
@@ -28,6 +29,7 @@ export const FINDING_KINDS = [
   "lost-result", // a copy of a part finished without its own result
   "overfull", // a choice of vessel that the part's own amounts do not fit (S05)
   "unreadable-need", // a result a part reads lands where the compiler renames it, so no connection can reach it (S08)
+  "cannot-show", // a step's equipment has a model that lacks an ability the step needs (S14)
 ] as const;
 
 export type FindingKind = (typeof FINDING_KINDS)[number];
@@ -149,6 +151,39 @@ const pathFindings = (built: CheckedExperiment, completedNodeIds: string[], comp
   return findings;
 };
 
+/**
+ * Each step whose equipment has a 3D model that lacks an ability the step needs (S14): the model cannot show what the
+ * step does, whatever the runtime allows. Every step is asked, reached or not. An item the step names that never
+ * appeared is not judged, and a kind with no model at all is the "no-model" finding's.
+ */
+const cannotShowFindings = (
+  built: CheckedExperiment,
+  kinds: ReadonlyMap<string, string>,
+  labels: ReadonlyMap<string, string>,
+  definitionLabel: ReadonlyMap<string, string>,
+  noModel: ReadonlySet<string>,
+): Finding[] => {
+  const findings: Finding[] = [];
+  for (const node of built.lab.process.nodes) {
+    const action = node.actionId ? built.lab.actions.find((candidate) => candidate.id === node.actionId) : undefined;
+    if (!action) continue;
+    for (const need of stepNeeds(action)) {
+      const definitionId = need.instanceId ? kinds.get(need.instanceId) : need.definitionId;
+      if (!definitionId || noModel.has(definitionId)) continue;
+      const unmet = unmetNeeds(definitionId, need.needs);
+      if (!unmet.length) continue;
+      const name = (need.instanceId ? labels.get(need.instanceId) : undefined) ?? definitionLabel.get(definitionId) ?? definitionId;
+      findings.push({
+        severity: "error",
+        kind: "cannot-show",
+        message: `At ${stepName(built, node.id)}, ${name} (${definitionId}, the step's ${need.part}) must ${unmet.map(needWords).join(" and ")}, but its 3D model cannot, so the player cannot show the step.`,
+        ...located(built, node.id),
+      });
+    }
+  }
+  return findings;
+};
+
 /** The checks above, with the run's final state and stop (which `checkPart` reads for each copy's results). */
 export const runExperimentChecks = (
   built: CheckedExperiment,
@@ -157,6 +192,7 @@ export const runExperimentChecks = (
   const { lab } = built;
   const findings: Finding[] = [];
   const labels = new Map<string, string>();
+  const kinds = new Map<string, string>();
   const definitionLabel = new Map<string, string>();
   const overflowing = new Set<string>();
   let ledger: Ledger | undefined;
@@ -166,6 +202,7 @@ export const runExperimentChecks = (
     observe: (state, node) => {
       for (const instance of state.equipmentInstances) {
         labels.set(instance.id, instance.label);
+        kinds.set(instance.id, instance.definitionId);
         if (!definitionLabel.has(instance.definitionId)) definitionLabel.set(instance.definitionId, instance.label);
       }
       for (const item of runtimeToScene(state, lab).tray) {
@@ -200,9 +237,11 @@ export const runExperimentChecks = (
   });
 
   if (result.stop) findings.push(stopFinding(built, result.stop));
-  for (const definitionId of equipment3dReadiness([...definitionLabel.keys()]).missing) {
+  const noModel = equipment3dReadiness([...definitionLabel.keys()]).missing;
+  for (const definitionId of noModel) {
     findings.push({ severity: "error", kind: "no-model", message: `There is no 3D model for ${definitionLabel.get(definitionId)} (${definitionId}), so the player cannot show it.` });
   }
+  findings.push(...cannotShowFindings(built, kinds, labels, definitionLabel, new Set(noModel)));
   findings.push(...placeholderFindings(built, result.state));
   findings.push(...pathFindings(built, result.completedNodeIds, result.completes));
   return {

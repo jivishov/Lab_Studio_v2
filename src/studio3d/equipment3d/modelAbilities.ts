@@ -155,7 +155,9 @@ const INTERACTION_NEEDS: Readonly<Record<string, { source?: AbilityNeed; target?
   pourInto: { source: ["pour-from", "dispense-drops"], target: "receive" },
   dispenseDrops: { source: "dispense-drops", target: "receive" },
   spotOnto: { source: "dispense-drops", target: "show-spots" },
-  rinseTarget: { source: "rinse-with" },
+  // A rinse is driven by the step, whatever the bottle: the bench squirts a squeeze jet and tilts any other lip to
+  // pour (`planPour`), so a lip to pour from will do, as the catalogue's specialisation holds.
+  rinseTarget: { source: "pour-from" },
   placeInInstrument: { source: "carry" },
   readInstrument: { target: ["show-display", "read-scale"] },
 };
