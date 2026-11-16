@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
+import type { ActionDefinition } from "../../domain/types";
 import {
   DERIVED_MODEL_ABILITIES,
   abilitiesOf,
+  canShow,
   hasAbility,
   modelAbilities,
+  needWords,
+  stepNeeds,
+  unmetNeeds,
 } from "../equipment3d/modelAbilities";
 import { equipment3dEntry, equipment3dRegistry } from "../equipment3d/readiness";
 import type { Equipment3DEntry } from "../equipment3d/types";
@@ -55,6 +60,14 @@ describe("what each 3D model can do", () => {
     expect(hasAbility(undefined, "carry")).toBe(false);
   });
 
+  it("says which needs a model meets", () => {
+    expect(canShow("graduated-cylinder", ["measure-volume", "pour-from"])).toBe(true);
+    expect(unmetNeeds("funnel", ["carry", "receive"])).toEqual(["receive"]);
+    expect(canShow("beral-pipette", [["pour-from", "dispense-drops"]])).toBe(true);
+    expect(canShow("no-such-definition", ["carry"])).toBe(false);
+    expect(needWords(["pour-from", "dispense-drops"])).toBe("pour or draw up and deliver drops");
+  });
+
   it("takes a new model's declared abilities with no code change", () => {
     const rod = clone(equipment3dEntry("beaker-150ml")) as Equipment3DEntry;
     rod.definitionId = "new-glass-rod";
@@ -63,5 +76,49 @@ describe("what each 3D model can do", () => {
     expect(abilities).toContain("stir-with");
     expect(abilities).toContain("back-of-bench");
     expect(abilities).not.toContain("side-station");
+  });
+});
+
+const step = (verb: string, parameters: Record<string, unknown>, type?: string, more: Record<string, unknown> = {}) =>
+  ({ id: "a1", nodeId: "n1", verb, parameters, ...(type ? { interaction: { type, accessibleLabel: verb, ...more } } : {}) }) as unknown as ActionDefinition;
+
+describe("what a step needs of its models", () => {
+  it("asks a pour's source to pour or drop, and its target and receiver to take the liquid in", () => {
+    const needs = stepNeeds(step("filter", { sourceInstanceId: "beaker", targetInstanceId: "funnel", receiverInstanceId: "flask" }, "pourInto"));
+    expect(needs).toEqual([
+      { part: "source", instanceId: "beaker", needs: [["pour-from", "dispense-drops"]] },
+      { part: "target", instanceId: "funnel", needs: ["receive"] },
+      { part: "receiver", instanceId: "flask", needs: ["receive"] },
+    ]);
+  });
+
+  it("falls back to the interaction's definition when the step names no instance", () => {
+    expect(stepNeeds(step("weigh", {}, "readInstrument", { targetDefinitionId: "analytical-balance" }))).toEqual([
+      { part: "target", definitionId: "analytical-balance", needs: [["show-display", "read-scale"]] },
+    ]);
+  });
+
+  it("asks a bench operation's items for what the operation does", () => {
+    expect(stepNeeds(step("mix", { benchOperation: "stir", attachmentChildInstanceId: "rod", vesselInstanceId: "beaker" }, "recordNotebook")))
+      .toEqual([
+        { part: "stirring rod", instanceId: "rod", needs: ["stir-with"] },
+        { part: "vessel", instanceId: "beaker", needs: ["hold-liquid"] },
+      ]);
+    expect(stepNeeds(step("observe", { benchOperation: "open-oven-door", ovenInstanceId: "oven" }, "recordNotebook")))
+      .toEqual([{ part: "oven", instanceId: "oven", needs: ["heat-in"] }]);
+    expect(stepNeeds(step("heat", { benchOperation: "heat-crucible", burnerInstanceId: "burner", crucibleInstanceId: "crucible" }, "recordNotebook")))
+      .toEqual([{ part: "burner", instanceId: "burner", needs: ["heat-on"] }]);
+  });
+
+  it("asks a developing strip to show spots and its chamber to hang it", () => {
+    expect(stepNeeds(step("developChromatogram", { sourceInstanceId: "paper", targetInstanceId: "chamber" }, "recordNotebook"))).toEqual([
+      { part: "strip", instanceId: "paper", needs: ["show-spots"] },
+      { part: "chamber", instanceId: "chamber", needs: ["hang-strip"] },
+    ]);
+  });
+
+  it("asks nothing of a notebook entry or a calculation", () => {
+    expect(stepNeeds(step("record", {}, "recordNotebook"))).toEqual([]);
+    expect(stepNeeds(step("calculate", {}, "submitCalculation"))).toEqual([]);
   });
 });

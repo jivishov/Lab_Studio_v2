@@ -8,6 +8,8 @@
  * Blender module in the registry's `abilities` list (`DECLARED_MODEL_ABILITIES` in types.ts).
  */
 import { getInteractionZone } from "../../domain/interactionZones";
+import { resolveActionInteraction } from "../../domain/interactions";
+import type { ActionDefinition } from "../../domain/types";
 import { equipment3dEntry } from "./readiness";
 import { DECLARED_MODEL_ABILITIES, type DeclaredModelAbility, type Equipment3DEntry } from "./types";
 
@@ -111,3 +113,133 @@ export const modelAbilities = (definitionId: string): ReadonlySet<ModelAbility> 
 
 export const hasAbility = (definitionId: string | undefined, ability: ModelAbility): boolean =>
   definitionId !== undefined && modelAbilities(definitionId).has(ability);
+
+/** One thing a step needs of one model: any one of these abilities will do. */
+export type AbilityNeed = ModelAbility | readonly ModelAbility[];
+
+const anyOf = (need: AbilityNeed): readonly ModelAbility[] => (typeof need === "string" ? [need] : need);
+
+/** The needs a definition's model does not meet. A definition with no model meets none. */
+export const unmetNeeds = (definitionId: string, needs: readonly AbilityNeed[]): AbilityNeed[] =>
+  needs.filter((need) => !anyOf(need).some((ability) => hasAbility(definitionId, ability)));
+
+/** Whether a definition's model can show a step that needs all of `needs`. */
+export const canShow = (definitionId: string, needs: readonly AbilityNeed[]): boolean =>
+  unmetNeeds(definitionId, needs).length === 0;
+
+/**
+ * What a step needs of one item. The item is named by the step's own parameter (`instanceId`) or, where
+ * the step names none, by the interaction's definition (`definitionId`); `part` says which item it is.
+ */
+export interface StepNeed {
+  part: string;
+  instanceId?: string;
+  definitionId?: string;
+  needs: AbilityNeed[];
+}
+
+type NeedTable = Readonly<Record<string, ReadonlyArray<readonly [parameter: string, part: string, need: AbilityNeed]>>>;
+
+/** What each step type needs of the item it moves (`source`) and the item it acts on (`target`). */
+const INTERACTION_NEEDS: Readonly<Record<string, { source?: AbilityNeed; target?: AbilityNeed }>> = {
+  dragToZone: { source: "carry" },
+  snapIntoTarget: { source: "carry", target: "hold-in-seat" },
+  pourInto: { source: ["pour-from", "dispense-drops"], target: "receive" },
+  dispenseDrops: { source: "dispense-drops", target: "receive" },
+  spotOnto: { source: "dispense-drops", target: "show-spots" },
+  rinseTarget: { source: "rinse-with" },
+  placeInInstrument: { source: "carry" },
+  readInstrument: { target: ["show-display", "read-scale"] },
+};
+
+/** Other items a step names by parameter, whatever its type: where poured liquid or washings run. */
+const NAMED_ITEM_NEEDS: NeedTable[string] = [
+  ["receiverInstanceId", "receiver", "receive"],
+  ["washingsReceiverInstanceId", "washings receiver", "receive"],
+];
+
+/** What a bench operation (src/domain/benchOperations.ts) needs of the items its parameters name. */
+const BENCH_OPERATION_NEEDS: NeedTable = {
+  "stir": [["attachmentChildInstanceId", "stirring rod", "stir-with"], ["vesselInstanceId", "vessel", "hold-liquid"]],
+  "settle-precipitate": [["vesselInstanceId", "vessel", "hold-liquid"]],
+  "precipitation-drop-test": [["sourceInstanceId", "dropper", "dispense-drops"], ["vesselInstanceId", "vessel", "receive"]],
+  "set-oven-temperature": [["ovenInstanceId", "oven", "heat-in"]],
+  "open-oven-door": [["ovenInstanceId", "oven", "heat-in"]],
+  "close-oven-door": [["ovenInstanceId", "oven", "heat-in"]],
+  "dry-in-oven": [["ovenInstanceId", "oven", "heat-in"]],
+  "break-up-precipitate": [["sourceInstanceId", "tool", "work-by-tip"]],
+  "cool-on-pad": [["padInstanceId", "pad", "hold-in-seat"]],
+  "light-burner": [["burnerInstanceId", "burner", "heat-on"]],
+  "set-flame": [["burnerInstanceId", "burner", "heat-on"]],
+  "heat-crucible": [["burnerInstanceId", "burner", "heat-on"]],
+  "turn-off-burner": [["burnerInstanceId", "burner", "heat-on"]],
+};
+
+/** What a chromatography operation, or developing the strip, needs of the strip and its chamber. */
+const CHROMATOGRAPHY_NEEDS: NeedTable = {
+  markBaseline: [["sourceInstanceId", "strip", "show-spots"]],
+  markSolventFront: [["sourceInstanceId", "strip", "show-spots"]],
+  drySpot: [["sourceInstanceId", "strip", "show-spots"]],
+  dryDevelopedPaper: [["sourceInstanceId", "strip", "show-spots"]],
+  develop: [["sourceInstanceId", "strip", "show-spots"], ["targetInstanceId", "chamber", "hang-strip"]],
+};
+
+/**
+ * What a step needs each of its items' models to do before the 3D bench can show it. Steps the bench
+ * shows only on the step card (a notebook entry, a calculation) need nothing.
+ */
+export const stepNeeds = (action: ActionDefinition): StepNeed[] => {
+  const parameter = (key: string) => (typeof action.parameters[key] === "string" ? (action.parameters[key] as string) : undefined);
+  const found: StepNeed[] = [];
+  const add = (part: string, need: AbilityNeed | undefined, instanceId: string | undefined, definitionId?: string) => {
+    if (need === undefined || (!instanceId && !definitionId)) return;
+    found.push({ part, ...(instanceId ? { instanceId } : definitionId ? { definitionId } : {}), needs: [need] });
+  };
+  const named = (rows: NeedTable[string] | undefined) => {
+    for (const [key, part, need] of rows ?? []) add(part, need, parameter(key));
+  };
+  const spec = resolveActionInteraction(action);
+  const byType = spec ? INTERACTION_NEEDS[spec.type] : undefined;
+  if (spec && byType) {
+    add("source", byType.source, parameter("sourceInstanceId") ?? parameter("equipmentInstanceId"), spec.sourceDefinitionId);
+    add("target", byType.target, parameter("targetInstanceId"), spec.targetDefinitionId);
+  }
+  named(NAMED_ITEM_NEEDS);
+  const benchOperation = parameter("benchOperation");
+  if (benchOperation && Object.prototype.hasOwnProperty.call(BENCH_OPERATION_NEEDS, benchOperation)) {
+    const rows = BENCH_OPERATION_NEEDS[benchOperation];
+    // The crucible is the vessel of the burner's operations (sceneToIntent's benchOpStepFor).
+    named(rows.map(([key, part, need]) => [key === "vesselInstanceId" && !parameter(key) ? "crucibleInstanceId" : key, part, need] as const));
+  }
+  const chromatography = action.verb === "developChromatogram" ? "develop" : parameter("chromatographyOperation");
+  if (chromatography && Object.prototype.hasOwnProperty.call(CHROMATOGRAPHY_NEEDS, chromatography)) named(CHROMATOGRAPHY_NEEDS[chromatography]);
+  return found;
+};
+
+/** Plain words for each ability, for a finding that says why a model cannot show a step. */
+export const ABILITY_WORDS: Readonly<Record<ModelAbility, string>> = {
+  "carry": "be carried",
+  "pour-from": "pour",
+  "rinse-with": "rinse with a squeeze jet",
+  "hold-liquid": "hold a liquid",
+  "receive": "take liquid or solid in",
+  "hold-solid": "hold a solid",
+  "read-scale": "show a scale to read",
+  "measure-volume": "measure a volume",
+  "show-display": "show a reading",
+  "weigh-on": "weigh",
+  "heat-on": "heat with a flame",
+  "heat-in": "heat with a door and a temperature setting",
+  "dispense-drops": "draw up and deliver drops",
+  "work-by-tip": "work with its tip",
+  "rest-on-support": "stand in its support",
+  "hold-in-seat": "take an item in a seat",
+  "show-spots": "show spots and bands on a strip",
+  "hang-strip": "hang a paper strip",
+  "stir-with": "stir",
+  "side-station": "stand at the side of the bench",
+  "back-of-bench": "stand at the back of the bench",
+};
+
+/** "pour" or "pour or draw up and deliver drops": what an unmet need asks for, in words. */
+export const needWords = (need: AbilityNeed): string => anyOf(need).map((ability) => ABILITY_WORDS[ability]).join(" or ");
