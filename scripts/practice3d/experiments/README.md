@@ -103,3 +103,32 @@ Numbers and values written by hand:
 - The first rule's limit is 100 mm: the front plus the baseline must leave 10 mm at the top of the 110 mm strip.
 - The second rule lists `spotVolumeMl` three times: the capillary must hold three touches.
 - Each band rule's `plus` is 1 mm: a band's centre lies at least 1 mm under the front.
+
+## determine-sulfate-in-water
+
+Determine Sulfate in Water (stage S12, Milestone B of the composable 3D plan, 2026-11-15; shipped on Emil's "Yes,
+ship it", decision C5). Nobody wrote this document: it was built in the Studio from an empty experiment, using only
+the Studio's controls, and saved with "Save to file"
+(`planning/2026-09-23_lab-studio-3d/evidence/S12_browser_build_waste.experiment.json`). The written design, its
+sources and the build are in `planning/2026-09-23_lab-studio-3d/evidence/C3D_S12_MILESTONE_B_EVIDENCE.md`; what the
+Studio could not do at first is in `C3D_S12_GAPS.md`.
+
+- It uses hard water's six parts in hard water's order, with the sulfate words, materials and settings chosen in the
+  Studio (decision C3, "Approve as written"). The parts keep the parts library's instance ids and step ids.
+- The filtrate goes into a waste beaker labelled "Barium waste", not down the sink (decision C4). The bench has 21
+  items and no sink.
+- Its id is the one change made by hand: the Studio gives every new experiment the id "untitled-experiment", so the
+  id was set at shipping to the name the Studio gave its file. Nothing else differs from the saved file.
+- Five of its six parts (all but Filter a Precipitate) are specialised by the document's choices, so their
+  techniques have no file of their own. The 3D player makes them from the parts library with this document's choices
+  (`src/studio3d/labs3d.ts`).
+
+Numbers worked out by hand (the design's):
+
+- The molar masses are 96.06 g/mol for sulfate and 233.39 g/mol for barium sulfate, from the CIAAW abridged
+  atomic weights.
+- "Barium sulfate mass (the model's value)", 0.0121 g, is what 250 mg/L of sulfate (the EPA's secondary level, 40 CFR
+  143.3) in a 20 mL sample gives: 5 mg of sulfate × 233.39 ÷ 96.06 = 12.15 mg. It is the model's value and does not
+  follow the sample volume.
+- The expected answer at the defaults is 0.0121 × 96.06 ÷ 233.39 × 1,000,000 ÷ 20 = 249.01 mg/L, with a tolerance of
+  0.5 mg/L.

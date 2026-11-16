@@ -126,7 +126,7 @@ describe("D8 twins", () => {
 
 describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
   it("is listed with its four parts under short titles, and its 2D fallback exists", () => {
-    expect(labIndex.map((entry) => entry.id)).toEqual(["intro-filtration-demo", "hard-water-demo", "paper-chromatography"]);
+    expect(labIndex.map((entry) => entry.id)).toEqual(["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"]);
     expect(demo.parts.map((part) => part.techniqueId)).toEqual(["measuring-volume-3d", "transfer-3d", "hard-water-precipitation-3d", "filtration-3d"]);
     expect(demo.parts.map((part) => part.title)).toEqual(["Measure the sample", "Transfer the sample", "Precipitate the calcium", "Filter the precipitate"]);
     expect(demo.parts.map((part) => part.techniqueTitle)).toEqual(["Measure Liquid Volume", "Transfer Liquid", "Hard-Water Calcium Carbonate Precipitation", "Filter a Precipitate"]);

@@ -50,7 +50,7 @@ const PRACTICE = [
 const TWINS = [{ module: "./parts/measuringVolume.mjs", basedOn: "measuring-volume" }];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */
-const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromatography"];
+const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"];
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const check = process.argv.includes("--check");

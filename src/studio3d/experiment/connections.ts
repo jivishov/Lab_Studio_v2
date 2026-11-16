@@ -18,8 +18,8 @@ import type { PartNeed, PartRecordKind, PartResult } from "./partSheet";
  *
  * The compiler's own rules are in `src/data/compileLabComposition.ts`, which this stage does not change. Its naming
  * helpers are not exported, so the two rules below are written again here, each with the compiler lines it follows,
- * and proved against it: `connections.test.ts` compiles the three shipped experiments and checks every result of
- * every part they hold.
+ * and proved against it: `connections.test.ts` compiles every shipped experiment and checks every result of every
+ * part they hold.
  */
 
 const PLACEHOLDER = /^\{\{config\.([a-zA-Z0-9_-]+)\}\}$/;

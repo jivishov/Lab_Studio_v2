@@ -1,7 +1,9 @@
 import type { LabCompositionSourceDefinition, TechniqueDefinition } from "../../domain/types";
 import { buildExperiment, type BuildResult } from "../experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue, type CataloguePart, type PublicReader } from "../experiment/catalogue";
+import { specialisedTechniques } from "../experiment/compose";
 import { needLandingProblems } from "../experiment/connections";
+import type { ExperimentDocument } from "../experiment/document";
 import type { PartNeed } from "../experiment/partSheet";
 import { asComposable, capacityProblems } from "../experiment/specialise";
 import type { Lab3DSummary } from "../labs3dSetup";
@@ -27,21 +29,29 @@ export interface JudgedSubject {
 interface Shipped {
   summaries: Lab3DSummary[];
   catalogue: Catalogue;
-  resolveTechnique: (id: string) => Promise<TechniqueDefinition>;
+  /** The resolver for one experiment. */
+  resolverFor: (labId: string) => (id: string) => Promise<TechniqueDefinition>;
   read: PublicReader;
 }
 
 /**
- * The experiment list, the parts library and a resolver: a technique the library names, made from its part,
- * anything else from `techniques/`, as `resolve3DTechnique` in `labs3d.ts` finds them (that one fetches, and checks
- * each part against the bundled catalogue policy; the bundled build below applies the policy to the experiment).
+ * The experiment list, the parts library and a resolver per experiment: a technique the library names, made from
+ * its part; else one the experiment's document specialises (`specialisedTechniques`, read only when needed); else
+ * one from `techniques/`. That is how `loadLab3D` in `labs3d.ts` finds them (it fetches, and checks each part against
+ * the bundled catalogue policy; the bundled build below applies the policy to the experiment).
  */
 const shipped = async (read: PublicReader): Promise<Shipped> => {
   const summaries = (await read("labs-3d", "index.json")) as Lab3DSummary[];
   const catalogue = await loadCatalogue(read);
-  const resolveTechnique = async (id: string) =>
-    (catalogueTechnique(catalogue, id) ? resolvePart(catalogue, id, {}) : read("techniques", `${id}.json`)) as Promise<TechniqueDefinition>;
-  return { summaries, catalogue, resolveTechnique, read };
+  const resolverFor = (labId: string) => {
+    let specialised: Promise<Map<string, TechniqueDefinition>> | undefined;
+    return async (id: string): Promise<TechniqueDefinition> => {
+      if (catalogueTechnique(catalogue, id)) return resolvePart(catalogue, id, {});
+      specialised ??= read("labs-3d/documents", `${labId}.json`).then((document) => specialisedTechniques(document as ExperimentDocument, catalogue));
+      return (await specialised).get(id) ?? (read("techniques", `${id}.json`) as Promise<TechniqueDefinition>);
+    };
+  };
+  return { summaries, catalogue, resolverFor, read };
 };
 
 /** A shipped experiment with the values its setup page offers first, built the way `loadLab3D` builds it. */
@@ -50,7 +60,7 @@ const buildShipped = async (content: Shipped, summary: Lab3DSummary): Promise<Bu
     source: (await content.read("labs-3d", summary.file)) as LabCompositionSourceDefinition,
     summary,
     values: Object.fromEntries(summary.setup.map((field) => [field.id, String(field.defaultValue)])),
-    resolveTechnique: content.resolveTechnique,
+    resolveTechnique: content.resolverFor(summary.id),
     authority: "bundled",
     artifact: `public/labs-3d/${summary.file}`,
   });

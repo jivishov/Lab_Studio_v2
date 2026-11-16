@@ -5,6 +5,7 @@ import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition
 import { validateBundledLabSource, validateTechniqueDefinition } from "../domain/validation";
 import { buildExperiment } from "./experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart } from "./experiment/catalogue";
+import { specialisedTechniques } from "./experiment/compose";
 import { documentShapeProblems, type ExperimentDocument } from "./experiment/document";
 import type { Lab3DPartLabel } from "./experiment/types";
 import type { Lab3DSummary } from "./labs3dSetup";
@@ -20,8 +21,9 @@ export { authoredLabView, fillStepText, inRunOrder, labPartLabels } from "./expe
  * A 3D lab in `public/labs-3d/` composes twins (the practice versions' composable copies, and twins with no
  * practice version) and Pack 1 originals from `public/techniques/`. It compiles through the bundled loader's own
  * seam, `compileBundledLabCompositionWithPolicy`, with a resolver that makes a technique the parts library names
- * (`public/techniques-3d/catalogue.json`, stage S05) from its part, and takes anything else from the bundled
- * catalogue. The 2D labs are not read.
+ * (`public/techniques-3d/catalogue.json`, stage S05) from its part, a part the experiment's document specialises
+ * with the teacher's choices from that document (stage S12), and takes anything else from the bundled catalogue.
+ * The 2D labs are not read.
  */
 
 export interface Loaded3DLab {
@@ -77,7 +79,8 @@ export const load3DCatalogue = cachedList(() => loadCatalogue(fetchJson));
 
 /**
  * A 3D lab's experiment document (`public/labs-3d/documents/<id>.json`, written by the practice3d script), which the
- * Studio opens as an example to build on (S09). A file that cannot be read as a document throws its problems.
+ * Studio opens as an example to build on (S09), and from which the player makes the parts it specialises (S12). A
+ * file that cannot be read as a document throws its problems.
  */
 export const load3DExampleDocument = async (id: string): Promise<ExperimentDocument> => {
   const raw = await fetchJson("labs-3d/documents", `${id}.json`);
@@ -86,27 +89,50 @@ export const load3DExampleDocument = async (id: string): Promise<ExperimentDocum
   return raw as ExperimentDocument;
 };
 
+/** The load kept under its key; one that fails is forgotten, so the next call asks again. */
+const remembered = <T>(cache: Map<string, Promise<T>>, key: string, load: () => Promise<T>): Promise<T> => {
+  const kept = cache.get(key);
+  if (kept) return kept;
+  const loading = load();
+  cache.set(key, loading);
+  loading.catch(() => { if (cache.get(key) === loading) cache.delete(key); });
+  return loading;
+};
+
+/**
+ * A technique made from the parts library, checked as a shipped file is: validation, the id it was asked for when
+ * one is given, then the bundled catalogue policy under `artifact`.
+ */
+const checkedTechnique = async (raw: TechniqueDefinition, artifact: string, id?: string): Promise<TechniqueDefinition> => {
+  const validation = validateTechniqueDefinition(raw);
+  if (!validation.ok || !validation.value) throw new Error(validation.errors.join("\n"));
+  if (id !== undefined && validation.value.id !== id) throw new Error(`The parts library made "${validation.value.id}" for "${id}".`);
+  await assessBundledTechniqueCatalogPolicy("public-bundle", artifact, validation.value);
+  return validation.value;
+};
+
 const resolvedCache = new Map<string, Promise<TechniqueDefinition>>();
 
 /**
- * A technique the library names, made from its part and checked as a practice version is: validation, then the
- * bundled catalogue policy under the file it ships as (`resolvePart` gives exactly that file's content).
+ * A technique the library names, made from its part and checked under the file it ships as (`resolvePart` gives
+ * exactly that file's content).
  */
-const resolveFromCatalogue = (id: string, file: string): Promise<TechniqueDefinition> => {
-  const cached = resolvedCache.get(id);
-  if (cached) return cached;
-  const load = (async () => {
-    const raw = await resolvePart(await load3DCatalogue(), id, {});
-    const validation = validateTechniqueDefinition(raw);
-    if (!validation.ok || !validation.value) throw new Error(validation.errors.join("\n"));
-    if (validation.value.id !== id) throw new Error(`The parts library made "${validation.value.id}" for "${id}".`);
-    await assessBundledTechniqueCatalogPolicy("public-bundle", `public/techniques-3d/${file}`, validation.value);
-    return validation.value;
-  })();
-  resolvedCache.set(id, load);
-  load.catch(() => { if (resolvedCache.get(id) === load) resolvedCache.delete(id); });
-  return load;
-};
+const resolveFromCatalogue = (id: string, file: string): Promise<TechniqueDefinition> => remembered(resolvedCache, id, async () =>
+  checkedTechnique(await resolvePart(await load3DCatalogue(), id, {}), `public/techniques-3d/${file}`, id));
+
+const specialisedCache = new Map<string, Promise<Map<string, TechniqueDefinition>>>();
+
+/**
+ * The parts a shipped experiment's document specialises with the teacher's choices (`specialisedTechniques`), each
+ * checked under the document's file. "Determine Sulfate in Water" (stage S12) is the first shipped experiment with
+ * any; before it, the student route could not open one.
+ */
+const specialisedParts = (labId: string): Promise<Map<string, TechniqueDefinition>> => remembered(specialisedCache, labId, async () => {
+  const made = await specialisedTechniques(await load3DExampleDocument(labId), await load3DCatalogue());
+  const checked = new Map<string, TechniqueDefinition>();
+  for (const [id, technique] of made) checked.set(id, await checkedTechnique(technique, `public/labs-3d/documents/${labId}.json`));
+  return checked;
+});
 
 /**
  * The 3D resolver: a technique the parts library names (a part's default or a preset, by technique id) made from
@@ -116,6 +142,15 @@ const resolveFromCatalogue = (id: string, file: string): Promise<TechniqueDefini
 export const resolve3DTechnique = async (id: string): Promise<TechniqueDefinition> => {
   const named = catalogueTechnique(await load3DCatalogue(), id);
   return named ? resolveFromCatalogue(id, named.file) : loadBundledTechnique(id);
+};
+
+/**
+ * A shipped experiment's resolver: a technique the parts library names, else one its document specialises, else
+ * one from `techniques/`. The document is read only when the library does not name a technique.
+ */
+export const lab3DResolver = (labId: string) => async (id: string): Promise<TechniqueDefinition> => {
+  if (catalogueTechnique(await load3DCatalogue(), id)) return resolve3DTechnique(id);
+  return (await specialisedParts(labId)).get(id) ?? loadBundledTechnique(id);
 };
 
 export const lab3DSummary = async (id: string): Promise<Lab3DSummary | undefined> =>
@@ -143,7 +178,7 @@ export const loadLab3D = async (summary: Lab3DSummary, values: Record<string, st
     source,
     summary,
     values,
-    resolveTechnique: resolve3DTechnique,
+    resolveTechnique: lab3DResolver(summary.id),
     authority: "bundled",
     artifact: `public/labs-3d/${summary.file}`,
   });

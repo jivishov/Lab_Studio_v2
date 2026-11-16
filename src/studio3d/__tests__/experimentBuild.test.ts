@@ -26,7 +26,7 @@ const build = async (summary: Lab3DSummary, authority: ExperimentAuthority): Pro
   source: await labs3d.loadLab3DSource(summary),
   summary,
   values: defaults(summary),
-  resolveTechnique: labs3d.resolve3DTechnique,
+  resolveTechnique: labs3d.lab3DResolver(summary.id),
   authority,
 });
 

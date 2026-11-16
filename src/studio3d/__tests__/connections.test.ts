@@ -53,7 +53,7 @@ const hardWater = async (change: (document: ExperimentDocument) => void = () => 
 const errors = (diagnostics: BuildDiagnostic[]) => diagnostics.filter((entry) => entry.severity === "error").map((entry) => entry.message);
 
 describe("compiledResultName", () => {
-  it("names every evidence output of every part of the three shipped experiments as the compiler does", async () => {
+  it("names every evidence output of every part of the shipped experiments as the compiler does", async () => {
     const lib = await library();
     const index = await readPublic("labs-3d", "index.json") as Array<{ id: string }>;
     expect(index.map(({ id }) => id)).toEqual(expect.arrayContaining(["intro-filtration-demo", "hard-water-demo", "paper-chromatography"]));

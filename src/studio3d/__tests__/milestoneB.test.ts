@@ -7,6 +7,8 @@ import { checkExperiment, type ExperimentVerdict } from "../check/checkExperimen
 import { buildFromDocument, type BuiltExperiment } from "../experiment/build";
 import { loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
 import type { ExperimentDocument } from "../experiment/document";
+import { lab3DDefaults } from "../labs3dSetup";
+import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
 
 /**
  * Milestone B of the composable 3D plan (stage S12, 2026-11-15): "Determine Sulfate in Water", an experiment nobody
@@ -18,7 +20,8 @@ import type { ExperimentDocument } from "../experiment/document";
  * - the automatic player reaches the end, and the answer it gives is the design's 249.01 mg/L;
  * - an answer outside the 0.5 mg/L tolerance is marked wrong;
  * - another sample volume on the "Before you start" page changes the answer as the formula says;
- * - the filtrate goes into the waste beaker labelled "Barium waste", never down the sink (decision C4).
+ * - the filtrate goes into the waste beaker labelled "Barium waste", never down the sink (decision C4);
+ * - it ships, its id aside, as the Studio saved it, and the student route plays it to the same answer (decision C5).
  *
  * The numbers below are the design's, worked out by hand there: 0.0121 g of barium sulfate × 96.06 ÷ 233.39 ×
  * 1,000,000 ÷ the sample's volume in mL, to two decimal places.
@@ -27,6 +30,8 @@ import type { ExperimentDocument } from "../experiment/document";
  * build, `S12_browser_build_after`, pours the filtrate down the sink and stays in the folder as the record of gap 2.
  */
 const SAVED = "S12_browser_build_waste.experiment.json";
+/** Its id as it ships in `public/labs-3d/` (decision C5). */
+const SHIPPED = "determine-sulfate-in-water";
 /** The calculating part's result and its answer step, as the build names them. */
 const RESULT = "hard-water-calculation--hardness-mg-l";
 const ANSWER_STEP = "hard-water-calculation--calculate-hardness";
@@ -155,5 +160,26 @@ describe("Milestone B: the sulfate experiment the Studio saved", () => {
     const played = autoPlay((await build(saved, { [field.id]: volume })).lab);
     expect(played.stop).toBeUndefined();
     expect(resultOf(played.state)).toMatchObject({ expected, passed: true });
+  });
+
+  it("ships as the fourth 3D experiment, and the student route plays it as the Studio built it", async () => {
+    // Decision C5 ("Yes, ship it"): the document ships unchanged but for its id, the name the Studio gave its file;
+    // the Studio gives every new experiment the id "untitled-experiment" (friction 10).
+    const index = await readPublic("labs-3d", "index.json") as Array<{ id: string; title: string }>;
+    expect(index.at(-1)).toMatchObject({ id: SHIPPED, title: "Determine Sulfate in Water" });
+    expect(await readPublic("labs-3d/documents", `${SHIPPED}.json`)).toEqual({ ...saved, id: SHIPPED });
+    // `#/3d/play/<labId>` builds the shipped copy under the bundled policy, making the parts the document specialises
+    // from the document (gap 6). It must give the Studio build's steps and answer.
+    const { labs3d } = await useBundledFiles();
+    try {
+      const summary = (await labs3d.loadLab3DSummaries()).find((entry) => entry.id === SHIPPED)!;
+      const { lab } = await labs3d.loadLab3D(summary, lab3DDefaults(summary));
+      expect(lab.process.nodes.map((node) => node.id)).toEqual(sulfate.lab.process.nodes.map((node) => node.id));
+      const played = autoPlay(lab);
+      expect(played.completes).toBe(true);
+      expect(resultOf(played.state)).toMatchObject({ value: 249.01, expected: 249.01, passed: true });
+    } finally {
+      releaseBundledFiles();
+    }
   });
 });

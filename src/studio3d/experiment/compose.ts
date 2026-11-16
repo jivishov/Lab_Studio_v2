@@ -14,6 +14,7 @@ import { sentenceEquipmentLabel } from "../../domain/equipmentLabels";
 import { equipmentById } from "../../equipment/catalog";
 import { withOffset, type Lab3DPart, type Lab3DSetupField, type Lab3DSetupTarget, type Lab3DSummary } from "../labs3dSetup";
 import type { BuildDiagnostic } from "./build";
+import { catalogueTechnique, resolvePart as libraryPart, type Catalogue } from "./catalogue";
 import {
   namesRecordedBefore,
   needLandingProblems,
@@ -504,4 +505,19 @@ export const resolveDocumentParts = async (
     }
   }
   return { techniques, refusals };
+};
+
+/**
+ * The parts a shipped document specialises with its choices, by technique id: the techniques `resolveDocumentParts`
+ * makes that the parts library does not name (a part with nothing chosen is the library's own technique). The
+ * experiment's composed source names them by these ids and no file holds them, so whatever builds a shipped
+ * experiment from its source makes them here, from its document (stage S12: "Determine Sulfate in Water" is the
+ * first shipped experiment with any). A part the library cannot make throws its words: the build refuses to ship one.
+ */
+export const specialisedTechniques = async (document: ExperimentDocument, catalogue: Catalogue): Promise<Map<string, TechniqueDefinition>> => {
+  const { techniques, refusals } = await resolveDocumentParts(document, (part, choices) => libraryPart(catalogue, part, choices));
+  if (refusals.size) throw new Error([...refusals.values()].join(" "));
+  return new Map([...techniques.values()]
+    .filter((technique) => !catalogueTechnique(catalogue, technique.id))
+    .map((technique) => [technique.id, technique]));
 };

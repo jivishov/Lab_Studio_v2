@@ -19,5 +19,12 @@
     "benchItems": 13,
     "completedSteps": 81,
     "endState": "89c9f1c2a63ff65bdbd5bdf6b42d32170992376bf39d8ab1daac84a5c41a63a9"
+  },
+  "determine-sulfate-in-water": {
+    "sha256": "94c3ebfd79fc085dc030360556971b21c9c21bb21be5091c24698113c08a6322",
+    "steps": 59,
+    "benchItems": 21,
+    "completedSteps": 59,
+    "endState": "44981cca8347b60cb1759a150c61cabd46c1714e31f2f3698bbac2dc65a216ee"
   }
 }

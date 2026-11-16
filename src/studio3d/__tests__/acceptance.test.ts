@@ -50,6 +50,11 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Paper Chromatography (paper-chromatography): completes in 81 steps; 8 warnings",
     findings: [...chromatographyMaterial("trial-water"), ...chromatographyMaterial("trial-propanol")],
   },
+  // Built in the Studio at stage S12 and shipped on Emil's yes (decision C5); its filtration part is hard water's.
+  "determine-sulfate-in-water": {
+    line: "ok   Determine Sulfate in Water (determine-sulfate-in-water): completes in 59 steps; 1 warning",
+    findings: [WET_PAPER],
+  },
 };
 
 interface ExpectedPart {

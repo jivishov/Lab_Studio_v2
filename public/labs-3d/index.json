@@ -756,5 +756,227 @@
         "message": "Each band's centre must lie below the solvent front, at least 1 mm under it."
       }
     ]
+  },
+  {
+    "id": "determine-sulfate-in-water",
+    "title": "Determine Sulfate in Water",
+    "description": "Measure a water sample, precipitate its sulfate as barium sulfate, filter, dry and weigh the solid, and calculate the sulfate in mg/L.",
+    "file": "determine-sulfate-in-water.json",
+    "parts": [
+      {
+        "instanceId": "measuring-volume",
+        "techniqueId": "measuring-volume-3d_7101ff53",
+        "title": "Measure the sample",
+        "techniqueTitle": "Measure Liquid Volume"
+      },
+      {
+        "instanceId": "transfer",
+        "techniqueId": "transfer-3d_fc503f87",
+        "title": "Transfer the sample",
+        "techniqueTitle": "Transfer Liquid"
+      },
+      {
+        "instanceId": "hard-water-precipitation",
+        "techniqueId": "hard-water-precipitation-3d_f53d057a",
+        "title": "Precipitate the sulfate",
+        "techniqueTitle": "Sulfate Precipitation as Barium Sulfate"
+      },
+      {
+        "instanceId": "filtration",
+        "techniqueId": "filtration-3d",
+        "title": "Filter the precipitate",
+        "techniqueTitle": "Filter a Precipitate"
+      },
+      {
+        "instanceId": "drying",
+        "techniqueId": "drying-3d_527c345e",
+        "title": "Dry and weigh the solid",
+        "techniqueTitle": "Dry and Weigh a Precipitate"
+      },
+      {
+        "instanceId": "hard-water-calculation",
+        "techniqueId": "hard-water-calculation-3d_e8f0485a",
+        "title": "Calculate the sulfate",
+        "techniqueTitle": "Calculate Hardness"
+      }
+    ],
+    "setup": [
+      {
+        "id": "targetVolumeMl",
+        "label": "Sample volume",
+        "kind": "number",
+        "defaultValue": 20,
+        "unit": "mL",
+        "min": 5,
+        "max": 25,
+        "help": "The line the student fills the 25 mL cylinder to: poured to 1 mL below it, then drop by drop.",
+        "targets": [
+          {
+            "instanceId": "measuring-volume",
+            "slotId": "targetVolumeMl"
+          },
+          {
+            "instanceId": "measuring-volume",
+            "slotId": "pourVolumeMl",
+            "offset": -1
+          }
+        ]
+      },
+      {
+        "id": "transferObservation",
+        "label": "Observation after the transfer",
+        "kind": "text",
+        "defaultValue": "The sample is clear and colourless, and none was spilled.",
+        "targets": [
+          {
+            "instanceId": "transfer",
+            "slotId": "transferObservation"
+          }
+        ]
+      },
+      {
+        "id": "reagent-beaker-1-volume",
+        "label": "Barium chloride working portion",
+        "kind": "number",
+        "defaultValue": 50,
+        "unit": "mL",
+        "min": 5,
+        "max": 150,
+        "help": "Poured from the stock into the 150 mL beaker before class.",
+        "targets": [
+          {
+            "itemId": "reagent-beaker-1",
+            "contents": "volumeMl"
+          }
+        ]
+      },
+      {
+        "id": "reagentVolumeMl",
+        "label": "Barium chloride solution added",
+        "kind": "number",
+        "defaultValue": 20,
+        "unit": "mL",
+        "min": 3,
+        "max": 140,
+        "help": "Added in three equal portions while stirring.",
+        "targets": [
+          {
+            "instanceId": "hard-water-precipitation",
+            "slotId": "reagentVolumeMl"
+          }
+        ]
+      },
+      {
+        "id": "precipitateMassG",
+        "label": "Barium sulfate mass (the model's value)",
+        "kind": "number",
+        "defaultValue": 0.0121,
+        "unit": "g",
+        "min": 0.0001,
+        "max": 5,
+        "help": "The barium sulfate the sample gives. It is never shown to the student as a measurement.",
+        "targets": [
+          {
+            "instanceId": "hard-water-precipitation",
+            "slotId": "precipitateMassG"
+          }
+        ]
+      },
+      {
+        "id": "precipitateObservation",
+        "label": "Observation after the first portion",
+        "kind": "text",
+        "defaultValue": "A white precipitate forms where the barium chloride meets the sample.",
+        "targets": [
+          {
+            "instanceId": "hard-water-precipitation",
+            "slotId": "precipitateObservation"
+          }
+        ]
+      },
+      {
+        "id": "completenessObservation",
+        "label": "Observation at the drop test",
+        "kind": "text",
+        "defaultValue": "No new cloudiness where the drop meets the clear liquid.",
+        "targets": [
+          {
+            "instanceId": "hard-water-precipitation",
+            "slotId": "completenessObservation"
+          }
+        ]
+      },
+      {
+        "id": "paperMassG",
+        "label": "Dry filter paper's mass",
+        "kind": "number",
+        "defaultValue": 0.553,
+        "unit": "g",
+        "min": 0.1,
+        "max": 2,
+        "help": "What the balance shows for the dry 9 cm paper.",
+        "targets": [
+          {
+            "instanceId": "filtration",
+            "slotId": "paperMassG"
+          },
+          {
+            "instanceId": "drying",
+            "slotId": "paperMassG"
+          }
+        ]
+      },
+      {
+        "id": "watchGlassMassG",
+        "label": "Empty watch glass's mass",
+        "kind": "number",
+        "defaultValue": 30,
+        "unit": "g",
+        "min": 1,
+        "max": 100,
+        "help": "What the balance shows for the clean, dry, labelled watch glass.",
+        "targets": [
+          {
+            "instanceId": "drying",
+            "slotId": "watchGlassMassG"
+          }
+        ]
+      },
+      {
+        "id": "firstDryingMinutes",
+        "label": "First drying stage",
+        "kind": "number",
+        "defaultValue": 12,
+        "unit": "min",
+        "min": 10,
+        "max": 15,
+        "help": "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes.",
+        "targets": [
+          {
+            "instanceId": "drying",
+            "slotId": "firstDryingMinutes"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "fields": [
+          "targetVolumeMl",
+          "reagentVolumeMl"
+        ],
+        "plus": 32.25,
+        "atMost": 250,
+        "message": "The sample, the reagent and the rinses must fit in the 250 mL receiving flask: lower the sample or the reagent."
+      },
+      {
+        "fields": [
+          "reagentVolumeMl"
+        ],
+        "plus": 1,
+        "atMost": "reagent-beaker-1-volume",
+        "message": "The working portion must hold the reagent added and 1 mL more for the dropping pipette."
+      }
+    ]
   }
 ]
