@@ -9,7 +9,8 @@ and any change to a shipped file are still asked about one by one.
 **Emil approved the design as written on 2026-11-15** ("Approve as written"), with its numbers, its safety text,
 its three new materials and the drying part's waste-beaker choice. It is recorded in `DECISIONS.md`. The build
 follows it. The waste-beaker choice needed one new shared action, which Emil said yes to the same day ("Yes, add
-it", decision C4).
+it", decision C4). On 2026-11-16 Emil said "Yes, ship it" (decision C5), and the experiment ships as the fourth 3D
+experiment (`bcabdc3`, "Shipping" below).
 
 ## The design, for Emil to approve
 
@@ -442,6 +443,32 @@ What this playthrough does not show:
   whether a student would find the Bench list, think of Move… to clear the balance, or know the N key.
 - **Only guided mode was played.** Assessment mode was not.
 
+## Shipping
+
+Emil said "Yes, ship it" on 2026-11-16 (decision C5). The experiment ships as the fourth 3D experiment, in
+`bcabdc3`:
+
+- The saved document, `S12_browser_build_waste.experiment.json`, is now
+  `scripts/practice3d/experiments/determine-sulfate-in-water.json`. Its id is the only change. The Studio wrote
+  "untitled-experiment", as it does for every new experiment, so the id became the name the Studio gave the file
+  (friction 10).
+- `npm run practice3d:build` wrote the composed file to `public/labs-3d/`, the document's shipped copy to
+  `public/labs-3d/documents/`, and its entry in the experiments list, after the other three. The other three
+  experiments' files did not change.
+- Its notes are in `scripts/practice3d/experiments/README.md`, beside the other three's.
+
+Shipping found gap 6. The student route could not open the experiment. Five of its six parts carry the teacher's
+choices, so the composed file names them by ids that no file holds. The golden test, which opens every shipped
+experiment as the route does, failed on it. It is closed in the same commit, with 3D-only code, and the other three
+experiments compile exactly as before. The build, the proof and both playthroughs all built the experiment from its
+document, as the Studio does, so none of them could have met it.
+
+Then the student route was opened once at 1536 by 864, by a script. This was not a playthrough. The switcher lists
+the experiment fourth under Experiments. Its intro reads "6 parts, 59 steps", and the setup page shows the design's
+fields with their notes. After "Save setup and start", the player shows step 1 of 59 with the bench drawn and the
+"Barium waste" among the step card's items. There were no page or console errors. The screenshot is
+`renders/S12_shipped_player.jpg`.
+
 ## Checks
 
 After the first four fixes (last code change `11795b6`), as the brief names them:
@@ -468,18 +495,36 @@ After gap 2's fix (`4d7fce5`) and the rebuild:
 - the 3D tests, once, after the code change and before the sulfate test gained its eighth test: 53 files and 578
   tests, all passing.
 
+After shipping (`bcabdc3`):
+
+- the type-check: clean;
+- `goldenLabs.test.ts` added one entry, for the new experiment: 59 steps, 21 bench items, 59 completed by the
+  automatic player. The other three entries did not change;
+- the eight test files that read the shipped experiments (`milestoneB`, `goldenLabs`, `experimentDocument`,
+  `experimentBuild`, `lab3d`, `shelfRoutes`, `connections` and `acceptance`): 94 tests, all passing.
+  `experimentBuild` failed once, because it built each shipped experiment with the plain resolver. It passed once it
+  used the experiment's own resolver, the one the player now uses. `milestoneB` has nine tests now; the ninth checks
+  the shipped copy and plays it on the student route to 249.01 mg/L;
+- `npm run practice3d:check`: exits 0;
+- `npm run c3d:check`: exits 0. The sulfate experiment completes in 59 steps with 1 warning (the wet-paper rinse,
+  C2), and the other three print as before;
+- `npm run content:check`: exits 1 on the same 22 findings, with 246 actions.
+
+The whole 3D test set was not run again.
+
 Following the repository's rule, nothing else ran: no full suite, no browser matrix and no performance run.
 
 ## The count
 
-**Five gaps.** A gap is something outside the Studio that had to change, or still has to, for the experiment to
+**Six gaps.** A gap is something outside the Studio that had to change, or still has to, for the experiment to
 be right. By layer:
 
 - the editor: three (gaps 1, 3 and 4);
 - the check and the editor together: one (gap 5);
-- the shared action list and the drying part's sheet together: one (gap 2).
+- the shared action list and the drying part's sheet together: one (gap 2);
+- the 3D player's loader and the shipped-content check together: one (gap 6), found at shipping.
 
-**All five are closed.**
+**All six are closed.**
 
 - Four were closed with code that only the 3D Studio uses, each in its own commit: `78d40fe`, `2976e6a`, `1988acb`
   and `11795b6`. For those four, no content, no shared code and no shipped file changed.
@@ -487,15 +532,19 @@ be right. By layer:
   rest of that fix is 3D-only code: a part's sheet can now offer another kind of item for a job, and the drying part
   offers a waste container for the filtrate. The sink stays the default, so no shipped technique or experiment file
   changed. The generated parts library did, to list the new choice.
+- Gap 6 was closed in `bcabdc3`, the shipping commit, with 3D-only code. No other shipped experiment's file or
+  fingerprint changed.
 
-The target was zero. The honest count is five gaps, all closed: four in the 3D Studio alone, and one that needed a
-shared action as well.
+The target was zero. The honest count is six gaps, all closed: five in 3D-only code, and one that needed a shared
+action as well.
 
-None of the five would have stopped a student from finishing. Each was a wrong word or a wrong destination: the
-student would have read "Calcium carbonate", "Hard water sample" or "mg/L as CaCO3", or poured barium down the sink.
-The check cannot see any of these. It answers whether students can finish, not whether what they read is true.
+None of the first five would have stopped a student from finishing. Each was a wrong word or a wrong destination:
+the student would have read "Calcium carbonate", "Hard water sample" or "mg/L as CaCO3", or poured barium down the
+sink. The check cannot see any of these. It answers whether students can finish, not whether what they read is true.
+Gap 6 was the other kind: the shipped experiment would not have opened at all. The checks did see that one, as soon
+as the experiment shipped.
 
-**Nine frictions**, none changed. Each is something the Studio or the player could do, at a cost a teacher or a
+**Ten frictions**, none changed. Each is something the Studio or the player could do, at a cost a teacher or a
 student would notice. The fifth no longer happens in this experiment: it came from the sink step, which the waste
 beaker replaced. They are listed in `C3D_S12_GAPS.md`:
 
@@ -507,9 +556,10 @@ beaker replaced. They are listed in `C3D_S12_GAPS.md`:
 6. no Notebook in the Studio's preview;
 7. guided mode not pointing to the tongs or the scoop;
 8. the notebook showing a balance reading to three decimals;
-9. the step card naming the item a step expects by its kind, not by its label on the bench.
+9. the step card naming the item a step expects by its kind, not by its label on the bench;
+10. the id "untitled-experiment", set by hand at shipping.
 
-The last four were found by the playthrough. The seventh, eighth and ninth are the player's and are not new with
+Frictions 6 to 9 were found by the playthrough, and the tenth at shipping. The seventh, eighth and ninth are the player's and are not new with
 this experiment: the shipped hard-water experiment has the same steps and the same notebook, and its step card
 names the receiving flask "250 mL Erlenmeyer flask" in the same way.
 
@@ -558,3 +608,5 @@ Two gaps were not predicted:
   tool, has the guidance gap of friction 7.
 - **The preview has no Notebook (friction 6).** A teacher cannot see what students will have recorded without
   knowing a keyboard shortcut, or shipping the experiment.
+- **Its id is set by hand to ship it (friction 10).** The Studio names every new experiment "untitled-experiment".
+  Gap 6 will not come back: the student route now opens any shipped experiment whose parts carry choices.

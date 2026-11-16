@@ -118,6 +118,24 @@ reading the result would have been checked against the wrong unit.
 - The fix: a part's results are read through one place. There, the result of the step a teacher's formula replaces
   is "the answer to the formula", in the formula's unit.
 
+### 6. The student route could not open a shipped experiment whose parts carry choices. Closed in `bcabdc3`.
+
+Found at shipping, after Emil's yes (decision C5), not in the Studio. The Studio builds an experiment from its
+document, with each part made from the parts library with the document's choices, so the build, the proof and both
+playthroughs all worked. The student route (`#/3d/play/<id>`) builds a shipped experiment from its composed file
+instead. That file names five of this experiment's six parts by ids made from the choices, such as
+"measuring-volume-3d_7101ff53", and no file holds a technique by that id. So the route stopped on its first page
+with "Bundled technique not found in public index". The three experiments shipped before this one choose nothing, so
+none of them had shown it. The golden test, which opens every shipped experiment as the route does, found it.
+
+- Layer: the 3D player's loader (`labs3d.ts`), the shipped-content check (`check/shipped.ts`) and one test's own
+  loader (`shelfRoutes.test.ts`). Each had its own copy of the same resolver.
+- Kind of change: 3D-only code.
+- The fix: one function, `specialisedTechniques` in `compose.ts`, makes the parts a shipped document specialises, from
+  the document, as the build composed them. All three use it, after the parts the library names; the player also
+  checks each one against the bundled catalogue policy, as it does a part the library names. The other three
+  experiments compile exactly as before: their golden fingerprints did not change.
+
 ## Frictions: the Studio could do it, at a cost
 
 1. **The parts library lists the generic parts under their hard-water names.** They are "Hard-Water Calcium
@@ -183,3 +201,9 @@ reading the result would have been checked against the wrong unit.
      look for.
    - Found by the rerun playthrough, on the waste-beaker build.
    - Layer: the 3D player. 3D-only code. Not changed.
+10. **The Studio gives every new experiment the id "untitled-experiment", and has no control to change it.** To
+    ship it, the id was set by hand to `determine-sulfate-in-water`, the name the Studio gave the saved file. Nothing
+    else in the document was changed. Every new experiment shipped this way needs the same edit, because the build
+    refuses a document whose id is not its file's name.
+    - Found at shipping.
+    - Layer: the editor. 3D-only code. Not changed.
