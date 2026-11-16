@@ -212,6 +212,9 @@ check of how long a link real messaging tools accept.
 
 ## Questions for Emil
 
+Answered 2026-11-16, "Yes, all three": each recommendation below stands, and each is what was built, so nothing
+changed. Recorded in `planning/2026-09-23_lab-studio-3d/DECISIONS.md`.
+
 1. **When should Share tell the teacher to use the file instead of the link?** Recommended: keep the warning at
    8,000 characters for now. Today's four experiments make links of 2,490 to 6,647 characters with a 41-character
    address. Some chat tools, learning platforms and email clients cut or refuse long links, and which ones your
