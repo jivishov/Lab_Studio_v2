@@ -13,6 +13,7 @@ import { heldOnSeat, readingSeatZone } from "../bench/scene/setOn";
 import { benchMoveRequest, benchOpStepFor, chromStepFor, intentTypeForInteraction, markStepFor, mergeActionInput, pipetteStepFor, resolveTrayDrop, stepClockSeconds, tongsStepFor, toolTransferFor, type ReleaseOrigin } from "../adapters/sceneToIntent";
 import { nearestClearPoint, stablePlacementPoint } from "../adapters/stableBench";
 import { parkPointAfterInteraction } from "../adapters/twoDPlacement";
+import { hasAbility } from "../equipment3d/modelAbilities";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import { stepFlow, type StepFlow, placedInstanceId } from "./stepRules";
 import { usePlayerRuntime } from "../../player/usePlayerRuntime";
@@ -404,8 +405,10 @@ export const usePlayer3D = (definition: RuntimeDefinition, initialMode: RuntimeS
             return entry?.fill ? { kind: "liquid", volumeMl: moved, ...fillLevelMm(entry.fill, moved), style: sourceBefore.style } : undefined;
           })()
         : undefined;
-      const guideRodId = receiverId ? Object.values(result.action.equipmentRoleBindings ?? {}).includes("stirring-rod")
-        ? next.equipmentInstances.find((i) => i.definitionId === "stirring-rod" && i.location === "workbench")?.id : undefined : undefined;
+      // A filter step that binds a stirring rod (a model that declares stir-with) pours down it.
+      const guideKind = receiverId ? Object.values(result.action.equipmentRoleBindings ?? {}).find((kind) => hasAbility(kind, "stir-with")) : undefined;
+      const guideRodId = guideKind
+        ? next.equipmentInstances.find((i) => i.definitionId === guideKind && i.location === "workbench")?.id : undefined;
       const staged = pourStagingScene(before, next, definition, { sourceId, targetId });
       // The receiver under a filter is drawn as it was until the funnel drains into it.
       const staging = receiverId && coneAfter
