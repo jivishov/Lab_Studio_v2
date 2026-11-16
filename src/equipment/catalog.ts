@@ -596,7 +596,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
       {
         id: "hot-plate-stirrer-deck",
         label: "Hot plate heating surface",
-        accepts: ["beaker-150ml"],
+        accepts: ["beaker-100ml", "beaker-150ml"],
         x: 77,
         y: 34,
       },
