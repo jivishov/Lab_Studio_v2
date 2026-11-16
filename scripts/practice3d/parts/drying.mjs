@@ -317,6 +317,29 @@ const template = technique({
     { actionId: "precipitate-by-difference", effect: { classes: ["calculation-analysis"], targets: [{ domain: "analysis" }, { domain: "evidence" }] } }],
 });
 
+/**
+ * The filtrate's other way off the bench (decided 2026-11-15, stage S12, DECISIONS_FOR_EMIL C4): into a waste
+ * container, for a filtrate that must not go down the sink (the sulfate experiment's held barium). The sink stays the
+ * default. With a waste container the step pours into it under the waste action; the reducer's ordinary pour keeps
+ * the filtrate there and writes no notebook entry, so the drain's flag and tag go and the step is done when the pour is.
+ */
+const SINK_STEP = "actions/#filtrate-to-sink";
+const WASTE_CONTAINER = {
+  role: "waste-receiver",
+  replaces: "waste-drain",
+  drop: [`${SINK_STEP}/parameters/toDrain`, `${SINK_STEP}/parameters/tag`],
+  set: {
+    [`${SINK_STEP}/atomId`]: "atom.transfer.filtrate-to-waste-container",
+    [`${SINK_STEP}/label`]: "Pour the filtrate into the {{item.lab-sink-1}}",
+    [`${SINK_STEP}/stateChanges/0`]: "Pour the filtrate into the {{item.lab-sink-1}}: changes the named equipment and contents only.",
+    [`${SINK_STEP}/feedback/success`]: "The filtrate is in the {{item.lab-sink-1}}.",
+    [`${SINK_STEP}/interaction/accessibleLabel`]: "Pour the filtrate into the {{item.lab-sink-1}}",
+    "process/nodes/#filtrate-to-sink-node/description": `Pour the filtrate from the {{noun.${FLASK}}} into the {{item.lab-sink-1}}.`,
+    "process/nodes/#filtrate-to-sink-node/validation/#filtrate-to-sink-node-done":
+      node("filtrate-to-sink", "Pour away the filtrate", "").validation[0],
+  },
+};
+
 const built = partFrom(template, {
   schemaVersion: 1,
   id: "drying",
@@ -330,7 +353,7 @@ const built = partFrom(template, {
     { itemId: FLASK, label: "the vessel holding the filtrate" },
     { itemId: "analytical-balance-1", label: "the balance" },
     { itemId: "heat-safe-pad-1", label: "the pad the hot glass cools on" },
-    { itemId: "lab-sink-1", label: "the sink the filtrate goes down" },
+    { itemId: "lab-sink-1", label: "where the filtrate goes: the sink, or a waste container", alternatives: [WASTE_CONTAINER] },
     { itemId: "watch-glass-1", label: "the watch glass the solid dries on" },
     { itemId: "crucible-tongs-1", label: "the tongs for the hot glass" },
     { itemId: SCOOP, label: "the tool that breaks up the solid" },

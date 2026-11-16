@@ -1,5 +1,5 @@
 import roleRegistryJson from "../../domain/equipmentRoleRegistry.json";
-import { atomFamilies } from "../../domain/atomRegistry";
+import { atomById, atomFamilies } from "../../domain/atomRegistry";
 import { sentenceEquipmentLabel } from "../../domain/equipmentLabels";
 import { interactionZoneById, v1InteractionZones } from "../../domain/interactionZones";
 import { emptyContents } from "../../domain/types";
@@ -15,7 +15,7 @@ import type {
 import { equipmentById } from "../../equipment/catalog";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import type { ContentsMaterial, FormulaChoice, MaterialChoice, PartChoices, ProductMaterial } from "./partChoices";
-import type { PartNeed, PartPreset, PartRecordKind, PartSheet } from "./partSheet";
+import type { PartJob, PartJobAlternative, PartNeed, PartPreset, PartRecordKind, PartSheet } from "./partSheet";
 
 /**
  * Turns a generic part and a teacher's choices into a technique that reads as if it had been written for them
@@ -308,31 +308,101 @@ const offers = (kind: string, needs: Needs): boolean => {
  * understood yet, or whose own kind the checks would not pass, keeps its own kind only. Sorted by id.
  */
 export const allowedKinds = (part: TechniqueDefinition, itemId: string): string[] => {
+  const own = benchItem(part, itemId, "allowedKinds").definitionId;
+  const allowed = kindsPassing(part, itemId) ?? [own];
+  // The item's own kind does the job as shipped; if the checks reject it, they misread how the item is used.
+  return allowed.includes(own) ? allowed : [own];
+};
+
+/** `allowedKinds` before the item's own kind is held to them: undefined when the item keeps its own kind only. */
+const kindsPassing = (part: TechniqueDefinition, itemId: string): string[] | undefined => {
   const item = benchItem(part, itemId, "allowedKinds");
   const roles = (part.composition?.equipmentRoles ?? []).filter((role) => role.sourceInstanceIds?.includes(itemId));
   const needs = needsOf(part, itemId);
-  if (!roles.length || needs.unknown.length) return [item.definitionId];
+  if (!roles.length || needs.unknown.length) return undefined;
   let candidates: string[] | undefined;
   const prohibited = new Set<string>();
   for (const role of roles) {
     const entry = registryRoles.get(role.roleId);
-    if (!entry) return [item.definitionId];
+    if (!entry) return undefined;
     candidates = candidates ? candidates.filter((kind) => entry.allowedEquipmentIds.includes(kind)) : [...entry.allowedEquipmentIds];
     for (const kind of entry.prohibitedEquipmentIds ?? []) prohibited.add(kind);
     if (entry.constraints?.readsQuantity === "volume") needs.scale = true;
   }
-  const allowed = (candidates ?? []).filter((kind) => !prohibited.has(kind) && handledAlike(kind, item.definitionId) && offers(kind, needs)).sort();
-  // The item's own kind does the job as shipped; if the checks reject it, they misread how the item is used.
-  return allowed.includes(item.definitionId) ? allowed : [item.definitionId];
+  return (candidates ?? []).filter((kind) => !prohibited.has(kind) && handledAlike(kind, item.definitionId) && offers(kind, needs)).sort();
 };
 
 /**
- * The kinds a part's sheet offers for a job: `allowedKinds` without those the sheet excludes, each for a reason the
- * registries do not record (a dropping pipette that cannot reach a 100 mL cylinder's liquid). Sorted by id.
+ * The part as it reads with the item doing its job the other way (S12, 2026-11-15): the role it gives up renamed in
+ * the part's roles and in every step's bindings, the alternative's values dropped and set. Strings set with
+ * placeholders are filled by the templates (`alternativeTemplates`). Throws when the alternative does not fit the part.
+ */
+const withAlternative = (part: TechniqueDefinition, where: string, itemId: string, alternative: PartJobAlternative): TechniqueDefinition => {
+  const changed = structuredClone(part);
+  const roles = changed.composition?.equipmentRoles ?? [];
+  const role = roles.find((entry) => entry.roleId === alternative.replaces);
+  if (!role?.sourceInstanceIds?.includes(itemId)) throw new Error(`${where}: "${itemId}" does not play the role "${alternative.replaces}" its alternative replaces.`);
+  // The role changes for every item that plays it, so it may be the item's alone.
+  if (role.sourceInstanceIds.length > 1) throw new Error(`${where}: the role "${alternative.replaces}" is played by more than "${itemId}", so it cannot change for "${itemId}" alone.`);
+  if (roles.some((entry) => entry.roleId === alternative.role)) throw new Error(`${where}: the part already has the role "${alternative.role}" that "${itemId}" would take.`);
+  if (!registryRoles.has(alternative.role)) throw new Error(`${where}: "${alternative.role}" is not a role in the registry.`);
+  role.roleId = alternative.role;
+  for (const action of changed.actions) {
+    const bindings = roleBindingsOf(action);
+    if (!Object.hasOwn(bindings, alternative.replaces)) continue;
+    (action as unknown as Obj).equipmentRoleBindings = Object.fromEntries(
+      Object.entries(bindings).map(([roleId, kind]) => [roleId === alternative.replaces ? alternative.role : roleId, kind]));
+  }
+  const missing = (path: string, what: string) => new Error(`${where}: the alternative for "${itemId}" ${what} "${path}", which "${part.id}" does not have.`);
+  for (const path of alternative.drop) {
+    const at = locate(changed, path);
+    if (!at) throw missing(path, "drops");
+    if (Array.isArray(at.parent)) at.parent.splice(at.key as number, 1);
+    else delete at.parent[at.key as string];
+  }
+  for (const [path, value] of Object.entries(alternative.set)) {
+    const at = locate(changed, path);
+    if (!at) throw missing(path, "sets");
+    (at.parent as Record<string | number, unknown>)[at.key] = structuredClone(value);
+  }
+  return changed;
+};
+
+/** The sheet's templates with the alternative's: none left where it drops or sets a value, its own placeholders added. */
+const alternativeTemplates = (templates: Record<string, string>, alternative: PartJobAlternative): Record<string, string> => {
+  const replaced = [...alternative.drop, ...Object.keys(alternative.set)];
+  const kept = Object.entries(templates).filter(([path]) => !replaced.some((at) => path === at || path.startsWith(`${at}/`)));
+  const added: Record<string, string> = {};
+  for (const [path, value] of Object.entries(alternative.set)) {
+    eachString(value, path, (at, text) => {
+      if (hasPlaceholder(text)) added[at] = text;
+    });
+  }
+  return { ...Object.fromEntries(kept), ...added };
+};
+
+/** The kinds an alternative offers for a job: those its role allows, other than the kinds the job's own role allows. */
+const alternativeKinds = (part: TechniqueDefinition, where: string, itemId: string, alternative: PartJobAlternative): string[] => {
+  const own = allowedKinds(part, itemId);
+  return (kindsPassing(withAlternative(part, where, itemId, alternative), itemId) ?? []).filter((kind) => !own.includes(kind));
+};
+
+/** The alternative a chosen kind takes the job by, or nothing when the job's own role allows the kind. */
+const alternativeFor = (part: TechniqueDefinition, sheet: PartSheet, job: PartJob, kind: string): PartJobAlternative | undefined =>
+  allowedKinds(part, job.itemId).includes(kind)
+    ? undefined
+    : job.alternatives?.find((alternative) => alternativeKinds(part, sheet.id, job.itemId, alternative).includes(kind));
+
+/**
+ * The kinds a part's sheet offers for a job: `allowedKinds` and those its alternatives allow, without those the sheet
+ * excludes, each for a reason the registries do not record (a dropping pipette that cannot reach a 100 mL cylinder's
+ * liquid). Sorted by id.
  */
 export const jobKinds = (part: TechniqueDefinition, sheet: PartSheet | undefined, itemId: string): string[] => {
-  const excluded = new Set((sheet?.jobs.find((job) => job.itemId === itemId)?.excludes ?? []).map((entry) => entry.kind));
-  return allowedKinds(part, itemId).filter((kind) => !excluded.has(kind));
+  const job = sheet?.jobs.find((entry) => entry.itemId === itemId);
+  const excluded = new Set((job?.excludes ?? []).map((entry) => entry.kind));
+  const others = (job?.alternatives ?? []).flatMap((alternative) => alternativeKinds(part, sheet!.id, itemId, alternative));
+  return [...new Set([...allowedKinds(part, itemId), ...others])].filter((kind) => !excluded.has(kind)).sort();
 };
 
 /** Rewrites, by item, every kind the part names for an item whose kind changes. Throws where it cannot tell. */
@@ -631,10 +701,19 @@ const apply = (part: TechniqueDefinition, sheet: PartSheet, choices: PartChoices
   }
   for (const [id, value] of Object.entries(choices.materials ?? {})) checkMaterial(sheet, id, value);
 
-  const technique = structuredClone(part);
-  if (choices.items) rewriteKinds(technique, part, choices.items);
+  // A kind only an alternative allows changes the part first: its role, the step that uses the item, and the templates.
+  let base = part;
+  let templates = sheet.templates;
+  for (const [itemId, kind] of Object.entries(choices.items ?? {})) {
+    const alternative = alternativeFor(part, sheet, sheet.jobs.find((job) => job.itemId === itemId)!, kind);
+    if (!alternative) continue;
+    base = withAlternative(base, sheet.id, itemId, alternative);
+    templates = alternativeTemplates(templates, alternative);
+  }
+  const technique = structuredClone(base);
+  if (choices.items) rewriteKinds(technique, base, choices.items);
   for (const [itemId, label] of Object.entries(choices.labels ?? {})) benchItem(technique, itemId, sheet.id).label = label;
-  applyTemplates(technique, sheet, choices);
+  applyTemplates(technique, templates === sheet.templates ? sheet : { ...sheet, templates }, choices);
   for (const input of sheet.materials) {
     const value = materialValue(sheet, choices, input.id);
     if (input.type === "contents" && !isProduct(value)) {
@@ -816,9 +895,48 @@ export const partFrom = (template: TechniqueDefinition, sheet: Omit<PartSheet, "
         throw new Error(`${full.id}: "${job.itemId}" excludes ${entry.kind}, which is its own kind or not allowed anyway.`);
       }
     }
+    for (const alternative of job.alternatives ?? []) checkAlternative(part, full, job, alternative);
   }
   checkDeclarations(part, full);
   return { part, sheet: full };
+};
+
+/**
+ * Throws unless an alternative offers a kind the job's own role does not, and the part specialises with each such
+ * kind into steps the atom registry accepts: every step that binds the new role names an atom of the step's verb
+ * and interaction whose required roles it binds and whose roles cover its bindings, and is not judged done by a
+ * notebook tag it no longer records.
+ */
+const checkAlternative = (part: TechniqueDefinition, sheet: PartSheet, job: PartJob, alternative: PartJobAlternative): void => {
+  const where = `${sheet.id}: the alternative for "${job.itemId}" as "${alternative.role}"`;
+  const kinds = alternativeKinds(part, sheet.id, job.itemId, alternative);
+  if (!kinds.length) throw new Error(`${where} offers no kind the job's own role does not.`);
+  for (const kind of kinds) {
+    const technique = apply(part, sheet, { items: { [job.itemId]: kind } });
+    for (const action of technique.actions) {
+      const bindings = roleBindingsOf(action);
+      if (!Object.hasOwn(bindings, alternative.role)) continue;
+      const atom = action.atomId ? atomById.get(action.atomId) : undefined;
+      if (!atom) throw new Error(`${where}: "${action.id}" names no atom in the registry.`);
+      const unbound = atom.requiredRoles.filter((roleId) => !bindings[roleId]);
+      const unknown = Object.keys(bindings).filter((roleId) => ![...atom.requiredRoles, ...atom.optionalRoles].includes(roleId));
+      if (unbound.length || unknown.length) {
+        throw new Error(`${where}: "${action.id}" binds ${Object.keys(bindings).join(", ")}, but its atom "${atom.id}" takes ${atom.requiredRoles.join(", ")}.`);
+      }
+      const type = interactionOf(action)?.type;
+      if (atom.verb !== action.verb || (typeof type === "string" && !(atom.allowedInteractionTypes as readonly string[]).includes(type))) {
+        throw new Error(`${where}: "${action.id}" is a ${action.verb} by ${String(type)}, which its atom "${atom.id}" is not.`);
+      }
+      const records = recordsOf(action).notebook;
+      for (const node of technique.process.nodes.filter((entry) => entry.actionId === action.id)) {
+        for (const rule of node.validation as unknown as Array<{ type?: string; notebookTag?: string }>) {
+          if (rule.type === "notebookEntry" && !records.includes(rule.notebookTag ?? "")) {
+            throw new Error(`${where}: "${node.id}" is judged by the notebook tag "${rule.notebookTag}", which "${action.id}" no longer records.`);
+          }
+        }
+      }
+    }
+  }
 };
 
 /**

@@ -57,6 +57,26 @@ export interface PartJob {
    * reads (S05, 2026-11-10): a dropping pipette cannot reach a 20 mL line in a 100 mL cylinder.
    */
   excludes?: PartExclusion[];
+  /**
+   * Other ways to do the job, each under a role the item does not play by default, so the step that uses the item
+   * changes with it (S12, 2026-11-15): a waste container instead of the sink the filtrate goes down. The kinds the
+   * other role allows are offered beside the job's own; choosing one of them applies the alternative.
+   */
+  alternatives?: PartJobAlternative[];
+}
+
+/**
+ * One other way to do a job. Paths are addressed as `templates` are (`actions/#filtrate-to-sink/label`). The item's
+ * role `replaces` becomes `role`, in the part's roles and in every step that binds it; `drop` removes values; `set`
+ * writes values, and a string in it may hold the placeholders a template holds.
+ */
+export interface PartJobAlternative {
+  /** The role the item plays instead: "waste-receiver". */
+  role: string;
+  /** The role it plays by default and gives up: "waste-drain". */
+  replaces: string;
+  drop: string[];
+  set: Record<string, unknown>;
 }
 
 export interface PartExclusion {

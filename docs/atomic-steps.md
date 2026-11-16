@@ -29,7 +29,7 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
 
 ## Atoms
 
-245 atoms across 15 families.
+246 atoms across 15 families.
 
 | Atom | Family | Verb | Interactions | Required roles |
 |---|---|---|---|---|
@@ -273,6 +273,7 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
 | `atom.observe.break-up-precipitate` | gravimetry | `observe` | `recordNotebook` | `dried-assembly`, `solid-transfer-tool` |
 | `atom.cool.on-heat-safe-pad` | gravimetry | `cool` | `recordNotebook` | `dried-assembly`, `cooling-surface` |
 | `atom.transfer.filtrate-to-drain` | gravimetry | `transfer` | `pourInto` | `filtration-receiver`, `waste-drain` |
+| `atom.transfer.filtrate-to-waste-container` | gravimetry | `transfer` | `pourInto` | `filtration-receiver`, `waste-receiver` |
 | `atom.observe.set-crucible-lid-askew` | thermal-decomposition | `observe` | `recordNotebook` | `weighed-vessel` |
 | `atom.control.light-burner` | thermal-decomposition | `observe` | `recordNotebook` | `thermal-heating-instrument` |
 | `atom.control.set-burner-flame` | thermal-decomposition | `observe` | `recordNotebook` | `thermal-heating-instrument` |
@@ -1918,6 +1919,20 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
   - Only the source-approved filtrate goes down the drain, through the configured disposal (S-07).
 - Source examples:
   - `what-makes-hard-water-hard_2026-07-27.md` phase step `FD-12` (M)
+
+#### `atom.transfer.filtrate-to-waste-container`
+
+**Collect the filtrate in the designated waste container**
+
+- Verb: `transfer`
+- Allowed interaction types: `pourInto`
+- Required roles: `filtration-receiver`, `waste-receiver`
+- Optional roles: none
+- Evidence: receiving flask emptied into the designated waste container
+- Procedural constraints:
+  - The destination is the teacher-designated waste receiver, never a sink or an ordinary receiving vessel.
+  - The whole filtrate goes into the waste container, which keeps it for the configured disposal; nothing goes down the drain.
+  - Decided by the teacher on 2026-11-15 (Lab Studio 3D Milestone B, a filtrate that must not go down the sink); no dated plan states this step, so no source example is cited.
 
 ### Family: kinetics
 

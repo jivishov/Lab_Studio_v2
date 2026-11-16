@@ -7,7 +7,7 @@ import { checkPart, type PartVerdict } from "../check/checkPart";
 import type { CatalogueFile } from "../experiment/catalogue";
 import type { PartChoices } from "../experiment/partChoices";
 import type { PartSheet } from "../experiment/partSheet";
-import { allowedKinds, applyPreset, capacityProblems, kindNoun, presetOf, specialise } from "../experiment/specialise";
+import { allowedKinds, applyPreset, capacityProblems, jobKinds, kindNoun, partFrom, presetOf, specialise } from "../experiment/specialise";
 
 /**
  * The first two generic parts (composable 3D plan, stage S04, 2026-11-10; `proposals/C3D_GENERIC_PARTS_DESIGN.md`):
@@ -225,5 +225,69 @@ describe("generic parts (S04)", () => {
     const small = specialise(part, sheet, { items: { "graduated-cylinder-1": "graduated-cylinder-25ml" } });
     expect(capacityProblems(small, sheet, { "transfer-volume_ml": 20 })).toEqual([]);
     expect(capacityProblems(small, sheet, { "transfer-volume_ml": 40 }).length).toBeGreaterThan(0);
+  });
+});
+
+/**
+ * A job done another way (stage S12, 2026-11-15; DECISIONS_FOR_EMIL C4): Dry and Weigh's filtrate goes down the sink
+ * by default, or into a waste container under the shared action "Collect the filtrate in the designated waste
+ * container". Choosing the container changes the step, its role and how it is judged done; the sink stays as shipped.
+ */
+describe("a job done another way (S12)", () => {
+  const part = read<TechniqueDefinition>("techniques-3d/drying-practice.json");
+  const sheet = sheetOf("drying");
+  const WASTE: PartChoices = { items: { "lab-sink-1": "waste-beaker" }, labels: { "lab-sink-1": "Barium waste" } };
+  const step = (technique: TechniqueDefinition) => technique.actions.find((entry) => entry.id === "filtrate-to-sink")!;
+
+  it("offers the waste beaker beside the sink, and leaves the sink as shipped", () => {
+    expect(allowedKinds(part, "lab-sink-1")).toEqual(["lab-sink"]);
+    expect(jobKinds(part, sheet, "lab-sink-1")).toEqual(["lab-sink", "waste-beaker"]);
+    expect(specialise(part, sheet, {})).toEqual(part);
+    expect(applyPreset(part, sheet, "drying-3d")).toEqual(read("techniques-3d/drying-3d.json"));
+  });
+
+  it("pours into the waste container under the waste action, and says so", () => {
+    const technique = specialise(part, sheet, WASTE);
+    const action = step(technique);
+    expect(action.atomId).toBe("atom.transfer.filtrate-to-waste-container");
+    expect(action.parameters).not.toHaveProperty("toDrain");
+    expect(action.parameters).not.toHaveProperty("tag");
+    expect(action.parameters.targetDefinitionId).toBe("waste-beaker");
+    expect(action.interaction?.targetDefinitionId).toBe("waste-beaker");
+    expect((action as unknown as { equipmentRoleBindings: Record<string, string> }).equipmentRoleBindings)
+      .toEqual({ "filtration-receiver": "erlenmeyer-flask-250ml", "waste-receiver": "waste-beaker" });
+    expect(technique.composition!.equipmentRoles.find((role) => role.sourceInstanceIds?.includes("lab-sink-1")))
+      .toMatchObject({ roleId: "waste-receiver", allowedDefinitionIds: ["waste-beaker"] });
+    expect(technique.requiredEquipment).not.toContain("lab-sink");
+    const node = technique.process.nodes.find((entry) => entry.actionId === "filtrate-to-sink")!;
+    expect(node.validation).toEqual([{ id: "filtrate-to-sink-node-done", type: "actionEvidence", label: "Action filtrate-to-sink was completed.", actionId: "filtrate-to-sink" }]);
+    expect(action.label).toBe("Pour the filtrate into the barium waste");
+    expect(node.description).toBe("Pour the filtrate from the flask into the barium waste.");
+    expect(studentText(technique)).not.toMatch(/sink|drain/i);
+  });
+
+  // Played through in the sulfate experiment (`milestoneB.test.ts`): Dry and Weigh cannot be played alone, as shipped
+  // either, since its first step stands in for a weighing another part does.
+  it("does the same in the twin experiments compose", () => {
+    const twin = applyPreset(part, sheet, "drying-3d", WASTE);
+    expect(twin.id).toMatch(/^drying-3d_[0-9a-f]{8}$/);
+    expect(step(twin).atomId).toBe("atom.transfer.filtrate-to-waste-container");
+    expect(step(twin).parameters).not.toHaveProperty("toDrain");
+  });
+
+  it("refuses an alternative that does not fit the part or the atom registry", () => {
+    const withAlternative = (change: (alternative: NonNullable<PartSheet["jobs"][number]["alternatives"]>[number]) => void): PartSheet => {
+      const changed = structuredClone(sheet);
+      change(changed.jobs.find((job) => job.itemId === "lab-sink-1")!.alternatives![0]);
+      return changed;
+    };
+    const { templates: _templates, ...bare } = sheet;
+    const rebuild = (changed: PartSheet) => partFrom(part, { ...bare, jobs: changed.jobs });
+    expect(() => rebuild(sheet)).not.toThrow();
+    expect(() => specialise(part, withAlternative((entry) => { entry.replaces = "filtration-receiver"; }), WASTE)).toThrow(/does not play the role/);
+    expect(() => specialise(part, withAlternative((entry) => { entry.drop.push("actions/#no-such-step/parameters/x"); }), WASTE)).toThrow(/does not have/);
+    expect(() => rebuild(withAlternative((entry) => { delete entry.set["actions/#filtrate-to-sink/atomId"]; }))).toThrow(/its atom "atom.transfer.filtrate-to-drain" takes/);
+    expect(() => rebuild(withAlternative((entry) => { delete entry.set["process/nodes/#filtrate-to-sink-node/validation/#filtrate-to-sink-node-done"]; })))
+      .toThrow(/notebook tag "filtrate-disposed"/);
   });
 });

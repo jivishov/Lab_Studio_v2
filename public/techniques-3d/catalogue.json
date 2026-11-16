@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-1437f5c9",
+  "version": "catalogue-fnv1a-557741c4",
   "parts": [
     {
       "schemaVersion": 1,
@@ -747,10 +747,35 @@
         },
         {
           "itemId": "lab-sink-1",
-          "label": "the sink the filtrate goes down",
+          "label": "where the filtrate goes: the sink, or a waste container",
+          "alternatives": [
+            {
+              "role": "waste-receiver",
+              "replaces": "waste-drain",
+              "drop": [
+                "actions/#filtrate-to-sink/parameters/toDrain",
+                "actions/#filtrate-to-sink/parameters/tag"
+              ],
+              "set": {
+                "actions/#filtrate-to-sink/atomId": "atom.transfer.filtrate-to-waste-container",
+                "actions/#filtrate-to-sink/label": "Pour the filtrate into the {{item.lab-sink-1}}",
+                "actions/#filtrate-to-sink/stateChanges/0": "Pour the filtrate into the {{item.lab-sink-1}}: changes the named equipment and contents only.",
+                "actions/#filtrate-to-sink/feedback/success": "The filtrate is in the {{item.lab-sink-1}}.",
+                "actions/#filtrate-to-sink/interaction/accessibleLabel": "Pour the filtrate into the {{item.lab-sink-1}}",
+                "process/nodes/#filtrate-to-sink-node/description": "Pour the filtrate from the {{noun.erlenmeyer-flask-250ml-1}} into the {{item.lab-sink-1}}.",
+                "process/nodes/#filtrate-to-sink-node/validation/#filtrate-to-sink-node-done": {
+                  "id": "filtrate-to-sink-node-done",
+                  "type": "actionEvidence",
+                  "label": "Action filtrate-to-sink was completed.",
+                  "actionId": "filtrate-to-sink"
+                }
+              }
+            }
+          ],
           "kind": "lab-sink",
           "allowedKinds": [
-            "lab-sink"
+            "lab-sink",
+            "waste-beaker"
           ]
         },
         {

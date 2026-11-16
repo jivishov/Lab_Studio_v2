@@ -99,6 +99,8 @@ const PARTS: Record<string, ExpectedPart> = {
   // Alone, its stand-in step notes the filter paper's mass, which the filtration part records in an experiment.
   ...eachKind("FAIL", "Dry and Weigh a Precipitate", "drying-practice", [
     "erlenmeyer-flask-250ml-1 as beaker-250ml",
+    // The waste container the filtrate may go into instead of the sink (S12, 2026-11-15, DECISIONS_FOR_EMIL C4).
+    "lab-sink-1 as waste-beaker",
     "scoopula-1 as spatula",
   ], "completes in 26 steps; 1 error", [DRYING_OVENS], false),
   // Not generic yet (S05 converts only the hard-water chain): each preset experiments compose, from its own file.
