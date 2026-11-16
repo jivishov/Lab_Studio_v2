@@ -60,6 +60,8 @@ def build(coll, M):
         'pour': {'lipMm': [-R_TOP, 0.0, H], 'tiltDeg': 115.0, 'style': 'pour'},
         'graduations': None,
         'solidRest': {'centreMm': [0.0, 0.0, FLOOR], 'radiusMm': 9.0},
+        # The approved empty mass a balance reading starts from (decided 2026-09-25; S14 moved it here).
+        'emptyMassG': 25,
         'stateObjects': [
             {'stateKeys': ['lid'], 'default': 'closed',
              'objects': {'closed': ['Crucible_lid', 'Crucible_lid_knob'], 'askew': ['Crucible_lid_askew', 'Crucible_lid_askew_knob']}},

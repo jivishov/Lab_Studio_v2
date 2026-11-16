@@ -24,6 +24,9 @@ def build(coll, M):
     build_stand(coll, M, root)
     x, y, _ = ring_centre()
     registry = stand_registry_base()
+    # A large station, kept at the side station rather than on the shelf (decision 2), and set down at the back of
+    # the bench behind the working row, where the 2D bench stands it: abilities nothing drawn implies (S14).
+    registry['abilities'] = ['side-station', 'back-of-bench']
     registry['anchors'] = {
         'ring-stand-funnel-seat': {'positionMm': [x, y, round(ring_funnel_tip_z(), 2)]},
         'ring-stand-clay-triangle-seat': {'positionMm': [x, y, TRIANGLE_Z]},

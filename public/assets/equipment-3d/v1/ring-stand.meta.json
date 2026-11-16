@@ -15,6 +15,10 @@
     "graduations": null,
     "displays": [],
     "states": {},
+    "abilities": [
+      "side-station",
+      "back-of-bench"
+    ],
     "anchors": {
       "ring-stand-funnel-seat": {
         "positionMm": [
@@ -84,7 +88,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/ring_stand.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "292271e73505ff4737ac3884b81e9cc5b38c49c98a7d0b96b0ae40772a261391",
+    "sourceHash": "6f2c7e9d3f64cd8b6b8ea4c0a097206283c1a9483c96c846526d431cef97dc19",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

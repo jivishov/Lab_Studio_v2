@@ -53,6 +53,9 @@
       "Flame_blue_outer",
       "Flame_gentle_outer"
     ],
+    "abilities": [
+      "side-station"
+    ],
     "anchors": {},
     "displays": [],
     "states": {}
@@ -85,7 +88,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/bunsen_burner.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "f0fd7fa95cf7c0b83ec9fd94933b176544f6a8c071055345d2ef5c63b399b08c",
+    "sourceHash": "0935a621b69adacf8809725eb5cfc1f41f4b5745b3cedecfec3a490f72acb4cb",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

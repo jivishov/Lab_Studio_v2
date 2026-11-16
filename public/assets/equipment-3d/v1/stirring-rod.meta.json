@@ -21,6 +21,9 @@
         -100.0
       ]
     },
+    "abilities": [
+      "stir-with"
+    ],
     "anchors": {},
     "displays": [],
     "states": {}
@@ -48,7 +51,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/stirring_rod.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "53ecdf34d9d323edd0d2acc4b07a2391eef38e316dbed1c6210968d7f47d83f6",
+    "sourceHash": "a0f156c4d8019cfae67fff2b685d790ecdf0aa5cb28490f62745f1aff84b988a",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

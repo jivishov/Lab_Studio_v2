@@ -88,6 +88,8 @@ def build(coll, M):
         'pour': {'lipMm': [-round(lip, 2), -round(lip, 2), DEPTH], 'tiltDeg': 70.0, 'style': 'pour'},
         'graduations': None,
         'solidRest': {'centreMm': [0.0, 0.0, T], 'radiusMm': 20.0},
+        # The approved empty mass a balance reading starts from (decided 2026-09-25; S14 moved it here).
+        'emptyMassG': 1.5,
         'anchors': {},
         'displays': [],
         'states': {},

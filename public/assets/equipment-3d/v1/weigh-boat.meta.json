@@ -30,6 +30,7 @@
       ],
       "radiusMm": 20.0
     },
+    "emptyMassG": 1.5,
     "anchors": {},
     "displays": [],
     "states": {}
@@ -57,7 +58,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/weigh_boat.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "a4bb69b0d9768f37cea062f1beec8e662585dd678a7123b89779f9691aab19fc",
+    "sourceHash": "26bd75bfaf95e34ed9dcf0faa669f5579fe1da4800c738320fdd9cdc0da70f1e",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

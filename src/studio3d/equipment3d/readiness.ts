@@ -1,5 +1,5 @@
 import registryJson from "./registry.json";
-import type { Equipment3DEntry, Equipment3DRegistry } from "./types";
+import { DECLARED_MODEL_ABILITIES, type Equipment3DEntry, type Equipment3DRegistry } from "./types";
 
 const fail = (path: string, expected: string): never => {
   throw new Error(`equipment3d registry: ${path} must be ${expected}.`);
@@ -53,6 +53,13 @@ export const parseEquipment3DRegistry = (json: unknown): Equipment3DRegistry => 
     if (isRecord(entry.graduations)) oneOf(entry.graduations.unit, ["mL"] as const, `${at}.graduations.unit`);
     if (!isRecord(entry.anchors)) fail(`${at}.anchors`, "an object keyed by zone id");
     if (!Array.isArray(entry.displays)) fail(`${at}.displays`, "an array");
+    if (entry.abilities !== undefined) {
+      if (!Array.isArray(entry.abilities)) fail(`${at}.abilities`, "an array");
+      (entry.abilities as unknown[]).forEach((ability, k) => oneOf(ability, DECLARED_MODEL_ABILITIES, `${at}.abilities[${k}]`));
+    }
+    if (entry.emptyMassG !== undefined && !(typeof entry.emptyMassG === "number" && entry.emptyMassG > 0)) {
+      fail(`${at}.emptyMassG`, "a positive number of grams");
+    }
     if (!isRecord(entry.provenance) || typeof entry.provenance.sourceHash !== "string") {
       fail(`${at}.provenance.sourceHash`, "a string");
     }

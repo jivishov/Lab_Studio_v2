@@ -10,8 +10,9 @@ import {
   stepNeeds,
   unmetNeeds,
 } from "../equipment3d/modelAbilities";
-import { equipment3dEntry, equipment3dRegistry } from "../equipment3d/readiness";
-import type { Equipment3DEntry } from "../equipment3d/types";
+import registryJson from "../equipment3d/registry.json";
+import { equipment3dEntry, equipment3dRegistry, parseEquipment3DRegistry } from "../equipment3d/readiness";
+import { DECLARED_MODEL_ABILITIES, type Equipment3DEntry } from "../equipment3d/types";
 
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 const entries = equipment3dRegistry.entries;
@@ -27,6 +28,22 @@ describe("what each 3D model can do", () => {
 
   it("gives every derived ability to at least one model", () => {
     for (const ability of DERIVED_MODEL_ABILITIES) expect(holders(ability), ability).not.toHaveLength(0);
+  });
+
+  it("gives every declared ability to at least one model, from its Blender module", () => {
+    for (const ability of DECLARED_MODEL_ABILITIES) expect(holders(ability), ability).not.toHaveLength(0);
+    expect(holders("stir-with")).toEqual(["stirring-rod"]);
+    expect(holders("back-of-bench")).toEqual(["ring-stand"]);
+    expect(holders("side-station").sort()).toEqual(["bunsen-burner", "ring-stand"]);
+  });
+
+  it("refuses a declared ability or an empty mass the registry contract does not know", () => {
+    const withAbility = clone(registryJson) as { entries: Array<Record<string, unknown>> };
+    withAbility.entries[0].abilities = ["fly"];
+    expect(() => parseEquipment3DRegistry(withAbility)).toThrow(/abilities\[0\]/);
+    const withMass = clone(registryJson) as { entries: Array<Record<string, unknown>> };
+    withMass.entries[0].emptyMassG = -1;
+    expect(() => parseEquipment3DRegistry(withMass)).toThrow(/emptyMassG/);
   });
 
   it("lets everything but room scenery be carried", () => {

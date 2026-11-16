@@ -23,6 +23,8 @@ def build(coll, M):
         'grip': {'heightMm': L * 0.7},
         'graduations': None,
         'benchRest': {'rollDeg': -90.0, 'liftMm': RR, 'shiftMm': [0.0, -L / 2]},
+        # It stirs the vessel it stands in: an ability nothing drawn implies (S14, modelAbilities.ts).
+        'abilities': ['stir-with'],
         'anchors': {},
         'displays': [],
         'states': {},

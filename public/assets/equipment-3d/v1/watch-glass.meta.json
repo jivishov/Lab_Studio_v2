@@ -20,6 +20,7 @@
       ],
       "radiusMm": 18.0
     },
+    "emptyMassG": 30,
     "anchors": {
       "watch-glass-paper-seat": {
         "positionMm": [
@@ -56,7 +57,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/watch_glass.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "0c7826f5887ece9cf789614edbf4d84d4ffb7c1c5df83478d2200a30a82275b6",
+    "sourceHash": "c3b8fab9100aba4e4296bc67b99747b5ad15de741d44d5aa14bf6076a6b738f7",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

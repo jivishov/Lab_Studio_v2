@@ -38,6 +38,8 @@ def build(coll, M):
         'fill': {'innerProfileMm': inner, 'capacityMl': 250, 'meniscus': 'concave'},
         # A settled precipitate lies on the floor (Precipitation's drop test).
         'solidRest': {'centreMm': [0.0, 0.0, FLOOR], 'radiusMm': BORE - 3.0},
+        # The approved empty mass a balance reading starts from (decided 2026-09-25; S14 moved it here).
+        'emptyMassG': 100,
         'graduations': None,
         # The stirring rod stands in the beaker with its tip on the floor on the spout's side and leans
         # across to rest against the far rim (30 degrees from upright), seen side-on from the front.

@@ -29,6 +29,7 @@
       ],
       "radiusMm": 9.0
     },
+    "emptyMassG": 25,
     "stateObjects": [
       {
         "stateKeys": [
@@ -81,7 +82,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/crucible_with_lid.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "226ab22b081a60d3418806eb66a25b4a98721fb2b63525766c78e45239a764bc",
+    "sourceHash": "4857a523df2d8490a27e3f92b2a11f8dd45defccb6d7ceb443d39e1c978de5bb",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

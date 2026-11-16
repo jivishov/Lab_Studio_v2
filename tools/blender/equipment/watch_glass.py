@@ -33,6 +33,8 @@ def build(coll, M):
         'grip': {'heightMm': 6.0},
         'graduations': None,
         'solidRest': {'centreMm': [0.0, 0.0, seat_z], 'radiusMm': 18.0},
+        # The approved empty mass a balance reading starts from (decided 2026-09-25; S14 moved it here).
+        'emptyMassG': 30,
         'anchors': {'watch-glass-paper-seat': {'positionMm': [0.0, 0.0, seat_z]}},
         'displays': [],
         'states': {},

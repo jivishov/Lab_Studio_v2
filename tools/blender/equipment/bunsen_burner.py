@@ -105,6 +105,9 @@ def build(coll, M):
         ],
         # Each flame flickers slightly while shown (not under reduced motion).
         'flicker': ['Flame_yellow', 'Flame_blue_outer', 'Flame_gentle_outer'],
+        # A large station, kept at the side station rather than on the shelf (decision 2): an ability nothing
+        # drawn implies (S14, modelAbilities.ts).
+        'abilities': ['side-station'],
         'anchors': {},
         'displays': [],
         'states': {},

@@ -206,6 +206,7 @@
         ],
         "radiusMm": 30.4
       },
+      "emptyMassG": 100,
       "graduations": null,
       "anchors": {
         "beaker-250ml-stirring-rod-rest": {
@@ -235,7 +236,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/beaker_250ml.py",
-        "sourceHash": "5d1c8553fde158f65e51221bf7c8d8e2f7b85d9f9561e753a4a371d4b52a2f14"
+        "sourceHash": "20d762097eaa8d04c0bff701a29664d4d11c6b24ed4002d74b87d768908f7d04"
       }
     },
     {
@@ -368,6 +369,9 @@
         "Flame_blue_outer",
         "Flame_gentle_outer"
       ],
+      "abilities": [
+        "side-station"
+      ],
       "anchors": {},
       "displays": [],
       "states": {},
@@ -386,7 +390,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/bunsen_burner.py",
-        "sourceHash": "f0fd7fa95cf7c0b83ec9fd94933b176544f6a8c071055345d2ef5c63b399b08c"
+        "sourceHash": "0935a621b69adacf8809725eb5cfc1f41f4b5745b3cedecfec3a490f72acb4cb"
       }
     },
     {
@@ -701,6 +705,7 @@
         ],
         "radiusMm": 9.0
       },
+      "emptyMassG": 25,
       "stateObjects": [
         {
           "stateKeys": [
@@ -743,7 +748,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/crucible_with_lid.py",
-        "sourceHash": "226ab22b081a60d3418806eb66a25b4a98721fb2b63525766c78e45239a764bc"
+        "sourceHash": "4857a523df2d8490a27e3f92b2a11f8dd45defccb6d7ceb443d39e1c978de5bb"
       }
     },
     {
@@ -1941,6 +1946,10 @@
       "graduations": null,
       "displays": [],
       "states": {},
+      "abilities": [
+        "side-station",
+        "back-of-bench"
+      ],
       "anchors": {
         "ring-stand-funnel-seat": {
           "positionMm": [
@@ -2000,7 +2009,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/ring_stand.py",
-        "sourceHash": "292271e73505ff4737ac3884b81e9cc5b38c49c98a7d0b96b0ae40772a261391"
+        "sourceHash": "6f2c7e9d3f64cd8b6b8ea4c0a097206283c1a9483c96c846526d431cef97dc19"
       }
     },
     {
@@ -2490,6 +2499,9 @@
           -100.0
         ]
       },
+      "abilities": [
+        "stir-with"
+      ],
       "anchors": {},
       "displays": [],
       "states": {},
@@ -2508,7 +2520,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/stirring_rod.py",
-        "sourceHash": "53ecdf34d9d323edd0d2acc4b07a2391eef38e316dbed1c6210968d7f47d83f6"
+        "sourceHash": "a0f156c4d8019cfae67fff2b685d790ecdf0aa5cb28490f62745f1aff84b988a"
       }
     },
     {
@@ -3052,6 +3064,7 @@
         ],
         "radiusMm": 18.0
       },
+      "emptyMassG": 30,
       "anchors": {
         "watch-glass-paper-seat": {
           "positionMm": [
@@ -3078,7 +3091,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/watch_glass.py",
-        "sourceHash": "0c7826f5887ece9cf789614edbf4d84d4ffb7c1c5df83478d2200a30a82275b6"
+        "sourceHash": "c3b8fab9100aba4e4296bc67b99747b5ad15de741d44d5aa14bf6076a6b738f7"
       }
     },
     {
@@ -3111,6 +3124,7 @@
         ],
         "radiusMm": 20.0
       },
+      "emptyMassG": 1.5,
       "anchors": {},
       "displays": [],
       "states": {},
@@ -3129,7 +3143,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/weigh_boat.py",
-        "sourceHash": "a4bb69b0d9768f37cea062f1beec8e662585dd678a7123b89779f9691aab19fc"
+        "sourceHash": "26bd75bfaf95e34ed9dcf0faa669f5579fe1da4800c738320fdd9cdc0da70f1e"
       }
     },
     {
