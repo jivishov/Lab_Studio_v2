@@ -4,8 +4,10 @@ Real beakers and Erlenmeyer flasks carry an approximate white scale beside their
 drawn, never claimed: the registry entry of a vessel that prints one keeps `graduations: None`, so the
 viewer never reads a volume from it, and the measuring vessels (cylinders, pipettes) stay the ones read.
 Those measuring vessels draw their claimed scales with `graduation_scale` (shared 2026-10-10).
+`check_capacity` refuses a fill profile that holds less than its catalogue capacity (shared by the
+bottle, beaker, cylinder and conical flask builders, 2026-11-16).
 """
-from labeq.geometry import level_for_volume_mm
+from labeq.geometry import level_for_volume_mm, profile_volume_ml
 
 
 def approximate_scale(inner, first_ml, last_ml, step_ml=25, number_every_ml=50):
@@ -40,3 +42,10 @@ def graduation_scale(fill, marks, volume, label, major_every, mid_every, ticks, 
         else:
             pieces.append(('rect', -min_w, min_w, z - min_h, z + min_h, min_n))
     return pieces
+
+
+def check_capacity(inner, capacity_ml):
+    """Refuse an inner profile that holds less than `capacity_ml`, as the validator would."""
+    held = profile_volume_ml(inner)
+    if held < capacity_ml:
+        raise ValueError(f'the fill profile holds {held:.1f} mL, below {capacity_ml} mL')

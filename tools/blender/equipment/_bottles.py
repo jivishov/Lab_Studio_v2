@@ -8,8 +8,7 @@ Pack 1 roles (a pour source, or the solid poured in dissolve) need an open mouth
 show a state the runtime does not have. Only the capacity is printed: the same definitions hold
 different reagents in different techniques, so a contents label would be false for some.
 """
-import math
-
+from equipment._scales import check_capacity  # noqa: F401  (the bottle modules import it from here)
 from labeq.geometry import FRONT, helix_thread_mesh, lathe, make_obj, new_root, rounded, set_material_index
 from labeq.markings import markings
 
@@ -57,13 +56,3 @@ def build_lab_bottle(coll, M, spec):
         'states': {'closure': 'open'},
     }
     return root, registry, inner
-
-
-def check_capacity(inner, capacity_ml):
-    vol = 0.0
-    for (r0, z0), (r1, z1) in zip(inner, inner[1:]):
-        h = z1 - z0
-        if h > 0:
-            vol += math.pi * h * (r0 * r0 + r0 * r1 + r1 * r1) / 3.0
-    if vol / 1000.0 < capacity_ml:
-        raise ValueError(f'bottle holds {vol / 1000.0:.1f} mL, below {capacity_ml} mL')
