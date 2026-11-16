@@ -38,7 +38,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
  * Models no shipped technique uses yet, checked with the pack their family ships in so the validator looks at
  * them (S15, decided 2026-11-16): a new glassware size joins its siblings' pack.
  */
-const EXTRA_DEFINITIONS_BY_PACK: Record<number, string[]> = {};
+const EXTRA_DEFINITIONS_BY_PACK: Record<number, string[]> = {
+  2: ["beaker-100ml"],
+};
 
 /** Labs with a custom route in `src/App.tsx` (`customPlayerRoutes`); never flattened (plan E4). */
 const CUSTOM_ROUTE_LABS = new Set(["acid-base-titration-curves", "green-chemistry-mixture-purification"]);

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-557741c4",
+  "version": "catalogue-fnv1a-5507be02",
   "parts": [
     {
       "schemaVersion": 1,
@@ -28,6 +28,7 @@
           "label": "the vessel the sample is poured into",
           "kind": "beaker-250ml",
           "allowedKinds": [
+            "beaker-100ml",
             "beaker-150ml",
             "beaker-250ml",
             "erlenmeyer-flask-250ml"
@@ -203,6 +204,7 @@
           "label": "the working beaker of reagent",
           "kind": "beaker-150ml",
           "allowedKinds": [
+            "beaker-100ml",
             "beaker-150ml",
             "beaker-250ml"
           ]
@@ -500,6 +502,7 @@
           "label": "the vessel the settled mixture is poured from",
           "kind": "beaker-250ml",
           "allowedKinds": [
+            "beaker-100ml",
             "beaker-150ml",
             "beaker-250ml",
             "erlenmeyer-flask-250ml"
@@ -1213,6 +1216,7 @@
           "label": "the small vessel of sample the pipette draws from",
           "kind": "beaker-150ml",
           "allowedKinds": [
+            "beaker-100ml",
             "beaker-150ml",
             "beaker-250ml"
           ]

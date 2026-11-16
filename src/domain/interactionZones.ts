@@ -107,7 +107,7 @@ export const v1InteractionZones: InteractionZone[] = [
   zone(
     "hot-plate-stirrer-deck",
     "hot-plate-stirrer",
-    ["beaker-150ml"],
+    ["beaker-100ml", "beaker-150ml"],
     "placedOn",
   ),
   zone("funnel-stand-paper-seat", "funnel-stand", ["filter-paper"], "inserted"),

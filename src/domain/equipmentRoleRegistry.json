@@ -65,6 +65,7 @@
         "mustBeCooledBeforeWeighing": true
       },
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
         "crucible-with-lid",
@@ -98,6 +99,7 @@
         "readsQuantity": "volume"
       },
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "burette-50ml",
         "graduated-cylinder",
@@ -140,6 +142,7 @@
         "readsQuantity": "volume"
       },
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "burette-50ml",
         "graduated-cylinder",
@@ -224,6 +227,7 @@
         "excessIsTeacherConfigured": true
       },
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
         "burette-50ml",
@@ -241,6 +245,7 @@
         "retainsPrecipitateUntilFiltered": true
       },
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
         "erlenmeyer-flask-250ml"
@@ -256,6 +261,7 @@
       "kind": "vessel",
       "constraints": {},
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
         "crucible-with-lid",
@@ -279,6 +285,7 @@
         "openMouthForTitrantAddition": true
       },
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
         "erlenmeyer-flask-250ml"
@@ -292,6 +299,7 @@
       "receiverSelection": {
         "default": "erlenmeyer-flask-250ml",
         "documentedException": [
+          "beaker-100ml",
           "beaker-150ml",
           "beaker-250ml"
         ],
@@ -393,6 +401,7 @@
         "mustBeAlignedUnderOutlet": true
       },
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
         "erlenmeyer-flask-250ml",
@@ -425,6 +434,7 @@
         "pourRateIsValidated": true
       },
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
         "erlenmeyer-flask-250ml"
@@ -437,6 +447,7 @@
       "kind": "vessel",
       "constraints": {},
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
         "erlenmeyer-flask-250ml",
@@ -785,6 +796,7 @@
         "mustHoldEnoughLiquidToCoverProbe": true
       },
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
         "erlenmeyer-flask-250ml",
@@ -1056,6 +1068,7 @@
         "contentsMustBeIdentified": true
       },
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml"
       ],
@@ -1194,6 +1207,7 @@
         "preservesMeasuredProvenance": true
       },
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
         "graduated-cylinder",
@@ -1288,6 +1302,7 @@
       "kind": "vessel",
       "constraints": {},
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml"
       ],
@@ -1299,6 +1314,7 @@
       "kind": "vessel",
       "constraints": {},
       "allowedEquipmentIds": [
+        "beaker-100ml",
         "beaker-150ml",
         "beaker-250ml",
         "test-tube"

@@ -33,13 +33,13 @@ const PARTS: Record<string, Part> = {
 const ALLOWED: Record<string, Record<string, string[]>> = {
   transfer: {
     "graduated-cylinder-1": ["graduated-cylinder", "graduated-cylinder-25ml"],
-    "beaker-250ml-1": ["beaker-150ml", "beaker-250ml", "erlenmeyer-flask-250ml"],
+    "beaker-250ml-1": ["beaker-100ml", "beaker-150ml", "beaker-250ml", "erlenmeyer-flask-250ml"],
     "wash-bottle-1": ["distilled-water-bottle", "wash-bottle"],
   },
   precipitation: {
     // Only the 250 mL beaker has a rest the stirring rod stands in.
     "beaker-250ml-1": ["beaker-250ml"],
-    "reagent-beaker-1": ["beaker-150ml", "beaker-250ml"],
+    "reagent-beaker-1": ["beaker-100ml", "beaker-150ml", "beaker-250ml"],
     "stirring-rod-1": ["stirring-rod"],
     "beral-pipette-1": ["beral-pipette"],
     "wash-bottle-1": ["distilled-water-bottle", "wash-bottle"],

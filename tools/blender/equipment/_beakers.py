@@ -23,10 +23,17 @@ THUMB_ELEVATION_DEG = 18
 # print_below_rim, the capacity print's height and where it sits; scale, the first and last mL of the
 # approximate scale; grip, the height the hand holds it at.
 BEAKERS = {
-    # 60 x 80 mm, the dimensions this model has carried since it was first built (2026-09-26).
+    # 50 x 70 mm: DURAN beaker, low form, with spout, 100 mL, cat. no. 21 106 24 (SCHOTT DURAN laboratory
+    # glassware catalogue, p. 53; ISO 3819). The catalogue gives no wall, floor, spout or print; those are the
+    # 150 mL beaker's, and the grip is a little over half its height, as on the other two (S15, 2026-11-16).
+    100: dict(R=25.0, wall=1.5, H=70.0, floor=2.0, spout_depth=10.0, spout=5.0,
+              print_size=4.0, print_below_rim=16.0, scale=(25, 75), grip=39.0),
+    # 60 x 80 mm, the dimensions this model has carried since it was first built (2026-09-26); the same
+    # catalogue's 150 mL low-form beaker, cat. no. 21 106 29.
     150: dict(R=30.0, wall=1.5, H=80.0, floor=2.0, spout_depth=10.0, spout=5.0,
               print_size=4.0, print_below_rim=16.0, scale=(25, 125), grip=45.0),
-    # 70 x 95 mm, the dimensions this model has carried since it was first built (Pack 2, 2026-10-05).
+    # 70 x 95 mm, the dimensions this model has carried since it was first built (Pack 2, 2026-10-05); the same
+    # catalogue's 250 mL low-form beaker, cat. no. 21 106 36.
     250: dict(R=35.0, wall=1.6, H=95.0, floor=2.2, spout_depth=11.0, spout=5.5,
               print_size=4.5, print_below_rim=18.0, scale=(50, 200), grip=52.0),
 }

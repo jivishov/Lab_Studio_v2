@@ -93,6 +93,70 @@
       }
     },
     {
+      "definitionId": "beaker-100ml",
+      "model": "beaker-100ml.glb",
+      "thumbnail": "thumbs/beaker-100ml.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 25.0
+      },
+      "grip": {
+        "heightMm": 39.0
+      },
+      "pour": {
+        "lipMm": [
+          -30.0,
+          0.0,
+          71.0
+        ],
+        "tiltDeg": 100.0,
+        "style": "pour"
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            2.0
+          ],
+          [
+            21.0,
+            2.0
+          ],
+          [
+            23.5,
+            4.5
+          ],
+          [
+            23.5,
+            70.0
+          ]
+        ],
+        "capacityMl": 100,
+        "meniscus": "concave"
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -30.27,
+          -25.57,
+          0.0
+        ],
+        "max": [
+          25.57,
+          25.57,
+          71.1
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/beaker_100ml.py",
+        "sourceHash": "87934217614873060208317464ed015ca769320ae92959c7919be05edbb315f1"
+      }
+    },
+    {
       "definitionId": "beaker-150ml",
       "model": "beaker-150ml.glb",
       "thumbnail": "thumbs/beaker-150ml.png",

@@ -90,15 +90,19 @@ const DRYING_OVENS = "error stops copy-2--glass-into-oven-node";
 const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Transfer Liquid", "transfer-practice", [
     "graduated-cylinder-1 as graduated-cylinder-25ml",
+    // The 100 mL beaker is made for the 3D player only (S15, 2026-11-16).
+    "beaker-250ml-1 as beaker-100ml",
     "beaker-250ml-1 as beaker-150ml",
     "beaker-250ml-1 as erlenmeyer-flask-250ml",
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 4 steps", []),
   ...eachKind("ok", "Hard-Water Calcium Carbonate Precipitation", "hard-water-precipitation-practice", [
+    "reagent-beaker-1 as beaker-100ml",
     "reagent-beaker-1 as beaker-250ml",
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 11 steps", []),
   ...eachKind("ok", "Filter a Precipitate", "filtration-practice", [
+    "beaker-250ml-1 as beaker-100ml",
     "beaker-250ml-1 as beaker-150ml",
     "beaker-250ml-1 as erlenmeyer-flask-250ml",
     "wash-bottle-1 as distilled-water-bottle",
@@ -132,6 +136,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "sample-bottle-1 as reagent-bottle",
     "sample-bottle-1 as sample-bottle-1l",
     "sample-bottle-1 as wash-bottle",
+    "sample-portion-1 as beaker-100ml",
     "sample-portion-1 as beaker-250ml",
   ], "completes in 5 steps", []),
 };

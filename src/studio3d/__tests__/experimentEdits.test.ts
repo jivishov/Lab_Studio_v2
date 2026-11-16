@@ -807,17 +807,19 @@ describe("Experiment mode's equipment choices and result connections", () => {
     expect(sharedRod.bench.map((item) => item.id)).not.toContain("stirring-rod-2");
     // Nothing else on the bench could do it: no list, so no pretended choice.
     expect(filtration.find((row) => row.job.itemId === "funnel-stand-1")).not.toHaveProperty("choices");
-    // Bench items of a kind the job allows (not the beaker doing another job here), then a new item of the other kind.
+    // Bench items of a kind the job allows (not the beaker doing another job here), then a new item of each other
+    // kind: the 100 mL beaker is made for the 3D player only (S15, 2026-11-16).
     expect(rows[1].choices).toEqual([
       { value: "item:sample-portion-1", label: "Sample for the dropper · 150 mL beaker · in measuring-volume" },
       { value: "item:reagent-beaker-1", label: "Sodium carbonate solution · 150 mL beaker" },
+      { value: "new:beaker-100ml", label: "Add a new 100 mL beaker" },
       { value: "new:beaker-250ml", label: "Add a new 250 mL beaker" },
     ]);
     expect(rows[4].choices!.map((choice) => choice.value)).toEqual(["item:wash-bottle-1", "item:wash-bottle-2", "item:wash-bottle-3", "new:distilled-water-bottle"]);
     // A shared item can be swapped for a new one of its own kind, which stops the sharing.
     const transfer = jobRows(document, "transfer", catalogueTechnique(catalogue, "transfer-3d")!, (id) => id);
     expect(transfer[1].choices!.filter((choice) => choice.value.startsWith("new:")).map((choice) => choice.value))
-      .toEqual(["new:beaker-150ml", "new:beaker-250ml", "new:erlenmeyer-flask-250ml"]);
+      .toEqual(["new:beaker-100ml", "new:beaker-150ml", "new:beaker-250ml", "new:erlenmeyer-flask-250ml"]);
 
     expect(chooseForJob(document, "hard-water-precipitation", rows[4].job, "item:wash-bottle-1"))
       .toEqual(assignJob(document, "hard-water-precipitation", rows[4].job, "wash-bottle-1"));

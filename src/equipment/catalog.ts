@@ -732,6 +732,13 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     ],
   ),
   equipment("rubber-stopper-set", "Rubber stopper", "tool", ["draggable"], 0, 0, ["empty"]),
+  // Made for the 3D player only (S15, decided 2026-11-16): a 3D model, no 2D picture. Otherwise as the 150 mL beaker.
+  equipment("beaker-100ml", "100 mL beaker", "container", [
+    "draggable",
+    "fillable",
+    "pourable",
+    "measurable",
+  ], 100, 5, ["empty", "liquid", "solution", "mixture", "precipitate"], [], { threeDOnly: true }),
   equipment("beaker-150ml", "150 mL beaker", "container", [
     "draggable",
     "fillable",

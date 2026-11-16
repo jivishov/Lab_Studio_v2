@@ -1,0 +1,82 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "beaker-100ml",
+  "model": "beaker-100ml.glb",
+  "thumbnail": "thumbs/beaker-100ml.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "circle",
+      "radius": 25.0
+    },
+    "grip": {
+      "heightMm": 39.0
+    },
+    "pour": {
+      "lipMm": [
+        -30.0,
+        0.0,
+        71.0
+      ],
+      "tiltDeg": 100.0,
+      "style": "pour"
+    },
+    "fill": {
+      "innerProfileMm": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          21.0,
+          2.0
+        ],
+        [
+          23.5,
+          4.5
+        ],
+        [
+          23.5,
+          70.0
+        ]
+      ],
+      "capacityMl": 100,
+      "meniscus": "concave"
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -30.27,
+        -25.57,
+        0.0
+      ],
+      "max": [
+        25.57,
+        25.57,
+        71.1
+      ]
+    },
+    "triangles": 7371,
+    "materials": [
+      "Borosilicate glass",
+      "Borosilicate glass thick",
+      "White enamel print"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/beaker_100ml.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "87934217614873060208317464ed015ca769320ae92959c7919be05edbb315f1",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}
