@@ -3,6 +3,7 @@ import type { EquipmentInstance, RuntimeState } from "../../domain/types";
 import { getVisualProfile } from "../../equipment/visualCatalog";
 import { resolveWorkbenchScene, type RenderNode } from "../../player/resolveWorkbenchScene";
 import { resolveAttachments } from "../../runtime/attachments";
+import { hasAbility } from "../equipment3d/modelAbilities";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import { fromBench, toBench } from "./benchUnits";
 import { benchFootprintOf, footprintsClash, nearestFreeSpot, type FootprintMm } from "./footprints";
@@ -192,13 +193,17 @@ export const stableRestPoint = (
   return node ? { x: node.transform.x, y: node.transform.y } : undefined;
 };
 
-/** 2D's tray rule stands a ring stand at its own spot at the back (`StudentPlayer.nextPlacementPoint`). */
-const RING_STAND_POINT = { x: 270, y: 36 };
+/**
+ * 2D's tray rule stands a ring stand at its own spot at the back (`StudentPlayer.nextPlacementPoint`); in 3D, any model
+ * that declares `back-of-bench` (the ring stand) tries it.
+ */
+const BACK_OF_BENCH_POINT = { x: 270, y: 36 };
 
 /**
  * Where a tray item goes on click or Enter: its planned spot when that is clear, so it stands where it will stay;
  * else the first clear slot (unowned ones first), else the nearest clear spot. Occupancy is the 3D layout's, by real
- * footprints, so nothing it counts stands elsewhere on the bench. A ring stand tries 2D's own spot at the back first.
+ * footprints, so nothing it counts stands elsewhere on the bench. A model that stands at the back of the bench (the ring
+ * stand) tries 2D's own spot there first.
  */
 export const stablePlacementPoint = (
   state: Pick<RuntimeState, "equipmentInstances" | "attachments">,
@@ -211,8 +216,8 @@ export const stablePlacementPoint = (
     .filter((node) => node.primaryInstanceId !== id)
     .map((node) => footprintAt(byId.get(node.primaryInstanceId)?.definitionId ?? "", node.transform));
   const planned = id === undefined ? undefined : runPlan(state.equipmentInstances).get(id);
-  const ringStand = definitionId === "ring-stand" || definitionId === "ring-stand-clamp";
-  const first = [...(ringStand ? [RING_STAND_POINT] : []), ...(planned ? [planned] : [])]
+  const atBack = hasAbility(definitionId, "back-of-bench");
+  const first = [...(atBack ? [BACK_OF_BENCH_POINT] : []), ...(planned ? [planned] : [])]
     .find((point) => clearOf(footprintAt(definitionId, point), occupied));
   if (first) return first;
   const own = id === undefined ? undefined : ownedSlot(state, id);
