@@ -3,6 +3,7 @@ import type { EquipmentInstance, RuntimeState } from "../../domain/types";
 import { getBenchSize } from "../../equipment/visualCatalog";
 import type { BenchBounds } from "../../player/benchOverlap";
 import { benchOccupiedBoundsFromNodes } from "../../player/benchTargeting";
+import { hasAbility } from "../equipment3d/modelAbilities";
 import { RUNTIME_BENCH_PX } from "./benchCoordinates";
 import { stableWorkbenchNodes } from "./stableBench";
 
@@ -14,8 +15,8 @@ import { stableWorkbenchNodes } from "./stableBench";
  *   (`Workbench.parkAfterInteraction`, fed the way `Workbench.finishMove` feeds it).
  *
  * Both rules are private to their 2D files. Exporting them would be a 2D edit outside plan §4.7, so
- * their bodies are copied here word for word; what they read (render nodes, occupied bounds) comes
- * from the exported 2D helpers. The player's tray now places by the 3D layout's own slots
+ * their bodies are copied here word for word, except that 2D's ring-stand names are asked of the model
+ * (`back-of-bench`, S14); what they read (render nodes, occupied bounds) comes from the exported 2D helpers. The player's tray now places by the 3D layout's own slots
  * (stableBench.ts `stablePlacementPoint`, decided 2026-10-11); `nextPlacementPoint` stays for the
  * Studio's starting bench, where every item is given coordinates. The parking rule reads the 3D
  * layout's positions, so it parks clear of items where they stand. The drift risk, and the proposal to move the rules into a shared
@@ -38,7 +39,7 @@ interface SurfaceLimits {
 
 const benchPointForIndex = (index: number): BenchPoint => ({ x: 34 + (index % 5) * 148, y: 86 + Math.floor(index / 5) * 160 });
 const benchPointForDefinition = (definitionId: string, index: number): BenchPoint =>
-  definitionId === "ring-stand-clamp" || definitionId === "ring-stand" ? { x: 270, y: 36 } : benchPointForIndex(index);
+  hasAbility(definitionId, "back-of-bench") ? { x: 270, y: 36 } : benchPointForIndex(index);
 const placementOverlapRatio = (point: BenchPoint, size: Size, occupied: BenchPoint & Size): number => {
   const left = Math.max(point.x, occupied.x);
   const right = Math.min(point.x + size.width, occupied.x + occupied.width);
