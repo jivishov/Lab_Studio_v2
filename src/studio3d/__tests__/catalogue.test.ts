@@ -12,6 +12,8 @@ import {
   type Catalogue,
   type CatalogueFile,
 } from "../experiment/catalogue";
+import { resolveDocumentParts } from "../experiment/compose";
+import type { ExperimentDocument } from "../experiment/document";
 
 /**
  * The parts library (stage S05 of the composable 3D plan, 2026-11-10): `public/techniques-3d/catalogue.json`,
@@ -48,8 +50,18 @@ describe("the parts library", () => {
     const summaries = (await read("labs-3d", "index.json")) as Array<{ id: string; file: string }>;
     for (const summary of summaries) {
       const source = (await read("labs-3d", summary.file)) as LabCompositionSourceDefinition;
+      // A part is the library's own technique or, where the teacher chose something, one the library makes from the
+      // experiment's document with those choices, under an id no file holds (stage S12: the sulfate experiment).
+      const document = (await read("labs-3d", `documents/${summary.id}.json`)) as ExperimentDocument;
+      const { techniques, refusals } = await resolveDocumentParts(document, (part, choices) => resolvePart(catalogue, part, choices));
+      expect([...refusals.values()], summary.id).toEqual([]);
       for (const instance of source.techniqueInstances) {
-        expect(catalogueTechnique(catalogue, instance.techniqueId)?.composable, `${summary.id}: ${instance.techniqueId}`).toBe(true);
+        const name = `${summary.id}: ${instance.techniqueId}`;
+        const part = document.parts.find((entry) => entry.instanceId === instance.instanceId);
+        expect(catalogueTechnique(catalogue, part?.part ?? "")?.composable, name).toBe(true);
+        const made = techniques.get(instance.instanceId);
+        expect(made?.id, name).toBe(instance.techniqueId);
+        expect(made?.composition?.catalogDisposition, name).toBe("composable");
       }
     }
   });

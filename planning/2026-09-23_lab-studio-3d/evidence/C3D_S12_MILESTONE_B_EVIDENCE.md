@@ -512,6 +512,13 @@ After shipping (`bcabdc3`):
 
 The whole 3D test set was not run again.
 
+That missed a ninth file that reads the shipped experiments. Its test "covers every technique the shipped experiments
+compose", in `catalogue.test.ts`, failed on this experiment. The failure surfaced when S13 ran the 3D tests. The test
+asked the parts library for every technique id a shipped experiment's composed file names. That file names five
+specialised parts by ids the library does not hold. The test now checks each part against the experiment's document
+instead: the library must list the part as composable, and must make the technique the composed file names, from the
+document's choices. It passes, 10 of 10. That test is the only change; no shipped file changed.
+
 Following the repository's rule, nothing else ran: no full suite, no browser matrix and no performance run.
 
 ## The count
