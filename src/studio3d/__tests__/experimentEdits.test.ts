@@ -60,7 +60,7 @@ import { formulaDraft, formulaInputs, readFormula, type FormulaDraft } from "../
 import { capacityWarnings, chooseForJob, jobRows, jobsWithChoice, listText, sharedItems, takenOver } from "../studio/experiment/partEquipment";
 import { amountText, contentsFill, lookName, materialRows, wordRows } from "../studio/experiment/partMaterials";
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
-import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText } from "../studio/experiment/partValues";
+import { changeValue, fieldUses, FORMULA_TOLERANCE_LABEL, limitsText, parseValue, partValueRows, rowText, settingText } from "../studio/experiment/partValues";
 import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
 
 /**
@@ -972,6 +972,24 @@ describe("The calculating part's formula in the inspector (S06 step 6)", () => {
       .toThrow(/reads “nothing”, which .+ does not read/);
     const broken = { ...typed, parts: typed.parts.map((part) => (part.instanceId === "hard-water-calculation" ? { ...part, formula: { tree: {} } } : part)) };
     expect(documentShapeProblems(broken)).toContainEqual(expect.stringMatching(/formula needs its arithmetic, its inputs and its unit\.$/));
+  });
+
+  it("reads the tolerance in the formula's unit, naming no quantity, once a formula replaces the part's own calculation (S12)", async () => {
+    const { catalogue, studioCheck } = await library();
+    const document = frozen(await shipped("hard-water-demo"));
+    const entry = catalogueTechnique(catalogue, "hard-water-calculation-3d")!;
+    const own = (current: ExperimentDocument) => current.parts.find((part) => part.instanceId === "hard-water-calculation")!;
+    const slot = entry.part.formula!.tolerance;
+    const sheet = entry.part.settings.find((setting) => setting.slot === slot)!;
+    // The part's own calculation: the parts library's words, hardness and all.
+    expect(settingText(own(document), entry, slot)).toEqual({ label: sheet.label, unit: sheet.unit });
+
+    const read = readFormula({ text: "mass × 1000000 ÷ volume", unit: "mg/L", places: "2", constants: [] }, formulaInputs(document, "hard-water-calculation", catalogue));
+    const typed = setFormula(document, "hard-water-calculation", "formula" in read ? read.formula : undefined, catalogue);
+    expect(settingText(own(typed), entry, slot)).toEqual({ label: FORMULA_TOLERANCE_LABEL, unit: "mg/L" });
+    const technique = (await studioCheck(typed)).techniques.get("hard-water-calculation")!;
+    expect(partValueRows(typed, "hard-water-calculation", entry, technique).find((row) => row.slot === slot)!.text).toEqual({ label: FORMULA_TOLERANCE_LABEL, unit: "mg/L" });
+    expect(settingText(own(typed), entry, "noSuchSetting")).toBeUndefined();
   });
 
   it("says in one sentence what is wrong with a draft, and the field it is about, before the document changes", async () => {

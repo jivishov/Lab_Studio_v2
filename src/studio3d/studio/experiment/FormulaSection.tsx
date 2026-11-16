@@ -8,6 +8,7 @@ import { capital, setFormula } from "./experimentEdits";
 import { connectionRowText } from "./partConnections";
 import { formulaDraft, formulaInputs, readFormula, type ConstantDraft, type FormulaDraft, type FormulaField } from "./partFormula";
 import { SourceChips } from "./PartSections";
+import { settingText } from "./partValues";
 import type { ExperimentController } from "./useExperimentDraft";
 
 /**
@@ -60,7 +61,7 @@ const FormulaEditor = ({ experiment, part, partTitle, entry, titleOf, catalogue 
     setProblem(undefined);
     experiment.edit(`Use the formula ${formulaToText(read.formula.tree)} in ${partTitle}`, (current) => setFormula(current, part.instanceId, read.formula, catalogue));
   };
-  const tolerance = entry.part.settings.find((setting) => setting.slot === sheet.tolerance);
+  const tolerance = settingText(part, entry, sheet.tolerance);
   return (
     <Section title="Formula" defaultOpen={Boolean(part.formula)}>
       <p className="s3d-small">

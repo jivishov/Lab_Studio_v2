@@ -2,7 +2,7 @@ import { configurationSlots } from "../../../data/techniqueConfiguration";
 import type { TechniqueConfigurationValue, TechniqueDefinition } from "../../../domain/types";
 import { slotLabel } from "../../copy/slotLabels";
 import type { CatalogueTechnique } from "../../experiment/catalogue";
-import { isResultReference, isSetupValue, type DocumentSetupField, type ExperimentDocument, type ResultReference } from "../../experiment/document";
+import { isResultReference, isSetupValue, type DocumentPart, type DocumentSetupField, type ExperimentDocument, type ResultReference } from "../../experiment/document";
 import { setSetupField, setValue, setupValueOf, type SetupFieldText } from "./experimentEdits";
 
 /**
@@ -45,19 +45,36 @@ export const fieldUses = (document: ExperimentDocument, fieldId: string): number
   return uses;
 };
 
+/** How the tolerance a teacher's formula is marked with reads, whatever the part's own calculation worked out. */
+export const FORMULA_TOLERANCE_LABEL = "How far the student's answer may be from the computed one";
+
+/**
+ * A setting's words as the inspector shows them: the parts library's. The one setting that follows the teacher's
+ * formula is the tolerance it is marked with, which then reads in the formula's unit and names no quantity, since
+ * the part's own label names what the part's own calculation works out (stage S12, gap 3 in
+ * `evidence/C3D_S12_GAPS.md`).
+ */
+export const settingText = (part: Pick<DocumentPart, "formula">, entry: CatalogueTechnique, slot: string): SetupFieldText | undefined => {
+  const setting = entry.part.settings.find((candidate) => candidate.slot === slot);
+  if (!setting) return undefined;
+  const followsFormula = part.formula !== undefined && entry.part.formula?.tolerance === slot;
+  const unit = followsFormula ? part.formula!.unit : setting.unit;
+  return { label: followsFormula ? FORMULA_TOLERANCE_LABEL : setting.label, ...(unit ? { unit } : {}), ...(setting.min !== undefined ? { min: setting.min } : {}),
+    ...(setting.max !== undefined ? { max: setting.max } : {}), ...(setting.help ? { help: setting.help } : {}) };
+};
+
 export const partValueRows = (document: ExperimentDocument, instanceId: string, entry: CatalogueTechnique, technique: TechniqueDefinition): PartValueRow[] => {
   const part = document.parts.find((candidate) => candidate.instanceId === instanceId);
   if (!part) return [];
   const kinds = new Map(configurationSlots(technique).map((slot) => [slot.id, slot]));
   return (technique.composition?.configurationSlots ?? []).map((slot): PartValueRow => {
-    const setting = entry.part.settings.find((candidate) => candidate.slot === slot.id);
+    const setting = settingText(part, entry, slot.id);
     const need = entry.part.needs.find((candidate) => candidate.slot === slot.id);
     const known = kinds.get(slot.id);
     const copy = slotLabel(slot.id);
     const role: PartValueRow["role"] = need ? "need" : setting ? "setting" : known?.kind === "internal-identifier" ? "name" : "setting";
     const text: SetupFieldText = setting
-      ? { label: setting.label, ...(setting.unit ? { unit: setting.unit } : {}), ...(setting.min !== undefined ? { min: setting.min } : {}),
-        ...(setting.max !== undefined ? { max: setting.max } : {}), ...(setting.help ? { help: setting.help } : {}) }
+      ? setting
       : need ? { label: need.label, unit: need.unit }
         : { label: copy.label, ...((copy.unit ?? known?.unit) ? { unit: copy.unit ?? known?.unit } : {}), ...(copy.help ? { help: copy.help } : {}) };
     const stored = part.values[slot.id];
