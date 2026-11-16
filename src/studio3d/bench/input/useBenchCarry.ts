@@ -229,8 +229,9 @@ export const useBenchCarry = (engine: BenchEngine | undefined, player: Player3DC
     if (!chromStep || !pencil) return undefined;
     const doing = chromStep.operation === "markBaseline" ? "draw the baseline on" : chromStep.operation === "markSolventFront" ? "mark the front on"
       : "write the label on";
-    return { toolId: pencil.instanceId, vesselId: chromStep.targetInstanceId, tool: "pencil", doing };
-  }, [benchOp, chromStep, scene]);
+    // The hint names the marking tool by its own label (S14), not by a written-in equipment name.
+    return { toolId: pencil.instanceId, vesselId: chromStep.targetInstanceId, tool: labelOf(pencil.definitionId), doing };
+  }, [benchOp, chromStep, labelOf, scene]);
   /** Whether a carried item's tip is over a bench item's footprint (the dropping pipette over the beaker). */
   const tipOver = useCallback((vesselId: string, carriedId: string, point: BenchPoint): boolean =>
     candidates(carriedId).some((candidate) => candidate.instanceId === vesselId && pointInFootprint(candidate.footprint, point)), [candidates]);
