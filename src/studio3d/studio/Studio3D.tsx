@@ -8,6 +8,7 @@ import { collectStudioEquipmentIds } from "../../studio/studioValidation";
 import { workflowSourceId } from "../../studio/workflowConfiguration";
 import { equipment3dReadiness } from "../equipment3d/readiness";
 import type { ExperimentDocument } from "../experiment/document";
+import { experimentFingerprint } from "../experiment/share";
 import { Icon } from "../ui/Icon";
 import { THEME_LABELS, useStudio3DTheme } from "../ui/theme";
 import { addStartingItem, StartingBench, StartingInventory, StartingItemInspector, startingState, techniqueBench } from "./BenchSetupView";
@@ -20,6 +21,7 @@ import { experimentFileName, experimentFileText } from "./experiment/experimentF
 import { checkItems, runCards, runVerdict } from "./experiment/experimentFlowModel";
 import { ExperimentOpenDialog } from "./experiment/ExperimentOpenDialog";
 import { ExperimentPreview, type PreviewFrom } from "./experiment/ExperimentPreview";
+import { ResultsReaderDialog } from "./experiment/ResultsReaderDialog";
 import { ShareDialog } from "./experiment/ShareDialog";
 import { blankExperiment, setExperimentInfo } from "./experiment/experimentEdits";
 import { usePartFamilies } from "./experiment/partsLibrary";
@@ -49,7 +51,8 @@ type Pill = { label: string; tone: "ok" | "warn" | "neutral" | "err"; icon: stri
 type DialogState =
   | { kind: "open" } | { kind: "help" } | { kind: "original" } | { kind: "import-errors"; errors: string[] }
   | { kind: "configure"; technique: TechniqueDefinition; pack?: number } | { kind: "inspect-equipment"; instanceId: string }
-  | { kind: "replace"; action: string; run: () => void; experiment?: boolean } | { kind: "open-experiment" } | { kind: "share" };
+  | { kind: "replace"; action: string; run: () => void; experiment?: boolean } | { kind: "open-experiment" } | { kind: "share" }
+  | { kind: "results" };
 
 /** The split Preview view (§4.6) appears from 1600 px; the value follows the window. */
 const SPLIT_FROM = 1600;
@@ -444,6 +447,7 @@ export const Studio3D = () => {
           {moreOpen ? (
             <div className="s3d-popmenu s3d-popmenu--right" role="menu" onClick={() => setMoreOpen(false)}>
               <button type="button" role="menuitem" onClick={() => fileRef.current?.click()}><Icon name="upload" />Import…</button>
+              {inExperiment ? <button type="button" role="menuitem" onClick={() => setDialog({ kind: "results" })}><Icon name="check" />Open a student’s results…</button> : null}
               {inExperiment ? null : <button type="button" role="menuitem" onClick={() => setDialog({ kind: "original" })}><Icon name="link" />Open in the original Studio…</button>}
               <button type="button" role="menuitem" onClick={() => setDialog({ kind: "help" })}><Icon name="help" />Keyboard shortcuts</button>
               <button type="button" role="menuitem" onClick={() => setTheme(otherTheme)}><Icon name="eye" />Use the {THEME_LABELS[otherTheme]} theme</button>
@@ -541,6 +545,9 @@ export const Studio3D = () => {
       ) : null}
       {dialog?.kind === "share" && experiment.catalogue ? (
         <ShareDialog document={experiment.document} catalogue={experiment.catalogue} onSaved={(name) => showToast(`Saved ${name}.`)} onClose={() => setDialog(undefined)} />
+      ) : null}
+      {dialog?.kind === "results" ? (
+        <ResultsReaderDialog open={{ id: experiment.document.id, fingerprint: experimentFingerprint(experiment.document) }} onClose={() => setDialog(undefined)} />
       ) : null}
       {dialog?.kind === "configure" ? (
         <ConfigureWorkflowDialog technique={dialog.technique} pack={dialog.pack} onClose={() => setDialog(undefined)}
