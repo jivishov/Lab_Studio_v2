@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { resolveActionInteraction } from "../../domain/interactions";
 import type { RuntimeState } from "../../domain/types";
 import type { RuntimeDefinition } from "../../runtime";
 import { BenchView } from "../bench/BenchView";
@@ -19,6 +20,7 @@ import { DropPanel } from "./DropPanel";
 import { StepCard } from "./StepCard";
 import { StepClock } from "./StepClock";
 import { guideItemId } from "../adapters/guideTargets";
+import { hasAbility } from "../equipment3d/modelAbilities";
 import { drawnItem, fillLevelMm } from "../adapters/runtimeToScene";
 import { readingVesselId } from "./stepRules";
 import { usePlayer3D, type Player3DController } from "./usePlayer3D";
@@ -685,10 +687,11 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
   // Stirring with the rod (Pack 2): a click on the beaker or the rod standing in it, Enter on either,
   // the step card's Stir, or a closed hand moved in a circle.
   const stirVesselId = player.benchOp?.operation === "stir" ? player.benchOp.vesselInstanceId : undefined;
-  // A drying stage's time on the clock (Pack 2 decision 9): the oven is not opened before it is up.
+  // A drying stage's time on the clock (Pack 2 decision 9): the oven (a model that heats inside a door) is not opened
+  // before it is up.
   const refuseEarlyOpen = (instanceId: string): boolean => {
     const clock = player.stepClock;
-    if (clock?.operation !== "dry-in-oven" || scene.bench.find((i) => i.instanceId === instanceId)?.definitionId !== "drying-oven") return false;
+    if (clock?.operation !== "dry-in-oven" || !hasAbility(scene.bench.find((i) => i.instanceId === instanceId)?.definitionId, "heat-in")) return false;
     player.correct(`The ${clock.minutes} minutes are not up yet.`, "Leave the door shut until the clock has run, then open it.");
     return true;
   };
@@ -1113,7 +1116,13 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
 
   const markStep = player.markStep;
   const markVesselLabel = markStep ? lowerFirstLetter(scene.bench.find((i) => i.instanceId === markStep.vesselInstanceId)?.label ?? "vessel") : "";
-  const invertVesselNoun = scene.bench.find((i) => i.instanceId === invertVesselId)?.definitionId === "test-tube" ? "test tube" : "flask";
+  const invertVesselNoun = lowerFirstLetter(scene.bench.find((i) => i.instanceId === invertVesselId)?.label ?? "") || "vessel";
+  // A pipette that spots a strip (a capillary): the lab has a spotting step done with it.
+  const spotsStrip = Boolean(pipette) && definition.actions.some((action) => {
+    const spec = resolveActionInteraction(action);
+    return spec?.type === "spotOnto"
+      && (action.parameters.sourceInstanceId === pipette?.toolInstanceId || spec.sourceDefinitionId === pipette?.toolDefinitionId);
+  });
   const hint = dropMode
     ? `Space: tap for a drop, hold to let it run.${markStep?.drawBack ? " Draw back takes up an overshoot." : ""} Enter: at the line. Esc puts the pipette down.`
     : squirtHeld && squirtCount ? `Squirt ${squirtCount.done} of ${squirtCount.total}: click the bench, press Space or squeeze to squirt again. Esc puts the bottle down.`
@@ -1122,7 +1131,7 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
     : carry.carrying ? "Let go where it goes, or over the target to act on it. Esc or a right click puts it back."
     : player.stepClock ? `${player.stepClock.label}: the clock runs the ${player.stepClock.minutes} minutes fast. The next step waits for it.`
     : tool && flow.canConfirm ? "Drag the spatula through the source to scoop, then onto the target and let go; or use Source, Target and Confirm. Right-drag to look around."
-    : pipette?.toolDefinitionId === "capillary-spotter" && flow.canConfirm ? "Drag the capillary onto the dye and let go to fill it, then onto the strip's baseline to spot; or use Source, Target and Confirm. Right-drag to look around."
+    : spotsStrip && flow.canConfirm ? "Drag the capillary onto the dye and let go to fill it, then onto the strip's baseline to spot; or use Source, Target and Confirm. Right-drag to look around."
     : pipette && flow.canConfirm ? "Drag the pipette onto the liquid and let go to draw it up, then onto the cuvette to deliver; or use Source, Target and Confirm. Right-drag to look around."
     : markStep ? `Drag the pipette onto the ${markVesselLabel} and let go to hold it there, or use the step card. Right-drag to look around.`
     : invertVesselId ? `Click the stoppered ${invertVesselNoun} to invert it, or use Invert in the step card. Right-drag to look around.`
