@@ -1,8 +1,8 @@
 # Composable 3D, stage S15: glassware families
 
 Built 2026-11-16 on `claude/lab-studio-3d`, starting from `6e18658` (S14's spatula follow-up). Nothing was pushed,
-merged or deployed. This note covers the first half of the stage. The second half (new sizes) waits for Emil's
-choice of sizes and his yes; it will be added below when it is built.
+merged or deployed. The first half of this note covers the family builders. The second half, from "Second half:
+three new sizes" on, covers the three sizes Emil chose the same day.
 
 ## What now works
 
@@ -122,3 +122,196 @@ No new size was built in this half. Which ones to build is Emil's choice.
 The volumetric flask, the test tube and the 10 mL graduated pipette each exist in one size only. A builder for
 them would be a table of one row, so none was made. When a second size of one is wanted, it gets a builder in the
 same pattern at that point.
+
+## Second half: three new sizes
+
+Emil answered the five-part question at the end of the first half (C10 in `DECISIONS.md`) on 2026-11-16 with "Top
+three, all yes": the 100 mL beaker, the 10 mL graduated cylinder and the 125 mL Erlenmeyer flask. His yes also
+covered letting the 2D picture check skip kinds marked 3D-only, the additions each size needs in shared data, each
+size joining its family's validator pack, and the family builders counting towards each model's source hash. One
+more question came up while the flask was being added (question 6, below); he answered it the same day.
+
+### The commits
+
+- `fb68edf` Records Emil's choice.
+- `7072fbc` Makes room for the sizes. A definition can be marked `threeDOnly`, and the 2D picture check skips such
+  kinds; the frozen 2D catalogue counts in `compatibilityBaseline.test.ts` count the 2D catalogue only, and the 3D
+  registry test holds every 3D-only kind to a model. `tools/blender/inventory_pack.ts` can name models no shipped
+  technique uses yet, so a new size is checked with its family's pack. The source hash in `labeq/export.py` now
+  covers the family builders (`equipment/_*.py`), where each size's row lives.
+- `6e86eb4` The 100 mL beaker.
+- `9d816dd` The 10 mL graduated cylinder.
+- `a0a8110` The hot plate's deck takes the 100 mL beaker at runtime too (see question 6).
+- `9b83e15` The 125 mL Erlenmeyer flask.
+- This second half of the note, its pictures and the two bench scripts.
+
+### Where each size's measurements come from
+
+Each row names the catalogue it was taken from. Where that catalogue does not give a measurement, the row borrows
+it from the nearest size already built, and the comment beside the row says which. No row was made by scaling
+another.
+
+- **100 mL beaker.** 50 mm across and 70 mm tall, as SCHOTT's DURAN low-form beaker with spout, cat. no.
+  21 106 24 (DURAN laboratory glassware catalogue, p. 53; ISO 3819). The wall, floor, spout and print are the
+  150 mL beaker's. The two older beaker rows now cite their catalogue numbers too; their models did not change.
+  53,384 bytes, 7,371 triangles.
+- **10 mL graduated cylinder.** A 14 mm tube with its rim 137 mm up and 0.2 mL divisions, as DURAN's 10 mL
+  measuring cylinder, tall form, hexagonal base, class B, cat. no. 21 396 08 (p. 110). The catalogue gives neither
+  wall nor foot, so the 1.3 mm wall, the foot, rim, floor and spout are the 25 mL cylinder's. Its numbers are
+  printed narrower so they stay on the front of the thin tube, and every 1 mL line is long and numbered, since a
+  0.2 mL scale has no 0.5 mL line. 49,984 bytes, 5,740 triangles.
+- **125 mL Erlenmeyer flask.** 67 mm across the base and 114 mm tall, as Corning's PYREX 125 mL narrow-mouth
+  flask with heavy-duty rim, cat. no. 4980-125, which takes a No. 5 stopper. DURAN makes no 125 mL flask, and
+  neither catalogue gives this neck: its 28 mm outside is DURAN's 150 mL narrow-neck flask's (cat. no. 21 990 27,
+  p. 56), the nearest size listed there, and the 2 mm neck wall, the neck's length, the wall and the floor are the
+  250 mL flask's. 80,360 bytes, 12,867 triangles.
+
+The beaker's and the flask's printed scales are rough and for looks only, as on their siblings, and stop a step
+below the capacity. The cylinder's scale is a measuring scale and follows its 0.2 mL catalogue precision. None of
+the three owns an attachment point of its own: no filling funnel seats in the 10 mL cylinder, and the stopper and
+pH probe seats stay the 250 mL flask's.
+
+`renders/S15_new_sizes_review.jpg` shows each new model's review render above its sibling's. Each render is framed
+to fill its picture, so a pair is not to the same scale; the bench pictures below show them at true size.
+
+### What each size was added to
+
+All three are marked 3D-only, so none has a 2D picture. Otherwise each is known wherever its nearest sibling is.
+Every change to shared data adds the new size to a list; no existing entry was altered.
+
+- A definition in `src/equipment/catalog.ts`, as its sibling's but with its own capacity: the cylinder with
+  0.2 mL precision, and the flask without the 250 mL flask's two seats.
+- The sibling's roles in `src/domain/equipmentRoleRegistry.json`. The beaker is in the 150 mL beaker's 15 roles
+  (16 lists, counting the beakers a titration may use for a pH probe). The cylinder is in 10 lists: the 8 that
+  allow the 25 mL cylinder, and the 2 that rule it out (fixed-volume delivery and rinse water), so it is held to
+  the same limits. The flask is in the 250 mL flask's 12.
+- The attachment spots that take the sibling: the hot plate's deck for the beaker; the funnel stand's receiving
+  spot and the ring stand's burette receiver for the flask; none for the cylinder, as no spot takes the 25 mL one.
+  Each spot is changed in both of its lists (question 6).
+- Its family's validator pack in `tools/blender/inventory_pack.ts`: the beaker and flask in pack 2, the cylinder
+  in pack 1.
+- The generated parts catalogue, `public/techniques-3d/catalogue.json`, rebuilt with `npm run practice3d:build`.
+
+The question also named the capability manifest (`public/capabilities/v2/manifest.json`) as a generated list that
+would change. It was not rebuilt: it was already six kinds behind before this stage, and rebuilding it would have
+brought those unrelated kinds in too. It is listed under "Problems found" below.
+
+### Question 6: each attachment spot is listed twice
+
+Adding the flask turned up a gap in the plan. The parts check refused the flask under the funnel ("The selected
+snap zone does not accept that equipment.") and in Dry and Weigh's starting state ("snapZoneId does not accept this
+equipment definition"), although `src/domain/interactionZones.ts` already listed it there.
+
+An attachment spot's list of what it accepts is kept in two places. `src/domain/interactionZones.ts` is read by the
+3D bench and by the Studio's list of choices for a job. The owning item's own entry in `src/equipment/catalog.ts`
+(its `snapZones`) is read by the runtime when a student sets something down, and by the technique validator. The
+brief and question 3 named only the first.
+
+Emil was asked, and answered "Add to both lists" (2026-11-16). The beaker's commit had the same gap: the hot plate's
+deck took the 100 mL beaker on the bench but would have refused it at runtime. No part uses the deck yet, so nothing
+failed; `a0a8110` fixed it. After the fix every attachment spot that names a new size names it in both lists.
+
+### The parts library
+
+The rebuilt parts catalogue offers each size in the jobs where its sibling is already a choice:
+
+- 100 mL beaker: the 250 mL beaker in Transfer Liquid and in Filter a Precipitate, the reagent beaker in Hard-Water
+  Calcium Carbonate Precipitation, and the sample portion in Measure Liquid Volume.
+- 10 mL cylinder: the cylinder in Transfer Liquid and in Measure Liquid Volume.
+- 125 mL flask: the 250 mL beaker in Transfer Liquid, the 250 mL beaker and the filtrate flask in Filter a
+  Precipitate, and the filtrate flask in Dry and Weigh a Precipitate.
+
+The Studio's count of jobs that offer a real choice went from 12 to 14 (the cylinder's and the flask's first
+alternatives); the tests that list each job's kinds were updated to match.
+
+`npm run c3d:check -- --parts` plays every part once as authored and once with each alternative swapped in. Every
+line with a new size ends the same way as the part's own line:
+
+- The beaker and the flask complete wherever their siblings do. Filter a Precipitate keeps its existing warning (at
+  "Wet the paper", 5 mL of wash water leaves the bottle and nothing receives it), with or without them. Dry and
+  Weigh stops at the oven door, as it does as authored (the drying oven door bug, C1); that is why the parts check
+  exits 1 on purpose, as before.
+- The 10 mL cylinder fails at the parts' own amounts, as it should. Both parts measure 20 mL, which it cannot hold:
+  Transfer Liquid reports it overfull, and Measure Liquid Volume's first pour is refused. With 8 mL instead (a
+  scratch script; nothing in the repository was changed), both parts complete with it, as one copy and as two. The
+  acceptance test lists these two failure lines as expected.
+
+### Checks
+
+- `npm run typecheck`: clean.
+- `npm run practice3d:check`: exit 0.
+- `npm run c3d:check`: exit 0.
+- Content check: 22 findings, the baseline. Compared finding by finding with the baseline's output; none is new.
+- Model validator: `--pack 1` PASS (21 definitions), `--pack 2` PASS (24 definitions), 0 failures. Each new model's
+  notes are the same kinds as its sibling's.
+- Narrow tests, run alone with `npx vitest run --config vite.config.ts --pool=forks <files>`: the 3D registry,
+  specialise, experiment edits, parts acceptance, hand warmer equipment and titration receiver tests, 67 passed.
+  With the beaker, the visual catalogue test passed too, apart from its existing failure on
+  `chromatography-chamber-open.svg`. `compatibilityBaseline.test.ts` does not load in that setup ("The URL must be of
+  scheme file", at `src/test/bundledLabHarness.ts:159`) before any of its tests run, so the change to its counts in
+  `7072fbc` was checked by reading only.
+- 2D untouched: `git diff --stat 6e18658 HEAD -- src/player src/studio src/styles/app.css public/techniques
+  public/labs public/labs-3d` prints nothing. No shipped 3D lab changed, so no test reads a changed lab.
+
+Not run, under the repository's validation policy: the full test suites, the browser test matrices and any
+performance measurement.
+
+### The bench look
+
+`S15_bench_share.mts` builds a share link: the shipped "Precipitate and Filter Calcium Carbonate" experiment
+(`scripts/practice3d/experiments/intro-filtration-demo.json`) with the three new sizes added to its shelf and two
+extra parts that give each one a real job, since the player refuses a share with a bench item no part uses. The 10 mL
+cylinder measures 8 mL from a small portion in the 100 mL beaker, and the cylinder is then emptied into the 125 mL
+flask. The link was opened in the 3D player from the local development server, in headless Chromium at 1536 x 864
+in guided mode, and driven by `S15_bench_look.mjs` and two smaller passes for the close-ups. Nothing was written to
+the repository, and no pass logged a page or console error.
+
+- `renders/S15_bench_01_shelf.jpg`, with a 2x crop in `renders/S15_bench_shelf_crop.jpg`: the starting shelf. The
+  10 mL cylinder stands at the right of the upper shelf, and the 100 mL beaker and 125 mL flask at the right of the
+  lower shelf, among their full-size relatives.
+- `renders/S15_bench_02_placed.jpg`: six vessels taken from the shelf to the bench through the Bench list (both
+  cylinders, two beakers and both flasks), each set down in a clear spot.
+- `renders/S15_bench_03_flask_carried.jpg`: the 125 mL flask lifted with the Bench list's Move… and the arrow keys;
+  the player says "Release to set down".
+- `renders/S15_bench_04_beaker_100ml.jpg`, `S15_bench_05_cylinder_10ml.jpg`, `S15_bench_06_flask_125ml.jpg`: each
+  new size up close with Examine, beside a neighbour (the 10 mL cylinder beside a 150 mL beaker and the 125 mL
+  flask). The Examine card gives each the right name, capacity and contents, and the cylinder its 0.2 mL precision.
+
+What the pictures show: on the shelf and on the bench each new size reads as the small member of its family, next
+to its sibling, and the cylinder's printed scale is legible up close. Two things are not faults of the models. On
+the dark bench theme, clear glass seen from above looks dark, because the dark bench shows through it; S12's
+light-bench pictures show the same glass clear. And the in-hand picture is the keyboard carry, not a mouse drag: two
+scripted mouse presses on the flask landed beside it after the view had been reset. The mouse and the keyboard use
+the same carry, so this was not chased further.
+
+### Problems found, not fixed
+
+Each of these is outside what the stage was asked to change, or needs Emil's say.
+
+1. **Transfer Liquid gives no capacity warning for its cylinder.** When the part is played alone, the cylinder
+   starts with the part's 20 mL sample, but the part ties that amount only to the receiving vessel's capacity
+   (`capacity` in `scripts/practice3d/parts/transfer.mjs`). Measure Liquid Volume ties its amount to its cylinder,
+   so a teacher who picks the 10 mL cylinder there is warned. Suggested fix: add
+   `{ itemId: CYLINDER, slots: ["transferVolumeMl"] }` to Transfer Liquid's `capacity`. In an experiment the
+   cylinder holds what was measured, so this affects only the part played alone.
+2. **Each attachment spot is listed twice** (question 6). Two lists that must agree is a trap for the next size.
+   Suggested fix: build one list from the other, or add a test that they agree.
+3. **The parts check keeps an item's written name after a swap.** With the 10 mL cylinder in Measure Liquid
+   Volume it reports "The 25 mL graduated cylinder holds 10 mL", because the part's own text names the 25 mL one.
+   The finding is right; only the name is stale.
+4. **The capability manifest is six kinds behind**, from before this stage (see "What each size was added to").
+5. **The 2D Studio would offer the 3D-only kinds.** Its "add equipment" list (`src/studio/TeacherStudio.tsx`)
+   lists the whole catalogue, so the three new sizes appear there with no 2D picture. Recorded only, under the rule
+   that 2D is not considered.
+6. **The older cylinders are shorter than DURAN's.** The 25 mL cylinder is 150 mm tall against DURAN's 167 mm,
+   and the 100 mL one 212 mm against 256 mm. The 10 mL cylinder follows DURAN at 137 mm, so beside the 25 mL one
+   it looks taller than it would in a real set. Correcting the older two would change shipped models, which is
+   Emil's call.
+7. **On the funnel stand the 125 mL flask's mouth sits about 15 mm below the funnel's stem tip**, where the 250 mL
+   flask's neck takes the stem (the 250 mL beaker sits lower still). The filtrate still lands in it; the gap is
+   only seen.
+8. **The older models' recorded source hashes predate `7072fbc`.** The hash now covers the family builders, so
+   each shipped model's hash moves when it is next rebuilt. The validator compares a model's data with the
+   registry, not with its source, so nothing fails meanwhile.
+9. **Existing test failures seen in passing**: the visual catalogue test on `chromatography-chamber-open.svg`, and
+   `compatibilityBaseline.test.ts` not loading (see "Checks"). Neither involves these sizes.
