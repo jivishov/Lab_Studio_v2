@@ -13,6 +13,7 @@ const viewTitles: Record<Studio3DRoute["view"], string> = {
   studio: "Studio 3D",
   technique: "Technique in 3D",
   play: "Experiment in 3D",
+  open: "Shared experiment",
 };
 
 /**
@@ -49,7 +50,7 @@ export const Studio3DApp = ({ route }: { route: Studio3DRoute }) => {
       <h1>{viewTitles[route.view]}</h1>
       <p>Lab Studio 3D is in development. This route does not run anything yet.</p>
       <p>
-        <a href={studio3DFallbackHash(route)}>Open the 2D version</a>
+        <a href={studio3DFallbackHash({ view: "home" })}>Open the 2D version</a>
       </p>
     </main>
   );

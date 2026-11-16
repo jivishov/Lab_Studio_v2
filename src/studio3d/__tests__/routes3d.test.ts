@@ -3,15 +3,17 @@ import {
   parseStudio3DRoute,
   studio3DFallbackHash,
   studio3DRouteHash,
+  type Studio3DFallbackRoute,
   type Studio3DRoute,
 } from "../routes3d";
 
-const routes: Studio3DRoute[] = [
+const withFallback: Studio3DFallbackRoute[] = [
   { view: "home" },
   { view: "studio" },
   { view: "technique", techniqueId: "transmittance-dilution" },
   { view: "play", labId: "hard-water-demo" },
 ];
+const routes: Studio3DRoute[] = [...withFallback, { view: "open", encoded: "eJyrVkrLz1eyUkpKLFKqBQAdegQv" }];
 
 describe("Lab Studio 3D routes", () => {
   it("round-trips every route through its hash", () => {
@@ -25,14 +27,20 @@ describe("Lab Studio 3D routes", () => {
     expect(parseStudio3DRoute([])).toEqual({ view: "home" });
     expect(parseStudio3DRoute(["unknown"])).toEqual({ view: "home" });
     expect(parseStudio3DRoute(["play"])).toEqual({ view: "home" });
+    expect(parseStudio3DRoute(["open"])).toEqual({ view: "home" });
   });
 
   it("navigates to the existing 2D route for the same content (plan D3)", () => {
-    expect(routes.map(studio3DFallbackHash)).toEqual([
+    expect(withFallback.map(studio3DFallbackHash)).toEqual([
       "#/techniques",
       "#/studio",
       "#/technique/transmittance-dilution",
       "#/play/hard-water-demo",
     ]);
+  });
+
+  it("gives a shared experiment no 2D route at all (stage S13)", () => {
+    // @ts-expect-error A shared experiment never falls back to 2D, so the fallback does not take its route.
+    expect(() => studio3DFallbackHash({ view: "open", encoded: "x" })).not.toThrow();
   });
 });

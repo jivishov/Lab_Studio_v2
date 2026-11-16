@@ -6,7 +6,9 @@ export type Studio3DRoute =
   | { view: "home" }
   | { view: "studio" }
   | { view: "technique"; techniqueId: string }
-  | { view: "play"; labId: string };
+  | { view: "play"; labId: string }
+  /** A shared experiment (stage S13): `encoded` is the share file inside the link (`experiment/share.ts`). */
+  | { view: "open"; encoded: string };
 
 /** `segments` are the hash path segments after `3d`, without the query string. */
 export const parseStudio3DRoute = (segments: readonly string[]): Studio3DRoute => {
@@ -14,6 +16,7 @@ export const parseStudio3DRoute = (segments: readonly string[]): Studio3DRoute =
   if (view === "studio") return { view: "studio" };
   if (view === "technique" && id) return { view: "technique", techniqueId: id };
   if (view === "play" && id) return { view: "play", labId: id };
+  if (view === "open" && id) return { view: "open", encoded: id };
   return { view: "home" };
 };
 
@@ -21,14 +24,21 @@ export const studio3DRouteHash = (route: Studio3DRoute): string => {
   if (route.view === "studio") return "#/3d/studio";
   if (route.view === "technique") return `#/3d/technique/${route.techniqueId}`;
   if (route.view === "play") return `#/3d/play/${route.labId}`;
+  if (route.view === "open") return `#/3d/open/${route.encoded}`;
   return "#/3d";
 };
+
+/**
+ * The routes that have a 2D version. A shared experiment has none and never falls back to 2D: when 3D cannot run,
+ * its page says so (stage S13), so it is kept out of `studio3DFallbackHash` by its type.
+ */
+export type Studio3DFallbackRoute = Exclude<Studio3DRoute, { view: "open" }>;
 
 /**
  * The existing 2D route for the same content. When the 3D view cannot run, the app navigates
  * here instead of importing the 2D player (plan D3).
  */
-export const studio3DFallbackHash = (route: Studio3DRoute): string => {
+export const studio3DFallbackHash = (route: Studio3DFallbackRoute): string => {
   if (route.view === "studio") return "#/studio";
   if (route.view === "technique") return `#/technique/${route.techniqueId}`;
   if (route.view === "play") return `#/play/${route.labId}`;
