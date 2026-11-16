@@ -6,8 +6,9 @@ time code or shared data had to change to make that possible. Emil chose the exp
 sample, weighed as barium sulfate. He said yes to new 3D content (B4), but new glassware sizes, new materials and any
 change to a shipped file are still asked about one by one.
 
-**Where it stands: step 1 only.** This page is the written design. Nothing is built yet. The brief says to stop
-here until Emil approves the design, the numbers and the safety text.
+**Emil approved the design as written on 2026-11-15** ("Approve as written"), with its numbers, its safety text,
+its three new materials and the drying part's waste-beaker choice. It is recorded in `DECISIONS.md`. The build
+follows it.
 
 ## The design, for Emil to approve
 
