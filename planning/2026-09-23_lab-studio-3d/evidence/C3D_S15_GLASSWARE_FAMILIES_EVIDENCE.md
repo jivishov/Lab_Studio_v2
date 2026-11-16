@@ -288,12 +288,16 @@ the same carry, so this was not chased further.
 
 Each of these is outside what the stage was asked to change, or needs Emil's say.
 
-1. **Transfer Liquid gives no capacity warning for its cylinder.** When the part is played alone, the cylinder
-   starts with the part's 20 mL sample, but the part ties that amount only to the receiving vessel's capacity
-   (`capacity` in `scripts/practice3d/parts/transfer.mjs`). Measure Liquid Volume ties its amount to its cylinder,
-   so a teacher who picks the 10 mL cylinder there is warned. Suggested fix: add
-   `{ itemId: CYLINDER, slots: ["transferVolumeMl"] }` to Transfer Liquid's `capacity`. In an experiment the
-   cylinder holds what was measured, so this affects only the part played alone.
+1. **Withdrawn: Transfer Liquid's cylinder and its 20 mL sample are not a gap.** This item first said that
+   Transfer Liquid gives no capacity warning for its cylinder, and suggested adding
+   `{ itemId: CYLINDER, slots: ["transferVolumeMl"] }` to its `capacity` in
+   `scripts/practice3d/parts/transfer.mjs`. Emil said yes to that fix; reading how the limits are used showed it
+   would change nothing anyone sees, so it was not made. The 20 mL sample exists only when the part is played
+   alone, and there the parts check already reports the cylinder overfull from what it starts holding ("The
+   graduated cylinder holds 10 mL, but it starts with 20 mL", from `capacityProblems` in
+   `src/studio3d/experiment/specialise.ts`); the new line would only repeat it. In an experiment the Studio uses the
+   `transfer-3d` version, which drops the sample amount: its cylinder holds what Measure Liquid Volume measured, and
+   that part's limit is already tied to the cylinder, so the Studio warns there.
 2. **Each attachment spot is listed twice** (question 6). Two lists that must agree is a trap for the next size.
    Suggested fix: build one list from the other, or add a test that they agree.
 3. **The parts check keeps an item's written name after a swap.** With the 10 mL cylinder in Measure Liquid
