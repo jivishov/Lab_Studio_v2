@@ -1,0 +1,354 @@
+{
+  "format": "lab-studio-results",
+  "formatVersion": 1,
+  "experiment": {
+    "id": "intro-filtration-demo",
+    "title": "Precipitate and Filter Calcium Carbonate",
+    "catalogueVersion": "catalogue-fnv1a-557741c4",
+    "fingerprint": "experiment-06d84457427f98"
+  },
+  "studentName": "Test Student",
+  "mode": "guided",
+  "startedAt": "2026-11-16T15:06:17.644Z",
+  "finishedAt": "2026-11-16T15:08:45.241Z",
+  "savedAt": "2026-11-16T15:08:48.433Z",
+  "steps": [
+    {
+      "id": "measuring-volume--place-cylinder-node",
+      "title": "Stand the cylinder",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:17.644Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "measuring-volume--pour-below-line-node",
+      "title": "Pour to below the line",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:18.576Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "measuring-volume--fill-pipette-node",
+      "title": "Fill the dropping pipette",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:21.812Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "measuring-volume--drops-to-line-node",
+      "title": "Add drops to the line",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:35.474Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "measuring-volume--read-volume-node",
+      "title": "Read the volume",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:37.272Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "transfer--place-beaker-node",
+      "title": "Place the beaker",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:38.727Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "transfer--transfer-sample-node",
+      "title": "Pour in the sample",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:39.697Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "transfer--rinse-cylinder-into-beaker-node",
+      "title": "Rinse the cylinder",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:49.744Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "transfer--observe-transfer-node",
+      "title": "Record the observation",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:51.511Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "hard-water-precipitation--place-stirring-rod-node",
+      "title": "Stand the rod in the beaker",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:53.828Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "hard-water-precipitation--add-reagent-portion-1-node",
+      "title": "Add the first portion (1 of 3)",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:55.275Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "hard-water-precipitation--observe-precipitate-node",
+      "title": "Record what you see",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:56.858Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "hard-water-precipitation--add-reagent-portion-2-node",
+      "title": "Add the second portion (2 of 3)",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:58.229Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "hard-water-precipitation--add-reagent-portion-3-node",
+      "title": "Add the last portion (3 of 3)",
+      "completed": true,
+      "completedAt": "2026-11-16T15:06:59.803Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "hard-water-precipitation--stir-two-minutes-node",
+      "title": "Keep stirring",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:01.252Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "hard-water-precipitation--rinse-stirring-rod-node",
+      "title": "Rinse the rod",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:04.930Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "hard-water-precipitation--remove-stirring-rod-node",
+      "title": "Lift the rod out",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:06.554Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "hard-water-precipitation--settle-precipitate-node",
+      "title": "Let it settle",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:08.044Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "hard-water-precipitation--fill-dropping-pipette-node",
+      "title": "Fill a dropping pipette",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:12.530Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "hard-water-precipitation--drop-test-node",
+      "title": "Test that it is complete",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:13.963Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--place-ring-stand-node",
+      "title": "Set up the stand",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:15.362Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--seat-funnel-node",
+      "title": "Seat the funnel",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:17.180Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--zero-balance-node",
+      "title": "Zero the balance",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:18.517Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--place-paper-on-balance-node",
+      "title": "Put the paper on the balance",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:20.842Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--weigh-paper-node",
+      "title": "Read the paper's mass",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:24.192Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--record-paper-mass-node",
+      "title": "Record the mass",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:25.517Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--fold-paper-node",
+      "title": "Fold the paper",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:30.026Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--seat-paper-node",
+      "title": "Open it into the funnel",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:31.930Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--wet-paper-node",
+      "title": "Wet the paper",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:33.560Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--place-flask-node",
+      "title": "Put the flask under the stem",
+      "completed": true,
+      "completedAt": "2026-11-16T15:07:36.774Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--pour-through-filter-node",
+      "title": "Pour the mixture through",
+      "completed": true,
+      "completedAt": "2026-11-16T15:08:27.189Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--rinse-beaker-into-funnel-node",
+      "title": "Rinse the beaker and rod",
+      "completed": true,
+      "completedAt": "2026-11-16T15:08:37.789Z",
+      "refusedAttempts": 0
+    },
+    {
+      "id": "filtration--wash-precipitate-node",
+      "title": "Wash the solid",
+      "completed": true,
+      "completedAt": "2026-11-16T15:08:45.241Z",
+      "refusedAttempts": 0
+    }
+  ],
+  "measurements": [
+    {
+      "label": "Sample volume",
+      "value": 20,
+      "unit": "mL"
+    },
+    {
+      "label": "Filter paper mass",
+      "value": 0.553,
+      "unit": "g"
+    }
+  ],
+  "calculations": [],
+  "series": [],
+  "notebook": [
+    {
+      "label": "Sample volume",
+      "kind": "measurement",
+      "value": "20 mL",
+      "at": "2026-11-16T15:06:37.272Z"
+    },
+    {
+      "label": "Rinse the cylinder into the beaker",
+      "kind": "observation",
+      "value": "Rinsed with 3 squirts; the washings ran into the Sample beaker.",
+      "at": "2026-11-16T15:06:49.744Z"
+    },
+    {
+      "label": "Record the transfer observation",
+      "kind": "observation",
+      "value": "The sample is clear and colourless, and none was spilled.",
+      "at": "2026-11-16T15:06:51.511Z"
+    },
+    {
+      "label": "Record what you see",
+      "kind": "observation",
+      "value": "A white precipitate forms where the carbonate meets the sample.",
+      "at": "2026-11-16T15:06:56.858Z"
+    },
+    {
+      "label": "Keep stirring for two more minutes",
+      "kind": "observation",
+      "value": "Stirred the Sample beaker with the stirring rod for 2 minutes.",
+      "at": "2026-11-16T15:07:01.252Z"
+    },
+    {
+      "label": "Rinse the rod into the beaker",
+      "kind": "observation",
+      "value": "Rinse completed; the washings ran into the Sample beaker.",
+      "at": "2026-11-16T15:07:04.930Z"
+    },
+    {
+      "label": "Let the precipitate settle",
+      "kind": "observation",
+      "value": "Left the Sample beaker to stand for 2 minutes; the solid settled with clear liquid above it.",
+      "at": "2026-11-16T15:07:08.044Z"
+    },
+    {
+      "label": "Add one drop and look",
+      "kind": "observation",
+      "value": "No new cloudiness where the drop meets the clear liquid.",
+      "at": "2026-11-16T15:07:13.963Z"
+    },
+    {
+      "label": "Zero the balance",
+      "kind": "observation",
+      "value": "The empty balance reads 0.0000 g.",
+      "at": "2026-11-16T15:07:18.517Z"
+    },
+    {
+      "label": "Filter paper mass",
+      "kind": "measurement",
+      "value": "0.553 g",
+      "at": "2026-11-16T15:07:25.517Z"
+    },
+    {
+      "label": "Fold the paper",
+      "kind": "observation",
+      "value": "Folded the filter paper in half and in half again, ready to open into a cone.",
+      "at": "2026-11-16T15:07:30.026Z"
+    },
+    {
+      "label": "Wet the paper",
+      "kind": "observation",
+      "value": "Rinse completed.",
+      "at": "2026-11-16T15:07:33.560Z"
+    },
+    {
+      "label": "Pour the mixture through the filter",
+      "kind": "observation",
+      "value": "Decanted the clear liquid and poured the solid through the paper in 7 portions, none above the paper's rim.",
+      "at": "2026-11-16T15:08:27.189Z"
+    },
+    {
+      "label": "Rinse the beaker and rod into the funnel",
+      "kind": "observation",
+      "value": "Rinsed with 3 squirts; the washings ran through the paper into the Receiving flask.",
+      "at": "2026-11-16T15:08:37.789Z"
+    },
+    {
+      "label": "Wash the solid on the paper",
+      "kind": "observation",
+      "value": "Rinsed with 3 squirts; the washings ran into the Receiving flask.",
+      "at": "2026-11-16T15:08:45.241Z"
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "tag": "after",
+  "shots": [
+    "S13_01_home.jpg",
+    "S13_02_studio_checked.jpg",
+    "S13_03_share_dialog.jpg",
+    "S13_04_student_intro.jpg",
+    "S13_05_student_bench.jpg",
+    "S13_06_student_midway.jpg",
+    "S13_07_results_sheet.jpg",
+    "S13_08_results_reader.jpg"
+  ],
+  "errors": [],
+  "home": "LAB STUDIO 3D Open an experiment A link from your teacher opens its experiment straight away. If your teacher gave you a file, open it here. Open the 2D version Open an experiment file",
+  "shareBeforeOpening": {
+    "enabled": false,
+    "title": "Share when the check says students can complete this experiment."
+  },
+  "verdict": "Students can complete this: 33 steps",
+  "link": {
+    "length": 2471,
+    "start": "http://127.0.0.1:5182/#/3d/open/eJzVWd-P2zYS_lcGfGkLSAvbWd-2"
+  },
+  "shareDialog": "SHARE Share with students The link and the file each carry the whole of “Precipitate and Filter Calcium Carbonate”: its parts, steps, values and the model answers the check uses. Anyone who has either can open the experiment, and a student who looks inside could read the model answers. Nothing is uploaded; the experiment travels inside the link itself. LINK Copy link 2,471 characters FILE Students open the file from the Lab Studio 3D home page, with “Open an experiment file”. Download the file precipitate-and-filter-calcium-carbonate.shared-experiment.json Close",
+  "copied": "Press Ctrl+C to copy the selected link. 2,471 characters",
+  "sharedFile": "precipitate-and-filter-calcium-carbonate.shared-experiment.json",
+  "sharedFileLength": 11969,
+  "sharedFormat": "lab-studio-shared-experiment",
+  "intro": "SHARED EXPERIMENT · 4 PARTS, 33 STEPS Precipitate and Filter Calcium Carbonate Measure a hard-water sample, pour it into a beaker, precipitate its calcium as calcium carbonate, and collect the solid by gravity filtration. Safety Wear eye protection. Sodium carbonate solution irritates the eyes; rinse any splash with plenty of water. Wipe up spills at once. Part 1 · Measure the sample 1 Stand the cylinder 2 Pour to below the line 3 Fill the dropping pipette 4 Add drops to the line and 1 more Part 2 · Transfer the sample 6 Place the beaker 7 Pour in the sample 8 Rinse the cylinder 9 Record the observation Part 3 · Precipitate the calcium 10 Stand the rod in the beaker 11 Add the first portion (1 of 3) 12 Record what you see 13 Add the second portion (2 of 3) and 7 more Part 4 · Filter the precipitate 21 Set up the stand 22 Seat the funnel 23 Zero the balance 24 Put the paper on the balance and 9 more What you do here stays in this browser. Start",
+  "play": {
+    "elapsedMs": 149841,
+    "completed": {
+      "done": 33,
+      "total": 33
+    },
+    "steps": [
+      {
+        "n": 1,
+        "title": "Stand the cylinder",
+        "instruction": "Stand the clean, dry 25 mL graduated cylinder upright on the bench.",
+        "did": [
+          "took 25 mL graduated cylinder off the shelf"
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Pour to below the line",
+        "instruction": "Pour the hard-water sample from its bottle into the cylinder until the level is just below the 20 mL line.",
+        "did": [
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 3,
+        "title": "Fill the dropping pipette",
+        "instruction": "Draw sample from the small beaker into the dropping pipette.",
+        "did": [
+          "took Dropping pipette (sample) off the shelf",
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 4,
+        "title": "Add drops to the line",
+        "instruction": "Hold the pipette over the cylinder and add sample a drop at a time until, at eye level, the bottom of the meniscus sits on the line. If it goes past, draw the excess back up with the pipette.",
+        "did": [
+          "held the pipette over it",
+          "20 drops to the 20 mL line"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 5,
+        "title": "Read the volume",
+        "instruction": "With your eye level with the meniscus, read the volume at the bottom of the curve to the nearest 0.1 mL and record it.",
+        "did": [
+          "typed 20 for “Volume at the bottom of the meniscus (mL)” (the cylinder in the Bench list: 20 mL)",
+          "Record"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 6,
+        "title": "Place the beaker",
+        "instruction": "Place the clean 250 mL beaker on the bench.",
+        "did": [
+          "took Sample beaker off the shelf"
+        ]
+      },
+      {
+        "n": 7,
+        "title": "Pour in the sample",
+        "instruction": "Pour the measured sample from the graduated cylinder into the beaker, then hold the cylinder upside down over the beaker for a few seconds so it drains.",
+        "did": [
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 8,
+        "title": "Rinse the cylinder",
+        "instruction": "Rinse the inside of the cylinder into the beaker with three small squirts from the wash bottle, so the sample left on its walls goes in too.",
+        "did": [
+          "Rinse (0 of 3)",
+          "Rinse (1 of 3)",
+          "Rinse (2 of 3)"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 9,
+        "title": "Record the observation",
+        "instruction": "Record what you see in the beaker.",
+        "did": [
+          "Record"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 10,
+        "title": "Stand the rod in the beaker",
+        "instruction": "Stand the glass stirring rod in the beaker of hard-water sample, ready to stir.",
+        "did": [
+          "took Stirring rod off the shelf",
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 11,
+        "title": "Add the first portion (1 of 3)",
+        "instruction": "Pour a third of the 20 mL of sodium carbonate solution into the beaker while you stir with the rod.",
+        "did": [
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 12,
+        "title": "Record what you see",
+        "instruction": "Look at the mixture and record what forms.",
+        "did": [
+          "Record"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 13,
+        "title": "Add the second portion (2 of 3)",
+        "instruction": "Pour the next third in while you stir.",
+        "did": [
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 14,
+        "title": "Add the last portion (3 of 3)",
+        "instruction": "Pour in the last third while you stir. Keep what is left in the working beaker for the test at the end.",
+        "did": [
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 15,
+        "title": "Keep stirring",
+        "instruction": "Keep stirring the mixture for another couple of minutes.",
+        "did": [
+          "Stir"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 16,
+        "title": "Rinse the rod",
+        "instruction": "Lift the rod a little and rinse it down into the beaker with a squirt from the wash bottle, so the solid on it stays in the beaker.",
+        "did": [
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 17,
+        "title": "Lift the rod out",
+        "instruction": "Lift the rinsed rod out and lay it on the bench.",
+        "did": [
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 18,
+        "title": "Let it settle",
+        "instruction": "Leave the beaker still until the white solid has settled and the liquid above it is clear.",
+        "did": [
+          "Wait"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 19,
+        "title": "Fill a dropping pipette",
+        "instruction": "Draw a little of the sodium carbonate solution into the dropping pipette.",
+        "did": [
+          "took Dropping pipette (carbonate) off the shelf",
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 20,
+        "title": "Test that it is complete",
+        "instruction": "Add one drop of the solution to the clear liquid above the solid and look closely. No new cloudiness means all the calcium has precipitated.",
+        "did": [
+          "Add a drop"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 21,
+        "title": "Set up the stand",
+        "instruction": "Stand the ring stand on the bench, its iron ring over the base.",
+        "did": [
+          "took Ring stand, Glass funnel off the shelf"
+        ]
+      },
+      {
+        "n": 22,
+        "title": "Seat the funnel",
+        "instruction": "Rest the glass funnel in the iron ring.",
+        "did": [
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 23,
+        "title": "Zero the balance",
+        "instruction": "With the pan empty and the draft-shield doors closed, check that the balance reads 0.0000 g, and press TARE if it does not.",
+        "did": [
+          "Tare"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 24,
+        "title": "Put the paper on the balance",
+        "instruction": "Lay a dry filter paper flat on the balance pan.",
+        "did": [
+          "took Filter paper off the shelf",
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 25,
+        "title": "Read the paper's mass",
+        "instruction": "Read the balance and enter the dry paper's mass.",
+        "did": [
+          "typed 0.5530 for “Balance display for the dry filter paper (g)” (the balance in Examine: “0.5530 g Teacher setting”)",
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 26,
+        "title": "Record the mass",
+        "instruction": "Record the dry filter paper's mass in your notebook.",
+        "did": [
+          "Record"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 27,
+        "title": "Fold the paper",
+        "instruction": "Lift the paper off the pan onto the bench, then fold it in half and in half again.",
+        "did": [
+          "lifted Filter paper off",
+          "Fold"
+        ],
+        "lifted": true,
+        "fetched": true
+      },
+      {
+        "n": 28,
+        "title": "Open it into the funnel",
+        "instruction": "Open the folded paper into a cone, three layers on one side, and seat it in the funnel.",
+        "did": [
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 29,
+        "title": "Wet the paper",
+        "instruction": "Wet the paper with a little water from the wash bottle so it seals against the glass.",
+        "did": [
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 30,
+        "title": "Put the flask under the stem",
+        "instruction": "Stand the flask under the funnel, the stem touching the inside of its neck.",
+        "did": [
+          "took Receiving flask off the shelf",
+          "Confirm"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 31,
+        "title": "Pour the mixture through",
+        "instruction": "Hold the stirring rod to the beaker's lip and pour down it: the clear liquid first, then the solid, a little at a time so the liquid stays about 1 cm below the paper's rim. Let the funnel drain between pours.",
+        "did": [
+          "Pour (0 of 7)",
+          "Pour (1 of 7)",
+          "Pour (1 of 7)",
+          "Pour (2 of 7)",
+          "Pour (2 of 7)",
+          "Pour (3 of 7)",
+          "Pour (3 of 7)",
+          "Pour (4 of 7)",
+          "Pour (4 of 7)",
+          "Pour (5 of 7)",
+          "Pour (5 of 7)",
+          "Pour (6 of 7)",
+          "Pour (6 of 7)"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 32,
+        "title": "Rinse the beaker and rod",
+        "instruction": "Rinse the beaker into the funnel with three small squirts, washing the stirring rod down over it too, so the last of the solid comes across.",
+        "did": [
+          "Rinse (0 of 3)",
+          "Rinse (1 of 3)",
+          "Rinse (2 of 3)"
+        ],
+        "fetched": true
+      },
+      {
+        "n": 33,
+        "title": "Wash the solid",
+        "instruction": "Wash the solid on the paper with three small squirts of water.",
+        "did": [
+          "Rinse (0 of 3)",
+          "Rinse (1 of 3)",
+          "Rinse (2 of 3)"
+        ],
+        "fetched": true
+      }
+    ],
+    "corrections": [
+      {
+        "n": 31,
+        "title": "Pour the mixture through",
+        "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "attempt": false
+      },
+      {
+        "n": 31,
+        "title": "Pour the mixture through",
+        "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "attempt": false
+      },
+      {
+        "n": 31,
+        "title": "Pour the mixture through",
+        "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "attempt": false
+      },
+      {
+        "n": 31,
+        "title": "Pour the mixture through",
+        "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "attempt": false
+      },
+      {
+        "n": 31,
+        "title": "Pour the mixture through",
+        "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "attempt": false
+      },
+      {
+        "n": 31,
+        "title": "Pour the mixture through",
+        "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "attempt": false
+      }
+    ],
+    "placed": [
+      "25 mL graduated cylinder",
+      "Dropping pipette (sample)",
+      "Sample beaker",
+      "Stirring rod",
+      "Dropping pipette (carbonate)",
+      "Ring stand",
+      "Glass funnel",
+      "Filter paper",
+      "Receiving flask"
+    ]
+  },
+  "nameField": true,
+  "sheetActions": [
+    "Back to the start",
+    "Print",
+    "Download results",
+    "Play again"
+  ],
+  "resultsFile": "precipitate-and-filter-calcium-carbonate-results-test-student.json",
+  "sheetAfterDownload": "RESULTS · GUIDED Precipitate and Filter Calcium Carbonate · complete 33 of 33 steps EVIDENCE Sample volume 20.0 mL Your entry Filter paper mass 0.553 g Your entry Display showed 0.5530 g Sample volume 20.0 mL Your entry Rinse the cylinder into the beaker Rinsed with 3 squirts; the washings ran into the Sample beaker. From the bench Record the transfer observation The sample is clear and colourless, and none was spilled. Teacher setting Record what you see A white precipitate forms where the carbonate meets the sample. Teacher setting Keep stirring for two more minutes Stirred the Sample beaker with the stirring rod for 2 minutes. From the bench Rinse the rod into the beaker Rinse completed; the washings ran into the Sample beaker. From the bench Let the precipitate settle Left the Sample beaker to stand for 2 minutes; the solid settled with clear liquid above it. From the bench Add one drop and look No new cloudiness where the drop meets the clear liquid. Teacher setting Zero the balance The empty balance reads 0.0000 g. From the bench Filter paper mass 0.553 g Your entry Fold the paper Folded the filter paper in half and in half again, ready to open into a cone. From the bench Wet the paper Rinse completed. From the bench Pour the mixture through the filter Decanted the clear liquid and poured the solid through the paper in 7 portions, none above the paper's rim. From the bench Rinse the beaker and rod into the funnel Rinsed with 3 squirts; the washings ran through the paper",
+  "resultsRead": {
+    "format": "lab-studio-results",
+    "studentName": "Test Student",
+    "mode": "guided",
+    "experiment": {
+      "id": "intro-filtration-demo",
+      "title": "Precipitate and Filter Calcium Carbonate",
+      "catalogueVersion": "catalogue-fnv1a-557741c4",
+      "fingerprint": "experiment-06d84457427f98"
+    },
+    "steps": 33,
+    "completed": 33,
+    "measurements": 2,
+    "calculations": [],
+    "notebook": 15,
+    "keys": [
+      "format",
+      "formatVersion",
+      "experiment",
+      "studentName",
+      "mode",
+      "startedAt",
+      "finishedAt",
+      "savedAt",
+      "steps",
+      "measurements",
+      "calculations",
+      "series",
+      "notebook"
+    ]
+  },
+  "reader": "RESULTS A student's results Open another results file… One file at a time. It is read here and not kept. Precipitate and Filter Calcium Carbonate · From this experiment, the version open now. Test Student · Guided · started 11/16/2026, 9:06:17 AM · saved 11/16/2026, 9:08:48 AM 33 of 33 steps completed STEP COMPLETED 1 · Stand the cylinder Yes 2 · Pour to below the line Yes 3 · Fill the dropping pipette Yes 4 · Add drops to the line Yes 5 · Read the volume Yes 6 · Place the beaker Yes 7 · Pour in the sample Yes 8 · Rinse the cylinder Yes 9 · Record the observation Yes 10 · Stand the rod in the beaker Yes 11 · Add the first portion (1 of 3) Yes 12 · Record what you see Yes 13 · Add the second portion (2 of 3) Yes 14 · Add the last portion (3 of 3) Yes 15 · Keep stirring Yes 16 · Rinse the rod Yes 17 · Lift the rod out Yes 18 · Let it settle Yes 19 · Fill a dropping pipette Yes 20 · Test that it is complete Yes 21 · Set up the stand Yes 22 · Seat the funnel Yes 23 · Zero the balance Yes 24 · Put the paper on the balance Yes 25 · Read the paper's mass Yes 26 · Record the mass Yes 27 · Fold the paper Yes 28 · Open it into the funnel Yes 29 · Wet the paper Yes 30 · Put the flask under the stem Yes 31 · Pour the mixture through Yes 32 · Rinse the beaker and rod Yes 33 · Wash the solid Yes RECORDED Sample volume 20.0 mL Filter paper mass 0.553 g Sample volume 20 mL Rinse the cylinder into the beaker Rinsed with 3 squirts; the washings ran into the Sample beaker. Record the transfer observation The sample is clear and colourless, and none was spilled. Record what you see A white precipitate forms where the carbonate meets the sample. Keep stirring for two more minutes Stirred the Sample beaker with the stirring rod for 2 minutes. Rinse the rod into the beaker Rinse completed; the washings ran into the Sample beaker. Let the precipitate settle Left the Sample beaker to stand for 2 minutes; the solid settled with clear liquid above it. Add one drop and look No new cloudiness where the drop meets the clear liquid. Zero the balance The empty balance reads 0.0000 g. Filter paper mass 0.553 g Fold the paper Folded the filter paper in half and in half again, ready to open into a cone. Wet the paper Rinse completed. Pour the mixture through the filter Decanted the clear liquid and poured the solid through the paper in 7 portions, none above the paper's rim. Rinse the beaker and rod into the funnel Rinsed with 3 squirts; the washings ran through the paper into the Receiving flask. Wash the solid on the paper Rinsed with 3 squirts; the washings ran into the Receiving flask. A results file is made in the student's browser, so it can be edited before it reaches you. Read it as the student's report, not as proof. Close",
+  "readerRefusal": "This file is not a results file from Lab Studio."
+}
