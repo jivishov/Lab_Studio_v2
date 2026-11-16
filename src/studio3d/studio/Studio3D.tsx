@@ -20,6 +20,7 @@ import { experimentFileName, experimentFileText } from "./experiment/experimentF
 import { checkItems, runCards, runVerdict } from "./experiment/experimentFlowModel";
 import { ExperimentOpenDialog } from "./experiment/ExperimentOpenDialog";
 import { ExperimentPreview, type PreviewFrom } from "./experiment/ExperimentPreview";
+import { ShareDialog } from "./experiment/ShareDialog";
 import { blankExperiment, setExperimentInfo } from "./experiment/experimentEdits";
 import { usePartFamilies } from "./experiment/partsLibrary";
 import { useExperimentDraft } from "./experiment/useExperimentDraft";
@@ -48,7 +49,7 @@ type Pill = { label: string; tone: "ok" | "warn" | "neutral" | "err"; icon: stri
 type DialogState =
   | { kind: "open" } | { kind: "help" } | { kind: "original" } | { kind: "import-errors"; errors: string[] }
   | { kind: "configure"; technique: TechniqueDefinition; pack?: number } | { kind: "inspect-equipment"; instanceId: string }
-  | { kind: "replace"; action: string; run: () => void; experiment?: boolean } | { kind: "open-experiment" };
+  | { kind: "replace"; action: string; run: () => void; experiment?: boolean } | { kind: "open-experiment" } | { kind: "share" };
 
 /** The split Preview view (§4.6) appears from 1600 px; the value follows the window. */
 const SPLIT_FROM = 1600;
@@ -339,6 +340,8 @@ export const Studio3D = () => {
   const experimentCards = useMemo(() => runCards(experiment.document, experiment.catalogue, experiment.check), [experiment.catalogue, experiment.check, experiment.document]);
   const verdict = runVerdict(experiment.document, experiment.check, experimentCards);
   const verdictCard = experimentCards.find((card) => card.id === verdict.owner);
+  // Share (stage S13) only what the check, finished for this very revision, says students can complete.
+  const canShare = !experiment.checking && verdict.tone === "ok" && Boolean(experiment.catalogue);
   const experimentIssues = checkItems(experiment.document, experiment.check).length;
   const selectCard = (id: string) => {
     const card = experimentCards.find((candidate) => candidate.id === id);
@@ -427,7 +430,13 @@ export const Studio3D = () => {
         )}
         <button type="button" className="s3d-button s3d-button--primary" onClick={() => setView("preview")}><Icon name="play" />Preview</button>
         {inExperiment
-          ? <button type="button" className="s3d-button" onClick={saveExperimentFile}>Save to file</button>
+          ? (
+            <>
+              <button type="button" className="s3d-button" onClick={saveExperimentFile}>Save to file</button>
+              <button type="button" className="s3d-button" disabled={!canShare} onClick={() => setDialog({ kind: "share" })}
+                title={canShare ? "Share with students as a link or a file" : "Share when the check says students can complete this experiment."}><Icon name="link" />Share</button>
+            </>
+          )
           : <button type="button" className="s3d-button" onClick={exportDraft}>Export</button>}
         <button type="button" className="s3d-button s3d-button--icon s3d-button--quiet" aria-label="Help" onClick={() => setDialog({ kind: "help" })}><Icon name="help" /></button>
         <span className="s3d-popover-anchor">
@@ -529,6 +538,9 @@ export const Studio3D = () => {
       {dialog?.kind === "open-experiment" ? (
         <ExperimentOpenDialog current={{ title: experiment.document.title, parts: experiment.document.parts.length }} onOpen={openExperiment} onClose={() => setDialog(undefined)}
           other={{ title: draft.title, kind: artifactKind, steps: draft.process.nodes.length, readOnly: Boolean(readOnly), onOpen: () => switchTo("draft") }} />
+      ) : null}
+      {dialog?.kind === "share" && experiment.catalogue ? (
+        <ShareDialog document={experiment.document} catalogue={experiment.catalogue} onSaved={(name) => showToast(`Saved ${name}.`)} onClose={() => setDialog(undefined)} />
       ) : null}
       {dialog?.kind === "configure" ? (
         <ConfigureWorkflowDialog technique={dialog.technique} pack={dialog.pack} onClose={() => setDialog(undefined)}

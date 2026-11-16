@@ -247,3 +247,7 @@ export const documentShapeProblems = (raw: unknown): string[] => {
   twice("chromatography models", ((raw.chromatographyModels as unknown[] | undefined) ?? []).map((entry) => (isObj(entry) ? entry.id : undefined)));
   return problems;
 };
+
+/** Words as an id or a file name: "Check the reading" -> "check-the-reading"; `fallback` when no letter or digit is left. */
+export const slugOf = (text: string, fallback: string): string =>
+  text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || fallback;
