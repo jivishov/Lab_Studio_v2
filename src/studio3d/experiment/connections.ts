@@ -1,7 +1,7 @@
 import { PER_COPY_PARAMETER_NAMES } from "../../domain/compositionValidation";
 import type { TechniqueDefinition, TechniqueInstanceIdBindings } from "../../domain/types";
 import type { CatalogueFile } from "./catalogue";
-import { isResultReference, type ExperimentDocument, type ResultReference } from "./document";
+import { isResultReference, type DocumentPart, type ExperimentDocument, type ResultReference } from "./document";
 import type { PartNeed, PartRecordKind, PartResult } from "./partSheet";
 
 /**
@@ -155,6 +155,8 @@ export const needLandingProblems = (technique: TechniqueDefinition, slotId: stri
 export interface PartConnections {
   results: PartResult[];
   needs: PartNeed[];
+  /** The calculate step a teacher's formula may replace, when the part takes one. */
+  formulaActionId?: string;
 }
 
 /** A part's declarations, by the id a document's part names: a part, its default technique, or a preset. */
@@ -163,13 +165,30 @@ export type DeclaredFor = (partOrPresetId: string) => PartConnections | undefine
 /** The parts library's declarations: a part's in full, a preset's only those it keeps. */
 export const declaredIn = (catalogue: Pick<CatalogueFile, "parts">): DeclaredFor => (id) => {
   for (const part of catalogue.parts) {
-    if (part.id === id || part.techniqueId === id) return { results: part.results, needs: part.needs };
+    const formula = part.formula ? { formulaActionId: part.formula.actionId } : {};
+    if (part.id === id || part.techniqueId === id) return { results: part.results, needs: part.needs, ...formula };
     const preset = part.presets.find((entry) => entry.id === id);
     if (preset) {
-      return { results: part.results.filter((result) => preset.results.includes(result.name)), needs: part.needs.filter((need) => preset.needs.includes(need.slot)) };
+      return { results: part.results.filter((result) => preset.results.includes(result.name)), needs: part.needs.filter((need) => preset.needs.includes(need.slot)), ...formula };
     }
   }
   return undefined;
+};
+
+/** What the answer to a teacher's formula is called among a part's results, whatever the part's own step worked out. */
+export const FORMULA_RESULT_LABEL = "the answer to the formula";
+
+/**
+ * A part's results in an experiment: as the parts library declares them, except the result of the calculate step a
+ * teacher's formula replaces, which is in the formula's unit and names no quantity (stage S12, gap 5 in
+ * `evidence/C3D_S12_GAPS.md`). The check, the suggestions and the inspector all read results through this.
+ */
+export const resultsOf = (declared: DeclaredFor | undefined, part: Pick<DocumentPart, "part" | "formula">): PartResult[] | undefined => {
+  const own = declared?.(part.part);
+  if (!own) return undefined;
+  const { formula } = part;
+  if (!formula || !own.formulaActionId) return own.results;
+  return own.results.map((result) => (result.actionId === own.formulaActionId ? { ...result, label: FORMULA_RESULT_LABEL, unit: formula.unit } : result));
 };
 
 /** A record as a teacher reads its kind and unit: "a measurement in g", "a notebook entry". */
@@ -226,8 +245,8 @@ export interface ConnectionContext {
 /** A result of a part, as declared, or as its technique records it when no declarations are given. */
 const resultOf = (context: ConnectionContext, partId: string, output: string): { result?: PartResult; known: boolean } => {
   const part = context.document.parts.find((entry) => entry.instanceId === partId)!;
-  const declared = context.declared?.(part.part);
-  if (declared) return { result: declared.results.find((entry) => entry.name === output), known: true };
+  const results = resultsOf(context.declared, part);
+  if (results) return { result: results.find((entry) => entry.name === output), known: true };
   const technique = context.producers.get(partId)?.technique;
   const recorded = technique?.composition?.evidenceOutputs.some((entry) => entry.referenceId === output);
   return { known: recorded === true };
@@ -332,7 +351,7 @@ export const suggestConnections = (document: Pick<ExperimentDocument, "parts">, 
     for (const need of declared(part.part)?.needs ?? []) {
       if (isResultReference(part.values[need.slot])) continue;
       const candidates = document.parts.slice(0, index).reverse().flatMap((earlier) =>
-        (declared(earlier.part)?.results ?? []).filter((result) => fits(need, result)).map((result) => ({ part: earlier.instanceId, output: result.name })));
+        (resultsOf(declared, earlier) ?? []).filter((result) => fits(need, result)).map((result) => ({ part: earlier.instanceId, output: result.name })));
       if (candidates.length) suggestions.push({ part: part.instanceId, slot: need.slot, from: candidates[0], guess: candidates.length > 1 });
     }
   });

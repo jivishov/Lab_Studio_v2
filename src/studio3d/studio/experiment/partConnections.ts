@@ -1,5 +1,5 @@
 import type { CatalogueFile, CatalogueNeed } from "../../experiment/catalogue";
-import { declaredIn, fits, recordText } from "../../experiment/connections";
+import { declaredIn, fits, recordText, resultsOf } from "../../experiment/connections";
 import { isResultReference, type ExperimentDocument, type ResultReference } from "../../experiment/document";
 import type { PartNeed, PartRecordKind, PartResult } from "../../experiment/partSheet";
 import type { ProvenanceKind } from "../../ui/ProvenanceChip";
@@ -54,7 +54,7 @@ export const needPoints = (document: ExperimentDocument, instanceId: string, cat
 export const resultPoints = (document: ExperimentDocument, instanceId: string, catalogue: Pick<CatalogueFile, "parts">): ResultPoint[] => {
   const part = document.parts.find((candidate) => candidate.instanceId === instanceId);
   if (!part) return [];
-  return (declaredIn(catalogue)(part.part)?.results ?? []).filter((result) => readable(result.kind)).map((result) => ({
+  return (resultsOf(declaredIn(catalogue), part) ?? []).filter((result) => readable(result.kind)).map((result) => ({
     result,
     readBy: document.parts.flatMap((reader) => Object.entries(reader.values).flatMap(([slot, value]) =>
       (isResultReference(value) && value.from.part === instanceId && value.from.output === result.name ? [{ part: reader.instanceId, slot }] : []))),
@@ -84,7 +84,7 @@ export const choicesFor = (document: ExperimentDocument, instanceId: string, nee
   const index = document.parts.findIndex((candidate) => candidate.instanceId === instanceId);
   const declared = declaredIn(catalogue);
   return document.parts.slice(0, Math.max(index, 0)).reverse().flatMap((earlier) =>
-    (declared(earlier.part)?.results ?? []).filter((result) => fits(need, result)).map((result) => ({ from: { part: earlier.instanceId, output: result.name }, result })));
+    (resultsOf(declared, earlier) ?? []).filter((result) => fits(need, result)).map((result) => ({ from: { part: earlier.instanceId, output: result.name }, result })));
 };
 
 /** The provenance chip a connected value takes: its result's. A measurement is read on the bench; a notebook entry is the student's. */
@@ -102,5 +102,5 @@ export const needText = (need: PartNeed): string => recordText(need);
 /** The result a connection reads, as the parts library declares it; undefined when the part records no such result. */
 export const resultFor = (document: ExperimentDocument, from: ResultReference["from"], catalogue: Pick<CatalogueFile, "parts">): PartResult | undefined => {
   const part = document.parts.find((candidate) => candidate.instanceId === from.part);
-  return part ? declaredIn(catalogue)(part.part)?.results.find((result) => result.name === from.output) : undefined;
+  return part ? resultsOf(declaredIn(catalogue), part)?.find((result) => result.name === from.output) : undefined;
 };

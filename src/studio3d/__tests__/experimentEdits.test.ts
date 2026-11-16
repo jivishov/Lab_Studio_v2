@@ -5,7 +5,7 @@ import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
 import { buildFromDocument } from "../experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
-import { declaredIn } from "../experiment/connections";
+import { declaredIn, FORMULA_RESULT_LABEL, resultsOf } from "../experiment/connections";
 import { checkDocument, resolveDocumentParts } from "../experiment/compose";
 import { documentShapeProblems, type ExperimentDocument } from "../experiment/document";
 import type { PartContentsMaterial, PartProductMaterial } from "../experiment/partSheet";
@@ -997,6 +997,16 @@ describe("The calculating part's formula in the inspector (S06 step 6)", () => {
     const technique = (await studioCheck(typed)).techniques.get("hard-water-calculation")!;
     expect(partValueRows(typed, "hard-water-calculation", entry, technique).find((row) => row.slot === slot)!.text).toEqual({ label: FORMULA_TOLERANCE_LABEL, unit: "mg/L" });
     expect(settingText(own(typed), entry, "noSuchSetting")).toBeUndefined();
+
+    // The step's result is the formula's answer, in its unit, wherever results are read (gap 5).
+    const declared = entry.part.results.find((result) => result.actionId === entry.part.formula!.actionId)!;
+    const from = { part: "hard-water-calculation", output: declared.name };
+    expect(resultFor(document, from, catalogue)).toEqual(declared);
+    expect(resultPoints(document, "hard-water-calculation", catalogue).map((point) => point.result)).toEqual([declared]);
+    const answer = { ...declared, label: FORMULA_RESULT_LABEL, unit: "mg/L" };
+    expect(resultFor(typed, from, catalogue)).toEqual(answer);
+    expect(resultPoints(typed, "hard-water-calculation", catalogue).map((point) => point.result)).toEqual([answer]);
+    expect(resultsOf(declaredIn(catalogue), own(typed))).toEqual(entry.part.results.map((result) => (result.name === declared.name ? answer : result)));
   });
 
   it("says in one sentence what is wrong with a draft, and the field it is about, before the document changes", async () => {
