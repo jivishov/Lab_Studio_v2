@@ -1,6 +1,7 @@
 import { v1InteractionZones } from "../../domain/interactionZones";
 import type { ActionDefinition, EquipmentInstance, RuntimeState } from "../../domain/types";
 import { actionInputField } from "../../runtime/actionInputs";
+import { equipment3dRegistry } from "../equipment3d/readiness";
 import { heldRelations } from "./heldRelations";
 
 /**
@@ -67,16 +68,13 @@ const learnerEntryLines = (definition: DefinitionWithActions, state: RuntimeStat
     });
 
 /**
- * The approved empty masses of the vessels a balance pan accepts (decided 2026-09-25). A technique
- * sets its own with a `supportEmptyMassG` setting on the step that names the vessel; these apply
- * when it sets none.
+ * The approved empty masses of the vessels a balance pan accepts (decided 2026-09-25), as each model
+ * declares them (`emptyMassG`, S14). A technique sets its own with a `supportEmptyMassG` setting on the
+ * step that names the vessel; these apply when it sets none.
  */
-export const DEFAULT_EMPTY_MASS_G: Readonly<Record<string, number>> = Object.freeze({
-  "watch-glass": 30,
-  "weigh-boat": 1.5,
-  "beaker-250ml": 100,
-  "crucible-with-lid": 25,
-});
+export const DEFAULT_EMPTY_MASS_G: Readonly<Record<string, number>> = Object.freeze(Object.fromEntries(
+  equipment3dRegistry.entries.flatMap((entry) => (entry.emptyMassG === undefined ? [] : [[entry.definitionId, entry.emptyMassG]])),
+));
 
 const num = (value: unknown): number | undefined => (typeof value === "number" && Number.isFinite(value) ? value : undefined);
 
