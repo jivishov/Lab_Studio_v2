@@ -1,0 +1,713 @@
+{
+  "tag": "after",
+  "elapsedMs": 207142,
+  "completed": {
+    "done": 59,
+    "total": 59
+  },
+  "steps": [
+    {
+      "n": 1,
+      "part": "MEASURE THE SAMPLE",
+      "title": "Stand the cylinder",
+      "instruction": "Stand the clean, dry 25 mL graduated cylinder upright on the bench.",
+      "did": [
+        "took 25 mL graduated cylinder off the shelf"
+      ]
+    },
+    {
+      "n": 2,
+      "part": "MEASURE THE SAMPLE",
+      "title": "Pour to below the line",
+      "instruction": "Pour the water sample from its bottle into the cylinder until the level is just below the 20 mL line.",
+      "did": [
+        "Confirm: Sample bottle → 25 mL graduated cylinder"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 3,
+      "part": "MEASURE THE SAMPLE",
+      "title": "Fill the dropping pipette",
+      "instruction": "Draw sample from the small beaker into the dropping pipette.",
+      "did": [
+        "took Dropping pipette (sample) off the shelf",
+        "Confirm: 150 mL beaker → Beral pipette"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 4,
+      "part": "MEASURE THE SAMPLE",
+      "title": "Add drops to the line",
+      "instruction": "Hold the pipette over the cylinder and add sample a drop at a time until, at eye level, the bottom of the meniscus sits on the line. If it goes past, draw the excess back up with the pipette.",
+      "did": [
+        "held the pipette over it",
+        "20 drops to the 20 mL line, the level read in the Bench list"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 5,
+      "part": "MEASURE THE SAMPLE",
+      "title": "Read the volume",
+      "instruction": "With your eye level with the meniscus, read the volume at the bottom of the curve to the nearest 0.1 mL and record it.",
+      "did": [
+        "typed 20 for “Volume at the bottom of the meniscus (mL)” (read the cylinder in the Bench list: 20 mL)",
+        "Record"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 6,
+      "part": "TRANSFER THE SAMPLE",
+      "title": "Place the beaker",
+      "instruction": "Place the clean 250 mL beaker on the bench.",
+      "did": [
+        "took Sample beaker off the shelf"
+      ]
+    },
+    {
+      "n": 7,
+      "part": "TRANSFER THE SAMPLE",
+      "title": "Pour in the sample",
+      "instruction": "Pour the measured sample from the graduated cylinder into the beaker, then hold the cylinder upside down over the beaker for a few seconds so it drains.",
+      "did": [
+        "Confirm: 25 mL graduated cylinder → 250 mL beaker"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 8,
+      "part": "TRANSFER THE SAMPLE",
+      "title": "Rinse the cylinder",
+      "instruction": "Rinse the inside of the cylinder into the beaker with three small squirts from the wash bottle, so the sample left on its walls goes in too.",
+      "did": [
+        "Rinse (0 of 3): Wash bottle → 25 mL graduated cylinder",
+        "Rinse (1 of 3): Wash bottle → 25 mL graduated cylinder",
+        "Rinse (2 of 3): Wash bottle → 25 mL graduated cylinder"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 9,
+      "part": "TRANSFER THE SAMPLE",
+      "title": "Record the observation",
+      "instruction": "Record what you see in the beaker.",
+      "did": [
+        "Record"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 10,
+      "part": "PRECIPITATE THE SULFATE",
+      "title": "Stand the rod in the beaker",
+      "instruction": "Stand the glass stirring rod in the beaker of water sample, ready to stir.",
+      "did": [
+        "took Stirring rod off the shelf",
+        "Confirm: Stirring rod → 250 mL beaker"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 11,
+      "part": "PRECIPITATE THE SULFATE",
+      "title": "Add the first portion (1 of 3)",
+      "instruction": "Pour a third of the 20 mL of barium chloride solution into the beaker while you stir with the rod.",
+      "did": [
+        "Confirm: 150 mL beaker → 250 mL beaker"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 12,
+      "part": "PRECIPITATE THE SULFATE",
+      "title": "Record what you see",
+      "instruction": "Look at the mixture and record what forms.",
+      "did": [
+        "Record"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 13,
+      "part": "PRECIPITATE THE SULFATE",
+      "title": "Add the second portion (2 of 3)",
+      "instruction": "Pour the next third in while you stir.",
+      "did": [
+        "Confirm: 150 mL beaker → 250 mL beaker"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 14,
+      "part": "PRECIPITATE THE SULFATE",
+      "title": "Add the last portion (3 of 3)",
+      "instruction": "Pour in the last third while you stir. Keep what is left in the working beaker for the test at the end.",
+      "did": [
+        "Confirm: 150 mL beaker → 250 mL beaker"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 15,
+      "part": "PRECIPITATE THE SULFATE",
+      "title": "Keep stirring",
+      "instruction": "Keep stirring the mixture for another couple of minutes.",
+      "did": [
+        "Stir"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 16,
+      "part": "PRECIPITATE THE SULFATE",
+      "title": "Rinse the rod",
+      "instruction": "Lift the rod a little and rinse it down into the beaker with a squirt from the wash bottle, so the solid on it stays in the beaker.",
+      "did": [
+        "Confirm: Wash bottle → Stirring rod"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 17,
+      "part": "PRECIPITATE THE SULFATE",
+      "title": "Lift the rod out",
+      "instruction": "Lift the rinsed rod out and lay it on the bench.",
+      "did": [
+        "Confirm: Stirring rod → Workbench"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 18,
+      "part": "PRECIPITATE THE SULFATE",
+      "title": "Let it settle",
+      "instruction": "Leave the beaker still until the white solid has settled and the liquid above it is clear.",
+      "did": [
+        "Wait"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 19,
+      "part": "PRECIPITATE THE SULFATE",
+      "title": "Fill a dropping pipette",
+      "instruction": "Draw a little of the barium chloride solution into the dropping pipette.",
+      "did": [
+        "took Dropping pipette (barium chloride) off the shelf",
+        "Confirm: 150 mL beaker → Beral pipette"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 20,
+      "part": "PRECIPITATE THE SULFATE",
+      "title": "Test that it is complete",
+      "instruction": "Add one drop of the solution to the clear liquid above the solid and look closely. No new cloudiness means all the sulfate has precipitated.",
+      "did": [
+        "Add a drop"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 21,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Set up the stand",
+      "instruction": "Stand the ring stand on the bench, its iron ring over the base.",
+      "did": [
+        "took Ring stand, Glass funnel off the shelf"
+      ]
+    },
+    {
+      "n": 22,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Seat the funnel",
+      "instruction": "Rest the glass funnel in the iron ring.",
+      "did": [
+        "Confirm: Glass funnel → Ring stand"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 23,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Zero the balance",
+      "instruction": "With the pan empty and the draft-shield doors closed, check that the balance reads 0.0000 g, and press TARE if it does not.",
+      "did": [
+        "Tare"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 24,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Put the paper on the balance",
+      "instruction": "Lay a dry filter paper flat on the balance pan.",
+      "did": [
+        "took Filter paper off the shelf",
+        "Confirm: Filter paper → Analytical balance"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 25,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Read the paper's mass",
+      "instruction": "Read the balance and enter the dry paper's mass.",
+      "did": [
+        "typed 0.5530 for “Balance display for the dry filter paper (g)” (read the balance in Examine: “0.5530 g Teacher setting”)",
+        "Confirm: Filter paper → Analytical balance"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 26,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Record the mass",
+      "instruction": "Record the dry filter paper's mass in your notebook.",
+      "did": [
+        "Record"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 27,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Fold the paper",
+      "instruction": "Lift the paper off the pan onto the bench, then fold it in half and in half again.",
+      "did": [
+        "lifted Filter paper off with the Bench list's Move…, Shift+arrow keys and Enter: now front right",
+        "Fold"
+      ],
+      "lifted": true,
+      "fetched": true
+    },
+    {
+      "n": 28,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Open it into the funnel",
+      "instruction": "Open the folded paper into a cone, three layers on one side, and seat it in the funnel.",
+      "did": [
+        "Confirm: Filter paper → Funnel and stand"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 29,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Wet the paper",
+      "instruction": "Wet the paper with a little water from the wash bottle so it seals against the glass.",
+      "did": [
+        "Confirm: Wash bottle → Filter paper"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 30,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Put the flask under the stem",
+      "instruction": "Stand the flask under the funnel, the stem touching the inside of its neck.",
+      "did": [
+        "took Receiving flask off the shelf",
+        "Confirm: 250 mL Erlenmeyer flask → Funnel and stand"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 31,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Pour the mixture through",
+      "instruction": "Hold the stirring rod to the beaker's lip and pour down it: the clear liquid first, then the solid, a little at a time so the liquid stays about 1 cm below the paper's rim. Let the funnel drain between pours.",
+      "did": [
+        "Pour (0 of 7): 250 mL beaker → Funnel and stand",
+        "Pour (1 of 7): 250 mL beaker → Funnel and stand",
+        "correction: WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "Pour (1 of 7): 250 mL beaker → Funnel and stand",
+        "Pour (2 of 7): 250 mL beaker → Funnel and stand",
+        "correction: WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "Pour (2 of 7): 250 mL beaker → Funnel and stand",
+        "Pour (3 of 7): 250 mL beaker → Funnel and stand",
+        "correction: WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "Pour (3 of 7): 250 mL beaker → Funnel and stand",
+        "Pour (4 of 7): 250 mL beaker → Funnel and stand",
+        "correction: WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "Pour (4 of 7): 250 mL beaker → Funnel and stand",
+        "Pour (5 of 7): 250 mL beaker → Funnel and stand",
+        "correction: WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "Pour (5 of 7): 250 mL beaker → Funnel and stand",
+        "Pour (6 of 7): 250 mL beaker → Funnel and stand",
+        "correction: WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+        "Pour (6 of 7): 250 mL beaker → Funnel and stand"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 32,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Rinse the beaker and rod",
+      "instruction": "Rinse the beaker into the funnel with three small squirts, washing the stirring rod down over it too, so the last of the solid comes across.",
+      "did": [
+        "Rinse (0 of 3): Wash bottle → 250 mL beaker",
+        "Rinse (1 of 3): Wash bottle → 250 mL beaker",
+        "Rinse (2 of 3): Wash bottle → 250 mL beaker"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 33,
+      "part": "FILTER THE PRECIPITATE",
+      "title": "Wash the solid",
+      "instruction": "Wash the solid on the paper with three small squirts of water.",
+      "did": [
+        "Rinse (0 of 3): Wash bottle → Funnel and stand",
+        "Rinse (1 of 3): Wash bottle → Funnel and stand",
+        "Rinse (2 of 3): Wash bottle → Funnel and stand"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 34,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Zero the balance",
+      "instruction": "With the pan empty and the draft-shield doors closed, check that the balance reads 0.0000 g, and press TARE if it does not.",
+      "did": [
+        "Tare"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 35,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Put the watch glass on the balance",
+      "instruction": "Put the clean, dry, labelled watch glass on the balance pan.",
+      "did": [
+        "took Labelled watch glass off the shelf",
+        "Confirm: Watch glass → Analytical balance"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 36,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Read its mass",
+      "instruction": "Read the balance and enter the empty watch glass's mass.",
+      "did": [
+        "typed 30.0000 for “Balance display for the empty watch glass (g)” (read the balance in Examine: “30.0000 g Teacher setting”)",
+        "Confirm: Watch glass → Analytical balance"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 37,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Record the mass",
+      "instruction": "Record the watch glass's mass in your notebook.",
+      "did": [
+        "Record"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 38,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Lift the paper onto the glass",
+      "instruction": "Take the watch glass off the balance, then lift the paper with its solid out of the funnel and open it flat on the glass.",
+      "did": [
+        "lifted Labelled watch glass off with the Bench list's Move…, Shift+arrow keys and Enter: now front right",
+        "Confirm: Filter paper → Watch glass"
+      ],
+      "lifted": true,
+      "fetched": true
+    },
+    {
+      "n": 39,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Pour away the filtrate",
+      "instruction": "Pour the filtrate from the flask down the sink.",
+      "did": [
+        "Confirm: 250 mL Erlenmeyer flask → Sink"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 40,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Set the oven",
+      "instruction": "Turn the oven's control to between 110 and 120 °C, and enter the setting.",
+      "did": [
+        "typed 120 for “Oven setting (°C)” (the temperature the step names: 120 °C)",
+        "Set"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 41,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Open the oven",
+      "instruction": "Open the oven door.",
+      "did": [
+        "Open the door"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 42,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Put it in the oven",
+      "instruction": "Put the watch glass with the paper and solid on the oven's shelf.",
+      "did": [
+        "Confirm: Watch glass → Drying oven"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 43,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Dry it",
+      "instruction": "Close the door and dry the solid for 10 to 15 minutes.",
+      "did": [
+        "Close and dry"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 44,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Open the oven",
+      "instruction": "When the time is up, open the oven door.",
+      "did": [
+        "Open the door"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 45,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Take it out with tongs",
+      "instruction": "Lift the warm watch glass out with the crucible tongs and set it on the heat-safe pad.",
+      "did": [
+        "took Crucible tongs off the shelf: the step names it, the Bench list does not mark it needed",
+        "Confirm: Watch glass → Heat-safe pad"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 46,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Close the oven",
+      "instruction": "Close the oven door, so the oven keeps its temperature while you work.",
+      "did": [
+        "Close the door"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 47,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Break up the solid",
+      "instruction": "Break the solid into small pieces with the metal scoop.",
+      "did": [
+        "took Metal scoop off the shelf: the step names it, the Bench list does not mark it needed",
+        "Break it up"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 48,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Open the oven",
+      "instruction": "Open the oven door again.",
+      "did": [
+        "Open the door"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 49,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Put it back in the oven",
+      "instruction": "With the tongs, put the watch glass back on the oven's shelf.",
+      "did": [
+        "Confirm: Watch glass → Drying oven"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 50,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Dry it again",
+      "instruction": "Close the door and dry for 5 more minutes.",
+      "did": [
+        "Close and dry"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 51,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Open the oven",
+      "instruction": "When the time is up, open the oven door.",
+      "did": [
+        "Open the door"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 52,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Take it out with tongs",
+      "instruction": "Lift the watch glass out with the tongs and set it on the heat-safe pad.",
+      "did": [
+        "Confirm: Watch glass → Heat-safe pad"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 53,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Close the oven",
+      "instruction": "Close the oven door.",
+      "did": [
+        "Close the door"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 54,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Let it cool",
+      "instruction": "Leave it on the pad until it is cool enough to weigh.",
+      "did": [
+        "Wait"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 55,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Put it on the balance",
+      "instruction": "Put the cool watch glass, with the paper and dry solid, on the balance pan.",
+      "did": [
+        "Confirm: Watch glass → Analytical balance"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 56,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Read the combined mass",
+      "instruction": "Read the balance and enter the combined mass.",
+      "did": [
+        "typed 30.5651 for “Balance display for the watch glass, paper and dry solid (g)” (read the balance in Examine: “30.5651 g Teacher setting”)",
+        "Confirm: Watch glass → Analytical balance"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 57,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Record the combined mass",
+      "instruction": "Record the combined mass in your notebook.",
+      "did": [
+        "Record"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 58,
+      "part": "DRY AND WEIGH THE SOLID",
+      "title": "Work out the precipitate's mass",
+      "instruction": "Subtract the watch glass's mass and the paper's mass from the combined mass.",
+      "did": [
+        "Submit work out the precipitate's mass"
+      ],
+      "fetched": true
+    },
+    {
+      "n": 59,
+      "part": "CALCULATE THE SULFATE",
+      "title": "Calculate the sulfate",
+      "instruction": "Calculate the sulfate in the water in mg/L: the barium sulfate's mass in grams × 96.06 ÷ 233.39 × 1,000,000 ÷ the sample's volume in millilitres. (96.06 g/mol is sulfate's molar mass and 233.39 g/mol is barium sulfate's.) Enter it.",
+      "did": [
+        "typed 249.01 for “Calculate the sulfate” (from the student's own readings: 30.5651 − 30 − 0.553 = 0.0121 g; 0.0121 × 96.06 ÷ 233.39 × 1,000,000 ÷ 20 = 249.0094)",
+        "Submit the sulfate calculation"
+      ],
+      "fetched": true
+    }
+  ],
+  "corrections": [
+    {
+      "n": 31,
+      "title": "Pour the mixture through",
+      "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+      "attempt": false
+    },
+    {
+      "n": 31,
+      "title": "Pour the mixture through",
+      "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+      "attempt": false
+    },
+    {
+      "n": 31,
+      "title": "Pour the mixture through",
+      "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+      "attempt": false
+    },
+    {
+      "n": 31,
+      "title": "Pour the mixture through",
+      "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+      "attempt": false
+    },
+    {
+      "n": 31,
+      "title": "Pour the mixture through",
+      "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+      "attempt": false
+    },
+    {
+      "n": 31,
+      "title": "Pour the mixture through",
+      "text": "WHAT HAPPENED The funnel is still full: pouring now would overflow the paper. TRY THIS Wait until the liquid has drained well below the paper's rim, then pour the next portion.",
+      "attempt": false
+    }
+  ],
+  "placed": [
+    "25 mL graduated cylinder",
+    "Dropping pipette (sample)",
+    "Sample beaker",
+    "Stirring rod",
+    "Dropping pipette (barium chloride)",
+    "Ring stand",
+    "Glass funnel",
+    "Filter paper",
+    "Receiving flask",
+    "Labelled watch glass",
+    "Crucible tongs",
+    "Metal scoop"
+  ],
+  "readings": {
+    "volume": 20,
+    "paper": 0.553,
+    "glass": 30,
+    "combined": 30.5651
+  },
+  "notebookButton": false,
+  "results": "RESULTS · GUIDED Determine Sulfate in Water · complete 59 of 59 steps EVIDENCE Sample volume 20.0 mL Your entry Filter paper mass 0.553 g Your entry Display showed 0.5530 g Watch glass mass 30.000 g Your entry Display showed 30.0000 g Watch glass, paper and dry precipitate 30.565 g Your entry Display showed 30.5651 g Work out the precipitate's mass 0.0121 Calculated Calculate the sulfate 249.01 mg/L Calculated Sample volume 20.0 mL Your entry Rinse the cylinder into the beaker Rinsed with 3 squirts; the washings ran into the Sample beaker. From the bench Record the transfer observation The sample is clear and colourless, and none was spilled. Teacher setting Record what you see A white precipitate forms where the barium chloride meets the sample. Teacher setting Keep stirring for two more minutes Stirred the Sample beaker with the stirring rod for 2 minutes. From the bench Rinse the rod into the beaker Rinse completed; the washings ran into the Sample beaker. From the bench Let the precipitate settle Left the Sample beaker to stand for 2 minutes; the solid settled with clear liquid above it. From the bench Add one drop and look No new cloudiness where the drop meets the clear liquid. Teacher setting Zero the balance The empty balance reads 0.0000 g. From the bench Filter paper mass 0.553 g Your entry Fold the paper Folded the filter paper in half and in half again, ready to open into a cone. From the bench Wet the paper Rinse completed. From the bench Pour the mixture through the filter Decanted the clear liquid and poured the solid through the paper in 7 portions, none above the paper's rim. From the bench Rinse the beaker and rod into the funnel Rinsed with 3 squirts; the washings ran through the paper into the Receiving flask. From the bench Wash the solid on the paper Rinsed with 3 squirts; the washings ran into the Receiving flask. From the bench Zero the balance The empty balance reads 0.0000 g. From the bench Watch glass mass 30.000 g Your entry Pour the filtrate down the sink Poured 72.0500000001 mL of filtrate + deionized water down the sink. From the bench Set the oven Set the drying oven to 120 °C. Your entry Open the oven door Opened the oven door. From the bench Close the door and dry Closed the oven door and dried the assembly at 120 °C for 12 minutes; the solid is damp. From the bench Open the oven door Opened the oven door. From the bench Close the oven door Closed the oven door, so the oven keeps its temperature. From the bench Break up the solid Broke the solid into small pieces with the metal scoop. From the bench Open the oven door Opened the oven door. From the bench Close the door and dry Closed the oven door and dried the assembly at 120 °C for 5 minutes; the solid is dry. From the bench Open the oven door Opened the oven door. From the bench Close the oven door Closed the oven door, so the oven keeps its temperature. From the bench Let it cool Left the assembly on the heat-safe pad for 10 minutes until cool enough to weigh (25 °C). From the bench Watch glass, paper and dry precipitate 30.565 g Your entry Work out the precipitate's mass 0.0121 From the bench Calculate the sulfate 249.01 mg/L Your entry Back to techniques Print Play again",
+  "notebookByKey": true,
+  "notebook": "Notebook MEASUREMENTS Sample volume 20.0 mL Your entry Filter paper mass 0.553 g Your entry Watch glass mass 30.000 g Your entry Watch glass, paper and dry precipitate 30.565 g Your entry CALCULATIONS Work out the precipitate's mass 0.0121 Calculated Calculate the sulfate 249.01 mg/L Calculated NOTEBOOK ENTRIES Sample volume 20.0 mL Your entry Rinse the cylinder into the beaker Rinsed with 3 squirts; the washings ran into the Sample beaker. From the bench Record the transfer observation The sample is clear and colourless, and none was spilled. Teacher setting Record what you see A white precipitate forms where the barium chloride meets the sample. Teacher setting Keep stirring for two more minutes Stirred the Sample beaker with the stirring rod for 2 minutes. From the bench Rinse the rod into the beaker Rinse completed; the washings ran into the Sample beaker. From the bench Let the precipitate settle Left the Sample beaker to stand for 2 minutes; the solid settled with clear liquid above it. From the bench Add one drop and look No new cloudiness where the drop meets the clear liquid. Teacher setting Zero the balance The empty balance reads 0.0000 g. From the bench Filter paper mass 0.553 g Your entry Fold the paper Folded the filter paper in half and in half again, ready to open into a cone. From the bench Wet the paper Rinse completed. From the bench Pour the mixture through the filter Decanted the clear liquid and poured the solid through the paper in 7 portions, none above the paper's rim. From the bench Rinse the beaker and rod into the funnel Rinsed with 3 squirts; the washings ran through the paper into the Receiving flask. From the bench Wash the solid on the paper Rinsed with 3 squirts; the washings ran into the Receiving flask. From the bench Zero the balance The empty balance reads 0.0000 g. From the bench Watch glass mass 30.000 g Your entry Pour the filtrate down the sink Poured 72.0500000001 mL of filtrate + deionized water down the sink. From the bench Set the oven Set the drying oven to 120 °C. Your entry Open the oven door Opened the oven door. From the bench Close the door and dry Closed the oven door and dried the assembly at 120 °C for 12 minutes; the solid is damp. From the bench Open the oven door Opened the oven door. From the bench Close the oven door Closed the oven door, so the oven keeps its temperature. From the bench Break up the solid Broke the solid into small pieces with the metal scoop. From the bench Open the oven door Opened the oven door. From the bench Close the door and dry Closed the oven door and dried the assembly at 120 °C for 5 minutes; the solid is dry. From the bench Open the oven door Opened the oven door. From the bench Close the oven door Closed the oven door, so the oven keeps its temperature. From the bench Let it cool Left the assembly on the heat-safe pad for 10 minutes until cool enough to weigh (25 °C). From the bench Watch glass, paper and dry precipitate 30.565 g Your entry Work out the precipitate's mass 0.0121 From the bench Calculate the sulfate 249.01 mg/L Your entry",
+  "shots": [
+    "S12_play_01_start.jpg",
+    "S12_play_12_white_precipitate.jpg",
+    "S12_play_31_filtering.jpg",
+    "S12_play_39_filtrate.jpg",
+    "S12_play_43_oven.jpg",
+    "S12_play_59_answer.jpg",
+    "S12_play_99_done.jpg",
+    "S12_play_99_notebook.jpg"
+  ],
+  "errors": []
+}

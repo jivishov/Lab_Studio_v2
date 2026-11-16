@@ -115,3 +115,36 @@ reading the result would have been checked against the wrong unit.
 5. **The sink step's notebook entry shows a long decimal.** The entry reads "Poured 72.0500000001 mL of filtrate +
    deionized water down the sink". The runtime rounds that volume to ten places, not to what a student could read.
    Layer: shared runtime code. Not changed. If gap 2 is closed, the step no longer writes it.
+6. **The Studio's preview has no Notebook button, even in "Open full player".** The Studio's stylesheet hides the
+   player's own top bar inside the preview (`studio3d-studio.css`, the preview block), and the preview's toolbar in
+   its place has Restart, Guided, Assessment, the step arrows and "Open full player", but no Notebook and no
+   controls help. A teacher trying the experiment as a student cannot see what the notebook records or read the
+   recorded results without knowing the N key. Until the experiment ships, the preview is the only place it can be
+   played, so the playthrough worked its answer out from the readings it took, as a student would on paper.
+   - Found by the playthrough (step 4), not by the build.
+   - Layer: the editor (the Studio's preview). 3D-only code. Not changed.
+7. **Guided mode does not point to the tongs or the scoop.** At "Take it out with tongs", the crucible tongs are
+   still on the shelf. At "Break up the solid", so is the metal scoop. The Bench list marks a shelf item "needed now"
+   only if it is the step's source, its target, its station or a scooping transfer's tool
+   (`currentStepEquipmentIds` in `stepRules.ts`). Two kinds of tool are left out:
+   - the tool a step is handled with, which is how the tongs are declared;
+   - the tool a bench operation is done with, which is how the scoop is declared.
+
+   So the guidance says nothing until the student has tried. At the tongs step, that brings the correction "Use the
+   crucible tongs … Put the crucible tongs on the bench", recorded as an attempt.
+   - The steps' own words do name both tools. The playthrough fetched them because the steps name them.
+   - The shipped hard-water experiment has the same steps from the same drying part, so this is not new with this
+     experiment.
+   - Found by the playthrough, which pressed the tongs step's button four times before stopping. That run was not
+     kept.
+   - Layer: the 3D player. 3D-only code. Not changed.
+8. **The notebook shows a balance reading to three decimals.** The analytical balance reads to 0.1 mg, and the
+   student types "30.5651". The notebook and the results show "30.565 g", while the results' own "Display showed"
+   line says 30.5651 g. The paper reads "0.553 g", against a typed "0.5530".
+   - The calculation keeps all four places: the mass by difference comes out 0.0121 g, and the answer 249.01 mg/L.
+     Only what the student sees is rounded.
+   - The rounding is the shared evidence formatter's (`src/player/evidenceFormatting.ts`). It gives any mass of
+     0.1 g or more three decimals, and the 3D notebook calls it. So the shipped hard-water experiment shows the
+     same.
+   - Found by the playthrough.
+   - Layer: shared code, or a 3D-only formatter in the notebook in its place. Not changed.
