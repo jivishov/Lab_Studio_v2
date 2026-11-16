@@ -176,6 +176,11 @@ export interface EquipmentDefinition {
   affordances: EquipmentAffordance[];
   snapZones: SnapZone[];
   accessibleName: string;
+  /**
+   * Made for the 3D player only: a 3D model and no 2D picture or 2D visual profile, so the 2D picture check
+   * skips it (S15, decided 2026-11-16). Absent on every kind that has a 2D picture.
+   */
+  threeDOnly?: true;
 }
 
 export interface SoluteState {

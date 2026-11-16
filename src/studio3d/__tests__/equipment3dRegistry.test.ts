@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { v1EquipmentCatalog } from "../../equipment/catalog";
 import registryJson from "../equipment3d/registry.json";
 import {
   equipment3dEntry,
@@ -19,6 +20,11 @@ describe("equipment3d registry", () => {
     const entry = equipment3dEntry("wash-bottle");
     expect(entry?.fill?.innerProfileMm?.length).toBeGreaterThan(2);
     expect(entry?.displays).toEqual([]);
+  });
+
+  it("gives every kind made for the 3D player only a model, since it has no 2D picture (S15)", () => {
+    const threeDOnly = v1EquipmentCatalog.filter((definition) => definition.threeDOnly).map((definition) => definition.id);
+    expect(equipment3dReadiness(threeDOnly)).toEqual({ ready: true, missing: [] });
   });
 
   it("reports missing models without treating readiness as sufficient", () => {

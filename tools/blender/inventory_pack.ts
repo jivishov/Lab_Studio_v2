@@ -34,6 +34,12 @@ import { PACK_SIZE } from "../../src/studio3d/packs.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
+/**
+ * Models no shipped technique uses yet, checked with the pack their family ships in so the validator looks at
+ * them (S15, decided 2026-11-16): a new glassware size joins its siblings' pack.
+ */
+const EXTRA_DEFINITIONS_BY_PACK: Record<number, string[]> = {};
+
 /** Labs with a custom route in `src/App.tsx` (`customPlayerRoutes`); never flattened (plan E4). */
 const CUSTOM_ROUTE_LABS = new Set(["acid-base-titration-curves", "green-chemistry-mixture-purification"]);
 
@@ -189,7 +195,10 @@ const techniques = packEntries.map((entry) => {
   };
 });
 
-const packDefinitionIds = [...new Set(techniques.flatMap((technique) => technique.equipmentDefinitions))].sort();
+const packDefinitionIds = [...new Set([
+  ...techniques.flatMap((technique) => technique.equipmentDefinitions),
+  ...(EXTRA_DEFINITIONS_BY_PACK[pack] ?? []),
+])].sort();
 const equipment = packDefinitionIds.map((definitionId) => {
   const definition = equipmentById.get(definitionId);
   return {

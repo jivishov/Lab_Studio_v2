@@ -118,7 +118,7 @@ const equipment = (
   precisionAmount = 0,
   allowedContents: string[] = ["empty"],
   snapZones: SnapZone[] = [],
-  options: { shelfPlaceable?: boolean } = {},
+  options: { shelfPlaceable?: boolean; threeDOnly?: true } = {},
 ): EquipmentDefinition => ({
   id,
   label,
@@ -144,6 +144,7 @@ const equipment = (
     ...snapZones,
   ],
   accessibleName: label,
+  ...(options.threeDOnly ? { threeDOnly: true as const } : {}),
 });
 
 export const v1EquipmentCatalog: EquipmentDefinition[] = [

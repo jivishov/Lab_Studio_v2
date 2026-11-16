@@ -127,6 +127,16 @@ describe("visual catalog", () => {
     expect(errors).toEqual([]);
   });
 
+  it("asks no 2D profile only of kinds made for the 3D player only (S15)", () => {
+    const base = v1EquipmentCatalog[0];
+    const errors = validateVisualCatalog(v1VisualCatalog, [
+      { ...base, id: "three-d-only-kind", threeDOnly: true },
+      { ...base, id: "unprofiled-kind" },
+    ]).join(" ");
+    expect(errors).not.toContain("three-d-only-kind");
+    expect(errors).toContain("Missing visual profile for unprofiled-kind.");
+  });
+
   it("keeps every realistic equipment SVG as a full-size PNG-backed wrapper", () => {
     const svgAssetNames = readdirSync(realisticAssetDir).filter((name) => name.endsWith(".svg"));
 

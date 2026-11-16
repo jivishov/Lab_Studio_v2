@@ -1594,7 +1594,8 @@ export const validateVisualCatalog = (
   for (const definition of equipmentDefinitions) {
     const profile = catalog[definition.id];
     if (!profile) {
-      errors.push(`Missing visual profile for ${definition.id}.`);
+      // A kind made for the 3D player only has a 3D model and no 2D picture (S15, decided 2026-11-16).
+      if (!definition.threeDOnly) errors.push(`Missing visual profile for ${definition.id}.`);
       continue;
     }
     if (profile.equipmentDefinitionId !== definition.id) {

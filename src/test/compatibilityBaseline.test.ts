@@ -94,10 +94,13 @@ describe("Cycle 01 chemistry compatibility baseline", () => {
   }, 15_000);
 
   it("freezes catalog counts, assistant actions, interaction types, and persistence keys", async () => {
-    expect(v1EquipmentCatalog).toHaveLength(baseline.catalogs.equipmentCount);
+    // The frozen counts are of the 2D catalogue: kinds made for the 3D player only have no 2D profile (S15, decided
+    // 2026-11-16), and the 3D registry test holds each of them to a model.
+    const twoDCatalog = v1EquipmentCatalog.filter((definition) => !definition.threeDOnly);
+    expect(twoDCatalog).toHaveLength(baseline.catalogs.equipmentCount);
     expect(Object.keys(v1VisualCatalog)).toHaveLength(baseline.catalogs.visualProfileCount);
     expect(Object.keys(v1VisualCatalog).sort()).toEqual(
-      v1EquipmentCatalog.map(({ id }) => id).sort(),
+      twoDCatalog.map(({ id }) => id).sort(),
     );
     expect(interactionOperationTypes).toEqual(baseline.unions.interactionTypes);
     expect(actionVerbs).toEqual(baseline.unions.actionVerbs);

@@ -26,10 +26,16 @@ def _normalised_bytes(path):
 
 
 def source_hash(module_path):
-    """SHA-256 over the definition module and every labeq module, line endings normalised, so
-    the hash changes exactly when the generator that produced the asset changes."""
+    """SHA-256 over the definition module, every shared helper beside it (`equipment/_*.py`: the
+    family builders and their size tables, the fitted dimensions, the scales) and every labeq
+    module, line endings normalised, so the hash changes whenever the generator that produced the
+    asset changes. It is also the model's cache key (`?v=`), so it may change more often than the
+    model does, never less: a size's row lives in its family builder, not in its own module (S15)."""
     h = hashlib.sha256()
-    files = [module_path] + sorted(
+    folder = os.path.dirname(os.path.abspath(module_path))
+    helpers = sorted(os.path.join(folder, f) for f in os.listdir(folder)
+                     if f.startswith('_') and not f.startswith('__') and f.endswith('.py'))
+    files = [module_path] + helpers + sorted(
         os.path.join(HERE, f) for f in os.listdir(HERE) if f.endswith('.py'))
     for f in files:
         h.update(os.path.relpath(f, REPO).replace('\\', '/').encode())
