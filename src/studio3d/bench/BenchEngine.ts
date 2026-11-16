@@ -4,6 +4,7 @@ import { BENCH_CENTRE_X_MM, BENCH_MM } from "../adapters/benchCoordinates";
 import { fillLevelMm, type SceneContents, type SceneDescription, type SceneItem, type SceneStrip, type SceneTrayItem } from "../adapters/runtimeToScene";
 import { SHELF, SIDE_STATION, type ShelfSpot } from "../adapters/shelfSpots";
 import { ModelLibrary } from "../equipment3d/loadModels";
+import { hasAbility } from "../equipment3d/modelAbilities";
 import { equipment3dRegistry } from "../equipment3d/readiness";
 import type { Equipment3DEntry } from "../equipment3d/types";
 import {
@@ -1510,7 +1511,8 @@ export class BenchEngine {
   }
 
   /**
-   * A stirring rod standing in a vessel stirs it (Pack 2, decided 2026-10-05): its tip sweeps round the
+   * A stirring rod standing in a vessel stirs it (Pack 2, decided 2026-10-05; any seated model that declares
+   * `stir-with`, S14): its tip sweeps round the
    * floor of the vessel while its top circles near the rim, `turns` times in `seconds`; presentation
    * only, after the runtime has recorded the stir, or while a portion is poured in. Resolves at once
    * under reduced motion or when nothing stands in the vessel to stir with.
@@ -1519,7 +1521,7 @@ export class BenchEngine {
     this.stopMixRun();
     const vessel = this.items.get(vesselId);
     const rods = (this.lastScene?.bench ?? []).filter((item) => item.placement.kind === "seated"
-      && item.placement.parentInstanceId === vesselId && item.definitionId === "stirring-rod");
+      && item.placement.parentInstanceId === vesselId && hasAbility(item.definitionId, "stir-with"));
     const views = rods.map((item) => this.items.get(item.instanceId)).filter((view): view is ItemView => Boolean(view));
     if (!vessel || !views.length || this.options.reducedMotion || seconds <= 0) return Promise.resolve();
     const axis = vessel.root.position.clone();
