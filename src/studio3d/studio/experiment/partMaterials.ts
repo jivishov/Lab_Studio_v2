@@ -11,8 +11,8 @@ import { setupValueOf } from "./experimentEdits";
 /**
  * What the experiment inspector shows about a part's materials and wording (stage S10 of the composable 3D plan,
  * 2026-11-11): what each of the part's vessels starts with, the look the colour resolvers give it, and the part's
- * wording inputs with their defaults. Pure, so the tests read it without React; the changes are `setContentsMaterial`
- * and `setWord` in `experimentEdits.ts`.
+ * wording inputs with their defaults. Pure, so the tests read it without React; the changes are `setContentsMaterial`,
+ * `setProductMaterial` (S12) and `setWord` in `experimentEdits.ts`.
  */
 
 /** A bench item one of the part's contents materials starts in, as it stands on the starting bench. */
@@ -37,9 +37,11 @@ export interface ContentsMaterialRow {
 export interface ProductMaterialRow {
   input: PartProductMaterial;
   value: ProductMaterial;
+  /** True when the teacher has named it something other than the default. */
+  changed: boolean;
 }
 
-/** A part's material inputs: what its vessels start with (changeable), and what its steps make (shown only). */
+/** A part's material inputs: what its vessels start with, and what its steps make. */
 export const materialRows = (document: ExperimentDocument, instanceId: string, entry: CatalogueTechnique): { contents: ContentsMaterialRow[]; products: ProductMaterialRow[] } => {
   const part = document.parts.find((candidate) => candidate.instanceId === instanceId);
   if (!part) return { contents: [], products: [] };
@@ -50,7 +52,8 @@ export const materialRows = (document: ExperimentDocument, instanceId: string, e
   const products: ProductMaterialRow[] = [];
   for (const input of entry.part.materials) {
     if (input.type === "product") {
-      products.push({ input, value: { ...input.defaultValue, ...(chosen[input.id] as Partial<ProductMaterial> | undefined) } });
+      const choice = chosen[input.id] as Partial<ProductMaterial> | undefined;
+      products.push({ input, value: { ...input.defaultValue, ...choice }, changed: Boolean(choice) });
       continue;
     }
     const choice = chosen[input.id] as ContentsMaterial | undefined;

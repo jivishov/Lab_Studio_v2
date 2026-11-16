@@ -6,13 +6,13 @@ import { Icon } from "../../ui/Icon";
 import { ProvenanceChip } from "../../ui/ProvenanceChip";
 import { CommitField, Section } from "../Inspector";
 import { Thumbnail } from "../LibraryPanel";
-import { capital, confirmConnection, connectResult, disconnectResult, kindName, liquidLooks, setContentsMaterial, setWord } from "./experimentEdits";
+import { capital, confirmConnection, connectResult, disconnectResult, kindName, liquidLooks, setContentsMaterial, setProductMaterial, setWord } from "./experimentEdits";
 import { plural } from "./experimentFlowModel";
 import {
   choicesFor, connectionRowText, needPoints, needText, resultFor, resultPoints, resultProvenance, type NeedPoint, type ResultChoice,
 } from "./partConnections";
 import { chooseForJob, jobRows, listText, type JobRow } from "./partEquipment";
-import { amountText, contentsFill, lookFill, lookName, materialRows, wordRows, type ContentsMaterialRow, type WordRow } from "./partMaterials";
+import { amountText, contentsFill, lookFill, lookName, materialRows, wordRows, type ContentsMaterialRow, type ProductMaterialRow, type WordRow } from "./partMaterials";
 import type { ExperimentController } from "./useExperimentDraft";
 
 /**
@@ -137,9 +137,31 @@ const MaterialView = ({ experiment, part, row, titleOf }: { experiment: Experime
 };
 
 /**
- * What the part's vessels start with: a name, a kind the steps handle and a look the liquid colour resolver draws.
- * What the steps make is shown, not chosen: the colour resolvers know looks, not substances, so a new product is
- * content for the parts library. Nothing to show, no section.
+ * What the part's steps make, by name (stage S12, gap 1 in `evidence/C3D_S12_GAPS.md`): the student reads it on the
+ * mixture and on the solid they collect. Its look stays the steps' own, since the colour resolvers know looks, not
+ * substances.
+ */
+const ProductView = ({ experiment, part, row }: { experiment: ExperimentController; part: DocumentPart; row: ProductMaterialRow }) => {
+  const { input, value } = row;
+  const set = (name: string, label = `Call ${input.label} ${name.trim()}`) =>
+    experiment.edit(label, (document) => setProductMaterial(document, part.instanceId, input, name));
+  return (
+    <div className="s3d-material">
+      <div className="s3d-material__head">{capital(input.label)}</div>
+      <CommitField label="Name" value={value.substance} onCommit={(name) => set(name)} />
+      <p className="s3d-small">The part's steps make it, and the student reads this name on it. It looks the way the steps draw any precipitate.</p>
+      {row.changed ? (
+        <button type="button" className="s3d-link" onClick={() => set(input.defaultValue.substance, `Give ${input.label} the part's own name back`)}>
+          Use the part's own: {input.defaultValue.substance}
+        </button>
+      ) : null}
+    </div>
+  );
+};
+
+/**
+ * What the part's vessels start with: a name, a kind the steps handle and a look the liquid colour resolver draws;
+ * and what its steps make, by name. Nothing to show, no section.
  */
 export const MaterialsSection = ({ experiment, part, entry, titleOf }: {
   experiment: ExperimentController; part: DocumentPart; entry: CatalogueTechnique; titleOf: (instanceId: string) => string;
@@ -150,9 +172,7 @@ export const MaterialsSection = ({ experiment, part, entry, titleOf }: {
     <Section title="Materials" defaultOpen={false}>
       {contents.length ? <p className="s3d-small">What the part's vessels start with. The looks are the ones the Studio can draw; a new one is added to the parts library, not here.</p> : null}
       {contents.map((row) => <MaterialView key={row.input.id} experiment={experiment} part={part} row={row} titleOf={titleOf} />)}
-      {products.map(({ input, value }) => (
-        <p className="s3d-small" key={input.id}>{capital(input.label)}: {value.substance}. The part's steps make it, so it is not chosen here.</p>
-      ))}
+      {products.map((row) => <ProductView key={row.input.id} experiment={experiment} part={part} row={row} />)}
     </Section>
   );
 };

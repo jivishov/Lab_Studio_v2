@@ -5,7 +5,7 @@ import { liquidStyleKeys } from "../../../equipment/liquidRendering/styles";
 import { catalogueTechnique, type CatalogueFile, type CatalogueJob, type CatalogueTechnique } from "../../experiment/catalogue";
 import { connectionProblem, declaredIn, suggestConnections } from "../../experiment/connections";
 import type { ContentsMaterial, FormulaChoice } from "../../experiment/partChoices";
-import type { PartContentsMaterial, PartWord } from "../../experiment/partSheet";
+import type { PartContentsMaterial, PartProductMaterial, PartWord } from "../../experiment/partSheet";
 import {
   EXPERIMENT_FORMAT,
   isResultReference,
@@ -662,6 +662,30 @@ export const setContentsMaterial = (document: ExperimentDocument, instanceId: st
       ...(merged.solutes ? { solutes: structuredClone(merged.solutes) } : {}) } }
     : item));
   return withPart({ ...document, bench }, instanceId, (entry) => {
+    const { materials: _materials, ...rest } = entry;
+    return Object.keys(materials).length ? { ...rest, materials } : rest;
+  });
+};
+
+/** A substance's id from its name, the way the shipped one is written: "Barium sulfate" is "barium-sulfate". */
+export const substanceId = (name: string): string =>
+  name.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+/**
+ * What a part's steps make (a product material input), by name. The steps write the name on the mixture they make
+ * and the solid the student later collects, and file the substance under the id `substanceId` gives it. Its look is
+ * the one the steps give a precipitate, whatever it is called; a look is content, not a choice here (stage S12, gap
+ * 1 in `evidence/C3D_S12_GAPS.md`). The default name again takes the choice away.
+ */
+export const setProductMaterial = (document: ExperimentDocument, instanceId: string, input: PartProductMaterial, name: string): ExperimentDocument => {
+  const part = partOf(document, instanceId);
+  const substance = name.trim();
+  if (!substance) refuse(`${capital(input.label)} needs a name.`);
+  const soluteId = substanceId(substance);
+  if (!soluteId) refuse(`${capital(input.label)} needs a name with a letter or a digit in it.`);
+  const { [input.id]: _old, ...others } = (part.materials ?? {}) as Record<string, unknown>;
+  const materials = substance === input.defaultValue.substance ? others : { ...others, [input.id]: { substance, soluteId } };
+  return withPart(document, instanceId, (entry) => {
     const { materials: _materials, ...rest } = entry;
     return Object.keys(materials).length ? { ...rest, materials } : rest;
   });

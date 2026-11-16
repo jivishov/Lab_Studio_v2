@@ -1,13 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
 import { buildFromDocument } from "../experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
 import { declaredIn } from "../experiment/connections";
 import { checkDocument, resolveDocumentParts } from "../experiment/compose";
 import { documentShapeProblems, type ExperimentDocument } from "../experiment/document";
-import type { PartContentsMaterial } from "../experiment/partSheet";
+import type { PartContentsMaterial, PartProductMaterial } from "../experiment/partSheet";
 import { benchLab, setBeforeText, startingInstance } from "../studio/experiment/experimentBench";
 import { partEntryNode, previewStart } from "../studio/experiment/ExperimentPreview";
 import {
@@ -39,9 +40,11 @@ import {
   setExperimentInfo,
   setFieldWords,
   setFormula,
+  setProductMaterial,
   setSetupField,
   setValue,
   setWord,
+  substanceId,
   unexposeBenchVolume,
   unexposeValue,
   unusedBenchItems,
@@ -854,6 +857,35 @@ describe("Experiment mode's equipment choices and result connections", () => {
     const rinse = materialIn(catalogue, "hard-water-precipitation-3d", "rinseWater");
     expect(() => setContentsMaterial(filled, "hard-water-precipitation", rinse, { label: "Water", kind: "solution" })).toThrow(/^The rinse water can be a liquid, not a solution\.$/);
     expect(() => setContentsMaterial(filled, "hard-water-precipitation", rinse, { label: "  " })).toThrow(/^The rinse water needs a name\.$/);
+  });
+
+  it("names what a part's steps make, and the steps and the solid the student collects carry the name (S12)", async () => {
+    const { document, catalogue, studioCheck } = await chain(INTRO);
+    const entry = catalogueTechnique(catalogue, "hard-water-precipitation-3d")!;
+    const product = entry.part.materials.find((input) => input.id === "product") as PartProductMaterial;
+    // The shipped substance's id is the one its name gives, so a teacher's name is filed the same way.
+    expect(substanceId(product.defaultValue.substance)).toBe(product.defaultValue.soluteId);
+    expect(substanceId(" Barium sulfate ")).toBe("barium-sulfate");
+
+    const filled = withReagent(document);
+    const named = setProductMaterial(filled, "hard-water-precipitation", product, "  Barium sulfate ");
+    expect(named.parts[2].materials).toEqual({ product: { substance: "Barium sulfate", soluteId: "barium-sulfate" } });
+    expect(named.bench).toEqual(filled.bench);
+    expect(materialRows(named, "hard-water-precipitation", entry).products).toEqual([expect.objectContaining({ value: { substance: "Barium sulfate", soluteId: "barium-sulfate" }, changed: true })]);
+    const result = await studioCheck(named);
+    expect(result.verdict?.completes).toBe(true);
+    const portions = result.techniques.get("hard-water-precipitation")!.actions.filter((action) => product.actions.includes(action.id));
+    expect(portions.map((action) => action.parameters)).toEqual(product.actions.map(() => expect.objectContaining({ precipitateSubstance: "Barium sulfate", precipitateSoluteId: "barium-sulfate" })));
+    const played = autoPlay(result.built!.lab, { answers: named.modelAnswers ?? {} });
+    expect(played.completes).toBe(true);
+    const paper = played.state.equipmentInstances.find((item) => item.definitionId === "filter-paper")!;
+    expect(paper.contents).toMatchObject({ label: "Barium sulfate", precipitate: expect.objectContaining({ substance: "Barium sulfate" }) });
+    expect(JSON.stringify(played.state)).not.toContain("Calcium carbonate");
+
+    // The default name again takes the choice away; an empty name is refused.
+    expect(setProductMaterial(named, "hard-water-precipitation", product, product.defaultValue.substance)).toEqual(filled);
+    expect(() => setProductMaterial(named, "hard-water-precipitation", product, "  ")).toThrow(/^The precipitate needs a name\.$/);
+    expect(() => setProductMaterial(named, "hard-water-precipitation", product, "+ -")).toThrow(/needs a name with a letter or a digit in it/);
   });
 
   it("sets a part's wording, and the steps follow it", async () => {
