@@ -5,11 +5,9 @@ import { parseLab3DValues } from "../labs3dSetup";
 import { studio3DFallbackHash } from "../routes3d";
 import { Icon } from "../ui/Icon";
 import { ProvenanceChip } from "../ui/ProvenanceChip";
+import { PartJourney } from "./PartJourney";
 import { Player3D } from "./Player3D";
 import { SimulationSwitcher } from "./SimulationSwitcher";
-
-/** Steps shown under each part on the intro; the rest are counted. */
-const JOURNEY_PER_PART = 4;
 
 /**
  * `#/3d/play/:labId` (D8, decided 2026-10-10; `proposals/D8_EXPERIMENT_ASSEMBLY.md`, "E0 design" §4–§5):
@@ -82,18 +80,7 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
           <p className="s3d-eyebrow">Before you start · {summary.parts.length} parts, {nodes.length} steps</p>
           <h1 id="s3d-gate-title">{summary.title}</h1>
           <p>{summary.description}</p>
-          {summary.parts.map((part, partIndex) => {
-            const steps = nodes.map((node, index) => ({ node, index })).filter(({ node }) => preview.parts.get(node.id)?.index === partIndex + 1);
-            return (
-              <section key={part.instanceId} className="s3d-journey-part" aria-label={`Part ${partIndex + 1}: ${part.title}`}>
-                <h2 className="s3d-journey-part__title">Part {partIndex + 1} · {part.title}</h2>
-                <ol className="s3d-journey">
-                  {steps.slice(0, JOURNEY_PER_PART).map(({ node, index }) => <li key={node.id}><b>{index + 1}</b>{node.title}</li>)}
-                  {steps.length > JOURNEY_PER_PART ? <li className="s3d-journey__more">and {steps.length - JOURNEY_PER_PART} more</li> : null}
-                </ol>
-              </section>
-            );
-          })}
+          <PartJourney parts={summary.parts} nodes={nodes} partOf={preview.parts} />
           {!readiness.ready ? (
             <>
               <p className="s3d-note">Not yet in 3D: {readiness.missing.join(", ")}.</p>
