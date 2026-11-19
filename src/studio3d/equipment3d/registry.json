@@ -1429,13 +1429,13 @@
         "radius": 38.0
       },
       "grip": {
-        "heightMm": 130.0
+        "heightMm": 157.0
       },
       "pour": {
         "lipMm": [
-          -20.0,
+          -19.5,
           0.0,
-          213.0
+          257.0
         ],
         "tiltDeg": 105.0,
         "style": "pour"
@@ -1447,16 +1447,16 @@
             9.0
           ],
           [
-            11.9,
+            11.4,
             9.0
           ],
           [
-            13.4,
+            12.9,
             10.5
           ],
           [
-            13.4,
-            212.0
+            12.9,
+            256.0
           ]
         ],
         "capacityMl": 100,
@@ -1480,13 +1480,13 @@
         "max": [
           32.91,
           37.4,
-          213.3
+          257.3
         ]
       },
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/graduated_cylinder.py",
-        "sourceHash": "1fc3ca23e5ce3a1b5354725237fd26c91a9012937de6b35fa8e11028d18e514d"
+        "sourceHash": "b38cc3b37b2b72d51bbe15a4835ae634573af04c8a0ca19fd25916eb468d0c6c"
       }
     },
     {
@@ -1567,13 +1567,13 @@
         "radius": 26.0
       },
       "grip": {
-        "heightMm": 95.0
+        "heightMm": 106.0
       },
       "pour": {
         "lipMm": [
           -14.0,
           0.0,
-          150.8
+          167.8
         ],
         "tiltDeg": 105.0,
         "style": "pour"
@@ -1594,7 +1594,7 @@
           ],
           [
             9.2,
-            150.0
+            167.0
           ]
         ],
         "capacityMl": 25,
@@ -1611,7 +1611,7 @@
           "positionMm": [
             0.0,
             0.0,
-            95.127
+            112.127
           ]
         }
       },
@@ -1626,13 +1626,13 @@
         "max": [
           22.52,
           25.5,
-          151.0
+          168.0
         ]
       },
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/graduated_cylinder_25ml.py",
-        "sourceHash": "89d926deb34730de7f7a4c355a3c64b07bf6c364797938a826aa19af1901d242"
+        "sourceHash": "e4b0f5b1a0cb6ed43d3fc66766abdbf3e552049ac8817f9cb8d0f5932a9ee405"
       }
     },
     {

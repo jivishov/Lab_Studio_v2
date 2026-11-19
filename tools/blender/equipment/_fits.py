@@ -27,8 +27,10 @@ CUVETTE_WELL = dict(side=12.9, depth=30.0)
 # 16 x 150 mm test tube with a round bottom; its origin is the lowest point of the bottom.
 TEST_TUBE = dict(od=16.0, length=150.0, wall=1.2)
 
-# 25 mL graduated cylinder: bore radius and rim height (its own script builds from these).
-CYLINDER_25 = dict(bore_r=9.2, outer_r=10.5, top=150.0)
+# 25 mL graduated cylinder: bore radius and rim height (its own script builds from these). The 21 mm tube and the
+# 167 mm rim are DURAN's 25 mL measuring cylinder, tall form (cat. no. 21 396 14; the rim was 150 mm until
+# 2026-11-18); the 1.3 mm wall is not in the catalogue.
+CYLINDER_25 = dict(bore_r=9.2, outer_r=10.5, top=167.0)
 # 60 degree glass filling funnel: the cone meets the stem at the stem's outer radius. Its origin is
 # the stem tip; seated, the cone rests on a mouth (the 25 mL cylinder's rim, the 100 mL volumetric
 # flask's neck) where its outer radius equals the bore.

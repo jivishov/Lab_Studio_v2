@@ -186,6 +186,7 @@ COMPOSITES = [
     ('ring-stand-with-funnel', 'ring-stand', 'ring-stand-funnel-seat', 'funnel'),
     ('funnel-stand-with-paper', 'funnel-stand', 'funnel-stand-paper-seat', 'filter-paper'),
     ('funnel-stand-with-flask', 'funnel-stand', 'funnel-receiving-vessel-zone', 'erlenmeyer-flask-250ml'),
+    ('graduated-cylinder-25ml-with-funnel', 'graduated-cylinder-25ml', 'graduated-cylinder-funnel-seat', 'funnel'),
     ('ring-stand-with-clay-triangle', 'ring-stand', 'ring-stand-clay-triangle-seat', 'clay-triangle'),
     ('ring-stand-with-crucible', 'ring-stand', 'ring-stand-crucible-seat', 'crucible-with-lid'),
     ('ring-stand-with-burner', 'ring-stand', 'ring-stand-burner-bay', 'bunsen-burner'),

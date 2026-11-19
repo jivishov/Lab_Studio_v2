@@ -1,7 +1,7 @@
 """`graduated-cylinder-25ml`: 25 mL glass graduated cylinder, 0.5 mL divisions (catalogue: 25 mL, 0.5 mL).
 
-Built as the 100 mL cylinder is: a 21 mm tube (18.4 mm bore) on a hexagonal glass foot, with a
-pouring spout. Graduations are placed from the bore's own inner profile: every 0.5 mL, a longer tick
+Built as the 100 mL cylinder is: a 21 mm tube (18.4 mm bore) with its rim 167 mm up, as DURAN's 25 mL
+tall-form cylinder, on a hexagonal glass foot, with a pouring spout. Graduations are placed from the bore's own inner profile: every 0.5 mL, a longer tick
 every 1 mL, and a numbered tick every 5 mL from 5 to 25. Only the scale and "mL" are printed; no
 tolerance class is claimed. Built from its row in `_cylinders.py`.
 

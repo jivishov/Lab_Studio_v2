@@ -9,13 +9,13 @@
       "radius": 38.0
     },
     "grip": {
-      "heightMm": 130.0
+      "heightMm": 157.0
     },
     "pour": {
       "lipMm": [
-        -20.0,
+        -19.5,
         0.0,
-        213.0
+        257.0
       ],
       "tiltDeg": 105.0,
       "style": "pour"
@@ -27,16 +27,16 @@
           9.0
         ],
         [
-          11.9,
+          11.4,
           9.0
         ],
         [
-          13.4,
+          12.9,
           10.5
         ],
         [
-          13.4,
-          212.0
+          12.9,
+          256.0
         ]
       ],
       "capacityMl": 100,
@@ -62,7 +62,7 @@
       "max": [
         32.91,
         37.4,
-        213.3
+        257.3
       ]
     },
     "triangles": 10292,
@@ -77,7 +77,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/graduated_cylinder.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "1fc3ca23e5ce3a1b5354725237fd26c91a9012937de6b35fa8e11028d18e514d",
+    "sourceHash": "b38cc3b37b2b72d51bbe15a4835ae634573af04c8a0ca19fd25916eb468d0c6c",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

@@ -43,21 +43,27 @@ CYLINDERS = {
              spout=(9.0, 3.5, 0.9), pour_up=0.8, minor=0.2, mid=1, major=1,
              ticks=((2.6, 0.2, 4), (1.9, 0.16, 3), (1.2, 0.13, 2)), text_size=2.2, text_x=3.3, unit_above=6.5,
              grip=85.0),
-    # 25 mL, 0.5 mL divisions: a 21 mm tube with an 18.4 mm bore and its rim 150 mm up. These three are shared
-    # with the funnel that seats in its mouth (_fits.CYLINDER_25); the rest are the dimensions this model has
-    # carried since it was first built (2026-09-26).
+    # 25 mL, 0.5 mL divisions: a 21 mm tube with an 18.4 mm bore and its rim 167 mm up, as DURAN's 25 mL measuring
+    # cylinder, tall form, hexagonal base, class B (cat. no. 21 396 14; the same catalogue page). The tube, bore and
+    # rim are shared with the funnel that seats in its mouth (_fits.CYLINDER_25). The catalogue gives neither wall
+    # nor foot: they, the scale and the spout are what this model has carried since it was first built (2026-09-26).
+    # Its rim was 150 mm, from no source, until it was moved to DURAN's height with the 100 mL cylinder (you,
+    # 2026-11-18), so the three sizes are one set; the grip rose with it.
     25: dict(R=CYLINDER_25['outer_r'], bore=CYLINDER_25['bore_r'], top=CYLINDER_25['top'], lip=0.5, floor=3.0,
              floor_chamfer=1.2, fillets=(1.6, 0.6, 0.8), segs=112, foot_r=26.0, foot_h=5.0, foot_bevel=1.0,
              spout=(9.0, 3.5, 0.9), pour_up=0.8, minor=0.5, mid=1, major=5,
              ticks=((4.5, 0.24, 5), (3.2, 0.18, 3), (1.8, 0.15, 2)), text_size=2.8, text_x=5.8, unit_above=8.0,
-             grip=95.0),
-    # 100 mL, 1 mL divisions: a 30 mm tube with a 26.8 mm bore on a hexagonal foot 76 mm across its corners,
-    # the dimensions this model has carried since it was first built.
-    100: dict(R=15.0, bore=15.0 - 1.6, top=212.0, lip=0.6, floor=3.0,
+             grip=106.0),
+    # 100 mL, 1 mL divisions: a 29 mm tube with its rim 256 mm up, as DURAN's 100 mL measuring cylinder, tall form,
+    # hexagonal base, class B (cat. no. 21 396 24; the same catalogue page). The catalogue gives neither wall nor
+    # foot: the 1.6 mm wall, the hexagonal foot 76 mm across its corners, the scale and the spout are what this
+    # model has carried since it was first built. It was a 30 mm tube with its rim 212 mm up, from no source, until
+    # you moved it to DURAN's size (2026-11-18); the grip rose with it.
+    100: dict(R=14.5, bore=14.5 - 1.6, top=256.0, lip=0.6, floor=3.0,
               floor_chamfer=1.5, fillets=(2.0, 0.8, 1.0), segs=128, foot_r=38.0, foot_h=6.0, foot_bevel=1.2,
               spout=(12.0, 5.0, 1.2), pour_up=1.0, minor=1, mid=5, major=10,
               ticks=((6.0, 0.28, 6), (4.5, 0.22, 4), (2.5, 0.18, 2)), text_size=3.4, text_x=7.5, unit_above=9.0,
-              grip=130.0),
+              grip=157.0),
 }
 
 

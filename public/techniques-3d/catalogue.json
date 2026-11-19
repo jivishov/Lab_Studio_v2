@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-fe0ef912",
+  "version": "catalogue-fnv1a-9be86b6c",
   "parts": [
     {
       "schemaVersion": 1,
@@ -1187,7 +1187,7 @@
           "excludes": [
             {
               "kind": "graduated-cylinder",
-              "reason": "in the 100 mL cylinder a 20 mL level is 166 mm below the rim, out of reach of the 155 mm dropping pipette (you, 2026-10-10)"
+              "reason": "in the 100 mL cylinder a 20 mL level is 209 mm below the rim, out of reach of the 155 mm dropping pipette (you, 2026-10-10)"
             }
           ],
           "kind": "graduated-cylinder-25ml",

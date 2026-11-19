@@ -1,7 +1,7 @@
 """`graduated-cylinder`: 100 mL glass graduated cylinder, 1 mL divisions (catalogue: 100 mL, 1 mL).
 
-A 30 mm tube (26.8 mm bore) on a hexagonal glass foot, with a pouring spout. Graduations are
-placed from the bore's own inner profile: every 1 mL, a longer tick every 5 mL, and a numbered
+A 29 mm tube (25.8 mm bore) with its rim 256 mm up, as DURAN's 100 mL tall-form cylinder, on a
+hexagonal glass foot, with a pouring spout. Graduations are placed from the bore's own inner profile: every 1 mL, a longer tick every 5 mL, and a numbered
 tick every 10 mL from 10 to 100. The catalogue precision (1 mL, a volume unit) sets the minor step,
 as the validator checks. Only the scale and "mL" are printed; no tolerance class is claimed.
 Built from its row in `_cylinders.py`.
