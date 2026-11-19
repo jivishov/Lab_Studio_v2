@@ -194,7 +194,8 @@ Every change to shared data adds the new size to a list; no existing entry was a
 
 The question also named the capability manifest (`public/capabilities/v2/manifest.json`) as a generated list that
 would change. It was not rebuilt: it was already six kinds behind before this stage, and rebuilding it would have
-brought those unrelated kinds in too. It is listed under "Problems found" below.
+brought those unrelated kinds in too. It is listed under "Problems found" below, and was rebuilt after the stage
+with Emil's yes (see "Follow-up: the capability manifest rebuilt").
 
 ### Question 6: each attachment spot is listed twice
 
@@ -303,13 +304,10 @@ Each of these is outside what the stage was asked to change, or needs Emil's say
 3. **The parts check keeps an item's written name after a swap.** With the 10 mL cylinder in Measure Liquid
    Volume it reports "The 25 mL graduated cylinder holds 10 mL", because the part's own text names the 25 mL one.
    The finding is right; only the name is stale.
-4. **The capability manifest is six kinds behind**, from before this stage (see "What each size was added to").
-   Generated to a scratch file on 2026-11-18, it adds exactly six items: the 1 L reagent and sample bottles, the
-   1 L and 2 L distilled water bottles, the heat-safe pad and the lab sink, all added by earlier work. It lists only
-   items that have a 2D picture (`chemistryEquipmentCapabilitySources`, in
-   `src/domain-packs/chemistry/capabilitySources.ts`), so the three 3D-only sizes never enter it. Rebuilding it
-   (`npm run capabilities:generate`) rewrites a shipped file, so it waits for Emil's yes; until then
-   `npm run capabilities:check` reports drift.
+4. **Fixed after the stage: the capability manifest was six kinds behind**, from before this stage (see "What
+   each size was added to"). It lists only items that have a 2D picture (`chemistryEquipmentCapabilitySources`, in
+   `src/domain-packs/chemistry/capabilitySources.ts`), so the three 3D-only sizes never enter it. Since `fadde4e` it
+   is current; see "Follow-up: the capability manifest rebuilt" below.
 5. **The 2D Studio would offer the 3D-only kinds.** Its "add equipment" list (`src/studio/TeacherStudio.tsx`)
    lists the whole catalogue, so the three new sizes appear there with no 2D picture. Recorded only, under the rule
    that 2D is not considered.
@@ -427,3 +425,20 @@ layout, pour animation, model abilities, part specialising and acceptance files,
 library, share links and the four experiments' fingerprints, 34 passed. Seat A's equipment rules say the registry
 test runs only when asked; it ran here as one of the narrow files. Not run, under the repository's validation
 policy: the full test suites and the browser test matrices.
+
+## Follow-up: the capability manifest rebuilt
+
+On 2026-11-18 Emil answered "Yes, rebuild it" to "Rebuild the capability manifest to add the six older items it is
+missing?" (problem 4). `fadde4e` runs `npm run capabilities:generate`.
+
+The rebuilt `public/capabilities/v2/manifest.json` adds six entries, 137 to 143, and nothing else: the 1 L and 2 L
+distilled water bottles, the heat-safe pad, the sink, and the 1 L reagent and sample bottles. Earlier work added
+them to the equipment catalogue without regenerating this list. Every existing entry is unchanged, and so is
+everything else in the file, its generation date included. It is byte-identical to the scratch copy generated
+earlier the same day, before the cylinder move, which does not touch it. The three 3D-only sizes are not in it, as
+it lists only items with a 2D picture.
+
+Checks on 2026-11-18: `npm run capabilities:check` reported drift before and reports the manifest current after;
+`npm run typecheck` clean; the content check 22, the same findings as the baseline. The one test that reads the
+shipped manifest, `src/platform/capabilities/__tests__/capabilities.test.ts`, passed. Not run, under the
+repository's validation policy: the full test suites and the browser test matrices.
