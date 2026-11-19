@@ -313,13 +313,10 @@ Each of these is outside what the stage was asked to change, or needs Emil's say
 5. **The 2D Studio would offer the 3D-only kinds.** Its "add equipment" list (`src/studio/TeacherStudio.tsx`)
    lists the whole catalogue, so the three new sizes appear there with no 2D picture. Recorded only, under the rule
    that 2D is not considered.
-6. **The older cylinders are shorter than DURAN's.** The 25 mL cylinder is 150 mm tall against DURAN's 167 mm,
-   and the 100 mL one 212 mm against 256 mm. The 10 mL cylinder follows DURAN at 137 mm, so beside the 25 mL one
-   it looks taller than it would in a real set. Correcting the older two would change shipped models, which is
-   Emil's call. Their rows cite no source, and they match neither of DURAN's forms: the low form is shorter still
-   (25 mL 115 mm, 100 mL 165 mm, the same catalogue page). Moving both to the tall form would make the three one
-   set: the 25 mL tube is already DURAN's 21 mm, and the 100 mL one would go from 30 mm to 29 mm. The funnel seat
-   in the 25 mL cylinder is computed from the same rim height (`_fits.CYLINDER_25`), so it would follow.
+6. **Fixed after the stage: the older cylinders were shorter than DURAN's.** The 25 mL cylinder was 150 mm tall
+   against DURAN's 167 mm, and the 100 mL one 212 mm against 256 mm, with no source for either, so beside the
+   10 mL cylinder (DURAN's 137 mm) the three did not look like one set. Since `8261225` both follow DURAN's tall
+   form; see "Follow-up: the older cylinders at DURAN's height" below.
 7. **On the funnel stand the 125 mL flask's mouth sits about 15 mm below the funnel's stem tip**, where the 250 mL
    flask's neck takes the stem (the 250 mL beaker sits lower still). The filtrate still lands in it; the gap is
    only seen.
@@ -367,3 +364,66 @@ Checks on 2026-11-18: `npm run typecheck` clean; `npm run practice3d:check` 0; `
 check 22, the same findings as the baseline; the model validator exit 0; narrow tests (`attachmentSpots`, the hand
 warmer equipment, domain validation) 35 passed. No shipped file changed. Not run, under the repository's
 validation policy: the full test suites and the browser test matrices.
+
+## Follow-up: the older cylinders at DURAN's height
+
+On 2026-11-18 Emil answered "Yes, move both" to "Move the older 25 mL and 100 mL cylinders to DURAN's tall-form
+heights?" (problem 6). `8261225` does it.
+
+Both now follow the catalogue page the 10 mL cylinder already cites: the SCHOTT DURAN laboratory glassware
+catalogue, p. 110, measuring cylinders, tall form, hexagonal base, class B. The 25 mL one is cat. no. 21 396 14,
+167 mm high and 21 mm across; the 100 mL one is cat. no. 21 396 24, 256 mm high and 29 mm across. The page gives
+no wall thickness and no foot, so the walls, the feet, the scales and the spouts are what the models already had.
+
+What changed:
+
+- The 25 mL cylinder's rim went from 150 mm to 167 mm. Its tube was already DURAN's 21 mm and stays, with its
+  18.4 mm bore. The rim height lives in `_fits.CYLINDER_25`, which its row in `_cylinders.py` reads.
+- The 100 mL cylinder's tube went from 30 mm to 29 mm (its bore from 26.8 mm to 25.8 mm, the 1.6 mm wall kept)
+  and its rim from 212 mm to 256 mm. Its graduations are placed from the bore, so with the narrower bore each mark
+  sits slightly higher.
+- The height at which the hand holds each one (the registry's grip) rose with it: from 95 to 106 mm, and from 130
+  to 157 mm.
+- Both rows and both modules' descriptions now cite the catalogue numbers and say what the sizes were before.
+- The funnel that sits in the 25 mL cylinder's mouth is placed from the same rim height, so its seat rose 17 mm,
+  from 95.1 mm to 112.1 mm above the bench. The funnel model is unchanged. Its stem now ends about 10 mm above the
+  25 mL line; before, it reached about 7 mm below it, into the liquid of a full cylinder.
+- The builder's list of review renders gains the 25 mL cylinder with its funnel seated (`build_equipment3d.py`).
+  That list makes review pictures only.
+- Measure Liquid Volume refuses the 100 mL cylinder because the 155 mm dropping pipette cannot reach its liquid
+  (Emil, 2026-10-10). The reason it gives said a 20 mL level is 166 mm below the rim; it now says 209 mm. That
+  sentence is part of the parts library, so `public/techniques-3d/catalogue.json` changed in that one string and
+  in its version, which is a hash of the content.
+
+The 25 mL cylinder stays within the pipette's reach. A 20 mL level is now 84 mm below the rim (it was 67 mm), and
+the lowest line the part uses, 5 mL, is 140 mm down (it was 123 mm). At that line about 15 mm of the pipette still
+stands above the rim, against 33 mm before.
+
+Shipped files changed: the two models with their data files and thumbnails, the registry, and the parts library.
+No experiment document changed (`public/labs-3d/` is untouched), so the four shipped experiments' fingerprints
+hold.
+
+Pictures:
+
+- `renders/S15_cylinders_tall_form.jpg`: the cylinders side by side at true scale (the 10 mL one, the 25 mL one
+  before and after, the 100 mL one before and after), with faint rules at DURAN's 137, 167 and 256 mm.
+- `renders/S15_cylinders_tall_form_review.jpg`: the builder's review renders of both, old and new, and the 25 mL
+  cylinder with the funnel seated.
+- `renders/S15_cylinders_bench_100ml.jpg`: Paper Chromatography in the 3D player, past its teacher setup page,
+  with the 100 mL cylinder and the water chamber brought to the bench through the Bench list. The cylinder stands
+  behind the Sink waste beaker, which hides its foot from this camera; the bench keeps 10 mm between any two
+  items, so it is behind the beaker, not in it.
+- `renders/S15_cylinders_bench_25ml.jpg`: Precipitate and Filter Calcium Carbonate, with the 25 mL cylinder and
+  the funnel brought to the bench; the player accepts step 1 ("The cylinder stands on the bench.").
+
+Both labs were opened from the local development server in headless Chromium at 1536 x 864, in guided mode,
+driven by a scratch script; nothing was written to the repository. There were no page or console errors.
+
+Checks on 2026-11-18: the model validator, pack 1 and all packs, exit 0; `npm run typecheck` clean;
+`npm run practice3d:check` 0; `npm run c3d:check` 0 (with only the sulfate experiment's known warning at "Wet the
+paper", C2); `c3d:check -- --parts` output identical to before the move (it exits 1 on purpose, for the oven door,
+C1); the content check 22, the same findings as the baseline. Narrow tests: the registry, shelf places, bench
+layout, pour animation, model abilities, part specialising and acceptance files, 60 passed; then the parts
+library, share links and the four experiments' fingerprints, 34 passed. Seat A's equipment rules say the registry
+test runs only when asked; it ran here as one of the narrow files. Not run, under the repository's validation
+policy: the full test suites and the browser test matrices.
