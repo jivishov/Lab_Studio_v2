@@ -298,19 +298,28 @@ Each of these is outside what the stage was asked to change, or needs Emil's say
    `src/studio3d/experiment/specialise.ts`); the new line would only repeat it. In an experiment the Studio uses the
    `transfer-3d` version, which drops the sample amount: its cylinder holds what Measure Liquid Volume measured, and
    that part's limit is already tied to the cylinder, so the Studio warns there.
-2. **Each attachment spot is listed twice** (question 6). Two lists that must agree is a trap for the next size.
-   Suggested fix: build one list from the other, or add a test that they agree.
+2. **Fixed after the stage: each attachment spot was listed twice** (question 6). Since `b11eb8a` the catalogue
+   copies each spot's kinds from `interactionZones.ts`; see "Follow-up: one list for attachment spots" below.
 3. **The parts check keeps an item's written name after a swap.** With the 10 mL cylinder in Measure Liquid
    Volume it reports "The 25 mL graduated cylinder holds 10 mL", because the part's own text names the 25 mL one.
    The finding is right; only the name is stale.
 4. **The capability manifest is six kinds behind**, from before this stage (see "What each size was added to").
+   Generated to a scratch file on 2026-11-18, it adds exactly six items: the 1 L reagent and sample bottles, the
+   1 L and 2 L distilled water bottles, the heat-safe pad and the lab sink, all added by earlier work. It lists only
+   items that have a 2D picture (`chemistryEquipmentCapabilitySources`, in
+   `src/domain-packs/chemistry/capabilitySources.ts`), so the three 3D-only sizes never enter it. Rebuilding it
+   (`npm run capabilities:generate`) rewrites a shipped file, so it waits for Emil's yes; until then
+   `npm run capabilities:check` reports drift.
 5. **The 2D Studio would offer the 3D-only kinds.** Its "add equipment" list (`src/studio/TeacherStudio.tsx`)
    lists the whole catalogue, so the three new sizes appear there with no 2D picture. Recorded only, under the rule
    that 2D is not considered.
 6. **The older cylinders are shorter than DURAN's.** The 25 mL cylinder is 150 mm tall against DURAN's 167 mm,
    and the 100 mL one 212 mm against 256 mm. The 10 mL cylinder follows DURAN at 137 mm, so beside the 25 mL one
    it looks taller than it would in a real set. Correcting the older two would change shipped models, which is
-   Emil's call.
+   Emil's call. Their rows cite no source, and they match neither of DURAN's forms: the low form is shorter still
+   (25 mL 115 mm, 100 mL 165 mm, the same catalogue page). Moving both to the tall form would make the three one
+   set: the 25 mL tube is already DURAN's 21 mm, and the 100 mL one would go from 30 mm to 29 mm. The funnel seat
+   in the 25 mL cylinder is computed from the same rim height (`_fits.CYLINDER_25`), so it would follow.
 7. **On the funnel stand the 125 mL flask's mouth sits about 15 mm below the funnel's stem tip**, where the 250 mL
    flask's neck takes the stem (the 250 mL beaker sits lower still). The filtrate still lands in it; the gap is
    only seen.
@@ -318,4 +327,43 @@ Each of these is outside what the stage was asked to change, or needs Emil's say
    each shipped model's hash moves when it is next rebuilt. The validator compares a model's data with the
    registry, not with its source, so nothing fails meanwhile.
 9. **Existing test failures seen in passing**: the visual catalogue test on `chromatography-chamber-open.svg`, and
-   `compatibilityBaseline.test.ts` not loading (see "Checks"). Neither involves these sizes.
+   `compatibilityBaseline.test.ts` not loading (see "Checks"). Neither involves these sizes. The second stops in
+   shared test code, `src/test/bundledLabHarness.ts:159`, which turns `new URL("../../public/", import.meta.url)`
+   into a file path; in this test setup that URL is not a file URL.
+
+## Follow-up: one list for attachment spots
+
+On 2026-11-18 Emil asked to carry on with the recommendations "while considering sustainable development of
+lab_studio". Problem 2 is fixed in `b11eb8a`.
+
+What changed:
+
+- `src/equipment/catalog.ts` declares each of its 46 attachment spots as `spot(id, label, x, y)`. The `spot` helper
+  copies the kinds the spot accepts from the zone with the same id in `src/domain/interactionZones.ts`, and stops
+  the app loading if there is no such zone. The catalogue no longer writes those lists itself, so a new size that a
+  spot should take is added in `interactionZones.ts` only. The comment about weighing a dry filter paper moved
+  with its list.
+- A comment above the zone list in `interactionZones.ts` says it is the one place.
+- A new test, `src/equipment/__tests__/attachmentSpots.test.ts`, checks that every zone is declared on the item
+  that owns it, that every catalogue spot (apart from each item's automatic bench zone) has its zone's owner and
+  kinds, that no spot id is used twice, and that the catalogue holds a copy of each list, not the same array.
+- The content check reads `catalog.ts` as text. Its pattern for catalogue spots now looks for `spot("id"`
+  (`scripts/checkContentConsistency.mjs`), so it does not silently match nothing.
+
+Why this direction and not the other: the zone list holds more (the owner, how the item sits, how many fit), the
+3D models' anchors are keyed by its ids, and the content check already treats it as the authority. Before the
+change the two lists agreed exactly: the same 46 spots, the same owners, the same kinds in the same order.
+
+Nothing the app sees changed. The equipment catalogue and the zone list, loaded in Node and written out as JSON,
+are byte-identical before and after (87 definitions, 85,246 characters).
+
+A slip caught on the way: the moved comment first went inside the `zone(...)` call, between the owner and the list.
+The content check's text pattern for zones would then have skipped the balance pan, and said nothing, because no
+composite uses that spot. The comment now sits above the call, as the file's other comments do, and both text
+patterns find all 46 spots.
+
+Checks on 2026-11-18: `npm run typecheck` clean; `npm run practice3d:check` 0; `npm run c3d:check` 0;
+`c3d:check -- --parts` output identical to the S15 run (it exits 1 on purpose, for the oven door, C1); the content
+check 22, the same findings as the baseline; the model validator exit 0; narrow tests (`attachmentSpots`, the hand
+warmer equipment, domain validation) 35 passed. No shipped file changed. Not run, under the repository's
+validation policy: the full test suites and the browser test matrices.
