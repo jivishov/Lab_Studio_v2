@@ -3377,10 +3377,10 @@ const parseEquipmentCatalog = () => {
     equipment.set(id, { ...base, id, label: `${base.label} (1 L)` });
     realisticAssetById.set(id, realisticAssetById.get(baseId) ?? baseId);
   }
-  // Snap zones are the only `{ id, label, ... }` literals in the catalog block; requiring the
-  // following `label:` keeps the match from widening if the catalog ever gains another `id:` field.
+  // The catalog declares each attachment spot as `spot("id", "label", x, y)` and copies what it
+  // accepts from interactionZones.ts (S15, 2026-11-18), so every id found here is also parsed below.
   const snapZoneIds = new Set(
-    [...catalogBlock.matchAll(/\{\s*id:\s*"([a-z0-9-]+)",\s*\n?\s*label:/g)].map((match) => match[1]),
+    [...catalogBlock.matchAll(/\bspot\(\s*"([a-z0-9-]+)",/g)].map((match) => match[1]),
   );
   // `zone(id, owner, [accepts], relation)` in interactionZones.ts is the authority a composite
   // participant's snap zone is checked against, so the owner and accept list are parsed too.

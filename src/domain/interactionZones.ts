@@ -14,7 +14,14 @@ const zone = (
   maxOccupancy,
 });
 
+/**
+ * Every attachment spot on every item, and the one place that says which kinds of equipment each spot takes.
+ * The catalogue (`src/equipment/catalog.ts`) declares the same spots by id on their owning item, with a label and
+ * a 2D position, and copies `accepts` from here, so a new kind a spot should take is added on this list only
+ * (S15, 2026-11-18). `src/equipment/__tests__/attachmentSpots.test.ts` checks the two agree.
+ */
 export const v1InteractionZones: InteractionZone[] = [
+  // A dry filter paper is weighed flat on the pan before it is folded (FD-01; Pack 2, 2026-10-05).
   zone(
     "analytical-balance-pan",
     "analytical-balance",

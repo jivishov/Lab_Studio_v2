@@ -4,6 +4,7 @@ import {
   type EquipmentInstance,
   type SnapZone,
 } from "../domain/types";
+import { interactionZoneById } from "../domain/interactionZones";
 import stockBottleVariants from "./stockBottleVariants.json";
 
 const stockBottleCapacityMl: Record<string, number> = {
@@ -109,6 +110,20 @@ const assetFor = (id: string): string => {
     : equipmentAssetPath(`assets/equipment/${id}.svg`);
 };
 
+/**
+ * An attachment spot on an item: its id, its label and where the 2D bench draws it. What the spot accepts is
+ * not written here. It is the `accepts` list of the zone with the same id in `src/domain/interactionZones.ts`,
+ * which the 3D bench, the Studio's job lists and the content check read; the runtime and the technique validator
+ * read `snapZones`, so taking the list from there keeps the two from disagreeing (S15, 2026-11-18). A new kind
+ * a spot should take goes into that one list. `attachmentSpots.test.ts` checks that each zone is owned by the
+ * item that declares it here.
+ */
+const spot = (id: string, label: string, x: number, y: number): SnapZone => {
+  const zone = interactionZoneById.get(id);
+  if (!zone) throw new Error(`Attachment spot "${id}" has no zone in src/domain/interactionZones.ts.`);
+  return { id, label, accepts: [...zone.accepts], x, y };
+};
+
 const equipment = (
   id: string,
   label: string,
@@ -174,14 +189,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0.001,
     ["empty"],
     [
-      {
-        id: "analytical-balance-pan",
-        label: "Balance pan",
-        // A dry filter paper is weighed flat on the pan before it is folded (FD-01; Pack 2, 2026-10-05).
-        accepts: ["watch-glass", "weigh-boat", "beaker-250ml", "crucible-with-lid", "filter-paper"],
-        x: 54,
-        y: 58,
-      },
+      spot("analytical-balance-pan", "Balance pan", 54, 58),
     ],
   ),
   // `solid` because the green-chemistry route's two labelled recovery containers - "Unused Sample"
@@ -196,13 +204,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     "pourable",
     "measurable",
   ], 250, 5, ["empty", "liquid", "solid", "solution", "mixture", "precipitate"], [
-    {
-      id: "beaker-250ml-stirring-rod-rest",
-      label: "Stirring rod standing in the beaker",
-      accepts: ["stirring-rod"],
-      x: 66,
-      y: 40,
-    },
+    spot("beaker-250ml-stirring-rod-rest", "Stirring rod standing in the beaker", 66, 40),
   ]),
   equipment("graduated-cylinder", "Graduated cylinder", "measurement", [
     "draggable",
@@ -225,13 +227,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     "measurable",
   ], 25, 0.5, ["empty", "liquid", "solution"], [
     // A temporary filling funnel in the mouth, removed before the volume is read (decided 2026-09-26).
-    {
-      id: "graduated-cylinder-funnel-seat",
-      label: "Graduated cylinder filling funnel seat",
-      accepts: ["funnel"],
-      x: 39,
-      y: 14,
-    },
+    spot("graduated-cylinder-funnel-seat", "Graduated cylinder filling funnel seat", 39, 14),
   ]),
   // `solid` because Investigation 6's K-02 puts a dry microsample into the tube before K-03 adds any
   // solvent, so the tube legitimately holds a solid on its own for one step.
@@ -242,13 +238,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     "recordable",
   ], 20, 0.5, ["empty", "liquid", "solid", "solution", "mixture", "precipitate"], [
     // Stoppered and inverted to mix a dilution (transmittance-dilution, decided 2026-10-05).
-    {
-      id: "test-tube-stopper-seat",
-      label: "Test tube stopper seat",
-      accepts: ["rubber-stopper-set"],
-      x: 27,
-      y: 4,
-    },
+    spot("test-tube-stopper-seat", "Test tube stopper seat", 27, 4),
   ]),
   // `solid` and `mixture` because Make a Solution tips a weighed solid through a funnel into the dry
   // flask, then rinses it in and swirls it with water until it dissolves (decided 2026-10-04).
@@ -266,22 +256,10 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0.1,
     ["empty", "liquid", "solid", "solution", "mixture"],
     [
-      {
-        id: "volumetric-flask-stopper-seat",
-        label: "Volumetric flask stopper seat",
-        accepts: ["rubber-stopper-set"],
-        x: 49,
-        y: 26,
-      },
+      spot("volumetric-flask-stopper-seat", "Volumetric flask stopper seat", 49, 26),
       // A temporary filling funnel in the neck, removed before the flask is filled to its mark
       // (decided 2026-10-04).
-      {
-        id: "volumetric-flask-funnel-seat",
-        label: "Volumetric flask filling funnel seat",
-        accepts: ["funnel"],
-        x: 49,
-        y: 26,
-      },
+      spot("volumetric-flask-funnel-seat", "Volumetric flask filling funnel seat", 49, 26),
     ],
   ),
   equipment(
@@ -293,13 +271,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0.05,
     ["empty", "liquid", "solution"],
     [
-      {
-        id: "burette-funnel-seat",
-        label: "Burette filling funnel seat",
-        accepts: ["funnel"],
-        x: 48.75,
-        y: 23,
-      },
+      spot("burette-funnel-seat", "Burette filling funnel seat", 48.75, 23),
     ],
   ),
   equipment(
@@ -311,20 +283,8 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty"],
     [
-      {
-        id: "ring-stand-burette-clamp",
-        label: "Burette clamp",
-        accepts: ["burette-50ml"],
-        x: 60,
-        y: 35,
-      },
-      {
-        id: "ring-stand-burette-receiver",
-        label: "Receiving flask position beneath the burette",
-        accepts: ["erlenmeyer-flask-125ml", "erlenmeyer-flask-250ml"],
-        x: 212,
-        y: 420,
-      },
+      spot("ring-stand-burette-clamp", "Burette clamp", 60, 35),
+      spot("ring-stand-burette-receiver", "Receiving flask position beneath the burette", 212, 420),
     ],
   ),
   // Made for the 3D player only (S15, decided 2026-11-16): a 3D model, no 2D picture. As the 250 mL flask, but
@@ -351,20 +311,8 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty", "liquid", "solution", "mixture"],
     [
-      {
-        id: "erlenmeyer-stopper-neck",
-        label: "Flask neck stopper seat",
-        accepts: ["rubber-stopper-delivery-tube"],
-        x: 53,
-        y: 24,
-      },
-      {
-        id: "erlenmeyer-ph-probe-zone",
-        label: "Liquid-access zone for the pH probe",
-        accepts: ["ph-meter"],
-        x: 53,
-        y: 52,
-      },
+      spot("erlenmeyer-stopper-neck", "Flask neck stopper seat", 53, 24),
+      spot("erlenmeyer-ph-probe-zone", "Liquid-access zone for the pH probe", 53, 52),
     ],
   ),
   equipment("ph-meter", "pH meter", "measurement", [
@@ -403,13 +351,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     1,
     ["empty", "liquid"],
     [
-      {
-        id: "chromatography-chamber-paper-slot",
-        label: "Paper slot in solvent chamber",
-        accepts: ["chromatography-paper"],
-        x: 78,
-        y: 84,
-      },
+      spot("chromatography-chamber-paper-slot", "Paper slot in solvent chamber", 78, 84),
     ],
   ),
   equipment("capillary-spotter", "Capillary spotter", "tool", ["draggable", "fillable", "pourable"], 1, 0, [
@@ -432,49 +374,13 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty"],
     [
-      {
-        id: "ring-stand-funnel-seat",
-        label: "Circular funnel support ring",
-        accepts: ["funnel"],
-        x: 113,
-        y: 190,
-      },
-      {
-        id: "ring-stand-clay-triangle-seat",
-        label: "Clay triangle support ring",
-        accepts: ["clay-triangle"],
-        x: 126,
-        y: 194,
-      },
-      {
-        id: "ring-stand-crucible-seat",
-        label: "Crucible seat on clay triangle",
-        accepts: ["crucible-with-lid"],
-        x: 126,
-        y: 166,
-      },
-      {
-        id: "ring-stand-calorimeter-support",
-        label: "Calorimeter cup support ring",
-        accepts: ["polystyrene-cup-8oz"],
-        x: 126,
-        y: 194,
-      },
-      {
-        id: "ring-stand-stirrer-bay",
-        label: "Magnetic stirrer position beneath the support ring",
-        accepts: ["hot-plate-stirrer"],
-        x: 142,
-        y: 378,
-      },
+      spot("ring-stand-funnel-seat", "Circular funnel support ring", 113, 190),
+      spot("ring-stand-clay-triangle-seat", "Clay triangle support ring", 126, 194),
+      spot("ring-stand-crucible-seat", "Crucible seat on clay triangle", 126, 166),
+      spot("ring-stand-calorimeter-support", "Calorimeter cup support ring", 126, 194),
+      spot("ring-stand-stirrer-bay", "Magnetic stirrer position beneath the support ring", 142, 378),
       // The Bunsen burner stands on the base under the ring, its flame below the crucible (HEAT-05; Pack 2).
-      {
-        id: "ring-stand-burner-bay",
-        label: "Burner position beneath the support ring",
-        accepts: ["bunsen-burner"],
-        x: 142,
-        y: 378,
-      },
+      spot("ring-stand-burner-bay", "Burner position beneath the support ring", 142, 378),
     ],
   ),
   equipment("funnel", "Glass funnel", "filtration", ["draggable"], 0, 0, ["empty"]),
@@ -487,20 +393,8 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty", "liquid", "mixture", "precipitate"],
     [
-      {
-        id: "funnel-stand-paper-seat",
-        label: "Filter paper seat",
-        accepts: ["filter-paper"],
-        x: 127,
-        y: 154,
-      },
-      {
-        id: "funnel-receiving-vessel-zone",
-        label: "Receiving vessel under funnel",
-        accepts: ["beaker-250ml", "erlenmeyer-flask-125ml", "erlenmeyer-flask-250ml"],
-        x: 127,
-        y: 315,
-      },
+      spot("funnel-stand-paper-seat", "Filter paper seat", 127, 154),
+      spot("funnel-receiving-vessel-zone", "Receiving vessel under funnel", 127, 315),
     ],
     { shelfPlaceable: false },
   ),
@@ -516,13 +410,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty", "precipitate"],
     [
-      {
-        id: "drying-oven-chamber",
-        label: "Oven chamber",
-        accepts: ["watch-glass"],
-        x: 60,
-        y: 62,
-      },
+      spot("drying-oven-chamber", "Oven chamber", 60, 62),
     ],
   ),
   equipment(
@@ -534,13 +422,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0.001,
     ["empty", "solid", "precipitate"],
     [
-      {
-        id: "watch-glass-paper-seat",
-        label: "Paper seat on watch glass",
-        accepts: ["filter-paper"],
-        x: 51,
-        y: 30,
-      },
+      spot("watch-glass-paper-seat", "Paper seat on watch glass", 51, 30),
     ],
   ),
   // `pourable` because Investigation 10's T-11 tips the weighed chips into the acid, and the
@@ -561,13 +443,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty"],
     [
-      {
-        id: "delivery-tube-gas-syringe-port",
-        label: "Delivery tube gas syringe port",
-        accepts: ["gas-syringe"],
-        x: 132,
-        y: 30,
-      },
+      spot("delivery-tube-gas-syringe-port", "Delivery tube gas syringe port", 132, 30),
     ],
   ),
   equipment("gas-syringe", "Gas syringe", "measurement", [
@@ -602,13 +478,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty"],
     [
-      {
-        id: "hot-plate-stirrer-deck",
-        label: "Hot plate heating surface",
-        accepts: ["beaker-100ml", "beaker-150ml"],
-        x: 77,
-        y: 34,
-      },
+      spot("hot-plate-stirrer-deck", "Hot plate heating surface", 77, 34),
     ],
   ),
   equipment("magnetic-stir-bar", "Magnetic stir bar", "tool", ["draggable"], 0, 0, ["empty"]),
@@ -683,12 +553,12 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
   equipment("sample-rack", "Sample rack", "sample", ["draggable", "recordable"], 0, 0, [
     "empty",
   ], [
-    { id: "sample-rack-slot-1", label: "Rack slot 1", accepts: ["test-tube"], x: 16, y: 18 },
-    { id: "sample-rack-slot-2", label: "Rack slot 2", accepts: ["test-tube"], x: 36, y: 18 },
-    { id: "sample-rack-slot-3", label: "Rack slot 3", accepts: ["test-tube"], x: 56, y: 18 },
-    { id: "sample-rack-slot-4", label: "Rack slot 4", accepts: ["test-tube"], x: 76, y: 18 },
-    { id: "sample-rack-slot-5", label: "Rack slot 5", accepts: ["test-tube"], x: 96, y: 18 },
-    { id: "sample-rack-slot-6", label: "Rack slot 6", accepts: ["test-tube"], x: 116, y: 18 },
+    spot("sample-rack-slot-1", "Rack slot 1", 16, 18),
+    spot("sample-rack-slot-2", "Rack slot 2", 36, 18),
+    spot("sample-rack-slot-3", "Rack slot 3", 56, 18),
+    spot("sample-rack-slot-4", "Rack slot 4", 76, 18),
+    spot("sample-rack-slot-5", "Rack slot 5", 96, 18),
+    spot("sample-rack-slot-6", "Rack slot 6", 116, 18),
   ]),
   equipment("small-vial", "Small vial", "reagent", ["draggable", "pourable"], 20, 0.01, [
     "empty",
@@ -707,13 +577,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     1,
     ["empty", "liquid", "solution", "mixture"],
     [
-      {
-        id: "luer-lock-syringe-plunger-hole",
-        label: "Plunger locking hole",
-        accepts: ["locking-nail"],
-        x: 60,
-        y: 106,
-      },
+      spot("luer-lock-syringe-plunger-hole", "Plunger locking hole", 60, 106),
     ],
   ),
   equipment("locking-nail", "Syringe locking nail", "tool", ["draggable"], 0, 0, ["empty"]),
@@ -739,13 +603,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty"],
     [
-      {
-        id: "spectrophotometer-cuvette-slot",
-        label: "Cuvette slot",
-        accepts: ["cuvette"],
-        x: 112,
-        y: 74,
-      },
+      spot("spectrophotometer-cuvette-slot", "Cuvette slot", 112, 74),
     ],
   ),
   equipment("rubber-stopper-set", "Rubber stopper", "tool", ["draggable"], 0, 0, ["empty"]),
@@ -771,27 +629,9 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty", "liquid", "solution", "mixture"],
     [
-      {
-        id: "polystyrene-cup-inner-nest",
-        label: "Inner cup nesting area",
-        accepts: ["polystyrene-cup-8oz"],
-        x: 59,
-        y: 61,
-      },
-      {
-        id: "polystyrene-cup-cover-seat",
-        label: "Wooden cover seat",
-        accepts: ["wooden-calorimeter-cover"],
-        x: 59,
-        y: 25,
-      },
-      {
-        id: "polystyrene-cup-stir-bar-zone",
-        label: "Inner cup stir bar zone",
-        accepts: ["magnetic-stir-bar"],
-        x: 59,
-        y: 94,
-      },
+      spot("polystyrene-cup-inner-nest", "Inner cup nesting area", 59, 61),
+      spot("polystyrene-cup-cover-seat", "Wooden cover seat", 59, 25),
+      spot("polystyrene-cup-stir-bar-zone", "Inner cup stir bar zone", 59, 94),
     ],
   ),
   equipment(
@@ -803,13 +643,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty"],
     [
-      {
-        id: "wooden-cover-probe-hole",
-        label: "Thermometer hole in wooden cover",
-        accepts: ["probe-thermometer"],
-        x: 59,
-        y: 24,
-      },
+      spot("wooden-cover-probe-hole", "Thermometer hole in wooden cover", 59, 24),
     ],
   ),
   equipment("weigh-boat", "Weighing boat", "container", [
@@ -827,48 +661,12 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty", "liquid", "solution", "mixture"],
     [
-      {
-        id: "hand-warmer-stirrer-base",
-        label: "Magnetic stirrer position on the stand base beneath the support ring",
-        accepts: ["hot-plate-stirrer"],
-        x: 59,
-        y: 83,
-      },
-      {
-        id: "hand-warmer-cup-support-ring",
-        label: "Outer cup position through the support ring",
-        accepts: ["polystyrene-cup-8oz"],
-        x: 59,
-        y: 51,
-      },
-      {
-        id: "hand-warmer-inner-cup-nest",
-        label: "Inner cup nesting position",
-        accepts: ["polystyrene-cup-8oz"],
-        x: 59,
-        y: 51,
-      },
-      {
-        id: "hand-warmer-cover-seat",
-        label: "Wooden cover seat",
-        accepts: ["wooden-calorimeter-cover"],
-        x: 59,
-        y: 39,
-      },
-      {
-        id: "hand-warmer-probe-hole",
-        label: "Probe hole in the wooden cover",
-        accepts: ["probe-thermometer"],
-        x: 59,
-        y: 38,
-      },
-      {
-        id: "hand-warmer-stir-bar-well",
-        label: "Inner cup stir bar zone",
-        accepts: ["magnetic-stir-bar"],
-        x: 59,
-        y: 63,
-      },
+      spot("hand-warmer-stirrer-base", "Magnetic stirrer position on the stand base beneath the support ring", 59, 83),
+      spot("hand-warmer-cup-support-ring", "Outer cup position through the support ring", 59, 51),
+      spot("hand-warmer-inner-cup-nest", "Inner cup nesting position", 59, 51),
+      spot("hand-warmer-cover-seat", "Wooden cover seat", 59, 39),
+      spot("hand-warmer-probe-hole", "Probe hole in the wooden cover", 59, 38),
+      spot("hand-warmer-stir-bar-well", "Inner cup stir bar zone", 59, 63),
     ],
     { shelfPlaceable: false },
   ),
@@ -886,20 +684,8 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     0,
     ["empty", "liquid", "mixture", "precipitate"],
     [
-      {
-        id: "buchner-funnel-paper-seat",
-        label: "Buchner funnel perforated plate",
-        accepts: ["filter-paper"],
-        x: 50,
-        y: 32,
-      },
-      {
-        id: "buchner-funnel-receiver-neck",
-        label: "Side-arm flask neck under Buchner funnel",
-        accepts: ["side-arm-filter-flask"],
-        x: 50,
-        y: 86,
-      },
+      spot("buchner-funnel-paper-seat", "Buchner funnel perforated plate", 50, 32),
+      spot("buchner-funnel-receiver-neck", "Side-arm flask neck under Buchner funnel", 50, 86),
     ],
   ),
   equipment("side-arm-filter-flask", "Side-arm filter flask", "container", [
@@ -942,13 +728,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     "measurable",
   ], 10, 0.1, ["empty", "liquid", "solution"], [
     // A pipette pump fitted on the top end; liquid is never drawn by mouth (decided 2026-10-02).
-    {
-      id: "graduated-pipette-pump-seat",
-      label: "Graduated pipette pump seat",
-      accepts: ["pipette-pump"],
-      x: 21,
-      y: 4,
-    },
+    spot("graduated-pipette-pump-seat", "Graduated pipette pump seat", 21, 4),
   ]),
   equipment("beral-pipette", "Beral pipette", "tool", [
     "draggable",
@@ -962,13 +742,7 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
   // Pack 2 (decided 2026-10-05): a heat-safe pad that hot glassware cools on (the source's cooling
   // surface, S-05/S-06), and the bench's sink, which the filtrate is poured down (FD-12, S-07).
   equipment("heat-safe-pad", "Heat-safe pad", "heating", ["draggable"], 0, 0, ["empty"], [
-    {
-      id: "heat-safe-pad-surface",
-      label: "Heat-safe pad surface",
-      accepts: ["watch-glass", "crucible-with-lid"],
-      x: 60,
-      y: 40,
-    },
+    spot("heat-safe-pad-surface", "Heat-safe pad surface", 60, 40),
   ]),
   // A liquid poured into it runs down the drain (the reducer's `toDrain` transfer keeps nothing in it).
   equipment("lab-sink", "Sink", "tool", ["fillable"], 7500, 0, ["empty", "liquid", "solution", "mixture"], [], { shelfPlaceable: false }),
