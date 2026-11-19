@@ -4158,6 +4158,114 @@
         {
           "id": "represented",
           "maximumFidelity": "F1",
+          "outcome": "Display, inspect, and select Distilled water bottle (1 L) through an accessible catalog-backed view.",
+          "proofRefs": [
+            {
+              "kind": "accessible-path",
+              "proofId": "chemistry.accessible.equipment"
+            },
+            {
+              "kind": "representative-content-fixture",
+              "proofId": "chemistry.registry.equipment"
+            },
+            {
+              "kind": "validator",
+              "proofId": "chemistry.validation.equipment"
+            },
+            {
+              "kind": "interaction-implementation",
+              "proofId": "chemistry.view.equipment"
+            }
+          ],
+          "requiredAccessiblePathIds": [
+            "chemistry.accessible.equipment-controls"
+          ],
+          "requiredEvidenceTypeIds": []
+        }
+      ],
+      "dependencies": [],
+      "exampleIds": [],
+      "limitations": [
+        "Catalog and visual presence are F1 only; causal behavior requires a separately proven interaction claim."
+      ],
+      "ref": {
+        "domainPackId": "chemistry",
+        "id": "equipment.distilled-water-bottle-1l",
+        "kind": "object",
+        "version": "1.0.0"
+      },
+      "summary": "Catalog-backed representation of Distilled water bottle (1 L).",
+      "tags": [
+        "chemistry",
+        "draggable",
+        "equipment",
+        "pourable",
+        "reagent"
+      ],
+      "title": "Distilled water bottle (1 L)"
+    },
+    {
+      "accessiblePathIds": [
+        "chemistry.accessible.equipment-controls"
+      ],
+      "claims": [
+        {
+          "id": "represented",
+          "maximumFidelity": "F1",
+          "outcome": "Display, inspect, and select Distilled water bottle (2 L) through an accessible catalog-backed view.",
+          "proofRefs": [
+            {
+              "kind": "accessible-path",
+              "proofId": "chemistry.accessible.equipment"
+            },
+            {
+              "kind": "representative-content-fixture",
+              "proofId": "chemistry.registry.equipment"
+            },
+            {
+              "kind": "validator",
+              "proofId": "chemistry.validation.equipment"
+            },
+            {
+              "kind": "interaction-implementation",
+              "proofId": "chemistry.view.equipment"
+            }
+          ],
+          "requiredAccessiblePathIds": [
+            "chemistry.accessible.equipment-controls"
+          ],
+          "requiredEvidenceTypeIds": []
+        }
+      ],
+      "dependencies": [],
+      "exampleIds": [],
+      "limitations": [
+        "Catalog and visual presence are F1 only; causal behavior requires a separately proven interaction claim."
+      ],
+      "ref": {
+        "domainPackId": "chemistry",
+        "id": "equipment.distilled-water-bottle-2l",
+        "kind": "object",
+        "version": "1.0.0"
+      },
+      "summary": "Catalog-backed representation of Distilled water bottle (2 L).",
+      "tags": [
+        "chemistry",
+        "draggable",
+        "equipment",
+        "pourable",
+        "reagent"
+      ],
+      "title": "Distilled water bottle (2 L)"
+    },
+    {
+      "accessiblePathIds": [
+        "chemistry.accessible.equipment-controls"
+      ],
+      "claims": [
+        {
+          "id": "represented",
+          "maximumFidelity": "F1",
           "outcome": "Display, inspect, and select Distilled water bottle through an accessible catalog-backed view.",
           "proofRefs": [
             {
@@ -4871,6 +4979,59 @@
         {
           "id": "represented",
           "maximumFidelity": "F1",
+          "outcome": "Display, inspect, and select Heat-safe pad through an accessible catalog-backed view.",
+          "proofRefs": [
+            {
+              "kind": "accessible-path",
+              "proofId": "chemistry.accessible.equipment"
+            },
+            {
+              "kind": "representative-content-fixture",
+              "proofId": "chemistry.registry.equipment"
+            },
+            {
+              "kind": "validator",
+              "proofId": "chemistry.validation.equipment"
+            },
+            {
+              "kind": "interaction-implementation",
+              "proofId": "chemistry.view.equipment"
+            }
+          ],
+          "requiredAccessiblePathIds": [
+            "chemistry.accessible.equipment-controls"
+          ],
+          "requiredEvidenceTypeIds": []
+        }
+      ],
+      "dependencies": [],
+      "exampleIds": [],
+      "limitations": [
+        "Catalog and visual presence are F1 only; causal behavior requires a separately proven interaction claim."
+      ],
+      "ref": {
+        "domainPackId": "chemistry",
+        "id": "equipment.heat-safe-pad",
+        "kind": "object",
+        "version": "1.0.0"
+      },
+      "summary": "Catalog-backed representation of Heat-safe pad.",
+      "tags": [
+        "chemistry",
+        "draggable",
+        "equipment",
+        "heating"
+      ],
+      "title": "Heat-safe pad"
+    },
+    {
+      "accessiblePathIds": [
+        "chemistry.accessible.equipment-controls"
+      ],
+      "claims": [
+        {
+          "id": "represented",
+          "maximumFidelity": "F1",
           "outcome": "Display, inspect, and select Hot plate stirrer through an accessible catalog-backed view.",
           "proofRefs": [
             {
@@ -4916,6 +5077,59 @@
         "heatSource"
       ],
       "title": "Hot plate stirrer"
+    },
+    {
+      "accessiblePathIds": [
+        "chemistry.accessible.equipment-controls"
+      ],
+      "claims": [
+        {
+          "id": "represented",
+          "maximumFidelity": "F1",
+          "outcome": "Display, inspect, and select Sink through an accessible catalog-backed view.",
+          "proofRefs": [
+            {
+              "kind": "accessible-path",
+              "proofId": "chemistry.accessible.equipment"
+            },
+            {
+              "kind": "representative-content-fixture",
+              "proofId": "chemistry.registry.equipment"
+            },
+            {
+              "kind": "validator",
+              "proofId": "chemistry.validation.equipment"
+            },
+            {
+              "kind": "interaction-implementation",
+              "proofId": "chemistry.view.equipment"
+            }
+          ],
+          "requiredAccessiblePathIds": [
+            "chemistry.accessible.equipment-controls"
+          ],
+          "requiredEvidenceTypeIds": []
+        }
+      ],
+      "dependencies": [],
+      "exampleIds": [],
+      "limitations": [
+        "Catalog and visual presence are F1 only; causal behavior requires a separately proven interaction claim."
+      ],
+      "ref": {
+        "domainPackId": "chemistry",
+        "id": "equipment.lab-sink",
+        "kind": "object",
+        "version": "1.0.0"
+      },
+      "summary": "Catalog-backed representation of Sink.",
+      "tags": [
+        "chemistry",
+        "equipment",
+        "fillable",
+        "tool"
+      ],
+      "title": "Sink"
     },
     {
       "accessiblePathIds": [
@@ -5910,6 +6124,60 @@
         {
           "id": "represented",
           "maximumFidelity": "F1",
+          "outcome": "Display, inspect, and select Reagent bottle (1 L) through an accessible catalog-backed view.",
+          "proofRefs": [
+            {
+              "kind": "accessible-path",
+              "proofId": "chemistry.accessible.equipment"
+            },
+            {
+              "kind": "representative-content-fixture",
+              "proofId": "chemistry.registry.equipment"
+            },
+            {
+              "kind": "validator",
+              "proofId": "chemistry.validation.equipment"
+            },
+            {
+              "kind": "interaction-implementation",
+              "proofId": "chemistry.view.equipment"
+            }
+          ],
+          "requiredAccessiblePathIds": [
+            "chemistry.accessible.equipment-controls"
+          ],
+          "requiredEvidenceTypeIds": []
+        }
+      ],
+      "dependencies": [],
+      "exampleIds": [],
+      "limitations": [
+        "Catalog and visual presence are F1 only; causal behavior requires a separately proven interaction claim."
+      ],
+      "ref": {
+        "domainPackId": "chemistry",
+        "id": "equipment.reagent-bottle-1l",
+        "kind": "object",
+        "version": "1.0.0"
+      },
+      "summary": "Catalog-backed representation of Reagent bottle (1 L).",
+      "tags": [
+        "chemistry",
+        "draggable",
+        "equipment",
+        "pourable",
+        "reagent"
+      ],
+      "title": "Reagent bottle (1 L)"
+    },
+    {
+      "accessiblePathIds": [
+        "chemistry.accessible.equipment-controls"
+      ],
+      "claims": [
+        {
+          "id": "represented",
+          "maximumFidelity": "F1",
           "outcome": "Display, inspect, and select Reagent bottle through an accessible catalog-backed view.",
           "proofRefs": [
             {
@@ -6275,6 +6543,62 @@
         "reagent"
       ],
       "title": "Rubbing alcohol bottle"
+    },
+    {
+      "accessiblePathIds": [
+        "chemistry.accessible.equipment-controls"
+      ],
+      "claims": [
+        {
+          "id": "represented",
+          "maximumFidelity": "F1",
+          "outcome": "Display, inspect, and select Sample bottle (1 L) through an accessible catalog-backed view.",
+          "proofRefs": [
+            {
+              "kind": "accessible-path",
+              "proofId": "chemistry.accessible.equipment"
+            },
+            {
+              "kind": "representative-content-fixture",
+              "proofId": "chemistry.registry.equipment"
+            },
+            {
+              "kind": "validator",
+              "proofId": "chemistry.validation.equipment"
+            },
+            {
+              "kind": "interaction-implementation",
+              "proofId": "chemistry.view.equipment"
+            }
+          ],
+          "requiredAccessiblePathIds": [
+            "chemistry.accessible.equipment-controls"
+          ],
+          "requiredEvidenceTypeIds": []
+        }
+      ],
+      "dependencies": [],
+      "exampleIds": [],
+      "limitations": [
+        "Catalog and visual presence are F1 only; causal behavior requires a separately proven interaction claim."
+      ],
+      "ref": {
+        "domainPackId": "chemistry",
+        "id": "equipment.sample-bottle-1l",
+        "kind": "object",
+        "version": "1.0.0"
+      },
+      "summary": "Catalog-backed representation of Sample bottle (1 L).",
+      "tags": [
+        "chemistry",
+        "draggable",
+        "equipment",
+        "fillable",
+        "pourable",
+        "recordable",
+        "sample"
+      ],
+      "title": "Sample bottle (1 L)"
     },
     {
       "accessiblePathIds": [
