@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "molarMassRule": "Each molar mass is worked out from the element counts and the atomic masses in atomicMasses.json, and given to four decimal places, as the runtime's own molar masses are (src/runtime/calculations.ts). chemistry.test.ts works every one out again.",
+  "substances": [
+    {
+      "id": "calcium-chloride",
+      "name": "calcium chloride",
+      "formula": "CaCl2",
+      "elements": { "Ca": 1, "Cl": 2 },
+      "molarMassGPerMol": 110.984,
+      "source": "Worked out from the IUPAC 2007 atomic masses: 40.078 + 2 × 35.453 = 110.984. The runtime's CALCIUM_CHLORIDE_MOLAR_MASS_G_MOL is the same number."
+    },
+    {
+      "id": "sodium-carbonate",
+      "name": "sodium carbonate",
+      "formula": "Na2CO3",
+      "elements": { "Na": 2, "C": 1, "O": 3 },
+      "molarMassGPerMol": 105.9884,
+      "source": "Worked out from the IUPAC 2007 atomic masses: 2 × 22.98976928 + 12.0107 + 3 × 15.9994 = 105.98843856, given as 105.9884. The runtime's SODIUM_CARBONATE_MOLAR_MASS_G_MOL is the same number."
+    },
+    {
+      "id": "calcium-carbonate",
+      "name": "calcium carbonate",
+      "formula": "CaCO3",
+      "elements": { "Ca": 1, "C": 1, "O": 3 },
+      "molarMassGPerMol": 100.0869,
+      "source": "Worked out from the IUPAC 2007 atomic masses: 40.078 + 12.0107 + 3 × 15.9994 = 100.0869. The runtime's CALCIUM_CARBONATE_MOLAR_MASS_G_MOL is the same number."
+    },
+    {
+      "id": "sodium-chloride",
+      "name": "sodium chloride",
+      "formula": "NaCl",
+      "elements": { "Na": 1, "Cl": 1 },
+      "molarMassGPerMol": 58.4428,
+      "source": "Worked out from the IUPAC 2007 atomic masses: 22.98976928 + 35.453 = 58.44276928, given as 58.4428."
+    },
+    {
+      "id": "barium-chloride",
+      "name": "barium chloride",
+      "formula": "BaCl2",
+      "elements": { "Ba": 1, "Cl": 2 },
+      "molarMassGPerMol": 208.233,
+      "source": "Worked out from the IUPAC 2007 atomic masses: 137.327 + 2 × 35.453 = 208.233. Anhydrous; the dihydrate a teacher may weigh out is a different substance."
+    },
+    {
+      "id": "sodium-sulfate",
+      "name": "sodium sulfate",
+      "formula": "Na2SO4",
+      "elements": { "Na": 2, "S": 1, "O": 4 },
+      "molarMassGPerMol": 142.0421,
+      "source": "Worked out from the IUPAC 2007 atomic masses: 2 × 22.98976928 + 32.065 + 4 × 15.9994 = 142.04213856, given as 142.0421."
+    },
+    {
+      "id": "barium-sulfate",
+      "name": "barium sulfate",
+      "formula": "BaSO4",
+      "elements": { "Ba": 1, "S": 1, "O": 4 },
+      "molarMassGPerMol": 233.3896,
+      "source": "Worked out from the IUPAC 2007 atomic masses: 137.327 + 32.065 + 4 × 15.9994 = 233.3896. The sulfate experiment's formula uses 233.39, from the current CIAAW table (233.386); both round to 233.39."
+    },
+    {
+      "id": "sulfate-ion",
+      "name": "sulfate",
+      "formula": "SO4",
+      "charge": -2,
+      "elements": { "S": 1, "O": 4 },
+      "molarMassGPerMol": 96.0626,
+      "source": "Worked out from the IUPAC 2007 atomic masses: 32.065 + 4 × 15.9994 = 96.0626. The two extra electrons (about 0.0011 g/mol) are left out, as textbooks do. No reaction uses it: it turns a sulfate figure in mg/L into an amount. The sulfate experiment's formula uses 96.06, from the current CIAAW table (96.056); both round to 96.06."
+    }
+  ]
+}
