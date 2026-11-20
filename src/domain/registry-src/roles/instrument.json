@@ -1,0 +1,163 @@
+[
+  {
+    "id": "balance-instrument",
+    "label": "Analytical balance",
+    "kind": "instrument",
+    "constraints": {
+      "readsQuantity": "mass",
+      "precisionIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "analytical-balance"
+    ],
+    "rationale": "Investigation 3 lists the balance as +/-0.001 or +/-0.0001 g and leaves the choice to the teacher, so the role fixes the apparatus but never the displayed precision."
+  },
+  {
+    "id": "drying-instrument",
+    "label": "Drying oven",
+    "kind": "instrument",
+    "constraints": {
+      "temperatureIsTeacherConfigured": true,
+      "sourceTemperatureRangeC": "110-120"
+    },
+    "allowedEquipmentIds": [
+      "drying-oven"
+    ],
+    "rationale": "FD-13 states 110-120 C. The range is source-stated; the exact setpoint stays configurable."
+  },
+  {
+    "id": "photometer-instrument",
+    "label": "Spectrophotometer or colorimeter",
+    "kind": "instrument",
+    "constraints": {
+      "wavelengthIsTeacherConfigured": true,
+      "mustBeBlankedBeforeSampleRead": true
+    },
+    "allowedEquipmentIds": [
+      "spectrophotometer"
+    ],
+    "rationale": "Investigations 1, 2, and 11 all leave the wavelength a confirmation point, and all three blank the instrument before the first sample read."
+  },
+  {
+    "id": "gas-collection-instrument",
+    "label": "Gas syringe",
+    "kind": "instrument",
+    "constraints": {
+      "mustBeZeroedBeforeCollection": true,
+      "readsQuantity": "volume"
+    },
+    "allowedEquipmentIds": [
+      "gas-syringe"
+    ],
+    "rationale": "GAS-03 connects a zeroed gas syringe; a non-zero start invalidates the collected series."
+  },
+  {
+    "id": "timing-instrument",
+    "label": "Timing instrument",
+    "kind": "instrument",
+    "constraints": {
+      "readsQuantity": "time",
+      "intervalIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "data-collection-interface",
+      "stopwatch"
+    ],
+    "rationale": "K-02 arms the timer or data collection before mixing; the sampling interval is part of the approved plan."
+  },
+  {
+    "id": "immersed-probe-instrument",
+    "label": "Immersed probe",
+    "kind": "instrument",
+    "constraints": {
+      "contact": "immersed",
+      "mustNotTouchVesselWall": true
+    },
+    "allowedEquipmentIds": [
+      "conductivity-tester",
+      "ph-meter",
+      "probe-thermometer",
+      "thermometer"
+    ],
+    "rationale": "CAL-03 and CAL-05 require the bulb immersed in the liquid and clear of the cup bottom and sides."
+  },
+  {
+    "id": "melting-point-instrument",
+    "label": "Melting-point apparatus",
+    "kind": "instrument",
+    "constraints": {
+      "readsQuantity": "temperature",
+      "temperatureLimitIsTeacherConfigured": true,
+      "methodIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "melting-point-apparatus"
+    ],
+    "rationale": "Investigation 6 confirmation point 3 leaves the melting-point apparatus, method and temperature limits to the teacher, so the role fixes the apparatus and asserts no heating programme. The simulator stages a sample at the instrument and never produces a melting temperature."
+  },
+  {
+    "id": "distance-measuring-instrument",
+    "label": "Distance-measuring instrument",
+    "kind": "instrument",
+    "constraints": {
+      "readsQuantity": "length",
+      "divisionIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "metric-ruler"
+    ],
+    "rationale": "Investigation 5 lists a metric ruler and states every distance to the nearest millimetre (TR-12, TR-14). The apparatus is fixed; the useful division follows the configured strip length (confirmation point 3), so the role names the instrument and never the precision."
+  },
+  {
+    "id": "heating-instrument",
+    "label": "Bench heating instrument",
+    "kind": "instrument",
+    "constraints": {
+      "heatMustBeOffBeforePlacement": true,
+      "targetRangeIsSourceOrTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "hot-plate-stirrer"
+    ],
+    "rationale": "Investigation 12 CA-02 heats a water-filled beaker on the hot plate to approximately 50 degrees C. The role identifies the heater while leaving the accepted range and recovery rule teacher-configured."
+  },
+  {
+    "id": "color-depth-comparison-apparatus",
+    "label": "Paired qualitative color-depth comparison",
+    "kind": "instrument",
+    "constraints": {
+      "readsQuantity": "length",
+      "comparisonIsQualitative": true
+    },
+    "allowedEquipmentIds": [
+      "brass-color-depth-comparison"
+    ],
+    "rationale": "Investigation 2 V-01 through V-03 compares the unknown beside the 0.400 M standard over a white field and records both depths. The apparatus supports that qualitative method and does not produce a concentration reading."
+  },
+  {
+    "id": "thermal-bath-instrument",
+    "label": "Thermal bath thermometer",
+    "kind": "instrument",
+    "constraints": {
+      "readsQuantity": "temperature",
+      "mustBeImmersed": true
+    },
+    "allowedEquipmentIds": [
+      "thermometer"
+    ],
+    "rationale": "BATH-03 requires a thermometer to verify the teacher-approved bath condition rather than assuming a temperature."
+  },
+  {
+    "id": "thermal-heating-instrument",
+    "label": "Thermal decomposition heating instrument",
+    "kind": "instrument",
+    "constraints": {
+      "heatIntensityIsTeacherConfigured": true,
+      "mustBeExtinguishedBeforeCooling": true
+    },
+    "allowedEquipmentIds": [
+      "bunsen-burner"
+    ],
+    "rationale": "The approved thermal decomposition route uses a Bunsen burner for gentle warming and repeated heating. The exact intensity and duration remain configuration values."
+  }
+]

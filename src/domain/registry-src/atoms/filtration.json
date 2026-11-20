@@ -1,0 +1,436 @@
+[
+  {
+    "id": "atom.place.filtration-support",
+    "family": "filtration",
+    "documentationLabel": "Place the filtration support",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone",
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "filtration-support"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The support must be stable and upright before anything is mounted on it."
+    ],
+    "evidence": "stable support on the bench",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "GRAV-00",
+        "basis": "F/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:filtration",
+        "actionId": "assemble-funnel-stand"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.filtration-funnel",
+    "family": "filtration",
+    "documentationLabel": "Place the filtration funnel of the selected configuration",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone",
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "filtration-funnel"
+    ],
+    "optionalRoles": [
+      "filtration-support"
+    ],
+    "proceduralConstraints": [
+      "Gravity versus vacuum configuration is an unresolved confirmation point in Investigation 3; the apparatus choice must stay configurable rather than be decided here.",
+      "The support is optional for exactly that reason. A gravity funnel is seated in a ring or funnel stand, while a Buchner funnel seats on its receiving flask, so requiring a support would decide the confirmation point in favour of gravity. Corrected by Cycle 08."
+    ],
+    "evidence": "funnel present in the configured filtration station",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "GRAV-01",
+        "basis": "F/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:gravimetric-vacuum-filtration",
+        "actionId": "place-practice-buchner"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-place-buchner-funnel"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.filter-medium",
+    "family": "filtration",
+    "documentationLabel": "Seat the filter medium in the funnel",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "filtration-funnel",
+      "filter-medium"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "In a gravimetric procedure the medium must already be weighed before it is seated."
+    ],
+    "evidence": "paper correctly seated in the funnel",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-04",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "GRAV-02",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:filtration",
+        "actionId": "place-filter-paper"
+      },
+      {
+        "owner": "technique:gravimetric-vacuum-filtration",
+        "actionId": "seat-practice-filter-paper"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-seat-filter-paper"
+      }
+    ]
+  },
+  {
+    "id": "atom.rinse.wet-filter-medium",
+    "family": "filtration",
+    "documentationLabel": "Wet the seated filter medium",
+    "verb": "rinse",
+    "allowedInteractionTypes": [
+      "rinseTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "rinse-water-source",
+      "filter-medium"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Wetting seals the paper against the funnel wall; the paper must already be seated."
+    ],
+    "evidence": "paper wetted and still seated",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-05",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "GRAV-03",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:filtration",
+        "actionId": "wet-filter-paper"
+      },
+      {
+        "owner": "technique:gravimetric-vacuum-filtration",
+        "actionId": "wet-practice-filter-paper"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-wet-filter-paper"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.filtration-receiver",
+    "family": "filtration",
+    "documentationLabel": "Align the filtrate receiver under the funnel outlet",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone",
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "filtration-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The receiver must be aligned under the outlet before any mixture is poured."
+    ],
+    "evidence": "complete filtration station",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "GRAV-04",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-place-side-arm-flask"
+      }
+    ]
+  },
+  {
+    "id": "atom.filter.pour-through-medium",
+    "family": "filtration",
+    "documentationLabel": "Filter a mixture through the seated medium",
+    "verb": "filter",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "mixture-source",
+      "filtration-funnel"
+    ],
+    "optionalRoles": [
+      "filtration-receiver",
+      "stirring-device"
+    ],
+    "proceduralConstraints": [
+      "The pour is slow and must not overflow the paper; overflow is an invalid case with a stated recovery, not a silent success.",
+      "Poured in portions (`pourPortionMl`, each no more than the paper cone holds about 1 cm below its rim), the clear liquid decanted first and the solid with the last portion, down a stirring rod held to the beaker's lip; the funnel drains between portions, and pouring into a full funnel is refused (decided by the teacher on 2026-10-05, Pack 2 decision 4)."
+    ],
+    "evidence": "precipitate retained on the medium, filtrate in the receiver",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-06",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:gravimetric-vacuum-filtration",
+        "actionId": "filter-practice-mixture"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-filter-recovered-solid"
+      }
+    ]
+  },
+  {
+    "id": "atom.rinse.wash-precipitate",
+    "family": "filtration",
+    "documentationLabel": "Wash the collected precipitate",
+    "verb": "rinse",
+    "allowedInteractionTypes": [
+      "rinseTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "rinse-water-source",
+      "filter-medium"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Washing the collected solid is a separate step from rinsing the source beaker; the dated plan states both."
+    ],
+    "evidence": "washed precipitate on the medium",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-08",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-rinse-collected-solid"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.filtration-vacuum-source",
+    "family": "filtration",
+    "documentationLabel": "Place the vacuum source of a vacuum filtration station",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone",
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "filtration-vacuum-source"
+    ],
+    "optionalRoles": [
+      "filtration-receiver"
+    ],
+    "proceduralConstraints": [
+      "This atom belongs to the vacuum configuration only. It must never be required in the gravity configuration, because Investigation 3 leaves that choice to the teacher.",
+      "The manual names a vacuum filtration apparatus without enumerating its components, so the assembled station is a configured arrangement rather than a source-stated one."
+    ],
+    "evidence": "vacuum source present and recorded as part of the selected configuration",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "GRAV-01",
+        "basis": "F/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:gravimetric-vacuum-filtration",
+        "actionId": "place-practice-vacuum"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-place-vacuum-source"
+      }
+    ]
+  }
+]

@@ -1,0 +1,880 @@
+[
+  {
+    "id": "atom.place.weighed-vessel",
+    "family": "foundational",
+    "documentationLabel": "Position the clean, dry weighing vessel before taking a mass.",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone",
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "weighed-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Position the clean, dry weighing vessel before taking a mass."
+    ],
+    "evidence": "Position the clean, dry weighing vessel before taking a mass.",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-02",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:weighing",
+        "actionId": "place-watch-glass"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.variable-volume-device",
+    "family": "foundational",
+    "documentationLabel": "Position the graduated measuring device before filling it.",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "variable-volume-measuring-device"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Position the graduated measuring device before filling it."
+    ],
+    "evidence": "Position the graduated measuring device before filling it.",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:measuring-volume",
+        "actionId": "place-cylinder"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.unmeasured-solvent",
+    "family": "foundational",
+    "documentationLabel": "Add solvent without implying a calibrated delivered volume.",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Add solvent without implying a calibrated delivered volume."
+    ],
+    "evidence": "Add solvent without implying a calibrated delivered volume.",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:making-solution",
+        "actionId": "fill-water-half"
+      },
+      {
+        "owner": "technique:making-solution",
+        "actionId": "fill-water-below-mark"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.precipitation-vessel",
+    "family": "foundational",
+    "documentationLabel": "Position the precipitation vessel before adding measured sample or reagent.",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "precipitation-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Position the precipitation vessel before adding measured sample or reagent."
+    ],
+    "evidence": "Position the precipitation vessel before adding measured sample or reagent.",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:transfer",
+        "actionId": "place-beaker"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.measured-liquid-to-precipitation-vessel",
+    "family": "foundational",
+    "documentationLabel": "Transfer an already measured aliquot into the precipitation vessel.",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "measured-solvent-source",
+      "precipitation-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Transfer an already measured aliquot into the precipitation vessel."
+    ],
+    "evidence": "Transfer an already measured aliquot into the precipitation vessel.",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:transfer",
+        "actionId": "transfer-sample"
+      }
+    ]
+  },
+  {
+    "id": "atom.dilute.unmeasured-solvent-to-mark",
+    "family": "foundational",
+    "documentationLabel": "Add unmeasured solvent until the configured final-volume mark is reached.",
+    "verb": "dilute",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Add unmeasured solvent until the configured final-volume mark is reached."
+    ],
+    "evidence": "Add unmeasured solvent until the configured final-volume mark is reached.",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.remove-warm-drying-assembly",
+    "family": "foundational",
+    "documentationLabel": "Use the configured heat-safe tool to remove the warm assembly after the first drying stage without weighing it.",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "drying-instrument",
+      "dried-assembly",
+      "cooling-tool"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use the configured heat-safe tool to remove the warm assembly after the first drying stage without weighing it."
+    ],
+    "evidence": "Use the configured heat-safe tool to remove the warm assembly after the first drying stage without weighing it.",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-15",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:drying",
+        "actionId": "remove-warm-precipitate"
+      }
+    ]
+  },
+  {
+    "id": "atom.break.precipitate",
+    "family": "foundational",
+    "documentationLabel": "Break the partially dried precipitate into small pieces before the second drying stage.",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "dried-assembly",
+      "solid-transfer-tool"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Break the partially dried precipitate into small pieces before the second drying stage."
+    ],
+    "evidence": "Break the partially dried precipitate into small pieces before the second drying stage.",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-16",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:drying",
+        "actionId": "break-precipitate"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.record-teacher-configured-numeric-value",
+    "family": "foundational",
+    "documentationLabel": "Record a teacher-configured numeric value as configuration evidence",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The action records a named numeric configuration supplied by the teacher or source-supported classroom setup; it is not a learner-acquired instrument or sample reading.",
+      "The bound action must retain its own configuration quantity, unit, numeric bounds, provenance, and any unresolved confirmation point. This atom never supplies a default value, precision, or analytical result.",
+      "A source-stated endpoint or volume may be preserved as approved configuration evidence, but this atom does not turn that endpoint into a newly observed measurement or authenticate a teacher decision.",
+      "Active instrument configuration and physical stock initialization remain separate contracts because they also change instrument, equipment, or material state."
+    ],
+    "evidence": "teacher-configured numeric measurement and its notebook evidence",
+    "sourceExamples": [
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-01",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "I-04",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "I-07",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "B-11",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "D-03",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:blue1-standard-dilutions",
+        "actionId": "i1-record-stock-concentration"
+      },
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-record-approved-unknown-replicate-count"
+      },
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-record-minimum-usable-percent-t"
+      },
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-record-molar-mass-reference"
+      },
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-record-final-solution-volume"
+      },
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "record-unknown-final-volume-action"
+      },
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "record-standard-final-volume-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.configure-liquid-stock-inventory",
+    "family": "foundational",
+    "documentationLabel": "Configure the finite liquid stock available in a named container",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "sample-source"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The configured volume is externally supplied operational setup evidence in millilitres, not a learner-acquired instrument measurement.",
+      "The source instance and source definition remain explicitly named; the source must be a compatible liquid container with a positive mL capacity.",
+      "This atom does not authenticate teacher authorization, infer a measured reading, or define reset or stock-conservation policy.",
+      "The supplied protocols do not directly state pre-run stock initialization; this atom's configuration semantics are an explicit simulator contract inferred from the owner actions, not a source-example claim."
+    ],
+    "evidence": "teacher-configured starting volume for the named liquid stock container",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "scan-configure-salt-a-inventory-action"
+      },
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "scan-configure-salt-b-inventory-action"
+      },
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-configure-unknown-operational-inventory"
+      },
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-configure-unknown-dilution-water"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.configure-solid-stock-inventory",
+    "family": "foundational",
+    "documentationLabel": "Configure the finite solid stock available in a named container",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "solid-reagent-source"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The configured mass is teacher-supplied classroom setup in grams. It is never a learner balance reading, and it is never compared against the container's volume capacity.",
+      "The stated sample range stays a range: the exact configured mass is a teacher decision, not a value an implementation may choose.",
+      "Setup precedes physical use of the container in the attempt; a stock the attempt has already consumed is not refilled."
+    ],
+    "evidence": "teacher-configured starting mass for the named solid stock container",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "BRASS-01",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "configure-brass-sample-inventory-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.confirm-external-material-transition",
+    "family": "foundational",
+    "documentationLabel": "Confirm the completed qualitative result of an externally performed operation",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The operation itself is performed outside learner control; this action asserts only that it is complete.",
+      "The confirmation follows the actual operation it describes and is gated on that operation's own evidence.",
+      "Only qualitative fields change. Volume, mass, solutes and concentration are carried through untouched, so no confirmation may create a chemical result."
+    ],
+    "evidence": "the named material recorded in its completed external state, with its established quantities preserved",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "B-07",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "confirm-diluted-digest-material-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.working-portion",
+    "family": "foundational",
+    "documentationLabel": "Pour a working portion from a stock into a clean vessel",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "working-portion-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The portion is unmeasured; it only has to cover what the following steps draw from it.",
+      "No pipette or other tool enters the stock bottle; tools draw from the working portion.",
+      "Decided by the teacher on 2026-09-26 for transmittance-dilution (a simulator-generated technique with no dated plan), so no source example is cited."
+    ],
+    "evidence": "a working portion of the named liquid in the clean vessel",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:transmittance-dilution",
+        "actionId": "transmittance-dilution-pour-blank-into-beaker"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.draw-into-transfer-pipette",
+    "family": "foundational",
+    "documentationLabel": "Draw a liquid up into a transfer pipette",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "pipette-liquid-source",
+      "transfer-pipette"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The pipette draws from an open vessel (a working portion or a prepared sample), never from a stock bottle.",
+      "A fresh pipette is used for each liquid, so the blank and the sample never share one.",
+      "Decided by the teacher on 2026-09-26 for transmittance-dilution (a simulator-generated technique with no dated plan), so no source example is cited."
+    ],
+    "evidence": "the named liquid held in the transfer pipette",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:transmittance-dilution",
+        "actionId": "transmittance-dilution-draw-blank-into-pipette"
+      },
+      {
+        "owner": "technique:transmittance-dilution",
+        "actionId": "transmittance-dilution-draw-sample-into-pipette"
+      },
+      {
+        "owner": "technique:making-solution",
+        "actionId": "draw-water-into-pipette"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.stopper-vessel",
+    "family": "foundational",
+    "documentationLabel": "Stopper a vessel",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "vessel-stopper",
+      "final-volume-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The stopper is seated before the vessel is inverted to mix.",
+      "Decided by the teacher on 2026-10-02 (Pack 1 atomization); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "stopper seated in the vessel's neck",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:dilution",
+        "actionId": "stopper-flask"
+      },
+      {
+        "owner": "technique:making-solution",
+        "actionId": "stopper-flask"
+      },
+      {
+        "owner": "technique:transmittance-dilution",
+        "actionId": "transmittance-dilution-stopper-test-tube"
+      }
+    ]
+  },
+  {
+    "id": "atom.mix.invert-stoppered-vessel",
+    "family": "foundational",
+    "documentationLabel": "Invert a stoppered vessel to mix",
+    "verb": "mix",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "final-volume-vessel",
+      "vessel-stopper"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The stopper is held in place while the vessel is turned over and back about ten times, so the solution is uniform.",
+      "Mixing is refused while the stopper is not seated.",
+      "Decided by the teacher on 2026-10-02 (Pack 1 atomization); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "the solution mixed by repeated inversion",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:dilution",
+        "actionId": "invert-to-mix"
+      },
+      {
+        "owner": "technique:making-solution",
+        "actionId": "invert-to-mix"
+      },
+      {
+        "owner": "technique:transmittance-dilution",
+        "actionId": "transmittance-dilution-invert-test-tube"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.remove-stopper",
+    "family": "foundational",
+    "documentationLabel": "Remove the stopper from a vessel",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "final-volume-vessel",
+      "vessel-stopper"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The stopper is taken out and set on the workbench after the contents are mixed, before anything is drawn from or poured out of the vessel.",
+      "Decided by the teacher on 2026-10-05 (Pack 1: transmittance-dilution's test tube is stoppered, inverted and opened before its sample is drawn); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "stopper detached from the vessel and placed on the workbench",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:transmittance-dilution",
+        "actionId": "transmittance-dilution-remove-test-tube-stopper"
+      }
+    ]
+  },
+  {
+    "id": "atom.dissolve.swirl-to-dissolve",
+    "family": "foundational",
+    "documentationLabel": "Swirl a vessel until the solid in it dissolves",
+    "verb": "dissolve",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "final-volume-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The solid is dissolved by swirling the flask about half full of solvent, before it is filled to the mark; a stirring rod is not put into a volumetric flask.",
+      "The solid dissolved is the one already in the vessel: its identity and mass are carried into the solution, never set by this step.",
+      "Decided by the teacher on 2026-10-04 (Make a Solution atomization); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "no undissolved solid left in the vessel",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:making-solution",
+        "actionId": "swirl-to-dissolve"
+      }
+    ]
+  }
+]

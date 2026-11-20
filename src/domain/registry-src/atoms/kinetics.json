@@ -1,0 +1,376 @@
+[
+  {
+    "id": "atom.place.gas-collection-apparatus",
+    "family": "kinetics",
+    "documentationLabel": "Assemble the gas-collection apparatus",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "reaction-vessel",
+      "gas-delivery-connector",
+      "gas-collection-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The vessel is sealed only after the reactants are in it: T-11 adds the solid, T-12 seals through the approved expanding or vented path.",
+      "The delivery train is already connected, zeroed and leak-checked when the seal is made; atom.place.gas-delivery-train and atom.observe.zero-gas-collection-instrument cover those steps.",
+      "The approved apparatus is a confirmation point; an alternate device is assembled one component at a time."
+    ],
+    "evidence": "sealed collection path on a charged reaction vessel, syringe already zeroed and leak-checked",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-long-will-that-marble-statue-last_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "GAS-03",
+        "basis": "F"
+      },
+      {
+        "sourceFile": "how-long-will-that-marble-statue-last_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-02",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:marble-gas-syringe-kinetics",
+        "actionId": "gas-technique-seat-stopper"
+      }
+    ]
+  },
+  {
+    "id": "atom.record.timed-gas-volume",
+    "family": "kinetics",
+    "documentationLabel": "Record timed gas volume",
+    "verb": "record",
+    "allowedInteractionTypes": [
+      "recordTimeSeries"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "gas-collection-instrument",
+      "timing-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The timer starts at the defined reaction start; the sampling interval and stop rule come from the approved plan.",
+      "Each point is a student read paired with a time, not a generated curve."
+    ],
+    "evidence": "time-volume series with its condition identity",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-long-will-that-marble-statue-last_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-15",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "how-long-will-that-marble-statue-last_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-13",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:marble-gas-syringe-kinetics",
+        "actionId": "gas-technique-record-series"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.gas-delivery-train",
+    "family": "kinetics",
+    "documentationLabel": "Assemble the gas delivery train",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "gas-delivery-connector",
+      "gas-collection-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The train is assembled and verified away from the reaction vessel, because S-06 requires the tubing, stopper and collection device to be inspected before reaction and T-12 seals the vessel only after the reactants are in it.",
+      "Assembling the train is not the same operation as sealing the vessel with it; atom.place.gas-collection-apparatus covers the seal."
+    ],
+    "evidence": "delivery connector carrying a connected collection instrument",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-long-will-that-marble-statue-last_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "GAS-02",
+        "basis": "F"
+      },
+      {
+        "sourceFile": "how-long-will-that-marble-statue-last_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "GAS-03",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:marble-gas-syringe-kinetics",
+        "actionId": "gas-technique-connect-syringe"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.zero-gas-collection-instrument",
+    "family": "kinetics",
+    "documentationLabel": "Zero the gas collection instrument",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "gas-collection-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The baseline is read from the instrument before any reactant contact; T-10 zeroes the device and T-11 initiates the reaction after it.",
+      "The zero is a student read, not a simulator assertion: the reading is recorded and nothing generates a starting volume."
+    ],
+    "evidence": "recorded baseline reading at the instrument's own precision",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-long-will-that-marble-statue-last_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-10",
+        "basis": "R"
+      },
+      {
+        "sourceFile": "how-long-will-that-marble-statue-last_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "GAS-03",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:marble-gas-syringe-kinetics",
+        "actionId": "gas-technique-zero-syringe"
+      }
+    ]
+  },
+  {
+    "id": "atom.weigh.solid-reactant-portion",
+    "family": "kinetics",
+    "documentationLabel": "Weigh a solid reactant portion within an approved range",
+    "verb": "weigh",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "balance-instrument",
+      "reactant-solid-source"
+    ],
+    "optionalRoles": [
+      "weighed-vessel"
+    ],
+    "proceduralConstraints": [
+      "T-07 weighs within an approved range rather than to a single target; the 1.30 g midpoint is a configured value and confirmation point 5 keeps it open.",
+      "Reading the balance is the evidence path: this atom permits readInstrument only, never placeInInstrument."
+    ],
+    "evidence": "recorded reactant mass at the configured balance precision",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-long-will-that-marble-statue-last_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-07",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:marble-gas-syringe-kinetics",
+        "actionId": "gas-technique-weigh-marble"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.initiate-solid-reactant-contact",
+    "family": "kinetics",
+    "documentationLabel": "Add the weighed solid reactant to the liquid reactant",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "reactant-solid-source",
+      "reaction-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "This is the reaction start. T-11 adds the CaCO3 to the acid, T-12 seals the vessel through the approved expanding path afterwards, and T-13 starts the timer at the contact event.",
+      "The vessel must be open when the solid is added, so the delivery train may not already be seated in it.",
+      "A retried trial consumes fresh configured reactants rather than reusing the mass already transferred."
+    ],
+    "evidence": "weighed solid present in the liquid reactant, vessel still open",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-long-will-that-marble-statue-last_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-11",
+        "basis": "M/R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:marble-gas-syringe-kinetics",
+        "actionId": "gas-technique-transfer-marble"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.initiate-timed-reaction",
+    "family": "kinetics",
+    "documentationLabel": "Combine the reactants and start the clock",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "measured-solvent-source",
+      "reaction-vessel"
+    ],
+    "optionalRoles": [
+      "timing-instrument"
+    ],
+    "proceduralConstraints": [
+      "K-03 is time zero. The timer must already be armed (K-02) before this step runs, so arming cannot be back-filled once a reading exists.",
+      "Everything between this step and the first accepted reading is dead time, which Investigation 11 finding 9 requires the simulator to record rather than discard."
+    ],
+    "evidence": "reacting mixture at its stated total volume, with time zero fixed",
+    "sourceExamples": [
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-03",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:crystal-violet-kinetics",
+        "actionId": "initiate-cv-naoh-reaction"
+      }
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "filtration-support",
+    "label": "Filtration support",
+    "kind": "support",
+    "constraints": {
+      "mustBeStableBeforeLoading": true
+    },
+    "allowedEquipmentIds": [
+      "funnel-stand",
+      "ring-stand"
+    ],
+    "rationale": "GRAV-00 in Investigation 3 places the support before any funnel or paper."
+  },
+  {
+    "id": "burette-support",
+    "label": "Burette support",
+    "kind": "support",
+    "constraints": {},
+    "allowedEquipmentIds": [
+      "ring-stand",
+      "ring-stand-clamp"
+    ],
+    "rationale": "IQ-04 sketches the burette clamped over the flask; the stand and clamp are the same support role."
+  },
+  {
+    "id": "equilibrium-reagent-tray",
+    "label": "Equilibrium reagent tray",
+    "kind": "support",
+    "constraints": {
+      "systemSpecificContents": true
+    },
+    "allowedEquipmentIds": [
+      "reagent-tray"
+    ],
+    "rationale": "C-02 and C-13 select and return one system-specific reagent tray at a time so reagents are not mixed across equilibrium systems."
+  },
+  {
+    "id": "thermal-support",
+    "label": "Thermal decomposition support",
+    "kind": "support",
+    "constraints": {
+      "mustBeStableBeforeHeating": true,
+      "supportsCrucibleAssembly": true
+    },
+    "allowedEquipmentIds": [
+      "ring-stand",
+      "clay-triangle"
+    ],
+    "rationale": "The thermal route needs the ring stand and clay triangle as a stable support assembly before the crucible is heated. This role does not substitute for the burner or the weighed vessel."
+  },
+  {
+    "id": "cooling-surface",
+    "label": "Heat-safe cooling surface",
+    "kind": "support",
+    "constraints": {},
+    "allowedEquipmentIds": [
+      "heat-safe-pad"
+    ],
+    "rationale": "Hot glassware or a crucible is set down to cool on a heat-safe surface (Investigation 3 S-05/S-06; Investigation 7's cooling surface, its confirmation point 6). The pad is real practice (decided by the teacher on 2026-10-05, Pack 2)."
+  },
+  {
+    "id": "waste-drain",
+    "label": "Sink drain",
+    "kind": "support",
+    "constraints": {},
+    "allowedEquipmentIds": [
+      "lab-sink"
+    ],
+    "rationale": "Investigation 3 FD-12 pours the filtrate down the drain, through the configured disposal (S-07). The 3D practice of Dry and Weigh uses a sink at the bench edge (decided by the teacher on 2026-10-05, Pack 2 decision 8)."
+  }
+]

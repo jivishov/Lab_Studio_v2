@@ -1,0 +1,1034 @@
+[
+  {
+    "id": "atom.measure.variable-volume",
+    "family": "measurement",
+    "documentationLabel": "Measure a liquid volume with a graduated device",
+    "verb": "measureVolume",
+    "allowedInteractionTypes": [
+      "pourInto",
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "variable-volume-measuring-device",
+      "liquid-source"
+    ],
+    "optionalRoles": [
+      "receiving-vessel"
+    ],
+    "proceduralConstraints": [
+      "The student reads the graduation; the simulator must not report the volume without a read.",
+      "Preserve the source's stated precision language (\"about 20 mL\" versus \"exactly 100.0 mL\")."
+    ],
+    "evidence": "measured volume at the device's precision",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-07",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-03",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-02",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:measuring-volume",
+        "actionId": "measure-20ml"
+      },
+      {
+        "owner": "technique:crystal-violet-micromolar-dilution-series",
+        "actionId": "cv11-measure-stock-05"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-measure-approved-organic-volume"
+      },
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "measure-acid"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-measure"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "measure-practice-aliquot"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-measure-acid"
+      }
+    ]
+  },
+  {
+    "id": "atom.measure.fixed-volume-aliquot",
+    "family": "measurement",
+    "documentationLabel": "Fill a fixed-volume vessel to its calibration mark",
+    "verb": "measureVolume",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "fixed-volume-delivery-device",
+      "liquid-source"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The endpoint is the calibration mark, not a scale reading.",
+      "Do not substitute a graduated device: the measurement claim the source makes depends on the fixed calibration."
+    ],
+    "evidence": "vessel filled to the mark at the stated final volume",
+    "sourceExamples": [
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "C-03",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.measured-liquid",
+    "family": "measurement",
+    "documentationLabel": "Transfer a measured liquid into a receiving vessel",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "measured-solvent-source",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Measuring and transferring are separate atoms wherever the source states them as separate steps."
+    ],
+    "evidence": "receiving vessel holding the transferred volume",
+    "sourceExamples": [
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-04",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PA-02",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "BTB-02",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:marble-gas-syringe-kinetics",
+        "actionId": "gas-technique-transfer-acid"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-transfer-approved-solvent"
+      },
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "transfer-acid-flask"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-transfer"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "transfer-practice-aliquot"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-transfer-acid-flask"
+      }
+    ]
+  },
+  {
+    "id": "atom.rinse.quantitative-transfer",
+    "family": "measurement",
+    "documentationLabel": "Rinse a vessel to complete a quantitative transfer",
+    "verb": "rinse",
+    "allowedInteractionTypes": [
+      "rinseTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "rinse-water-source",
+      "rinsed-vessel"
+    ],
+    "optionalRoles": [
+      "receiving-vessel"
+    ],
+    "proceduralConstraints": [
+      "The rinse volume is deliberately unstated in the source; do not attach a measured quantity to it.",
+      "A rinse-water source must never be a calibrated delivery device.",
+      "When the rinse names the vessel its washings run into, the rinse water and any residue go into that vessel, as when a weighing boat and then its funnel are rinsed into a volumetric flask (Make a Solution, decided by the teacher on 2026-10-04).",
+      "A rinse may be made in several small squirts (`rinsePortions`), each one request; the last records the rinse. The squirts are about 3 mL each by the runtime's default, not a stated measured quantity (decided by the teacher on 2026-10-05)."
+    ],
+    "evidence": "residue transferred, source vessel visibly rinsed",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-07",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:gravimetric-vacuum-filtration",
+        "actionId": "rinse-practice-beaker"
+      },
+      {
+        "owner": "technique:filtration",
+        "actionId": "rinse-precipitate"
+      },
+      {
+        "owner": "technique:making-solution",
+        "actionId": "rinse-boat-into-funnel"
+      },
+      {
+        "owner": "technique:making-solution",
+        "actionId": "rinse-funnel-into-flask"
+      }
+    ]
+  },
+  {
+    "id": "atom.dilute.to-final-volume",
+    "family": "measurement",
+    "documentationLabel": "Dilute to a stated final volume",
+    "verb": "dilute",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "measured-solvent-source",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The final volume is stated by the source and is the denominator of M1V1 = M2V2, so it belongs to the action rather than to a calculation that reads it back.",
+      "Investigation 11 prints '10. mL' and that precision is preserved; the atom does not round it."
+    ],
+    "evidence": "solution at its stated final volume",
+    "sourceExamples": [
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "C-03",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-06",
+        "basis": "M/R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:crystal-violet-micromolar-dilution-series",
+        "actionId": "cv11-add-water-05"
+      }
+    ]
+  },
+  {
+    "id": "atom.dilute.record-resulting-final-volume",
+    "family": "measurement",
+    "documentationLabel": "Dilute and record the resulting final volume",
+    "verb": "dilute",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "measured-solvent-source",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The action consumes an approved final-volume input, then records the resulting target volume as final evidence after the physical addition.",
+      "The resulting final-volume measurement is runtime evidence; it is not a graduated test-tube reading."
+    ],
+    "evidence": "solution at its resulting final volume",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:transmittance-dilution",
+        "actionId": "transmittance-dilution-add-water-below-mark"
+      }
+    ]
+  },
+  {
+    "id": "atom.rinse.measured-quantitative-transfer",
+    "family": "measurement",
+    "documentationLabel": "Rinse a source vessel with a stated volume for quantitative transfer",
+    "verb": "rinse",
+    "allowedInteractionTypes": [
+      "rinseTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "rinse-water-source",
+      "rinsed-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use this identity only when the source states the rinse volume; an unstated rinse belongs to atom.rinse.quantitative-transfer instead.",
+      "Each rinse remains a separate physical event so the stated three-to-four repetition can be evidenced rather than summarized."
+    ],
+    "evidence": "source vessel rinsed with the stated volume and washings retained for transfer",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "B-09",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "rinse-beaker-1-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.quantitative-washings",
+    "family": "measurement",
+    "documentationLabel": "Transfer retained washings into the quantitative receiving vessel",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "mixture-source",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The complete retained rinse portion moves to the same quantitative receiver as the bulk sample.",
+      "The transfer does not create a new measurement or change the source-stated rinse volume."
+    ],
+    "evidence": "retained rinse washings in the quantitative receiving vessel",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "B-10",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "transfer-rinse-1-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.select-clean-dry-receiving-vessel",
+    "family": "measurement",
+    "documentationLabel": "Select and place a clean, dry receiving vessel",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The source-stated vessel size and clean, dry condition are prerequisites to measuring the sample into it.",
+      "This atom establishes the vessel; it does not claim that the later measured transfer has occurred."
+    ],
+    "evidence": "source-stated clean, dry receiving vessel placed in the work area",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "CA-01",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P2-H01"
+      }
+    ]
+  },
+  {
+    "id": "atom.rinse.clean-titration-receiver",
+    "family": "measurement",
+    "documentationLabel": "Rinse an empty titration receiver with the approved rinse quantity",
+    "verb": "rinse",
+    "allowedInteractionTypes": [
+      "rinseTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "rinse-water-source",
+      "rinsed-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The rinse volume is deliberately unstated in the source; do not attach a measured quantity to it.",
+      "A rinse-water source must never be a calibrated delivery device."
+    ],
+    "evidence": "residue transferred, source vessel visibly rinsed",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-05",
+        "basis": "M/C"
+      },
+      {
+        "sourceFile": "acid-base-titration-curves_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-07",
+        "basis": "M/C"
+      },
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-08",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "dispose-reference-mixture-rinse"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-dispose-rinse"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "discard-practice-mixture-rinse"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-dispose-rinse"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.measured-liquid-aliquot",
+    "family": "measurement",
+    "documentationLabel": "Transfer a measured liquid aliquot while preserving its identity",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "measured-liquid-source",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The source volume has already been read by a calibrated device; this operation transfers that aliquot and does not relabel it as solvent.",
+      "Measuring and transferring remain distinct authored operations."
+    ],
+    "evidence": "measured liquid aliquot in the named receiving vessel",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.filling-funnel",
+    "family": "measurement",
+    "documentationLabel": "Seat a filling funnel in a narrow-necked vessel",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "narrow-necked-vessel",
+      "filling-funnel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The funnel is a temporary filling aid: it is seated before a liquid is poured, or a weighed solid tipped, into the narrow mouth, and removed before the volume is read or the flask is brought to its mark.",
+      "Decided by the teacher on 2026-09-26 for transmittance-dilution's 25 mL cylinder and generalized on 2026-10-04 to the volumetric flask for Make a Solution; no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "filling funnel seated in the vessel's mouth",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:transmittance-dilution",
+        "actionId": "transmittance-dilution-seat-cylinder-funnel"
+      },
+      {
+        "owner": "technique:making-solution",
+        "actionId": "seat-funnel"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.remove-filling-funnel",
+    "family": "measurement",
+    "documentationLabel": "Remove the filling funnel from a narrow-necked vessel",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "narrow-necked-vessel",
+      "filling-funnel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The funnel is lifted out and set on the workbench, so it neither drains into nor hides the meniscus when the volume is read or the flask is filled to its mark.",
+      "Decided by the teacher on 2026-09-26 for transmittance-dilution's 25 mL cylinder and generalized on 2026-10-04 to the volumetric flask for Make a Solution; no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "filling funnel detached from the vessel and placed on the workbench",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:transmittance-dilution",
+        "actionId": "transmittance-dilution-remove-cylinder-funnel"
+      },
+      {
+        "owner": "technique:making-solution",
+        "actionId": "remove-funnel"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.pipette-filler",
+    "family": "measurement",
+    "documentationLabel": "Fit the pipette filler to a measuring pipette",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "variable-volume-measuring-device",
+      "pipette-filler"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The filler is fitted before any liquid is drawn; a pipette is never filled by mouth.",
+      "Decided by the teacher on 2026-10-02 (Pack 1 atomization); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "pipette pump fitted on the measuring pipette",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:dilution",
+        "actionId": "fit-pipette-pump"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.fill-pipette-to-zero-mark",
+    "family": "measurement",
+    "documentationLabel": "Fill a graduated pipette to its zero mark",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "pipette-liquid-source",
+      "variable-volume-measuring-device"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The pipette draws from an open working portion through its fitted filler, never from the stock bottle.",
+      "Filling to the zero mark is what lets the delivered volume be read from the graduations.",
+      "Decided by the teacher on 2026-10-02 (Pack 1 atomization); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "the measuring pipette filled to its zero mark",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:dilution",
+        "actionId": "fill-pipette-to-zero"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.deliver-pipette-to-line",
+    "family": "measurement",
+    "documentationLabel": "Deliver from a graduated pipette down to a line",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "dispenseDrops"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "variable-volume-measuring-device",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The liquid runs freely and then drop by drop as the meniscus nears the line; delivery stops when the bottom of the meniscus touches it.",
+      "The delivered volume is the graduation reached; going past the line cannot be undone.",
+      "Decided by the teacher on 2026-10-02 (Pack 1 atomization); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "the aliquot delivered down to the pipette's line",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:dilution",
+        "actionId": "deliver-aliquot-to-line"
+      }
+    ]
+  },
+  {
+    "id": "atom.dilute.dropwise-to-mark",
+    "family": "measurement",
+    "documentationLabel": "Bring a volumetric flask to its mark drop by drop",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "dispenseDrops"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "transfer-pipette",
+      "final-volume-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The last of the solvent is added from a dropping pipette, one drop at a time, until the bottom of the meniscus touches the mark at eye level.",
+      "Going past the mark cannot be undone: the solution is remade.",
+      "Decided by the teacher on 2026-10-02 (Pack 1 atomization); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "the volumetric flask filled exactly to its mark",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:dilution",
+        "actionId": "bring-to-mark-dropwise"
+      },
+      {
+        "owner": "technique:making-solution",
+        "actionId": "bring-to-mark-dropwise"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.fill-below-graduation",
+    "family": "measurement",
+    "documentationLabel": "Pour a liquid into a graduated cylinder to just below the graduation wanted",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "variable-volume-measuring-device"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The liquid is poured from its bottle until the level is just below the graduation the measurement needs; the last of it goes in drop by drop.",
+      "No volume is read or recorded at this step: the level is only approached.",
+      "Decided by the teacher on 2026-10-10 (D8, the 3D twin of Measure Liquid Volume); real practice no dated plan states, so no source example is cited."
+    ],
+    "evidence": "liquid just below the graduation",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.dropwise-to-graduation",
+    "family": "measurement",
+    "documentationLabel": "Bring a graduated cylinder to a graduation drop by drop",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "dispenseDrops"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "transfer-pipette",
+      "variable-volume-measuring-device"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The last of the liquid is added from a dropping pipette, one drop at a time, until the bottom of the meniscus sits on the graduation at eye level.",
+      "The level is judged within the graduation's reading tolerance (`markToleranceMl`), not to one drop: a drop barely moves the meniscus.",
+      "Past the graduation, the excess is drawn back up into the same pipette (`markDrawBack`): with the tip above the liquid, the bulb is squeezed gently, only enough to push out the air drawn into the tip after the last drop; the tip is lowered just under the surface and the bulb eased; the level is then brought back a drop at a time. Unlike a volumetric flask's mark, nothing is remade.",
+      "The cylinder is the smallest that holds the volume, so the pipette's tip reaches the liquid while its bulb is still squeezed at or above the rim.",
+      "The step is judged by the level, not by a reading: the volume is read at eye level and recorded afterwards.",
+      "Decided by the teacher on 2026-10-10 (D8, the 3D twin of Measure Liquid Volume, then the draw-back and the 25 mL cylinder the same day); real practice no dated plan states, so no source example is cited."
+    ],
+    "evidence": "the bottom of the meniscus on the graduation",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.weighed-solid-through-funnel",
+    "family": "measurement",
+    "documentationLabel": "Tip a pre-weighed solid through a filling funnel into a narrow-necked vessel",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "weighed-sample-source",
+      "narrow-necked-vessel",
+      "filling-funnel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The funnel is seated first: a solid is never tipped straight at a narrow neck.",
+      "The whole weighed portion is tipped in, and what clings to the boat and the funnel is rinsed in after it (atom.rinse.quantitative-transfer), so all of the weighed mass reaches the vessel.",
+      "Decided by the teacher on 2026-10-04 (Make a Solution atomization); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "the weighed solid in the vessel and its weighing boat emptied",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:making-solution",
+        "actionId": "tip-solid-into-funnel"
+      }
+    ]
+  }
+]

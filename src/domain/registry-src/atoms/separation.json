@@ -1,0 +1,1104 @@
+[
+  {
+    "id": "atom.transfer.weighed-sample-to-vessel",
+    "family": "separation",
+    "documentationLabel": "Transfer the pre-weighed sample portion into the working vessel",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "weighed-sample-source",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [
+      "solid-transfer-tool"
+    ],
+    "proceduralConstraints": [
+      "The starting mass is read and recorded before the portion moves, so every later percentage has a denominator that was measured rather than assumed.",
+      "The vessel and the amount are the student's approved choice; neither is fixed here."
+    ],
+    "evidence": "the weighed portion in a labelled working vessel with its starting mass on record",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-02",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-transfer-weighed-sample"
+      },
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "place-brass-in-beaker-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.residual-solid-completion",
+    "family": "separation",
+    "documentationLabel": "Empty any remaining solid from the named support after its delivery",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "weighed-sample-source",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "This is a completeness step that follows an already completed delivery from the same support. It is not the delivery itself and must never be used to make the first one.",
+      "The behaviour is conditional and both outcomes are truthful: a support still carrying visible solid has that solid moved into the named receiver, and a support already emptied by its delivery completes with no transfer at all.",
+      "No amount is measured, entered, derived or asserted here. The support's own remaining inventory is the whole quantity, and this step produces no mass evidence of its own.",
+      "The source row this decomposes states one combined delivery. Splitting a residual sub-step out of it is a real-life-implicit and configuration-level authoring decomposition (R/C), not a separately manual-stated operation. The recorded basis stays the parent row's verbatim basis, because a basis letter describes the source row and not the derivation."
+    ],
+    "evidence": "the named support left free of remaining solid after its delivery, with no mass added to the record",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-08",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P1-23"
+      },
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P1-23-T2"
+      },
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P1-23-R1"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.charge-extraction-funnel",
+    "family": "separation",
+    "documentationLabel": "Load an approved phase into the extraction funnel",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "extraction-phase-source",
+      "extraction-funnel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Only phases and volumes the approved plan names may be loaded; the sequence itself is the student's design.",
+      "The funnel is closed before it is inverted, and venting relieves pressure at the configured interval."
+    ],
+    "evidence": "a closed funnel holding the approved phases with their labels intact",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-03",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-charge-funnel-aqueous-phase"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-charge-funnel-organic-phase"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.drain-separated-phase",
+    "family": "separation",
+    "documentationLabel": "Drain one settled phase into its labelled receiver",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "extraction-funnel",
+      "phase-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The phases must have settled into two distinguishable layers first; an emulsion is a recoverable state, not a layer.",
+      "Layer identity comes from physical-property evidence, never from position alone, and a wrong-layer drain must be relabelled or recombined rather than silently succeeding."
+    ],
+    "evidence": "two labelled fractions whose provenance records the stage, the observed layer, and the retained material",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-07",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-drain-lower-layer"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-drain-upper-layer"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.add-drying-agent",
+    "family": "separation",
+    "documentationLabel": "Dry a separated organic phase with a drying agent",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "drying-agent-source",
+      "phase-receiver"
+    ],
+    "optionalRoles": [
+      "solid-transfer-tool"
+    ],
+    "proceduralConstraints": [
+      "The amount and the visual endpoint are configuration points; the source states neither.",
+      "The drying agent is removed before the solvent is taken off, or it is weighed as product."
+    ],
+    "evidence": "a labelled organic fraction dried to the configured endpoint",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-11",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-dry-organic-phase-with-mgso4"
+      }
+    ]
+  },
+  {
+    "id": "atom.rinse.wash-recovered-fraction",
+    "family": "separation",
+    "documentationLabel": "Wash a recovered solid in its own vessel",
+    "verb": "rinse",
+    "allowedInteractionTypes": [
+      "rinseTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "rinse-water-source",
+      "rinsed-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "A recovered solid is washed before it is dried, or residual reagent is weighed as product.",
+      "The rinse volume and the rule for it are configuration points; the source states neither."
+    ],
+    "evidence": "a washed recovered solid still in its labelled vessel",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-11",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.decant-recovered-fraction",
+    "family": "separation",
+    "documentationLabel": "Decant a collected fraction into a working vessel",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "phase-receiver",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The fraction keeps its label and provenance across the move; a decant is not a new fraction.",
+      "Nothing is left behind that the later mass evidence would then be missing."
+    ],
+    "evidence": "the same labelled fraction in the vessel its next stage needs",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-13",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-decant-filtrate-to-beaker"
+      }
+    ]
+  },
+  {
+    "id": "atom.mix.extraction-funnel",
+    "family": "separation",
+    "documentationLabel": "Mix the extraction funnel under configured controls",
+    "verb": "mix",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "extraction-funnel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires its typed extractionOperation contract, named vessel and acquired teacher configuration. Mixing invalidates venting, settling and layer readiness; settling never asserts successful separation. No pressure or timing model."
+    ],
+    "evidence": "qualitative mix state on the named vessel",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-04",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.vent.extraction-funnel",
+    "family": "separation",
+    "documentationLabel": "Vent the extraction funnel under configured controls",
+    "verb": "vent",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "extraction-funnel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires its typed extractionOperation contract, named vessel and acquired teacher configuration. Mixing invalidates venting, settling and layer readiness; settling never asserts successful separation. No pressure or timing model."
+    ],
+    "evidence": "qualitative vent state on the named vessel",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-04",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.settle.extraction-funnel",
+    "family": "separation",
+    "documentationLabel": "Settle the extraction funnel under configured controls",
+    "verb": "settle",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "extraction-funnel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires its typed extractionOperation contract, named vessel and acquired teacher configuration. Mixing invalidates venting, settling and layer readiness; settling never asserts successful separation. No pressure or timing model.",
+      "The E-05 source row states only that the layers are allowed to separate (R). The approved settling controls this action requires are simulator configuration held here, not a claim about that row's basis."
+    ],
+    "evidence": "qualitative settle state on the named vessel",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-05",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.dry.fraction-remove-solvent",
+    "family": "separation",
+    "documentationLabel": "Classroom fraction handling: remove-solvent",
+    "verb": "dry",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "recovery-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires typed fractionHandling, a named vessel, and actual classroom observations. No predicted identity, distribution or yield. No heating model."
+    ],
+    "evidence": "Named fraction provenance and observed handling state",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-09 to E-13",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-recover-organic-component"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-recover-aqueous-component"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.fraction-observe-residue",
+    "family": "separation",
+    "documentationLabel": "Classroom fraction handling: observe-residue",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "recovery-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires typed fractionHandling, a named vessel, and actual classroom observations. No predicted identity, distribution or yield. No heating model."
+    ],
+    "evidence": "Named fraction provenance and observed handling state",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-09 to E-13",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-precipitate-recovered-component"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-wash-organic-solid"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-wash-aqueous-solid"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.fraction-collect-residue",
+    "family": "separation",
+    "documentationLabel": "Classroom fraction handling: collect-residue",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "recovery-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires typed fractionHandling, a named vessel, and actual classroom observations. No predicted identity, distribution or yield. No heating model."
+    ],
+    "evidence": "Named fraction provenance and observed handling state",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-09 to E-13",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.dry.fraction-observe-dryness",
+    "family": "separation",
+    "documentationLabel": "Classroom fraction handling: observe-dryness",
+    "verb": "dry",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "recovery-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires typed fractionHandling, a named vessel, and actual classroom observations. No predicted identity, distribution or yield. No heating model."
+    ],
+    "evidence": "Named fraction provenance and observed handling state",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-09 to E-13",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.cool.fraction-observe-cooling",
+    "family": "separation",
+    "documentationLabel": "Classroom fraction handling: observe-cooling",
+    "verb": "cool",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "recovery-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires typed fractionHandling, a named vessel, and actual classroom observations. No predicted identity, distribution or yield. No heating model."
+    ],
+    "evidence": "Named fraction provenance and observed handling state",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-09 to E-13",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.fraction-dispose",
+    "family": "separation",
+    "documentationLabel": "Classroom fraction handling: dispose",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "recovery-vessel",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires typed fractionHandling, a named vessel, and actual classroom observations. No predicted identity, distribution or yield. No heating model."
+    ],
+    "evidence": "Named fraction provenance and observed handling state",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-05",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.rinse.fraction-remove-label",
+    "family": "separation",
+    "documentationLabel": "Classroom fraction handling: remove-label",
+    "verb": "rinse",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "recovery-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires typed fractionHandling, a named vessel, and actual classroom observations. No predicted identity, distribution or yield. No heating model."
+    ],
+    "evidence": "Named fraction provenance and observed handling state",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-09",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.fraction-remove-drying-agent",
+    "family": "separation",
+    "documentationLabel": "Classroom fraction handling: remove-drying-agent",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "recovery-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires typed fractionHandling, a named vessel, and actual classroom observations. No predicted identity, distribution or yield. No heating model."
+    ],
+    "evidence": "Named fraction provenance and observed handling state",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-09 to E-13",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.unheated-mixture-to-labeled-recovery",
+    "family": "separation",
+    "documentationLabel": "Return the remaining unheated mixture to its labelled recovery container",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "solid-reagent-source",
+      "recovery-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "EX-08 returns the mixture that was never heated, and S-07 gives it a collection container of its own, separately labelled from the heated product and with the instruction \"do not discard or mix them\". Sending this material to a waste stream, or into the heated-product container, is a fidelity error and not an acceptable substitute destination.",
+      "The whole remaining unheated inventory moves. No amount is measured, entered or derived here: EX-07 has already read and recorded the loaded mass, so the return needs no quantity of its own and produces no mass evidence.",
+      "Moving zero is a truthful outcome rather than a failure. When the issued working portion equals the planned portion there is nothing left over, and the step completes with the labelled \"Unused Sample\" container still genuinely empty.",
+      "EX-08 sits between EX-07 and EX-09, so the return follows the recorded loaded mass and precedes the lid, warming and heating steps. A return performed after ignition would put heated product into the unheated container.",
+      "The same identity also closes out the teacher master stock at the end of a run, where the source vessel is the stock bottle instead of the working vial. That closure is a real-life-implicit and configuration-level authoring decision (R/C), so no citation recorded here may claim the manual states it as a step of its own."
+    ],
+    "evidence": "the remaining unheated mixture in its labelled recovery container, the source vessel emptied, and no mass added to the record",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-08",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-07",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:thermal-decomposition-mass-loss",
+        "actionId": "recover-unused-sample"
+      },
+      {
+        "owner": "technique:thermal-decomposition-mass-loss",
+        "actionId": "finalize-unused-master-stock"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.heated-product-to-labeled-recovery",
+    "family": "separation",
+    "documentationLabel": "Transfer the cooled heated product to its labelled recovery container",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "weighed-vessel",
+      "recovery-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "EX-19 delivers the heated product to the container labelled \"Product Made from Heating Samples\", which S-07 keeps separate from the unused mixture. The source saves this product for reuse, so a waste destination contradicts the stated procedure.",
+      "The recovered product's physical mass is unknown, and this atom must not require, produce or imply one. The source's data list records the empty crucible-and-lid mass, the loaded mass, each heat-cool cycle mass, the accepted final residue mass and the mass lost; it never records a product mass, so a product mass, yield or purity asserted here would be invented rather than measured.",
+      "The mass series and the composition calculation read the recorded balance readings, never this container's contents. Input-side bookkeeping about how much left the crucible stays bookkeeping: no consumer may read it back as a measured quantity.",
+      "The whole remaining residue leaves the crucible, and the source must actually hold it. EX-19 follows the accepted constant-mass residue, so an empty crucible at this point means the residue was already lost or moved, which is a real error and not a permitted no-op.",
+      "Runs only after the cooled constant-mass evidence for the crucible it empties (S-04 and the EX-13 to EX-16 loop). Emptying a warm crucible would also break the same-balance mass series the composition depends on."
+    ],
+    "evidence": "the cooled residue collected in its labelled product container, the crucible emptied, and the recovered product's physical mass left explicitly unknown",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-19",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-07",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:thermal-decomposition-mass-loss",
+        "actionId": "recover-replicate-product"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.extraction-layer-state",
+    "family": "separation",
+    "documentationLabel": "Observe the settled extraction-layer state",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "extraction-funnel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "This observation records whether layers are visibly settled or emulsified without assigning phase identity from position alone.",
+      "The named funnel must already have completed its settling operation."
+    ],
+    "evidence": "observed settled-layer or emulsion state",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-05",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.identify-extraction-layers-from-evidence",
+    "family": "separation",
+    "documentationLabel": "Identify extraction layers from observed physical evidence",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "extraction-funnel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The layer identity is a conclusion from the recorded density or other approved physical evidence and may not precede the layer observation.",
+      "Position alone does not establish aqueous or organic identity."
+    ],
+    "evidence": "density-supported aqueous and organic layer identification",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-06",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.read-recovery-ph",
+    "family": "separation",
+    "documentationLabel": "Read the pH of the recovered fraction",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "recovery-vessel",
+      "immersed-probe-instrument",
+      "immersed-probe-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The pH reading is acquired from the named recovered fraction with the configured endpoint threshold; it does not itself assert a precipitate or identity.",
+      "The probe must be immersed in the recovery vessel when read."
+    ],
+    "evidence": "student-read pH of the recovered fraction",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-09",
+        "basis": "C"
+      }
+    ],
+    "contentExamples": []
+  }
+]

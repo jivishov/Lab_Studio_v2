@@ -1,0 +1,1366 @@
+[
+  {
+    "id": "atom.weigh.dry-assembly",
+    "family": "gravimetry",
+    "documentationLabel": "Weigh a dried assembly after cooling",
+    "verb": "weigh",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "balance-instrument",
+      "dried-assembly"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "A warm assembly must not be weighed; the cooling step is a prerequisite, not advice.",
+      "The tare mass of the assembly must already be recorded before the combined mass is read."
+    ],
+    "evidence": "recorded dry mass with the matching tare",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-19",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "E-12",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:two-stage-precipitate-drying",
+        "actionId": "weigh-practice-combined"
+      },
+      {
+        "owner": "technique:drying",
+        "actionId": "weigh-dry-precipitate"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-weigh-acidic-solid"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-weigh-organic-solid"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-weigh-aqueous-solid"
+      }
+    ]
+  },
+  {
+    "id": "atom.dry.oven-stage",
+    "family": "gravimetry",
+    "documentationLabel": "Dry an assembly in the oven for a timed stage",
+    "verb": "dry",
+    "allowedInteractionTypes": [
+      "placeInInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "drying-instrument",
+      "dried-assembly"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Investigation 3 states two stages separated by breaking up the solid; a single bulk dry is not source-faithful.",
+      "Oven temperature and stage duration stay teacher-configured within the source range."
+    ],
+    "evidence": "partially or fully dried solid, with the stage recorded",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-14",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-17",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:two-stage-precipitate-drying",
+        "actionId": "first-practice-drying"
+      },
+      {
+        "owner": "technique:drying",
+        "actionId": "dry-precipitate"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-dry-acidic-solid"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-dry-organic-solid"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-dry-aqueous-solid"
+      }
+    ]
+  },
+  {
+    "id": "atom.cool.before-weighing",
+    "family": "gravimetry",
+    "documentationLabel": "Cool a heated assembly before weighing",
+    "verb": "cool",
+    "allowedInteractionTypes": [
+      "placeInInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "dried-assembly"
+    ],
+    "optionalRoles": [
+      "cooling-tool"
+    ],
+    "proceduralConstraints": [
+      "Cooling is a safety prerequisite and a mass-accuracy prerequisite; it must gate the weighing action rather than appear only as prose."
+    ],
+    "evidence": "cooled assembly cleared for weighing",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-18",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-16",
+        "basis": "M/C"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-12",
+        "basis": "M/R"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-13",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:two-stage-precipitate-drying",
+        "actionId": "cool-practice-assembly"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-cool-acidic-solid"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-cool-organic-solid"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-cool-aqueous-solid"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.solid-portion",
+    "family": "gravimetry",
+    "documentationLabel": "Transfer an approximate portion of a solid reagent into a vessel",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "solid-reagent-source",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [
+      "solid-transfer-tool"
+    ],
+    "proceduralConstraints": [
+      "\"About 2 g\" is the source's own precision. The portion transferred stays approximate, and the balance rather than this atom produces the mass.",
+      "Each solid in a multi-reagent preparation goes into its own vessel; two solids sharing one vessel is a procedure error, not a shortcut."
+    ],
+    "evidence": "named solid present in the named vessel, mass still unread",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-03",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-06",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hard-water-practice-preparation",
+        "actionId": "add-sodium-carbonate-solid"
+      }
+    ]
+  },
+  {
+    "id": "atom.dissolve.solid-in-solvent",
+    "family": "gravimetry",
+    "documentationLabel": "Dissolve a weighed solid in its own measured solvent portion",
+    "verb": "dissolve",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "receiving-vessel"
+    ],
+    "optionalRoles": [
+      "stirring-device",
+      "measured-solvent-source"
+    ],
+    "proceduralConstraints": [
+      "The endpoint is the observed disappearance of the solid, not an elapsed time.",
+      "Investigation 3 states one dissolution loop per beaker; the loops stay separate so each solid keeps its own recorded mass."
+    ],
+    "evidence": "clear dissolved solution in the named vessel",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-09",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hard-water-practice-preparation",
+        "actionId": "dissolve-sodium-solid"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.precipitating-reagent",
+    "family": "gravimetry",
+    "documentationLabel": "Add a portion of precipitating reagent while stirring",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "precipitating-reagent-source",
+      "precipitation-vessel"
+    ],
+    "optionalRoles": [
+      "stirring-device"
+    ],
+    "proceduralConstraints": [
+      "The addition is incremental: each portion is a separate step with its own fresh observation, never one bulk-mix control.",
+      "Reagent excess is an unresolved R/C choice in Investigation 3, so the portion count and amount stay teacher-approved and must not be presented as the source's recipe."
+    ],
+    "evidence": "precipitate forming in the vessel after the named portion",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-11",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hard-water-practice-preparation",
+        "actionId": "add-carbonate-portion-1"
+      },
+      {
+        "owner": "technique:hard-water-two-sample-inquiry",
+        "actionId": "unknown-c-add-carbonate"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-acidify-recovered-fraction"
+      }
+    ]
+  },
+  {
+    "id": "atom.precipitate.form-gravimetric-solid",
+    "family": "gravimetry",
+    "documentationLabel": "Establish the precipitated solid that will be collected gravimetrically",
+    "verb": "precipitate",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "precipitation-vessel"
+    ],
+    "optionalRoles": [
+      "precipitating-reagent-source"
+    ],
+    "proceduralConstraints": [
+      "The configured solid mass is simulator state, not student measurement evidence; only the balance may produce a recorded mass.",
+      "Completeness of precipitation is the student's claim to justify, so the configured state must not be presented as proof that all the analyte precipitated."
+    ],
+    "evidence": "wet precipitate suspension available for filtration",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-14",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hard-water-practice-preparation",
+        "actionId": "establish-practice-precipitate-state"
+      },
+      {
+        "owner": "technique:hard-water-two-sample-inquiry",
+        "actionId": "unknown-c-precipitate"
+      }
+    ]
+  },
+  {
+    "id": "atom.weigh.filter-medium-tare",
+    "family": "gravimetry",
+    "documentationLabel": "Weigh the dry filter medium before it is used",
+    "verb": "weigh",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "balance-instrument",
+      "filter-medium"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The medium is weighed dry, before it is seated or wetted; a wetted medium can no longer supply this tare.",
+      "This tare and the drying-vessel tare are separate recorded values in Investigation 3, and neither may stand in for the other."
+    ],
+    "evidence": "recorded dry mass of the filter medium at the configured instrument precision",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-01",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:gravimetric-vacuum-filtration",
+        "actionId": "weigh-practice-filter-paper"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-weigh-filter-paper-tare"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.transfer-medium-to-drying-vessel",
+    "family": "gravimetry",
+    "documentationLabel": "Move the filter medium and collected solid onto the tared drying vessel",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "filter-medium",
+      "dried-assembly"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The drying vessel's tare must already be recorded, because after this step the two masses can no longer be separated by weighing.",
+      "All retained solid moves with the medium; a transfer that drops solid is a loss the student must be able to see, not a silent success."
+    ],
+    "evidence": "medium and solid resting on the identified, pre-weighed drying vessel",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-11",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "DRY-01",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:two-stage-precipitate-drying",
+        "actionId": "transfer-practice-paper-to-watch"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-transfer-solid-to-watch-glass"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.stirring-rod-in-vessel",
+    "family": "gravimetry",
+    "documentationLabel": "Stand the stirring rod in the precipitation vessel",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stirring-device",
+      "precipitation-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The rod stands in the vessel so the mixture can be stirred while the reagent goes in; the source says stir but lists no stirring tool (its §7, real practice).",
+      "Decided by the teacher on 2026-10-05 (Pack 2, the 3D practice of Hard-Water Calcium Carbonate Precipitation); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "stirring rod standing in the vessel",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.rinse.stirring-rod-into-vessel",
+    "family": "gravimetry",
+    "documentationLabel": "Rinse the stirring rod back into its vessel",
+    "verb": "rinse",
+    "allowedInteractionTypes": [
+      "rinseTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "rinse-water-source",
+      "stirring-device",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Before the rod leaves the vessel it stirred, it is rinsed down into it with the wash bottle, so the precipitate on it is not carried away; the washings go into that vessel (`washingsReceiverInstanceId`).",
+      "The rinse volume is not a stated measured quantity.",
+      "Decided by the teacher on 2026-10-06 (the Pack 2 fidelity review, the 3D practice of Hard-Water Calcium Carbonate Precipitation); real practice the source leaves implicit, so no source example is cited."
+    ],
+    "evidence": "rod rinsed, washings in the vessel",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.remove-stirring-rod",
+    "family": "gravimetry",
+    "documentationLabel": "Lift the stirring rod out of the vessel and set it down",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stirring-device",
+      "precipitation-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The rod is lifted out once stirring is done and it has been rinsed back into the vessel (decided by the teacher on 2026-10-06), so the precipitate can settle undisturbed and none is carried away on the rod.",
+      "Decided by the teacher on 2026-10-05 (Pack 2, the 3D practice of Hard-Water Calcium Carbonate Precipitation); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "stirring rod set down on the workbench",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.precipitate.add-reagent-in-portions",
+    "family": "gravimetry",
+    "documentationLabel": "Add the precipitating reagent in counted portions while stirring",
+    "verb": "precipitate",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "precipitating-reagent-source",
+      "precipitation-vessel",
+      "stirring-device"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Each portion is a stated fraction of the teacher-set reagent volume (`portionIndex` of `portionCount`), poured while the rod stands in the vessel; portions go in order.",
+      "The precipitate grows to the same fraction of the teacher-set mass, which is the model's value, never a measurement.",
+      "The portions are the practice procedure's technique (PR-11 to PR-14) applied to the hard-water sample, whose method the inquiry leaves to the student's approved plan (INQ-02)."
+    ],
+    "evidence": "reagent portion added; precipitate visible",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-11",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-14",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.mix.stir-with-rod",
+    "family": "gravimetry",
+    "documentationLabel": "Stir a vessel with the stirring rod",
+    "verb": "mix",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "precipitation-vessel",
+      "stirring-device"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The rod must be standing in the vessel (the step's attachment gate).",
+      "A stated stirring time (`stirMinutes`) is recorded; the 3D player shows it on a fast step clock (Pack 2 decision 9)."
+    ],
+    "evidence": "mixture stirred for the stated time",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-15",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.settle.let-precipitate-settle",
+    "family": "gravimetry",
+    "documentationLabel": "Let a precipitate settle",
+    "verb": "settle",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "precipitation-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The vessel stands undisturbed until the solid has settled and clear liquid stands above it, so a test drop can show any new cloudiness.",
+      "Decided by the teacher on 2026-10-05 (Pack 2, the 3D practice of Hard-Water Calcium Carbonate Precipitation), with the complete-precipitation test (Pack 2 decision 7); real practice the source leaves implicit, so no source example is cited."
+    ],
+    "evidence": "clear liquid above the settled solid",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.complete-precipitation-test",
+    "family": "gravimetry",
+    "documentationLabel": "Test that precipitation is complete with one more drop of reagent",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "transfer-pipette",
+      "precipitation-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "One drop of the reagent from a dropping pipette falls onto the clear liquid above the settled solid; no new cloudiness means the calcium is all precipitated (the real check behind INQ-02's 'completely').",
+      "The observation is the teacher's configured text; nothing is inferred.",
+      "Decided by the teacher on 2026-10-05 (Pack 2, the 3D practice of Hard-Water Calcium Carbonate Precipitation) (Pack 2 decision 7); real practice the source leaves implicit, so no source example is cited."
+    ],
+    "evidence": "observation of the clear liquid after one drop",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.filter-medium-on-balance",
+    "family": "gravimetry",
+    "documentationLabel": "Lay the dry filter paper on the balance pan",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "filter-medium",
+      "balance-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The paper is weighed dry and flat, before it is folded, seated or wetted (FD-01: preweigh paper before wetting)."
+    ],
+    "evidence": "dry paper on the balance pan",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-01",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.fold-filter-paper",
+    "family": "gravimetry",
+    "documentationLabel": "Fold a filter paper in half and in half again",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "filter-medium"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "A dry, weighed paper is folded in half and in half again on the bench; it is opened into a cone as it is seated in the funnel.",
+      "Decided by the teacher on 2026-10-05 (Pack 2, the 3D practice of Filter a Precipitate) (decision 3, one fold step); real practice the source leaves implicit, so no source example is cited."
+    ],
+    "evidence": "paper folded in quarters",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.set-drying-oven",
+    "family": "gravimetry",
+    "documentationLabel": "Set the drying oven's temperature",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "drying-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The student turns the oven's control and enters the setting; a setting outside the stated range (110-120 C) is refused."
+    ],
+    "evidence": "oven set within the stated range",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-13",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.close-oven-door",
+    "family": "gravimetry",
+    "documentationLabel": "Close the drying oven's door",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "drying-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Once the assembly has been taken out, the door is closed straight away, so the oven stays at its set temperature while the solid is broken up or cools.",
+      "Decided by the teacher on 2026-10-06 (the Pack 2 fidelity review, the 3D practice of Dry and Weigh a Precipitate); real practice the source leaves implicit, so no source example is cited."
+    ],
+    "evidence": "oven door closed",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.open-oven-door",
+    "family": "gravimetry",
+    "documentationLabel": "Open the drying oven's door",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "drying-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The door is opened before anything goes into or comes out of the oven, and is not opened before a timed stage is over.",
+      "Decided by the teacher on 2026-10-05 (Pack 2, the 3D practice of Dry and Weigh a Precipitate); real practice the source leaves implicit, so no source example is cited."
+    ],
+    "evidence": "oven door open",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.drying-assembly-into-oven",
+    "family": "gravimetry",
+    "documentationLabel": "Put the drying assembly on the oven's shelf",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "drying-instrument",
+      "dried-assembly"
+    ],
+    "optionalRoles": [
+      "cooling-tool"
+    ],
+    "proceduralConstraints": [
+      "The door must be open. A hot assembly goes back in with the tongs (S-05)."
+    ],
+    "evidence": "assembly inside the oven",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-14",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-17",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.dry.close-oven-and-dry",
+    "family": "gravimetry",
+    "documentationLabel": "Close the oven and dry the assembly for a stated time",
+    "verb": "dry",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "drying-instrument",
+      "dried-assembly"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The stated time (10-15 minutes, then 5) passes on the 3D player's fast step clock (decision 9); the solid is damp after the first stage and dry after the second.",
+      "The manual's two timed stages, with no repeat-until-constant loop (decided by the teacher on 2026-10-05)."
+    ],
+    "evidence": "assembly dried at the set temperature for the stated time",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-14",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-17",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.hot-assembly-onto-pad",
+    "family": "gravimetry",
+    "documentationLabel": "Lift a hot assembly out with tongs onto the heat-safe pad",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "dried-assembly",
+      "cooling-surface",
+      "cooling-tool"
+    ],
+    "optionalRoles": [
+      "drying-instrument"
+    ],
+    "proceduralConstraints": [
+      "A hot assembly is lifted with the crucible tongs, never by hand, and set on a heat-safe pad (S-05; the pad is real practice, decided by the teacher on 2026-10-05)."
+    ],
+    "evidence": "hot assembly on the pad",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-15",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-18",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.break-up-precipitate",
+    "family": "gravimetry",
+    "documentationLabel": "Break the partly dried solid into small pieces",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "dried-assembly",
+      "solid-transfer-tool"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "With the metal scoop, on the heat-safe pad, after the first drying stage."
+    ],
+    "evidence": "solid broken into small pieces",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-16",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.cool.on-heat-safe-pad",
+    "family": "gravimetry",
+    "documentationLabel": "Leave the assembly on the heat-safe pad until cool",
+    "verb": "cool",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "dried-assembly",
+      "cooling-surface"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "It is weighed only when cool: a warm assembly reads falsely low and harms the balance (S-06).",
+      "The waiting time passes on the fast step clock (decision 9)."
+    ],
+    "evidence": "assembly cool enough to weigh",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-18",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-19",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.filtrate-to-drain",
+    "family": "gravimetry",
+    "documentationLabel": "Pour the filtrate down the sink",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "filtration-receiver",
+      "waste-drain"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Only the source-approved filtrate goes down the drain, through the configured disposal (S-07)."
+    ],
+    "evidence": "receiving flask emptied into the sink",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "FD-12",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.filtrate-to-waste-container",
+    "family": "gravimetry",
+    "documentationLabel": "Collect the filtrate in the designated waste container",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "filtration-receiver",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The destination is the teacher-designated waste receiver, never a sink or an ordinary receiving vessel.",
+      "The whole filtrate goes into the waste container, which keeps it for the configured disposal; nothing goes down the drain.",
+      "Decided by the teacher on 2026-11-15 (Lab Studio 3D Milestone B, a filtrate that must not go down the sink); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "receiving flask emptied into the designated waste container",
+    "sourceExamples": [],
+    "contentExamples": []
+  }
+]

@@ -1,0 +1,295 @@
+[
+  {
+    "id": "atom.transfer.route-to-waste-treatment",
+    "family": "waste-treatment",
+    "documentationLabel": "Route residual reagent into the treatment vessel",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Treatment happens in a named vessel, not in the sink: S-06 requires the crystal violet to be bleached and the excess base neutralised before anything is disposed of.",
+      "The disposal destination itself stays a teacher configuration (confirmation point 6)."
+    ],
+    "evidence": "residual reagent collected in the treatment vessel",
+    "sourceExamples": [
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "W-01",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:crystal-violet-waste-treatment",
+        "actionId": "cv11-transfer-cv-waste"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.treat-waste-to-endpoint",
+    "family": "waste-treatment",
+    "documentationLabel": "Add treatment reagent until an approved endpoint",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The endpoint is verified rather than assumed. W-01 bleaches with sufficient hydroxide and W-02 neutralises with an approved acid; both endpoints are instructor-defined (confirmation point 6), so no pH target or volume is fixed here.",
+      "Decolorisation is an observation about the dye, never evidence about pH: the two verifications are separate steps."
+    ],
+    "evidence": "treated waste at the instructor-defined endpoint",
+    "sourceExamples": [
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "W-02",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:crystal-violet-waste-treatment",
+        "actionId": "cv11-bleach-waste-with-naoh"
+      },
+      {
+        "owner": "technique:crystal-violet-waste-treatment",
+        "actionId": "cv11-neutralize-excess-base"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.treat-waste-with-solid-to-endpoint",
+    "family": "waste-treatment",
+    "documentationLabel": "Add a solid treatment reagent incrementally until the observable endpoint",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "solid-reagent-source",
+      "waste-receiver"
+    ],
+    "optionalRoles": [
+      "solid-transfer-tool"
+    ],
+    "proceduralConstraints": [
+      "Add the solid in small portions and allow each reaction increment to subside before adding more; a single bulk charge is invalid and has no local undo, so retain the waste, stop, and follow teacher-directed recovery before any fresh restart.",
+      "Subsided bubbling is the observable treatment endpoint, not proof that the pH is acceptable. A separate endpoint-reading atom acquires pH evidence.",
+      "The atom never chooses the final disposal route; teacher direction remains required after the endpoint evidence is complete."
+    ],
+    "evidence": "waste treated incrementally with solid reagent until active bubbling subsides",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-08",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.read-waste-ph-indicator",
+    "family": "waste-treatment",
+    "documentationLabel": "Read the treated waste endpoint with pH paper",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "ph-indicator-medium",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Read only after incremental treatment has stopped active bubbling; reaction gas or untreated waste invalidates the paper reading.",
+      "The source-stated acceptable interval is 5 through 9. A reading outside that interval returns to incremental treatment and a fresh paper reading.",
+      "The pH evidence enables teacher-directed disposal but does not select or execute the disposal route."
+    ],
+    "evidence": "student-acquired pH-paper reading for treated waste, with pass or retreat disposition",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-08",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.collect-sample-for-treatment",
+    "family": "waste-treatment",
+    "documentationLabel": "Collect a used solution into the shared treatment container",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "sample-source",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Collection precedes treatment; it neither treats the waste nor decides its final destination.",
+      "Repeated collections accumulate in the shared receiver. An earlier portion is never overwritten or discarded.",
+      "Gathering the used solutions into one shared container is the local bench implementation of the stated pre-disposal treatment, not a manual-stated step of its own."
+    ],
+    "evidence": "the used solution accumulated in the named treatment container, with its source tube emptied",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-08",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "collect-0p0250-waste-action"
+      },
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "collect-unknown-waste-action"
+      },
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "collect-color-depth-unknown-waste-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.treated-waste-to-designated-destination",
+    "family": "waste-treatment",
+    "documentationLabel": "Hand treated waste to the teacher-designated destination",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "recovery-vessel",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Runs only after the stated treatment endpoint is reached: bubbling subsided and the recorded pH inside the stated range.",
+      "The destination is supplied by local teacher configuration. No sewer, hazardous-waste stream or institutional category is ever hard-coded here.",
+      "The source treatment container and the destination receiver are distinct named vessels."
+    ],
+    "evidence": "treated waste delivered to the teacher-designated destination after the recorded safe endpoint",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-08",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "transfer-treated-waste-to-destination-action"
+      }
+    ]
+  }
+]

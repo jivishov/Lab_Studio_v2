@@ -1,0 +1,328 @@
+[
+  {
+    "id": "atom.weigh.tare-vessel",
+    "family": "weighing",
+    "documentationLabel": "Tare an empty vessel on the balance",
+    "verb": "weigh",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "balance-instrument",
+      "weighed-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The vessel must be clean and dry before the tare is accepted.",
+      "The displayed precision stays teacher-configured; do not assert a fixed number of decimal places."
+    ],
+    "evidence": "zeroed balance for the named vessel",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-02",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "tare-empty-beaker-action"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-weigh-acidic-watch-glass-tare"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-weigh-organic-watch-glass-tare"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-weigh-aqueous-watch-glass-tare"
+      }
+    ]
+  },
+  {
+    "id": "atom.weigh.solid-portion",
+    "family": "weighing",
+    "documentationLabel": "Weigh a portion of solid into a vessel",
+    "verb": "weigh",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "balance-instrument",
+      "weighed-vessel"
+    ],
+    "optionalRoles": [
+      "solid-transfer-tool"
+    ],
+    "proceduralConstraints": [
+      "An approximate source quantity such as \"about 2 g\" stays approximate; do not silently substitute an exact target.",
+      "Reading the balance and recording the value are separate steps in every dated plan that states both."
+    ],
+    "evidence": "recorded mass at the configured instrument precision",
+    "sourceExamples": [
+      {
+        "sourceFile": "what-makes-hard-water-hard_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-03",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "CUCL-01",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hard-water-practice-preparation",
+        "actionId": "weigh-sodium-carbonate"
+      },
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "copper-chloride-weigh-solid"
+      },
+      {
+        "owner": "technique:quick-ache-extraction-recovery",
+        "actionId": "qar-record-starting-mass"
+      },
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "weigh-brass-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.weigh.vessel-supported-balance-display",
+    "family": "weighing",
+    "documentationLabel": "Read the balance value indicated for a vessel or support",
+    "verb": "weigh",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "balance-instrument",
+      "weighed-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The operation is observing and recording the value the balance indicates for the identified vessel or support. It does not place material, dispense stock, zero the instrument, infer a net mass, establish constant mass, or assert that a residue was oven-dried.",
+      "The tare convention is decided outside this atom and is not selected by it. A tared baseline legitimately indicates zero and an untared assembly legitimately indicates a positive gross mass; this contract asserts neither interpretation.",
+      "The quantity is the bound action's own finite non-negative balance-display contract. An action may add further source-supported input constraints; this atom adds none.",
+      "The displayed precision stays teacher-configured; do not assert a fixed number of decimal places.",
+      "Cool/dry state, prior-step order and balance selection remain obligations of the bound action's prerequisites and parameters. This contract does not by itself enforce any physical state, and no runtime enforcement may be claimed from it.",
+      "Reading the balance and recording the value are separate steps in every dated plan that states both."
+    ],
+    "evidence": "the balance value indicated for the named vessel or support, at the configured instrument precision",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-04",
+        "basis": "R"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-07",
+        "basis": "M/R"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-14",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:thermal-decomposition-mass-loss",
+        "actionId": "read-empty-crucible"
+      },
+      {
+        "owner": "technique:thermal-decomposition-mass-loss",
+        "actionId": "weigh-initial-crucible"
+      },
+      {
+        "owner": "technique:thermal-decomposition-mass-loss",
+        "actionId": "weigh-preliminary-final-mass"
+      },
+      {
+        "owner": "technique:thermal-decomposition-mass-loss",
+        "actionId": "weigh-final-crucible"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.load-solid-onto-weighing-support",
+    "family": "weighing",
+    "documentationLabel": "Load a solid portion from its stock container onto the weighing support",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "solid-reagent-source",
+      "weighed-vessel"
+    ],
+    "optionalRoles": [
+      "solid-transfer-tool"
+    ],
+    "proceduralConstraints": [
+      "The portion has no recorded mass yet, so this transfer must not require or consume weighing evidence.",
+      "The delivered amount comes from the stock container's own inventory. Nothing here creates material.",
+      "The support must be the clean, dry vessel the balance reading will name."
+    ],
+    "evidence": "the solid portion resting on the named weighing support, with the stock container depleted by that portion",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "B-01",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "load-brass-onto-weighing-support-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.zero-empty-balance",
+    "family": "weighing",
+    "documentationLabel": "Zero the balance with its pan empty",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "balance-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Before the first weighing of a run, with the pan empty, the draft-shield doors closed and the display settled, the balance is checked to read zero and TARE is pressed if it does not, so each later reading is the mass on the pan.",
+      "Unlike atom.observe.zero-balance, nothing is on the pan: the item weighed next (a filter paper, a watch glass, a crucible) is itself the mass to be read, so a tare with it on the pan would hide it.",
+      "The step records the check; it acquires no reading and never asserts a displayed precision, which stays teacher-configured.",
+      "Decided by the teacher on 2026-10-06 (the Pack 2 fidelity review: one check per technique, before its first weighing); real practice the source leaves implicit, so no source example is cited."
+    ],
+    "evidence": "the empty balance reading zero",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.zero-balance",
+    "family": "weighing",
+    "documentationLabel": "Zero the balance with the empty vessel on the pan",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "balance-instrument",
+      "weighed-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The empty vessel is on the pan, the draft-shield doors are closed and the display has settled before TARE (zero) is pressed, so the next reading is the sample's mass alone.",
+      "The runtime does not check the pan at this step: a vessel moved off the pan cannot be re-seated outside its placement step, so a gate here could leave the run unfinishable (no free re-seat, decided 2026-10-05).",
+      "The step records that the balance was zeroed with the named vessel; it acquires no reading and never asserts a displayed precision, which stays teacher-configured.",
+      "Planned in the Pack 1 atomization (2026-10-02) and built on 2026-10-05; no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "the balance zeroed with the named vessel on the pan",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:weighing",
+        "actionId": "zero-balance"
+      }
+    ]
+  }
+]

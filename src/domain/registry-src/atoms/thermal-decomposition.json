@@ -1,0 +1,503 @@
+[
+  {
+    "id": "atom.place.balance-instrument",
+    "family": "thermal-decomposition",
+    "documentationLabel": "Place the selected balance for the thermal route",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "balance-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The balance is placed before the empty crucible reading and remains the locked instrument for the run."
+    ],
+    "evidence": "selected balance placed at the workbench",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.thermal-support",
+    "family": "thermal-decomposition",
+    "documentationLabel": "Place the stable thermal support assembly",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone",
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "thermal-support"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The support is stable before the burner and crucible are positioned."
+    ],
+    "evidence": "stable ring-stand or clay-triangle support",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "HEAT-00",
+        "basis": "F/R"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "HEAT-02",
+        "basis": "F/R"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.thermal-heating-instrument",
+    "family": "thermal-decomposition",
+    "documentationLabel": "Place the Bunsen burner for the thermal route",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone",
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "thermal-heating-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The burner is placed beneath the support and remains off until the approved heating stage."
+    ],
+    "evidence": "Bunsen burner placed at the heating station",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "HEAT-05",
+        "basis": "F/R"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.thermal-crucible-assembly",
+    "family": "thermal-decomposition",
+    "documentationLabel": "Place and seat the crucible assembly on its thermal support",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone",
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "weighed-vessel"
+    ],
+    "optionalRoles": [
+      "thermal-support"
+    ],
+    "proceduralConstraints": [
+      "The crucible is seated on the support and its lid position remains an explicit route condition; this atom does not infer a closed-lid heating state."
+    ],
+    "evidence": "crucible assembly positioned on the thermal support",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "HEAT-03",
+        "basis": "F/R"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-09",
+        "basis": "M/F"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.heat.thermal-decomposition-stage",
+    "family": "thermal-decomposition",
+    "documentationLabel": "Apply the approved thermal decomposition heating stage",
+    "verb": "dry",
+    "allowedInteractionTypes": [
+      "placeInInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "thermal-heating-instrument",
+      "weighed-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Gentle warming, approved heating, and repeat heating are distinct route stages even though they share the same physical burner and vessel.",
+      "Duration, intensity, lid position, and constant-mass stopping remain authored route or teacher configuration."
+    ],
+    "evidence": "thermal decomposition stage completed on the named crucible",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-10",
+        "basis": "M/C"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-16",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.control.thermal-burner",
+    "family": "thermal-decomposition",
+    "documentationLabel": "Extinguish the thermal decomposition burner before cooling",
+    "verb": "reset",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "thermal-heating-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The burner must be off before the hot crucible is moved with tongs."
+    ],
+    "evidence": "burner extinguished before cooling",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-11",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.set-crucible-lid-askew",
+    "family": "thermal-decomposition",
+    "documentationLabel": "Set the crucible's lid askew, its vent gap open",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "weighed-vessel"
+    ],
+    "optionalRoles": [
+      "thermal-support"
+    ],
+    "proceduralConstraints": [
+      "The crucible stands in the clay triangle; the lid rests across it with a visible gap, so the gases escape (Figure 1).",
+      "A fully covered crucible is never heated (S-02); the lid is askew before ignition and stays so while heating (S-03)."
+    ],
+    "evidence": "lid askew with the vent gap open",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-09",
+        "basis": "M/F"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-03",
+        "basis": "M/F"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.control.light-burner",
+    "family": "thermal-decomposition",
+    "documentationLabel": "Light the Bunsen burner",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "thermal-heating-instrument"
+    ],
+    "optionalRoles": [
+      "weighed-vessel"
+    ],
+    "proceduralConstraints": [
+      "The air collar is nearly closed, the gas is turned on, and the striker is held at the top of the barrel; the flame is yellow.",
+      "The crucible's lid is already askew (S-03).",
+      "Decided by the teacher on 2026-10-05 (Pack 2, the 3D practice of Heat and Reweigh a Carbonate Mixture)."
+    ],
+    "evidence": "burner lit with a yellow flame",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-10",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.control.set-burner-flame",
+    "family": "thermal-decomposition",
+    "documentationLabel": "Open the air collar to a blue flame",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "thermal-heating-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Opening the air collar turns the flame from yellow to blue with a pale inner cone; the crucible sits just above the cone's tip, the hottest part.",
+      "Decision 10 (2026-10-05): a flame-setting step for the approved heating intensity.",
+      "Decided by the teacher on 2026-10-05 (Pack 2, the 3D practice of Heat and Reweigh a Carbonate Mixture)."
+    ],
+    "evidence": "blue flame with an inner cone",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-10",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.heat.crucible-over-burner",
+    "family": "thermal-decomposition",
+    "documentationLabel": "Heat the crucible over the blue flame for a stated time",
+    "verb": "heat",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "thermal-heating-instrument",
+      "weighed-vessel"
+    ],
+    "optionalRoles": [
+      "thermal-support"
+    ],
+    "proceduralConstraints": [
+      "The crucible stands in the clay triangle with its lid askew, over a lit blue flame.",
+      "Gentle warming, the approved heating and each repeat are distinct stages; the time passes on the 3D player's fast step clock (decision 9). A dull red glow shows only under strong heating."
+    ],
+    "evidence": "crucible heated for the stated time",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-10",
+        "basis": "M/C"
+      },
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-16",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.control.turn-off-burner",
+    "family": "thermal-decomposition",
+    "documentationLabel": "Turn off the Bunsen burner",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "thermal-heating-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The gas is turned off before the hot crucible is moved with tongs."
+    ],
+    "evidence": "burner off",
+    "sourceExamples": [
+      {
+        "sourceFile": "purify-a-mixture-green-chemistry_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "EX-11",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": []
+  }
+]

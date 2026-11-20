@@ -1,0 +1,510 @@
+[
+  {
+    "id": "weighed-vessel",
+    "label": "Vessel placed on the balance",
+    "kind": "vessel",
+    "constraints": {
+      "mustBeDryBeforeTare": true,
+      "mustBeCooledBeforeWeighing": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "crucible-with-lid",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml",
+      "test-tube",
+      "watch-glass",
+      "weigh-boat"
+    ],
+    "rationale": "Any clean, dry container the procedure weighs directly. A warm vessel is a procedure error, not a different role."
+  },
+  {
+    "id": "precipitation-vessel",
+    "label": "Precipitation vessel",
+    "kind": "vessel",
+    "constraints": {
+      "retainsPrecipitateUntilFiltered": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml"
+    ],
+    "rationale": "PR-11 through PR-15 and INQ-06/INQ-07 form and age CaCO3 in the vessel that later feeds FD-06. It is distinct from reaction-vessel, whose gas-collection sealing constraint belongs to Investigation 10.",
+    "distinguishedFrom": [
+      "reaction-vessel"
+    ]
+  },
+  {
+    "id": "receiving-vessel",
+    "label": "Receiving vessel",
+    "kind": "vessel",
+    "constraints": {},
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "crucible-with-lid",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml",
+      "hand-warmer-calorimeter",
+      "polystyrene-cup-8oz",
+      "side-arm-filter-flask",
+      "test-tube",
+      "volumetric-flask",
+      "watch-glass",
+      "funnel-stand"
+    ],
+    "rationale": "General destination for a transfer where the source does not constrain the vessel further. Investigation 12 PR-08 and CA-07 receive weighed solid or measured hot water in the inner nested cup; the hand-warmer-calorimeter definition is the runtime identity of that assembled vessel so its visible state, contents, and hit target remain one object. The 3D practice of Filter a Precipitate rinses the beaker into the funnel, whose washings run through the paper into the flask under it (FD-07; decided by the teacher on 2026-10-05)."
+  },
+  {
+    "id": "analyte-receiver",
+    "label": "Analyte receiver",
+    "kind": "vessel",
+    "constraints": {
+      "swirlable": true,
+      "openMouthForTitrantAddition": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml"
+    ],
+    "prohibitedEquipmentIds": [
+      "foam-cup-calorimeter",
+      "polystyrene-cup-8oz",
+      "hand-warmer-calorimeter"
+    ],
+    "rationale": "Holds the measured aliquot being titrated and must be swirlable under a burette tip. An insulated calorimeter cup is a thermal vessel, not a titration receiver.",
+    "receiverSelection": {
+      "default": "erlenmeyer-flask-250ml",
+      "documentedException": [
+        "beaker-100ml",
+        "beaker-150ml",
+        "beaker-250ml"
+      ],
+      "reason": "The two vessel families are not interchangeable and neither is a defect. An Erlenmeyer is the receiver whenever the endpoint is read from an indicator colour change while swirling: the narrow neck is what makes vigorous swirling safe under a burette tip, and that is the operation Investigation 4 PR-03/T-07 and Investigation 8 ST-03 describe. A beaker is admissible only where an immersed pH probe is the measuring instrument - Investigation 14 TIT-03 says 'flask/beaker below tip' and TIT-04 then requires the bulb immersed and clear of the stir bar, a geometry the Erlenmeyer neck fights. Cycle 09 records the exception here rather than flattening the vessels onto one id, because collapsing them would silently decide Investigation 14 confirmation point 5, whether an indicator is used in formal trials at all.",
+      "constraint": "A run whose endpoint evidence is an indicator colour change uses the Erlenmeyer. A run whose endpoint evidence is a pH curve may use either, and a beaker chosen for probe clearance must also satisfy immersed-probe-vessel.",
+      "sourceRows": [
+        "acid-base-titration-curves_2026-07-27.md apparatus TIT-03",
+        "acid-base-titration-curves_2026-07-27.md apparatus TIT-04",
+        "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md phase T-04"
+      ],
+      "recordedBy": "09"
+    },
+    "distinguishedFrom": [
+      "immersed-probe-vessel"
+    ]
+  },
+  {
+    "id": "waste-receiver",
+    "label": "Designated waste receiver",
+    "kind": "vessel",
+    "constraints": {
+      "disposalStreamIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "waste-beaker"
+    ],
+    "rationale": "Every dated plan routes waste through a named destination. The destination itself stays a configuration point."
+  },
+  {
+    "id": "filtration-funnel",
+    "label": "Filtration funnel",
+    "kind": "vessel",
+    "constraints": {
+      "gravityOrVacuumIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "buchner-funnel",
+      "funnel",
+      "funnel-stand"
+    ],
+    "rationale": "Investigation 3 confirmation point S-04 leaves gravity versus vacuum filtration unresolved, so the role admits both apparatus families and the choice stays configured."
+  },
+  {
+    "id": "filtration-receiver",
+    "label": "Filtrate receiver",
+    "kind": "vessel",
+    "constraints": {
+      "mustBeAlignedUnderOutlet": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml",
+      "side-arm-filter-flask"
+    ],
+    "rationale": "GRAV-04 aligns the receiver under the outlet before any pour. A side-arm flask is required only in the vacuum configuration."
+  },
+  {
+    "id": "rinsed-vessel",
+    "label": "Vessel or medium being rinsed",
+    "kind": "vessel",
+    "constraints": {},
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml",
+      "funnel",
+      "graduated-cylinder",
+      "graduated-cylinder-10ml",
+      "graduated-cylinder-25ml",
+      "test-tube",
+      "weigh-boat"
+    ],
+    "rationale": "FD-07 rinses the beaker for quantitative transfer; the same role covers conditioning rinses elsewhere. Make a Solution rinses the weighing boat, then the funnel, into the volumetric flask after tipping the weighed solid (decided by the teacher on 2026-10-04; no dated plan states it). The 3D practice of Transfer Liquid rinses the measuring cylinder into the beaker in three squirts, so the sample left on its walls goes in too (decided by the teacher on 2026-10-05, Pack 2 decision 2; real practice the source leaves implicit). The 3D Precipitate and Filter Calcium Carbonate measures its sample in the 25 mL cylinder, the smallest that holds it, and rinses that one (decided by the teacher on 2026-10-10, D8)."
+  },
+  {
+    "id": "dried-assembly",
+    "label": "Assembly placed in the oven",
+    "kind": "vessel",
+    "constraints": {
+      "carriesRecordedTareMass": true
+    },
+    "allowedEquipmentIds": [
+      "crucible-with-lid",
+      "watch-glass",
+      "weigh-boat"
+    ],
+    "rationale": "DRY-00 and DRY-01 put the pre-weighed, labelled watch glass under the paper and precipitate."
+  },
+  {
+    "id": "photometer-sample-holder",
+    "label": "Cuvette",
+    "kind": "vessel",
+    "constraints": {
+      "opticalFacesMustStayClean": true
+    },
+    "allowedEquipmentIds": [
+      "cuvette"
+    ],
+    "rationale": "SPEC-01 and SPEC-02 distinguish the blank cuvette from the sample cuvette; both are the same role filled at different times."
+  },
+  {
+    "id": "burette-filling-funnel",
+    "label": "Burette filling funnel",
+    "kind": "vessel",
+    "constraints": {
+      "use": "temporary filling aid",
+      "mustBeRemovedBeforeInitialReading": true,
+      "distinctFromFiltration": true
+    },
+    "allowedEquipmentIds": [
+      "funnel"
+    ],
+    "rationale": "ST-01 identifies a funnel among the titration filling apparatus (R/C). This role is limited to temporarily filling a burette and cannot satisfy the separate filtration-funnel role."
+  },
+  {
+    "id": "developing-chamber",
+    "label": "Developing chamber",
+    "kind": "vessel",
+    "constraints": {
+      "solventDepthIsTeacherConfigured": true,
+      "mustBeSealedDuringDevelopment": true
+    },
+    "allowedEquipmentIds": [
+      "chromatography-chamber"
+    ],
+    "rationale": "CHR-01 and CHR-05 fix a configured depth and a closed lid before the front is allowed to rise."
+  },
+  {
+    "id": "reaction-vessel",
+    "label": "Reaction vessel",
+    "kind": "vessel",
+    "constraints": {
+      "mustBeSealedForGasCollection": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-250ml",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml",
+      "test-tube"
+    ],
+    "rationale": "GAS-00 places the reaction flask before the delivery stopper is inserted."
+  },
+  {
+    "id": "equilibrium-vessel",
+    "label": "Equilibrium vessel",
+    "kind": "vessel",
+    "constraints": {
+      "pressureStateIsTracked": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-250ml",
+      "luer-lock-syringe",
+      "luer-lock-syringe-locked",
+      "test-tube"
+    ],
+    "rationale": "Investigation 13 prepares stock equilibria in 250 mL beakers, trials in test tubes, and the pressure demonstration in a Luer-lock syringe; the active vessel carries the mixture or pressure state without implying a quantitative concentration."
+  },
+  {
+    "id": "thermal-bath",
+    "label": "Temperature bath",
+    "kind": "vessel",
+    "constraints": {
+      "bathTemperatureIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-250ml"
+    ],
+    "rationale": "BATH-01 through BATH-03 place the bath beaker, add hot or ice water, and insert a thermometer."
+  },
+  {
+    "id": "calorimeter-vessel",
+    "label": "Calorimeter vessel",
+    "kind": "vessel",
+    "constraints": {
+      "insulated": true
+    },
+    "allowedEquipmentIds": [
+      "foam-cup-calorimeter",
+      "hand-warmer-calorimeter",
+      "polystyrene-cup-8oz"
+    ],
+    "rationale": "CAL-01 nests the cup calorimeter on the stirrer; the nested cups are the insulating boundary."
+  },
+  {
+    "id": "immersed-probe-vessel",
+    "label": "Vessel a probe is immersed in",
+    "kind": "vessel",
+    "constraints": {
+      "contact": "immersed",
+      "mustHoldEnoughLiquidToCoverProbe": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml",
+      "foam-cup-calorimeter",
+      "hand-warmer-calorimeter",
+      "polystyrene-cup-8oz",
+      "test-tube"
+    ],
+    "rationale": "Distinct from analyte-receiver: the constraint is liquid depth over the probe, not swirlability under a burette tip. Cycle 09 added beaker-150ml and erlenmeyer-flask-250ml on the strength of two source rows rather than convenience: Investigation 14 TIT-03 places a 'flask/beaker' under the tip and TIT-04 then immerses the probe in whichever was chosen, and Investigation 4 T-02/T-04 measures the beverage aliquot into a flask and inserts the probe there. A vessel that is both an analyte-receiver and an immersed-probe-vessel must satisfy both roles; see analyte-receiver.receiverSelection for which is correct for a given endpoint.",
+    "distinguishedFrom": [
+      "analyte-receiver"
+    ]
+  },
+  {
+    "id": "bonding-test-vessel",
+    "label": "Bonding test vessel",
+    "kind": "vessel",
+    "constraints": {
+      "microscaleAmountIsTeacherApproved": true,
+      "freshMicrosamplePerTestLine": true,
+      "nonDestructiveTestsPrecedeDestructive": true
+    },
+    "allowedEquipmentIds": [
+      "test-tube",
+      "watch-glass"
+    ],
+    "rationale": "K-01 labels one test location per sample and test line, and Investigation 6 section 9 consumes a fresh microsample for each line unless the teacher approves otherwise, so the vessel identity is part of the evidence. Two tests may share one line's portion only when the non-destructive one runs first: magnetism before a melting stage, never after it. Not reaction-vessel, which carries Investigation 10's mustBeSealedForGasCollection constraint and misdescribes an open test tube."
+  },
+  {
+    "id": "extraction-funnel",
+    "label": "Liquid-liquid extraction funnel",
+    "kind": "vessel",
+    "constraints": {
+      "mustBeStoppedBeforeInversion": true,
+      "ventingIsTeacherConfigured": true,
+      "phaseVolumesAreTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "separatory-funnel"
+    ],
+    "rationale": "Investigation 9 supplies a separatory funnel for liquid-liquid and acid-base extraction. Finding 3.5 marks venting, layer labelling, and emulsion recovery R/C, so the role records that they are required and configured rather than fixing an interval."
+  },
+  {
+    "id": "phase-receiver",
+    "label": "Labelled receiver for a separated phase",
+    "kind": "vessel",
+    "constraints": {
+      "mustCarryFractionProvenance": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-250ml",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml",
+      "side-arm-filter-flask",
+      "test-tube"
+    ],
+    "rationale": "E-07 drains one layer into its labelled vessel and retains the other. §9 requires each fraction to keep identity and provenance, so the constraint is the label rather than the glassware.",
+    "distinguishedFrom": [
+      "receiving-vessel"
+    ]
+  },
+  {
+    "id": "heated-liquid-vessel",
+    "label": "Vessel holding a liquid sample for heating",
+    "kind": "vessel",
+    "constraints": {
+      "heatSafe": true,
+      "contentsMustBeIdentified": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml"
+    ],
+    "rationale": "Investigation 12 CA-01 through CA-03 uses a clean, dry 150 mL beaker for the 100.0 mL hot-water sample. The broader beaker family remains valid for the reusable operation, but no role fixes a temperature."
+  },
+  {
+    "id": "final-volume-vessel",
+    "label": "Vessel with an approved final-volume endpoint",
+    "kind": "vessel",
+    "constraints": {
+      "finalVolumeAndToleranceAreTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "test-tube",
+      "volumetric-flask"
+    ],
+    "rationale": "Investigation 2 B-11 uses the 100.0 mL flask mark and D-03 uses the instructor-approved standard volume in the stated test-tube series. The role records the endpoint vessel without resolving the 10.00 mL versus 10.0 mL confirmation point."
+  },
+  {
+    "id": "equilibrium-rack",
+    "label": "Equilibrium tube rack",
+    "kind": "vessel",
+    "constraints": {
+      "preservesTubeOrder": true
+    },
+    "allowedEquipmentIds": [
+      "sample-rack"
+    ],
+    "rationale": "C-07 and R-06 use racks to keep trial tubes organized and to present the final six-color evidence sequence."
+  },
+  {
+    "id": "equilibrium-mixture-receiver",
+    "label": "Equilibrium mixture receiver",
+    "kind": "vessel",
+    "constraints": {
+      "preservesMixtureIdentity": true
+    },
+    "allowedEquipmentIds": [
+      "luer-lock-syringe",
+      "test-tube"
+    ],
+    "rationale": "C-07 receives trial aliquots in test tubes and P-01 receives the soda-indicator mixture in the sealed syringe apparatus."
+  },
+  {
+    "id": "provenance-matched-sample-receiver",
+    "label": "Original labelled sample receiver",
+    "kind": "vessel",
+    "constraints": {
+      "mustMatchSourceProvenance": true,
+      "crossSampleReturnForbidden": true
+    },
+    "allowedEquipmentIds": [
+      "test-tube"
+    ],
+    "rationale": "Investigation 2 S-09 returns each cuvette portion to the original standard or unknown test tube. The role requires the receiver identity to match the sample provenance instead of accepting any chemically compatible vessel.",
+    "distinguishedFrom": [
+      "receiving-vessel",
+      "phase-receiver"
+    ]
+  },
+  {
+    "id": "recovery-vessel",
+    "label": "Named fraction or cleanup vessel",
+    "kind": "vessel",
+    "constraints": {
+      "retainsProvenance": true
+    },
+    "allowedEquipmentIds": [
+      "watch-glass",
+      "filter-paper",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml",
+      "beaker-250ml",
+      "side-arm-filter-flask",
+      "waste-beaker"
+    ],
+    "rationale": "Physical handling retains the named fraction without inferring identity or yield."
+  },
+  {
+    "id": "color-depth-comparison-vessel",
+    "label": "Paired color-depth comparison tube",
+    "kind": "vessel",
+    "constraints": {
+      "mustMatchComparisonArm": true,
+      "readsQuantity": "length"
+    },
+    "allowedEquipmentIds": [
+      "test-tube"
+    ],
+    "rationale": "Investigation 2 V-01 fills a dedicated comparison tube for each arm of the paired visual method, and V-02 then removes solution from the standard arm only. The receiving tube is a material endpoint distinct from the comparison apparatus that holds the pair over the white field, and distinct from the original labelled tube a measured cuvette portion is returned to at S-09.",
+    "distinguishedFrom": [
+      "receiving-vessel",
+      "provenance-matched-sample-receiver",
+      "color-depth-comparison-apparatus"
+    ]
+  },
+  {
+    "id": "filling-funnel",
+    "label": "Filling funnel",
+    "kind": "vessel",
+    "constraints": {
+      "use": "temporary filling aid",
+      "mustBeRemovedBeforeReading": true,
+      "distinctFromFiltration": true
+    },
+    "allowedEquipmentIds": [
+      "funnel"
+    ],
+    "rationale": "A funnel seated in the mouth of a narrow-necked vessel while a liquid is poured or a weighed solid is tipped in, and removed before the volume is read or the flask is brought to its mark. Decided by the teacher on 2026-09-26 for transmittance-dilution's 25 mL cylinder and widened on 2026-10-04 to the volumetric flask for Make a Solution; no dated plan states either practice, so no source example is cited. It cannot satisfy the filtration-funnel or burette-filling-funnel roles.",
+    "distinguishedFrom": [
+      "burette-filling-funnel",
+      "filtration-funnel"
+    ]
+  },
+  {
+    "id": "narrow-necked-vessel",
+    "label": "Narrow-necked vessel filled through a funnel",
+    "kind": "vessel",
+    "constraints": {},
+    "allowedEquipmentIds": [
+      "graduated-cylinder-10ml",
+      "graduated-cylinder-25ml",
+      "volumetric-flask"
+    ],
+    "rationale": "A vessel whose mouth is too narrow to pour or tip into without a filling funnel, and which has a funnel seat in its mouth: the 25 mL graduated cylinder (transmittance-dilution, decided by the teacher on 2026-09-26) and the 100 mL volumetric flask (Make a Solution, decided on 2026-10-04). No dated plan states either practice, so no source example is cited."
+  },
+  {
+    "id": "working-portion-vessel",
+    "label": "Working-portion vessel",
+    "kind": "vessel",
+    "constraints": {},
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml"
+    ],
+    "rationale": "A clean vessel that holds an unmeasured working portion poured from a stock bottle, so that no pipette or other tool enters the stock. Decided by the teacher on 2026-09-26 for transmittance-dilution (a simulator-generated technique with no dated plan), so no source example is cited."
+  },
+  {
+    "id": "pipette-liquid-source",
+    "label": "Liquid drawn by a pipette",
+    "kind": "vessel",
+    "constraints": {},
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "test-tube"
+    ],
+    "rationale": "An open vessel whose liquid a transfer pipette draws up: a working portion in a beaker, or a prepared sample in a test tube. A stock bottle is never one. Decided by the teacher on 2026-09-26 for transmittance-dilution (a simulator-generated technique with no dated plan), so no source example is cited."
+  }
+]

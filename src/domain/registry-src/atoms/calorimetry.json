@@ -1,0 +1,746 @@
+[
+  {
+    "id": "atom.place.assemble-calorimeter",
+    "family": "calorimetry",
+    "documentationLabel": "Add one source-stated stage to the calorimeter assembly",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "calorimeter-vessel"
+    ],
+    "optionalRoles": [
+      "stirring-device",
+      "calorimeter-cover",
+      "immersed-probe-instrument"
+    ],
+    "proceduralConstraints": [
+      "Assembly is ordered: stirrer, outer cup, nested inner cup, cover, then probe; each action records only the stage it physically adds.",
+      "The probe bulb must be immersed once liquid is added and must not touch the cup bottom or sides."
+    ],
+    "evidence": "the named component seated in the current calorimeter assembly stage",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "CAL-01",
+        "basis": "F/R"
+      },
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-01",
+        "basis": "M/F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "CAL-01"
+      },
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "CAL-04"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.read-immersed-probe",
+    "family": "calorimetry",
+    "documentationLabel": "Read an immersed probe",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "immersed-probe-instrument",
+      "immersed-probe-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "A reading taken before the value stabilises is a different measurement from a stable or peak reading; keep the evidence kinds distinct.",
+      "The probe must be immersed for the reading to be valid."
+    ],
+    "evidence": "temperature reading tagged live, stable, peak, or timed",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-04",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-09",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "CA-05",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P1-08"
+      }
+    ]
+  },
+  {
+    "id": "atom.record.temperature-time-series",
+    "family": "calorimetry",
+    "documentationLabel": "Record a temperature-time series",
+    "verb": "record",
+    "allowedInteractionTypes": [
+      "recordTimeSeries"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "immersed-probe-instrument",
+      "timing-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The sampling interval and trial count are teacher-configured.",
+      "Each point keeps the unit and the instrument precision it was read at."
+    ],
+    "evidence": "time-temperature series scoped to one trial",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "CA-10",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.dilute.used-calorimetry-solution",
+    "family": "calorimetry",
+    "documentationLabel": "Dilute a used calorimetry solution before disposal",
+    "verb": "dilute",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "calorimeter-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The source requires dilution before disposal, but does not convert the wash bottle into a calibrated measuring device.",
+      "The action must preserve the calorimeter capacity limit and may not bypass the following designated-waste transfer."
+    ],
+    "evidence": "used calorimetry solution visibly diluted in the assembled vessel before disposal",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-11",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P1-D03"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.dispose-calorimetry-waste",
+    "family": "calorimetry",
+    "documentationLabel": "Dispose of diluted calorimetry solution in the designated receiver",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "calorimeter-vessel",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The solution must be diluted before this transfer is accepted.",
+      "The destination is the teacher-designated waste receiver, never an inferred sink or ordinary receiving vessel."
+    ],
+    "evidence": "assembled calorimeter emptied into the designated waste receiver after dilution",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-11",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P1-D04"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.calorimetry-volume-device",
+    "family": "calorimetry",
+    "documentationLabel": "Place the clean graduated volume device for a calorimetry measurement",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "variable-volume-measuring-device"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The device is clean, upright, and empty before water is added.",
+      "Placement creates no volume evidence; the following measurement action must read the stated volume."
+    ],
+    "evidence": "clean graduated device staged for the current calorimetry scope",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-02",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "VOL-01"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.calorimetry-weighing-vessel",
+    "family": "calorimetry",
+    "documentationLabel": "Place the empty weighing vessel on the balance",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "balance-instrument",
+      "weighed-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The configured disposable weighing vessel must be empty and dry.",
+      "Placement precedes taring and does not itself claim a mass."
+    ],
+    "evidence": "empty weighing vessel seated on the balance pan",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-07",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P1-15"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.calorimetry-solid-portion",
+    "family": "calorimetry",
+    "documentationLabel": "Dispense the calorimetry solid into its weighing vessel",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "solid-reagent-source",
+      "weighed-vessel"
+    ],
+    "optionalRoles": [
+      "solid-transfer-tool"
+    ],
+    "proceduralConstraints": [
+      "The stock identity is preserved and the portion is adjusted in small increments.",
+      "The balance reading, not the transfer literal, becomes the trial mass evidence."
+    ],
+    "evidence": "identified solid portion present in the weighing vessel for a balance read",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-07",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P1-17"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.calorimetry-heating-vessel",
+    "family": "calorimetry",
+    "documentationLabel": "Place the water-filled vessel on the heating instrument",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "heated-liquid-vessel",
+      "heating-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The heating surface is off while the correctly identified water vessel is placed.",
+      "No assigned inquiry solid is present in the hot zone during calibration."
+    ],
+    "evidence": "water-filled vessel seated on the heating surface with heat initially off",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "CA-02",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P2-H04"
+      }
+    ]
+  },
+  {
+    "id": "atom.heat.calorimetry-liquid-to-target",
+    "family": "calorimetry",
+    "documentationLabel": "Heat and monitor the calibration water to its approved range",
+    "verb": "heat",
+    "allowedInteractionTypes": [
+      "placeInInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "heated-liquid-vessel",
+      "heating-instrument"
+    ],
+    "optionalRoles": [
+      "stirring-device",
+      "immersed-probe-instrument"
+    ],
+    "proceduralConstraints": [
+      "The approximately 50 degrees C endpoint remains a measured range, not a hidden exact answer.",
+      "Heat is stopped only after a current temperature reading reaches the teacher-configured tolerance."
+    ],
+    "evidence": "heated water sample with heat stopped at the observed approved range",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "CA-02",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P2-H09"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.remove-calorimetry-heating-vessel",
+    "family": "calorimetry",
+    "documentationLabel": "Remove the heated water vessel after heat is off",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "heated-liquid-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Heat must be off before the hot-water vessel leaves the instrument.",
+      "The vessel stays identified as the hot sample and begins no unrecorded mixing step."
+    ],
+    "evidence": "heated water vessel on the bench, ready for the immediate temperature read and transfer",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "CA-03",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:hand-warmer-calorimetry",
+        "actionId": "P2-H10"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.control-calorimetry-stirrer",
+    "family": "calorimetry",
+    "documentationLabel": "Control the calorimetry stirring device",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stirring-device"
+    ],
+    "optionalRoles": [
+      "calorimeter-vessel"
+    ],
+    "proceduralConstraints": [
+      "The control action must target the named stirring apparatus; a notebook entry alone cannot substitute for the apparatus state.",
+      "Heating remains off while the approved stirring condition is established."
+    ],
+    "evidence": "configured stirring state without a splash",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-06",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.identify-temperature-peak",
+    "family": "calorimetry",
+    "documentationLabel": "Identify the true peak temperature from the probe stream",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "immersed-probe-instrument",
+      "immersed-probe-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Peak evidence must be selected from the named probe series, not replaced with a configured expected value or the first reading.",
+      "The probe must remain immersed in the named calorimetry vessel for the series."
+    ],
+    "evidence": "highest observed temperature in the named calorimetry series",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-09",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.wait-calorimetry-interval",
+    "family": "calorimetry",
+    "documentationLabel": "Wait through the configured calorimetry interval",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "timing-instrument"
+    ],
+    "optionalRoles": [
+      "calorimeter-vessel"
+    ],
+    "proceduralConstraints": [
+      "The action completes only after the named timer reaches the approved interval; a written claim of elapsed time is not a substitute for the timing instrument."
+    ],
+    "evidence": "configured calorimetry interval elapsed",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "CA-09",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.read-timed-temperature",
+    "family": "calorimetry",
+    "documentationLabel": "Read the temperature at the configured calorimetry time",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "immersed-probe-instrument",
+      "immersed-probe-vessel",
+      "timing-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The timed reading follows the named elapsed interval and remains distinct from a peak or live reading.",
+      "The probe must be immersed in the named vessel when the reading is acquired."
+    ],
+    "evidence": "temperature reading at the configured calorimetry interval",
+    "sourceExamples": [
+      {
+        "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "CA-10",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  }
+]

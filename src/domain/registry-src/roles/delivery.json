@@ -1,0 +1,445 @@
+[
+  {
+    "id": "variable-volume-measuring-device",
+    "label": "Variable-volume measuring device",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "measured",
+      "volumeDelivery": "variable",
+      "readsQuantity": "volume"
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "burette-50ml",
+      "graduated-cylinder",
+      "graduated-cylinder-10ml",
+      "graduated-cylinder-25ml",
+      "graduated-pipette-10ml",
+      "luer-lock-syringe"
+    ],
+    "prohibitedEquipmentIds": [
+      "volumetric-flask",
+      "wash-bottle",
+      "beral-pipette"
+    ],
+    "rationale": "Graduated apparatus can deliver any volume within its range and is read by the student. A volumetric flask holds one calibrated volume and cannot serve here; a wash bottle and a Beral pipette are not calibrated at all."
+  },
+  {
+    "id": "fixed-volume-delivery-device",
+    "label": "Fixed-volume calibrated device",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "measured",
+      "volumeDelivery": "fixed",
+      "readsQuantity": "none"
+    },
+    "allowedEquipmentIds": [
+      "volumetric-flask"
+    ],
+    "prohibitedEquipmentIds": [
+      "graduated-cylinder",
+      "graduated-cylinder-10ml",
+      "graduated-cylinder-25ml",
+      "burette-50ml"
+    ],
+    "rationale": "A single calibration mark defines the volume, so the student fills to the mark instead of reading a scale. Substituting a graduated device changes the measurement claim the source makes."
+  },
+  {
+    "id": "measured-solvent-source",
+    "label": "Measured solvent delivery",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "measured",
+      "readsQuantity": "volume"
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "burette-50ml",
+      "graduated-cylinder",
+      "graduated-cylinder-10ml",
+      "graduated-cylinder-25ml",
+      "graduated-pipette-10ml",
+      "volumetric-flask"
+    ],
+    "prohibitedEquipmentIds": [
+      "wash-bottle",
+      "distilled-water-bottle"
+    ],
+    "rationale": "Investigation 5 states an approved solvent amount for the developing chamber and Investigation 3 states about 20 mL of distilled water. Investigation 12 CA-07 transfers the already measured 100.0 mL hot-water sample from its 150 mL beaker into the calorimeter, so that beaker may carry measured-volume provenance forward. Delivering any of these from a wash bottle would present an unmeasured stream as a stated volume."
+  },
+  {
+    "id": "rinse-water-source",
+    "label": "Rinse-water delivery",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured",
+      "readsQuantity": "none"
+    },
+    "allowedEquipmentIds": [
+      "distilled-water-bottle",
+      "wash-bottle"
+    ],
+    "prohibitedEquipmentIds": [
+      "burette-50ml",
+      "graduated-cylinder",
+      "graduated-cylinder-10ml",
+      "graduated-cylinder-25ml",
+      "volumetric-flask"
+    ],
+    "rationale": "The manual rinses with small quantities of water and never assigns the rinse a volume. Using a calibrated device here would invent a quantity the source does not state.",
+    "distinguishedFrom": [
+      "measured-solvent-source"
+    ]
+  },
+  {
+    "id": "liquid-source",
+    "label": "Bulk liquid source",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured"
+    },
+    "allowedEquipmentIds": [
+      "distilled-water-bottle",
+      "dropper-bottle",
+      "naoh-bottle",
+      "propanol-bottle",
+      "reagent-bottle",
+      "rubbing-alcohol-bottle",
+      "sample-bottle",
+      "unknown-acid-bottle",
+      "wash-bottle",
+      "sample-bottle-1l",
+      "distilled-water-bottle-2l"
+    ],
+    "rationale": "Stock containers and droppers from which a graduated device measures a stated volume. They originate the liquid but do not establish the measurement precision. The user-configured stock variants retain the permitted bottle delivery mode; only their stock capacities change, not measurement precision."
+  },
+  {
+    "id": "solid-reagent-source",
+    "label": "Solid reagent source",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured"
+    },
+    "allowedEquipmentIds": [
+      "reagent-bottle",
+      "sample-bottle",
+      "small-vial"
+    ],
+    "rationale": "Named solids may be supplied in a small vial or stock bottle. The source delivers the approximate portion; the balance produces the recorded mass.",
+    "distinguishedFrom": [
+      "liquid-source"
+    ]
+  },
+  {
+    "id": "precipitating-reagent-source",
+    "label": "Precipitating-reagent source",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured",
+      "excessIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "burette-50ml",
+      "graduated-cylinder",
+      "graduated-cylinder-10ml",
+      "graduated-cylinder-25ml",
+      "reagent-bottle"
+    ],
+    "rationale": "The two Investigation 3 phases deliver carbonate from different vessels: PR-11 pours prepared Na2CO3 solution out of the practice beaker, INQ-02 draws 0.50 M Na2CO3 from a reagent container. Finding 12 (R/C) leaves the excess to the student within teacher-approved constraints, so the role admits both and fixes neither the vessel nor the amount."
+  },
+  {
+    "id": "acidifying-reagent-source",
+    "label": "Acidifying reagent source",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "measured",
+      "volumeIsTeacherConfigured": true,
+      "mustNotContactSolidOxidiser": true
+    },
+    "allowedEquipmentIds": [
+      "graduated-cylinder",
+      "graduated-cylinder-10ml",
+      "graduated-cylinder-25ml",
+      "graduated-pipette-10ml",
+      "reagent-bottle"
+    ],
+    "prohibitedEquipmentIds": [
+      "wash-bottle",
+      "distilled-water-bottle",
+      "beral-pipette"
+    ],
+    "rationale": "Investigation 8 PA-03 adds no more than 10 mL of 6 M H2SO4 to acidify the standard, and HP-02 acidifies each peroxide aliquot with the approved volume. The volume is bounded but never fixed, so the role requires a device that reads a volume and refuses uncalibrated streams. mustNotContactSolidOxidiser records S-05: the acid is delivered to the analyte, never to solid KMnO4.",
+    "distinguishedFrom": [
+      "titrant-source",
+      "rinse-water-source"
+    ]
+  },
+  {
+    "id": "mixture-source",
+    "label": "Mixture being filtered",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured",
+      "pourRateIsValidated": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml"
+    ],
+    "rationale": "FD-06 requires a slow pour without overflow, so the source vessel is part of the validated behaviour."
+  },
+  {
+    "id": "sample-source",
+    "label": "Sample source",
+    "kind": "delivery",
+    "constraints": {},
+    "allowedEquipmentIds": [
+      "beral-pipette",
+      "distilled-water-bottle",
+      "graduated-pipette-10ml",
+      "reagent-bottle",
+      "sample-bottle",
+      "small-vial",
+      "test-tube",
+      "sample-bottle-1l",
+      "distilled-water-bottle-1l",
+      "distilled-water-bottle-2l"
+    ],
+    "rationale": "The container or pipette a measured sample is drawn from when the source step does not constrain the delivery precision. A distilled-water bottle is included when the approved water volume is the measured source liquid. The user-configured 1 L and 2 L stock variants retain the permitted bottle delivery mode; only their stock capacities change, not measurement precision."
+  },
+  {
+    "id": "titrant-delivery-device",
+    "label": "Burette",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "measured",
+      "volumeDelivery": "variable",
+      "readsQuantity": "volume",
+      "requiresConditioningRinse": true
+    },
+    "allowedEquipmentIds": [
+      "burette-50ml"
+    ],
+    "rationale": "ST-01 conditions and fills the burette and records an initial reading before any titrant is delivered."
+  },
+  {
+    "id": "titrant-source",
+    "label": "Titrant stock",
+    "kind": "delivery",
+    "constraints": {
+      "concentrationIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "naoh-bottle",
+      "reagent-bottle"
+    ],
+    "rationale": "Investigation 4 leaves the NaOH concentration to the student's approved plan, so the stock label is configuration, not a fixed value."
+  },
+  {
+    "id": "indicator-source",
+    "label": "Indicator dropper",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured",
+      "indicatorChoiceIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "dropper-bottle",
+      "phenolphthalein-dropper"
+    ],
+    "rationale": "PR-02 adds a few drops; PR-04 lets the student select the indicator. Neither states a volume."
+  },
+  {
+    "id": "stress-reagent-source",
+    "label": "Equilibrium stress reagent",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured",
+      "stressIdentityIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "distilled-water-bottle",
+      "dropper-bottle",
+      "naoh-bottle",
+      "reagent-bottle",
+      "small-vial",
+      "unknown-acid-bottle"
+    ],
+    "rationale": "Investigation 13 applies approved concentration stresses from labelled droppers, reagent containers, small vials, and distilled water; the reagent identity and amount remain source- or teacher-configured."
+  },
+  {
+    "id": "reactant-solid-source",
+    "label": "Solid reactant source",
+    "kind": "delivery",
+    "constraints": {
+      "massIsStudentWeighed": true,
+      "surfaceAreaClassIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "marble-chips",
+      "reagent-bottle",
+      "sample-bottle",
+      "small-vial"
+    ],
+    "rationale": "T-06 and T-07 select a chip-size class and weigh CaCO3 within an approved range, and T-11 adds it to the acid. The role fixes where the solid comes from and leaves both the mass and the surface-area class to the student and the teacher, because Investigation 10 confirmation point 2 keeps the treatment ranges open. Distinct from solid-reagent-source, whose rationale is Investigation 3's bottled powders."
+  },
+  {
+    "id": "bonding-test-solvent-source",
+    "label": "Bonding test solvent or reagent source",
+    "kind": "delivery",
+    "constraints": {
+      "solventIdentityIsTeacherApproved": true,
+      "microscaleAmountIsTeacherApproved": true,
+      "hoodControlledSolventsRequireTeacherControl": true
+    },
+    "allowedEquipmentIds": [
+      "distilled-water-bottle",
+      "naoh-bottle",
+      "reagent-bottle",
+      "reagent-bottle-1l"
+    ],
+    "rationale": "K-03 applies the selected solvent or reagent. Investigation 6 finding 3 lists water, ethanol, hexanes, 0.1 M HCl and 0.1 M NaOH as candidates and finding 5 keeps hexanes and iodine in the hood under teacher control, so the role names the container and leaves both the identity and the amount to the approved panel. The user-configured 1 L stock variant retains the permitted bottle delivery mode; only its stock capacity changes, not measurement precision."
+  },
+  {
+    "id": "extraction-phase-source",
+    "label": "Vessel an extraction phase is loaded from",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured",
+      "phaseIdentityMustBeLabelled": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-250ml",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml",
+      "graduated-cylinder",
+      "graduated-cylinder-10ml",
+      "graduated-cylinder-25ml",
+      "reagent-bottle"
+    ],
+    "rationale": "E-03 and E-08 load approved phases and fresh washes into the funnel, and the source names no vessel for either: students choose the sequence and volumes (§10). The role admits any vessel the approved plan could have prepared the phase in and requires the phase to carry a label, which is what finding 3.5 asks for.",
+    "distinguishedFrom": [
+      "measured-solvent-source"
+    ]
+  },
+  {
+    "id": "weighed-sample-source",
+    "label": "Vessel a pre-weighed sample portion is transferred out of",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured",
+      "carriesRecordedStartingMass": true
+    },
+    "allowedEquipmentIds": [
+      "reagent-bottle",
+      "sample-bottle",
+      "small-vial",
+      "watch-glass",
+      "weigh-boat"
+    ],
+    "rationale": "E-01 records the starting Quick Ache Relief mass before E-02 begins, so the container the portion leaves is the one the balance already read. It is distinct from solid-reagent-source, which delivers an approximate portion from bulk stock with no recorded mass of its own.",
+    "distinguishedFrom": [
+      "solid-reagent-source"
+    ]
+  },
+  {
+    "id": "drying-agent-source",
+    "label": "Drying-agent source",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured",
+      "endpointIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "reagent-bottle",
+      "small-vial"
+    ],
+    "rationale": "Investigation 9 supplies MgSO4 with no amount and no endpoint (finding 3.3, 3.5). The role exists so drying the organic phase is a real transfer, and leaves both the quantity and the visual endpoint configured."
+  },
+  {
+    "id": "photometric-aliquot-tool",
+    "label": "Photometric aliquot tool",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured",
+      "readsQuantity": "none",
+      "carriesTimeCoupledSample": true
+    },
+    "allowedEquipmentIds": [
+      "beral-pipette",
+      "graduated-pipette-10ml"
+    ],
+    "prohibitedEquipmentIds": [
+      "wash-bottle"
+    ],
+    "rationale": "K-04 fills and inserts the cuvette 'as approved without delaying unrecorded time', so the tool that moves a reacting sample into the cuvette is chosen by the approved plan rather than by a stated volume. It is distinct from variable-volume-measuring-device because the source assigns this step no measurement; the quantity that matters is the elapsed time, not the aliquot.",
+    "distinguishedFrom": [
+      "variable-volume-measuring-device",
+      "sample-source"
+    ]
+  },
+  {
+    "id": "equilibrium-mixture-source",
+    "label": "Prepared equilibrium mixture source",
+    "kind": "delivery",
+    "constraints": {
+      "qualitativePortionAllowed": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-250ml",
+      "luer-lock-syringe"
+    ],
+    "rationale": "C-07 and P-10 transfer a prepared equilibrium mixture from its stock beaker or syringe without inventing an unsupported aliquot volume."
+  },
+  {
+    "id": "measured-liquid-source",
+    "label": "Measured liquid source",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "measured",
+      "readsQuantity": "volume",
+      "preservesMeasuredProvenance": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "graduated-cylinder",
+      "graduated-cylinder-10ml",
+      "graduated-cylinder-25ml",
+      "graduated-pipette-10ml",
+      "sample-bottle",
+      "volumetric-flask"
+    ],
+    "rationale": "A measured aliquot may be carried forward from a graduated source without calling it a solvent. The role preserves the authored volume provenance while leaving the liquid identity to the source vessel.",
+    "distinguishedFrom": [
+      "measured-solvent-source",
+      "liquid-source"
+    ]
+  },
+  {
+    "id": "transfer-pipette",
+    "label": "Transfer pipette",
+    "kind": "delivery",
+    "constraints": {
+      "deliveryMode": "unmeasured",
+      "readsQuantity": "none"
+    },
+    "allowedEquipmentIds": [
+      "beral-pipette"
+    ],
+    "rationale": "A disposable transfer pipette that carries a small unmeasured volume, as when filling a cuvette. Decided by the teacher on 2026-09-26 for transmittance-dilution (a simulator-generated technique with no dated plan), so no source example is cited.",
+    "distinguishedFrom": [
+      "photometric-aliquot-tool",
+      "variable-volume-measuring-device"
+    ]
+  }
+]

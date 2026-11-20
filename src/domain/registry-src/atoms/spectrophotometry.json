@@ -1,0 +1,1184 @@
+[
+  {
+    "id": "atom.place.photometer",
+    "family": "spectrophotometry",
+    "documentationLabel": "Place the photometer on the bench",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The instrument must exist on the bench before any read; a read from an instrument that was never placed is a lifecycle defect."
+    ],
+    "evidence": "instrument available at its station",
+    "sourceExamples": [
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-08",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-place-spectrophotometer"
+      },
+      {
+        "owner": "technique:crystal-violet-spectrophotometer-calibration",
+        "actionId": "cv11-place-spectrophotometer"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.fill-cuvette",
+    "family": "spectrophotometry",
+    "documentationLabel": "Fill a cuvette with the sample",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "sample-source",
+      "photometer-sample-holder"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Conditioning and orienting the cuvette are separate authored steps wherever the source states them."
+    ],
+    "evidence": "cuvette holding the named sample",
+    "sourceExamples": [
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-09",
+        "basis": "M/R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:crystal-violet-spectrophotometer-calibration",
+        "actionId": "cv11-fill-cuvette-05"
+      },
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-r10-0-fill-cuvette"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.insert-cuvette",
+    "family": "spectrophotometry",
+    "documentationLabel": "Insert the cuvette into the photometer",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-instrument",
+      "photometer-sample-holder"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The blank must have been read before a sample cuvette is inserted for a quantitative read."
+    ],
+    "evidence": "cuvette seated in the instrument slot",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "SPEC-02",
+        "basis": "F"
+      },
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-04",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:crystal-violet-spectrophotometer-calibration",
+        "actionId": "cv11-insert-cuvette-05"
+      },
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-r10-0-insert-cuvette"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.blank-photometer",
+    "family": "spectrophotometry",
+    "documentationLabel": "Blank and zero the photometer",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-instrument",
+      "photometer-sample-holder"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The blank identity and wavelength are teacher-configured confirmation points in Investigations 1, 2, and 11.",
+      "Zeroing must be a state transition the later reads depend on, not a notebook note."
+    ],
+    "evidence": "instrument zeroed at the configured wavelength",
+    "sourceExamples": [
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "C-06",
+        "basis": "M/C"
+      },
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "SPEC-01",
+        "basis": "F/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:crystal-violet-spectrophotometer-calibration",
+        "actionId": "cv11-prepare-approved-blank"
+      },
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-zero-instrument"
+      },
+      {
+        "owner": "technique:crystal-violet-spectrophotometer-calibration",
+        "actionId": "cv11-zero-spectrophotometer"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.read-photometer",
+    "family": "spectrophotometry",
+    "documentationLabel": "Read the photometer",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-instrument"
+    ],
+    "optionalRoles": [
+      "photometer-sample-holder"
+    ],
+    "proceduralConstraints": [
+      "Reading and recording are separate steps; the reading is simulator output and the record is student evidence.",
+      "Preserve the source's quantity: percent transmittance and absorbance are not interchangeable."
+    ],
+    "evidence": "instrument reading with its unit and precision",
+    "sourceExamples": [
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-10",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "C-07",
+        "basis": "M/R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-r10-0-read-percent-t"
+      },
+      {
+        "owner": "technique:crystal-violet-spectrophotometer-calibration",
+        "actionId": "cv11-read-absorbance-05"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.configure-photometer",
+    "family": "spectrophotometry",
+    "documentationLabel": "Configure the photometer wavelength and measured quantity",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument",
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The measurement wavelength is an open confirmation point in Investigations 1, 2, and 11. This atom records the teacher's value; it never supplies a default and never derives one from the sample.",
+      "The configured quantity must be named as percent transmittance, decimal transmittance, or absorbance, and may not change between the blank and the reads it authorises.",
+      "This is a configuration, not a measurement of the sample: it produces no absorbance or transmittance evidence of its own."
+    ],
+    "evidence": "recorded wavelength and measured quantity for the instrument",
+    "sourceExamples": [
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-01",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "C-05",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-record-wavelength"
+      },
+      {
+        "owner": "technique:crystal-violet-spectrophotometer-calibration",
+        "actionId": "cv11-set-approved-wavelength"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.set-active-photometer-wavelength",
+    "family": "spectrophotometry",
+    "documentationLabel": "Set the active photometer wavelength from its authored configuration",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Set the actual instrument wavelength only from existing authored configuration evidence: a scan step uses its named source-stated value, while an approved selected-wavelength step requires current teacher-approved evidence; this atom never chooses or supplies a value.",
+      "The named photometer must be available on the workbench, and changing its wavelength invalidates prior calibration readiness for that instrument.",
+      "This is an instrument-state configuration, not a sample measurement: it records the configured wavelength but produces no absorbance or transmittance reading."
+    ],
+    "evidence": "active photometer wavelength configuration with the prior calibration state cleared",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-02",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "configure-approved-wavelength-action"
+      },
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "scan-set-400-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.prepare-cuvette-optical-faces",
+    "family": "spectrophotometry",
+    "documentationLabel": "Condition, wipe, and orient the cuvette",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-sample-holder"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Investigation 1 finding 3.8 and Investigation 11 finding 3.7 both leave conditioning, orientation, and wiping unspecified (R/C). This atom records the classroom rule and must not be implemented as a stated rinse volume or as a required physical step, which would turn an R practice into a manual-stated requirement.",
+      "The cuvette this step names is the one the following read must find in the sample compartment."
+    ],
+    "evidence": "cuvette handled under the recorded teacher rule",
+    "sourceExamples": [
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-08",
+        "basis": "R/C"
+      },
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "C-07",
+        "basis": "M/R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-r10-0-condition-orient-cuvette"
+      },
+      {
+        "owner": "technique:crystal-violet-spectrophotometer-calibration",
+        "actionId": "cv11-condition-cuvette-05"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.remove-cuvette",
+    "family": "spectrophotometry",
+    "documentationLabel": "Remove the cuvette from the photometer",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-instrument",
+      "photometer-sample-holder"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Every insertion the source states has a matching removal, because the next sample cannot be seated while the previous one occupies the slot.",
+      "The blank is removed before the first sample read; removing it does not discard the zero, which is recorded evidence rather than a property of the seated cuvette."
+    ],
+    "evidence": "empty sample compartment and the cuvette back on the bench",
+    "sourceExamples": [
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "C-07",
+        "basis": "M/R"
+      },
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-08",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:crystal-violet-spectrophotometer-calibration",
+        "actionId": "cv11-remove-calibration-cuvette-05"
+      },
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-r10-0-remove-cuvette"
+      },
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "remove-blank-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.record.photometer-reading",
+    "family": "spectrophotometry",
+    "documentationLabel": "Record a photometer reading as evidence",
+    "verb": "record",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-instrument"
+    ],
+    "optionalRoles": [
+      "photometer-sample-holder"
+    ],
+    "proceduralConstraints": [
+      "Investigation 1 separates reading the instrument (P-10) from entering the value in the central table (P-11), and Investigation 11 separates K-05 from K-06. The record consumes the measurement the read produced and must not carry a value of its own; an action that supplies its own reading lets a student write down a number without having taken one.",
+      "The stored unit is the one the read's quantity fixes, so a percent transmittance can never be filed as an absorbance."
+    ],
+    "evidence": "notebook row carrying the read measurement and its unit",
+    "sourceExamples": [
+      {
+        "sourceFile": "sports-drink-blue-dye-spectroscopy_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-11",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-06",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:blue1-percent-transmittance",
+        "actionId": "i1-r10-0-record-percent-t"
+      },
+      {
+        "owner": "technique:crystal-violet-spectrophotometer-calibration",
+        "actionId": "cv11-record-absorbance-05"
+      }
+    ]
+  },
+  {
+    "id": "atom.measure.photometric-aliquot",
+    "family": "spectrophotometry",
+    "documentationLabel": "Draw a time-coupled aliquot for a photometric reading",
+    "verb": "measureVolume",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "sample-source",
+      "photometric-aliquot-tool"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Investigation 11 finding 9 states that reaction start, mixing, transfer, insertion, and the timer are time-coupled and that the simulator must record dead time, so this step never stops the clock.",
+      "The aliquot volume is part of the approved plan (K-04, R/C); the atom fixes neither a volume nor a tolerance."
+    ],
+    "evidence": "aliquot of the reacting mixture held in the transfer tool",
+    "sourceExamples": [
+      {
+        "sourceFile": "crystal-violet-rate-law_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-04",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:crystal-violet-kinetics",
+        "actionId": "measure-reacting-aliquot"
+      }
+    ]
+  },
+  {
+    "id": "atom.dilute.brass-to-approved-final-volume",
+    "family": "spectrophotometry",
+    "documentationLabel": "Dilute a brass unknown or standard to its approved final volume",
+    "verb": "dilute",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "final-volume-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The brass unknown uses the manual-stated 100.0 mL flask endpoint.",
+      "The four standards use the approved final volume without resolving the source plan confirmation point between 10.00 mL and 10.0 mL."
+    ],
+    "evidence": "mixed brass unknown or labelled standard at its approved final-volume endpoint",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "B-11",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "D-03",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "dilute-unknown-to-mark-action"
+      },
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "standard-0p200-dilute-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.brass-standard-stock-aliquot",
+    "family": "spectrophotometry",
+    "documentationLabel": "Measure and transfer the approved brass-standard stock aliquot",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "variable-volume-measuring-device",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The aliquot is the student calculation result accepted for that target standard.",
+      "The graduated pipette supplies the measurement; the stock bottle alone never claims the volume."
+    ],
+    "evidence": "calculated stock aliquot transferred into its clean labelled standard tube",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "D-02",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "standard-0p200-stock-transfer-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.prepare-photometric-blank",
+    "family": "spectrophotometry",
+    "documentationLabel": "Fill the photometer sample holder with the approved blank liquid",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "photometer-sample-holder"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The blank liquid and orientation remain part of the approved instrument method.",
+      "Filling the holder does not calibrate the instrument; insertion and the blanking control remain separate steps."
+    ],
+    "evidence": "clean sample holder filled with the approved blank liquid",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "S-04",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "prepare-blank-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.brass-color-depth-comparison",
+    "family": "spectrophotometry",
+    "documentationLabel": "Place the paired brass color-depth comparison over its white field",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "color-depth-comparison-apparatus"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The unknown and 0.400 M standard remain separately identifiable and both depth scales remain readable.",
+      "Placement creates no concentration result; the student must make and record the qualitative match and both depths."
+    ],
+    "evidence": "paired unknown and standard staged for qualitative color-depth matching",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "V-01",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "place-color-depth-comparison-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.brass-digest-to-volumetric-flask",
+    "family": "spectrophotometry",
+    "documentationLabel": "Transfer the teacher-diluted brass digest into the quantitative flask",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "mixture-source",
+      "receiving-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The complete teacher-diluted digest moves before any quantitative rinses begin.",
+      "This bulk transfer creates no new volume measurement; the later calibrated mark establishes the final 100.0 mL volume."
+    ],
+    "evidence": "bulk brass digest transferred to the identified 100 mL volumetric flask",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "B-08",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "transfer-digest-action"
+      }
+    ]
+  },
+  {
+    "id": "atom.rinse.condition-cuvette-with-sample",
+    "family": "spectrophotometry",
+    "documentationLabel": "Condition a cuvette with its next sample",
+    "verb": "rinse",
+    "allowedInteractionTypes": [
+      "rinseTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "sample-source",
+      "photometer-sample-holder"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use the same named solution that will be measured; water or another sample is not an equivalent conditioning liquid.",
+      "The configured rinse count and approximate rinse portion must come from the source or instance binding; completing the rinse does not fill the cuvette for measurement.",
+      "Wrong-sample conditioning invalidates the holder for the next read. Recovery is to empty it into the teacher-configured destination and repeat conditioning with the correct sample."
+    ],
+    "evidence": "sample holder conditioned with the provenance-matched next sample",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "S-05",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.rinse.prepare-cuvette-optical-faces",
+    "family": "spectrophotometry",
+    "documentationLabel": "Wipe and orient a filled cuvette for an optical read",
+    "verb": "rinse",
+    "allowedInteractionTypes": [
+      "rinseTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-sample-holder"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "This physical operation is used only where the source states wiping and orientation; it does not replace the evidence-only classroom-rule atom for R/C handling.",
+      "The holder must already contain the named sample. Fingerprints, droplets, an incorrect fill, or an unpreserved optical orientation invalidate the preparation.",
+      "Recovery is to clean the optical faces without changing sample identity, restore the approved orientation, and repeat this preparation before insertion."
+    ],
+    "evidence": "filled sample holder with clean optical faces in the approved orientation",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "S-06",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.dark-zero-photometer",
+    "family": "spectrophotometry",
+    "documentationLabel": "Set the photometer dark zero with an empty sample compartment",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The sample compartment must be empty and closed; a seated blank or sample is an invalid dark-zero state.",
+      "This establishes 0 percent transmittance only. A separate blank-holder operation establishes 100 percent transmittance afterward.",
+      "Opening the compartment for the blank does not erase the recorded dark-zero evidence, but a reset or wavelength change requires calibration recovery under the configured method."
+    ],
+    "evidence": "instrument dark-zeroed at 0 percent transmittance with the compartment empty",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "S-03",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.return-cuvette-to-origin",
+    "family": "spectrophotometry",
+    "documentationLabel": "Return cuvette contents to the provenance-matched original receiver",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "photometer-sample-holder",
+      "provenance-matched-sample-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The receiver must be the same labelled standard or unknown from which the cuvette contents originated.",
+      "Returning to another concentration, the blank, or an unlabeled receiver is cross-contamination and must be rejected before transfer.",
+      "If provenance cannot be proven, route the contents according to the teacher-configured waste rule; do not guess an origin."
+    ],
+    "evidence": "cuvette emptied into its provenance-matched original receiver without cross-contamination",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "S-09",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.adjust-color-depth-standard",
+    "family": "spectrophotometry",
+    "documentationLabel": "Remove solution only from the designated color-depth standard until intensities match",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "color-depth-comparison-apparatus"
+    ],
+    "optionalRoles": [
+      "waste-receiver"
+    ],
+    "proceduralConstraints": [
+      "Only the configured standard side may lose solution; removing solution from the unknown invalidates the comparison.",
+      "Adjustment is incremental and stops at the student's visual match. The atom contains no expected depth or concentration result.",
+      "Overshoot is not repaired by adding solution back under this contract; restart the paired comparison with source-backed portions."
+    ],
+    "evidence": "one-sided standard depth adjusted to the student's qualitative intensity-match endpoint",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "V-02",
+        "basis": "M/F"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.read-color-depth",
+    "family": "spectrophotometry",
+    "documentationLabel": "Acquire one named solution depth from a color-comparison scale",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "color-depth-comparison-apparatus"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "One action acquires exactly one explicitly named side: unknown or matched standard. The two depths are separate evidence identities.",
+      "The qualitative match must precede both readings, and the apparatus must remain in that matched state between them.",
+      "No expected depth, ratio, or concentration may be embedded in the atom; recording and downstream calculation consume the acquired evidence separately."
+    ],
+    "evidence": "one named unknown-or-standard solution depth acquired from the matched comparison scale",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "V-03",
+        "basis": "M/F"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.fill-color-depth-pair",
+    "family": "spectrophotometry",
+    "documentationLabel": "Fill one arm of the paired color-depth comparison",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "sample-source",
+      "color-depth-comparison-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The unknown and the known standard each get their own comparison tube; the two arms never share a receiver.",
+      "The poured portion depletes the labelled sample tube it came from and stays within the comparison tube's capacity.",
+      "This is the initial fill only. Adjusting the standard arm until the intensities match is the separate later operation."
+    ],
+    "evidence": "one comparison arm filled from its own labelled sample tube",
+    "sourceExamples": [
+      {
+        "sourceFile": "how-can-color-determine-copper-in-brass_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "V-01",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "fill-color-depth-unknown-action"
+      },
+      {
+        "owner": "technique:brass-spectrophotometry",
+        "actionId": "fill-color-depth-standard-action"
+      }
+    ]
+  }
+]

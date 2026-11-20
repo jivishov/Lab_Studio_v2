@@ -1,0 +1,396 @@
+[
+  {
+    "id": "atom.transfer.microsample-portion",
+    "family": "qualitative-analysis",
+    "documentationLabel": "Transfer a microsample portion into a labelled test vessel",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "sample-source",
+      "bonding-test-vessel"
+    ],
+    "optionalRoles": [
+      "solid-transfer-tool"
+    ],
+    "proceduralConstraints": [
+      "K-02 transfers the approved sample amount; the amount itself is confirmation point 2 and stays teacher-approved.",
+      "Each test consumes a fresh microsample in its own vessel, so one sample's portion never reaches another sample's test.",
+      "Moving a portion of a blind unknown must not change or disclose its identity."
+    ],
+    "evidence": "named sample portion present in the named test vessel",
+    "sourceExamples": [
+      {
+        "sourceFile": "bonding-in-unknown-solids_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-02",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.apply-test-solvent",
+    "family": "qualitative-analysis",
+    "documentationLabel": "Apply the selected test solvent or reagent to a microsample",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "bonding-test-solvent-source",
+      "bonding-test-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "K-03 applies the selected solvent or reagent. The identity and the amount come from the approved panel; the simulator supplies neither.",
+      "The resulting mixture is what section 9 branches on: aqueous conductivity and pH are reachable only once an aqueous test solution exists.",
+      "The solvent choice determines the waste stream, so the disposal step is not interchangeable between lines."
+    ],
+    "evidence": "test vessel holding the sample and the applied solvent, outcome unrecorded",
+    "sourceExamples": [
+      {
+        "sourceFile": "bonding-in-unknown-solids_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-03",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.read-aqueous-conductivity",
+    "family": "qualitative-analysis",
+    "documentationLabel": "Read the conductivity tester on an aqueous test solution",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "immersed-probe-instrument",
+      "bonding-test-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Finding 4 restricts the conductivity tester to metals and aqueous solutions, so the read requires an aqueous test solution to exist and never implies arbitrary dry-powder testing.",
+      "Confirmation point 4 leaves calibration and allowable phases to the teacher, so the atom asserts no units, range or threshold.",
+      "The reading itself is the student's. This atom proves the instrument and the sample are the ones the step names; it produces no value."
+    ],
+    "evidence": "student-recorded reading or category, with the instrument named",
+    "sourceExamples": [
+      {
+        "sourceFile": "bonding-in-unknown-solids_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-04",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.read-ph-indicator",
+    "family": "qualitative-analysis",
+    "documentationLabel": "Read pH paper against an aqueous test solution",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "ph-indicator-medium",
+      "bonding-test-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Section 9 branches to pH only when an aqueous test solution exists; an insoluble sample yields no-aqueous-sample rather than a pH.",
+      "The colour match is the student's reading. The simulator does not produce a pH."
+    ],
+    "evidence": "student-recorded pH or no-aqueous-sample, with the medium named",
+    "sourceExamples": [
+      {
+        "sourceFile": "bonding-in-unknown-solids_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-04",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.melting-point-sample",
+    "family": "qualitative-analysis",
+    "documentationLabel": "Stage a microsample at the melting-point apparatus",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "melting-point-instrument",
+      "bonding-test-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Confirmation point 3 leaves the apparatus, method and temperature limits unresolved, so staging the sample is the whole of what may be implemented; no heating programme runs and no melting temperature is generated.",
+      "Staging is a separate step from reading, because K-03 and K-04 are separate rows."
+    ],
+    "evidence": "microsample vessel positioned at the named instrument",
+    "sourceExamples": [
+      {
+        "sourceFile": "bonding-in-unknown-solids_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-03",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.read-melting-behavior",
+    "family": "qualitative-analysis",
+    "documentationLabel": "Read melting behaviour at the melting-point apparatus",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "melting-point-instrument",
+      "bonding-test-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The read requires the sample to be staged at the instrument. Decomposition and no-melt are outcomes the student may record; the atom does not rank them.",
+      "High versus low is the source's own resolution when a raw temperature is not available, and confirmation point 3 governs which is used."
+    ],
+    "evidence": "student-recorded temperature or high/low category, with the instrument named",
+    "sourceExamples": [
+      {
+        "sourceFile": "bonding-in-unknown-solids_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-04",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.test-magnetic-response",
+    "family": "qualitative-analysis",
+    "documentationLabel": "Test a contained microsample for magnetic response",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "magnetic-response-tool",
+      "bonding-test-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The magnet is brought near a contained sample; samples are never mixed and the sample is not touched by the magnet.",
+      "Attraction, no attraction, and ambiguous are all admissible outcomes. An ambiguous response lowers confidence rather than forcing a label."
+    ],
+    "evidence": "student-recorded attraction, no attraction, or ambiguous response",
+    "sourceExamples": [
+      {
+        "sourceFile": "bonding-in-unknown-solids_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-04",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.dispose-to-waste-stream",
+    "family": "qualitative-analysis",
+    "documentationLabel": "Dispose of a spent test mixture through the approved waste stream",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "bonding-test-vessel",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "K-06 disposes by the approved stream and S-05 requires a properly labelled, SDS-defined container, so the aqueous and organic destinations are not interchangeable.",
+      "K-05 records the result before cleanup, so disposal must not be reachable before the observation is recorded.",
+      "The stream itself stays teacher-configured; the atom enforces that a named destination is used, not which one is correct for a given reagent."
+    ],
+    "evidence": "spent mixture in the named waste receiver, test vessel empty",
+    "sourceExamples": [
+      {
+        "sourceFile": "bonding-in-unknown-solids_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-06",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.record-property-test-result",
+    "family": "qualitative-analysis",
+    "documentationLabel": "Record a direct visual property-test result",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "bonding-test-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The learner records the visible result in the named test vessel; no unprovided instrument reading or identity claim is implied."
+    ],
+    "evidence": "directly observed qualitative property-test result",
+    "sourceExamples": [
+      {
+        "sourceFile": "quick-ache-relief-component-separation_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-04",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  }
+]

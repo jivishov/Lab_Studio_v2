@@ -1,0 +1,2329 @@
+[
+  {
+    "id": "atom.place.burette-filling-funnel",
+    "family": "titration",
+    "documentationLabel": "Seat a filling funnel in the burette opening",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "burette-filling-funnel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The funnel is a temporary filling aid seated only after the burette is mounted and conditioned.",
+      "This operation is distinct from seating a filtration funnel in a support ring."
+    ],
+    "evidence": "filling funnel seated upright in the mounted burette opening",
+    "sourceExamples": [
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "ST-01",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "seat-burette-funnel"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-seat-burette-funnel"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "fill-practice-burette-seat-funnel"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-seat-burette-funnel"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.remove-burette-filling-funnel",
+    "family": "titration",
+    "documentationLabel": "Remove the filling funnel before reading the burette",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "burette-filling-funnel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The funnel is removed after filling and before the initial meniscus is read.",
+      "Set the detached funnel on the workbench so retained drops cannot enter after the reading sequence begins."
+    ],
+    "evidence": "filling funnel detached from the burette and placed on the workbench",
+    "sourceExamples": [
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "ST-01",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "remove-burette-funnel"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-remove-burette-funnel"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "fill-practice-burette-remove-funnel"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-remove-burette-funnel"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.mount-burette",
+    "family": "titration",
+    "documentationLabel": "Mount the burette on its support",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "burette-support"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The burette must be clamped over the analyte receiver before any titrant is delivered."
+    ],
+    "evidence": "burette clamped above the receiver",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "IQ-04",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "mount-burette"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-mount-burette"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "mount-redox-burette"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-mount-burette"
+      }
+    ]
+  },
+  {
+    "id": "atom.rinse.condition-burette",
+    "family": "titration",
+    "documentationLabel": "Condition the burette with titrant",
+    "verb": "rinse",
+    "allowedInteractionTypes": [
+      "rinseTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-source",
+      "titrant-delivery-device"
+    ],
+    "optionalRoles": [
+      "waste-receiver",
+      "burette-filling-funnel"
+    ],
+    "proceduralConstraints": [
+      "Conditioning uses the titrant itself, not rinse water; a water rinse left in the burette dilutes the titrant.",
+      "When a burette filling funnel is part of the authored setup, seat it before conditioning and keep it seated through filling.",
+      "The initial reading is recorded after conditioning and filling, never before."
+    ],
+    "evidence": "burette conditioned and filled, initial reading available",
+    "sourceExamples": [
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "ST-01",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "condition-burette"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-condition-burette"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "condition-redox-burette"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-condition-burette"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.add-indicator",
+    "family": "titration",
+    "documentationLabel": "Add indicator to the analyte",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "dispenseDrops",
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "indicator-source",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The source says a few drops and, in Investigation 4, lets the student select the indicator. Neither the count nor the identity may be fixed silently."
+    ],
+    "evidence": "analyte carrying the indicator's pre-endpoint colour",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-02",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "add-indicator"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-add-indicator"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-add-indicator"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.deliver-titrant",
+    "family": "titration",
+    "documentationLabel": "Deliver titrant to the analyte",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "dispenseDrops"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Delivery approaches the endpoint in progressively smaller additions; a single bulk addition is not the same operation.",
+      "Overshoot must remain reachable and recoverable rather than being prevented silently."
+    ],
+    "evidence": "delivered volume and the current colour state",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-03",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "ST-03",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.measure.read-burette",
+    "family": "titration",
+    "documentationLabel": "Read the burette",
+    "verb": "measureVolume",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Initial and final readings are separate reads; the delivered volume is a calculation over them, not a directly reported number."
+    ],
+    "evidence": "burette reading at the instrument's precision",
+    "sourceExamples": [
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "ST-04",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.discard-titrated-mixture",
+    "family": "titration",
+    "documentationLabel": "Discard the titrated mixture to the approved waste stream",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "analyte-receiver",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "A replicate is only a replicate if it starts from an empty receiver; ST-06 and HP-04 both say fresh trials, and a receiver still holding the previous titrand is the same trial continued.",
+      "The destination stays teacher-configured. Investigation 8 finding 9 and S-08 route waste through local and instructor procedure, and Investigation 14 S-07 additionally requires neutralisation and a pH test. The atom enforces that a named receiver is used, never which stream is correct.",
+      "The trial's own evidence is recorded before the mixture is discarded."
+    ],
+    "evidence": "empty receiver and a spent mixture in the named waste receiver",
+    "sourceExamples": [
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-08",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "dispose-reference-mixture"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-dispose"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "discard-practice-mixture"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-dispose"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.burette-support",
+    "family": "titration",
+    "documentationLabel": "Set up the burette support",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone",
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "burette-support"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "TIT-00 and TIT-01 are two source rows - the stand is set upright, then the clamp is attached at the right height - and both precede seating the burette. The support exists before anything is clamped to it.",
+      "This atom never asserts that a burette is present; that is atom.place.mount-burette."
+    ],
+    "evidence": "upright stand with the clamp positioned",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-base-titration-curves_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "TIT-00",
+        "basis": "F"
+      },
+      {
+        "sourceFile": "acid-base-titration-curves_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "TIT-01",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "place-ring-stand"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-place-ring-stand"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "place-redox-stand"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-place-ring-stand"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.titration-receiver",
+    "family": "titration",
+    "documentationLabel": "Position the receiving vessel under the burette tip",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget",
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "analyte-receiver"
+    ],
+    "optionalRoles": [
+      "burette-support"
+    ],
+    "proceduralConstraints": [
+      "The tip must be over the vessel before any titrant is delivered; a receiver placed afterwards is a different, wrong sequence.",
+      "Which vessel is correct depends on the run: an Erlenmeyer is swirled under the tip for an indicator endpoint, and a beaker is admissible only where an immersed pH probe needs the depth and wall clearance. See analyte-receiver.receiverSelection in the role registry."
+    ],
+    "evidence": "receiving vessel seated under the burette tip",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-base-titration-curves_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "TIT-03",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "position-flask-under-burette"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-position-flask-under-burette"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "position-redox-receiver"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-position-flask-under-burette"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.fill-burette",
+    "family": "titration",
+    "documentationLabel": "Fill the conditioned burette with titrant",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-source",
+      "titrant-delivery-device"
+    ],
+    "optionalRoles": [
+      "burette-filling-funnel"
+    ],
+    "proceduralConstraints": [
+      "Filling follows conditioning. A burette filled before it is conditioned still holds rinse water, which dilutes the titrant.",
+      "When a burette-filling-funnel role is bound, that funnel must be live-attached to the burette opening during the transfer and removed before the initial reading.",
+      "The initial reading is a separate read taken after the fill; the fill itself reports no number.",
+      "Tip air removal is real-life implicit (Investigation 14 finding 5, R) and stays a configuration point rather than a manual-stated step."
+    ],
+    "evidence": "burette holding titrant, ready to be read",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-base-titration-curves_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-02",
+        "basis": "M/R"
+      },
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "ST-01",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-curve-analysis",
+        "actionId": "fill-curve-burette"
+      },
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "fill-burette"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-fill-burette"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "fill-practice-burette"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-fill-burette"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.acidify-analyte",
+    "family": "titration",
+    "documentationLabel": "Acidify the analyte before titrating",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "acidifying-reagent-source",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [
+      "variable-volume-measuring-device"
+    ],
+    "proceduralConstraints": [
+      "The reaction mixture the titration acts on is analyte plus acid, not the undiluted stock; acidification is a step, never an implied property of the analyte bottle.",
+      "Investigation 8 bounds the practice acid at no more than 10 mL and leaves the full-run volume to the approved plan, so no exact volume may be fixed here.",
+      "S-05: solid KMnO4 must never meet H2SO4. This atom acidifies the analyte, never the titrant."
+    ],
+    "evidence": "acidified analyte in the receiving vessel, with the acid volume recorded",
+    "sourceExamples": [
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PA-03",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "HP-02",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.probe-instrument",
+    "family": "titration",
+    "documentationLabel": "Place a probe instrument at the titration station",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "immersed-probe-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The instrument body must be stable at the station before its probe is immersed.",
+      "Placing the instrument does not assert that the probe is calibrated, rinsed, stable, or immersed."
+    ],
+    "evidence": "probe instrument available at the titration station",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-base-titration-curves_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "TIT-04",
+        "basis": "F/R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "place-ph-meter-on-workbench"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-place-ph-meter-on-workbench"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-place-ph-meter-on-workbench"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.immersed-ph-probe",
+    "family": "titration",
+    "documentationLabel": "Insert the pH probe into the titration vessel",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget",
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "immersed-probe-instrument",
+      "immersed-probe-vessel"
+    ],
+    "optionalRoles": [
+      "stirring-device"
+    ],
+    "proceduralConstraints": [
+      "The bulb must be immersed and must not be struck by the stir bar (TIT-04, R/C).",
+      "Probe calibration and rinsing are explicitly unresolved in both Investigation 4 and Investigation 14; this atom places the probe and never asserts that it is calibrated."
+    ],
+    "evidence": "probe immersed in the analyte with the burette overhead",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-base-titration-curves_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "TIT-04",
+        "basis": "F/R/C"
+      },
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-04",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-curve-analysis",
+        "actionId": "place-curve-ph-probe"
+      },
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "immerse-endpoint-ph-probe"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-immerse-endpoint-ph-probe"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-immerse-endpoint-ph-probe"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.read-titration-ph",
+    "family": "titration",
+    "documentationLabel": "Read pH from the immersed probe",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "immersed-probe-instrument",
+      "immersed-probe-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Reading and recording are separate steps (Investigation 14 section 11).",
+      "A reading taken before the pH settles is a different measurement from a stabilised one, and the stability criterion itself is unresolved (finding 4). The atom keeps the two evidence kinds distinct without choosing a number.",
+      "The indicator colour change and the curve-derived equivalence are distinct evidence and must not be collapsed into one endpoint."
+    ],
+    "evidence": "pH at a stated cumulative titrant volume, tagged live or stabilised",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-base-titration-curves_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-08",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-07",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-curve-analysis",
+        "actionId": "read-initial-ph"
+      }
+    ]
+  },
+  {
+    "id": "atom.record.titration-record-initial",
+    "family": "titration",
+    "documentationLabel": "Titration: record-initial",
+    "verb": "record",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "record-initial-burette"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-record-initial-burette"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "record-practice-initial-burette"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-record-initial-burette"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.titration-deliver",
+    "family": "titration",
+    "documentationLabel": "Titration: deliver",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "deliver-titrant"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-deliver-titrant"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "dispense-practice-permanganate"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-deliver-titrant"
+      }
+    ]
+  },
+  {
+    "id": "atom.mix.titration-mix",
+    "family": "titration",
+    "documentationLabel": "Titration: mix",
+    "verb": "mix",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "deliver-titrant-mix"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-deliver-titrant-mix"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "dispense-practice-permanganate-mix"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-deliver-titrant-mix"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-observe",
+    "family": "titration",
+    "documentationLabel": "Titration: observe",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "deliver-titrant-observe"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-initial-color"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "dispense-practice-permanganate-observe"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-initial-color"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-read-ph",
+    "family": "titration",
+    "documentationLabel": "Titration: read-ph",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "immersed-probe-instrument",
+      "immersed-probe-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "read-endpoint-ph"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-initial-ph"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-initial-ph"
+      }
+    ]
+  },
+  {
+    "id": "atom.record.titration-record-point",
+    "family": "titration",
+    "documentationLabel": "Titration: record-point",
+    "verb": "record",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "deliver-titrant-record-point"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-initial-row"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "dispense-practice-permanganate-record-point"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-initial-row"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-decide",
+    "family": "titration",
+    "documentationLabel": "Titration: decide",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "deliver-titrant-decide"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-deliver-titrant-decide"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "dispense-practice-permanganate-decide"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-deliver-titrant-decide"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-decide-curve",
+    "family": "titration",
+    "documentationLabel": "Titration: decide-curve",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-finish-curve"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-finish-curve"
+      }
+    ]
+  },
+  {
+    "id": "atom.record.titration-record-final",
+    "family": "titration",
+    "documentationLabel": "Titration: record-final",
+    "verb": "record",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "record-final-burette"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-record-final-burette"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "record-practice-final-burette"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-record-final-burette"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-archive-retry",
+    "family": "titration",
+    "documentationLabel": "Titration: archive-retry",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "deliver-titrant-retry-reset"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-deliver-titrant-retry-reset"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "dispense-standardization-1-permanganate-retry-reset"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-deliver-titrant-retry-reset"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-read-initial",
+    "family": "titration",
+    "documentationLabel": "Titration: read-initial",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "read-initial-burette"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-read-initial-burette"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "read-practice-initial-burette"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-read-initial-burette"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-read-final",
+    "family": "titration",
+    "documentationLabel": "Titration: read-final",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-08",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "acid-base-titration-curves_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-09",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "ST-04",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "deliver-titrant-read-final"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-deliver-titrant-read-final"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "dispense-practice-permanganate-read-final"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-deliver-titrant-read-final"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-practice-read-initial",
+    "family": "titration",
+    "documentationLabel": "Titration: practice-read-initial",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "reaction-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-read-initial"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.titration-practice-deliver",
+    "family": "titration",
+    "documentationLabel": "Titration: practice-deliver",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "reaction-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-deliver"
+      }
+    ]
+  },
+  {
+    "id": "atom.mix.titration-practice-mix",
+    "family": "titration",
+    "documentationLabel": "Titration: practice-mix",
+    "verb": "mix",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "reaction-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-mix"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-practice-observe",
+    "family": "titration",
+    "documentationLabel": "Titration: practice-observe",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "reaction-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-observe"
+      }
+    ]
+  },
+  {
+    "id": "atom.record.titration-practice-record-point",
+    "family": "titration",
+    "documentationLabel": "Titration: practice-record-point",
+    "verb": "record",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "reaction-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-record-point"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-practice-decide",
+    "family": "titration",
+    "documentationLabel": "Titration: practice-decide",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "reaction-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-decide"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-practice-archive-retry",
+    "family": "titration",
+    "documentationLabel": "Titration: practice-archive-retry",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "reaction-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-archive-retry"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.discard-practice-mixture",
+    "family": "titration",
+    "documentationLabel": "Discard the titrated mixture to the approved waste stream (test-tube practice)",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "reaction-vessel",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "A replicate is only a replicate if it starts from an empty receiver; ST-06 and HP-04 both say fresh trials, and a receiver still holding the previous titrand is the same trial continued.",
+      "The destination stays teacher-configured. Investigation 8 finding 9 and S-08 route waste through local and instructor procedure, and Investigation 14 S-07 additionally requires neutralisation and a pH test. The atom enforces that a named receiver is used, never which stream is correct.",
+      "The trial's own evidence is recorded before the mixture is discarded."
+    ],
+    "evidence": "empty receiver and a spent mixture in the named waste receiver",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-05",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-dispose"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.add-practice-indicator",
+    "family": "titration",
+    "documentationLabel": "Add indicator to the analyte (test-tube practice)",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "dispenseDrops",
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "indicator-source",
+      "reaction-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The source says a few drops and, in Investigation 4, lets the student select the indicator. Neither the count nor the identity may be fixed silently."
+    ],
+    "evidence": "analyte carrying the indicator's pre-endpoint colour",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "PR-01 through PR-04",
+        "basis": "M/R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "practice-hcl-indicator"
+      }
+    ]
+  },
+  {
+    "id": "atom.calculate.titration-calculate-curve",
+    "family": "titration",
+    "documentationLabel": "Titration: calculate-curve",
+    "verb": "calculate",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "calculation-analysis",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "analysis"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-concentration"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-concentration"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.burette-rinsate-to-waste",
+    "family": "titration",
+    "documentationLabel": "Route burette rinsate or tip purge to approved waste",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "A replicate is only a replicate if it starts from an empty receiver; ST-06 and HP-04 both say fresh trials, and a receiver still holding the previous titrand is the same trial continued.",
+      "The destination stays teacher-configured. Investigation 8 finding 9 and S-08 route waste through local and instructor procedure, and Investigation 14 S-07 additionally requires neutralisation and a pH test. The atom enforces that a named receiver is used, never which stream is correct.",
+      "The trial's own evidence is recorded before the mixture is discarded."
+    ],
+    "evidence": "empty receiver and a spent mixture in the named waste receiver",
+    "sourceExamples": [
+      {
+        "sourceFile": "hydrogen-peroxide-redox-titration_2026-07-27.md",
+        "sourceTable": "safety",
+        "step": "S-08",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "condition-burette-drain-residual"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-condition-burette-drain-residual"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "condition-redox-burette-drain-residual"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-condition-burette-drain-residual"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-review-standardization",
+    "family": "titration",
+    "documentationLabel": "Titration: review-standardization",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "review-standardization-concordance"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-select-equivalence",
+    "family": "titration",
+    "documentationLabel": "Titration: select-equivalence",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-concentration-select-equivalence"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-concentration-select-equivalence"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.titration-approve-equivalence",
+    "family": "titration",
+    "documentationLabel": "Titration: approve-equivalence",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device",
+      "analyte-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Use only the named trial and its current physical equipment and recorded evidence.",
+      "Teacher-approved quantities, persistence, and disposal remain configuration."
+    ],
+    "evidence": "An independently observable typed titration state transition or scoped evidence operation.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03 through T-09",
+        "basis": "R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-concentration-approve-equivalence"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-concentration-approve-equivalence"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.burette-tip-inspection",
+    "family": "titration",
+    "documentationLabel": "Inspect the prepared burette tip",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "titrant-delivery-device"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Inspect after the separate tip purge."
+    ],
+    "evidence": "Learner records the observed tip condition.",
+    "sourceExamples": [
+      {
+        "sourceFile": "acid-in-fruit-juice-and-soft-drinks_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "T-03",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:titration-endpoint",
+        "actionId": "fill-burette-check-tip"
+      },
+      {
+        "owner": "technique:beverage-ph-volume-titration",
+        "actionId": "beverage-a-sample-trial-1-fill-burette-check-tip"
+      },
+      {
+        "owner": "technique:redox-titration",
+        "actionId": "fill-practice-burette-check-tip"
+      },
+      {
+        "owner": "technique:ph-volume-titration-trial",
+        "actionId": "beverage-a-sample-trial-1-fill-burette-check-tip"
+      }
+    ]
+  }
+]

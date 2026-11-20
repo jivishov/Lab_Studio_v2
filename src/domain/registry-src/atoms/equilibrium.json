@@ -1,0 +1,586 @@
+[
+  {
+    "id": "atom.stressEquilibrium.reagent-stress",
+    "family": "equilibrium",
+    "documentationLabel": "Apply a reagent stress to an equilibrium",
+    "verb": "stressEquilibrium",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stress-reagent-source",
+      "equilibrium-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Dropwise addition with observation between additions is the source behaviour; a single bulk addition loses the shift evidence.",
+      "The observed colour is evidence. Never let the rendered colour imply a quantitative concentration."
+    ],
+    "evidence": "observed colour or state change attributed to the named stress",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "CUAM-02",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "C-08",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "stress-btb-acid"
+      },
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "stress-iron-reactant"
+      }
+    ]
+  },
+  {
+    "id": "atom.stressEquilibrium.thermal-stress",
+    "family": "equilibrium",
+    "documentationLabel": "Apply a thermal stress to an equilibrium",
+    "verb": "stressEquilibrium",
+    "allowedInteractionTypes": [
+      "placeInInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "equilibrium-vessel",
+      "thermal-bath"
+    ],
+    "optionalRoles": [
+      "immersed-probe-instrument"
+    ],
+    "proceduralConstraints": [
+      "The bath temperature is teacher-configured and must be observable rather than assumed.",
+      "The vessel returns to its prior state only if the source says the shift is reversible."
+    ],
+    "evidence": "observed shift with the bath temperature recorded",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "BATH-02",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "stress-cobalt-hot"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.lock-syringe-plunger",
+    "family": "equilibrium",
+    "documentationLabel": "Insert the locking pin through an extended sealed syringe plunger",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "locking-pin",
+      "equilibrium-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The plunger is extended and the valve is closed before the pin can be inserted.",
+      "Successful seating updates the syringe body state; it does not itself claim a chemical color endpoint."
+    ],
+    "evidence": "locking pin seated in the extended plunger hole of the sealed syringe",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "SYR-06",
+        "basis": "M/F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "soda-insert-locking-nail"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.equilibrium-rack",
+    "family": "equilibrium",
+    "documentationLabel": "Place an equilibrium working or display rack",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "equilibrium-rack"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Keep the working and display racks distinct so trial order cannot silently become presentation evidence."
+    ],
+    "evidence": "named rack present in its assigned workbench zone",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "R-06",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "place-display-rack"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.equilibrium-reagent-tray",
+    "family": "equilibrium",
+    "documentationLabel": "Select or return one equilibrium reagent tray",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "equilibrium-reagent-tray"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Only the tray for the active equilibrium system is present; return it before selecting the next system."
+    ],
+    "evidence": "correct system-specific tray selected or returned",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "C-02",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "select-btb-tray"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.equilibrium-vessel",
+    "family": "equilibrium",
+    "documentationLabel": "Place an equilibrium stock, trial, or pressure vessel",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "equilibrium-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Vessel identity stays tied to its named system and trial; placement alone does not assert a color or equilibrium shift."
+    ],
+    "evidence": "named equilibrium vessel available in the work zone",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "C-07",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "place-tube-btb-acid"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.equilibrium-thermal-bath",
+    "family": "equilibrium",
+    "documentationLabel": "Place a teacher-approved thermal bath",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "thermal-bath"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The bath temperature is checked separately; placing the beaker does not establish a temperature."
+    ],
+    "evidence": "named hot- or ice-water bath present in the work zone",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "BATH-01",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "place-hot-bath"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.equilibrium-bath-thermometer",
+    "family": "equilibrium",
+    "documentationLabel": "Place a thermometer in an equilibrium thermal bath",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "thermal-bath-instrument",
+      "thermal-bath"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Immerse the thermometer without treating an unobserved bath temperature as known."
+    ],
+    "evidence": "thermometer available to verify the teacher-approved bath condition",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "BATH-03",
+        "basis": "F/R"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "place-thermometer"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.equilibrium-display-tube",
+    "family": "equilibrium",
+    "documentationLabel": "Seat a selected evidence tube in the equilibrium display rack",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "equilibrium-vessel",
+      "equilibrium-rack"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The selected tube must be supported by recorded evidence and placed in its assigned color-order slot."
+    ],
+    "evidence": "selected evidence tube seated in the named display slot",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "R-06",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "display-red-candidate"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.equilibrium-mixture-portion",
+    "family": "equilibrium",
+    "documentationLabel": "Transfer a prepared equilibrium mixture portion",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "equilibrium-mixture-source",
+      "equilibrium-mixture-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Preserve qualitative portion language where the source does not specify an aliquot volume."
+    ],
+    "evidence": "receiving vessel contains the named prepared equilibrium mixture",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "C-07",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "aliquot-tube-btb-acid"
+      }
+    ]
+  },
+  {
+    "id": "atom.stressEquilibrium.syringe-manipulation",
+    "family": "equilibrium",
+    "documentationLabel": "Manipulate the sealed syringe pressure-equilibrium apparatus",
+    "verb": "stressEquilibrium",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "equilibrium-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Preserve the source order: invert, expel gas, close the valve, pull and lock the plunger, then shake only if needed."
+    ],
+    "evidence": "observed and recorded syringe apparatus state or qualitative pressure response",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "P-02",
+        "basis": "M/F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "soda-invert-syringe"
+      }
+    ]
+  },
+  {
+    "id": "atom.weigh.solid-source-vial",
+    "family": "equilibrium",
+    "documentationLabel": "Weigh an approximate solid portion supplied in a source vial",
+    "verb": "weigh",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "balance-instrument",
+      "solid-reagent-source"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Preserve approximate source quantities such as about 2 g; the balance reading supplies the mass without reclassifying the reagent vial as laboratory glassware."
+    ],
+    "evidence": "recorded approximate solid mass from the named source vial",
+    "sourceExamples": [
+      {
+        "sourceFile": "equilibrium-rainbow-display_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "CUCL-01",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "copper-chloride-weigh-solid"
+      },
+      {
+        "owner": "technique:equilibrium-rainbow-inquiry",
+        "actionId": "cobalt-weigh-solid"
+      }
+    ]
+  }
+]

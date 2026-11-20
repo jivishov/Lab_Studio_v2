@@ -1,0 +1,157 @@
+[
+  {
+    "id": "solid-transfer-tool",
+    "label": "Solid transfer tool",
+    "kind": "tool",
+    "constraints": {
+      "deliveryMode": "unmeasured"
+    },
+    "allowedEquipmentIds": [
+      "scoopula",
+      "spatula"
+    ],
+    "rationale": "Investigation 3 names a metal scoop; a spatula is the same manipulation at microscale. Neither delivers a measured quantity."
+  },
+  {
+    "id": "filtration-vacuum-source",
+    "label": "Filtration vacuum source",
+    "kind": "tool",
+    "constraints": {
+      "gravityOrVacuumIsTeacherConfigured": true,
+      "requiredOnlyInVacuumConfiguration": true
+    },
+    "allowedEquipmentIds": [
+      "vacuum-source"
+    ],
+    "rationale": "Investigation 3 lists a vacuum filtration apparatus but never illustrates or enumerates it (finding 3, M/C), and confirmation point 1 leaves gravity versus vacuum open. The role exists so the vacuum configuration can be assembled explicitly rather than implied, and it is unfilled in the gravity configuration.",
+    "distinguishedFrom": [
+      "filtration-support"
+    ]
+  },
+  {
+    "id": "cooling-tool",
+    "label": "Heat-safe handling tool",
+    "kind": "tool",
+    "constraints": {
+      "requiredBeforeWeighingWarmAssembly": true
+    },
+    "allowedEquipmentIds": [
+      "crucible-tongs"
+    ],
+    "rationale": "S-05 and S-06 require heat-safe handling and full cooling before the assembly is weighed."
+  },
+  {
+    "id": "spotting-tool",
+    "label": "Spotting tool",
+    "kind": "tool",
+    "constraints": {
+      "deliveryMode": "unmeasured",
+      "toolChoiceIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "capillary-spotter"
+    ],
+    "rationale": "CHR-03 marks the capillary spotter R/C: real-life implicit and still a configuration choice."
+  },
+  {
+    "id": "gas-delivery-connector",
+    "label": "Gas delivery connector",
+    "kind": "tool",
+    "constraints": {
+      "mustBeLeakCheckedBeforeUse": true
+    },
+    "allowedEquipmentIds": [
+      "rubber-stopper-delivery-tube"
+    ],
+    "rationale": "GAS-01 through GAS-04 insert, connect, and leak-check the delivery path before any timed reading."
+  },
+  {
+    "id": "calorimeter-cover",
+    "label": "Calorimeter cover",
+    "kind": "tool",
+    "constraints": {
+      "holesMustAlignWithProbe": true
+    },
+    "allowedEquipmentIds": [
+      "wooden-calorimeter-cover"
+    ],
+    "rationale": "CAL-04 places the wooden lid with holes aligned before CAL-05 inserts the thermometer."
+  },
+  {
+    "id": "stirring-device",
+    "label": "Stirring device",
+    "kind": "tool",
+    "constraints": {
+      "stirRateIsTeacherConfigured": true
+    },
+    "allowedEquipmentIds": [
+      "hot-plate-stirrer",
+      "magnetic-stir-bar",
+      "stirring-rod"
+    ],
+    "rationale": "Investigation 3 says stir but does not name a tool (an R classification); Investigation 12 uses a magnetic stirrer. Both fill one role."
+  },
+  {
+    "id": "ph-indicator-medium",
+    "label": "pH indicator medium",
+    "kind": "tool",
+    "constraints": {
+      "readsQuantity": "pH",
+      "requiresAqueousSample": true
+    },
+    "allowedEquipmentIds": [
+      "ph-paper"
+    ],
+    "rationale": "K-04 reads the pH screen. Investigation 6 section 9 branches to pH only when an aqueous test solution exists, so the role records that the medium is meaningless without one. Separate from immersed-probe-instrument, which describes a probe immersed in a liquid rather than paper touched to it."
+  },
+  {
+    "id": "magnetic-response-tool",
+    "label": "Magnet",
+    "kind": "tool",
+    "constraints": {
+      "contact": "contactless",
+      "mustNotMixSamples": true
+    },
+    "allowedEquipmentIds": [
+      "magnet"
+    ],
+    "rationale": "K-04 brings the magnet near a contained fresh microsample and records attraction, no attraction, or an ambiguous response. The constraint is the one the source states: the sample stays contained and samples are not mixed."
+  },
+  {
+    "id": "locking-pin",
+    "label": "Syringe plunger locking pin",
+    "kind": "tool",
+    "constraints": {
+      "requiresExtendedPlunger": true,
+      "requiresClosedValve": true
+    },
+    "allowedEquipmentIds": [
+      "locking-nail"
+    ],
+    "rationale": "Investigation 13 apparatus state SYR-06 inserts the nail through the extended plunger hole only after the syringe valve is closed. The role identifies that physical lock without treating the nail as a delivery or measurement device."
+  },
+  {
+    "id": "pipette-filler",
+    "label": "Pipette filler",
+    "kind": "tool",
+    "constraints": {
+      "use": "draws and releases liquid in a measuring pipette; never pipette by mouth"
+    },
+    "allowedEquipmentIds": [
+      "pipette-pump"
+    ],
+    "rationale": "The pump fitted to a graduated pipette, which fills it and lets it down to a line. Decided by the teacher on 2026-10-02 (Pack 1 atomization); no dated plan states this step, so no source example is cited."
+  },
+  {
+    "id": "vessel-stopper",
+    "label": "Vessel stopper",
+    "kind": "tool",
+    "constraints": {
+      "use": "closes a vessel so it can be inverted to mix"
+    },
+    "allowedEquipmentIds": [
+      "rubber-stopper-set"
+    ],
+    "rationale": "A stopper seated in a volumetric flask or test tube before its contents are mixed by inversion. Decided by the teacher on 2026-10-02 (Pack 1 atomization); no dated plan states this step, so no source example is cited."
+  }
+]

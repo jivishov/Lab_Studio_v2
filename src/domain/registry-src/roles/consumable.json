@@ -1,0 +1,26 @@
+[
+  {
+    "id": "filter-medium",
+    "label": "Filter medium",
+    "kind": "consumable",
+    "constraints": {
+      "preWeighedWhenGravimetric": true
+    },
+    "allowedEquipmentIds": [
+      "filter-paper"
+    ],
+    "rationale": "FD-01 weighs the dry paper before it is seated or wetted."
+  },
+  {
+    "id": "stationary-phase",
+    "label": "Chromatography paper",
+    "kind": "consumable",
+    "constraints": {
+      "baselineMustBeAboveSolventLevel": true
+    },
+    "allowedEquipmentIds": [
+      "chromatography-paper"
+    ],
+    "rationale": "TR-06 requires the lower edge in solvent and the spot above it; the geometry is part of the role."
+  }
+]

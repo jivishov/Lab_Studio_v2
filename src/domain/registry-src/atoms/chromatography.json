@@ -1,0 +1,923 @@
+[
+  {
+    "id": "atom.transfer.charge-developing-chamber",
+    "family": "chromatography",
+    "documentationLabel": "Add the approved solvent to the developing chamber",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "liquid-source",
+      "developing-chamber"
+    ],
+    "optionalRoles": [
+      "measured-solvent-source"
+    ],
+    "proceduralConstraints": [
+      "The solvent depth is a configuration point and must stay below the baseline: it is validated against the origin height on the strip, not against the volume delivered.",
+      "The chamber is charged before the spotted paper is inserted.",
+      "The source lists no measuring device, so a stock container satisfies this atom; a measured delivery is admissible where the teacher configures an amount."
+    ],
+    "evidence": "chamber holding a shallow mobile phase at the configured depth",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-02",
+        "basis": "M/C"
+      },
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "CHR-01",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "add-water-solvent"
+      },
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "add-propanol-solvent"
+      }
+    ]
+  },
+  {
+    "id": "atom.spotSample.apply-baseline-spot",
+    "family": "chromatography",
+    "documentationLabel": "Apply a sample spot to the pencil baseline",
+    "verb": "spotSample",
+    "allowedInteractionTypes": [
+      "spotOnto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "spotting-tool",
+      "stationary-phase"
+    ],
+    "optionalRoles": [
+      "sample-source"
+    ],
+    "proceduralConstraints": [
+      "The baseline must already be drawn and must sit above the solvent level.",
+      "The spot stays small and centred; drying between applications is part of the approved plan, not an automatic effect."
+    ],
+    "evidence": "spotted strip with a recorded origin",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-04",
+        "basis": "M/R"
+      },
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "CHR-03",
+        "basis": "F/R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "spot-water-sample"
+      },
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "spot-propanol-sample"
+      }
+    ]
+  },
+  {
+    "id": "atom.developChromatogram.develop-strip",
+    "family": "chromatography",
+    "documentationLabel": "Develop the inserted strip in the closed chamber",
+    "verb": "developChromatogram",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stationary-phase",
+      "developing-chamber"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The strip is already suspended in the chamber and the lid is closed: content declaring chamberSealed refuses an empty seat and an open chamber rather than seating the strip itself.",
+      "Insertion geometry is validated: the lower edge is in solvent and the spot is above it.",
+      "The stop condition is a configuration point; the solvent front is marked promptly after removal."
+    ],
+    "evidence": "developed chromatogram ready for removal and prompt solvent-front marking",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-08",
+        "basis": "M/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "develop-water-paper"
+      },
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "develop-propanol-paper"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.insert-strip-into-chamber",
+    "family": "chromatography",
+    "documentationLabel": "Suspend the spotted strip in the open chamber",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "snapIntoTarget"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stationary-phase",
+      "developing-chamber"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The chamber has to be open: a closed chamber refuses every insertion and removal, so this operation always precedes closing the lid.",
+      "The lower edge sits in the solvent and the pencil origin stays above it; trial identity and orientation are preserved."
+    ],
+    "evidence": "a spotted strip suspended in its own open chamber",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-06",
+        "basis": "M/R"
+      },
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "CHR-04",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "insert-water-paper"
+      },
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "insert-propanol-paper"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.close-developing-chamber",
+    "family": "chromatography",
+    "documentationLabel": "Close the developing chamber lid",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "developing-chamber"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires the matching closed chamberOperation on the named chamber; a notebook-only action cannot claim this physical operation.",
+      "Closure is held per chamber instance, so closing one trial's chamber authorizes nothing in another.",
+      "The lid changes no contents: no evaporation, pressure, timed-development or pause/resume behaviour is modeled."
+    ],
+    "evidence": "a sealed developing chamber",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-07",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "close-water-chamber"
+      },
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "close-propanol-chamber"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.open-developing-chamber",
+    "family": "chromatography",
+    "documentationLabel": "Open the developing chamber lid",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "developing-chamber"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires the matching closed chamberOperation on the named chamber; a notebook-only action cannot claim this physical operation.",
+      "Opening after a successful development leaves the chromatogram untouched so the strip can still be removed, front-marked and measured.",
+      "The plan names no separate lid-opening step. This operation exists because closure is modeled state that a learner has to be able to undo; it is inferred handling, not a prescribed source step."
+    ],
+    "evidence": "an open developing chamber whose contents are unchanged",
+    "sourceExamples": [],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "open-water-chamber"
+      },
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "open-propanol-chamber"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.developing-chamber",
+    "family": "chromatography",
+    "documentationLabel": "Stand the developing chamber on the bench",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "developing-chamber"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Each solvent trial uses its own labelled chamber, so a comparison cannot lose which mobile phase produced which chromatogram.",
+      "The chamber is charged and the strip inserted only after it is standing upright."
+    ],
+    "evidence": "an empty labelled chamber standing on the bench",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "CHR-00",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "place-water-chamber"
+      },
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "place-propanol-chamber"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.stationary-phase",
+    "family": "chromatography",
+    "documentationLabel": "Lay a fresh strip out for marking and spotting",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stationary-phase"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Every trial uses fresh paper; a developed strip is never re-marked or re-spotted.",
+      "The strip must be narrow enough to fit the chamber and shorter than it, which is a configuration point."
+    ],
+    "evidence": "an unmarked strip flat on the bench",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "CHR-02",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "place-water-paper"
+      },
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "place-propanol-paper"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.load-spotting-tool",
+    "family": "chromatography",
+    "documentationLabel": "Load the spotting tool from the sample container",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "sample-source",
+      "spotting-tool"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The sample is the teacher-supplied mixture; loading from a solvent container loses sample identity.",
+      "No spotting tool is listed in the source materials, so the tool itself stays a teacher-approved inference."
+    ],
+    "evidence": "a spotting tool holding a small aliquot of the named sample",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-04",
+        "basis": "M/R"
+      },
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "CHR-03",
+        "basis": "F/R/C"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "load-water-capillary"
+      },
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "load-propanol-capillary"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.remove-developed-strip",
+    "family": "chromatography",
+    "documentationLabel": "Remove the developed strip from the chamber",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stationary-phase"
+    ],
+    "optionalRoles": [
+      "developing-chamber"
+    ],
+    "proceduralConstraints": [
+      "The strip leaves the chamber wet, and the solvent front has to be marked before it evaporates.",
+      "Trial identity and orientation are preserved: a strip that loses either cannot be measured."
+    ],
+    "evidence": "a wet developed strip flat on the bench with its trial identity intact",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-09",
+        "basis": "R"
+      },
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "apparatus",
+        "step": "CHR-07",
+        "basis": "F"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "remove-water-paper"
+      },
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "remove-propanol-paper"
+      }
+    ]
+  },
+  {
+    "id": "atom.place.measuring-ruler",
+    "family": "chromatography",
+    "documentationLabel": "Bring the measuring ruler to the bench",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "distance-measuring-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Distances are read by the student from this instrument; the simulator supplies no band or front distance.",
+      "The division the ruler is read to follows the configured strip length rather than being fixed by the atom."
+    ],
+    "evidence": "a millimetre ruler available on the bench",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-12",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "place-metric-ruler"
+      }
+    ]
+  },
+  {
+    "id": "atom.transfer.route-solvent-waste",
+    "family": "chromatography",
+    "documentationLabel": "Route used mobile phase to its waste stream",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "developing-chamber",
+      "waste-receiver"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The destination branches by solvent class: water and food dye to the sink stream, acetone, ethanol, 2-propanol, and chromatography solvent to organic waste.",
+      "Disposal happens after every distance is read, because discarding the trial liquid ends the trial."
+    ],
+    "evidence": "used mobile phase in the receiver labelled for its solvent class",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-19",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": [
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "dispose-water-solvent"
+      },
+      {
+        "owner": "technique:paper-chromatography",
+        "actionId": "dispose-propanol-solvent"
+      }
+    ]
+  },
+  {
+    "id": "atom.observe.label-developing-chamber",
+    "family": "chromatography",
+    "documentationLabel": "Write the solvent's name on the chamber's label tape",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "developing-chamber"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The label is written in pencil on the named chamber's tape, so each trial's chamber keeps its solvent's name; the source lists \"Tape to make labels\".",
+      "Records evidence only: the label changes no contents and authorizes no chamber operation.",
+      "Added by addition for the 3D Paper Chromatography (Pack 3 decision 12, 2026-10-10); 2D content does not use it."
+    ],
+    "evidence": "a labelled developing chamber",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-01",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.mark-chromatography-baseline",
+    "family": "chromatography",
+    "documentationLabel": "Mark the chromatography baseline",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stationary-phase"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires the matching closed chromatographyOperation on the named paper; a notebook-only action cannot claim this physical operation. Drying remains a configured qualitative preparation, not modeled kinetics."
+    ],
+    "evidence": "Mark the chromatography baseline",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-03",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.dry-chromatography-spot",
+    "family": "chromatography",
+    "documentationLabel": "Dry the chromatography spot under the approved plan",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stationary-phase"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires the matching closed chromatographyOperation on the named paper; a notebook-only action cannot claim this physical operation. Drying remains a configured qualitative preparation, not modeled kinetics."
+    ],
+    "evidence": "Dry the chromatography spot under the approved plan",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-05",
+        "basis": "R/C"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.mark-chromatography-solvent-front",
+    "family": "chromatography",
+    "documentationLabel": "Mark the chromatography solvent front",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stationary-phase"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires the matching closed chromatographyOperation on the named paper; a notebook-only action cannot claim this physical operation. Drying remains a configured qualitative preparation, not modeled kinetics."
+    ],
+    "evidence": "Mark the chromatography solvent front",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-10",
+        "basis": "M/R"
+      }
+    ],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.dry-developed-chromatography-paper",
+    "family": "chromatography",
+    "documentationLabel": "Dry removed chromatography paper under the approved plan",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stationary-phase"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Requires the matching closed chromatographyOperation on the named paper; a notebook-only action cannot claim this physical operation. Drying remains a configured qualitative preparation, not modeled kinetics."
+    ],
+    "evidence": "Dry removed chromatography paper under the approved plan",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.observe.measure-chromatography-distance",
+    "family": "chromatography",
+    "documentationLabel": "Measure a chromatography distance from baseline",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "readInstrument"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "measurement-direct-observation-acquisition"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "stationary-phase",
+      "distance-measuring-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The ruler reading must name the developed strip and preserve the authored solvent-front or component-band measurement identity.",
+      "A generic length reading without the stationary phase is not a chromatography measurement."
+    ],
+    "evidence": "student-read distance on the named chromatography strip",
+    "sourceExamples": [
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-12",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-14",
+        "basis": "M"
+      },
+      {
+        "sourceFile": "sticky-question-paper-chromatography_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "TR-16",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
+  }
+]

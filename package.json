@@ -25,6 +25,8 @@
     "cycle12:verify": "node scripts/verifyCycle12ScientificActivities.mjs",
     "content:baseline": "node scripts/checkContentConsistency.mjs --write-baseline",
     "content:docs": "node scripts/checkContentConsistency.mjs --write-docs",
+    "registries:build": "node scripts/buildRegistries.mjs",
+    "registries:check": "node scripts/buildRegistries.mjs --check",
     "capabilities:generate": "node scripts/generateCapabilityManifest.mjs --write",
     "capabilities:check": "node scripts/generateCapabilityManifest.mjs --check",
     "hand-warmer:generate": "node scripts/generateHandWarmerCalorimetry.mjs",
