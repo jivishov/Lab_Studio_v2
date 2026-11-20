@@ -23,7 +23,7 @@ Each file is a JSON list of entries, written the same way as the registries.
 
 Add it at the end of its family file and rebuild. That is the whole change. Do not add its id to `order.json`.
 
-A new entry goes at the end of the generated registry, after every entry that `order.json` lists. When several files hold new entries, they follow in file-name order, and each file's new entries in the order written there. Appending at the end is what a hand edit of the registry did before, and no reader depends on the order except the generated `docs/atomic-steps.md`, which lists atoms in registry order. If you add an atom, regenerate that page as before.
+A new entry goes at the end of the generated registry, after every entry that `order.json` lists. When several files hold new entries, they follow in file-name order, and each file's new entries in the order written there. A hand edit of the registry could put a new entry anywhere (the last one, on 2026-11-15, went beside related atoms); the build always puts it at the end. That is safe because every reader looks entries up by id, except the generated `docs/atomic-steps.md`, which lists atoms in registry order. After adding or changing an entry, regenerate that page as before (`npm run content:docs`).
 
 ## Changing or removing an entry
 
