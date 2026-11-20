@@ -18,15 +18,16 @@
  * entry sits in a file whose name is not its own `family` (atoms) or `kind` (roles).
  *
  * `--check` writes nothing and exits 1 when either registry would change, naming the entries that differ.
- * `--split` (one-off, removed once the sources were committed) wrote the sources from the two registries.
+ *
+ * The sources were first written from the two registries by a one-off `--split` option (commit d295d46), removed
+ * straight after so that the files are built in one direction only.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_DIR = "src/domain/registry-src";
-const ORDER_FILE = `${SOURCE_DIR}/order.json`;
 
 /** The two registries, in the order `order.json` lists them. */
 export const REGISTRIES = [
@@ -126,36 +127,9 @@ const describeDifference = (registry, onDisk, built) => {
   return lines;
 };
 
-/** One-off: writes the sources from today's registries. Refuses to overwrite a source file. */
-const split = () => {
-  const order = {};
-  const files = [];
-  for (const registry of REGISTRIES) {
-    const value = readJson(join(root, registry.output));
-    const keys = Object.keys(value);
-    if (keys[keys.length - 1] !== registry.entries) throw new Error(`${registry.output}: "${registry.entries}" is not its last field`);
-    const { [registry.entries]: entries, ...fields } = value;
-    order[registry.name] = { fields, order: entries.map((entry) => entry.id) };
-    const groups = new Map();
-    for (const entry of entries) {
-      const group = entry[registry.groupBy];
-      if (typeof group !== "string" || !/^[a-z0-9-]+$/.test(group)) throw new Error(`${entry.id}: unusable ${registry.groupBy} ${group}`);
-      if (!groups.has(group)) groups.set(group, []);
-      groups.get(group).push(entry);
-    }
-    for (const [group, list] of groups) files.push([`${SOURCE_DIR}/${registry.folder}/${group}.json`, list]);
-  }
-  files.push([ORDER_FILE, order]);
-  for (const [path] of files) if (existsSync(join(root, path))) throw new Error(`${path} exists; --split never overwrites`);
-  for (const [path, value] of files) {
-    mkdirSync(dirname(join(root, path)), { recursive: true });
-    writeFileSync(join(root, path), formatJson(value));
-    console.log(`wrote ${path}`);
-  }
-};
-
 const main = () => {
-  if (process.argv.includes("--split")) return split();
+  const unknown = process.argv.slice(2).filter((argument) => argument !== "--check");
+  if (unknown.length) throw new Error(`unknown option ${unknown.join(" ")}; the only option is --check`);
   const check = process.argv.includes("--check");
   let stale = 0;
   for (const { registry, text } of buildRegistries()) {
