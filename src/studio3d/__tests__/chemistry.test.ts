@@ -1,4 +1,10 @@
 import { describe, expect, it } from "vitest";
+import {
+  CALCIUM_CARBONATE_MOLAR_MASS_G_MOL,
+  CALCIUM_CHLORIDE_MOLAR_MASS_G_MOL,
+  SODIUM_CARBONATE_MOLAR_MASS_G_MOL,
+  calculateCalciumCarbonateTheoreticalMassG,
+} from "../../runtime/calculations";
 import { settle, type Amounts } from "../chemistry/settle";
 import {
   ATOMIC_MASS_SOURCES,
@@ -6,7 +12,9 @@ import {
   REACTION_SOURCES,
   REACTIONS,
   SUBSTANCES,
+  gramsFromMoles,
   molarMassFromElements,
+  molesFromGrams,
   substanceOf,
   type ReactionTerm,
 } from "../chemistry/tables";
@@ -202,5 +210,34 @@ describe("settle", () => {
     expect(() => settle({ "calcium-chloride": -0.001, "sodium-carbonate": 0.001 }, REACTIONS))
       .toThrow("The amount of calcium-chloride must be a finite number of moles, zero or more.");
     expect(() => settle({ "sodium-carbonate": Number.NaN }, REACTIONS)).toThrow("sodium-carbonate");
+  });
+});
+
+/**
+ * Agreement with the runtime, which marks students today (`src/runtime/calculations.ts`, never edited here). Both
+ * tests are between functions; no shipped experiment is involved.
+ */
+describe("agreement with the runtime's calcium carbonate", () => {
+  it("has the runtime's molar masses for sodium carbonate, calcium chloride and calcium carbonate", () => {
+    expect(substanceOf("sodium-carbonate")!.molarMassGPerMol).toBe(SODIUM_CARBONATE_MOLAR_MASS_G_MOL);
+    expect(substanceOf("calcium-chloride")!.molarMassGPerMol).toBe(CALCIUM_CHLORIDE_MOLAR_MASS_G_MOL);
+    expect(substanceOf("calcium-carbonate")!.molarMassGPerMol).toBe(CALCIUM_CARBONATE_MOLAR_MASS_G_MOL);
+  });
+
+  it("works out the same mass of calcium carbonate from the same two reactant masses", () => {
+    // Grams of each reactant; every pair has each one limiting once, and 0.1 g of each is near exact amounts.
+    const masses = [0.0105, 0.05, 0.1, 0.1047, 0.25, 0.5, 0.98765, 1, 1.5, 2, 3.1416, 5];
+    for (const sodiumCarbonateG of masses) {
+      for (const calciumChlorideG of masses) {
+        const settled = settle({
+          "sodium-carbonate": molesFromGrams("sodium-carbonate", sodiumCarbonateG),
+          "calcium-chloride": molesFromGrams("calcium-chloride", calciumChlorideG),
+        }, REACTIONS);
+        // The runtime rounds its mass to five decimal places; the same rounding here.
+        const worked = Number(gramsFromMoles("calcium-carbonate", settled.formed["calcium-carbonate"]).toFixed(5));
+        expect(worked, `${sodiumCarbonateG} g Na2CO3, ${calciumChlorideG} g CaCl2`)
+          .toBe(calculateCalciumCarbonateTheoreticalMassG(sodiumCarbonateG, calciumChlorideG));
+      }
+    }
   });
 });
