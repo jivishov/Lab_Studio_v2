@@ -18,6 +18,7 @@ import {
   substanceOf,
   type ReactionTerm,
 } from "../chemistry/tables";
+import { amountTexts, reactionForming, toBalance, workOutSolidMass } from "../chemistry/workedOut";
 
 /**
  * The chemistry tables (composable 3D plan, stage S17, 2026-11-20). Every number in them carries its source, and
@@ -239,5 +240,77 @@ describe("agreement with the runtime's calcium carbonate", () => {
           .toBe(calculateCalciumCarbonateTheoreticalMassG(sodiumCarbonateG, calciumChlorideG));
       }
     }
+  });
+});
+
+/**
+ * Working out the mass of solid from amounts (step 6, Emil's yes of 2026-11-20 to the design in
+ * `proposals/C3D_WORKED_OUT_MASS_DESIGN.md`). The figures are the design's, worked by hand there.
+ */
+describe("working out the mass of solid", () => {
+  const hardWater = reactionForming("calcium-carbonate")!;
+  const sulfate = reactionForming("barium-sulfate")!;
+  /** The precipitation part's own mass limits. */
+  const limits = { min: 0.0001, max: 5 };
+
+  it("finds the reaction forming each solid, and nothing for a substance that is not a solid product", () => {
+    expect(hardWater.id).toBe(REACTIONS[0].id);
+    expect(sulfate.id).toBe(REACTIONS[1].id);
+    expect(reactionForming("sodium-chloride")).toBeUndefined();
+    expect(reactionForming(undefined)).toBeUndefined();
+  });
+
+  it("labels the amounts for a teacher, with a default only where a source gives one", () => {
+    expect(amountTexts(hardWater).map((text) => [text.label, text.unit, text.defaultValue])).toEqual([
+      ["Hardness of the sample, as calcium carbonate", "mg/L", 375],
+      ["Sodium carbonate concentration", "mol/L", 0.5],
+      ["Sample volume", "mL", undefined],
+    ]);
+    expect(amountTexts(sulfate).map((text) => [text.label, text.defaultValue])).toEqual([
+      ["Sulfate in the sample", 250],
+      ["Barium chloride concentration", undefined],
+      ["Sample volume", undefined],
+    ]);
+    // Every default names its source in the reaction table.
+    for (const reaction of [hardWater, sulfate]) {
+      expect(REACTION_SOURCES[reaction.analysis!.sample.defaultSource]).toBeDefined();
+      expect(REACTION_SOURCES[reaction.analysis!.sample.countedAsSource]).toBeDefined();
+      const reagent = reaction.analysis!.reagent;
+      if (reagent.defaultMolL !== undefined) expect(REACTION_SOURCES[reagent.defaultSource!]).toBeDefined();
+      else expect(reagent.noDefault).toBeTruthy();
+    }
+  });
+
+  it("rounds to the balance's 0.0001 g, with 0.00375 g going up, as toFixed(4) does not", () => {
+    expect((0.00375).toFixed(4)).toBe("0.0037");
+    expect(toBalance(0.00375)).toBe(0.0038);
+    expect(toBalance(0.0074999999)).toBe(0.0075);
+    expect(toBalance(0.01214)).toBe(0.0121);
+  });
+
+  it("gives the shipped hard-water mass at its defaults, and follows the sample volume", () => {
+    const at = (sampleVolumeMl: number) => workOutSolidMass(hardWater, { sampleMgL: 375, reagentMolL: 0.5, sampleVolumeMl }, 20, limits);
+    expect(at(20)).toEqual({ ok: true, massG: 0.0075 });
+    expect(at(10)).toEqual({ ok: true, massG: 0.0038 });
+    expect(at(25)).toEqual({ ok: true, massG: 0.0094 });
+    // The reagent never runs out at these values: 3 mL of 0.50 mol/L is far more than the calcium in 25 mL.
+    expect(workOutSolidMass(hardWater, { sampleMgL: 375, reagentMolL: 0.5, sampleVolumeMl: 25 }, 3, limits)).toEqual({ ok: true, massG: 0.0094 });
+  });
+
+  it("gives milestone B's 0.0121 g of barium sulfate at 250 mg/L sulfate in 20 mL", () => {
+    expect(workOutSolidMass(sulfate, { sampleMgL: 250, reagentMolL: 0.1, sampleVolumeMl: 20 }, 20, limits)).toEqual({ ok: true, massG: 0.0121 });
+  });
+
+  it("refuses in a sentence: an amount missing or not above zero, the reagent running out, a mass outside its limits", () => {
+    const refusal = (result: ReturnType<typeof workOutSolidMass>) => (result.ok ? "worked out" : result.reason);
+    expect(refusal(workOutSolidMass(sulfate, { sampleMgL: 250, sampleVolumeMl: 20 }, 20, limits))).toBe("Barium chloride concentration needs a value.");
+    expect(refusal(workOutSolidMass(hardWater, { sampleMgL: 0, reagentMolL: 0.5, sampleVolumeMl: 20 }, 20, limits)))
+      .toBe("Hardness of the sample, as calcium carbonate must be more than zero.");
+    expect(refusal(workOutSolidMass(hardWater, { sampleMgL: 375, reagentMolL: 0.5, sampleVolumeMl: 20 }, 0, limits))).toBe("The reagent added must be more than zero.");
+    // 10,000 mg/L as calcium carbonate in 20 mL is 0.0020 mol of calcium; 3 mL of 0.50 mol/L is 0.0015 mol.
+    expect(refusal(workOutSolidMass(hardWater, { sampleMgL: 10000, reagentMolL: 0.5, sampleVolumeMl: 20 }, 3, limits)))
+      .toMatch(/^With these amounts the sodium carbonate runs out before all the calcium has formed a solid, so the drop test would show new cloudiness\./);
+    expect(refusal(workOutSolidMass(hardWater, { sampleMgL: 1, reagentMolL: 0.5, sampleVolumeMl: 5 }, 20, limits)))
+      .toBe("These amounts give 0 g of calcium carbonate, but the precipitate's mass must be from 0.0001 to 5 g.");
   });
 });

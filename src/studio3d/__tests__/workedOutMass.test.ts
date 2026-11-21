@@ -1,0 +1,187 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import { autoPlay } from "../check/autoPlay";
+import { buildFromDocument, type BuiltExperiment, type BuildResult } from "../experiment/build";
+import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
+import { declaredIn } from "../experiment/connections";
+import { documentShapeProblems, type ExperimentDocument } from "../experiment/document";
+import { lab3DDefaults } from "../labs3dSetup";
+import { exposeValue, removePart, setAmount, startWorkingOut, stopWorkingOut, unexposeValue, workOutFrom } from "../studio/experiment/experimentEdits";
+import { changeValue, workedOutView } from "../studio/experiment/partValues";
+
+/**
+ * A precipitate's mass worked out from amounts (composable 3D plan, stage S17, step 6, 2026-11-20; Emil's yes to all
+ * four parts of `proposals/C3D_WORKED_OUT_MASS_DESIGN.md`). The shipped experiments type their mass and are not
+ * changed; these tests turn the working out on in copies of them, through the Studio's own edits, and build them
+ * the way the Studio does (with the parts library's declarations).
+ *
+ * - The Studio offers the switch on the precipitation part, with the reaction's sourced defaults and the sample
+ *   volume the measuring part follows.
+ * - Turned on at the defaults, the experiment the student plays is the shipped one, step for step.
+ * - The mass follows the "Before you start" page at class time, and the page refuses amounts the drop test would
+ *   contradict (the reagent running out).
+ * - A typed mass wins; the amounts are kept, unused, and a field that only feeds them gets a warning.
+ */
+const PART = "hard-water-precipitation";
+const MASS = "precipitateMassG";
+/** The calculating part's result, as the build names it. */
+const RESULT = "hard-water-calculation--hardness-mg-l";
+
+const readPublic = async (folder: string, file: string): Promise<unknown> =>
+  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
+
+let catalogue: Catalogue;
+let hardWater: ExperimentDocument;
+let sulfate: ExperimentDocument;
+let shipped: BuiltExperiment;
+
+const build = (document: ExperimentDocument, values?: Record<string, string>): Promise<BuildResult> => buildFromDocument({
+  document, resolvePart: (part, choices) => resolvePart(catalogue, part, choices), declared: declaredIn(catalogue), authority: "teacher",
+  ...(values ? { values } : {}),
+});
+
+const built = async (document: ExperimentDocument, values?: Record<string, string>): Promise<BuiltExperiment> => {
+  const result = await build(document, values);
+  if (!result.ok) throw new Error(result.diagnostics.map((entry) => entry.message).join("\n"));
+  return result.built;
+};
+
+const errors = (result: BuildResult) => result.diagnostics.filter((entry) => entry.severity === "error").map((entry) => entry.message);
+const warnings = (result: BuildResult) => result.diagnostics.filter((entry) => entry.severity === "warning").map((entry) => entry.message);
+
+/** The mass the precipitation part plays with, as compiled. */
+const massIn = (experiment: BuiltExperiment) =>
+  experiment.configured.techniqueInstances.find((instance) => instance.instanceId === PART)!.bindings.configuration[MASS];
+
+const viewOf = (document: ExperimentDocument) => {
+  const part = document.parts.find((entry) => entry.instanceId === PART)!;
+  return workedOutView(document, PART, catalogueTechnique(catalogue, part.part)!)!;
+};
+
+/** The experiment with the switch turned on, as the Studio's "Work the mass out from amounts" does it. */
+const turnedOn = (document: ExperimentDocument) => startWorkingOut(document, PART, MASS, viewOf(document).starting);
+
+beforeAll(async () => {
+  catalogue = await loadCatalogue(readPublic);
+  hardWater = await readPublic("labs-3d/documents", "hard-water-demo.json") as ExperimentDocument;
+  sulfate = await readPublic("labs-3d/documents", "determine-sulfate-in-water.json") as ExperimentDocument;
+  shipped = await built(hardWater);
+});
+
+describe("the Studio's switch", () => {
+  it("is offered on the precipitation part, off, with the typed mass and the reaction's sourced defaults", () => {
+    const view = viewOf(hardWater);
+    expect(view).toMatchObject({ slot: MASS, words: "worked out from the amounts above", on: false, held: false, typed: 0.0075 });
+    expect(view.reaction.id).toBe("calcium-carbonate-precipitation");
+    // The sample volume is the field the measuring part fills the cylinder to.
+    expect(view.starting).toEqual({ sampleMgL: 375, reagentMolL: 0.5, sampleVolumeMl: { setup: "sampleVolumeMl" } });
+    expect(view.result).toEqual({ ok: true, massG: 0.0075 });
+    // No other part of the shipped experiment has a mass to work out.
+    for (const part of hardWater.parts.filter((entry) => entry.instanceId !== PART)) {
+      expect(workedOutView(hardWater, part.instanceId, catalogueTechnique(catalogue, part.part)!), part.instanceId).toBeUndefined();
+    }
+  });
+
+  it("turns on by taking the typed mass and its field away, and keeps amounts already held", () => {
+    const on = turnedOn(hardWater);
+    const part = on.parts.find((entry) => entry.instanceId === PART)!;
+    expect(MASS in part.values).toBe(false);
+    expect(part.amounts).toEqual({ sampleMgL: 375, reagentMolL: 0.5, sampleVolumeMl: { setup: "sampleVolumeMl" } });
+    expect(on.setup.map((field) => field.id)).not.toContain(MASS);
+    expect(documentShapeProblems(on)).toEqual([]);
+    expect(viewOf(on)).toMatchObject({ on: true, held: true, result: { ok: true, massG: 0.0075 } });
+    expect(viewOf(on).typed).toBeUndefined();
+    // Off types the last worked-out mass, so nothing jumps; on again keeps the teacher's amounts.
+    const off = stopWorkingOut(setAmount(on, PART, "sampleMgL", 400), PART, MASS, 0.0075);
+    expect(off.parts.find((entry) => entry.instanceId === PART)!.values[MASS]).toBe(0.0075);
+    expect(viewOf(turnedOn(off)).amounts.map((row) => row.value)).toEqual([400, 0.5, 20]);
+  });
+
+  it("shows each amount as a value row the 'Before you start' page can take, set or follow", () => {
+    const on = turnedOn(hardWater);
+    const [hardness, , volume] = viewOf(on).amounts;
+    expect(hardness).toMatchObject({ slot: "sampleMgL", place: "amounts", value: 375, text: { label: "Hardness of the sample, as calcium carbonate", unit: "mg/L" } });
+    expect(volume).toMatchObject({ slot: "sampleVolumeMl", value: 20, field: { id: "sampleVolumeMl" }, sharedUses: 2 });
+    // On the page, changed there, and off it again with the value it had.
+    const shown = exposeValue(on, PART, "sampleMgL", hardness.text, "amounts");
+    const field = viewOf(shown).amounts[0].field!;
+    expect(field).toMatchObject({ id: "sampleMgL", label: "Hardness of the sample, as calcium carbonate", defaultValue: 375 });
+    const changed = changeValue(shown, PART, viewOf(shown).amounts[0], 500);
+    expect(changed.setup.find((entry) => entry.id === "sampleMgL")!.defaultValue).toBe(500);
+    const kept = unexposeValue(changed, PART, "sampleMgL", "amounts");
+    expect(kept.parts.find((entry) => entry.instanceId === PART)!.amounts!.sampleMgL).toBe(500);
+    expect(kept.setup.map((entry) => entry.id)).not.toContain("sampleMgL");
+    // Following another field, and the field going with the part.
+    const followed = workOutFrom(on, PART, "sampleMgL", "sampleVolumeMl", 0, "amounts");
+    expect(followed.parts.find((entry) => entry.instanceId === PART)!.amounts!.sampleMgL).toEqual({ setup: "sampleVolumeMl" });
+    expect(removePart(shown, PART).setup.map((entry) => entry.id)).not.toContain("sampleMgL");
+  });
+});
+
+describe("building an experiment that works the mass out", () => {
+  it("plays exactly the shipped experiment at the defaults, with the answer 375 mg/L", async () => {
+    const worked = await built(turnedOn(hardWater));
+    expect(massIn(worked)).toBe(0.0075);
+    expect(worked.summary.workedOut).toEqual([{
+      instanceId: PART, slotId: MASS, reaction: "calcium-carbonate-precipitation", reagentVolumeSlot: "reagentVolumeMl",
+      amounts: { sampleMgL: 375, reagentMolL: 0.5, sampleVolumeMl: 20 }, min: 0.0001, max: 5,
+    }]);
+    expect(shipped.summary.workedOut).toBeUndefined();
+    expect(worked.lab).toEqual(shipped.lab);
+    const played = autoPlay(worked.lab);
+    expect(played.completes).toBe(true);
+    expect(played.state.calculations.find((entry) => entry.id === RESULT)).toMatchObject({ value: 375, passed: true });
+  });
+
+  it("follows the sample volume the teacher sets on the 'Before you start' page", async () => {
+    const on = turnedOn(hardWater);
+    expect(massIn(await built(on, { sampleVolumeMl: "10" }))).toBe(0.0038);
+    expect(massIn(await built(on, { sampleVolumeMl: "25" }))).toBe(0.0094);
+    // The typed mass does not: the problem the stage is for.
+    expect(massIn(await built(hardWater, { sampleVolumeMl: "10" }))).toBe(0.0075);
+  });
+
+  it("refuses when the reagent runs out first, in the Studio and on the 'Before you start' page", async () => {
+    const strong = setAmount(turnedOn(hardWater), PART, "sampleMgL", 10000);
+    expect(massIn(await built(strong))).toBe(0.2);
+    const runsOut = /^With these amounts the sodium carbonate runs out before all the calcium has formed a solid/;
+    // At class time: 3 mL of reagent is within its field's limits.
+    const page = await build(strong, { reagentVolumeMl: "3" });
+    expect(page.ok).toBe(false);
+    expect(errors(page)).toEqual([expect.stringMatching(runsOut)]);
+    // In the Studio, on the part's mass.
+    const studio = await build({ ...strong, setup: strong.setup.map((field) => (field.id === "reagentVolumeMl" ? { ...field, defaultValue: 3 } : field)) });
+    expect(studio.ok).toBe(false);
+    expect(studio.diagnostics.find((entry) => runsOut.test(entry.message))).toMatchObject({ instanceId: PART, slotId: MASS });
+  });
+
+  it("asks for the barium chloride's strength, which no source gives, and then gives milestone B's 0.0121 g", async () => {
+    const view = workedOutView(sulfate, PART, catalogueTechnique(catalogue, sulfate.parts.find((entry) => entry.instanceId === PART)!.part)!)!;
+    expect(view.reaction.id).toBe("barium-sulfate-precipitation");
+    expect(view.starting).toEqual({ sampleMgL: 250, sampleVolumeMl: { setup: "targetVolumeMl" } });
+    const on = startWorkingOut(sulfate, PART, MASS, view.starting);
+    expect(errors(await build(on))).toContain("Barium chloride concentration needs a value.");
+    expect(massIn(await built(setAmount(on, PART, "reagentMolL", 0.1)))).toBe(0.0121);
+  });
+});
+
+describe("a typed mass with amounts kept", () => {
+  it("uses the typed mass everywhere, and says a field that only feeds the amounts sets nothing", async () => {
+    const on = turnedOn(hardWater);
+    const shown = exposeValue(on, PART, "sampleMgL", viewOf(on).amounts[0].text, "amounts");
+    const typed = stopWorkingOut(shown, PART, MASS, 0.0081);
+    expect(viewOf(typed)).toMatchObject({ on: false, held: true, typed: 0.0081, result: { ok: true, massG: 0.0075 } });
+    const result = await build(typed, { sampleVolumeMl: "10" });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(massIn(result.built)).toBe(0.0081);
+    expect(result.built.summary.workedOut).toBeUndefined();
+    expect(warnings(result)).toEqual(["The setup field \"Hardness of the sample, as calcium carbonate\" is on the \"Before you start\" page but sets nothing: the precipitate mass is typed."]);
+  });
+
+  it("leaves the shipped experiment's list entry without a worked-out mass, and its mass on the page", () => {
+    expect("workedOut" in shipped.summary).toBe(false);
+    expect(lab3DDefaults(shipped.summary)[MASS]).toBe("0.0075");
+  });
+});
