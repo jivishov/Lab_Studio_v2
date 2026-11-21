@@ -2,7 +2,7 @@ import { PER_COPY_PARAMETER_NAMES } from "../../domain/compositionValidation";
 import type { TechniqueDefinition, TechniqueInstanceIdBindings } from "../../domain/types";
 import type { CatalogueFile } from "./catalogue";
 import { isResultReference, type DocumentPart, type ExperimentDocument, type ResultReference } from "./document";
-import type { PartNeed, PartRecordKind, PartResult } from "./partSheet";
+import type { PartNeed, PartRecordKind, PartResult, PartWorkedOut } from "./partSheet";
 
 /**
  * Result connections (stage S08 of the composable 3D plan, 2026-11-11): one part's value pointing at another part's
@@ -157,6 +157,16 @@ export interface PartConnections {
   needs: PartNeed[];
   /** The calculate step a teacher's formula may replace, when the part takes one. */
   formulaActionId?: string;
+  /** The setting an experiment may work out from amounts (S17), when the part, or the preset, keeps it. */
+  workedOut?: DeclaredWorkedOut;
+}
+
+/** A worked-out setting as compose reads it: the sheet's declaration, the setting's limits and the product's substance. */
+export interface DeclaredWorkedOut extends PartWorkedOut {
+  /** The product material's substance with nothing chosen; a document's material choice may name another. */
+  soluteId?: string;
+  min?: number;
+  max?: number;
 }
 
 /** A part's declarations, by the id a document's part names: a part, its default technique, or a preset. */
@@ -166,10 +176,21 @@ export type DeclaredFor = (partOrPresetId: string) => PartConnections | undefine
 export const declaredIn = (catalogue: Pick<CatalogueFile, "parts">): DeclaredFor => (id) => {
   for (const part of catalogue.parts) {
     const formula = part.formula ? { formulaActionId: part.formula.actionId } : {};
-    if (part.id === id || part.techniqueId === id) return { results: part.results, needs: part.needs, ...formula };
+    /** The worked-out setting, when the technique keeps both settings it names (`keeps`: what a preset keeps). */
+    const workedOut = (keeps?: string[]): { workedOut?: DeclaredWorkedOut } => {
+      const declared = part.workedOut;
+      if (!declared || (keeps && !(keeps.includes(declared.slot) && keeps.includes(declared.reagentVolume)))) return {};
+      const setting = part.settings.find((entry) => entry.slot === declared.slot);
+      const product = part.materials.find((entry) => entry.id === declared.product);
+      const soluteId = product?.type === "product" ? product.defaultValue.soluteId : undefined;
+      return { workedOut: { ...declared, ...(soluteId ? { soluteId } : {}),
+        ...(setting?.min !== undefined ? { min: setting.min } : {}), ...(setting?.max !== undefined ? { max: setting.max } : {}) } };
+    };
+    if (part.id === id || part.techniqueId === id) return { results: part.results, needs: part.needs, ...formula, ...workedOut() };
     const preset = part.presets.find((entry) => entry.id === id);
     if (preset) {
-      return { results: part.results.filter((result) => preset.results.includes(result.name)), needs: part.needs.filter((need) => preset.needs.includes(need.slot)), ...formula };
+      return { results: part.results.filter((result) => preset.results.includes(result.name)), needs: part.needs.filter((need) => preset.needs.includes(need.slot)),
+        ...formula, ...workedOut(preset.settings) };
     }
   }
   return undefined;

@@ -12,7 +12,8 @@ import type {
 } from "../../domain/types";
 import { sentenceEquipmentLabel } from "../../domain/equipmentLabels";
 import { equipmentById } from "../../equipment/catalog";
-import { withOffset, type Lab3DPart, type Lab3DSetupField, type Lab3DSetupTarget, type Lab3DSummary } from "../labs3dSetup";
+import { amountTexts, reactionForming, workOutSolidMass, type AmountId, type AmountValues } from "../chemistry/workedOut";
+import { withOffset, type Lab3DPart, type Lab3DSetupField, type Lab3DSetupTarget, type Lab3DSummary, type Lab3DWorkedOut } from "../labs3dSetup";
 import type { BuildDiagnostic } from "./build";
 import { catalogueTechnique, resolvePart as libraryPart, type Catalogue } from "./catalogue";
 import {
@@ -60,6 +61,10 @@ import type { PartChoices, ResolvePart } from "./partChoices";
  *   part's values or a calculation lab step's parameters, is written as the result's compiled name
  *   (`connections.ts`), after checking that the connection can work. With the parts library's declarations
  *   (`declared`), each result a part reads must be connected; one named by hand still works, with a warning.
+ * - A part may hold amounts (`amounts`, stage S17, 2026-11-20) for the setting the parts library says it can work out
+ *   (a precipitate's mass). With no value typed for that setting, it is worked out from them (`chemistry/workedOut.ts`),
+ *   and the summary names it, so the 3D loader works it out again from the teacher's values (`labs3dSetup.ts`). A
+ *   value typed for it wins; a setup field that then feeds only the unused amounts gets a warning.
  *
  * The checks and the composing are one pass (`checkAndCompose`), so a check is written once: it records every
  * problem as a plain sentence naming the part, bench item, field or step, and carries on with what it can, past a
@@ -206,6 +211,9 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
 
   const parts: Lab3DPart[] = [];
   const techniqueInstances: TechniqueInstanceRef[] = [];
+  /** The settings worked out from amounts (S17), and the parts whose amounts are kept but unused (the mass is typed). */
+  const workedOut: Lab3DWorkedOut[] = [];
+  const inertAmounts = new Set<string>();
   for (const part of document.parts) {
     const name = partName(part);
     const at = { instanceId: part.instanceId };
@@ -219,6 +227,9 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       // Its setup values are still checked and still count as used, so a field only this part reads is not reported unused.
       for (const [slotId, value] of Object.entries(part.values)) {
         fill(value, { instanceId: part.instanceId, slotId }, `${name}'s value for "${slotId}"`, { ...at, slotId });
+      }
+      for (const [amount, value] of Object.entries(part.amounts ?? {})) {
+        fill(value, { instanceId: part.instanceId, amount: amount as AmountId }, `${name}'s amount "${amount}"`, at);
       }
       continue;
     }
@@ -249,8 +260,11 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     const slots = contract.configurationSlots;
     /** The results the part reads, as the parts library declares them; a need's own sentence says when one is missing. */
     const needs = new Map((declared?.(part.part)?.needs ?? []).map((need) => [need.slot, need]));
+    /** The setting the part may work out from amounts (S17); it is worked out when the part holds amounts and no value typed for it. */
+    const worked = declared?.(part.part)?.workedOut;
+    const workingOut = worked !== undefined && part.amounts !== undefined && !(worked.slot in part.values);
     for (const slot of slots) {
-      if (!(slot.id in part.values) && !needs.has(slot.id)) problem(`${name} has no value for "${slot.id}".`, { ...at, slotId: slot.id });
+      if (!(slot.id in part.values) && !needs.has(slot.id) && !(workingOut && slot.id === worked.slot)) problem(`${name} has no value for "${slot.id}".`, { ...at, slotId: slot.id });
     }
     for (const slotId of Object.keys(part.values)) {
       if (!slots.some((slot) => slot.id === slotId)) problem(`${name} has a value for "${slotId}", which the part does not have.`, { ...at, slotId });
@@ -290,6 +304,32 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
           : "No part before it records a result by that name, so the experiment may not be finishable. Connect it to a part's result instead."}`, slotAt);
       }
     }
+    if (part.amounts !== undefined) {
+      // The product's substance names the reaction: the document's material choice, or the part's own.
+      const chosen = worked ? (part.materials?.[worked.product] as { soluteId?: unknown } | undefined)?.soluteId : undefined;
+      const reaction = worked ? reactionForming(typeof chosen === "string" ? chosen : worked.soluteId) : undefined;
+      const texts = new Map((reaction ? amountTexts(reaction) : []).map((text) => [text.id, text.label]));
+      const amounts: AmountValues = {};
+      for (const [key, value] of Object.entries(part.amounts)) {
+        const amount = key as AmountId; // `documentShapeProblems` accepts only amount ids
+        amounts[amount] = Number(fill(value, { instanceId: part.instanceId, amount }, `${name}'s amount "${texts.get(amount) ?? amount}"`, { ...at, ...(worked ? { slotId: worked.slot } : {}) }));
+      }
+      if (!worked) {
+        if (declared) problem(`${name} holds amounts to work a mass out from, but "${technique.title}" has no setting that can be worked out.`, at);
+      } else if (!workingOut) {
+        inertAmounts.add(part.instanceId);
+      } else if (!reaction) {
+        problem(`${name}'s product is not in the chemistry table, so its mass cannot be worked out from amounts. Type the mass instead.`, { ...at, slotId: worked.slot });
+      } else {
+        const result = workOutSolidMass(reaction, amounts, Number(configuration[worked.reagentVolume]), worked);
+        if (!result.ok) problem(result.reason, { ...at, slotId: worked.slot });
+        else {
+          configuration[worked.slot] = result.massG;
+          workedOut.push({ instanceId: part.instanceId, slotId: worked.slot, reaction: reaction.id, amounts, reagentVolumeSlot: worked.reagentVolume,
+            ...(worked.min !== undefined ? { min: worked.min } : {}), ...(worked.max !== undefined ? { max: worked.max } : {}) });
+        }
+      }
+    }
     producers.set(part.instanceId, { instanceId: part.instanceId, technique, values: configuration, ...(part.preserveIds ? { preserveIds: part.preserveIds } : {}) });
     const models = part.models ?? {};
     const modelSlots = contract.modelSlots.map((slot) => slot.id);
@@ -309,6 +349,9 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
   }
   for (const field of fields.values()) {
     if (field.targets.length === 0) problem(`${fieldName(field)} is not used anywhere.`);
+    else if (field.targets.every((target) => "amount" in target && inertAmounts.has(target.instanceId))) {
+      warning(`${fieldName(field)} is on the "Before you start" page but sets nothing: the precipitate mass is typed.`);
+    }
   }
   for (const rule of document.rules) {
     for (const id of [...rule.fields, ...(typeof rule.atMost === "string" ? [rule.atMost] : [])]) {
@@ -423,6 +466,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       : { instanceId: entry.group.id, title: entry.group.title, nodeIds: expanded.get(entry.group)!.map(({ node }) => node.id) })),
     setup: [...fields.values()],
     rules: document.rules,
+    ...(workedOut.length ? { workedOut } : {}),
   };
   return { problems, composed: { source, summary } };
 };

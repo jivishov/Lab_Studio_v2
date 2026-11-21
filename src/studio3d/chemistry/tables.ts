@@ -59,6 +59,38 @@ export interface ReactionSource {
   says: string;
 }
 
+/** What a water sample supplies to a reaction, for working out the mass of solid from amounts (S17, step 6). */
+export interface ReactionSample {
+  /** The reactant the sample's tested substance is taken to be (the reaction's `modelNote` says why). */
+  reactant: string;
+  /** What its amount in mg/L is counted as: hardness as calcium carbonate, sulfate as the sulfate ion. */
+  countedAs: string;
+  /** A key of `REACTION_SOURCES`. */
+  countedAsSource: string;
+  /** The tested substance in a word, as a sentence uses it: "calcium". */
+  tested: string;
+  /** The amount's label on the teacher's page. */
+  label: string;
+  defaultMgL: number;
+  /** A key of `REACTION_SOURCES`. */
+  defaultSource: string;
+}
+
+/** What the reagent solution supplies. A strength without a source is left out, and `noDefault` says why. */
+export interface ReactionReagent {
+  reactant: string;
+  label: string;
+  defaultMolL?: number;
+  /** A key of `REACTION_SOURCES`, beside `defaultMolL`. */
+  defaultSource?: string;
+  noDefault?: string;
+}
+
+export interface ReactionAnalysis {
+  sample: ReactionSample;
+  reagent: ReactionReagent;
+}
+
 export interface Reaction {
   id: string;
   name: string;
@@ -70,6 +102,8 @@ export interface Reaction {
   condition?: string;
   /** What the model takes for granted about the sample. */
   modelNote?: string;
+  /** How a sample and a reagent meet the reaction, for working out the mass of solid (`workedOut.ts`). */
+  analysis?: ReactionAnalysis;
   /** Keys of `REACTION_SOURCES`: where the equation comes from, and where the solid and dissolved states come from. */
   equationSource: string;
   statesSource: string;

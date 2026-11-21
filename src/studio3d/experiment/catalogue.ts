@@ -123,6 +123,7 @@ export const cataloguePart = (part: TechniqueDefinition, sheet: PartSheet, based
     needs: sheet.needs.map((need) => ({ ...need, defaultValue: String(startingValue(need.slot)) })),
     results: sheet.results,
     ...(sheet.formula ? { formula: sheet.formula } : {}),
+    ...(sheet.workedOut ? { workedOut: sheet.workedOut } : {}),
     handsOn: sheet.handsOn,
     capacity: sheet.capacity,
     values: sheet.values,
@@ -215,6 +216,9 @@ export const catalogueProblems = (raw: unknown): string[] => {
     if (typeof part.generic !== "boolean" || typeof part.composable !== "boolean") problems.push(`${name} does not say whether it is generic and composable.`);
     if (part.formula !== undefined && !(isObj(part.formula) && (["actionId", "label", "tolerance"] as const).every((key) => typeof (part.formula as Record<string, unknown>)[key] === "string"))) {
       problems.push(`${name} has a formula input without its step, label or tolerance.`);
+    }
+    if (part.workedOut !== undefined && !(isObj(part.workedOut) && (["slot", "label", "product", "reagentVolume"] as const).every((key) => typeof (part.workedOut as Record<string, unknown>)[key] === "string"))) {
+      problems.push(`${name} has a worked-out setting without its setting, words, product or reagent volume.`);
     }
     if (problems.length > before) return;
     claim(part.id as string);

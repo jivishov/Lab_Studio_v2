@@ -15,6 +15,31 @@
       "citation": "US EPA Method 375.3, Sulfate (Gravimetric), editorial revision 1978, as summarised by the National Environmental Methods Index; the sulfate experiment's design cites the same method (evidence/C3D_S12_MILESTONE_B_EVIDENCE.md)",
       "url": "https://www.nemi.gov/methods/method_summary/4703/",
       "says": "Sulfate is precipitated as barium sulfate in a hydrochloric acid medium by the addition of barium chloride."
+    },
+    "hardness-as-calcium-carbonate": {
+      "citation": "src/runtime/calculations.ts, calculateHardnessMgLAsCaCO3, and the hard-water calculation part's question (scripts/practice3d/parts/calculation.mjs)",
+      "url": "",
+      "says": "Hardness in mg/L as CaCO3 is the precipitate's mass in grams × 1,000,000 ÷ the sample's volume in millilitres: all the calcium is counted as if it were calcium carbonate."
+    },
+    "hard-water-implied": {
+      "citation": "The shipped hard-water experiment, scripts/practice3d/experiments/hard-water-demo.json: precipitate mass 0.0075 g, sample volume 20 mL",
+      "url": "",
+      "says": "0.0075 g × 1,000,000 ÷ 20 mL = 375 mg/L as calcium carbonate, so this default gives the shipped mass again."
+    },
+    "hard-water-inquiry": {
+      "citation": "The 2D hard-water inquiry, public/techniques/hard-water-two-sample-inquiry.json",
+      "url": "",
+      "says": "Add the teacher-approved 12.0 mL portion of 0.50 M sodium carbonate to Sample C while stirring."
+    },
+    "sulfate-as-sulfate": {
+      "citation": "The shipped sulfate experiment's calculation, scripts/practice3d/experiments/determine-sulfate-in-water.json",
+      "url": "",
+      "says": "The sulfate in mg/L is the barium sulfate's mass in grams × 96.06 ÷ 233.39 × 1,000,000 ÷ the sample's volume in millilitres: the amount is counted as the sulfate ion."
+    },
+    "epa-secondary-sulfate": {
+      "citation": "40 CFR 143.3, the US EPA's secondary drinking-water levels, as the sulfate experiment's default uses it (evidence/C3D_S12_MILESTONE_B_EVIDENCE.md)",
+      "url": "",
+      "says": "Sulfate: 250 mg/L, a guideline for taste, not an enforceable limit."
     }
   },
   "reactions": [
@@ -31,6 +56,23 @@
       ],
       "spectators": "Sodium and chloride ions take no part: they stay dissolved, as sodium chloride. Only Ca2+ + CO3 2- -> CaCO3 forms the solid.",
       "modelNote": "The sample's calcium is taken to be calcium chloride, as in the investigation's practice solution. A real hard water also holds other salts, and its magnesium counts towards the hardness; the model leaves both out.",
+      "analysis": {
+        "sample": {
+          "reactant": "calcium-chloride",
+          "countedAs": "calcium-carbonate",
+          "countedAsSource": "hardness-as-calcium-carbonate",
+          "tested": "calcium",
+          "label": "Hardness of the sample, as calcium carbonate",
+          "defaultMgL": 375,
+          "defaultSource": "hard-water-implied"
+        },
+        "reagent": {
+          "reactant": "sodium-carbonate",
+          "label": "Sodium carbonate concentration",
+          "defaultMolL": 0.5,
+          "defaultSource": "hard-water-inquiry"
+        }
+      },
       "equationSource": "runtime-calcium-carbonate",
       "statesSource": "openstax-solubility"
     },
@@ -48,6 +90,22 @@
       "spectators": "Sodium and chloride ions take no part: they stay dissolved, as sodium chloride. Only Ba2+ + SO4 2- -> BaSO4 forms the solid.",
       "condition": "The standard method adds the barium chloride to the sample made acid with hydrochloric acid, so that carbonate in the water does not precipitate with the barium. The sulfate experiment does not acidify, and the model has no carbonate to keep out.",
       "modelNote": "The sample's sulfate is taken to be sodium sulfate. Whatever salt the sulfate came in stays dissolved, so it does not change the mass of solid.",
+      "analysis": {
+        "sample": {
+          "reactant": "sodium-sulfate",
+          "countedAs": "sulfate-ion",
+          "countedAsSource": "sulfate-as-sulfate",
+          "tested": "sulfate",
+          "label": "Sulfate in the sample",
+          "defaultMgL": 250,
+          "defaultSource": "epa-secondary-sulfate"
+        },
+        "reagent": {
+          "reactant": "barium-chloride",
+          "label": "Barium chloride concentration",
+          "noDefault": "No source on this computer gives the barium chloride solution's strength (milestone B: \"No concentration is given for the barium chloride solution\"), so the Studio asks the teacher (Emil, 2026-11-20)."
+        }
+      },
       "equationSource": "epa-375-3",
       "statesSource": "openstax-solubility"
     }

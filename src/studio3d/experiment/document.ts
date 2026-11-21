@@ -1,5 +1,6 @@
 import type { ActionParameterValue, ChromatographyBandModel, ContentState, EquipmentInstance, TechniqueInstanceIdBindings } from "../../domain/types";
 import type { ActionInputMode } from "../../runtime/actionInputs";
+import { AMOUNT_IDS, isAmountId } from "../chemistry/workedOut";
 import type { Lab3DRule, Lab3DSetupField } from "../labs3dSetup";
 import type { FormulaChoice } from "./partChoices";
 
@@ -64,6 +65,12 @@ export interface DocumentPart {
   materials?: Record<string, unknown>;
   /** The teacher's formula for the part's calculate step, when the part takes one (S06; `FormulaChoice`). */
   formula?: FormulaChoice;
+  /**
+   * The amounts a worked-out setting is worked out from (S17, 2026-11-20; `AMOUNT_IDS` in `chemistry/workedOut.ts`),
+   * each a number or a setup value. With them, a part that declares a worked-out setting may leave that setting out
+   * of `values`, and compose works it out; a value typed for it there wins, and the amounts are then kept but unused.
+   */
+  amounts?: Record<string, number | SetupValue>;
   /** The part's model slot -> one of the experiment's models. */
   models?: Record<string, string>;
   /** Ids the part keeps as its technique wrote them, as the compiler defines it. */
@@ -220,6 +227,10 @@ export const documentShapeProblems = (raw: unknown): string[] => {
     for (const key of ["materials", "preserveIds"] as const) if (entry[key] !== undefined && !isObj(entry[key])) problems.push(`${name}'s ${key} must be a set of named values.`);
     if (entry.formula !== undefined && !(isObj(entry.formula) && isObj(entry.formula.tree) && isObj(entry.formula.inputs) && isText(entry.formula.unit))) {
       problems.push(`${name}'s formula needs its arithmetic, its inputs and its unit.`);
+    }
+    if (entry.amounts !== undefined && !(isObj(entry.amounts)
+      && Object.entries(entry.amounts).every(([id, value]) => isAmountId(id) && (typeof value === "number" || isSetupValue(value))))) {
+      problems.push(`${name}'s amounts must each be one of ${AMOUNT_IDS.join(", ")}, holding a number or a setup value.`);
     }
   });
   twice("parts", parts.map((entry) => (isObj(entry) ? entry.instanceId : undefined)));

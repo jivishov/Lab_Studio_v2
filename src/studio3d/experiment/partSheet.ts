@@ -38,6 +38,8 @@ export interface PartSheet {
   handsOn: PartHandsOn;
   /** Where a teacher's formula may replace the part's calculation (S06); a part without one takes no formula. */
   formula?: PartFormula;
+  /** A setting an experiment may work out from amounts instead of the teacher typing it (S17); most parts have none. */
+  workedOut?: PartWorkedOut;
   presets: PartPreset[];
   /**
    * Every string in the technique that holds a placeholder, by where it sits (`actions/#place-beaker/label`;
@@ -173,6 +175,23 @@ export interface PartFormula {
   label: string;
   /** The setting's configuration slot: "calculationTolerance". */
   tolerance: string;
+}
+
+/**
+ * A worked-out setting (stage S17, 2026-11-20; `proposals/C3D_WORKED_OUT_MASS_DESIGN.md`): the mass of solid an
+ * experiment may work out from amounts it holds for the part (`DocumentPart.amounts`; `chemistry/workedOut.ts`),
+ * through the reaction that forms the product material's substance. A value the teacher typed always wins. The part
+ * played on its own keeps the sheet's typed value.
+ */
+export interface PartWorkedOut {
+  /** The setting: "precipitateMassG". */
+  slot: string;
+  /** What a teacher reads beside a worked-out value: "worked out from the amounts above". */
+  label: string;
+  /** The product material whose substance names the reaction: "product". */
+  product: string;
+  /** The setting that holds the volume of reagent added, in mL: "reagentVolumeMl". */
+  reagentVolume: string;
 }
 
 /** Which jobs carry the work along: the item that takes the part before's product, and the one that holds this part's. */

@@ -14,6 +14,7 @@ import type {
 } from "../../domain/types";
 import { equipmentById } from "../../equipment/catalog";
 import { canShow, type ModelAbility } from "../equipment3d/modelAbilities";
+import { reactionForming } from "../chemistry/workedOut";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import type { ContentsMaterial, FormulaChoice, MaterialChoice, PartChoices, ProductMaterial } from "./partChoices";
 import type { PartJob, PartJobAlternative, PartNeed, PartPreset, PartRecordKind, PartSheet } from "./partSheet";
@@ -881,6 +882,21 @@ const checkDeclarations = (part: TechniqueDefinition, sheet: PartSheet): void =>
     }
     if (!sheet.settings.some((setting) => setting.slot === tolerance) || parametersOf(action).tolerance !== `{{config.${tolerance}}}`) {
       throw new Error(`${where}: the formula's tolerance "${tolerance}" is not the setting "${actionId}" reads its tolerance from.`);
+    }
+  }
+  if (sheet.workedOut) {
+    // A worked-out mass (S17): two number settings, and a product material whose default the chemistry table can form.
+    const { slot, label, product, reagentVolume } = sheet.workedOut;
+    if (!label.trim()) throw new Error(`${where}: the worked-out setting has no words for teachers.`);
+    for (const slotId of [slot, reagentVolume]) {
+      if (!sheet.settings.some((setting) => setting.slot === slotId) || slots.get(slotId)?.valueType !== "number") {
+        throw new Error(`${where}: the worked-out setting names "${slotId}", which is not a number setting.`);
+      }
+    }
+    const material = sheet.materials.find((entry) => entry.id === product);
+    if (material?.type !== "product") throw new Error(`${where}: the worked-out setting's product "${product}" is not a product material.`);
+    if (!reactionForming(material.defaultValue.soluteId)) {
+      throw new Error(`${where}: the chemistry table has no reaction forming "${material.defaultValue.soluteId}".`);
     }
   }
 };

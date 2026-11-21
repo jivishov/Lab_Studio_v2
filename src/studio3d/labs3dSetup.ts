@@ -1,4 +1,5 @@
 import type { BundledLabSourceDefinition } from "../domain/types";
+import { reactionWithAnalysis, workOutSolidMass, type AmountId, type AmountValues } from "./chemistry/workedOut";
 
 /**
  * A 3D lab's teacher values (D8, decided 2026-10-10; `proposals/D8_EXPERIMENT_ASSEMBLY.md`, "E0 design", §4).
@@ -10,7 +11,9 @@ import type { BundledLabSourceDefinition } from "../domain/types";
  */
 export type Lab3DSetupTarget = ({ instanceId: string; slotId: string } | { itemId: string; contents: "volumeMl" }
   /** A chromatography model's prepared distance (Pack 3a): its front, or with `bandId` that band's centre. */
-  | { modelId: string; bandId?: string }) & {
+  | { modelId: string; bandId?: string }
+  /** An amount a part's setting is worked out from (S17): it sets nothing itself, and `workedOut` reads it. */
+  | { instanceId: string; amount: AmountId }) & {
   /** Added to a number field's value: Measure Liquid Volume's pour stops 1 mL under the sample's line. */
   offset?: number;
 };
@@ -50,6 +53,25 @@ export interface Lab3DPart {
   techniqueTitle?: string;
 }
 
+/**
+ * A part's setting worked out from amounts (stage S17, 2026-11-20; `proposals/C3D_WORKED_OUT_MASS_DESIGN.md`):
+ * compose works it out from the experiment's values and writes it into the source, and `applyLab3DSetup` works it
+ * out again from the teacher's, so the mass follows the "Before you start" page at class time.
+ */
+export interface Lab3DWorkedOut {
+  instanceId: string;
+  slotId: string;
+  /** A reaction's id in `chemistry/reactions.json`. */
+  reaction: string;
+  /** The amounts as the experiment holds them; a setup field that sets one replaces it. */
+  amounts: AmountValues;
+  /** The part's setting that holds the reagent added, in mL. */
+  reagentVolumeSlot: string;
+  /** The setting's own limits. */
+  min?: number;
+  max?: number;
+}
+
 export interface Lab3DSummary {
   id: string;
   title: string;
@@ -58,6 +80,8 @@ export interface Lab3DSummary {
   parts: Lab3DPart[];
   setup: Lab3DSetupField[];
   rules: Lab3DRule[];
+  /** Left out when nothing is worked out, as in every shipped experiment, so their list entries are as before. */
+  workedOut?: Lab3DWorkedOut[];
 }
 
 const formatNumber = (value: number, unit?: string): string => `${value}${unit ? ` ${unit}` : ""}`;
@@ -94,13 +118,18 @@ export const parseLab3DValues = (summary: Lab3DSummary, values: Record<string, s
   return parsed;
 };
 
-/** A copy of the source with the teacher's values in place of the defaults. */
+/**
+ * A copy of the source with the teacher's values in place of the defaults, and each worked-out setting worked out
+ * from them; throws the reason, in the teacher's words, when the values cannot give one.
+ */
 export const applyLab3DSetup = <T extends BundledLabSourceDefinition>(source: T, summary: Lab3DSummary, values: Record<string, string>): T => {
   const parsed = parseLab3DValues(summary, values);
   const configured = structuredClone(source);
   for (const field of summary.setup) {
     for (const target of field.targets) {
-      if ("slotId" in target) {
+      if ("amount" in target) {
+        continue;
+      } else if ("slotId" in target) {
         const instance = configured.techniqueInstances?.find((entry) => entry.instanceId === target.instanceId);
         if (!instance) throw new Error(`The lab has no part "${target.instanceId}".`);
         instance.bindings.configuration[target.slotId] = targetValue(parsed[field.id], target);
@@ -121,6 +150,22 @@ export const applyLab3DSetup = <T extends BundledLabSourceDefinition>(source: T,
         item.contents = { ...item.contents, volumeMl: Number(targetValue(parsed[field.id], target)) };
       }
     }
+  }
+  for (const entry of summary.workedOut ?? []) {
+    const instance = configured.techniqueInstances?.find((candidate) => candidate.instanceId === entry.instanceId);
+    if (!instance) throw new Error(`The lab has no part "${entry.instanceId}".`);
+    const reaction = reactionWithAnalysis(entry.reaction);
+    if (!reaction) throw new Error(`The chemistry table cannot work out a mass through "${entry.reaction}".`);
+    const amounts: AmountValues = { ...entry.amounts };
+    for (const field of summary.setup) {
+      for (const target of field.targets) {
+        if ("amount" in target && target.instanceId === entry.instanceId) amounts[target.amount] = Number(targetValue(parsed[field.id], target));
+      }
+    }
+    // The reagent volume as the loop above left it: the teacher's, when the page sets it.
+    const worked = workOutSolidMass(reaction, amounts, Number(instance.bindings.configuration[entry.reagentVolumeSlot]), entry);
+    if (!worked.ok) throw new Error(worked.reason);
+    instance.bindings.configuration[entry.slotId] = worked.massG;
   }
   return configured;
 };

@@ -265,6 +265,9 @@ const built = partFrom(template, {
     { slot: "completenessObservation", label: "Observation at the drop test" },
   ],
   needs: [],
+  // An experiment may work the precipitate's mass out from the amounts it holds for the part (stage S17, Emil's yes of
+  // 2026-11-20, proposals/C3D_WORKED_OUT_MASS_DESIGN.md); a typed mass wins, and played alone the part keeps 0.0075 g.
+  workedOut: { slot: "precipitateMassG", label: "worked out from the amounts above", product: "product", reagentVolume: "reagentVolumeMl" },
   results: [
     { name: "precipitate-observation", kind: "notebook", label: "the student's note on the precipitate", actionId: "observe-precipitate" },
     { name: "precipitation-complete-test", kind: "notebook", label: "the drop test's result", actionId: "drop-test" },
