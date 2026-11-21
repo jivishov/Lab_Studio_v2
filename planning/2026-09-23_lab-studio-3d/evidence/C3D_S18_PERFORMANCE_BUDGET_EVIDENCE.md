@@ -1,8 +1,8 @@
 # Composable 3D, stage S18: a budget for how heavy a bench may be
 
-Built 2026-11-21 on `claude/lab-studio-3d`, starting from `82449b7` (the end of S17). Nothing was pushed, merged or deployed. Nothing was measured: no frame rates, no timing, no devices. Everything below is counting, done on the model files.
+Built 2026-11-21 on `claude/lab-studio-3d`, starting from `82449b7` (the end of S17). Nothing was pushed, merged or deployed. The counts are arithmetic on the model files. Frame rates come only from the measuring page described below, after Emil's go-ahead on 2026-11-21 ("Measure first"), and none has come from a student device yet.
 
-**The short version.** Every 3D model's drawing cost is now written down in a generated file, and the Studio adds those costs up for an experiment's starting bench. When a bench is much heavier than anything that ships, the Studio says so in a warning that names the heaviest items. The warning never stops students from playing. The lines it uses are provisional guesses based on the shipped experiments. To make them real, someone has to try three benches on the weakest device students use. The recipe is at the end of this note and takes about ten minutes. It needs Emil's go-ahead first.
+**The short version.** Every 3D model's drawing cost is now written down in a generated file, and the Studio adds those costs up for an experiment's starting bench. When a bench is much heavier than anything that ships, the Studio says so in a warning that names the heaviest items. The warning never stops students from playing. The lines it uses are provisional guesses based on the shipped experiments. To make them real, someone has to try three benches on the weakest device students use. The recipe is near the end of this note and takes about ten minutes. Emil gave the go-ahead on 2026-11-21 ("Measure first"), and a measuring page now does the timing on the device.
 
 ## What now works
 
@@ -103,68 +103,108 @@ Draws come from the instruments, which are built from many small separate parts:
 
 The reagent shelf unit has the most of all, 50 draws, but it is the same in every experiment and is not counted.
 
-## How the lines become real: a ten-minute measuring recipe
+## How the lines become real: measuring on a student device
 
-**Do this only with Emil's go-ahead.** It is a performance measurement, which the repository's rules forbid otherwise.
+Emil gave the go-ahead on 2026-11-21 ("Measure first", C17 in the plan's `DECISIONS_FOR_EMIL.md`). It covers this measurement only.
 
 You need the weakest device students actually use, with Chrome on it, and this computer (seat A, `C:\Users\EmilJivishov\Projects\Lab_studio\tmp\lab-studio-3d`) on the same network.
 
-**1. Serve the app from this computer (about 3 minutes).** In PowerShell, go to seat A (`cd C:\Users\EmilJivishov\Projects\Lab_studio\tmp\lab-studio-3d`), build the app with 3D turned on, then serve it to the network:
+**The measuring page.** `S18_measure.html`, beside this note, does the timing, so nobody has to read the browser's developer tools; schools often turn those off. It opens one bench at a time in a frame. When you press Measure, it turns the view by itself for eleven seconds, the same middle-button orbit a person makes. It times the frames for the last ten of those seconds, using the frame's own animation frames. Then, over one more four-second sweep, it counts every draw call and triangle the browser really sends, all passes included. It writes the device's details and each bench's results into a text box to copy. The three benches it offers:
+
+- **1, the yardstick, shipped sulfate:** 147,960 triangles in 146 draws, 20 items (the shipped experiment as a share link, with only its title changed);
+- **2, three copies of the wet work, past the warning line:** 392,444 triangles in 316 draws, 50 items;
+- **3, five copies, past the slow line:** 636,928 triangles in 486 draws, 80 items.
+
+`S18_heavy_bench_share.mts` makes the three links. Each copy repeats the sulfate experiment's wet work (measure, transfer, precipitate, filter) with its own items on the bench. The script checks that the link opens and that the experiment can be played to the end, and prints the counts and what the Studio says about the bench.
+
+**1. Prepare this computer (about 3 minutes).** In PowerShell, in seat A, build the app with 3D turned on:
 
 ```powershell
 $env:VITE_STUDIO_3D_V1 = "true"; npm run build
 ```
 
+Write the three links into the build, next to where the page will be:
+
+```powershell
+foreach ($n in 1, 3, 5) { node --no-warnings --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs planning/2026-09-23_lab-studio-3d/evidence/S18_heavy_bench_share.mts $n "dist/s18-bench-$n.txt" ./ }
+```
+
+Copy the page in:
+
+```powershell
+Copy-Item planning/2026-09-23_lab-studio-3d/evidence/S18_measure.html dist/s18-measure.html
+```
+
+Serve the build to the network:
+
 ```powershell
 npx vite preview --host 0.0.0.0 --port 5182 --strictPort
 ```
 
-If Windows asks whether Node may use private networks, allow it. Run `ipconfig` and note this computer's IPv4 address, for example `192.168.1.20`. The build is what students get. The development server would also work, but it is slower to load.
+A build empties `dist/`, so the links and the page must be written again after every build.
 
-**2. Make the two heavy benches (1 minute).** `S18_heavy_bench_share.mts`, beside this note, makes a share link. The link holds the shipped sulfate experiment with its wet work (measure, transfer, precipitate, filter) repeated side by side, each copy with its own items on the bench. It checks that the link opens and that the experiment can be played to the end, and it prints the bench's counts and what the Studio says about it. Replace the address with this computer's:
+**2. Let the device reach this computer.** On 2026-11-21 this computer's Wi-Fi was set as a Public network, and Windows had rules that block Node on public networks, left from an earlier "Cancel" on Windows' question. So a device on the same Wi-Fi could not open the page. The simplest fix, for Emil to make himself:
 
-```powershell
-node --no-warnings --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs planning/2026-09-23_lab-studio-3d/evidence/S18_heavy_bench_share.mts 3 "$env:TEMP\s18-bench-3.txt" http://192.168.1.20:5182/
-```
+1. In Windows Settings, go to Network & internet, then Wi-Fi, then the network's properties.
+2. Set "Network profile type" to Private.
+3. Restart the server.
+4. When Windows asks whether Node.js may use private networks, allow it.
 
-```powershell
-node --no-warnings --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs planning/2026-09-23_lab-studio-3d/evidence/S18_heavy_bench_share.mts 5 "$env:TEMP\s18-bench-5.txt" http://192.168.1.20:5182/
-```
-
-Get the two links from those files onto the device, for example by email to yourself. Each is about 5,000 to 6,000 characters. On 2026-11-21 the three benches counted:
-
-- **the yardstick, shipped sulfate:** 147,960 triangles in 146 draws, 20 items;
-- **three copies, past the warning line:** 392,444 triangles in 316 draws, 50 items;
-- **five copies, past the slow line:** 636,928 triangles in 486 draws, 80 items.
+Set it back to Public afterwards if you like. School Wi-Fi often stops one device from reaching another, so a home network, or this laptop's own mobile hotspot, is more likely to work. Run `ipconfig` and note this computer's IPv4 address on the Wi-Fi adapter, for example `192.168.1.20`.
 
 **3. On the device (about 5 minutes).** Get the device ready first:
+
 - plug it in;
 - close other tabs;
 - set the browser zoom to 100%;
 - maximise the window.
 
-Then, for each of the three benches in turn:
+Open `http://192.168.1.20:5182/s18-measure.html`, with this computer's address in place of the example. Then, for each of the three benches in turn:
 
-1. Open it. The shipped one is `http://192.168.1.20:5182/#/3d/play/determine-sulfate-in-water`; the other two are the links from step 2.
-2. Wait until the shelf and the bench have filled.
-3. Open the developer tools (Ctrl+Shift+I). Under ⋮ → More tools → Rendering, tick "Frame rendering stats". A small box appears in the corner of the page.
-4. Turn the view slowly round the bench for about ten seconds: hold Shift and drag with the right mouse button. The bench redraws only while something moves, so a still bench says nothing.
-5. While the view is turning, read the frame rate and the share of dropped frames in the box.
-6. For more detail, record the same ten seconds in the Performance panel instead. In its Frames row, frames the device missed are shown in red or yellow, and hovering a frame shows how long it took. If the GPU row is busy all the time, the graphics chip is the limit, which means triangles and draws. If the Main row is full of long tasks, the processor is the limit.
+1. Press the bench's button.
+2. In the frame, press Start and wait until the bench shows.
+3. Press "Measure (10 s)" and keep your hands off for about twenty seconds.
 
-**4. Write down:**
+Before or after measuring, move a few things on each bench and notice how it feels. If there is time, also do a run at the lowest setting: in the bench's own menu, set Graphics quality to Low, and measure bench 3 again. Then press Results, then Select all, and copy or photograph the text. Send it with:
+
 - the device's make and model;
-- its Chrome version (chrome://version);
-- its screen size;
-- for each bench, the frame rate and dropped share while turning, and one honest word for how it felt.
+- one honest word per bench for how it felt.
+
+The text already holds the browser version, the screen, the processor threads and the graphics chip. For each bench it gives:
+
+- the frame rate while turning;
+- the share of frames slower than a twentieth of a second;
+- the middle and the longest frame;
+- the draw calls and triangles really drawn per frame;
+- the picture's size;
+- the graphics quality in use (High unless someone changed it).
 
 **What the numbers mean.** As a rough guide, about 30 frames a second while turning is smooth enough for this kind of lab; below about 20 feels jerky.
-- If the shipped sulfate bench is already jerky, the lines cannot help. What ships is too heavy for that device, and the table above is where to start.
+- If the shipped sulfate bench is already jerky, the lines cannot help. What ships is too heavy for that device, and the table above is where to start. The run at Low then shows whether the graphics setting is enough to rescue it.
 - If sulfate is smooth but three copies are not, the warning line at twice is about right, or should come down.
 - If three copies are smooth but five are not, the slow line at four times is about right.
 - If five copies are smooth too, both lines can go up.
 
-If the school has turned the developer tools off on that device, the box is not available. Then a plain judgement per bench while turning the view (smooth, a little jerky, very jerky) is still worth having.
+**If the page cannot be used.** Where the school allows the developer tools, the browser can show the frame rate itself:
+
+1. Open a bench through the page's links, or open the files' links directly.
+2. Press Ctrl+Shift+I. Under ⋮, then More tools, then Rendering, tick "Frame rendering stats".
+3. Turn the view for ten seconds: hold Shift and drag with the right mouse button.
+4. Read the frame rate and the dropped share in the box that appears.
+
+Failing that, a plain judgement per bench while turning the view (smooth, a little jerky, very jerky) is still worth having.
+
+## What the browser really draws, checked on this computer
+
+To check the page, it was run on 2026-11-21 against the build served on this computer's network address, in a headless Chrome using this computer's graphics chip (Intel Arc). It ran at the default High quality, with a 1536 × 683 picture. All three benches opened with one Start button each, measured, and counted without errors. They ran at the screen's rate, 58 to 60 frames a second, with no slow frames. That shows the page works and says nothing about student devices.
+
+The draw counts say more, because they depend only on the quality setting and the view, not on the device. Per frame, averaged over one sweep:
+
+- **shipped sulfate:** counted 146 draws and 147,960 triangles; drawn 660 draw calls and 562,859 triangles;
+- **three copies:** counted 316 draws and 392,444 triangles; drawn 868 draw calls and 852,973 triangles;
+- **five copies:** counted 486 draws and 636,928 triangles; drawn 1,637 draw calls and 1,560,268 triangles.
+
+So at High quality, the browser sends three to four and a half times the counted draws and two to four times the counted triangles. Shadows draw the bench a second time, and reflections, the glow and the room around the bench add more; S18 counts none of these. That would not matter if the extra were a steady multiple, since the lines only compare benches with each other. It is not steady. Going from one copy to three adds 208 draw calls; going from three to five adds 769. Why is not known yet; which copies fall inside the view and the shadow's reach is one guess. So when the device readings come in, set the lines by comparing them with both the counted and the drawn numbers, not with the counted ones alone.
 
 ## Checks run
 
@@ -185,6 +225,7 @@ If the school has turned the developer tools off on that device, the box is not 
 - `npm run c3d:check`: all four shipped experiments are ok, with the same warnings as before and no heavy-bench warning.
 - `npm run practice3d:check`: every generated file unchanged.
 - Nothing under `src/runtime/`, `src/player/`, `src/studio/`, `src/styles/app.css`, `public/techniques/` or `public/labs/` changed, and no model or shipped 3D file changed.
+- The measuring page (after Emil's go-ahead): a headless Chrome on this computer opened `s18-measure.html` from the network address, ran all three benches and wrote their results, with no errors. See the section before this one.
 
 ## Where this differs from the brief
 
@@ -196,8 +237,15 @@ If the school has turned the developer tools off on that device, the box is not 
   - `src/studio3d/experiment/words.ts` came from a clean-up described next.
 - **One copy of each wording helper.** Writing the warning needed an item's name in a teacher's words and a list joined as "a, b and c". The Studio already had two copies of the first and one of the second, in `compose.ts`, `experimentEdits.ts` and `partEquipment.ts`. They are now one each in `words.ts`, and all of their earlier callers use them. No message changed.
 - **A correction made on the way.** The first count added up every part of a model, including the parts the bench hides. That overstated the filter paper by 8,792 triangles and each chromatography chamber by 5,200. The corrected count gives the figures in this note; the earlier figures, in the first S18 commits, are superseded.
+- **A measuring page instead of the performance panel.** The brief's recipe reads the browser's performance panel. Schools often turn the developer tools off, so the page times the frames itself and counts what is really drawn; the panel is kept as a fallback.
 - **The measuring benches.** The brief asks for "a heavy bench" in the recipe. A bench item that no part uses is refused, and the shelf has a fixed number of places, so simply adding items does not work. Repeating the sulfate experiment's wet work, with its items on the bench, gives benches that really open and play to the end.
 
 ## Waiting on Emil
 
-Agree the provisional lines (warn at twice the heaviest shipped bench, "probably slow" at four times, by triangles or by draws), or schedule the ten-minute measurement above to set them. Asked as C17 in `DECISIONS_FOR_EMIL.md`.
+C17 was answered on 2026-11-21: "Measure first". The lines stay provisional until the device readings come in. What is needed from Emil:
+
+- let the device reach this computer (step 2 of the recipe);
+- run the three benches on the weakest student device;
+- send the results text, the device's make and model, and a word per bench for how it felt.
+
+The lines in `benchBudget.ts` are then set from those readings.

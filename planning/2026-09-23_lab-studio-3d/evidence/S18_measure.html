@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S18 bench measurement</title>
+<!--
+  S18 measuring page (planning/2026-09-23_lab-studio-3d/evidence/S18_measure.html). It is copied next to a 3D build as
+  dist/s18-measure.html, beside dist/s18-bench-1.txt, -3.txt and -5.txt (the share links S18_heavy_bench_share.mts
+  writes for 1, 3 and 5 copies with the base "./"). It opens one bench at a time in a frame, turns the camera by itself for ten seconds
+  (a middle-button drag, the same orbit a person makes), and reads the frame rate from the frame's own animation
+  frames, so no developer tools are needed. It then counts what the browser really draws over one more sweep, all passes
+  included (shadows, reflections, glow), to compare with S18's counted cost. It is a measuring tool, never shipped.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #f4f5f7; color: #1c2430; font: 14px/1.4 system-ui, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 10px; background: #fff; border-bottom: 1px solid #d5d9e0; }
+  header b { margin-right: 4px; }
+  button { font: inherit; padding: 4px 10px; border: 1px solid #9aa4b2; border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: #1f6f78; border-color: #1f6f78; color: #fff; }
+  button.go { background: #1f6f78; border-color: #1f6f78; color: #fff; font-weight: 600; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #status { flex: 1 1 260px; color: #3b4656; }
+  main { position: relative; flex: 1; min-height: 0; }
+  iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+  #help, #results { position: absolute; top: 10px; right: 10px; width: min(560px, calc(100% - 20px)); max-height: calc(100% - 20px); overflow: auto; background: #fff; border: 1px solid #c4cad3; border-radius: 8px; padding: 12px 14px; box-shadow: 0 6px 24px rgba(0,0,0,0.18); }
+  #help ol { padding-left: 20px; margin: 6px 0; }
+  #help li { margin: 4px 0; }
+  textarea { width: 100%; height: 260px; font: 12px/1.35 ui-monospace, Consolas, monospace; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <b>S18 measurement</b>
+  <button data-bench="1">1. Sulfate as shipped</button>
+  <button data-bench="3">2. Wet work 3 times</button>
+  <button data-bench="5">3. Wet work 5 times</button>
+  <button class="go" id="measure" disabled>Measure (10 s)</button>
+  <button id="show-results">Results</button>
+  <button id="show-help">Help</button>
+  <span id="status">Pick bench 1 to start.</span>
+</header>
+<main>
+  <iframe id="frame" title="The bench being measured" src="about:blank"></iframe>
+  <section id="help">
+    <b>How to measure (about ten minutes)</b>
+    <ol>
+      <li>Plug the laptop in, close other tabs and programs, and keep the browser at 100% zoom with this window maximised.</li>
+      <li>Press <b>1. Sulfate as shipped</b>. In the frame below, press <b>Start</b> and wait until the bench shows.</li>
+      <li>Press <b>Measure (10 s)</b> and keep your hands off for about twenty seconds. The bench turns by itself.</li>
+      <li>Do the same for <b>2</b> and <b>3</b>. Before or after measuring, try moving a few things on each bench and notice how it feels.</li>
+      <li>If there is time: in the bench's own menu, set <b>Graphics quality</b> to <b>Low</b>, and measure bench 3 again.</li>
+      <li>Press <b>Results</b>, then <b>Select all</b>, copy, and send the text (or a photo of it). Say also how each bench felt to use.</li>
+    </ol>
+    The results also stay on this page until you reload it. <button id="close-help">Close</button>
+  </section>
+  <section id="results" hidden>
+    <b>Results</b> (send all of this)
+    <textarea id="out" readonly></textarea>
+    <button id="select">Select all</button> <button id="close-results">Close</button>
+  </section>
+</main>
+<script>
+"use strict";
+// What S18 counted for each bench's starting state (benchCost: every model once, hidden parts left out), as
+// S18_heavy_bench_share.mts prints it. All three open as share links, so they pass through the same start pages; the
+// one-copy link is the shipped experiment with only its title changed.
+const BENCHES = {
+  1: { name: "Bench 1, sulfate as shipped", hash: () => linkFile("s18-bench-1.txt"), counted: "147,960 triangles, 146 draws" },
+  3: { name: "Bench 2, wet work 3 times", hash: () => linkFile("s18-bench-3.txt"), counted: "392,444 triangles, 316 draws" },
+  5: { name: "Bench 3, wet work 5 times", hash: () => linkFile("s18-bench-5.txt"), counted: "636,928 triangles, 486 draws" },
+};
+const DRIVE_MS = 11000;   // one second to settle, then ten measured
+const SETTLE_MS = 1000;
+const SLOW_MS = 50;       // a frame longer than 1/20 s
+const SWEEP_MS = 4000;    // one full sweep of the view, there and back
+
+const $ = (id) => document.getElementById(id);
+const status = (text) => { $("status").textContent = text; };
+let current = null;
+let busy = false;
+
+async function linkFile(file) {
+  const response = await fetch(file, { cache: "no-store" });
+  if (!response.ok) throw new Error(`${file} is missing next to this page (${response.status})`);
+  const link = (await response.text()).trim();
+  const at = link.indexOf("#/3d/open/");
+  if (at < 0) throw new Error(`${file} does not hold a share link`);
+  return link.slice(at);
+}
+
+async function openBench(id) {
+  if (busy) return;
+  const bench = BENCHES[id];
+  let hash;
+  try { hash = await bench.hash(); } catch (error) { status(String(error.message || error)); return; }
+  // A new frame each time, so one bench never inherits the last one's state.
+  const old = $("frame");
+  const frame = document.createElement("iframe");
+  frame.id = "frame";
+  frame.title = "The bench being measured";
+  frame.src = `./index.html${hash}`;
+  old.replaceWith(frame);
+  current = id;
+  for (const button of document.querySelectorAll("[data-bench]")) button.setAttribute("aria-pressed", String(button.dataset.bench === String(id)));
+  $("measure").disabled = false;
+  $("help").hidden = true;
+  status(`${bench.name}: click through the start pages in the frame until the bench shows, then press Measure.`);
+}
+
+function benchCanvas() {
+  const doc = $("frame").contentDocument;
+  if (!doc) return null;
+  let best = null;
+  for (const canvas of doc.querySelectorAll("canvas")) {
+    const r = canvas.getBoundingClientRect();
+    if (r.width * r.height > 40000 && (!best || r.width * r.height > best.getBoundingClientRect().width * best.getBoundingClientRect().height)) best = canvas;
+  }
+  return best;
+}
+
+// Animation frames of the frame's own window, for `ms`; `each(t)` runs inside every frame.
+function frames(win, ms, each) {
+  return new Promise((resolve) => {
+    const stamps = [];
+    const tick = (t) => {
+      stamps.push(t);
+      if (each) each(t);
+      if (t - stamps[0] < ms) win.requestAnimationFrame(tick);
+      else resolve(stamps);
+    };
+    win.requestAnimationFrame(tick);
+  });
+}
+
+function summarise(stamps) {
+  const gaps = [];
+  for (let i = 1; i < stamps.length; i += 1) gaps.push(stamps[i] - stamps[i - 1]);
+  const span = stamps[stamps.length - 1] - stamps[0];
+  const sorted = [...gaps].sort((a, b) => a - b);
+  return {
+    fps: gaps.length ? (gaps.length * 1000) / span : 0,
+    slow: gaps.length ? gaps.filter((g) => g > SLOW_MS).length / gaps.length : 0,
+    longest: sorted[sorted.length - 1] || 0,
+    median: sorted[Math.floor(sorted.length / 2)] || 0,
+    frames: gaps.length,
+  };
+}
+
+// Count every draw the frame's WebGL makes, all passes, for `ms` while the view keeps turning. It runs after the timed
+// part, since counting costs a little time per draw.
+async function countDraws(win, ms, keepTurning) {
+  const totals = { calls: 0, triangles: 0 };
+  const triangles = (mode, count) => (mode === 4 ? count / 3 : mode === 5 || mode === 6 ? Math.max(0, count - 2) : 0);
+  const shapes = {
+    drawArrays: (a) => triangles(a[0], a[2]),
+    drawElements: (a) => triangles(a[0], a[1]),
+    drawArraysInstanced: (a) => triangles(a[0], a[2]) * a[3],
+    drawElementsInstanced: (a) => triangles(a[0], a[1]) * a[4],
+    drawRangeElements: (a) => triangles(a[0], a[3]),
+  };
+  const restore = [];
+  for (const proto of [win.WebGL2RenderingContext && win.WebGL2RenderingContext.prototype, win.WebGLRenderingContext && win.WebGLRenderingContext.prototype]) {
+    if (!proto) continue;
+    for (const [name, size] of Object.entries(shapes)) {
+      const original = proto[name];
+      if (typeof original !== "function") continue;
+      proto[name] = function (...args) { totals.calls += 1; totals.triangles += size(args); return original.apply(this, args); };
+      restore.push(() => { proto[name] = original; });
+    }
+  }
+  // Start and stop inside animation frames, so the renders between are whole frames; what is in view changes as the
+  // view turns, so the count is an average over one full sweep.
+  let seen = 0;
+  let first = null;
+  try {
+    await new Promise((resolve) => {
+      const tick = (t) => {
+        if (first === null) { first = t; totals.calls = 0; totals.triangles = 0; }
+        keepTurning(t);
+        if (t - first >= ms) { resolve(); return; }
+        seen += 1;
+        win.requestAnimationFrame(tick);
+      };
+      win.requestAnimationFrame(tick);
+    });
+  } finally {
+    for (const undo of restore) undo();
+  }
+  return { calls: Math.round(totals.calls / seen), triangles: Math.round(totals.triangles / seen), frames: seen };
+}
+
+function quality(win) {
+  try {
+    const prefs = JSON.parse(win.localStorage.getItem("lab-studio:3d:v1:player-ui") || "{}");
+    return prefs.quality === "balanced" || prefs.quality === "low" ? prefs.quality : "high (the default)";
+  } catch (error) { return "unknown"; }
+}
+
+function gpuName() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2") || document.createElement("canvas").getContext("webgl");
+    if (!gl) return "no WebGL";
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    return String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  } catch (error) { return "unknown"; }
+}
+
+let deviceWritten = false;
+function writeDevice() {
+  if (deviceWritten) return;
+  deviceWritten = true;
+  const n = navigator;
+  const lines = [
+    `S18 bench measurement, started ${new Date().toString()}`,
+    `Browser: ${n.userAgent}`,
+    `Screen: ${screen.width} x ${screen.height} at ${window.devicePixelRatio}x; window ${window.innerWidth} x ${window.innerHeight}`,
+    `Processor threads: ${n.hardwareConcurrency || "unknown"}; memory: ${n.deviceMemory ? `${n.deviceMemory} GB or more` : "not reported"}`,
+    `Graphics: ${gpuName()}`,
+    "",
+  ];
+  $("out").value += lines.join("\n");
+}
+
+const pct = (x) => `${Math.round(x * 100)}%`;
+const ms = (x) => `${Math.round(x)} ms`;
+const thousands = (x) => x.toLocaleString("en-US");
+
+async function measure() {
+  if (busy || !current) return;
+  const frame = $("frame");
+  const win = frame.contentWindow;
+  const canvas = benchCanvas();
+  if (!win || !canvas) { status("No bench yet: click through the start pages in the frame until the bench shows, then press Measure again."); return; }
+  busy = true;
+  $("measure").disabled = true;
+  for (const button of document.querySelectorAll("[data-bench]")) button.disabled = true;
+  const bench = BENCHES[current];
+  try {
+    writeDevice();
+    status("Hands off: one second still, then ten turning…");
+    const idle = summarise(await frames(win, 1000));
+    const box = canvas.getBoundingClientRect();
+    const cx = box.left + box.width / 2;
+    const cy = box.top + box.height / 2;
+    // A middle-button drag orbits the view, whatever is under the pointer (BenchEngine.attachCameraInput).
+    const fire = (type, x, buttons) => canvas.dispatchEvent(new win.PointerEvent(type, {
+      pointerId: 1, pointerType: "mouse", isPrimary: true, button: type === "pointermove" ? -1 : 1, buttons,
+      clientX: x, clientY: cy, bubbles: true, cancelable: true, composed: true,
+    }));
+    const amplitude = Math.min(140, box.width / 4);
+    let start = null;
+    const turn = (t) => {
+      if (start === null) start = t;
+      fire("pointermove", cx + amplitude * Math.sin((2 * Math.PI * (t - start)) / SWEEP_MS), 4);
+    };
+    fire("pointerdown", cx, 4);
+    let shown = 0;
+    let drawn;
+    let measured;
+    try {
+      const stamps = await frames(win, DRIVE_MS, (t) => {
+        turn(t);
+        const left = Math.ceil((DRIVE_MS + SWEEP_MS - (t - start)) / 1000);
+        if (left !== shown) { shown = left; status(`Hands off: measuring, ${left} s left…`); }
+      });
+      measured = summarise(stamps.filter((t) => t - stamps[0] >= SETTLE_MS));
+      status("Hands off: counting what is drawn, 4 s left…");
+      drawn = await countDraws(win, SWEEP_MS, turn);
+    } finally {
+      fire("pointerup", cx, 0);
+    }
+    const line = [
+      `${bench.name} (S18 counted ${bench.counted}), graphics quality ${quality(win)}:`,
+      `  ${measured.fps.toFixed(1)} frames a second while turning; ${pct(measured.slow)} of frames slower than 1/20 s; middle frame ${ms(measured.median)}, longest ${ms(measured.longest)} (${measured.frames} frames)`,
+      `  drawn per frame, all passes, over one sweep: ${thousands(drawn.calls)} draw calls, ${thousands(drawn.triangles)} triangles (${drawn.frames} frames)`,
+      `  bench picture ${Math.round(box.width)} x ${Math.round(box.height)} on screen, ${canvas.width} x ${canvas.height} pixels drawn; ${idle.fps.toFixed(0)} frames a second before turning`,
+      "",
+    ];
+    $("out").value += line.join("\n");
+    status(`${bench.name}: ${measured.fps.toFixed(1)} frames a second, ${pct(measured.slow)} slow frames. Next bench, or press Results.`);
+  } catch (error) {
+    status(`Measuring failed: ${error.message || error}`);
+    $("out").value += `${bench.name}: measuring failed: ${error.message || error}\n\n`;
+  } finally {
+    busy = false;
+    $("measure").disabled = false;
+    for (const button of document.querySelectorAll("[data-bench]")) button.disabled = false;
+  }
+}
+
+for (const button of document.querySelectorAll("[data-bench]")) button.addEventListener("click", () => openBench(Number(button.dataset.bench)));
+$("measure").addEventListener("click", measure);
+$("show-results").addEventListener("click", () => { $("results").hidden = false; $("help").hidden = true; });
+$("close-results").addEventListener("click", () => { $("results").hidden = true; });
+$("show-help").addEventListener("click", () => { $("help").hidden = false; $("results").hidden = true; });
+$("close-help").addEventListener("click", () => { $("help").hidden = true; });
+$("select").addEventListener("click", () => { const out = $("out"); out.focus(); out.select(); try { document.execCommand("copy"); status("Results copied."); } catch (error) { status("Selected: press Ctrl+C to copy."); } });
+</script>
+</body>
+</html>
