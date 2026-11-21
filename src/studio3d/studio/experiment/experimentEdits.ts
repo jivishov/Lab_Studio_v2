@@ -4,7 +4,7 @@ import { liquidStyleKeys } from "../../../equipment/liquidRendering/styles";
 import type { AmountId } from "../../chemistry/workedOut";
 import { catalogueTechnique, type CatalogueFile, type CatalogueJob, type CatalogueTechnique } from "../../experiment/catalogue";
 import { connectionProblem, declaredIn, suggestConnections } from "../../experiment/connections";
-import { kindName, kindText } from "../../experiment/kindNames";
+import { kindName, kindText } from "../../experiment/words";
 import type { ContentsMaterial, FormulaChoice } from "../../experiment/partChoices";
 import type { PartContentsMaterial, PartProductMaterial, PartWord } from "../../experiment/partSheet";
 import {
@@ -526,7 +526,7 @@ export const clearLayout = (document: ExperimentDocument): ExperimentDocument =>
 // ---------------------------------------------------------------------------------------------------------------
 // Equipment: which bench item does each job (stage S10, 2026-11-11).
 
-/** A kind of equipment in a teacher's words (one helper since S18, `experiment/kindNames.ts`), for the editor's own modules. */
+/** A kind of equipment in a teacher's words (one helper since S18, `experiment/words.ts`), for the editor's own modules. */
 export { kindName, kindText };
 
 /** "a, b or c". */

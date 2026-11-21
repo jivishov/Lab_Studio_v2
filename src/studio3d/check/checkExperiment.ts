@@ -4,6 +4,9 @@ import { needWords, stepNeeds, unmetNeeds } from "../equipment3d/modelAbilities"
 import { equipment3dReadiness } from "../equipment3d/readiness";
 import type { BuiltExperiment } from "../experiment/build";
 import { autoPlay, type AutoPlayStop } from "./autoPlay";
+import { listText } from "../experiment/words";
+import { HEAVY_BENCH, SLOW_BENCH, type BenchLine } from "./benchBudget";
+import { benchCost, type BenchCost } from "./benchCost";
 import { formatAmount, isDeclaredChange, ledgerChanges, ledgerOf, type Ledger } from "./conservation";
 
 /**
@@ -30,6 +33,7 @@ export const FINDING_KINDS = [
   "overfull", // a choice of vessel that the part's own amounts do not fit (S05)
   "unreadable-need", // a result a part reads lands where the compiler renames it, so no connection can reach it (S08)
   "cannot-show", // a step's equipment has a model that lacks an ability the step needs (S14)
+  "heavy-bench", // the starting bench is much heavier to draw than any shipped experiment's; a warning, never an error (S18)
 ] as const;
 
 export type FindingKind = (typeof FINDING_KINDS)[number];
@@ -184,6 +188,33 @@ const cannotShowFindings = (
   return findings;
 };
 
+const COUNT = new Intl.NumberFormat("en-US");
+const TIMES: Record<number, string> = { 2: "twice", 3: "three times", 4: "four times" };
+
+/**
+ * The starting bench, when it is past a line in `benchBudget.ts` (S18): a warning, never an error, since a heavy bench
+ * that works is the teacher's choice. It gives the bench's counts, the line it crossed and its three heaviest kinds.
+ * The lines are provisional until Emil agrees them or a measurement replaces them.
+ */
+export const heavyBenchFinding = (cost: BenchCost): Finding | undefined => {
+  const crossed = (line: BenchLine) => [
+    ...(cost.triangles > line.triangles ? [`${COUNT.format(line.triangles)} triangles`] : []),
+    ...(cost.draws > line.draws ? [`${COUNT.format(line.draws)} draws`] : []),
+  ];
+  const slow = crossed(SLOW_BENCH);
+  const [line, past] = slow.length ? [SLOW_BENCH, slow] : [HEAVY_BENCH, crossed(HEAVY_BENCH)];
+  if (!past.length) return undefined;
+  const items = cost.heaviest.slice(0, 3).map((kind) => (kind.copies > 1
+    ? `${kind.copies} × ${kind.name} (${COUNT.format(kind.triangles)} triangles together)`
+    : `the ${kind.name} (${COUNT.format(kind.triangles)} triangles)`));
+  const lead = slow.length ? "This bench will probably be slow to draw" : "This bench is heavy to draw";
+  return {
+    severity: "warning",
+    kind: "heavy-bench",
+    message: `${lead}: at the start it draws ${COUNT.format(cost.triangles)} triangles in ${COUNT.format(cost.draws)} draws, past the ${past.length > 1 ? "lines" : "line"} of ${listText(past)} (${TIMES[line.multiple] ?? `${line.multiple} times`} the heaviest experiment that ships). The heaviest items are ${listText(items)}.`,
+  };
+};
+
 /** The checks above, with the run's final state and stop (which `checkPart` reads for each copy's results). */
 export const runExperimentChecks = (
   built: CheckedExperiment,
@@ -196,10 +227,12 @@ export const runExperimentChecks = (
   const definitionLabel = new Map<string, string>();
   const overflowing = new Set<string>();
   let ledger: Ledger | undefined;
+  let start: RuntimeState | undefined;
 
   const result = autoPlay(lab, {
     answers: options.answers,
     observe: (state, node) => {
+      if (!node) start = state;
       for (const instance of state.equipmentInstances) {
         labels.set(instance.id, instance.label);
         kinds.set(instance.id, instance.definitionId);
@@ -244,6 +277,8 @@ export const runExperimentChecks = (
   findings.push(...cannotShowFindings(built, kinds, labels, definitionLabel, new Set(noModel)));
   findings.push(...placeholderFindings(built, result.state));
   findings.push(...pathFindings(built, result.completedNodeIds, result.completes));
+  const heavy = heavyBenchFinding(benchCost(lab, start));
+  if (heavy) findings.push(heavy);
   return {
     verdict: { completes: result.completes, steps: result.completedNodeIds.length, findings },
     state: result.state,

@@ -2,6 +2,7 @@ import { definiteEquipmentLabel } from "../../../domain/equipmentLabels";
 import { equipmentById } from "../../../equipment/catalog";
 import type { CatalogueFile, CatalogueJob, CatalogueTechnique } from "../../experiment/catalogue";
 import { isSetupValue, type DocumentBenchItem, type DocumentPart, type ExperimentDocument } from "../../experiment/document";
+import { listText } from "../../experiment/words";
 import { assignJob, capital, kindName, newItemForJob, setupValueOf } from "./experimentEdits";
 
 /**
@@ -97,9 +98,8 @@ export const takenOver = (document: ExperimentDocument, instanceId: string): Tak
   });
 };
 
-/** "a", "a and b", "a, b and c". */
-export const listText = (words: string[]): string =>
-  words.length < 2 ? (words[0] ?? "") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
+/** "a", "a and b", "a, b and c" (one helper since S18, `experiment/words.ts`). */
+export { listText };
 
 /**
  * One sentence for a part's card: what it takes over and from which part, such as "Takes over the 250 mL beaker

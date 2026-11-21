@@ -14,7 +14,7 @@ import { amountTexts, workOutSolidMass, type AmountId, type AmountValues } from 
 import { withOffset, type Lab3DPart, type Lab3DSetupField, type Lab3DSetupTarget, type Lab3DSummary, type Lab3DWorkedOut } from "../labs3dSetup";
 import type { BuildDiagnostic } from "./build";
 import { catalogueTechnique, resolvePart as libraryPart, type Catalogue } from "./catalogue";
-import { kindText } from "./kindNames";
+import { kindText } from "./words";
 import {
   namesRecordedBefore,
   needLandingProblems,

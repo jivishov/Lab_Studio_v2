@@ -3,7 +3,7 @@ import { createRuntimeState, type RuntimeDefinition } from "../../runtime/create
 import { runtimeToScene, type SceneContents, type SceneDefinition, type SceneItem, type SceneTrayItem } from "../adapters/runtimeToScene";
 import modelCostsJson from "../equipment3d/modelCosts.json";
 import type { Equipment3DEntry } from "../equipment3d/types";
-import { kindName } from "../experiment/kindNames";
+import { kindName } from "../experiment/words";
 
 /**
  * How heavy an experiment's starting bench is to draw (stage S18 of the composable 3D plan, 2026-11-21): arithmetic on
