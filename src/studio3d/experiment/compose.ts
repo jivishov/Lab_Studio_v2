@@ -12,7 +12,7 @@ import type {
 } from "../../domain/types";
 import { sentenceEquipmentLabel } from "../../domain/equipmentLabels";
 import { equipmentById } from "../../equipment/catalog";
-import { amountTexts, reactionForming, workOutSolidMass, type AmountId, type AmountValues } from "../chemistry/workedOut";
+import { amountTexts, workOutSolidMass, type AmountId, type AmountValues } from "../chemistry/workedOut";
 import { withOffset, type Lab3DPart, type Lab3DSetupField, type Lab3DSetupTarget, type Lab3DSummary, type Lab3DWorkedOut } from "../labs3dSetup";
 import type { BuildDiagnostic } from "./build";
 import { catalogueTechnique, resolvePart as libraryPart, type Catalogue } from "./catalogue";
@@ -21,6 +21,7 @@ import {
   needLandingProblems,
   recordText,
   resolveReference,
+  workedOutReaction,
   type ConnectionContext,
   type DeclaredFor,
   type Producer,
@@ -306,8 +307,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     }
     if (part.amounts !== undefined) {
       // The product's substance names the reaction: the document's material choice, or the part's own.
-      const chosen = worked ? (part.materials?.[worked.product] as { soluteId?: unknown } | undefined)?.soluteId : undefined;
-      const reaction = worked ? reactionForming(typeof chosen === "string" ? chosen : worked.soluteId) : undefined;
+      const reaction = worked ? workedOutReaction(part, worked) : undefined;
       const texts = new Map((reaction ? amountTexts(reaction) : []).map((text) => [text.id, text.label]));
       const amounts: AmountValues = {};
       for (const [key, value] of Object.entries(part.amounts)) {

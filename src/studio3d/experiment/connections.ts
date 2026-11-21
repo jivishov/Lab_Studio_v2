@@ -1,4 +1,6 @@
 import { PER_COPY_PARAMETER_NAMES } from "../../domain/compositionValidation";
+import { reactionForming } from "../chemistry/workedOut";
+import type { Reaction } from "../chemistry/tables";
 import type { TechniqueDefinition, TechniqueInstanceIdBindings } from "../../domain/types";
 import type { CatalogueFile } from "./catalogue";
 import { isResultReference, type DocumentPart, type ExperimentDocument, type ResultReference } from "./document";
@@ -168,6 +170,15 @@ export interface DeclaredWorkedOut extends PartWorkedOut {
   min?: number;
   max?: number;
 }
+
+/**
+ * The reaction a part's worked-out setting goes through: the one forming its product's substance, as the experiment
+ * chose it (`materials`) or as the part has it. Undefined when the chemistry table forms no such solid.
+ */
+export const workedOutReaction = (part: Pick<DocumentPart, "materials">, worked: DeclaredWorkedOut): Reaction | undefined => {
+  const chosen = (part.materials?.[worked.product] as { soluteId?: unknown } | undefined)?.soluteId;
+  return reactionForming(typeof chosen === "string" ? chosen : worked.soluteId);
+};
 
 /** A part's declarations, by the id a document's part names: a part, its default technique, or a preset. */
 export type DeclaredFor = (partOrPresetId: string) => PartConnections | undefined;

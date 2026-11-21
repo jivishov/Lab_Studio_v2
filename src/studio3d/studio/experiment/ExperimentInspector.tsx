@@ -1,21 +1,22 @@
-import { useEffect, useMemo, useState } from "react";
-import { catalogueTechnique } from "../../experiment/catalogue";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { catalogueTechnique, type CatalogueTechnique } from "../../experiment/catalogue";
 import type { DocumentLabStep, DocumentPart, DocumentSetupField, ExperimentDocument } from "../../experiment/document";
 import { Icon } from "../../ui/Icon";
+import { ProvenanceChip } from "../../ui/ProvenanceChip";
 import { StartingInventory, StartingItemInspector, type StartingBenchSource } from "../BenchSetupView";
 import { CommitField, InspectorShell, Section, type InspectorTab } from "../Inspector";
 import { Thumbnail } from "../LibraryPanel";
 import { SlotControl, SlotField } from "../SetupSlotsForm";
 import {
   addRule, exposeValue, movePart, removeBenchItem, removePart, removeRule, removeStepGroup, renamePart, setExperimentInfo, setFieldWords, setSetupField,
-  unexposeValue, unusedBenchItems, workOutFrom, type FieldWords, type SetupFieldText,
+  startingValue, startWorkingOut, stopWorkingOut, unexposeValue, unusedBenchItems, workOutFrom, type FieldWords, type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
 import { FormulaSection } from "./FormulaSection";
 import { ConnectionsSection, EquipmentSection, MaterialsSection, WordingSection } from "./PartSections";
 import { checkItems, plural, runCards, runVerdict, type CheckItem, type RunCard } from "./experimentFlowModel";
 import { sharedItems } from "./partEquipment";
-import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText, type PartValueRow } from "./partValues";
+import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText, workedOutView, type PartValueRow, type WorkedOutView } from "./partValues";
 import type { ExperimentController } from "./useExperimentDraft";
 
 /**
@@ -89,7 +90,7 @@ const WorkOutFrom = ({ experiment, part, row }: { experiment: ExperimentControll
   const apply = () => {
     const offset = amount.trim() ? Number(amount) : 0;
     const how = offset ? ` ${offset < 0 ? "minus" : "plus"} ${Math.abs(offset)}` : "";
-    experiment.edit(`Work ${rowText(row).label} out from ${chosen.label}${how}`, (current) => workOutFrom(current, part.instanceId, row.slot, chosen.id, offset));
+    experiment.edit(`Work ${rowText(row).label} out from ${chosen.label}${how}`, (current) => workOutFrom(current, part.instanceId, row.slot, chosen.id, offset, row.place ?? "values"));
   };
   return (
     <details className="s3d-workout">
@@ -107,7 +108,9 @@ const WorkOutFrom = ({ experiment, part, row }: { experiment: ExperimentControll
   );
 };
 
-const ValueRowView = ({ experiment, part, partTitle, row }: { experiment: ExperimentController; part: DocumentPart; partTitle: string; row: PartValueRow }) => {
+const ValueRowView = ({ experiment, part, partTitle, row, aside }: {
+  experiment: ExperimentController; part: DocumentPart; partTitle: string; row: PartValueRow; aside?: ReactNode;
+}) => {
   const { edit } = experiment;
   const text = rowText(row);
   const id = `xvalue-${part.instanceId}-${row.slot}`;
@@ -126,11 +129,12 @@ const ValueRowView = ({ experiment, part, partTitle, row }: { experiment: Experi
     row.field ? `Set ${row.field.label} to ${String(value)}${unit}` : `Set ${text.label} of ${partTitle} to ${String(value)}${unit}`,
     (current) => changeValue(current, part.instanceId, row, value),
   );
+  const place = row.place ?? "values";
   const show = (on: boolean) => (on
-    ? edit(`Show ${text.label} before class`, (current) => exposeValue(current, part.instanceId, row.slot, text))
-    : edit(`Keep ${text.label} fixed`, (current) => unexposeValue(current, part.instanceId, row.slot)));
+    ? edit(`Show ${text.label} before class`, (current) => exposeValue(current, part.instanceId, row.slot, text, place))
+    : edit(`Keep ${text.label} fixed`, (current) => unexposeValue(current, part.instanceId, row.slot, place)));
   return (
-    <SlotField fieldId={id} label={text.label} slotId={row.slot} {...(hint ? { hint } : {})}>
+    <SlotField fieldId={id} label={text.label} slotId={row.slot} {...(aside ? { aside } : {})} {...(hint ? { hint } : {})}>
       {editable
         ? <CommittedValue id={id} value={row.value} valueType={row.valueType} {...(row.allowedValues ? { allowedValues: row.allowedValues } : {})} text={text} onCommit={commit} />
         : <ReadOnlyValue id={id} value={row.value} {...(text.unit ? { unit: text.unit } : {})} />}
@@ -140,6 +144,61 @@ const ValueRowView = ({ experiment, part, partTitle, row }: { experiment: Experi
       </label>
       {row.role === "setting" && row.valueType === "number" ? <WorkOutFrom experiment={experiment} part={part} row={row} /> : null}
     </SlotField>
+  );
+};
+
+/**
+ * A setting the experiment may work out from amounts (stage S17, 2026-11-20; Emil's yes to
+ * `proposals/C3D_WORKED_OUT_MASS_DESIGN.md`): a switch; with it on, the amounts as value rows and the setting shown,
+ * not typed, as they give it, or the sentence saying why they give nothing; with it off, the setting's own row. Both
+ * carry the "Teacher setting" chip, since both are settings on the teacher's page, and the words beside it say which.
+ * Turning it on removes a typed value, a step the undo list names with that value; turning it off types the last
+ * worked-out value, so nothing jumps, and keeps the amounts.
+ */
+const WorkedOutSetting = ({ experiment, part, partTitle, row, view, entry }: {
+  experiment: ExperimentController; part: DocumentPart; partTitle: string; row: PartValueRow; view: WorkedOutView; entry: CatalogueTechnique;
+}) => {
+  const { edit } = experiment;
+  const text = rowText(row);
+  const unit = text.unit ? ` ${text.unit}` : "";
+  const id = `xvalue-${part.instanceId}-${row.slot}`;
+  const mass = view.result.ok ? view.result.massG : undefined;
+  const fallback = startingValue(entry, { id: row.slot });
+  const keep = mass ?? (typeof fallback === "number" ? fallback : undefined);
+  const turnOn = () => edit(`Work out the precipitate mass of ${partTitle} from amounts${view.typed !== undefined ? ` (it was ${view.typed}${unit}, typed)` : ""}`,
+    (current) => startWorkingOut(current, part.instanceId, row.slot, view.starting));
+  const turnOff = () => keep !== undefined
+    && edit(`Type the precipitate mass of ${partTitle} (${keep}${unit})`, (current) => stopWorkingOut(current, part.instanceId, row.slot, keep));
+  const chip = (words: string) => <><ProvenanceChip kind="teacher" studio /> {words}</>;
+  return (
+    <>
+      <label className="s3d-xcheck">
+        <input type="checkbox" checked={view.on} disabled={view.on && keep === undefined} onChange={(event) => (event.target.checked ? turnOn() : turnOff())} />
+        <span>Work the mass out from amounts</span>
+      </label>
+      {view.on ? (
+        <>
+          {view.amounts.map((amount) => <ValueRowView key={amount.slot} experiment={experiment} part={part} partTitle={partTitle} row={amount} />)}
+          <SlotField fieldId={id} label={text.label} slotId={row.slot} aside={chip(view.words)} {...(limitsText(text) ? { hint: limitsText(text) } : {})}>
+            <ReadOnlyValue id={id} value={mass} {...(text.unit ? { unit: text.unit } : {})} />
+            {!view.result.ok ? <p className="s3d-field__error" role="alert">{view.result.reason}</p> : null}
+          </SlotField>
+        </>
+      ) : (
+        <>
+          <ValueRowView experiment={experiment} part={part} partTitle={partTitle} row={row} aside={chip("typed")} />
+          {view.held && mass !== undefined && view.typed !== undefined && mass !== view.typed ? (
+            <div className="s3d-diag is-warning">
+              <Icon name="warn" />
+              <div>
+                <p>The amounts kept for this part work out to {mass}{unit}; the typed {view.typed}{unit} is used.</p>
+                <button type="button" className="s3d-button" onClick={turnOn}>Use the worked-out mass</button>
+              </div>
+            </div>
+          ) : null}
+        </>
+      )}
+    </>
   );
 };
 
@@ -153,6 +212,7 @@ const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
   const entry = catalogue ? catalogueTechnique(catalogue, part.part) : undefined;
   const technique = check?.techniques.get(part.instanceId);
   const rows = entry && technique ? partValueRows(document, part.instanceId, entry, technique) : undefined;
+  const worked = entry ? workedOutView(document, part.instanceId, entry) : undefined;
   const titleOf = (instanceId: string) => cards.find((candidate) => candidate.id === instanceId)?.title ?? instanceId;
   const settings = rows?.filter((row) => row.role === "setting") ?? [];
   // The values the part reads from earlier parts are in the Connections section, not here.
@@ -191,7 +251,9 @@ const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
             : (
               <div className="s3d-setup-form">
                 {settings.length === 0 ? <p className="s3d-small">This part has no values to set.</p> : null}
-                {settings.map((row) => <ValueRowView key={row.slot} experiment={experiment} part={part} partTitle={card.title} row={row} />)}
+                {settings.map((row) => (row.slot === worked?.slot && entry
+                  ? <WorkedOutSetting key={row.slot} experiment={experiment} part={part} partTitle={card.title} row={row} view={worked} entry={entry} />
+                  : <ValueRowView key={row.slot} experiment={experiment} part={part} partTitle={card.title} row={row} />))}
                 {records.map((row) => <ValueRowView key={row.slot} experiment={experiment} part={part} partTitle={card.title} row={row} />)}
               </div>
             )}

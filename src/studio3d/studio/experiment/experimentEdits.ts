@@ -2,6 +2,7 @@ import { sentenceEquipmentLabel } from "../../../domain/equipmentLabels";
 import type { EquipmentInstance, TechniqueConfigurationValue, TechniqueDefinition } from "../../../domain/types";
 import { equipmentById } from "../../../equipment/catalog";
 import { liquidStyleKeys } from "../../../equipment/liquidRendering/styles";
+import type { AmountId } from "../../chemistry/workedOut";
 import { catalogueTechnique, type CatalogueFile, type CatalogueJob, type CatalogueTechnique } from "../../experiment/catalogue";
 import { connectionProblem, declaredIn, suggestConnections } from "../../experiment/connections";
 import type { ContentsMaterial, FormulaChoice } from "../../experiment/partChoices";
@@ -200,9 +201,12 @@ const setupNames = (value: unknown): string[] => (isSetupValue(value) ? [value.s
   : Array.isArray(value) ? value.flatMap(setupNames)
     : value && typeof value === "object" ? Object.values(value).flatMap(setupNames) : []);
 
-/** Every setup field the document uses: in a part's values, a bench item's starting volume or a model's distances. */
+/**
+ * Every setup field the document uses: in a part's values or amounts (S17), a bench item's starting volume or a
+ * model's distances.
+ */
 const usedFields = (document: ExperimentDocument): Set<string> => new Set([
-  ...document.parts.flatMap((part) => setupNames(part.values)),
+  ...document.parts.flatMap((part) => setupNames([part.values, part.amounts ?? {}])),
   ...document.bench.flatMap((item) => setupNames(item.contents.volumeMl)),
   ...(document.chromatographyModels ?? []).flatMap((model) => setupNames(model)),
 ]);
@@ -246,7 +250,7 @@ export const removePart = (document: ExperimentDocument, instanceId: string): Ex
   const answers = document.modelAnswers && Object.fromEntries(Object.entries(document.modelAnswers).filter(([id]) => !id.startsWith(prefix)));
   const { [instanceId]: _place, ...layout } = document.layout ?? {};
   const candidates = [
-    ...setupNames(removed.values),
+    ...setupNames([removed.values, removed.amounts ?? {}]),
     ...document.bench.filter((item) => !bench.includes(item)).flatMap((item) => setupNames(item.contents.volumeMl)),
     ...(document.chromatographyModels ?? []).filter((model) => !models.includes(model)).flatMap((model) => setupNames(model)),
   ];
@@ -298,13 +302,27 @@ export interface SetupFieldText {
 }
 
 /**
- * Puts a slot's value on the "Before you start" page, so the teacher can change it before class: a new field
- * holding the value as its default, and the slot set from the field. A yes-or-no value cannot go there. A value
- * already there is left as it is.
+ * Where a part holds a value: its slot values, or the amounts a worked-out setting is worked out from (S17). The
+ * edits below that put a value on the "Before you start" page, take it off or set it from a field work on either.
  */
-export const exposeValue = (document: ExperimentDocument, instanceId: string, slotId: string, text: SetupFieldText): ExperimentDocument => {
+export type ValuePlace = "values" | "amounts";
+
+const heldIn = (part: DocumentPart, place: ValuePlace): Record<string, DocumentValue | undefined> => (place === "values" ? part.values : part.amounts ?? {});
+
+const holdIn = (part: DocumentPart, place: ValuePlace, key: string, value: number | string | boolean | SetupValue): DocumentPart => {
+  if (place === "values") return { ...part, values: { ...part.values, [key]: value } };
+  if (typeof value !== "number" && !isSetupValue(value)) return refuse("An amount must be a number.");
+  return { ...part, amounts: { ...part.amounts, [key]: value } };
+};
+
+/**
+ * Puts a slot's value (or, with `place`, an amount) on the "Before you start" page, so the teacher can change it
+ * before class: a new field holding the value as its default, and the slot set from the field. A yes-or-no value
+ * cannot go there. A value already there is left as it is.
+ */
+export const exposeValue = (document: ExperimentDocument, instanceId: string, slotId: string, text: SetupFieldText, place: ValuePlace = "values"): ExperimentDocument => {
   const part = partOf(document, instanceId);
-  const value = part.values[slotId];
+  const value = heldIn(part, place)[slotId];
   if (isSetupValue(value)) return document;
   if (typeof value !== "number" && typeof value !== "string") {
     return refuse(value === undefined ? `${partName(part)} has no value for "${slotId}" yet.` : "A yes-or-no value cannot go on the \"Before you start\" page.");
@@ -318,7 +336,7 @@ export const exposeValue = (document: ExperimentDocument, instanceId: string, sl
     ...(text.help ? { help: text.help } : {}),
   };
   const setup: SetupValue = { setup: id };
-  return withPart({ ...document, setup: [...document.setup, field] }, instanceId, (entry) => ({ ...entry, values: { ...entry.values, [slotId]: setup } }));
+  return withPart({ ...document, setup: [...document.setup, field] }, instanceId, (entry) => holdIn(entry, place, slotId, setup));
 };
 
 /** A setup value as a plain value: the field's default, plus the offset. */
@@ -332,11 +350,11 @@ export const setupValueOf = (document: ExperimentDocument, value: SetupValue): n
  * Takes a slot's value off the "Before you start" page: the slot keeps the value the field gives it now, and the
  * field goes when nothing else uses it.
  */
-export const unexposeValue = (document: ExperimentDocument, instanceId: string, slotId: string): ExperimentDocument => {
-  const value = partOf(document, instanceId).values[slotId];
+export const unexposeValue = (document: ExperimentDocument, instanceId: string, slotId: string, place: ValuePlace = "values"): ExperimentDocument => {
+  const value = heldIn(partOf(document, instanceId), place)[slotId];
   if (!isSetupValue(value)) return document;
   const plain = setupValueOf(document, value) ?? refuse(`The "Before you start" page has no field "${value.setup}".`);
-  const next = withPart(document, instanceId, (part) => ({ ...part, values: { ...part.values, [slotId]: plain } }));
+  const next = withPart(document, instanceId, (part) => holdIn(part, place, slotId, plain));
   return dropUnusedFields(next, [value.setup]);
 };
 
@@ -736,15 +754,17 @@ export const setFormula = (document: ExperimentDocument, instanceId: string, for
  * Works a number value out from a number field on the "Before you start" page, plus `offset` (the intro's pour, 1 mL
  * under the sample's line: offset -1), so it follows whatever the teacher sets there before class.
  */
-export const workOutFrom = (document: ExperimentDocument, instanceId: string, slotId: string, fieldId: string, offset: number): ExperimentDocument => {
+export const workOutFrom = (document: ExperimentDocument, instanceId: string, slotId: string, fieldId: string, offset: number, place: ValuePlace = "values"): ExperimentDocument => {
   const part = partOf(document, instanceId);
   const field = document.setup.find((entry) => entry.id === fieldId) ?? refuse(`The "Before you start" page has no field "${fieldId}".`);
   if (field.kind !== "number") refuse(`"${field.label}" is text, so no number can be worked out from it.`);
   if (!Number.isFinite(offset)) refuse("The amount to add needs to be a number.");
-  const before = part.values[slotId];
-  const numeric = typeof before === "number" || (isSetupValue(before) && document.setup.find((entry) => entry.id === before.setup)?.kind === "number");
+  const before = heldIn(part, place)[slotId];
+  // An amount is always a number, and may have none yet (a reagent's strength no source gives).
+  const numeric = (place === "amounts" && before === undefined) || typeof before === "number"
+    || (isSetupValue(before) && document.setup.find((entry) => entry.id === before.setup)?.kind === "number");
   if (!numeric) refuse(`${partName(part)}'s "${slotId}" is not a number.`);
-  const next = withPart(document, instanceId, (entry) => ({ ...entry, values: { ...entry.values, [slotId]: offset ? { setup: fieldId, offset } : { setup: fieldId } } }));
+  const next = withPart(document, instanceId, (entry) => holdIn(entry, place, slotId, offset ? { setup: fieldId, offset } : { setup: fieldId }));
   return isSetupValue(before) && before.setup !== fieldId ? dropUnusedFields(next, [before.setup]) : next;
 };
 
@@ -815,3 +835,38 @@ export const removeRule = (document: ExperimentDocument, index: number): Experim
   if (!document.rules[index]) refuse(`The experiment has no rule ${index + 1}.`);
   return { ...document, rules: document.rules.filter((_, at) => at !== index) };
 };
+
+// ---------------------------------------------------------------------------------------------------------------
+// A setting worked out from amounts (stage S17, 2026-11-20; Emil's yes to `proposals/C3D_WORKED_OUT_MASS_DESIGN.md`).
+// The build works it out (`experiment/compose.ts`, `chemistry/workedOut.ts`); these are the teacher's own steps.
+
+/**
+ * Turns working the setting out on. The typed value goes, with its "Before you start" field when nothing else uses
+ * it: that is the teacher's own step, and the undo list names the value, so one undo brings it back. The amounts
+ * the part already holds stay; any it lacks start from `starting` (the reaction's sourced defaults and the sample
+ * volume the Studio suggests).
+ */
+export const startWorkingOut = (document: ExperimentDocument, instanceId: string, slotId: string, starting: Partial<Record<AmountId, number | SetupValue>>): ExperimentDocument => {
+  const before = partOf(document, instanceId).values[slotId];
+  const next = withPart(document, instanceId, (part) => {
+    const { [slotId]: _typed, ...values } = part.values;
+    return { ...part, values, amounts: { ...starting, ...part.amounts } };
+  });
+  return isSetupValue(before) ? dropUnusedFields(next, [before.setup]) : next;
+};
+
+/**
+ * Turns working out off: the setting is typed as `value`, the last worked-out one, so nothing jumps. The amounts
+ * stay in the experiment, unused, so turning it back on is one click.
+ */
+export const stopWorkingOut = (document: ExperimentDocument, instanceId: string, slotId: string, value: number): ExperimentDocument => {
+  if (!Number.isFinite(value)) refuse("The mass to type needs to be a number.");
+  return withPart(document, instanceId, (part) => ({ ...part, values: { ...part.values, [slotId]: value } }));
+};
+
+/** Sets an amount. One on the "Before you start" page is changed there (`setSetupField`), never here. */
+export const setAmount = (document: ExperimentDocument, instanceId: string, amount: AmountId, value: number): ExperimentDocument =>
+  withPart(document, instanceId, (part) => {
+    if (isSetupValue(part.amounts?.[amount])) refuse(`${partName(part)}'s amount "${amount}" is set on the "Before you start" page; change it there, or take it off that page.`);
+    return holdIn(part, "amounts", amount, value);
+  });
