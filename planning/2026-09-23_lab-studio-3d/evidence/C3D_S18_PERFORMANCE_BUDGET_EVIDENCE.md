@@ -1,8 +1,8 @@
 # Composable 3D, stage S18: a budget for how heavy a bench may be
 
-Built 2026-11-21 on `claude/lab-studio-3d`, starting from `82449b7` (the end of S17). Nothing was pushed, merged or deployed. The counts are arithmetic on the model files. Frame rates come only from the measuring page described below, after Emil's go-ahead on 2026-11-21 ("Measure first"), and none has come from a student device yet.
+Built 2026-11-21 on `claude/lab-studio-3d`, starting from `82449b7` (the end of S17). Nothing was pushed, merged or deployed. The counts are arithmetic on the model files. Frame rates come only from the measuring page described below, after Emil's go-ahead on 2026-11-21 ("Measure first"), and none has come from a student device: none was available that day ("I don't have any student laptop to check.").
 
-**The short version.** Every 3D model's drawing cost is now written down in a generated file, and the Studio adds those costs up for an experiment's starting bench. When a bench is much heavier than anything that ships, the Studio says so in a warning that names the heaviest items. The warning never stops students from playing. The lines it uses are provisional guesses based on the shipped experiments. To make them real, someone has to try three benches on the weakest device students use. The recipe is near the end of this note and takes about ten minutes. Emil gave the go-ahead on 2026-11-21 ("Measure first"), and a measuring page now does the timing on the device.
+**The short version.** Every 3D model's drawing cost is now written down in a generated file, and the Studio adds those costs up for an experiment's starting bench. When a bench is much heavier than anything that ships, the Studio says so in a warning that names the heaviest items. The warning never stops students from playing. The lines it uses are provisional guesses based on the shipped experiments. To make them real, someone has to try three benches on the weakest device students use. The recipe is near the end of this note and takes about ten minutes. Emil gave the go-ahead on 2026-11-21 ("Measure first"), and a measuring page now does the timing on the device. No student laptop was available, so the lines stay provisional and the page waits for one.
 
 ## What now works
 
@@ -143,14 +143,26 @@ npx vite preview --host 0.0.0.0 --port 5182 --strictPort
 
 A build empties `dist/`, so the links and the page must be written again after every build.
 
-**2. Let the device reach this computer.** On 2026-11-21 this computer's Wi-Fi was set as a Public network, and Windows had rules that block Node on public networks, left from an earlier "Cancel" on Windows' question. So a device on the same Wi-Fi could not open the page. The simplest fix, for Emil to make himself:
+**2. Let the device reach this computer.** On 2026-11-21 this computer's Wi-Fi was set as a Public network, and Windows had rules that block Node on public networks, left from an earlier "Cancel" on Windows' question. So a device on the same Wi-Fi could not open the page, and Emil's Windows account cannot change the network type ("Can't change it"; it is not an administrator account). There are two ways round it.
+
+**Serve with Python instead of Node.** The same day, Python 3.14 on this computer already had a rule allowing it on public networks. In place of the `vite preview` command, serve the same folder with it:
+
+```powershell
+py -3.14 -m http.server 5182 --bind 0.0.0.0 --directory dist
+```
+
+Served this way, the page opened over the network address and bench 1 measured correctly in a headless Chrome on this computer. No other device was there to try it from. The rule belongs to that one copy of Python; a different Python would meet Windows' question again. Stop it with Ctrl+C when done.
+
+**Or switch the network to Private**, on an account that may:
 
 1. In Windows Settings, go to Network & internet, then Wi-Fi, then the network's properties.
 2. Set "Network profile type" to Private.
 3. Restart the server.
 4. When Windows asks whether Node.js may use private networks, allow it.
 
-Set it back to Public afterwards if you like. School Wi-Fi often stops one device from reaching another, so a home network, or this laptop's own mobile hotspot, is more likely to work. Run `ipconfig` and note this computer's IPv4 address on the Wi-Fi adapter, for example `192.168.1.20`.
+Set it back to Public afterwards if you like.
+
+School Wi-Fi often stops one device from reaching another, so a home network is more likely to work. Run `ipconfig` and note this computer's IPv4 address on the Wi-Fi adapter, for example `192.168.1.20`.
 
 **3. On the device (about 5 minutes).** Get the device ready first:
 
@@ -226,6 +238,7 @@ So at High quality, the browser sends three to four and a half times the counted
 - `npm run practice3d:check`: every generated file unchanged.
 - Nothing under `src/runtime/`, `src/player/`, `src/studio/`, `src/styles/app.css`, `public/techniques/` or `public/labs/` changed, and no model or shipped 3D file changed.
 - The measuring page (after Emil's go-ahead): a headless Chrome on this computer opened `s18-measure.html` from the network address, ran all three benches and wrote their results, with no errors. See the section before this one.
+- The Python route: with `dist/` served by Python 3.14 instead of vite, the same headless Chrome opened the page over the network address and measured bench 1 with no errors (673 draw calls and 570,675 triangles drawn, close to the earlier run's 660 and 562,859; the view differs a little from run to run).
 
 ## Where this differs from the brief
 
@@ -240,12 +253,8 @@ So at High quality, the browser sends three to four and a half times the counted
 - **A measuring page instead of the performance panel.** The brief's recipe reads the browser's performance panel. Schools often turn the developer tools off, so the page times the frames itself and counts what is really drawn; the panel is kept as a fallback.
 - **The measuring benches.** The brief asks for "a heavy bench" in the recipe. A bench item that no part uses is refused, and the shelf has a fixed number of places, so simply adding items does not work. Repeating the sulfate experiment's wet work, with its items on the bench, gives benches that really open and play to the end.
 
-## Waiting on Emil
+## Where this stands
 
-C17 was answered on 2026-11-21: "Measure first". The lines stay provisional until the device readings come in. What is needed from Emil:
+Not measured. C17 was answered on 2026-11-21, "Measure first", but that day Emil had no student device to try ("I don't have any student laptop to check.") and asked to continue. So S18 closes with the lines as they are, still marked provisional in `benchBudget.ts`. The warning never stops anyone, so a line that is somewhat off costs little meanwhile.
 
-- let the device reach this computer (step 2 of the recipe);
-- run the three benches on the weakest student device;
-- send the results text, the device's make and model, and a word per bench for how it felt.
-
-The lines in `benchBudget.ts` are then set from those readings.
+When a student device is to hand, the recipe above still works, and the go-ahead covers that one measurement. Then set the lines from the readings, comparing them with both the counted and the drawn numbers, and update `benchCost.test.ts` and this note.
