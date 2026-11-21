@@ -1,9 +1,10 @@
 import atomicMassesJson from "./atomicMasses.json";
+import reactionsJson from "./reactions.json";
 import substancesJson from "./substances.json";
 
 /**
- * The chemistry tables (composable 3D plan, stage S17, 2026-11-20): a small, sourced table of atomic masses and of
- * the substances the two precipitations need. Nothing in the runtime reads them; `src/runtime/calculations.ts`
+ * The chemistry tables (composable 3D plan, stage S17, 2026-11-20): a small, sourced table of atomic masses, of
+ * the substances the two precipitations need, and of the two reactions. Nothing in the runtime reads them; `src/runtime/calculations.ts`
  * keeps its own constants, and `chemistry.test.ts` checks the two agree.
  *
  * Every number carries its source beside it in the JSON. A molar mass is stored, not worked out on load, so the
@@ -41,11 +42,46 @@ export interface Substance {
   source: string;
 }
 
+export type SubstanceState = "dissolved" | "solid" | "gas";
+
+export interface ReactionTerm {
+  /** A substance id from `SUBSTANCES`. */
+  substance: string;
+  /** Whole-number coefficient in the balanced equation. */
+  coefficient: number;
+  state: SubstanceState;
+}
+
+export interface ReactionSource {
+  citation: string;
+  url: string;
+  /** What the source says that the reaction rests on, in a sentence. */
+  says: string;
+}
+
+export interface Reaction {
+  id: string;
+  name: string;
+  reactants: ReactionTerm[];
+  products: ReactionTerm[];
+  /** The ions that take no part and stay dissolved. */
+  spectators: string;
+  /** A condition the real procedure needs, in plain words; absent when there is none. */
+  condition?: string;
+  /** What the model takes for granted about the sample. */
+  modelNote?: string;
+  /** Keys of `REACTION_SOURCES`: where the equation comes from, and where the solid and dissolved states come from. */
+  equationSource: string;
+  statesSource: string;
+}
+
 export const ATOMIC_MASS_SOURCES: Readonly<Record<string, AtomicMassSource>> = atomicMassesJson.sources;
 export const ELEMENTS: readonly Element[] = atomicMassesJson.elements;
 // TypeScript reads each JSON element count as its own object type, so the list is typed here, as the repository
 // types its other JSON tables; chemistry.test.ts checks the shape.
 export const SUBSTANCES = (substancesJson as unknown as { substances: Substance[] }).substances as readonly Substance[];
+export const REACTION_SOURCES: Readonly<Record<string, ReactionSource>> = reactionsJson.sources;
+export const REACTIONS = (reactionsJson as unknown as { reactions: Reaction[] }).reactions as readonly Reaction[];
 
 const elementsBySymbol = new Map(ELEMENTS.map((element) => [element.symbol, element]));
 const substancesById = new Map(SUBSTANCES.map((substance) => [substance.id, substance]));

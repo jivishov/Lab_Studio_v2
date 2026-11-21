@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "openstax-solubility": {
+      "citation": "P. Flowers, K. Theopold, R. Langley and W. R. Robinson, Chemistry 2e (OpenStax, 2019), section 4.2, Table 4.1",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+      "says": "Compounds of group 1 cations and ammonium are soluble. Chlorides are soluble except with Ag+, Hg2 2+ and Pb2+. Sulfates are soluble except with Ag+, Ba2+, Ca2+, Hg2 2+, Pb2+ and Sr2+. Carbonates are insoluble except with group 1 cations and NH4+."
+    },
+    "runtime-calcium-carbonate": {
+      "citation": "src/runtime/calculations.ts, calculateCalciumCarbonateTheoreticalMassG, and Investigation 3's practice procedure (PR-11 to PR-14), which adds the sodium carbonate solution to calcium chloride (planning/2026-09-23_lab-studio-3d/proposals/PACK2_ATOMIZATION.md)",
+      "url": "",
+      "says": "Na2CO3 + CaCl2 -> CaCO3 + 2 NaCl, 1:1:1 in the two reactants and the product."
+    },
+    "epa-375-3": {
+      "citation": "US EPA Method 375.3, Sulfate (Gravimetric), editorial revision 1978, as summarised by the National Environmental Methods Index; the sulfate experiment's design cites the same method (evidence/C3D_S12_MILESTONE_B_EVIDENCE.md)",
+      "url": "https://www.nemi.gov/methods/method_summary/4703/",
+      "says": "Sulfate is precipitated as barium sulfate in a hydrochloric acid medium by the addition of barium chloride."
+    }
+  },
+  "reactions": [
+    {
+      "id": "calcium-carbonate-precipitation",
+      "name": "Calcium carbonate precipitates when sodium carbonate meets calcium chloride",
+      "reactants": [
+        { "substance": "calcium-chloride", "coefficient": 1, "state": "dissolved" },
+        { "substance": "sodium-carbonate", "coefficient": 1, "state": "dissolved" }
+      ],
+      "products": [
+        { "substance": "calcium-carbonate", "coefficient": 1, "state": "solid" },
+        { "substance": "sodium-chloride", "coefficient": 2, "state": "dissolved" }
+      ],
+      "spectators": "Sodium and chloride ions take no part: they stay dissolved, as sodium chloride. Only Ca2+ + CO3 2- -> CaCO3 forms the solid.",
+      "modelNote": "The sample's calcium is taken to be calcium chloride, as in the investigation's practice solution. A real hard water also holds other salts, and its magnesium counts towards the hardness; the model leaves both out.",
+      "equationSource": "runtime-calcium-carbonate",
+      "statesSource": "openstax-solubility"
+    },
+    {
+      "id": "barium-sulfate-precipitation",
+      "name": "Barium sulfate precipitates when barium chloride meets sodium sulfate",
+      "reactants": [
+        { "substance": "sodium-sulfate", "coefficient": 1, "state": "dissolved" },
+        { "substance": "barium-chloride", "coefficient": 1, "state": "dissolved" }
+      ],
+      "products": [
+        { "substance": "barium-sulfate", "coefficient": 1, "state": "solid" },
+        { "substance": "sodium-chloride", "coefficient": 2, "state": "dissolved" }
+      ],
+      "spectators": "Sodium and chloride ions take no part: they stay dissolved, as sodium chloride. Only Ba2+ + SO4 2- -> BaSO4 forms the solid.",
+      "condition": "The standard method adds the barium chloride to the sample made acid with hydrochloric acid, so that carbonate in the water does not precipitate with the barium. The sulfate experiment does not acidify, and the model has no carbonate to keep out.",
+      "modelNote": "The sample's sulfate is taken to be sodium sulfate. Whatever salt the sulfate came in stays dissolved, so it does not change the mass of solid.",
+      "equationSource": "epa-375-3",
+      "statesSource": "openstax-solubility"
+    }
+  ]
+}

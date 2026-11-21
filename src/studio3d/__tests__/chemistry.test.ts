@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { ATOMIC_MASS_SOURCES, ELEMENTS, SUBSTANCES, molarMassFromElements } from "../chemistry/tables";
+import {
+  ATOMIC_MASS_SOURCES,
+  ELEMENTS,
+  REACTION_SOURCES,
+  REACTIONS,
+  SUBSTANCES,
+  molarMassFromElements,
+  substanceOf,
+  type ReactionTerm,
+} from "../chemistry/tables";
 
 /**
  * The chemistry tables (composable 3D plan, stage S17, 2026-11-20). Every number in them carries its source, and
@@ -59,5 +68,60 @@ describe("substances", () => {
 
   it("refuses an element the table lacks", () => {
     expect(() => molarMassFromElements({ Xx: 1 })).toThrow("The atomic mass table has no Xx.");
+  });
+});
+
+/** Atoms of each element, and the total charge, on one side of an equation. */
+const sideCount = (terms: ReactionTerm[]) => {
+  const atoms: Record<string, number> = {};
+  let charge = 0;
+  for (const term of terms) {
+    const substance = substanceOf(term.substance)!;
+    for (const [symbol, count] of Object.entries(substance.elements)) {
+      atoms[symbol] = (atoms[symbol] ?? 0) + count * term.coefficient;
+    }
+    charge += (substance.charge ?? 0) * term.coefficient;
+  }
+  return { atoms, charge };
+};
+
+describe("reactions", () => {
+  it("has the two precipitations, each once", () => {
+    const ids = REACTIONS.map((reaction) => reaction.id);
+    expect(ids).toEqual(["calcium-carbonate-precipitation", "barium-sulfate-precipitation"]);
+  });
+
+  it("names known substances with whole-number coefficients and a known state", () => {
+    for (const reaction of REACTIONS) {
+      for (const term of [...reaction.reactants, ...reaction.products]) {
+        expect(substanceOf(term.substance), `${reaction.id}: ${term.substance}`).toBeDefined();
+        expect(Number.isInteger(term.coefficient) && term.coefficient > 0, `${reaction.id}: ${term.substance}`).toBe(true);
+        expect(["dissolved", "solid", "gas"], `${reaction.id}: ${term.substance}`).toContain(term.state);
+      }
+    }
+  });
+
+  it("balances every element and the charge", () => {
+    for (const reaction of REACTIONS) {
+      expect(sideCount(reaction.products), reaction.id).toEqual(sideCount(reaction.reactants));
+    }
+  });
+
+  it("forms one solid from dissolved reactants, the spectator ions staying dissolved", () => {
+    for (const reaction of REACTIONS) {
+      expect(reaction.reactants.every((term) => term.state === "dissolved"), reaction.id).toBe(true);
+      expect(reaction.products.filter((term) => term.state === "solid"), reaction.id).toHaveLength(1);
+      expect(reaction.products.filter((term) => term.state === "dissolved").length, reaction.id).toBeGreaterThan(0);
+      expect(reaction.spectators, reaction.id).not.toBe("");
+    }
+  });
+
+  it("gives every reaction a source for its equation and for its states", () => {
+    for (const reaction of REACTIONS) {
+      for (const key of [reaction.equationSource, reaction.statesSource]) {
+        expect(REACTION_SOURCES[key], `${reaction.id}: ${key}`).toBeDefined();
+        expect(REACTION_SOURCES[key].says, `${reaction.id}: ${key}`).not.toBe("");
+      }
+    }
   });
 });
