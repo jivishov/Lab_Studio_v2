@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { settle, type Amounts } from "../chemistry/settle";
 import {
   ATOMIC_MASS_SOURCES,
   ELEMENTS,
@@ -71,19 +72,22 @@ describe("substances", () => {
   });
 });
 
-/** Atoms of each element, and the total charge, on one side of an equation. */
-const sideCount = (terms: ReactionTerm[]) => {
+/** Atoms of each element, and the total charge, in amounts of substances (one side of an equation, or a vessel). */
+const atomsIn = (amounts: Amounts) => {
   const atoms: Record<string, number> = {};
   let charge = 0;
-  for (const term of terms) {
-    const substance = substanceOf(term.substance)!;
+  for (const [id, amount] of Object.entries(amounts)) {
+    const substance = substanceOf(id)!;
     for (const [symbol, count] of Object.entries(substance.elements)) {
-      atoms[symbol] = (atoms[symbol] ?? 0) + count * term.coefficient;
+      atoms[symbol] = (atoms[symbol] ?? 0) + count * amount;
     }
-    charge += (substance.charge ?? 0) * term.coefficient;
+    charge += (substance.charge ?? 0) * amount;
   }
   return { atoms, charge };
 };
+
+const sideCount = (terms: ReactionTerm[]) =>
+  atomsIn(Object.fromEntries(terms.map((term) => [term.substance, term.coefficient])));
 
 describe("reactions", () => {
   it("has the two precipitations, each once", () => {
@@ -123,5 +127,80 @@ describe("reactions", () => {
         expect(REACTION_SOURCES[key].says, `${reaction.id}: ${key}`).not.toBe("");
       }
     }
+  });
+});
+
+/** Moles from a millionth to two, so every pair has each reactant limiting once and exact amounts on the diagonal. */
+const SPREAD = [1e-6, 0.0003, 0.00075, 0.001, 0.0025, 0.1, 2];
+
+const expectConserved = (before: Amounts, after: Amounts, label: string) => {
+  const was = atomsIn(before);
+  const is = atomsIn(after);
+  expect(Object.keys(is.atoms).sort(), label).toEqual(Object.keys(was.atoms).sort());
+  for (const [symbol, count] of Object.entries(was.atoms)) {
+    expect(Math.abs(is.atoms[symbol] - count), `${label}: ${symbol}`).toBeLessThanOrEqual(1e-12 * Math.max(1, count));
+  }
+  expect(Math.abs(is.charge - was.charge), `${label}: charge`).toBeLessThanOrEqual(1e-12);
+};
+
+describe("settle", () => {
+  for (const reaction of REACTIONS) {
+    const [first, second] = reaction.reactants.map((term) => term.substance);
+    const solid = reaction.products.find((term) => term.state === "solid")!.substance;
+
+    it(`conserves every element in ${reaction.id}, whichever reactant runs out`, () => {
+      for (const a of SPREAD) {
+        for (const b of SPREAD) {
+          // Sodium chloride already in the vessel stays and is added to.
+          const before: Amounts = { [first]: a, [second]: b, "sodium-chloride": 0.02 };
+          const result = settle(before, REACTIONS);
+          const label = `${reaction.id}, ${first} ${a}, ${second} ${b}`;
+          expectConserved(before, result.after, label);
+          expect(result.reaction, label).toBe(reaction.id);
+          expect(result.formed[solid], label).toBe(Math.min(a, b));
+          expect(result.limiting, label).toBe(b < a ? second : first);
+          expect(result.after[result.limiting!], label).toBe(0);
+          expect(result.after[b < a ? first : second], label).toBeCloseTo(Math.abs(a - b), 15);
+          expect(result.after["sodium-chloride"], label).toBeCloseTo(0.02 + 2 * Math.min(a, b), 15);
+        }
+      }
+    });
+  }
+
+  it("uses up both reactants exactly when the amounts match, and names the first", () => {
+    const result = settle({ "calcium-chloride": 0.00075, "sodium-carbonate": 0.00075 }, REACTIONS);
+    expect(result.after).toEqual({ "calcium-chloride": 0, "sodium-carbonate": 0, "calcium-carbonate": 0.00075, "sodium-chloride": 0.0015 });
+    expect(result.limiting).toBe("calcium-chloride");
+  });
+
+  it("leaves the mixture alone when a reactant is missing or used up", () => {
+    const mixtures: Amounts[] = [{ "calcium-chloride": 0.001 }, { "calcium-chloride": 0.001, "sodium-carbonate": 0 }, {}];
+    for (const before of mixtures) {
+      expect(settle(before, REACTIONS)).toEqual({ after: before, formed: {} });
+    }
+  });
+
+  it("runs one reaction per call, and the next on the next call", () => {
+    const before: Amounts = { "calcium-chloride": 0.002, "sodium-carbonate": 0.001, "sodium-sulfate": 0.0005, "barium-chloride": 0.003 };
+    const once = settle(before, REACTIONS);
+    expect(once.reaction).toBe("calcium-carbonate-precipitation");
+    expect(once.after["barium-sulfate"]).toBeUndefined();
+    const twice = settle(once.after, REACTIONS);
+    expect(twice.reaction).toBe("barium-sulfate-precipitation");
+    expect(twice.formed["barium-sulfate"]).toBe(0.0005);
+    expectConserved(before, twice.after, "both reactions");
+    expect(settle(twice.after, REACTIONS).reaction).toBeUndefined();
+  });
+
+  it("does not change the amounts it is given", () => {
+    const before: Amounts = { "calcium-chloride": 0.002, "sodium-carbonate": 0.001 };
+    settle(before, REACTIONS);
+    expect(before).toEqual({ "calcium-chloride": 0.002, "sodium-carbonate": 0.001 });
+  });
+
+  it("refuses a negative or missing amount in a sentence", () => {
+    expect(() => settle({ "calcium-chloride": -0.001, "sodium-carbonate": 0.001 }, REACTIONS))
+      .toThrow("The amount of calcium-chloride must be a finite number of moles, zero or more.");
+    expect(() => settle({ "sodium-carbonate": Number.NaN }, REACTIONS)).toThrow("sodium-carbonate");
   });
 });

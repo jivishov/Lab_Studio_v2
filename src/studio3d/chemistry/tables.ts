@@ -89,6 +89,18 @@ const substancesById = new Map(SUBSTANCES.map((substance) => [substance.id, subs
 export const elementOf = (symbol: string): Element | undefined => elementsBySymbol.get(symbol);
 export const substanceOf = (id: string): Substance | undefined => substancesById.get(id);
 
+const molarMassOf = (id: string): number => {
+  const substance = substanceOf(id);
+  if (!substance) throw new Error(`The substance table has no ${id}.`);
+  return substance.molarMassGPerMol;
+};
+
+/** Moles in a mass of a substance, by the table's molar mass. */
+export const molesFromGrams = (id: string, grams: number): number => grams / molarMassOf(id);
+
+/** The mass of an amount of a substance, by the table's molar mass. */
+export const gramsFromMoles = (id: string, moles: number): number => moles * molarMassOf(id);
+
 /** The molar mass that follows from a formula's element counts, unrounded. Refuses an element the table lacks. */
 export const molarMassFromElements = (elements: Record<string, number>): number =>
   Object.entries(elements).reduce((sum, [symbol, count]) => {
