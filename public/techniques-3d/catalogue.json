@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-9be86b6c",
+  "version": "catalogue-fnv1a-5a774053",
   "parts": [
     {
       "schemaVersion": 1,
@@ -403,6 +403,12 @@
           "actionId": "drop-test"
         }
       ],
+      "workedOut": {
+        "slot": "precipitateMassG",
+        "label": "worked out from the amounts above",
+        "product": "product",
+        "reagentVolume": "reagentVolumeMl"
+      },
       "handsOn": {
         "receives": "beaker-250ml-1",
         "passes": "beaker-250ml-1"
