@@ -6,6 +6,7 @@ import { SHELF, SIDE_STATION, type ShelfSpot } from "../adapters/shelfSpots";
 import { ModelLibrary } from "../equipment3d/loadModels";
 import { hasAbility } from "../equipment3d/modelAbilities";
 import { equipment3dRegistry } from "../equipment3d/readiness";
+import { formParts, stateParts } from "../equipment3d/switchedParts";
 import type { Equipment3DEntry } from "../equipment3d/types";
 import {
   applyView, clamp, clampAt, clampManual, copyView, DEFAULT_VIEW, easeInOutCubic, effectiveDistance, FAR, fitBest, fitBestSteady, FOV,
@@ -699,7 +700,7 @@ export class BenchEngine {
   private applyForm(view: ItemView, item: SceneItem): void {
     const model = view.model;
     const doorKey = (item.model?.doors ?? []).map((door) => item.apparatus?.[door.stateKey] ?? "").join(",");
-    const shownByState = this.stateShown(item);
+    const shownByState = stateParts(item.model, item.apparatus);
     const glowing = Boolean(item.model?.glow && item.apparatus?.[item.model.glow.stateKey] === true);
     const key = `${item.form ?? ""}|${item.wet ? "wet" : "dry"}|${doorKey}|${shownByState ? [...shownByState.shown].join(",") : ""}|${glowing}`;
     if (!model || view.formKey === key) return;
@@ -715,11 +716,9 @@ export class BenchEngine {
       model.traverse((object) => { if (flickering.has(object.name)) view.flicker!.push({ object, phase: view.flicker!.length * 1.7 }); });
     }
     this.requestRender();
-    const forms = item.model?.forms;
-    if (forms) {
-      const shown = new Set(forms[item.form ?? ""] ?? []);
-      const formed = new Set(Object.values(forms).flat());
-      model.traverse((object) => { if (formed.has(object.name)) object.visible = shown.has(object.name); });
+    const formed = formParts(item.model, item.form);
+    if (formed) {
+      model.traverse((object) => { if (formed.listed.has(object.name)) object.visible = formed.shown.has(object.name); });
     }
     if (!item.model?.wetLook) return;
     view.dryMaterials ??= new Map();
@@ -738,24 +737,6 @@ export class BenchEngine {
       wet.opacity = 0.86;
       mesh.material = wet;
     });
-  }
-
-  /**
-   * The parts an item's apparatus state shows (Pack 2's Heat and Reweigh: a crucible's lid on or askew, a
-   * burner's flame and air ports), and every part those states name; undefined when the item has none.
-   */
-  private stateShown(item: SceneItem): { shown: Set<string>; listed: Set<string> } | undefined {
-    const groups = item.model?.stateObjects;
-    if (!groups?.length) return undefined;
-    const shown = new Set<string>();
-    const listed = new Set<string>();
-    for (const group of groups) {
-      for (const names of Object.values(group.objects)) names.forEach((name) => listed.add(name));
-      const values = group.stateKeys.map((stateKey) => String(item.apparatus?.[stateKey] ?? ""));
-      const parts = group.objects[values.join("/")] ?? group.objects[values[0]] ?? group.objects[group.default] ?? [];
-      parts.forEach((name) => shown.add(name));
-    }
-    return { shown, listed };
   }
 
   /** A dull red glow on the parts the model names while the runtime records strong heat (Pack 2). */

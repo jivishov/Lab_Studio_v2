@@ -11,12 +11,16 @@
  * - `draws`: the parts the scene draws, one draw each (three.js makes one mesh, so one draw call, per glTF primitive);
  * - `vertices`: the vertices those parts send;
  * - `materials` and `textures`: how many distinct materials the drawn parts use, and how many textures the file holds;
- * - `bytes`: the file's size, which also makes the check fail whenever a model is rebuilt.
+ * - `bytes`: the file's size, which also makes the check fail whenever a model is rebuilt;
+ * - `switched`, only for a model whose registry entry switches parts on and off (`stateObjects` and `forms` in
+ *   `src/studio3d/equipment3d/registry.json`: a burner's flames, a chamber's cap positions, a filter paper's shapes):
+ *   each such part's triangles and draws, so the bench's cost can leave out the ones a state hides. The script stops
+ *   when a switched part is missing from the model or sits inside another switched part, which would count it twice.
  *
  * Counts are arithmetic on files, not a measurement: the bench (`src/studio3d/check/benchCost.ts`) adds them up for an
  * experiment and the Studio warns when a bench is much heavier than the ones that ship. `--check` writes nothing and
- * exits 1 when the file on disk differs from what the models give. The Blender generator and its registry are not
- * touched; this is a second generated file beside the registry.
+ * exits 1 when the file on disk differs from what the models and the registry give. The Blender generator and its
+ * registry are not touched; this is a second generated file beside the registry.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -25,6 +29,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const MODELS_FOLDER = join(root, "public", "assets", "equipment-3d", "v1");
 export const OUTPUT = join(root, "src", "studio3d", "equipment3d", "modelCosts.json");
+export const REGISTRY = join(root, "src", "studio3d", "equipment3d", "registry.json");
 const OUTPUT_NAME = "src/studio3d/equipment3d/modelCosts.json";
 
 const GLB_MAGIC = 0x46546c67; // "glTF"
@@ -56,7 +61,8 @@ const primitiveTriangles = (gltf, primitive) => {
 
 /**
  * One model's cost, from its GLB's JSON header: every node of the default scene, depth first, and each part of each
- * mesh a node draws. `parts` lists each drawn part with its node's name (for working out what makes a model heavy).
+ * mesh a node draws. `parts` lists each drawn part with its node's name (for working out what makes a model heavy) and
+ * `within`, the names of its node and every node above it (for a switched part's cost).
  */
 export const glbCost = (bytes) => {
   const gltf = glbHeader(bytes);
@@ -67,8 +73,10 @@ export const glbCost = (bytes) => {
   let triangles = 0;
   let draws = 0;
   let vertices = 0;
-  const visit = (index) => {
+  const visit = (index, above) => {
     const node = gltf.nodes[index];
+    const name = node.name ?? `node ${index}`;
+    const within = [...above, name];
     if (node.mesh !== undefined) {
       gltf.meshes[node.mesh].primitives.forEach((primitive, k) => {
         const partTriangles = primitiveTriangles(gltf, primitive);
@@ -77,12 +85,12 @@ export const glbCost = (bytes) => {
         vertices += gltf.accessors[primitive.attributes.POSITION].count;
         materials.add(primitive.material ?? "default");
         const material = primitive.material !== undefined ? gltf.materials?.[primitive.material]?.name : undefined;
-        parts.push({ node: node.name ?? `node ${index}`, part: k, material: material ?? "default", triangles: partTriangles });
+        parts.push({ node: name, part: k, material: material ?? "default", triangles: partTriangles, within });
       });
     }
-    for (const child of node.children ?? []) visit(child);
+    for (const child of node.children ?? []) visit(child, within);
   };
-  for (const index of scene.nodes ?? []) visit(index);
+  for (const index of scene.nodes ?? []) visit(index, []);
   return {
     triangles,
     draws,
@@ -94,20 +102,48 @@ export const glbCost = (bytes) => {
   };
 };
 
+/** The parts each model file's registry entry switches on and off (`stateObjects` and `forms`), sorted by name. */
+export const switchedNames = (registry = JSON.parse(readFileSync(REGISTRY, "utf8"))) => {
+  const byFile = new Map();
+  for (const entry of registry.entries) {
+    const names = new Set(byFile.get(entry.model) ?? []);
+    for (const group of entry.stateObjects ?? []) for (const parts of Object.values(group.objects)) parts.forEach((name) => names.add(name));
+    for (const parts of Object.values(entry.forms ?? {})) parts.forEach((name) => names.add(name));
+    if (names.size) byFile.set(entry.model, [...names].sort());
+  }
+  return byFile;
+};
+
+/** What each switched part costs: every drawn part at or below its node. */
+export const switchedCost = (parts, names, file) => {
+  const costs = {};
+  for (const part of parts) {
+    const inside = part.within.filter((name) => names.includes(name));
+    if (inside.length > 1) throw new Error(`${file}: switched part "${inside[1]}" sits inside "${inside[0]}", so its cost would count twice`);
+  }
+  for (const name of names) {
+    const own = parts.filter((part) => part.within.includes(name));
+    if (!own.length) throw new Error(`${file}: the registry switches "${name}", which the model does not draw`);
+    costs[name] = { triangles: own.reduce((sum, part) => sum + part.triangles, 0), draws: own.length };
+  }
+  return costs;
+};
+
 /** Every model in the folder, sorted by id, as the generated file holds them. */
-export const modelCosts = (folder = MODELS_FOLDER) =>
+export const modelCosts = (folder = MODELS_FOLDER, switched = switchedNames()) =>
   readdirSync(folder)
     .filter((name) => name.endsWith(".glb"))
     .map((file) => {
-      const { parts: _parts, ...cost } = glbCost(readFileSync(join(folder, file)));
-      return { id: file.slice(0, -".glb".length), file, ...cost };
+      const { parts, ...cost } = glbCost(readFileSync(join(folder, file)));
+      const names = switched.get(file);
+      return { id: file.slice(0, -".glb".length), file, ...cost, ...(names ? { switched: switchedCost(parts, names, file) } : {}) };
     })
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
 export const modelCostsText = (models = modelCosts()) => `${JSON.stringify({
   schema: "lab-studio-3d/model-costs@1",
   generatedBy: "scripts/practice3d/modelCosts.mjs",
-  about: "What each 3D model costs to draw, read from its GLB's JSON header: triangles (indices / 3) and draws (one per part) summed over the parts its scene draws, the vertices they send, the distinct materials they use, the textures the file holds, and the file's size in bytes. Generated; run npm run c3d:costs after a model changes.",
+  about: "What each 3D model costs to draw, read from its GLB's JSON header: triangles (indices / 3) and draws (one per part) summed over the parts its scene draws, the vertices they send, the distinct materials they use, the textures the file holds, and the file's size in bytes. For a model whose registry entry switches parts on and off, switched gives each such part's triangles and draws. Generated; run npm run c3d:costs after a model or its registry entry changes.",
   models,
 }, null, 2)}\n`;
 
@@ -123,7 +159,10 @@ const differences = (onDisk, text) => {
   for (const [id, model] of after) {
     const old = before.get(id);
     if (!old) { lines.push(`${id}: new model`); continue; }
-    const changed = Object.keys(model).filter((key) => old[key] !== model[key]).map((key) => `${key} ${old[key]} -> ${model[key]}`);
+    const printed = (value) => (typeof value === "object" ? JSON.stringify(value) : String(value));
+    const changed = [...new Set([...Object.keys(old), ...Object.keys(model)])]
+      .filter((key) => printed(old[key]) !== printed(model[key]))
+      .map((key) => `${key} ${printed(old[key])} -> ${printed(model[key])}`);
     if (changed.length) lines.push(`${id}: ${changed.join(", ")}`);
   }
   for (const id of before.keys()) if (!after.has(id)) lines.push(`${id}: model gone`);
@@ -141,7 +180,7 @@ const main = () => {
   if (check) {
     console.log(`stale: ${OUTPUT_NAME}`);
     for (const line of onDisk === undefined ? ["missing"] : differences(onDisk, text)) console.log(`  ${line}`);
-    console.log("The model costs are generated from the GLB files; run npm run c3d:costs after a model changes.");
+    console.log("The model costs are generated from the GLB files and the registry; run npm run c3d:costs after a model or its registry entry changes.");
     process.exit(1);
   }
   writeFileSync(OUTPUT, text);

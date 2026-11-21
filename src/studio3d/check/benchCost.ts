@@ -2,6 +2,7 @@ import type { RuntimeState } from "../../domain/types";
 import { createRuntimeState, type RuntimeDefinition } from "../../runtime/createRuntime";
 import { runtimeToScene, type SceneContents, type SceneDefinition, type SceneItem, type SceneTrayItem } from "../adapters/runtimeToScene";
 import modelCostsJson from "../equipment3d/modelCosts.json";
+import { hiddenParts } from "../equipment3d/switchedParts";
 import type { Equipment3DEntry } from "../equipment3d/types";
 import { kindName } from "../experiment/words";
 
@@ -10,7 +11,9 @@ import { kindName } from "../experiment/words";
  * files, never a measurement. Each item drawn at the start, on the bench or on the shelf, counts its model's
  * triangles and draws (`equipment3d/modelCosts.json`, generated from the GLB files by `npm run c3d:costs`), the
  * scenery drawn with it (a test tube's rack, a strip's white tile), and an allowance for what the bench code draws
- * beside the model (`ALLOWANCE`).
+ * beside the model (`ALLOWANCE`). A part the model switches off at the start is left out, because the bench hides it
+ * (`equipment3d/switchedParts.ts`): a burner's flames while it is off, a chamber's two other cap positions, a filter
+ * paper's other shapes.
  *
  * Copies of one model share its geometry and materials (`ModelLibrary.instance` clones them), so a second beaker
  * costs no more memory or download. It is still drawn on its own: three.js makes one draw call per part per copy,
@@ -34,6 +37,8 @@ export interface ModelCost extends DrawCost {
   materials: number;
   textures: number;
   bytes: number;
+  /** Each part the model's registry entry switches on and off, and what it costs (absent when it switches none). */
+  switched?: Record<string, DrawCost>;
 }
 
 /** One kind of equipment on the starting bench: every copy, with what is drawn with it. */
@@ -110,16 +115,23 @@ const contentsCost = (model: Equipment3DEntry, contents: SceneContents): DrawCos
   return cost;
 };
 
-/** One item as the bench draws it: its model, its scenery, its contents and its labels. */
+/** One item as the bench draws it: its model less the parts it hides, its scenery, its contents and its labels. */
 const itemCost = (item: SceneItem, uncounted: Set<string>): DrawCost => {
   const cost = { triangles: 0, draws: 0 };
-  const model = (entry: Equipment3DEntry) => {
+  const model = (entry: Equipment3DEntry, hidden: readonly string[] = []) => {
     const counted = modelCost(entry);
-    if (counted) add(cost, counted);
-    else uncounted.add(entry.model);
+    if (!counted) {
+      uncounted.add(entry.model);
+      return;
+    }
+    add(cost, counted);
+    for (const name of hidden) {
+      const part = counted.switched?.[name];
+      if (part) add(cost, part, -1);
+    }
   };
   if (!item.model) return cost;
-  model(item.model);
+  model(item.model, hiddenParts(item.model, item.apparatus, item.form));
   if (item.scenery) model(item.scenery.model);
   if (item.benchScenery) model(item.benchScenery.model);
   add(cost, contentsCost(item.model, item.contents));

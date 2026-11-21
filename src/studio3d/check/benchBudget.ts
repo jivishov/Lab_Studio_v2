@@ -19,8 +19,8 @@
 
 /** The heaviest shipped starting bench, by each count (2026-11-21, four shipped experiments). */
 export const SHIPPED_HEAVIEST = {
-  triangles: { experiment: "determine-sulfate-in-water", count: 156_752 },
-  draws: { experiment: "hard-water-demo", count: 153 },
+  triangles: { experiment: "determine-sulfate-in-water", count: 147_960 },
+  draws: { experiment: "hard-water-demo", count: 150 },
 } as const;
 
 export interface BenchLine {

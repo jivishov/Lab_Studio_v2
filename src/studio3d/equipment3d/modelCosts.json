@@ -1,7 +1,7 @@
 {
   "schema": "lab-studio-3d/model-costs@1",
   "generatedBy": "scripts/practice3d/modelCosts.mjs",
-  "about": "What each 3D model costs to draw, read from its GLB's JSON header: triangles (indices / 3) and draws (one per part) summed over the parts its scene draws, the vertices they send, the distinct materials they use, the textures the file holds, and the file's size in bytes. Generated; run npm run c3d:costs after a model changes.",
+  "about": "What each 3D model costs to draw, read from its GLB's JSON header: triangles (indices / 3) and draws (one per part) summed over the parts its scene draws, the vertices they send, the distinct materials they use, the textures the file holds, and the file's size in bytes. For a model whose registry entry switches parts on and off, switched gives each such part's triangles and draws. Generated; run npm run c3d:costs after a model or its registry entry changes.",
   "models": [
     {
       "id": "analytical-balance",
@@ -61,7 +61,37 @@
       "vertices": 10774,
       "materials": 6,
       "textures": 0,
-      "bytes": 130384
+      "bytes": 130384,
+      "switched": {
+        "Burner_collar_port_0": {
+          "triangles": 44,
+          "draws": 1
+        },
+        "Burner_collar_port_1": {
+          "triangles": 44,
+          "draws": 1
+        },
+        "Flame_blue_inner": {
+          "triangles": 960,
+          "draws": 1
+        },
+        "Flame_blue_outer": {
+          "triangles": 2976,
+          "draws": 1
+        },
+        "Flame_gentle_inner": {
+          "triangles": 720,
+          "draws": 1
+        },
+        "Flame_gentle_outer": {
+          "triangles": 1200,
+          "draws": 1
+        },
+        "Flame_yellow": {
+          "triangles": 2976,
+          "draws": 1
+        }
+      }
     },
     {
       "id": "capillary-spotter",
@@ -81,7 +111,33 @@
       "vertices": 7878,
       "materials": 5,
       "textures": 0,
-      "bytes": 95928
+      "bytes": 95928,
+      "switched": {
+        "Chamber_cap": {
+          "triangles": 2464,
+          "draws": 1
+        },
+        "Chamber_cap_aside": {
+          "triangles": 2464,
+          "draws": 1
+        },
+        "Chamber_cap_raised": {
+          "triangles": 2464,
+          "draws": 1
+        },
+        "Chamber_hook": {
+          "triangles": 136,
+          "draws": 1
+        },
+        "Chamber_hook_aside": {
+          "triangles": 136,
+          "draws": 1
+        },
+        "Chamber_hook_raised": {
+          "triangles": 136,
+          "draws": 1
+        }
+      }
     },
     {
       "id": "chromatography-paper",
@@ -121,7 +177,25 @@
       "vertices": 8248,
       "materials": 2,
       "textures": 0,
-      "bytes": 97564
+      "bytes": 97564,
+      "switched": {
+        "Crucible_lid": {
+          "triangles": 3584,
+          "draws": 1
+        },
+        "Crucible_lid_askew": {
+          "triangles": 3584,
+          "draws": 1
+        },
+        "Crucible_lid_askew_knob": {
+          "triangles": 1408,
+          "draws": 1
+        },
+        "Crucible_lid_knob": {
+          "triangles": 1408,
+          "draws": 1
+        }
+      }
     },
     {
       "id": "cuvette",
@@ -181,7 +255,25 @@
       "vertices": 5126,
       "materials": 1,
       "textures": 0,
-      "bytes": 56980
+      "bytes": 56980,
+      "switched": {
+        "Paper_cone": {
+          "triangles": 256,
+          "draws": 1
+        },
+        "Paper_dished": {
+          "triangles": 8448,
+          "draws": 1
+        },
+        "Paper_flat": {
+          "triangles": 352,
+          "draws": 1
+        },
+        "Paper_folded": {
+          "triangles": 88,
+          "draws": 1
+        }
+      }
     },
     {
       "id": "funnel",
