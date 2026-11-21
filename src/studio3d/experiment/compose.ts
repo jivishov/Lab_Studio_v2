@@ -10,12 +10,11 @@ import type {
   TechniqueDefinition,
   TechniqueInstanceRef,
 } from "../../domain/types";
-import { sentenceEquipmentLabel } from "../../domain/equipmentLabels";
-import { equipmentById } from "../../equipment/catalog";
 import { amountTexts, workOutSolidMass, type AmountId, type AmountValues } from "../chemistry/workedOut";
 import { withOffset, type Lab3DPart, type Lab3DSetupField, type Lab3DSetupTarget, type Lab3DSummary, type Lab3DWorkedOut } from "../labs3dSetup";
 import type { BuildDiagnostic } from "./build";
 import { catalogueTechnique, resolvePart as libraryPart, type Catalogue } from "./catalogue";
+import { kindText } from "./kindNames";
 import {
   namesRecordedBefore,
   needLandingProblems,
@@ -88,13 +87,6 @@ const round4 = (value: number) => Math.round(value * 1e4) / 1e4;
 
 const partName = (part: DocumentPart) => (part.title ? `The part "${part.title}"` : `The part "${part.instanceId}"`);
 const fieldName = (field: { id: string; label: string }) => `The setup field "${field.label || field.id}"`;
-
-/** A kind of equipment as a teacher reads it, from the catalogue's name: "a 250 mL beaker", "an analytical balance". */
-const kindName = (definitionId: string) => {
-  const label = equipmentById.get(definitionId)?.label;
-  const noun = label ? sentenceEquipmentLabel(label) : definitionId;
-  return `${/^[aeiou8]/i.test(noun) ? "an" : "a"} ${noun}`;
-};
 
 /** Every string under a value, at any depth. */
 const strings = (value: unknown): string[] => (typeof value === "string" ? [value] : Array.isArray(value) ? value.flatMap(strings)
@@ -241,7 +233,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       if (!source) problem(`${name} puts a bench item in for "${from}", which the part does not have.`, at);
       else if (!target) problem(`${name} puts "${to}" in for its "${from}", but the bench has no item "${to}".`, at);
       else if (source.definitionId !== target.definitionId) {
-        problem(`${name} needs ${kindName(source.definitionId)} for its "${from}", but the bench item "${target.label}" is ${kindName(target.definitionId)}.`, at);
+        problem(`${name} needs ${kindText(source.definitionId)} for its "${from}", but the bench item "${target.label}" is ${kindText(target.definitionId)}.`, at);
       }
     }
     const equipment: TechniqueInstanceRef["bindings"]["equipment"] = {};
@@ -251,7 +243,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
           const instanceId = part.items[sourceInstanceId];
           const definitionId = itemsById.get(sourceInstanceId)?.definitionId ?? "";
           if (!instanceId) {
-            problem(`${name} needs ${definitionId ? kindName(definitionId) : "a bench item"} for its "${sourceInstanceId}", and no bench item is chosen.`, at);
+            problem(`${name} needs ${definitionId ? kindText(definitionId) : "a bench item"} for its "${sourceInstanceId}", and no bench item is chosen.`, at);
             return [];
           }
           return [{ sourceInstanceId, definitionId, instanceId }];

@@ -1,10 +1,10 @@
-import { sentenceEquipmentLabel } from "../../../domain/equipmentLabels";
 import type { EquipmentInstance, TechniqueConfigurationValue, TechniqueDefinition } from "../../../domain/types";
 import { equipmentById } from "../../../equipment/catalog";
 import { liquidStyleKeys } from "../../../equipment/liquidRendering/styles";
 import type { AmountId } from "../../chemistry/workedOut";
 import { catalogueTechnique, type CatalogueFile, type CatalogueJob, type CatalogueTechnique } from "../../experiment/catalogue";
 import { connectionProblem, declaredIn, suggestConnections } from "../../experiment/connections";
+import { kindName, kindText } from "../../experiment/kindNames";
 import type { ContentsMaterial, FormulaChoice } from "../../experiment/partChoices";
 import type { PartContentsMaterial, PartProductMaterial, PartWord } from "../../experiment/partSheet";
 import {
@@ -526,17 +526,8 @@ export const clearLayout = (document: ExperimentDocument): ExperimentDocument =>
 // ---------------------------------------------------------------------------------------------------------------
 // Equipment: which bench item does each job (stage S10, 2026-11-11).
 
-/** A kind of equipment by the catalogue's name, as a sentence uses it: "250 mL beaker", "Erlenmeyer flask". */
-export const kindName = (definitionId: string): string => {
-  const label = equipmentById.get(definitionId)?.label;
-  return label ? sentenceEquipmentLabel(label) : definitionId;
-};
-
-/** A kind of equipment as a teacher reads it, with its article: "a 250 mL beaker", "an Erlenmeyer flask". */
-export const kindText = (definitionId: string): string => {
-  const noun = kindName(definitionId);
-  return `${/^[aeiou8]/i.test(noun) ? "an" : "a"} ${noun}`;
-};
+/** A kind of equipment in a teacher's words (one helper since S18, `experiment/kindNames.ts`), for the editor's own modules. */
+export { kindName, kindText };
 
 /** "a, b or c". */
 export const orList = (items: string[]): string => (items.length > 1 ? `${items.slice(0, -1).join(", ")} or ${items.at(-1)}` : items[0] ?? "");
