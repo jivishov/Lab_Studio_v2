@@ -1,0 +1,507 @@
+{
+  "schema": "lab-studio-3d/model-costs@1",
+  "generatedBy": "scripts/practice3d/modelCosts.mjs",
+  "about": "What each 3D model costs to draw, read from its GLB's JSON header: triangles (indices / 3) and draws (one per part) summed over the parts its scene draws, the vertices they send, the distinct materials they use, the textures the file holds, and the file's size in bytes. Generated; run npm run c3d:costs after a model changes.",
+  "models": [
+    {
+      "id": "analytical-balance",
+      "file": "analytical-balance.glb",
+      "triangles": 8679,
+      "draws": 29,
+      "vertices": 6489,
+      "materials": 8,
+      "textures": 0,
+      "bytes": 91744
+    },
+    {
+      "id": "beaker-100ml",
+      "file": "beaker-100ml.glb",
+      "triangles": 7371,
+      "draws": 3,
+      "vertices": 5064,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 53384
+    },
+    {
+      "id": "beaker-150ml",
+      "file": "beaker-150ml.glb",
+      "triangles": 7973,
+      "draws": 3,
+      "vertices": 5674,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 57436
+    },
+    {
+      "id": "beaker-250ml",
+      "file": "beaker-250ml.glb",
+      "triangles": 10243,
+      "draws": 3,
+      "vertices": 7690,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 72044
+    },
+    {
+      "id": "beral-pipette",
+      "file": "beral-pipette.glb",
+      "triangles": 5840,
+      "draws": 1,
+      "vertices": 3151,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 39920
+    },
+    {
+      "id": "bunsen-burner",
+      "file": "bunsen-burner.glb",
+      "triangles": 18984,
+      "draws": 12,
+      "vertices": 10774,
+      "materials": 6,
+      "textures": 0,
+      "bytes": 130384
+    },
+    {
+      "id": "capillary-spotter",
+      "file": "capillary-spotter.glb",
+      "triangles": 408,
+      "draws": 3,
+      "vertices": 384,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 8680
+    },
+    {
+      "id": "chromatography-chamber",
+      "file": "chromatography-chamber.glb",
+      "triangles": 12888,
+      "draws": 9,
+      "vertices": 7878,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 95928
+    },
+    {
+      "id": "chromatography-paper",
+      "file": "chromatography-paper.glb",
+      "triangles": 112,
+      "draws": 1,
+      "vertices": 128,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 3696
+    },
+    {
+      "id": "clay-triangle",
+      "file": "clay-triangle.glb",
+      "triangles": 3420,
+      "draws": 12,
+      "vertices": 2710,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 40976
+    },
+    {
+      "id": "crucible-tongs",
+      "file": "crucible-tongs.glb",
+      "triangles": 3928,
+      "draws": 3,
+      "vertices": 2738,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 36132
+    },
+    {
+      "id": "crucible-with-lid",
+      "file": "crucible-with-lid.glb",
+      "triangles": 14208,
+      "draws": 6,
+      "vertices": 8248,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 97564
+    },
+    {
+      "id": "cuvette",
+      "file": "cuvette.glb",
+      "triangles": 204,
+      "draws": 2,
+      "vertices": 198,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 5680
+    },
+    {
+      "id": "distilled-water-bottle",
+      "file": "distilled-water-bottle.glb",
+      "triangles": 19540,
+      "draws": 6,
+      "vertices": 13223,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 129112
+    },
+    {
+      "id": "drying-oven",
+      "file": "drying-oven.glb",
+      "triangles": 6510,
+      "draws": 32,
+      "vertices": 5013,
+      "materials": 8,
+      "textures": 0,
+      "bytes": 72296
+    },
+    {
+      "id": "erlenmeyer-flask-125ml",
+      "file": "erlenmeyer-flask-125ml.glb",
+      "triangles": 12867,
+      "draws": 3,
+      "vertices": 8129,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 80360
+    },
+    {
+      "id": "erlenmeyer-flask-250ml",
+      "file": "erlenmeyer-flask-250ml.glb",
+      "triangles": 15475,
+      "draws": 3,
+      "vertices": 10355,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 96192
+    },
+    {
+      "id": "filter-paper",
+      "file": "filter-paper.glb",
+      "triangles": 9144,
+      "draws": 4,
+      "vertices": 5126,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 56980
+    },
+    {
+      "id": "funnel",
+      "file": "funnel.glb",
+      "triangles": 3600,
+      "draws": 2,
+      "vertices": 2472,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 30692
+    },
+    {
+      "id": "funnel-stand",
+      "file": "funnel-stand.glb",
+      "triangles": 8380,
+      "draws": 8,
+      "vertices": 5560,
+      "materials": 4,
+      "textures": 0,
+      "bytes": 67076
+    },
+    {
+      "id": "graduated-cylinder",
+      "file": "graduated-cylinder.glb",
+      "triangles": 10292,
+      "draws": 4,
+      "vertices": 9207,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 84016
+    },
+    {
+      "id": "graduated-cylinder-10ml",
+      "file": "graduated-cylinder-10ml.glb",
+      "triangles": 5740,
+      "draws": 4,
+      "vertices": 4960,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 49984
+    },
+    {
+      "id": "graduated-cylinder-25ml",
+      "file": "graduated-cylinder-25ml.glb",
+      "triangles": 5893,
+      "draws": 4,
+      "vertices": 4948,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 50492
+    },
+    {
+      "id": "graduated-pipette-10ml",
+      "file": "graduated-pipette-10ml.glb",
+      "triangles": 4436,
+      "draws": 3,
+      "vertices": 4236,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 39016
+    },
+    {
+      "id": "heat-safe-pad",
+      "file": "heat-safe-pad.glb",
+      "triangles": 108,
+      "draws": 1,
+      "vertices": 96,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 3432
+    },
+    {
+      "id": "lab-sink",
+      "file": "lab-sink.glb",
+      "triangles": 2520,
+      "draws": 9,
+      "vertices": 1734,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 26432
+    },
+    {
+      "id": "metric-ruler",
+      "file": "metric-ruler.glb",
+      "triangles": 5357,
+      "draws": 2,
+      "vertices": 5577,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 31736
+    },
+    {
+      "id": "pencil",
+      "file": "pencil.glb",
+      "triangles": 2488,
+      "draws": 5,
+      "vertices": 1543,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 22772
+    },
+    {
+      "id": "pipette-pump",
+      "file": "pipette-pump.glb",
+      "triangles": 7340,
+      "draws": 4,
+      "vertices": 4230,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 51276
+    },
+    {
+      "id": "propanol-bottle",
+      "file": "propanol-bottle.glb",
+      "triangles": 17270,
+      "draws": 6,
+      "vertices": 11574,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 115088
+    },
+    {
+      "id": "reagent-bottle",
+      "file": "reagent-bottle.glb",
+      "triangles": 15041,
+      "draws": 5,
+      "vertices": 9493,
+      "materials": 4,
+      "textures": 0,
+      "bytes": 100660
+    },
+    {
+      "id": "reagent-shelf",
+      "file": "reagent-shelf.glb",
+      "triangles": 5772,
+      "draws": 50,
+      "vertices": 6616,
+      "materials": 8,
+      "textures": 0,
+      "bytes": 100464
+    },
+    {
+      "id": "ring-stand",
+      "file": "ring-stand.glb",
+      "triangles": 4780,
+      "draws": 6,
+      "vertices": 3088,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 39728
+    },
+    {
+      "id": "rubber-stopper-set",
+      "file": "rubber-stopper-set.glb",
+      "triangles": 1280,
+      "draws": 1,
+      "vertices": 731,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 10548
+    },
+    {
+      "id": "sample-bottle",
+      "file": "sample-bottle.glb",
+      "triangles": 13485,
+      "draws": 5,
+      "vertices": 8366,
+      "materials": 4,
+      "textures": 0,
+      "bytes": 90796
+    },
+    {
+      "id": "sample-bottle-1l",
+      "file": "sample-bottle-1l.glb",
+      "triangles": 17845,
+      "draws": 5,
+      "vertices": 10984,
+      "materials": 4,
+      "textures": 0,
+      "bytes": 114924
+    },
+    {
+      "id": "scoopula",
+      "file": "scoopula.glb",
+      "triangles": 1186,
+      "draws": 2,
+      "vertices": 781,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 11072
+    },
+    {
+      "id": "small-vial",
+      "file": "small-vial.glb",
+      "triangles": 5888,
+      "draws": 3,
+      "vertices": 3725,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 43176
+    },
+    {
+      "id": "spatula",
+      "file": "spatula.glb",
+      "triangles": 1576,
+      "draws": 3,
+      "vertices": 1090,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 15924
+    },
+    {
+      "id": "spectrophotometer",
+      "file": "spectrophotometer.glb",
+      "triangles": 1938,
+      "draws": 19,
+      "vertices": 1785,
+      "materials": 4,
+      "textures": 0,
+      "bytes": 34540
+    },
+    {
+      "id": "spine-rods",
+      "file": "spine-rods.glb",
+      "triangles": 3528,
+      "draws": 16,
+      "vertices": 2812,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 41460
+    },
+    {
+      "id": "stirring-rod",
+      "file": "stirring-rod.glb",
+      "triangles": 864,
+      "draws": 1,
+      "vertices": 512,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 8736
+    },
+    {
+      "id": "test-tube",
+      "file": "test-tube.glb",
+      "triangles": 3280,
+      "draws": 2,
+      "vertices": 1912,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 24312
+    },
+    {
+      "id": "test-tube-rack",
+      "file": "test-tube-rack.glb",
+      "triangles": 1758,
+      "draws": 4,
+      "vertices": 1758,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 20740
+    },
+    {
+      "id": "volumetric-flask",
+      "file": "volumetric-flask.glb",
+      "triangles": 14597,
+      "draws": 5,
+      "vertices": 8914,
+      "materials": 4,
+      "textures": 0,
+      "bytes": 95372
+    },
+    {
+      "id": "wash-bottle",
+      "file": "wash-bottle.glb",
+      "triangles": 18895,
+      "draws": 6,
+      "vertices": 11114,
+      "materials": 4,
+      "textures": 0,
+      "bytes": 118488
+    },
+    {
+      "id": "waste-beaker",
+      "file": "waste-beaker.glb",
+      "triangles": 11758,
+      "draws": 5,
+      "vertices": 9168,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 84124
+    },
+    {
+      "id": "watch-glass",
+      "file": "watch-glass.glb",
+      "triangles": 10560,
+      "draws": 2,
+      "vertices": 5672,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 62428
+    },
+    {
+      "id": "weigh-boat",
+      "file": "weigh-boat.glb",
+      "triangles": 3224,
+      "draws": 1,
+      "vertices": 1974,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 24008
+    },
+    {
+      "id": "white-tile",
+      "file": "white-tile.glb",
+      "triangles": 188,
+      "draws": 1,
+      "vertices": 160,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 4348
+    }
+  ]
+}

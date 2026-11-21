@@ -19,6 +19,8 @@
     "practice3d:build": "node --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs scripts/practice3d/build.mjs",
     "practice3d:check": "node --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs scripts/practice3d/build.mjs --check",
     "c3d:check": "node --no-warnings --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs scripts/practice3d/check.mts",
+    "c3d:costs": "node scripts/practice3d/modelCosts.mjs",
+    "c3d:costs:check": "node scripts/practice3d/modelCosts.mjs --check",
     "content:check": "node --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs scripts/checkContentConsistency.mjs --compiled",
     "cycle12:compile-witness": "node --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs scripts/collectCycle12CompileWitness.mjs",
     "cycle12:reconcile": "node scripts/reconcileCycle12Catalog.mjs",
