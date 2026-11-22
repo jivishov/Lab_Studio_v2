@@ -326,6 +326,7 @@ describe("The parts library in experiment mode", () => {
       ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d"]],
       ["Chromatography", ["paper-chromatography-water-3d", "paper-chromatography-propanol-3d"]],
       ["Weighing", ["weighing-3d"]],
+      ["Spectrophotometry", ["photometer-blank-3d", "photometer-reading-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
     // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part
@@ -840,8 +841,9 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // working-portion beaker, wash bottle and water beaker. Dissolve a Solid (C19, 2026-11-22) added 6 jobs, 3 with a
     // choice: the bottle the water is measured from, the cylinder and the wash bottle. Mix a Dilution from Measured
     // Volumes (the absorbance pack, 2026-11-22) added 5 jobs, 3 with a choice: the cylinder, the stock bottle and the
-    // wash bottle.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 31, all: 76 });
+    // wash bottle. Blank the Spectrophotometer added 2 jobs and Read a Sample's Absorbance 4, none with a choice: the
+    // spectrophotometer, the cuvettes and the sample's test tube are each the only kind that does the job.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 31, all: 82 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

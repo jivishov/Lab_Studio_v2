@@ -44,8 +44,11 @@ describe("the parts library", () => {
       "dilution generic",
       // Dissolve a Solid, the dissolving Hard-Water Practice Preparation does twice (C19, 2026-11-22).
       "dissolving generic",
-      // The colour and absorbance pack (S19, 2026-11-22): one standard of a dilution series.
+      // The colour and absorbance pack (S19, 2026-11-22): one standard of a dilution series, then the spectrophotometer
+      // zeroed on its blank and one sample's absorbance read.
       "measured-dilution generic",
+      "photometer-blank generic",
+      "photometer-reading generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -104,8 +107,9 @@ describe("the parts library", () => {
   it("makes each part's default and each preset exactly as its shipped file", async () => {
     const catalogue = await library();
     const techniques = catalogueTechniques(catalogue);
-    // Mix a Dilution from Measured Volumes (S19, the absorbance pack) added two: its default and its preset.
-    expect(techniques).toHaveLength(26);
+    // Mix a Dilution from Measured Volumes (S19, the absorbance pack) added two: its default and its preset; Blank the
+    // Spectrophotometer and Read a Sample's Absorbance two each.
+    expect(techniques).toHaveLength(30);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

@@ -222,6 +222,10 @@ const PARTS: Record<string, ExpectedPart> = {
     "wash-bottle-1 as distilled-water-bottle",
     "wash-bottle-1 as sample-bottle-1l",
   ], "completes in 9 steps", []),
+  // The spectrophotometer zeroed on its blank, and one sample's absorbance read (the absorbance pack, 2026-11-22). Each
+  // job has one kind: the reading pours from a test tube, which a bottle, standing on the bench, cannot stand in for.
+  ...eachKind("ok", "Blank the Spectrophotometer", "photometer-blank-practice", [], "completes in 5 steps", []),
+  ...eachKind("ok", "Read a Sample's Absorbance", "photometer-reading-practice", [], "completes in 10 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

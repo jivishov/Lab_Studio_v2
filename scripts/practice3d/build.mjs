@@ -59,6 +59,8 @@ const TWINS = [
   { module: "./parts/dilution.mjs", basedOn: "dilution" },
   { module: "./parts/dissolving.mjs", basedOn: "hard-water-practice-preparation" },
   { module: "./parts/measuredDilution.mjs", basedOn: "crystal-violet-micromolar-dilution-series" },
+  { module: "./parts/photometerBlank.mjs", basedOn: "crystal-violet-spectrophotometer-calibration" },
+  { module: "./parts/photometerReading.mjs", basedOn: "crystal-violet-spectrophotometer-calibration" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */
