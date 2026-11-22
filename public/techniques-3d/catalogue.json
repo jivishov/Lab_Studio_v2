@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-7d712787",
+  "version": "catalogue-fnv1a-23b269c0",
   "parts": [
     {
       "schemaVersion": 1,
@@ -2433,6 +2433,348 @@
         "process/nodes/#remove-stirring-rod-node/description": "Lift the rinsed {{noun.stirring-rod-1}} out and lay it on the bench.",
         "process/nodes/#remove-stirring-rod-node/feedback/success": "Lift the {{noun.stirring-rod-1}} out complete.",
         "process/nodes/#remove-stirring-rod-node/feedback/retry": "Review Lift the {{noun.stirring-rod-1}} out and try again."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "measured-dilution",
+      "generic": true,
+      "title": "Mix a Dilution from Measured Volumes",
+      "description": "Measure stock and water with a graduated cylinder into a test tube, stopper and invert it to mix, and work out the dilution's concentration.",
+      "family": "measurement",
+      "basedOn": "crystal-violet-micromolar-dilution-series",
+      "techniqueId": "measured-dilution-practice",
+      "file": "measured-dilution-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "standard-tube-1",
+          "label": "the test tube the standard is mixed in",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the graduated cylinder the stock and water are measured in",
+          "kind": "graduated-cylinder-10ml",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-10ml",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "stock-bottle-1",
+          "label": "the bottle of stock solution",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            }
+          ],
+          "kind": "sample-bottle",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the wash bottle of water",
+          "excludes": [
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "reagent-bottle",
+              "reason": "it holds 250 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "sample-bottle",
+              "reason": "it holds 125 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "volumetric-flask",
+              "reason": "it holds 100 mL, and the wash bottle starts with 500 mL of water"
+            }
+          ],
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "sample-bottle-1l",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "tube-stopper-1",
+          "label": "the test tube's stopper",
+          "kind": "rubber-stopper-set",
+          "allowedKinds": [
+            "rubber-stopper-set"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "stock",
+          "label": "the stock, as the steps name it",
+          "defaultValue": "crystal violet solution"
+        }
+      ],
+      "materials": [
+        {
+          "id": "stock",
+          "label": "the stock solution",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "Crystal violet solution",
+            "kind": "solution",
+            "visualState": "purple-solution",
+            "solutes": [
+              {
+                "id": "crystal-violet",
+                "label": "Crystal violet"
+              }
+            ]
+          },
+          "items": [
+            "stock-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "stockVolumeMl",
+          "label": "Stock measured",
+          "unit": "mL",
+          "min": 0,
+          "help": "The line the stock is poured to in the graduated cylinder; it must fit in the cylinder.",
+          "valueType": "number",
+          "defaultValue": 2
+        },
+        {
+          "slot": "waterVolumeMl",
+          "label": "Water measured",
+          "unit": "mL",
+          "min": 0,
+          "help": "The line the water is poured to in the same cylinder; it must fit in the cylinder.",
+          "valueType": "number",
+          "defaultValue": 8
+        },
+        {
+          "slot": "finalVolumeMl",
+          "label": "Final volume in the tube",
+          "unit": "mL",
+          "help": "The stock and the water together, which the step names and the calculation divides by. More than 0.",
+          "valueType": "number",
+          "defaultValue": 10
+        },
+        {
+          "slot": "stockConcentrationM",
+          "label": "The stock's concentration",
+          "unit": "M",
+          "help": "Named in the measuring step and used in the calculation, in mol/L: 25.0 micromolar is 0.000025 M. More than 0.",
+          "valueType": "number",
+          "defaultValue": 0.000025
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "stock-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the stock measured in the cylinder",
+          "actionId": "measure-stock"
+        },
+        {
+          "name": "water-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the water measured in the cylinder",
+          "actionId": "measure-water"
+        },
+        {
+          "name": "diluted-concentration",
+          "kind": "calculation",
+          "unit": "uM",
+          "label": "the dilution's concentration, in micromolar",
+          "actionId": "calculate-diluted-concentration"
+        }
+      ],
+      "handsOn": {
+        "receives": "stock-bottle-1",
+        "passes": "standard-tube-1",
+        "passesStoppered": "tube-stopper-1",
+        "unstopper": {
+          "label": "the stopper in the stock's flask",
+          "stopper": {
+            "id": "stock-stopper-1",
+            "definitionId": "rubber-stopper-set",
+            "label": "Stock flask stopper",
+            "location": "snapZone",
+            "contents": {
+              "kind": "empty",
+              "label": "empty",
+              "solutes": [],
+              "contamination": [],
+              "wetState": "dry",
+              "visualState": "empty"
+            },
+            "snapZoneId": "volumetric-flask-stopper-seat"
+          },
+          "action": {
+            "id": "unstopper-stock",
+            "verb": "place",
+            "label": "Take the stopper out of the {{noun.stock-bottle-1}}",
+            "parameters": {
+              "equipmentDefinitionId": "rubber-stopper-set",
+              "sourceDefinitionId": "rubber-stopper-set",
+              "location": "workbench",
+              "requiredAttachmentState": "attached",
+              "attachmentParentDefinitionId": "volumetric-flask",
+              "attachmentChildDefinitionId": "rubber-stopper-set",
+              "attachmentSnapZoneId": "volumetric-flask-stopper-seat",
+              "attachmentParentInstanceId": "stock-bottle-1",
+              "attachmentChildInstanceId": "stock-stopper-1",
+              "enforceInstanceIdentity": true,
+              "sourceInstanceId": "stock-stopper-1"
+            },
+            "prerequisites": [],
+            "stateChanges": [
+              "Take the stopper out of the {{noun.stock-bottle-1}}: changes the named equipment and contents only."
+            ],
+            "invalidCases": [
+              {
+                "id": "wrong-order",
+                "when": "current node expects a different action",
+                "message": "That action is out of sequence for the current technique step.",
+                "recovery": "Check the process map and perform the highlighted step first."
+              },
+              {
+                "id": "missing-source",
+                "when": "source equipment or contents are missing",
+                "message": "The selected source does not contain the material required for this action.",
+                "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+              },
+              {
+                "id": "overflow",
+                "when": "target capacity would be exceeded",
+                "message": "The target equipment cannot hold the requested volume.",
+                "recovery": "Use a larger container or transfer a smaller measured amount."
+              }
+            ],
+            "feedback": {
+              "success": "The stopper is out and on the bench.",
+              "invalid": "The simulator could not complete that action. Review the step requirements."
+            },
+            "evidence": [
+              "place"
+            ],
+            "interaction": {
+              "accessibleLabel": "Take the stopper out of the {{noun.stock-bottle-1}}",
+              "type": "dragToZone",
+              "sourceDefinitionId": "rubber-stopper-set",
+              "stationId": "workbench"
+            },
+            "atomId": "atom.place.remove-stopper",
+            "equipmentRoleBindings": {
+              "final-volume-vessel": "volumetric-flask",
+              "vessel-stopper": "rubber-stopper-set"
+            }
+          },
+          "node": {
+            "id": "unstopper-stock-node",
+            "type": "action",
+            "title": "Take the stopper out",
+            "description": "The {{word.stock}} is in the {{item.stock-bottle-1}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.",
+            "actionId": "unstopper-stock",
+            "config": {},
+            "validation": [
+              {
+                "id": "unstopper-stock-node-done",
+                "type": "actionEvidence",
+                "label": "Action unstopper-stock was completed.",
+                "actionId": "unstopper-stock"
+              }
+            ],
+            "hints": [],
+            "feedback": {
+              "success": "Take the stopper out complete.",
+              "retry": "Review Take the stopper out and try again."
+            }
+          }
+        }
+      },
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "stockVolumeMl"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "waterVolumeMl"
+          ]
+        },
+        {
+          "itemId": "standard-tube-1",
+          "slots": [
+            "finalVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "stockVolumeMl": 2,
+        "waterVolumeMl": 8,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.000025
+      },
+      "presets": [
+        {
+          "id": "measured-dilution-3d",
+          "composable": true,
+          "choices": {},
+          "file": "measured-dilution-3d.json",
+          "settings": [
+            "stockVolumeMl",
+            "waterVolumeMl",
+            "finalVolumeMl",
+            "stockConcentrationM"
+          ],
+          "needs": [],
+          "results": [
+            "stock-volume",
+            "water-volume",
+            "diluted-concentration"
+          ]
+        }
+      ],
+      "templates": {
+        "initialState/equipment/#stock-bottle-1/label": "{{material.stock}}",
+        "process/nodes/#place-tube-node/description": "Place a clean, dry {{noun.standard-tube-1}} on the bench.",
+        "process/nodes/#place-cylinder-node/description": "Place the {{noun.graduated-cylinder-1}} on the bench.",
+        "process/nodes/#measure-stock-node/description": "Pour the {{config.stockConcentrationM}} M {{word.stock}} into the {{noun.graduated-cylinder-1}} up to the {{config.stockVolumeMl}} mL line.",
+        "process/nodes/#transfer-stock-node/description": "Pour all of the measured {{word.stock}} from the {{noun.graduated-cylinder-1}} into the {{noun.standard-tube-1}}.",
+        "process/nodes/#measure-water-node/description": "Measure {{config.waterVolumeMl}} mL of deionized water in the same {{noun.graduated-cylinder-1}}.",
+        "process/nodes/#add-water-node/description": "Pour the water into the {{noun.standard-tube-1}}, to a total of {{config.finalVolumeMl}} mL.",
+        "process/nodes/#stopper-tube-node/description": "Twist the rubber stopper gently into the mouth of the {{noun.standard-tube-1}}.",
+        "process/nodes/#invert-to-mix-node/description": "Holding the stopper in place, turn the {{noun.standard-tube-1}} upside down and back about ten times, so the dilution is uniform."
       }
     }
   ]

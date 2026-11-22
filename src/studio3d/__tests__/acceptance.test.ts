@@ -210,6 +210,18 @@ const PARTS: Record<string, ExpectedPart> = {
     "graduated-cylinder-1 as graduated-cylinder",
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 9 steps", []),
+  // The colour and absorbance pack (S19, 2026-11-22): one standard of a dilution series, in a test tube. Its
+  // cylinder may be any of the three, its stock may come in any liquid source but the two labelled bottles.
+  ...eachKind("ok", "Mix a Dilution from Measured Volumes", "measured-dilution-practice", [
+    "graduated-cylinder-1 as graduated-cylinder",
+    "graduated-cylinder-1 as graduated-cylinder-25ml",
+    "stock-bottle-1 as reagent-bottle",
+    "stock-bottle-1 as sample-bottle-1l",
+    "stock-bottle-1 as volumetric-flask",
+    "stock-bottle-1 as wash-bottle",
+    "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as sample-bottle-1l",
+  ], "completes in 9 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

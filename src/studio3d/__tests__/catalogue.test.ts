@@ -27,7 +27,7 @@ const library = (): Promise<Catalogue> => loadCatalogue(read);
 const rawLibrary = async (): Promise<CatalogueFile> => (await read("techniques-3d", "catalogue.json")) as CatalogueFile;
 
 describe("the parts library", () => {
-  it("lists the six generic parts of the hard-water chain, the heating part, the weighing and solutions pack and the part not yet generic", async () => {
+  it("lists the six generic parts of the hard-water chain, the heating part, the weighing and solutions pack, the absorbance pack and the part not yet generic", async () => {
     const catalogue = await library();
     expect(catalogue.parts.map((part) => `${part.id} ${part.generic ? "generic" : "not yet generic"}`)).toEqual([
       "transfer generic",
@@ -44,6 +44,8 @@ describe("the parts library", () => {
       "dilution generic",
       // Dissolve a Solid, the dissolving Hard-Water Practice Preparation does twice (C19, 2026-11-22).
       "dissolving generic",
+      // The colour and absorbance pack (S19, 2026-11-22): one standard of a dilution series.
+      "measured-dilution generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -102,7 +104,8 @@ describe("the parts library", () => {
   it("makes each part's default and each preset exactly as its shipped file", async () => {
     const catalogue = await library();
     const techniques = catalogueTechniques(catalogue);
-    expect(techniques).toHaveLength(24);
+    // Mix a Dilution from Measured Volumes (S19, the absorbance pack) added two: its default and its preset.
+    expect(techniques).toHaveLength(26);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);
