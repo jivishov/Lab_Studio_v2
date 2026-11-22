@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-23b269c0",
+  "version": "catalogue-fnv1a-a7a046ef",
   "parts": [
     {
       "schemaVersion": 1,
@@ -2546,7 +2546,9 @@
             "solutes": [
               {
                 "id": "crystal-violet",
-                "label": "Crystal violet"
+                "label": "Crystal violet",
+                "amount": 0.000001,
+                "unit": "mol"
               }
             ]
           },

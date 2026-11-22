@@ -50,7 +50,9 @@
           "solutes": [
             {
               "id": "crystal-violet",
-              "label": "Crystal violet"
+              "label": "Crystal violet",
+              "amount": 0.000001,
+              "unit": "mol"
             }
           ],
           "contamination": [],

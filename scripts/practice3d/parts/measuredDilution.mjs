@@ -41,12 +41,15 @@ const STOPPER = "tube-stopper-1";
 const STOCK_STOPPER = "stock-stopper-1";
 
 // 25.0 micromolar crystal violet, 40 mL in a sample bottle, as the shipped dilution series starts with it; the
-// registry's look for crystal violet in solution is "purple-solution" (src/equipment/visualStateRegistry.json).
+// registry's look for crystal violet in solution is "purple-solution" (src/equipment/visualStateRegistry.json). The
+// bottle holds 40 mL x 2.50 x 10^-5 mol/L = 1.00 x 10^-6 mol of dye, so each portion poured carries its share; without
+// an amount the runtime splits nothing and shows "NaN". The amount stays as it is when a teacher changes the
+// concentration setting, which only the steps and the calculation read.
 const stockSolution = {
   label: "Crystal violet solution",
   kind: "solution",
   visualState: "purple-solution",
-  solutes: [{ id: "crystal-violet", label: "Crystal violet" }],
+  solutes: [{ id: "crystal-violet", label: "Crystal violet", amount: 0.000001, unit: "mol" }],
 };
 const stock = {
   ...emptyContents(),

@@ -1,7 +1,8 @@
 // S19 weighing and solutions pack: builds an experiment document from this folder as the Studio's check does (the
 // parts library as shipped, the teacher's authority, the automatic player with the document's model answers), prints
 // the verdict, then plays it once more and prints what the chemistry came to: each measurement and calculation, and
-// what each volumetric flask holds at the end. Nothing is written. Run from the repo root:
+// what each volumetric flask, weighing boat, 250 mL beaker and test tube holds at the end (the absorbance pack added
+// the test tubes). Nothing is written. Run from the repo root:
 //   node --no-warnings --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs <this> <document.json>
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -39,7 +40,7 @@ for (const record of played.state.calculations as Record[]) {
   console.log(`calculation ${record.id}: ${record.value} ${record.unit} (expected ${record.expected ?? "-"}, ${record.passed === false ? "not passed" : "passed"})`);
 }
 for (const instance of played.state.equipmentInstances as Instance[]) {
-  if (!["volumetric-flask", "weigh-boat", "beaker-250ml"].includes(instance.definitionId)) continue;
+  if (!["volumetric-flask", "weigh-boat", "beaker-250ml", "test-tube"].includes(instance.definitionId)) continue;
   const { kind, label, volumeMl, massG, solutes } = instance.contents;
   const held = solutes.map((solute) => `${solute.label}${solute.amount === undefined ? "" : ` ${solute.amount} ${solute.unit}`}`).join(", ");
   console.log(`${instance.label}: ${kind} "${label}"${volumeMl === undefined ? "" : `, ${volumeMl} mL`}${massG ? `, ${massG} g solid` : ""}${held ? `; holds ${held}` : ""}`);

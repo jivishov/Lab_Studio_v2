@@ -1,0 +1,258 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "crystal-violet-standards",
+  "title": "Four Crystal Violet Standards",
+  "description": "Make the four crystal violet standards of the shipped dilution series, 5, 10, 15 and 20 micromolar, each from measured volumes of 25.0 micromolar stock and distilled water, 10. mL in its own test tube.",
+  "audience": "Chemistry students preparing the standards for Rate Law of Crystal Violet Fading Using Beer's Law.",
+  "learningGoals": [
+    "Prepare four independent 10. mL crystal violet standards from 25.0 micromolar stock.",
+    "Measure stock and water in a graduated cylinder, mix each standard by inverting its stoppered tube, and work out its concentration with M1V1 = M2V2."
+  ],
+  "safetyNotes": [
+    "Wear a lab apron, splash-proof goggles, and disposable gloves while handling crystal violet.",
+    "Crystal violet stains; wash skin contact with copious water."
+  ],
+  "bench": [
+    {
+      "id": "cv-stock-bottle-1",
+      "definitionId": "sample-bottle",
+      "label": "25.0 micromolar crystal violet stock",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Crystal violet solution",
+        "volumeMl": 40,
+        "solutes": [
+          {
+            "id": "crystal-violet",
+            "label": "Crystal violet",
+            "amount": 1e-06,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "purple-solution"
+      }
+    },
+    {
+      "id": "water-bottle-1",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "volumeMl": 50,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid"
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-10ml",
+      "label": "10 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-05-tube",
+      "definitionId": "test-tube",
+      "label": "5 micromolar standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-05-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "5 micromolar tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-10-tube",
+      "definitionId": "test-tube",
+      "label": "10 micromolar standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-10-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "10 micromolar tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-15-tube",
+      "definitionId": "test-tube",
+      "label": "15 micromolar standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-15-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "15 micromolar tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-20-tube",
+      "definitionId": "test-tube",
+      "label": "20 micromolar standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-20-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "20 micromolar tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "standard-05",
+      "title": "Make the 5 micromolar standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-05-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "cv-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-05-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 2,
+        "waterVolumeMl": 8,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 2.5e-05
+      }
+    },
+    {
+      "instanceId": "standard-10",
+      "title": "Make the 10 micromolar standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-10-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "cv-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-10-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 4,
+        "waterVolumeMl": 6,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 2.5e-05
+      }
+    },
+    {
+      "instanceId": "standard-15",
+      "title": "Make the 15 micromolar standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-15-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "cv-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-15-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 6,
+        "waterVolumeMl": 4,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 2.5e-05
+      }
+    },
+    {
+      "instanceId": "standard-20",
+      "title": "Make the 20 micromolar standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-20-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "cv-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-20-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 8,
+        "waterVolumeMl": 2,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 2.5e-05
+      }
+    }
+  ],
+  "steps": [],
+  "setup": [],
+  "rules": []
+}
