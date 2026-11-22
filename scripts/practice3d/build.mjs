@@ -48,13 +48,15 @@ const PRACTICE = [
 /**
  * Parts with no entry in the practice list, composed by the 3D labs only: Measure Liquid Volume, a twin itself (you,
  * 2026-10-10), and the weighing and solutions pack (S19, 2026-11-22), whose Pack 1 originals already play in 3D from
- * `public/techniques/`. A module may write presets (`twins`), which must be its sheet's.
+ * `public/techniques/`; Dissolve a Solid is the dissolving Hard-Water Practice Preparation does twice. A module may
+ * write presets (`twins`), which must be its sheet's.
  */
 const TWINS = [
   { module: "./parts/measuringVolume.mjs", basedOn: "measuring-volume" },
   { module: "./parts/weighing.mjs", basedOn: "weighing" },
   { module: "./parts/makingSolution.mjs", basedOn: "making-solution" },
   { module: "./parts/dilution.mjs", basedOn: "dilution" },
+  { module: "./parts/dissolving.mjs", basedOn: "hard-water-practice-preparation" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */

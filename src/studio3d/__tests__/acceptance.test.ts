@@ -177,7 +177,8 @@ const PARTS: Record<string, ExpectedPart> = {
     "sample-portion-1 as beaker-250ml",
   ], "completes in 5 steps", []),
   // The weighing and solutions pack (S19, 2026-11-22). Make a Solution's swirl dissolves the solid, a change its
-  // step declares. Dilute's wash bottle allows no bottle too small for its 500 mL of water.
+  // step declares. Dilute's wash bottle allows no bottle too small for its 500 mL of water. Since C19 (2026-11-22) a
+  // volumetric flask is a liquid source, so Dilute's stock may be one; Dissolve a Solid's stir dissolves the solid.
   ...eachKind("ok", "Weigh a Solid", "weighing-practice", [
     "reagent-bottle-1 as sample-bottle",
     "reagent-bottle-1 as small-vial",
@@ -191,6 +192,7 @@ const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Dilute a Stock Solution", "dilution-practice", [
     "stock-bottle-1 as reagent-bottle",
     "stock-bottle-1 as sample-bottle-1l",
+    "stock-bottle-1 as volumetric-flask",
     "stock-bottle-1 as wash-bottle",
     "stock-beaker-1 as beaker-100ml",
     "stock-beaker-1 as beaker-250ml",
@@ -199,6 +201,15 @@ const PARTS: Record<string, ExpectedPart> = {
     "water-beaker-1 as beaker-100ml",
     "water-beaker-1 as beaker-250ml",
   ], "completes in 12 steps", []),
+  ...eachKind("ok", "Dissolve a Solid", "dissolving-practice", [
+    "water-bottle-1 as reagent-bottle",
+    "water-bottle-1 as sample-bottle",
+    "water-bottle-1 as sample-bottle-1l",
+    "water-bottle-1 as volumetric-flask",
+    "water-bottle-1 as wash-bottle",
+    "graduated-cylinder-1 as graduated-cylinder",
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 9 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

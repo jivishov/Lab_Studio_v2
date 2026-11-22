@@ -42,6 +42,8 @@ describe("the parts library", () => {
       "weighing generic",
       "making-solution generic",
       "dilution generic",
+      // Dissolve a Solid, the dissolving Hard-Water Practice Preparation does twice (C19, 2026-11-22).
+      "dissolving generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -100,7 +102,7 @@ describe("the parts library", () => {
   it("makes each part's default and each preset exactly as its shipped file", async () => {
     const catalogue = await library();
     const techniques = catalogueTechniques(catalogue);
-    expect(techniques).toHaveLength(22);
+    expect(techniques).toHaveLength(24);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

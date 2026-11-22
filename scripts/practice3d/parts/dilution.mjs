@@ -297,6 +297,8 @@ const built = partFrom(template, {
         { kind: "propanol-bottle", reason: "its model has “2-Propanol” written on it, which is not what it holds here" },
         { kind: "reagent-bottle", reason: "it holds 250 mL, and the wash bottle starts with 500 mL of water" },
         { kind: "sample-bottle", reason: "it holds 125 mL, and the wash bottle starts with 500 mL of water" },
+        // A liquid source since C19 (2026-11-22), for a solution made up in it.
+        { kind: "volumetric-flask", reason: "it holds 100 mL, and the wash bottle starts with 500 mL of water" },
       ],
     },
     { itemId: WATER, label: "the beaker of water the dropping pipette draws from" },

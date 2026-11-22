@@ -166,6 +166,8 @@ const built = partFrom(template, {
       excludes: [
         { kind: "distilled-water-bottle", reason: "its model has \u201cDistilled water\u201d written on it, which is not what it holds here" },
         { kind: "propanol-bottle", reason: "its model has \u201c2-Propanol\u201d written on it, which is not what it holds here" },
+        // A liquid source since C19 (2026-11-22), for a solution made up in it.
+        { kind: "volumetric-flask", reason: "it holds 100 mL, and the sample bottle starts with 120 mL" },
       ],
     },
     { itemId: PORTION, label: "the small vessel of sample the pipette draws from" },

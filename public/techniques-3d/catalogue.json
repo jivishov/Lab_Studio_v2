@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-333243e1",
+  "version": "catalogue-fnv1a-2101c107",
   "parts": [
     {
       "schemaVersion": 1,
@@ -1443,6 +1443,10 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "volumetric-flask",
+              "reason": "it holds 100 mL, and the sample bottle starts with 120 mL"
             }
           ],
           "kind": "sample-bottle",
@@ -1870,6 +1874,7 @@
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
+            "volumetric-flask",
             "wash-bottle"
           ]
         },
@@ -1914,6 +1919,10 @@
             {
               "kind": "sample-bottle",
               "reason": "it holds 125 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "volumetric-flask",
+              "reason": "it holds 100 mL, and the wash bottle starts with 500 mL of water"
             }
           ],
           "kind": "wash-bottle",
@@ -2066,6 +2075,264 @@
         "process/nodes/#fill-pipette-to-zero-node/description": "With the pump, draw the {{word.stock}} from the {{noun.stock-beaker-1}} up to the 0 mark of the pipette.",
         "process/nodes/#deliver-aliquot-to-line-node/description": "Let the {{word.stock}} run into the flask, then drop by drop, until the meniscus reaches the {{config.aliquotVolumeMl}} mL line.",
         "process/nodes/#draw-water-into-pipette-node/description": "Draw deionized water from the {{noun.water-beaker-1}} into the dropping pipette."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "dissolving",
+      "generic": true,
+      "title": "Dissolve a Solid",
+      "description": "Tip a weighed solid into a beaker, add a measured portion of water, and stir until it dissolves.",
+      "family": "measurement",
+      "basedOn": "hard-water-practice-preparation",
+      "techniqueId": "dissolving-practice",
+      "file": "dissolving-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "beaker-250ml-1",
+          "label": "the beaker the solid is dissolved in",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "weigh-boat-1",
+          "label": "the weighing boat holding the weighed solid",
+          "kind": "weigh-boat",
+          "allowedKinds": [
+            "weigh-boat"
+          ]
+        },
+        {
+          "itemId": "water-bottle-1",
+          "label": "the bottle the water is measured from",
+          "excludes": [
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            }
+          ],
+          "kind": "distilled-water-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "what measures the water",
+          "excludes": [
+            {
+              "kind": "graduated-cylinder-10ml",
+              "reason": "it holds 10 mL, and the student measures about 20 mL in one go"
+            }
+          ],
+          "kind": "graduated-cylinder-25ml",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "stirring-rod-1",
+          "label": "what stirs",
+          "kind": "stirring-rod",
+          "allowedKinds": [
+            "stirring-rod"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the wash bottle for rinsing",
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "wash-bottle"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "solid",
+          "label": "the solid, as the steps name it",
+          "defaultValue": "sodium carbonate"
+        }
+      ],
+      "materials": [
+        {
+          "id": "water",
+          "label": "the water the solid is dissolved in",
+          "type": "contents",
+          "accepts": [
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Distilled water",
+            "kind": "liquid",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "water-bottle-1"
+          ]
+        },
+        {
+          "id": "rinseWater",
+          "label": "the rinse water",
+          "type": "contents",
+          "accepts": [
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "wash-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "soluteMassG",
+          "label": "Solid in the weighing boat",
+          "unit": "g",
+          "help": "Only when the part is played alone; in an experiment the boat holds what was weighed.",
+          "valueType": "number",
+          "defaultValue": 2.037
+        },
+        {
+          "slot": "soluteId",
+          "label": "The solid the stir dissolves",
+          "help": "The substance's name as the bench's contents give it: sodium-carbonate, calcium-chloride. The beaker must hold it, or the stir is refused.",
+          "valueType": "string",
+          "defaultValue": "sodium-carbonate"
+        },
+        {
+          "slot": "solventVolumeMl",
+          "label": "Water to measure",
+          "unit": "mL",
+          "help": "Measured to within 1 mL in the cylinder, then poured onto the solid.",
+          "valueType": "number",
+          "defaultValue": 20
+        },
+        {
+          "slot": "solutionObservation",
+          "label": "The solution's appearance",
+          "help": "What the student records once the solid has dissolved.",
+          "valueType": "string",
+          "defaultValue": "Clear, with no solid left"
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "solution-observation",
+          "kind": "notebook",
+          "label": "the student's note on the solution",
+          "actionId": "observe-solution"
+        }
+      ],
+      "handsOn": {
+        "receives": "weigh-boat-1",
+        "passes": "beaker-250ml-1"
+      },
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "solventVolumeMl"
+          ]
+        },
+        {
+          "itemId": "beaker-250ml-1",
+          "slots": [
+            "solventVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "soluteMassG": 2.037,
+        "soluteId": "sodium-carbonate",
+        "solventVolumeMl": 20,
+        "solutionObservation": "Clear, with no solid left"
+      },
+      "presets": [
+        {
+          "id": "dissolving-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "soluteMassG"
+            ]
+          },
+          "file": "dissolving-3d.json",
+          "settings": [
+            "soluteId",
+            "solventVolumeMl",
+            "solutionObservation"
+          ],
+          "needs": [],
+          "results": [
+            "solution-observation"
+          ]
+        }
+      ],
+      "templates": {
+        "initialState/equipment/#water-bottle-1/label": "{{material.water}}",
+        "actions/#tip-solid/label": "Tip the {{word.solid}} into the {{noun.beaker-250ml-1}}",
+        "actions/#tip-solid/stateChanges/0": "Tip the {{word.solid}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#tip-solid/feedback/success": "The {{word.solid}} is in the {{noun.beaker-250ml-1}}.",
+        "actions/#tip-solid/interaction/accessibleLabel": "Tip the {{word.solid}} into the {{noun.beaker-250ml-1}}",
+        "actions/#rinse-boat/label": "Rinse the {{noun.weigh-boat-1}} into the {{noun.beaker-250ml-1}}",
+        "actions/#rinse-boat/stateChanges/0": "Rinse the {{noun.weigh-boat-1}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#rinse-boat/feedback/success": "The {{noun.weigh-boat-1}} is rinsed into the {{noun.beaker-250ml-1}}.",
+        "actions/#rinse-boat/interaction/accessibleLabel": "Rinse the {{noun.weigh-boat-1}} into the {{noun.beaker-250ml-1}}",
+        "actions/#measure-water/feedback/success": "The water is measured in the {{noun.graduated-cylinder-1}}.",
+        "actions/#add-water/label": "Pour the water into the {{noun.beaker-250ml-1}}",
+        "actions/#add-water/stateChanges/0": "Pour the water into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#add-water/feedback/success": "The water is in the {{noun.beaker-250ml-1}} with the {{word.solid}}.",
+        "actions/#add-water/interaction/accessibleLabel": "Pour the water into the {{noun.beaker-250ml-1}}",
+        "actions/#place-stirring-rod/label": "Stand the {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}}",
+        "actions/#place-stirring-rod/stateChanges/0": "Stand the {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#place-stirring-rod/feedback/success": "The {{noun.stirring-rod-1}} stands in the {{noun.beaker-250ml-1}}.",
+        "actions/#stir-to-dissolve/label": "Stir until the {{word.solid}} dissolves",
+        "actions/#stir-to-dissolve/stateChanges/0": "Stir until the {{word.solid}} dissolves: changes the named equipment and contents only.",
+        "actions/#stir-to-dissolve/feedback/success": "The {{word.solid}} has dissolved.",
+        "actions/#stir-to-dissolve/interaction/accessibleLabel": "Stir until the {{word.solid}} dissolves",
+        "actions/#rinse-stirring-rod/label": "Rinse the {{noun.stirring-rod-1}} into the {{noun.beaker-250ml-1}}",
+        "actions/#rinse-stirring-rod/stateChanges/0": "Rinse the {{noun.stirring-rod-1}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#rinse-stirring-rod/feedback/success": "The solution on the {{noun.stirring-rod-1}} is washed back into the {{noun.beaker-250ml-1}}.",
+        "actions/#rinse-stirring-rod/interaction/accessibleLabel": "Rinse the {{noun.stirring-rod-1}} into the {{noun.beaker-250ml-1}}",
+        "actions/#remove-stirring-rod/label": "Lift the {{item.stirring-rod-1}} out",
+        "actions/#remove-stirring-rod/stateChanges/0": "Lift the {{item.stirring-rod-1}} out: changes the named equipment and contents only.",
+        "actions/#remove-stirring-rod/feedback/success": "The {{noun.stirring-rod-1}} is on the bench.",
+        "process/nodes/#tip-solid-node/description": "Tip all of the weighed {{word.solid}} from the {{item.weigh-boat-1}} into the clean {{noun.beaker-250ml-1}}.",
+        "process/nodes/#rinse-boat-node/description": "Hold the {{noun.weigh-boat-1}} over the {{noun.beaker-250ml-1}} and rinse it with three small squirts from the {{item.wash-bottle-1}}, so the last grains wash in.",
+        "process/nodes/#measure-water-node/description": "Pour about {{config.solventVolumeMl}} mL of water from the {{item.water-bottle-1}} into the {{item.graduated-cylinder-1}}.",
+        "process/nodes/#add-water-node/description": "Pour the measured water from the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}.",
+        "process/nodes/#place-stirring-rod-node/title": "Stand the {{noun.stirring-rod-1}} in",
+        "process/nodes/#place-stirring-rod-node/description": "Stand the glass {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}}.",
+        "process/nodes/#place-stirring-rod-node/feedback/success": "Stand the {{noun.stirring-rod-1}} in complete.",
+        "process/nodes/#place-stirring-rod-node/feedback/retry": "Review Stand the {{noun.stirring-rod-1}} in and try again.",
+        "process/nodes/#stir-to-dissolve-node/description": "Stir with the {{noun.stirring-rod-1}} until no {{word.solid}} is left.",
+        "process/nodes/#rinse-stirring-rod-node/title": "Rinse the {{noun.stirring-rod-1}}",
+        "process/nodes/#rinse-stirring-rod-node/description": "Lift the {{noun.stirring-rod-1}} a little and rinse it down into the {{noun.beaker-250ml-1}} with a squirt from the {{item.wash-bottle-1}}, so none of the solution on it is lost.",
+        "process/nodes/#rinse-stirring-rod-node/validation/#rinse-stirring-rod-node-done/label": "Rinse the {{noun.stirring-rod-1}} was completed.",
+        "process/nodes/#rinse-stirring-rod-node/feedback/success": "Rinse the {{noun.stirring-rod-1}} complete.",
+        "process/nodes/#rinse-stirring-rod-node/feedback/retry": "Review Rinse the {{noun.stirring-rod-1}} and try again.",
+        "process/nodes/#remove-stirring-rod-node/title": "Lift the {{noun.stirring-rod-1}} out",
+        "process/nodes/#remove-stirring-rod-node/description": "Lift the rinsed {{noun.stirring-rod-1}} out and lay it on the bench.",
+        "process/nodes/#remove-stirring-rod-node/feedback/success": "Lift the {{noun.stirring-rod-1}} out complete.",
+        "process/nodes/#remove-stirring-rod-node/feedback/retry": "Review Lift the {{noun.stirring-rod-1}} out and try again."
       }
     }
   ]

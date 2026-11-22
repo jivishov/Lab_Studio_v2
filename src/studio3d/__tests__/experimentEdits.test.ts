@@ -320,7 +320,7 @@ describe("The parts library in experiment mode", () => {
     for (const card of before.flatMap((family) => family.cards).filter((card) => !card.unavailable)) made.set(card.id, madePart((await toAdd(card.id)).technique));
     const families = partFamilies(catalogue, made);
     expect(families.map((family) => [family.label, family.cards.map((card) => card.id)])).toEqual([
-      ["Measurement", ["transfer-3d", "measuring-volume-3d", "making-solution-3d", "dilution-3d"]],
+      ["Measurement", ["transfer-3d", "measuring-volume-3d", "making-solution-3d", "dilution-3d", "dissolving-3d"]],
       ["Gravimetry", ["hard-water-precipitation-3d", "drying-3d", "hard-water-calculation-3d"]],
       ["Filtration", ["filtration-3d"]],
       ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d"]],
@@ -837,8 +837,9 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // flask, 250 mL or the new 125 mL. S19 (2026-11-22) added Heat and Reweigh's 11 jobs, 3 with a choice (its sample
     // container and two recovery containers), and the weighing and solutions pack's 20, 8 with a choice: Weigh a
     // Solid's stock container and spatula, Make a Solution's wash bottle and water beaker, and Dilute's stock bottle,
-    // working-portion beaker, wash bottle and water beaker.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 25, all: 65 });
+    // working-portion beaker, wash bottle and water beaker. Dissolve a Solid (C19, 2026-11-22) added 6 jobs, 3 with a
+    // choice: the bottle the water is measured from, the cylinder and the wash bottle.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 28, all: 71 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {
