@@ -39,7 +39,7 @@ for (const record of played.state.calculations as Record[]) {
   console.log(`calculation ${record.id}: ${record.value} ${record.unit} (expected ${record.expected ?? "-"}, ${record.passed === false ? "not passed" : "passed"})`);
 }
 for (const instance of played.state.equipmentInstances as Instance[]) {
-  if (!["volumetric-flask", "weigh-boat"].includes(instance.definitionId)) continue;
+  if (!["volumetric-flask", "weigh-boat", "beaker-250ml"].includes(instance.definitionId)) continue;
   const { kind, label, volumeMl, massG, solutes } = instance.contents;
   const held = solutes.map((solute) => `${solute.label}${solute.amount === undefined ? "" : ` ${solute.amount} ${solute.unit}`}`).join(", ");
   console.log(`${instance.label}: ${kind} "${label}"${volumeMl === undefined ? "" : `, ${volumeMl} mL`}${massG ? `, ${massG} g solid` : ""}${held ? `; holds ${held}` : ""}`);

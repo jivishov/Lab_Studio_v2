@@ -28,16 +28,10 @@ const USAGE = "Usage: coverage.mts [--out <file>] [--entry <technique>.<setting>
  * figures (S19 part one). Every listed technique that is not yet a Studio part is in exactly one pack, or the
  * script stops. A note holds what the figures cannot show, with where it was found. A finished pack leaves the
  * list: "heating" did when its technique became the part "thermal-decomposition" (S19, 2026-11-22). A pack part
- * done keeps only what is left: "solutions" lost weighing, making-solution and dilution to their parts the same
- * day, and keeps the practice preparation, which waits on a dissolving step (C19).
+ * done keeps only what is left until it is finished: "solutions" lost weighing, making-solution and dilution to
+ * their parts the same day, and left the list once the practice preparation became the part "dissolving" (C19).
  */
 const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly string[]; note?: string }> = [
-  {
-    id: "solutions",
-    title: "Weighing and making solutions",
-    techniques: ["hard-water-practice-preparation"],
-    note: "Weigh a Solid, Make a Solution and Dilute are Studio parts already (S19). This technique's own step, stirring a solid until it dissolves in a beaker, is written as a pour, and 3D would draw it as one: making it a part waits on Emil's answer to C19 in the plan's DECISIONS_FOR_EMIL.md.",
-  },
   {
     id: "absorbance",
     title: "Colour and absorbance",

@@ -3,7 +3,7 @@
   "formatVersion": 1,
   "id": "weigh-make-dilute-sodium-carbonate",
   "title": "Make and Dilute a Sodium Carbonate Solution",
-  "description": "Weigh sodium carbonate onto a weighing boat, make it up to 100 mL in a volumetric flask, then dilute a 0.100 mol/L stock of the same solution tenfold and work out its concentration.",
+  "description": "Weigh sodium carbonate onto a weighing boat, make it up to 100 mL in a volumetric flask, then take some of that solution as the stock, dilute it tenfold and work out its concentration.",
   "audience": "Chemistry students learning to prepare solutions of known concentration",
   "learningGoals": [
     "Weigh a solid by difference on an analytical balance, zeroed with the empty weighing boat on the pan.",
@@ -27,7 +27,7 @@
         "contamination": [], "wetState": "dry", "visualState": "powder" } },
     { "id": "spatula-1", "definitionId": "spatula", "label": "Spatula", "location": "shelf",
       "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
-    { "id": "solution-flask-1", "definitionId": "volumetric-flask", "label": "100 mL volumetric flask (solution)", "location": "shelf",
+    { "id": "solution-flask-1", "definitionId": "volumetric-flask", "label": "100 mL volumetric flask (stock solution)", "location": "shelf",
       "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
     { "id": "funnel-1", "definitionId": "funnel", "label": "Filling funnel", "location": "shelf",
       "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
@@ -39,10 +39,6 @@
       "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
     { "id": "solution-stopper-1", "definitionId": "rubber-stopper-set", "label": "Stopper (solution flask)", "location": "shelf",
       "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
-    { "id": "stock-bottle-1", "definitionId": "sample-bottle", "label": "Sodium carbonate solution (0.100 M)", "location": "shelf",
-      "contents": { "kind": "solution", "label": "Sodium carbonate solution", "volumeMl": 100,
-        "solutes": [{ "id": "sodium-carbonate", "label": "Sodium carbonate" }],
-        "contamination": [], "wetState": "wet", "visualState": "clear-solution" } },
     { "id": "stock-beaker-1", "definitionId": "beaker-150ml", "label": "Stock beaker", "location": "shelf",
       "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
     { "id": "graduated-pipette-1", "definitionId": "graduated-pipette-10ml", "label": "10 mL graduated pipette", "location": "shelf",
@@ -88,7 +84,7 @@
       "part": "dilution-3d",
       "items": {
         "volumetric-flask-1": "dilution-flask-1",
-        "stock-bottle-1": "stock-bottle-1",
+        "stock-bottle-1": "solution-flask-1",
         "stock-beaker-1": "stock-beaker-1",
         "graduated-pipette-1": "graduated-pipette-1",
         "pipette-pump-1": "pipette-pump-1",
@@ -127,7 +123,7 @@
       "unit": "M",
       "kind": "number",
       "defaultValue": 0.1,
-      "help": "The concentration on the stock bottle: what 1.060 g in 100 mL makes."
+      "help": "The concentration of the solution made up in the first flask, as planned: 1.060 g in 100 mL. It is not worked out from the mass the student weighed."
     }
   ],
   "rules": [

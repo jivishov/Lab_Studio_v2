@@ -4,13 +4,19 @@ Built 2026-11-22 on `claude/lab-studio-3d`, starting from `7ccefb8` (the heating
 pushed, merged or deployed.
 
 The pack lists four techniques: Weigh a Solid, Make a Solution, Dilute a Stock Solution and Hard-Water Practice
-Preparation. The first three are now generic parts that an experiment can compose. The fourth is not built: its
-dissolving step needs a decision from Emil first. That is question C19 in the plan's `DECISIONS_FOR_EMIL.md`, and
-it is explained at the end of this note.
+Preparation. All four are now covered by generic parts that an experiment can compose. The first three became
+parts of their own in the morning. The fourth needed Emil's yes to C19 (two small shared changes, made in
+`e6839cc`). It then became the part Dissolve a Solid, and the 3D player now shows a solid being stirred until it
+dissolves. With the same yes, a volumetric flask can now be poured from, so Dilute takes its stock from the flask
+Make a Solution has just filled.
+
+One new question came out of that chaining, C20 in the plan's `DECISIONS_FOR_EMIL.md`. When Make a Solution ends,
+its flask is stoppered, and nothing takes the stopper out before Dilute pours from it. It is explained under
+"Known limits" below.
 
 ## What now works
 
-There are three new part modules in `scripts/practice3d/parts/`. Each is a template technique and its sheet, made
+There are four new part modules in `scripts/practice3d/parts/`. Each is a template technique and its sheet, made
 with `partFrom` like the other generic parts, and each has one composable preset.
 
 - **Weigh a Solid** (`weighing.mjs`, preset `weighing-3d`). The student puts the balance out, sets an empty weighing
@@ -23,29 +29,75 @@ with `partFrom` like the other generic parts, and each has one composable preset
   working portion into a beaker, never a pipette in the stock bottle; pump on the pipette, never by mouth; fill to
   the zero mark and deliver to the aliquot's line; water to just below the mark, then drop by drop; stopper;
   invert; work out the dilution factor and the new concentration.
+- **Dissolve a Solid** (`dissolving.mjs`, preset `dissolving-3d`), built on Hard-Water Practice Preparation. It is
+  the step that technique does twice. Nine steps: tip the weighed solid from the boat into a beaker and rinse the
+  boat in; measure about 20 mL of water in a 25 mL cylinder and pour it in; stand the rod in the beaker; stir until
+  the solid has dissolved; record what the solution looks like; rinse the rod back into the beaker and lift it out.
 
-The three hand on to each other. Weigh a Solid passes its weighing boat, and Make a Solution receives a boat.
-Make a Solution and Dilute both pass the flask they made up. Dilute receives the stock bottle.
+The rest of Hard-Water Practice Preparation is parts already. Its two weighings are Weigh a Solid, and adding the
+carbonate in portions while stirring is Precipitation. So the practice is not a part of its own: an experiment
+composes it from Weigh a Solid, Dissolve a Solid and Precipitation. That follows the brief's rule that a part
+should not be one that only its own experiment can use.
 
-The parts library (`public/techniques-3d/catalogue.json`) now lists all three. In the Studio's experiment mode
-their cards are the composable presets. Weigh a Solid has a family of its own, "Weighing". Make a Solution and
-Dilute join the "Measurement" family beside Transfer Liquid and Measure Liquid Volume.
+The four hand on to each other. Weigh a Solid passes its weighing boat, and both Make a Solution and Dissolve a
+Solid receive a boat. Make a Solution and Dilute pass the flask they made up, and Dilute receives its stock
+container, which may now be that flask. Dissolve a Solid passes its beaker.
 
-**The 3D practice list is unchanged.** The three parts go into `build.mjs`'s catalogue-only list (`TWINS`), not
-its practice list. So `public/techniques-3d/index.json` is byte-identical, and the Pack 1 originals keep playing in
-3D exactly as before. Each new part writes two files: its practice (`…-practice.json`) and its preset
-(`…-3d.json`). A catalogue-only module may now hand `build.mjs` its presets, and the build checks them against
-the sheet. Regenerating `catalogue.json` for a new part is what the heating pack did; no other shipped 3D file
-changed.
+The parts library (`public/techniques-3d/catalogue.json`) lists all four. In the Studio's experiment mode their
+cards are the composable presets. Weigh a Solid has a family of its own, "Weighing". Make a Solution, Dilute and
+Dissolve a Solid join the "Measurement" family beside Transfer Liquid and Measure Liquid Volume.
+
+**The 3D practice list is unchanged.** The four parts go into `build.mjs`'s catalogue-only list (`TWINS`), not its
+practice list. So `public/techniques-3d/index.json` is byte-identical, and the Pack 1 originals keep playing in 3D
+exactly as before. Each new part writes two files: its practice (`…-practice.json`) and its preset (`…-3d.json`).
+Regenerating `catalogue.json` for a new part is what the heating pack did; no other shipped 3D file changed.
+
+## Stirring a solid until it dissolves (C19, part 1)
+
+The 2D technique writes "Stir until the sodium carbonate dissolves" as a second pour of water, with the rod named
+only in the instruction. With Emil's yes, the step is now a real stir:
+
+- **Shared, additions only (`e6839cc`).** The shared validation (`src/domain/validation.ts`) accepts "stir" beside
+  "swirl" as the way a solid is dissolved through the step card, and the atom check (`src/domain/atomRegistry.ts`)
+  gives a stirred dissolve the same effects as a swirled one. The beaker dissolving atom
+  (`atom.dissolve.solid-in-solvent`) allows the step card as well as a pour. Because a step-card dissolve also
+  writes a notebook line, the atom now allows that too, as the swirl atom does. Registries and
+  `docs/atomic-steps.md` were regenerated. The content check gives the same 26 problems before and after, none
+  about this atom.
+- **3D only (`164f0d3`).** When the stir is done, the rod standing in the beaker turns, and the beaker is drawn as
+  it was (the solid lying under the water) until the last quarter of the stir, then as the clear solution. The
+  student does it by clicking the beaker (or the rod in it), by Enter, with the hand, or with the step card's
+  button, which reads Stir. The hint line says "Click the beaker to stir it with the rod until the solid dissolves,
+  or use Stir in the step card." No minutes are stated, so no clock runs; the stir takes about 3 seconds.
+
+The stir dissolves the solid the step names. Played alone, the boat holds 2.037 g of sodium carbonate, the
+original's figure, and the step names sodium carbonate. In an experiment with another solid, the teacher types its
+name as the bench knows it, for example `calcium-chloride`, in the setting "The solid the stirring dissolves". The
+runtime refuses the stir if the beaker holds none of it, and a test checks that.
+
+## A volumetric flask as a liquid source (C19, part 2)
+
+The flask's 3D model pours: it has a pour lip at 170 mm and tilts to 110 degrees. `e6839cc` added the volumetric
+flask to the shared "liquid source" role. Four jobs in the library newly allow a flask:
+
+- **Dilute's stock**, which is the point: Dilute can now take its stock from the flask Make a Solution filled.
+- **Dissolve a Solid's water bottle.** Its bottle starts with 100 mL of water, so even the 100 mL flask holds it.
+- **Measure Liquid Volume's sample bottle** and **Dilute's wash bottle** cannot use a flask. They start with 120 mL
+  and 500 mL, so a flask is ruled out for each, with that reason shown to the teacher. Without that, the library
+  check failed both.
 
 ## Where the numbers come from
 
-The three parts' defaults chain into one sum, so every figure has a source:
+The defaults of Weigh a Solid, Make a Solution and Dilute chain into one calculation, so every figure has a source:
 
 - 1.060 g of sodium carbonate is 0.0100 mol. The molar mass is 105.9884 g/mol, from
   `src/studio3d/chemistry/substances.json` (IUPAC 2007, Emil's choice in C15). The balance reads to 0.001 g.
 - Made up to 100 mL in the flask, that is 0.100 mol/L.
 - A 10 mL aliquot of it made up to 100 mL is a tenfold dilution: 0.0100 mol/L.
+
+Dissolve a Solid's figures are the original's (`public/techniques/hard-water-practice-preparation.json`): 2.037 g of
+sodium carbonate, about 20 mL of distilled water measured to within 1 mL, and "a clear dissolved solution after
+stirring", which the part's default note shortens to "Clear, with no solid left".
 
 Other figures:
 
@@ -59,15 +111,12 @@ Other figures:
 - "Clear and colourless" is how the 3D scene test describes the made-up solution (`makingSolutionScene.test.ts`);
   sodium carbonate solution has no colour.
 
-The Pack 1 Dilute's stock is a blue dye at a concentration the teacher types; no default is shipped. Here the
-default stock is the solution Make a Solution makes, so the three parts agree. A teacher can name another solution.
-
-## The three parts in more detail
+## The parts in more detail
 
 **Weigh a Solid.** Four jobs:
 
 - the balance (an analytical balance only);
-- the weighing boat (a boat only, because Make a Solution's boat job takes nothing else, so the hand-on works);
+- the weighing boat (a boat only, because the boat jobs that receive it take nothing else, so the hand-on works);
 - the container the solid comes from (reagent bottle, sample bottle or small vial);
 - the tool that moves it (spatula or scoopula).
 
@@ -86,38 +135,45 @@ in the boat, 1.06 g (at most 10 g), and the solution's appearance. The preset dr
 experiment the boat holds what the weighing put there. Two results: the final volume at the mark (mL) and the
 student's note on the solution.
 
-The swirl dissolves sodium carbonate by name, as the original does, so the boat must hold sodium carbonate. A
-sheet cannot offer a solid as a choice yet, because its materials are liquids and solutions. So the text names
-sodium carbonate, as the original's does.
+The swirl dissolves sodium carbonate by name, as the original does, so the boat must hold sodium carbonate.
 
-**Dilute a Stock Solution.** Nine jobs: flask, stock bottle, working-portion beaker, graduated pipette, pump, wash
-bottle, water beaker, dropping pipette, stopper. Some kinds that the roles would allow are left out, each with its
-reason shown to the teacher:
+**Dilute a Stock Solution.** Nine jobs: flask, stock container, working-portion beaker, graduated pipette, pump,
+wash bottle, water beaker, dropping pipette, stopper. Some kinds that the roles would allow are left out, each with
+its reason shown to the teacher:
 
-- For the stock bottle, the distilled-water bottle and the 2-propanol bottle, because their models have "Distilled
+- For the stock, the distilled-water bottle and the 2-propanol bottle, because their models have "Distilled
   water" and "2-Propanol" written on them.
-- For the wash bottle, the 2-propanol bottle for the same reason, and the reagent bottle (250 mL) and sample bottle
-  (125 mL), because the wash bottle starts with 500 mL of water.
+- For the wash bottle, the 2-propanol bottle for the same reason, and the reagent bottle (250 mL), sample bottle
+  (125 mL) and volumetric flask (100 mL), because the wash bottle starts with 500 mL of water.
 
-The stock is a material input: the bottle starts holding it and is labelled with its name. Two settings: the
+The stock is a material input: its container starts holding it and is labelled with its name. Two settings: the
 aliquot (0.05 to 10 mL, default 10) and the stock's concentration (default 0.1 M). Four results: aliquot volume
 (mL), final volume (mL), dilution factor (unit "x", which is how the runtime records it) and diluted concentration
-(M).
+(M). The concentration appears in the first step's text: "Pour about 20 mL of the 0.1 M stock solution into the
+beaker."
 
-The original writes the concentration into the bottle's label. A label is filled from a setting only when the label
-is the setting alone, so the concentration moved into the first step's text instead: "Pour about 20 mL of the
-0.1 M stock solution into the beaker."
+**Dissolve a Solid.** Six jobs: the beaker (250 mL only, since the rod rests on that beaker's rim), the boat, the
+bottle the water is measured from, the cylinder, the rod and the wash bottle. Left out, with reasons: the
+2-propanol bottle as the water bottle (its label), and the 10 mL cylinder (the student measures about 20 mL in one
+go). Four settings: the solid in the boat (2.037 g, dropped by the preset), the solid the stirring dissolves, the
+water to measure (20 mL) and the solution's appearance. One result: the student's note on the solution. One
+wording input, the solid's name.
+
+The rod's two steps reuse Precipitation's registry steps (`atom.place.stirring-rod-in-vessel` and
+`atom.place.remove-stirring-rod`). Both call the beaker a "precipitation vessel", though nothing precipitates
+here. That role lists the beakers and flasks a rod can stand in, so it was reused rather than adding a role.
 
 ## Additions to shared code or data
 
-None were made.
+Only the two Emil said yes to in C19, both additions, in `e6839cc`: "stir" beside "swirl" (validation and atom
+check), and the step card for the beaker dissolving atom; and the volumetric flask in the liquid source role.
 
-One change was made to 3D-only code. The material check (`src/studio3d/check/conservation.ts`) used to report
-"solid vanished" at Make a Solution's swirl. A dissolve step now counts as a declared change, the same way
-precipitating and drying already did: the solid it loses is not reported missing. The dissolved substance was
-already followed as dissolved, so nothing disappears from the count. A new test checks this.
+3D-only code changed twice:
 
-Building the fourth technique would need shared changes, so it stopped there. See "What is not done" below.
+- The material check (`src/studio3d/check/conservation.ts`) counts a dissolve step as a declared change, as it does
+  precipitating and drying (`bc3fe94`).
+- The 3D player shows the stirred dissolve (`164f0d3`): `BenchEngine.ts`, `usePlayer3D.ts`, `Player3D.tsx` and
+  `StepCard.tsx`.
 
 ## Checks
 
@@ -126,23 +182,27 @@ All run on 2026-11-22, after the last change:
 - `npx tsc -p tsconfig.app.json --noEmit`: no errors.
 - `npm run practice3d:check`: every generated file matches what the modules describe.
 - `npm run registries:check`: current.
-- `npm run c3d:check -- --parts`: every new subject is **ok** with no findings. That is each part alone, with its
-  defaults and with each other kind each job allows, and two copies of each. Weigh a Solid completes in 6 steps,
-  Make a Solution in 14 and Dilute in 12. The command still exits 1, for the seven failures already on record:
-  the 10 mL cylinder in Transfer Liquid and in Measure Liquid Volume is overfull (S15), and five Dry and Weigh
-  subjects stop at the closed oven door (S05, C1).
+- `npm run c3d:check -- --parts`: every subject of the four new parts is **ok** with no findings. That covers each
+  part alone, with its defaults and with each other kind each job allows, and two copies of each. Weigh a Solid
+  completes in 6 steps, Make a Solution in 14, Dilute in 12 and Dissolve a Solid in 9. Dilute with a flask as its
+  stock also completes. The command still exits 1, for the seven failures already on record: the 10 mL cylinder in
+  Transfer Liquid and in Measure Liquid Volume is overfull (S15), and five Dry and Weigh subjects stop at the closed
+  oven door (S05, C1).
 - Vitest, 3D files only, each with `--pool=forks`:
   - `catalogue`, `experimentEdits`, `lab3d` and `acceptance`: 80 tests, all pass.
-  - `connections`, `experimentDocument`, `formula`, `labSteps`, `milestoneA`, `milestoneB`, `results`,
-    `sameExperiment`, `share`, `shelfRoutes`, `specialise` and `workedOutMass`: 153 tests, all pass.
+  - `dissolvingStir.test.tsx`, new: 3 tests, all pass. Just before the stir, the solid lies under the water and the
+    rod stands in the beaker. After the stir, the runtime has dissolved all 2.037 g, and the bench is stirring with
+    the rod, with no clock, drawing the beaker changing from solid under water to clear solution. A stir naming a
+    solid the beaker does not hold is refused, and nothing stirs.
+  - The other 3D test files that compose, check or play experiments, 20 files in one run (among them `dissolvingStir`, `experimentDocument`, `specialise`, `sameExperiment`, `share`, `labSteps`, `makingSolutionScene`, `milestoneA`, `milestoneB`, `player3DHandControl` and `workedOutMass`): 231 tests, all pass.
 
-The four test files that list parts now list the three new ones. They now also list Heat and Reweigh, which
-`c436637` (the heating pack) wrote but did not run:
+The four test files that list parts now list the four new ones. They also list Heat and Reweigh, which `c436637`
+(the heating pack) wrote but did not run:
 
-- `catalogue.test.ts` lists 22 entries.
-- `experimentEdits.test.ts` shows the new "Weighing" family, and its count of jobs with a choice is now 25 of 65.
-  The heating part added 3 of 11, and this pack 8 of 20.
-- `lab3d.test.ts` lists twelve catalogue-only presets, and knows these three parts are kept out of the practice
+- `catalogue.test.ts` lists 24 entries.
+- `experimentEdits.test.ts` shows the "Weighing" family, and its count of jobs with a choice is now 28 of 71. The
+  heating part added 3 of 11, the first three parts 8 of 20, and Dissolve a Solid 3 of 6.
+- `lab3d.test.ts` lists thirteen catalogue-only presets, and knows these four parts are kept out of the practice
   list.
 - `acceptance.test.ts` checks every kind of each new part, plus Heat and Reweigh's six kinds. Heat and Reweigh
   has its two known heating warnings and nothing else.
@@ -152,118 +212,113 @@ The four test files that list parts now list the three new ones. They now also l
 - the whole Vitest suite (B1);
 - `goldenLabs.test.ts`, which no file of this pack touches;
 - `home.test.ts`, whose "keeps Home's angle…" failure predates this pack;
-- a look in the browser. The Pack 1 originals play exactly as before, since their files are unchanged, and the new
-  parts are only in the Studio's library.
+- `makingSolution.test.ts`, a 2D runtime test (B1). It quotes the validation message `e6839cc` reworded; the new
+  wording still holds the words it looks for;
+- a look in the browser. The new parts are only in the Studio's library, so no route plays them alone, and the
+  evidence experiments are not shipped. Seeing the stir on screen means loading
+  `S19_weigh_dissolve.experiment.json` into Studio 3D by hand. The hook test above checks what the bench is asked
+  to draw, but not how it looks.
 
-## The experiment
+## The experiments
 
-`S19_weighing_solutions.experiment.json` is "Make and Dilute a Sodium Carbonate Solution". It composes all three
-parts on one bench of 16 items:
+`S19_weighing_check.mts` builds an experiment document as the Studio's check does, then plays it once more and
+prints what the chemistry came to: each measurement and calculation, and what each volumetric flask, weighing
+boat and 250 mL beaker holds at the end. Run from the repo root:
+
+```
+node --no-warnings --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs planning/2026-09-23_lab-studio-3d/evidence/S19_weighing_check.mts planning/2026-09-23_lab-studio-3d/evidence/<document>.experiment.json
+```
+
+**`S19_weighing_solutions.experiment.json`, "Make and Dilute a Sodium Carbonate Solution".** It composes Weigh a
+Solid, Make a Solution and Dilute on one bench of 15 items:
 
 1. **Weigh the sodium carbonate** (Weigh a Solid), from a reagent bottle holding 10 g.
 2. **Make up the solution** (Make a Solution). It takes the same weighing boat, so what was weighed is what goes
    into the flask.
-3. **Dilute the stock** (Dilute), from a bottle labelled "Sodium carbonate solution (0.100 M)", into its own flask
-   with its own stopper. It shares the wash bottle, the water beaker and the dropping pipette with step 2.
+3. **Dilute the stock** (Dilute). Since C19 its stock is the flask step 2 filled; the bench bottle of ready-made
+   solution is gone. It dilutes into its own flask with its own stopper, and shares the wash bottle, the water
+   beaker and the dropping pipette with step 2.
 
-Three setup fields with the parts' defaults: 1.06 g to weigh, a 10 mL aliquot, and a 0.1 M stock. Two setup
-rules: at most 10 g of solid, and at most a 10 mL aliquot.
+Three setup fields with the parts' defaults: 1.06 g to weigh, a 10 mL aliquot, and a 0.1 M stock. The stock's
+concentration is the planned one, typed in, not worked out from the mass the student weighed; its help line says so.
+Two setup rules: at most 10 g of solid, and at most a 10 mL aliquot.
 
-`S19_weighing_check.mts` builds it as the Studio's check does, then plays it once more and prints what the
-chemistry came to. Run from the repo root:
+Result: **ok, completes in 32 steps** (6 + 14 + 12), with no building diagnostics and no findings. The playback:
 
-```
-node --no-warnings --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs planning/2026-09-23_lab-studio-3d/evidence/S19_weighing_check.mts planning/2026-09-23_lab-studio-3d/evidence/S19_weighing_solutions.experiment.json
-```
-
-Result: **ok, completes in 32 steps** (6 + 14 + 12). No building diagnostics and no findings. The playback:
-
-- the solid's mass, 1.06 g;
-- the made-up solution's volume, 100 mL. At the end the flask holds 1.06 g of sodium carbonate in 100 mL, and the
-  boat is empty;
+- the solid's mass, 1.06 g, and the made-up volume, 100 mL;
 - the aliquot, 10 mL, and the diluted volume, 100 mL;
-- the dilution factor, 10, and the diluted concentration, 0.01 M. Both calculations pass.
+- the dilution factor, 10, and the diluted concentration, 0.01 M. Both calculations pass;
+- at the end the first flask holds 80 mL with 0.848 g of sodium carbonate (20 mL was poured out as the working
+  portion: 1.060 × 80/100 = 0.848). The dilution flask holds 0.106 g in 100 mL, which is 0.0100 mol/L
+  (0.106 g ÷ 105.9884 g/mol ÷ 0.100 L). So the material now follows through the chain, which the bench bottle
+  could not show.
 
-**Why Dilute starts from a bottle and not from the flask just made.** It would be more natural for Dilute to take
-its aliquot from Make a Solution's flask. Dilute's stock job is the "liquid source" role, and that role does not
-list a volumetric flask. Adding it is a change to shared registry data, so it is the second part of C19. Until
-then the experiment's dilution starts from a bench bottle of the same 0.100 M solution.
+**`S19_weigh_dissolve.experiment.json`, "Weigh and Dissolve Sodium Carbonate".** It composes Weigh a Solid and
+Dissolve a Solid on one bench of 9 items: weigh 2.037 g (the practice preparation's figure) onto the boat, then
+tip it into a 250 mL beaker, rinse the boat in, add about 20 mL of distilled water and stir until it dissolves.
+This is the first half of the practice preparation.
+
+Result: **ok, completes in 15 steps** (6 + 9), with no diagnostics and no findings. The playback: the solid's mass,
+2.037 g; the water measured, 20 mL; at the end the boat is empty and the beaker holds 34 mL of sodium carbonate
+solution with all 2.037 g dissolved (20 mL of water, plus the boat's three rinses and the rod's rinse).
 
 ## The coverage report
 
 `reference/COVERAGE.md` (in the plan folder) was regenerated with the brief's command
-(`--entry weighing.solidMassG=2.037`). The script stops when a pack lists a technique that is already a Studio
-part, so `scripts/practice3d/coverage.mts` changed first. The "solutions" pack keeps only Hard-Water Practice
-Preparation, with a note saying why it waits.
+(`--entry weighing.solidMassG=2.037`). The "solutions" pack is finished, so it left the script's list
+(`scripts/practice3d/coverage.mts`), as the heating pack did.
 
-What the report now says differently from the heating pack's version earlier today:
+What the report now says:
 
-- 11 techniques are Studio parts, up from 8. One other plays in 3D without being a part: Analyze Transmittance of
-  a Dilution, from Pack 1.
-- The solutions pack is now ranked eighth, last. It costs 2 units of work: the one step kind `pourInto dissolve`
-  and one part. "What Makes Hard Water Hard?" needs both it and the vacuum-gravimetry pack. Neither unlocks that
-  experiment alone, and when two packs unlock nothing the script puts first the one covering more techniques per
-  unit of work. So vacuum gravimetry is seventh, and the solutions pack, coming after it, is credited with the
-  experiment.
-- Several techniques show more of their atoms and roles already used by a 3D part: for example Make a Solution
-  11 of 11 atoms (was 2), Dilute 10 of 10 (was 1), Weigh a Solid 4 of 4 (was 3).
-
-The other packs keep their order and their figures.
-
-## What is not done: Hard-Water Practice Preparation (C19)
-
-This technique is the practice run for "What Makes Hard Water Hard?". The student weighs about 2 g each of sodium
-carbonate and calcium chloride into two beakers, measures 20 mL of water for each, pours it in, stirs until each
-solid dissolves, then adds the carbonate to the calcium chloride in four portions and watches the precipitate
-form.
-
-Every model it needs exists, and the weighing and pouring are kinds 3D has shown. The one hard step is "Stir until
-sodium carbonate dissolves" (and its twin for calcium chloride):
-
-- In the 2D technique it is written as a pour from the distilled-water bottle into the beaker, with the stirring
-  rod mentioned only in the instruction. 3D would draw it as exactly that: a second pour of water while the card
-  says to stir.
-- The registry's dissolving atom for a beaker (`atom.dissolve.solid-in-solvent`, in
-  `src/domain/registry-src/atoms/gravimetry.json`) allows only a pour.
-- The one dissolve 3D can show honestly is the swirl in Make a Solution (`atom.dissolve.swirl-to-dissolve`). That
-  atom asks for a "final-volume vessel", which the registry limits to a test tube or a volumetric flask, not a
-  beaker. The shared validation (`src/domain/validation.ts`) also accepts only "swirl" as the motion for that
-  kind of dissolve.
-- The runtime itself already dissolves a named solid in its vessel (`dissolveSoluteId`), and the 3D player already
-  animates a stirring rod in a beaker for bench stirring. So the missing pieces are small, but they are in shared
-  registry data and shared validation, which this pack may not change without Emil's yes.
-
-C19 asks Emil to choose:
-
-1. **(Recommended) Let a dissolve be done by stirring.** Accept "stir" as the motion in the shared validation, and
-   let the beaker dissolving atom be done through the step card, as the swirl is. The 3D-only work then shows the
-   rod stirring in the beaker. Then the practice preparation becomes a part with honest steps.
-2. **Build it as 2D wrote it.** No shared change, but the bench shows a pour of water where the student should be
-   stirring.
-3. **Leave it.** The pack ends at three parts, and "What Makes Hard Water Hard?" waits on this technique as well as
-   on the vacuum-gravimetry pack.
-
-And separately: **may a volumetric flask be a liquid source?** That is one kind added to the shared "liquid
-source" role, after checking the flask model can pour. Then Dilute can take its stock straight from the flask
-Make a Solution made. The later absorbance pack's standard solutions and dilution series would chain the same way.
+- 12 of the 42 techniques in the 2D catalogue are Studio parts, up from 8 at the start of this pack (11 this
+  morning). Hard-Water Practice Preparation now counts as a part, through Dissolve a Solid.
+- 29 techniques do not play in 3D, down from 30.
+- "What Makes Hard Water Hard?" now needs only the vacuum filtration and drying pack. That pack moves up from
+  seventh to sixth, unlocking the experiment on its own for 14 units of work. It now carries the buchner funnel,
+  side-arm flask and vacuum source models, which the extraction pack, now seventh, used to carry.
+- Several techniques show one or two more of their atoms already used by a 3D part, from the dissolving and rod
+  steps.
 
 ## Known limits
 
+- **The stock flask is still stoppered when Dilute pours from it (C20).** Make a Solution ends with the flask
+  stoppered and inverted, which is right. Dilute then starts by pouring a working portion from it, but nothing
+  takes the stopper out first. The runtime does not stop a pour from a stoppered vessel, so the experiment plays
+  and its numbers are right. On the 3D bench, though, the student would tip the flask with its stopper still
+  seated. A part cannot add a step only when its stock happens to be stoppered, and an experiment's own steps
+  can only be records, calculations or teacher approvals. C20 asks Emil how to fix it.
+- **The whole practice preparation is not composed yet.** It would be: weigh the sodium carbonate, dissolve it;
+  weigh the calcium chloride, dissolve it; then Precipitation, with the calcium chloride beaker as the sample and
+  the carbonate beaker as the reagent. The parts allow it, but the figures do not line up yet. The carbonate
+  beaker ends up with about 34 mL, because the rinses add water. Precipitation adds a set volume in three
+  portions and keeps some back for its test drop, so not all the carbonate goes in. With the original's masses
+  (2.037 g of sodium carbonate, 0.0192 mol; 2.006 g of calcium chloride, 0.0181 mol), adding about 20 of the
+  34 mL would leave the calcium short of carbonate, and the test drop would then be wrong. The amounts need
+  choosing (more carbonate, fewer rinses, or a different volume added) before the experiment is written. That is
+  a chemistry choice, so it was not invented here.
+- **The runtime's hints for a failed dissolve mention a flask and a swirl.** If the beaker has no solid, the hint
+  says "Tip the weighed solid into the flask and rinse it in before dissolving it". If it has no water, it says
+  "Add water to about half full, then swirl" (`src/runtime/reducer.ts`). They were written for Make a Solution, so
+  they read oddly for a beaker and a stir. The student reaches them only by doing steps out of order, which guided
+  play prevents. The runtime is outside 3D.
+- **The solid is named by typing.** A sheet cannot offer a solid as a choice yet, because its materials are
+  liquids and solutions. So Make a Solution fixes sodium carbonate, and Dissolve a Solid takes the solid's name as
+  typed text.
 - **The diluted flask's label grows.** After Dilute, the flask's contents read "Sodium carbonate solution +
-  Deionized water + Deionized water + Deionized water". The amount of sodium carbonate in it shows as not a number,
-  because the stock's solute carries no amount. The Pack 1 original behaves the same with its blue dye. The
-  calculations do not use either figure, so they are right.
-- **The solid is fixed to sodium carbonate in Make a Solution.** Its swirl dissolves sodium carbonate by name. A
-  teacher who weighs another solid in step 1 would be refused at the swirl. A solid material input for sheets
-  would fix this; it is 3D-only code.
+  Deionized water + Deionized water + Deionized water". The Pack 1 original behaves the same. Now that the stock
+  comes from the made flask, the amount of sodium carbonate in it is a real number (0.106 g); before, it showed
+  as not a number.
 - **Teacher-set solid amounts.** As the heating pack found, an experiment's bench can make only a liquid's volume a
   setup value, so the 10 g in the reagent bottle is fixed in the document.
 
 ## Follow-ups
 
-- **C19**, above: the stirring dissolve, and a volumetric flask as a liquid source.
-- **A solid material input for part sheets**, so Weigh a Solid and Make a Solution can name any solid. 3D-only
-  code.
+- **C20**, above: the stopper on the stock flask.
+- **Compose the whole practice preparation** once the amounts are chosen (above).
+- **A solid material input for part sheets**, so Weigh a Solid, Make a Solution and Dissolve a Solid can offer any
+  solid. 3D-only code.
+- **The runtime's dissolve hints** could name the vessel and the motion the step uses. That is a runtime change,
+  so it needs Emil's yes.
 - **The Pack 1 Dilute's bottle label.** It reads "Blue dye stock ({{config.stockConcentrationM}} M)". A label is
   filled only when it is the placeholder alone, so the 3D bench may show the placeholder as written. Worth one
   look; changing it is a change to a shipped file.
@@ -274,7 +329,14 @@ Make a Solution made. The later absorbance pack's standard solutions and dilutio
 
 ## The commits
 
-- `bc3fe94` The three parts and their presets, the regenerated catalogue, the dissolve rule in the material check,
-  and the four test files (with Heat and Reweigh's missing entries).
-- The coverage script change: the solutions pack keeps only the practice preparation.
-- This note, the experiment document and its check script.
+- `bc3fe94` Weigh a Solid, Make a Solution and Dilute, their presets, the regenerated catalogue, the dissolve rule
+  in the material check, and the four test files (with Heat and Reweigh's missing entries).
+- `6dfd678` The coverage script: the solutions pack keeps only the practice preparation.
+- `06a6979` The first version of this note, the experiment document and its check script.
+- `37fafd3` C19's answer recorded in the repository's `DECISIONS.md`.
+- `e6839cc` The two shared changes C19 allowed. `9d6260f` A type fix in this pack's own test, so tsc is clean.
+- `164f0d3` The 3D player shows a solid stirred until it dissolves.
+- `a738e9f` Dissolve a Solid, the catalogue regenerated (with the flask as Dilute's possible stock and the two jobs
+  that rule it out), and the tests.
+- The last commit: the chained experiment, the Weigh and Dissolve experiment, the check script printing beakers,
+  the solutions pack leaving the coverage list, and this note.
