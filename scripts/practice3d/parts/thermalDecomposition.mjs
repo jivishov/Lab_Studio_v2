@@ -1,22 +1,32 @@
-import { action, evidenceEffect, item, node, technique, zeroEmptyBalance } from "./common.mjs";
+import { applyPreset, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
+import { action, evidenceEffect, item, node, technique, zeroEmptyBalance } from "../common.mjs";
 
 /**
- * Heat and Reweigh a Carbonate Mixture, 3D practice version (PACK2_ATOMIZATION.md, "Heat and Reweigh";
- * decisions 9 and 10, the renamed warming step, and the heat-safe pad as the cooling surface).
+ * Heat and Reweigh a Carbonate Mixture, a generic part (stage S19, the heating pack, 2026-11-22). Before, the
+ * practice version (PACK2_ATOMIZATION.md, "Heat and Reweigh"; decisions 9 and 10, the renamed warming step, and the
+ * heat-safe pad as the cooling surface) was written for one bench.
  *
  * The student chooses one of the two balances and makes every weighing on it (EX-01), checking first that
  * it reads zero with its pan empty; weighs the empty crucible and lid, taps the planned mass of the issued
- * mixture in and weighs it again, then returns what is left to the "Unused Sample" beaker (EX-08, S-07);
+ * mixture in and weighs it again, then returns what is left to the "Unused Sample" container (EX-08, S-07);
  * builds the support (ring stand, clay triangle, burner beneath); seats the crucible, sets the lid askew,
  * lights the burner and opens its air collar to a blue flame; warms gently, then heats; turns the burner
  * off, moves the crucible with tongs to the heat-safe pad to cool, and weighs it. A second heating
- * (relit, flame set) checks for constant mass. The product goes to its own labelled beaker, and the mass
+ * (relit, flame set) checks for constant mass. The product goes to its own labelled container, and the mass
  * loss gives the mixture's composition. The plan approval, the master stock and the replicate bookkeeping
- * stay with the lab (the original technique); this practice runs one replicate (decided 2026-10-06 in the
- * Pack 2 fidelity review).
+ * stay with the lab (the original technique); this part runs one replicate (decided 2026-10-06 in the
+ * Pack 2 fidelity review), and an experiment runs a second replicate as a second copy of the part.
+ *
+ * Student text that names the mixture's container or the two recovery containers is written with placeholders
+ * (`{{noun.x}}`); with the sheet's defaults it is the text that shipped. The calculation is the carbonate's own
+ * template (`carbonateMassLossComposition`), so the part takes no formula, and the mixture is a solid, which the
+ * sheet's materials cannot offer, so it has none.
  */
 const SEAT = "ring-stand-crucible-seat";
 const BAY = "ring-stand-burner-bay";
+const VIAL = "working-sample-portion-1";
+const UNUSED = "unused-sample-recovery-1";
+const PRODUCT = "heated-product-recovery-1";
 const mixture = {
   kind: "solid",
   label: "NaHCO3 / Na2CO3 mixture",
@@ -33,13 +43,13 @@ const equipment = [
   item("analytical-balance-a", "analytical-balance", "Analytical balance A"),
   item("analytical-balance-b", "analytical-balance", "Analytical balance B"),
   item("crucible-with-lid-1", "crucible-with-lid", "Crucible with lid"),
-  item("working-sample-portion-1", "small-vial", "Mixture issued to you", mixture),
+  item(VIAL, "small-vial", "Mixture issued to you", mixture),
   item("ring-stand-1", "ring-stand", "Ring stand"),
   item("clay-triangle-1", "clay-triangle", "Clay triangle"),
   item("bunsen-burner-1", "bunsen-burner", "Bunsen burner"),
   item("crucible-tongs-1", "crucible-tongs", "Crucible tongs"),
-  item("unused-sample-recovery-1", "beaker-250ml", "Unused Sample — unheated"),
-  item("heated-product-recovery-1", "beaker-250ml", "Product Made from Heating Samples"),
+  item(UNUSED, "beaker-250ml", "Unused Sample — unheated"),
+  item(PRODUCT, "beaker-250ml", "Product Made from Heating Samples"),
 ];
 
 const BURNER = { burnerInstanceId: "bunsen-burner-1", burnerDefinitionId: "bunsen-burner" };
@@ -143,7 +153,7 @@ const actions = [
   record("record-empty-crucible", "Record the empty crucible and lid mass", "empty-crucible-mass", "Empty crucible and lid"),
   { ...action("add-sample", "transfer", "Tap the mixture into the crucible", {
     sourceDefinitionId: "small-vial",
-    sourceInstanceId: "working-sample-portion-1",
+    sourceInstanceId: VIAL,
     targetDefinitionId: "crucible-with-lid",
     targetInstanceId: "crucible-with-lid-1",
     massG: "{{config.sampleMassG}}",
@@ -156,16 +166,16 @@ const actions = [
   solidTransfer: { mode: "measured-portion", destinationRepresentation: "physical" } },
   read("read-loaded-crucible", "Read the loaded crucible and lid mass", "Balance display for the crucible, lid and mixture (g)", "loaded-crucible-mass"),
   record("record-loaded-crucible", "Record the loaded crucible and lid mass", "loaded-crucible-mass", "Crucible, lid and mixture"),
-  // EX-08 and S-07: the unheated mixture left over has a labelled beaker of its own, never the product's.
+  // EX-08 and S-07: the unheated mixture left over has a labelled container of its own, never the product's.
   { ...action("return-unused-mixture", "transfer", "Return the rest to Unused Sample", {
-    sourceInstanceId: "working-sample-portion-1",
+    sourceInstanceId: VIAL,
     sourceDefinitionId: "small-vial",
-    targetInstanceId: "unused-sample-recovery-1",
+    targetInstanceId: UNUSED,
     targetDefinitionId: "beaker-250ml",
     targetLabel: "Unused Sample — unheated",
   }, { atomId: "atom.transfer.unheated-mixture-to-labeled-recovery", roles: { "solid-reagent-source": "small-vial", "recovery-vessel": "beaker-250ml" },
     interaction: { type: "pourInto", sourceDefinitionId: "small-vial", targetDefinitionId: "beaker-250ml" },
-    success: "The unheated mixture left over is in the Unused Sample beaker." }),
+    success: `The unheated mixture left over is in the Unused Sample {{noun.${UNUSED}}}.` }),
   solidTransfer: { mode: "whole-remaining", destinationRepresentation: "physical", requireNonEmptySource: false } },
   action("place-ring-stand", "place", "Stand the ring stand on the bench", {
     equipmentDefinitionId: "ring-stand", equipmentInstanceId: "ring-stand-1", location: "workbench",
@@ -213,17 +223,17 @@ const actions = [
   onBalance("second-on-balance", "Put the crucible on the balance pan", { refuseHotByHand: true }),
   read("read-final", "Read the second cooled mass", "Balance display after the second heating (g)", "final-cooled-crucible-mass"),
   record("record-final", "Record the constant final mass", "final-cooled-crucible-mass", "Crucible, lid and residue at constant mass"),
-  action("recover-product", "transfer", "Tip the product into its labelled beaker", {
+  action("recover-product", "transfer", `Tip the product into its labelled {{noun.${PRODUCT}}}`, {
     sourceInstanceId: "crucible-with-lid-1",
     sourceDefinitionId: "crucible-with-lid",
-    targetInstanceId: "heated-product-recovery-1",
+    targetInstanceId: PRODUCT,
     targetDefinitionId: "beaker-250ml",
     targetLabel: "Product Made from Heating Samples",
     massG: "{{config.residueMassG}}",
     massIsPlanTargetNotMeasurement: true,
   }, { atomId: "atom.transfer.heated-product-to-labeled-recovery", roles: { "weighed-vessel": "crucible-with-lid", "recovery-vessel": "beaker-250ml" },
     interaction: { type: "pourInto", sourceDefinitionId: "crucible-with-lid", targetDefinitionId: "beaker-250ml" },
-    success: "The product is in its labelled beaker." }),
+    success: `The product is in its labelled {{noun.${PRODUCT}}}.` }),
   action("calculate-composition", "calculate", "Work out the mixture's composition", {
     calculationId: "composition-analysis",
     template: "carbonateMassLossComposition",
@@ -242,11 +252,12 @@ const nodes = [
   node("crucible-on-balance", "Put the crucible on the balance", "Put the clean, dry, cool crucible with its lid on balance A's pan."),
   node("read-empty-crucible", "Read its mass", "Read the balance and enter the empty crucible and lid's mass.", { measurementId: "empty-crucible-mass" }),
   node("record-empty-crucible", "Record the mass", "Record the empty crucible and lid's mass in your notebook.", { measurementId: "empty-crucible-mass" }),
-  node("add-sample", "Add the mixture", "With the crucible on the pan, tap about {{config.sampleMassG}} g of the mixture from its vial into the crucible."),
+  node("add-sample", "Add the mixture", `With the crucible on the pan, tap about {{config.sampleMassG}} g of the mixture from its {{noun.${VIAL}}} into the crucible.`),
   node("read-loaded-crucible", "Read the loaded mass", "Read the balance and enter the crucible, lid and mixture's mass.", { measurementId: "loaded-crucible-mass" }),
   node("record-loaded-crucible", "Record the loaded mass", "Record the loaded mass in your notebook.", { measurementId: "loaded-crucible-mass" }),
+  // With two recovery containers of different kinds, the plural names the first's kind.
   node("return-unused-mixture", "Return the unused mixture",
-    "Tip what is left in the vial into the beaker labelled \"Unused Sample\". Unheated mixture and heated product go to separate labelled beakers."),
+    `Tip what is left in the {{noun.${VIAL}}} into the {{noun.${UNUSED}}} labelled "Unused Sample". Unheated mixture and heated product go to separate labelled {{noun.${UNUSED}}}s.`),
   node("place-ring-stand", "Stand the ring stand", "Stand the ring stand on the bench."),
   node("seat-triangle", "Seat the clay triangle", "Rest the clay triangle on the iron ring."),
   node("place-burner", "Place the burner", "Stand the Bunsen burner on the base beneath the ring."),
@@ -272,12 +283,12 @@ const nodes = [
   node("second-on-balance", "Put it on the balance", "Put the cool crucible on balance A's pan."),
   node("read-final", "Read the mass again", "Read the balance and enter the mass, then compare it with the first cooled mass. When the two agree, the mass is constant.", { measurementId: "final-cooled-crucible-mass" }),
   node("record-final", "Record the final mass", "Record the constant final mass in your notebook.", { measurementId: "final-cooled-crucible-mass" }),
-  node("recover-product", "Recover the product", "Tip the cool product into the beaker labelled \"Product Made from Heating Samples\"."),
+  node("recover-product", "Recover the product", `Tip the cool product into the {{noun.${PRODUCT}}} labelled "Product Made from Heating Samples".`),
   node("calculate-composition", "Work out the composition",
     "From the mass lost, work out the masses of sodium hydrogen carbonate and sodium carbonate in the mixture.", { calculationId: "composition-analysis" }, "calculation"),
 ];
 
-export default technique({
+const template = technique({
   id: "thermal-decomposition-mass-loss-practice",
   title: "Heat and Reweigh a Carbonate Mixture",
   learningGoal: "Heat a carbonate mixture in a vented crucible over a Bunsen flame, cool and reweigh it to constant mass, and find its composition from the mass lost.",
@@ -305,3 +316,70 @@ export default technique({
     evidenceEffect("record-final"),
     { actionId: "calculate-composition", effect: { classes: ["calculation-analysis"], targets: [{ domain: "analysis" }, { domain: "evidence" }] } }],
 });
+
+// The unheated mixture and the product are kept for reuse (EX-08, S-07), so neither goes into a container for waste.
+const NOT_WASTE = { kind: "waste-beaker", reason: "A waste beaker holds what is thrown away; this container keeps material for reuse." };
+
+const built = partFrom(template, {
+  schemaVersion: 1,
+  id: "thermal-decomposition",
+  techniqueId: "thermal-decomposition-mass-loss-practice",
+  description: "Heat a carbonate mixture over a blue flame, lid askew, then cool and reweigh it to constant mass.",
+  family: "thermal-decomposition",
+  jobs: [
+    { itemId: "heat-safe-pad-1", label: "the pad the hot crucible cools on" },
+    { itemId: "analytical-balance-a", label: "the balance every weighing is made on" },
+    { itemId: "analytical-balance-b", label: "the second balance, which the student leaves alone" },
+    { itemId: "crucible-with-lid-1", label: "the crucible and lid the mixture is heated in" },
+    { itemId: VIAL, label: "the container of mixture issued to the student" },
+    { itemId: "ring-stand-1", label: "the ring stand that holds the crucible over the flame" },
+    { itemId: "clay-triangle-1", label: "the clay triangle the crucible stands in" },
+    { itemId: "bunsen-burner-1", label: "the burner" },
+    { itemId: "crucible-tongs-1", label: "the tongs for the hot crucible" },
+    { itemId: UNUSED, label: "the labelled container for the unheated mixture left over", excludes: [NOT_WASTE] },
+    { itemId: PRODUCT, label: "the labelled container for the heated product", excludes: [NOT_WASTE] },
+  ],
+  words: [],
+  // The mixture is a solid; a sheet's materials offer liquids and solutions only.
+  materials: [],
+  capacity: [],
+  // Every setting has a default in the technique file.
+  values: {},
+  // The defaults are the ones confirmed on 2026-10-06 (DECISIONS.md, "Pack 2 interpretations"). The source names no
+  // range for any of them and no experiment fills them yet, so none has limits.
+  settings: [
+    { slot: "crucibleMassG", label: "Empty crucible and lid's mass", unit: "g",
+      help: "What the balance shows for the clean, dry, cool crucible with its lid." },
+    { slot: "issuedMassG", label: "Mixture issued (the model's value)", unit: "g",
+      help: "Only when the part is played alone: the mixture the container starts with. The planned sample must not be more." },
+    { slot: "sampleMassG", label: "Planned sample mass", unit: "g",
+      help: "About this much mixture is tapped into the crucible; the composition is worked out for it." },
+    { slot: "residueMassG", label: "Residue after heating (the model's value)", unit: "g",
+      help: "What the sample leaves once its sodium hydrogen carbonate has decomposed. 1.557 g from 2.000 g is a mixture of 60 % sodium hydrogen carbonate." },
+    { slot: "warmMinutes", label: "Gentle warming", unit: "min", help: "How long the crucible is warmed gently, lid askew, before the heating." },
+    { slot: "heatingMinutes", label: "Each heating", unit: "min", help: "The two heatings last the same time." },
+    { slot: "heatingIntensity", label: "Heating strength", help: "Moderate or strong; only a strong heating makes the crucible glow." },
+  ],
+  needs: [],
+  // The calculation's record is the mass lost, in grams (`carbonateMassLossComposition`); its other results are the
+  // two carbonates' masses and percentages.
+  results: [
+    { name: "empty-crucible-mass", kind: "measurement", unit: "g", label: "the empty crucible and lid's mass", actionId: "read-empty-crucible" },
+    { name: "loaded-crucible-mass", kind: "measurement", unit: "g", label: "the crucible, lid and mixture's mass", actionId: "read-loaded-crucible" },
+    { name: "final-cooled-crucible-mass", kind: "measurement", unit: "g", label: "the crucible, lid and residue's mass at constant mass", actionId: "read-final" },
+    { name: "composition-analysis", kind: "calculation", unit: "g", label: "the mass lost on heating, with the mixture's composition", actionId: "calculate-composition" },
+  ],
+  handsOn: { receives: VIAL, passes: PRODUCT },
+  presets: [{
+    // The composable twin a 3D lab composes: it drops the issued mass, which only fills the practice bench; the
+    // lab's bench holds the mixture. One copy is one replicate.
+    id: "thermal-decomposition-mass-loss-3d",
+    composable: true,
+    choices: { dropSlots: ["issuedMassG"] },
+  }],
+});
+
+/** The practice version: the part with the sheet's defaults. */
+export default built.part;
+export const sheet = built.sheet;
+export const twin = applyPreset(built.part, built.sheet, "thermal-decomposition-mass-loss-3d");

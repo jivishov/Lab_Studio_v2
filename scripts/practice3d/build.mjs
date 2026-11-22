@@ -38,8 +38,7 @@ const PRACTICE = [
   { module: "./parts/precipitation.mjs", basedOn: "hard-water-precipitation", pack: 2 },
   { module: "./parts/filtration.mjs", basedOn: "filtration", pack: 2 },
   { module: "./parts/drying.mjs", basedOn: "drying", pack: 2 },
-  { module: "./heatReweighPractice.mjs", basedOn: "thermal-decomposition-mass-loss", pack: 2, part: "thermal-decomposition", family: "thermal-decomposition",
-    description: "Heat a carbonate mixture over a blue flame, lid askew, then cool and reweigh it to constant mass." },
+  { module: "./parts/thermalDecomposition.mjs", basedOn: "thermal-decomposition-mass-loss", pack: 2 },
   // Pack 3a (decided 2026-10-10, `proposals/PACK3_ATOMIZATION.md`).
   { module: "./paperChromatographyPractice.mjs", basedOn: "paper-chromatography", pack: 3, part: "paper-chromatography", family: "chromatography",
     description: "Separate a food-dye mixture on paper with water, mark the front, and measure each band's Rf." },

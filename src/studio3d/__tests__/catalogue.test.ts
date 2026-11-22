@@ -27,14 +27,14 @@ const library = (): Promise<Catalogue> => loadCatalogue(read);
 const rawLibrary = async (): Promise<CatalogueFile> => (await read("techniques-3d", "catalogue.json")) as CatalogueFile;
 
 describe("the parts library", () => {
-  it("lists the six generic parts of the hard-water chain and the parts not yet generic", async () => {
+  it("lists the six generic parts of the hard-water chain, the heating part and the part not yet generic", async () => {
     const catalogue = await library();
     expect(catalogue.parts.map((part) => `${part.id} ${part.generic ? "generic" : "not yet generic"}`)).toEqual([
       "transfer generic",
       "precipitation generic",
       "filtration generic",
       "drying generic",
-      "thermal-decomposition not yet generic",
+      "thermal-decomposition generic",
       "paper-chromatography not yet generic",
       "calculation generic",
       "measuring-volume generic",
@@ -96,7 +96,7 @@ describe("the parts library", () => {
   it("makes each part's default and each preset exactly as its shipped file", async () => {
     const catalogue = await library();
     const techniques = catalogueTechniques(catalogue);
-    expect(techniques).toHaveLength(15);
+    expect(techniques).toHaveLength(16);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

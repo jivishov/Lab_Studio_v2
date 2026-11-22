@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-5a774053",
+  "version": "catalogue-fnv1a-852d3ddb",
   "parts": [
     {
       "schemaVersion": 1,
@@ -938,7 +938,7 @@
     {
       "schemaVersion": 1,
       "id": "thermal-decomposition",
-      "generic": false,
+      "generic": true,
       "title": "Heat and Reweigh a Carbonate Mixture",
       "description": "Heat a carbonate mixture over a blue flame, lid askew, then cool and reweigh it to constant mass.",
       "family": "thermal-decomposition",
@@ -946,17 +946,247 @@
       "techniqueId": "thermal-decomposition-mass-loss-practice",
       "file": "thermal-decomposition-mass-loss-practice.json",
       "composable": false,
-      "jobs": [],
+      "jobs": [
+        {
+          "itemId": "heat-safe-pad-1",
+          "label": "the pad the hot crucible cools on",
+          "kind": "heat-safe-pad",
+          "allowedKinds": [
+            "heat-safe-pad"
+          ]
+        },
+        {
+          "itemId": "analytical-balance-a",
+          "label": "the balance every weighing is made on",
+          "kind": "analytical-balance",
+          "allowedKinds": [
+            "analytical-balance"
+          ]
+        },
+        {
+          "itemId": "analytical-balance-b",
+          "label": "the second balance, which the student leaves alone",
+          "kind": "analytical-balance",
+          "allowedKinds": [
+            "analytical-balance"
+          ]
+        },
+        {
+          "itemId": "crucible-with-lid-1",
+          "label": "the crucible and lid the mixture is heated in",
+          "kind": "crucible-with-lid",
+          "allowedKinds": [
+            "crucible-with-lid"
+          ]
+        },
+        {
+          "itemId": "working-sample-portion-1",
+          "label": "the container of mixture issued to the student",
+          "kind": "small-vial",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "small-vial"
+          ]
+        },
+        {
+          "itemId": "ring-stand-1",
+          "label": "the ring stand that holds the crucible over the flame",
+          "kind": "ring-stand",
+          "allowedKinds": [
+            "ring-stand"
+          ]
+        },
+        {
+          "itemId": "clay-triangle-1",
+          "label": "the clay triangle the crucible stands in",
+          "kind": "clay-triangle",
+          "allowedKinds": [
+            "clay-triangle"
+          ]
+        },
+        {
+          "itemId": "bunsen-burner-1",
+          "label": "the burner",
+          "kind": "bunsen-burner",
+          "allowedKinds": [
+            "bunsen-burner"
+          ]
+        },
+        {
+          "itemId": "crucible-tongs-1",
+          "label": "the tongs for the hot crucible",
+          "kind": "crucible-tongs",
+          "allowedKinds": [
+            "crucible-tongs"
+          ]
+        },
+        {
+          "itemId": "unused-sample-recovery-1",
+          "label": "the labelled container for the unheated mixture left over",
+          "excludes": [
+            {
+              "kind": "waste-beaker",
+              "reason": "A waste beaker holds what is thrown away; this container keeps material for reuse."
+            }
+          ],
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        },
+        {
+          "itemId": "heated-product-recovery-1",
+          "label": "the labelled container for the heated product",
+          "excludes": [
+            {
+              "kind": "waste-beaker",
+              "reason": "A waste beaker holds what is thrown away; this container keeps material for reuse."
+            }
+          ],
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        }
+      ],
       "words": [],
       "materials": [],
-      "settings": [],
+      "settings": [
+        {
+          "slot": "crucibleMassG",
+          "label": "Empty crucible and lid's mass",
+          "unit": "g",
+          "help": "What the balance shows for the clean, dry, cool crucible with its lid.",
+          "valueType": "number",
+          "defaultValue": 25
+        },
+        {
+          "slot": "issuedMassG",
+          "label": "Mixture issued (the model's value)",
+          "unit": "g",
+          "help": "Only when the part is played alone: the mixture the container starts with. The planned sample must not be more.",
+          "valueType": "number",
+          "defaultValue": 2.5
+        },
+        {
+          "slot": "sampleMassG",
+          "label": "Planned sample mass",
+          "unit": "g",
+          "help": "About this much mixture is tapped into the crucible; the composition is worked out for it.",
+          "valueType": "number",
+          "defaultValue": 2
+        },
+        {
+          "slot": "residueMassG",
+          "label": "Residue after heating (the model's value)",
+          "unit": "g",
+          "help": "What the sample leaves once its sodium hydrogen carbonate has decomposed. 1.557 g from 2.000 g is a mixture of 60 % sodium hydrogen carbonate.",
+          "valueType": "number",
+          "defaultValue": 1.557
+        },
+        {
+          "slot": "warmMinutes",
+          "label": "Gentle warming",
+          "unit": "min",
+          "help": "How long the crucible is warmed gently, lid askew, before the heating.",
+          "valueType": "number",
+          "defaultValue": 2
+        },
+        {
+          "slot": "heatingMinutes",
+          "label": "Each heating",
+          "unit": "min",
+          "help": "The two heatings last the same time.",
+          "valueType": "number",
+          "defaultValue": 10
+        },
+        {
+          "slot": "heatingIntensity",
+          "label": "Heating strength",
+          "help": "Moderate or strong; only a strong heating makes the crucible glow.",
+          "valueType": "string",
+          "defaultValue": "strong"
+        }
+      ],
       "needs": [],
-      "results": [],
-      "handsOn": {},
+      "results": [
+        {
+          "name": "empty-crucible-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the empty crucible and lid's mass",
+          "actionId": "read-empty-crucible"
+        },
+        {
+          "name": "loaded-crucible-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the crucible, lid and mixture's mass",
+          "actionId": "read-loaded-crucible"
+        },
+        {
+          "name": "final-cooled-crucible-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the crucible, lid and residue's mass at constant mass",
+          "actionId": "read-final"
+        },
+        {
+          "name": "composition-analysis",
+          "kind": "calculation",
+          "unit": "g",
+          "label": "the mass lost on heating, with the mixture's composition",
+          "actionId": "calculate-composition"
+        }
+      ],
+      "handsOn": {
+        "receives": "working-sample-portion-1",
+        "passes": "heated-product-recovery-1"
+      },
       "capacity": [],
       "values": {},
-      "presets": [],
-      "templates": {}
+      "presets": [
+        {
+          "id": "thermal-decomposition-mass-loss-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "issuedMassG"
+            ]
+          },
+          "file": "thermal-decomposition-mass-loss-3d.json",
+          "settings": [
+            "crucibleMassG",
+            "sampleMassG",
+            "residueMassG",
+            "warmMinutes",
+            "heatingMinutes",
+            "heatingIntensity"
+          ],
+          "needs": [],
+          "results": [
+            "empty-crucible-mass",
+            "loaded-crucible-mass",
+            "final-cooled-crucible-mass",
+            "composition-analysis"
+          ]
+        }
+      ],
+      "templates": {
+        "actions/#return-unused-mixture/feedback/success": "The unheated mixture left over is in the Unused Sample {{noun.unused-sample-recovery-1}}.",
+        "actions/#recover-product/label": "Tip the product into its labelled {{noun.heated-product-recovery-1}}",
+        "actions/#recover-product/stateChanges/0": "Tip the product into its labelled {{noun.heated-product-recovery-1}}: changes the named equipment and contents only.",
+        "actions/#recover-product/feedback/success": "The product is in its labelled {{noun.heated-product-recovery-1}}.",
+        "actions/#recover-product/interaction/accessibleLabel": "Tip the product into its labelled {{noun.heated-product-recovery-1}}",
+        "process/nodes/#add-sample-node/description": "With the crucible on the pan, tap about {{config.sampleMassG}} g of the mixture from its {{noun.working-sample-portion-1}} into the crucible.",
+        "process/nodes/#return-unused-mixture-node/description": "Tip what is left in the {{noun.working-sample-portion-1}} into the {{noun.unused-sample-recovery-1}} labelled \"Unused Sample\". Unheated mixture and heated product go to separate labelled {{noun.unused-sample-recovery-1}}s.",
+        "process/nodes/#recover-product-node/description": "Tip the cool product into the {{noun.heated-product-recovery-1}} labelled \"Product Made from Heating Samples\"."
+      }
     },
     {
       "schemaVersion": 1,

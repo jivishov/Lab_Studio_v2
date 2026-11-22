@@ -323,13 +323,17 @@ describe("The parts library in experiment mode", () => {
       ["Measurement", ["transfer-3d", "measuring-volume-3d"]],
       ["Gravimetry", ["hard-water-precipitation-3d", "drying-3d", "hard-water-calculation-3d"]],
       ["Filtration", ["filtration-3d"]],
-      ["Thermal decomposition", ["thermal-decomposition-mass-loss-practice"]],
+      ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d"]],
       ["Chromatography", ["paper-chromatography-water-3d", "paper-chromatography-propanol-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
-    // Only the part that is not composable yet is unavailable, with the reason; every card has the catalogue's description.
-    expect([...cards.values()].filter((card) => card.unavailable).map((card) => card.id)).toEqual(["thermal-decomposition-mass-loss-practice"]);
-    expect(cards.get("thermal-decomposition-mass-loss-practice")!.unavailable).toMatch(/cannot go into an experiment yet/);
+    // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part
+    // without one, the heating part stripped of its preset here, is listed unavailable with the reason.
+    expect([...cards.values()].filter((card) => card.unavailable)).toEqual([]);
+    const alone = { ...catalogue, parts: catalogue.parts.map((part) => (part.id === "thermal-decomposition" ? { ...part, presets: [] } : part)) };
+    const lone = partFamilies(alone, made).flatMap((family) => family.cards).find((card) => card.id === "thermal-decomposition-mass-loss-practice");
+    expect(lone?.unavailable).toMatch(/cannot go into an experiment yet/);
+    // Every card has the catalogue's description.
     for (const card of cards.values()) expect(card.description).toBe(catalogue.parts.find((part) => part.techniqueId === card.id || part.presets.some((preset) => preset.id === card.id))!.description);
     // Once made, the two chromatography presets are told apart by their own titles, with their step counts and equipment.
     expect(cards.get("paper-chromatography-propanol-3d")!.title).toBe("Paper Chromatography (2-propanol)");
