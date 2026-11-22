@@ -1,0 +1,137 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "weigh-make-dilute-sodium-carbonate",
+  "title": "Make and Dilute a Sodium Carbonate Solution",
+  "description": "Weigh sodium carbonate onto a weighing boat, make it up to 100 mL in a volumetric flask, then dilute a 0.100 mol/L stock of the same solution tenfold and work out its concentration.",
+  "audience": "Chemistry students learning to prepare solutions of known concentration",
+  "learningGoals": [
+    "Weigh a solid by difference on an analytical balance, zeroed with the empty weighing boat on the pan.",
+    "Make up a solution in a volumetric flask: transfer the solid quantitatively, dissolve it, bring it to the mark and mix.",
+    "Dilute a stock solution with a graduated pipette and work out the dilution factor and the new concentration."
+  ],
+  "safetyNotes": [
+    "Wear eye protection: sodium carbonate is an eye irritant.",
+    "Never pipette by mouth; use the pipette pump.",
+    "Never put a pipette into the stock bottle; pour a working portion into a beaker first.",
+    "A stirring rod is never put into a volumetric flask; swirl it."
+  ],
+  "bench": [
+    { "id": "analytical-balance-1", "definitionId": "analytical-balance", "label": "Analytical balance", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "weigh-boat-1", "definitionId": "weigh-boat", "label": "Weighing boat", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "reagent-bottle-1", "definitionId": "reagent-bottle", "label": "Sodium carbonate", "location": "shelf",
+      "contents": { "kind": "solid", "label": "Sodium carbonate", "massG": 10,
+        "solutes": [{ "id": "sodium-carbonate", "label": "Sodium carbonate", "amount": 10, "unit": "g" }],
+        "contamination": [], "wetState": "dry", "visualState": "powder" } },
+    { "id": "spatula-1", "definitionId": "spatula", "label": "Spatula", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "solution-flask-1", "definitionId": "volumetric-flask", "label": "100 mL volumetric flask (solution)", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "funnel-1", "definitionId": "funnel", "label": "Filling funnel", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "wash-bottle-1", "definitionId": "wash-bottle", "label": "Wash bottle", "location": "shelf",
+      "contents": { "kind": "liquid", "label": "Deionized water", "volumeMl": 500, "solutes": [], "contamination": [], "wetState": "wet", "visualState": "clear-liquid" } },
+    { "id": "water-beaker-1", "definitionId": "beaker-150ml", "label": "Deionized water beaker", "location": "shelf",
+      "contents": { "kind": "liquid", "label": "Deionized water", "volumeMl": 50, "solutes": [], "contamination": [], "wetState": "wet", "visualState": "clear-liquid" } },
+    { "id": "water-pipette-1", "definitionId": "beral-pipette", "label": "Water pipette", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "solution-stopper-1", "definitionId": "rubber-stopper-set", "label": "Stopper (solution flask)", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "stock-bottle-1", "definitionId": "sample-bottle", "label": "Sodium carbonate solution (0.100 M)", "location": "shelf",
+      "contents": { "kind": "solution", "label": "Sodium carbonate solution", "volumeMl": 100,
+        "solutes": [{ "id": "sodium-carbonate", "label": "Sodium carbonate" }],
+        "contamination": [], "wetState": "wet", "visualState": "clear-solution" } },
+    { "id": "stock-beaker-1", "definitionId": "beaker-150ml", "label": "Stock beaker", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "graduated-pipette-1", "definitionId": "graduated-pipette-10ml", "label": "10 mL graduated pipette", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "pipette-pump-1", "definitionId": "pipette-pump", "label": "Pipette pump", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "dilution-flask-1", "definitionId": "volumetric-flask", "label": "100 mL volumetric flask (dilution)", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "dilution-stopper-1", "definitionId": "rubber-stopper-set", "label": "Stopper (dilution flask)", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } }
+  ],
+  "parts": [
+    {
+      "instanceId": "weigh",
+      "title": "Weigh the sodium carbonate",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "reagent-bottle-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": { "solidMassG": { "setup": "solidMassG" } }
+    },
+    {
+      "instanceId": "make",
+      "title": "Make up the solution",
+      "part": "making-solution-3d",
+      "items": {
+        "volumetric-flask-1": "solution-flask-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "water-beaker-1": "water-beaker-1",
+        "water-pipette-1": "water-pipette-1",
+        "flask-stopper-1": "solution-stopper-1"
+      },
+      "values": { "solutionObservation": "Clear and colourless" }
+    },
+    {
+      "instanceId": "dilute",
+      "title": "Dilute the stock",
+      "part": "dilution-3d",
+      "items": {
+        "volumetric-flask-1": "dilution-flask-1",
+        "stock-bottle-1": "stock-bottle-1",
+        "stock-beaker-1": "stock-beaker-1",
+        "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "water-beaker-1": "water-beaker-1",
+        "water-pipette-1": "water-pipette-1",
+        "flask-stopper-1": "dilution-stopper-1"
+      },
+      "values": {
+        "aliquotVolumeMl": { "setup": "aliquotVolumeMl" },
+        "stockConcentrationM": { "setup": "stockConcentrationM" }
+      }
+    }
+  ],
+  "steps": [],
+  "setup": [
+    {
+      "id": "solidMassG",
+      "label": "Sodium carbonate to weigh (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 1.06,
+      "help": "0.0100 mol of sodium carbonate (105.9884 g/mol) is 1.060 g: made up to 100 mL, a 0.100 mol/L solution."
+    },
+    {
+      "id": "aliquotVolumeMl",
+      "label": "Aliquot of stock delivered",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 10,
+      "help": "The line the 10 mL graduated pipette delivers to, from its zero mark: 10 mL in 100 mL is a tenfold dilution."
+    },
+    {
+      "id": "stockConcentrationM",
+      "label": "The stock's concentration",
+      "unit": "M",
+      "kind": "number",
+      "defaultValue": 0.1,
+      "help": "The concentration on the stock bottle: what 1.060 g in 100 mL makes."
+    }
+  ],
+  "rules": [
+    { "fields": ["solidMassG"], "plus": 0, "atMost": 10, "message": "At most 10 g, so it dissolves in the half-full flask." },
+    { "fields": ["aliquotVolumeMl"], "plus": 0, "atMost": 10, "message": "The 10 mL pipette delivers at most 10 mL." }
+  ]
+}
