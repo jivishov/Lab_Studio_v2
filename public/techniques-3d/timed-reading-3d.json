@@ -1,0 +1,451 @@
+{
+  "id": "timed-reading-3d",
+  "title": "Read Absorbance at a Set Time",
+  "learningGoal": "At a set time after the reaction started, note the time and read and record the absorbance of the mixture in the spectrophotometer.",
+  "requiredEquipment": [
+    "spectrophotometer",
+    "cuvette"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "spectrophotometer-1",
+        "definitionId": "spectrophotometer",
+        "label": "Spectrophotometer",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "blank-cuvette-1",
+        "definitionId": "cuvette",
+        "label": "Teacher-approved blank",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Teacher-approved blank",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 3
+        }
+      },
+      {
+        "id": "reaction-cuvette-1",
+        "definitionId": "cuvette",
+        "label": "Reaction cuvette",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Reacting crystal violet and sodium hydroxide",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "purple-solution",
+          "volumeMl": 3
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "note-time",
+      "verb": "record",
+      "label": "Note the time",
+      "parameters": {
+        "measurementId": "elapsed-time",
+        "label": "Elapsed time",
+        "value": "{{config.elapsedTimeS}}",
+        "unit": "s"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Note the time: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The time is noted.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "record"
+      ],
+      "interaction": {
+        "accessibleLabel": "Note the time",
+        "type": "recordNotebook",
+        "valueParameter": "measurementId"
+      }
+    },
+    {
+      "id": "read-absorbance",
+      "verb": "observe",
+      "label": "Read the absorbance",
+      "parameters": {
+        "photometerInstanceId": "spectrophotometer-1",
+        "cuvetteInstanceId": "reaction-cuvette-1",
+        "wavelengthMeasurementId": "{{config.wavelengthMeasurementId}}",
+        "requiresZeroNotebookTag": "{{config.zeroNotebookTag}}",
+        "photometerOperation": "read",
+        "measurementId": "absorbance",
+        "label": "Absorbance",
+        "photometricQuantity": "absorbance",
+        "instrumentReadingValue": "{{config.absorbanceReading}}",
+        "unit": "absorbance"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the absorbance: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The absorbance is read.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe"
+      ],
+      "interaction": {
+        "accessibleLabel": "Read the absorbance",
+        "type": "readInstrument",
+        "sourceDefinitionId": "spectrophotometer",
+        "stationId": "spectrophotometer"
+      },
+      "atomId": "atom.observe.read-photometer",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer",
+        "photometer-sample-holder": "cuvette"
+      }
+    },
+    {
+      "id": "record-absorbance",
+      "verb": "record",
+      "label": "Record the absorbance",
+      "parameters": {
+        "measurementId": "absorbance",
+        "unit": "absorbance",
+        "copyExistingMeasurementOnly": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the absorbance: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The absorbance is in the notebook.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "record"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record the absorbance",
+        "type": "recordNotebook",
+        "valueParameter": "measurementId"
+      },
+      "atomId": "atom.record.photometer-reading",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer",
+        "photometer-sample-holder": "cuvette"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "note-time-node",
+    "nodes": [
+      {
+        "id": "note-time-node",
+        "type": "observation",
+        "title": "Note the time",
+        "description": "When {{config.elapsedTimeS}} s have passed since time zero, note the time.",
+        "actionId": "note-time",
+        "config": {},
+        "validation": [
+          {
+            "id": "note-time-node-done",
+            "type": "measurementRecorded",
+            "label": "Note the time was recorded.",
+            "measurementId": "elapsed-time"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Note the time complete.",
+          "retry": "Review Note the time and try again."
+        }
+      },
+      {
+        "id": "read-absorbance-node",
+        "type": "observation",
+        "title": "Read the absorbance",
+        "description": "Read the absorbance of the mixture in the spectrophotometer now, at {{config.elapsedTimeS}} s.",
+        "actionId": "read-absorbance",
+        "config": {},
+        "validation": [
+          {
+            "id": "read-absorbance-node-done",
+            "type": "measurementRecorded",
+            "label": "Read the absorbance was recorded.",
+            "measurementId": "absorbance"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the absorbance complete.",
+          "retry": "Review Read the absorbance and try again."
+        }
+      },
+      {
+        "id": "record-absorbance-node",
+        "type": "observation",
+        "title": "Record the absorbance",
+        "description": "Record the absorbance next to its time in your notebook.",
+        "actionId": "record-absorbance",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-absorbance-node-done",
+            "type": "measurementRecorded",
+            "label": "Record the absorbance was recorded.",
+            "measurementId": "absorbance"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the absorbance complete.",
+          "retry": "Review Record the absorbance and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "note-time-node",
+        "to": "read-absorbance-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "read-absorbance-node",
+        "to": "record-absorbance-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "timed-reading-practice-success",
+      "type": "actionEvidence",
+      "label": "Action record-absorbance was completed.",
+      "actionId": "record-absorbance"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "technique",
+      "spectrophotometry",
+      "kinetics"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "note-time-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "record-absorbance-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "photometer-instrument",
+        "required": true,
+        "allowedDefinitionIds": [
+          "spectrophotometer"
+        ],
+        "sourceInstanceIds": [
+          "spectrophotometer-1"
+        ]
+      },
+      {
+        "roleId": "photometer-sample-holder",
+        "required": true,
+        "allowedDefinitionIds": [
+          "cuvette"
+        ],
+        "sourceInstanceIds": [
+          "blank-cuvette-1",
+          "reaction-cuvette-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "wavelengthMeasurementId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "wavelength"
+      },
+      {
+        "id": "zeroNotebookTag",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "id": "elapsedTimeS",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "absorbanceReading",
+        "valueType": "number",
+        "required": true
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "elapsed-time",
+        "kind": "measurement",
+        "actionId": "note-time",
+        "referenceId": "elapsed-time"
+      },
+      {
+        "id": "absorbance",
+        "kind": "measurement",
+        "actionId": "read-absorbance",
+        "referenceId": "absorbance"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "elapsed-time",
+        "absorbance"
+      ],
+      "requiredValidationRuleIds": [
+        "timed-reading-practice-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "note-time",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

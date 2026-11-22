@@ -1,0 +1,1268 @@
+{
+  "id": "timed-reaction-3d",
+  "title": "Start a Timed Reaction",
+  "learningGoal": "Start a reaction at a known time zero and put a portion of it in the spectrophotometer while the time keeps running.",
+  "requiredEquipment": [
+    "spectrophotometer",
+    "test-tube",
+    "sample-bottle",
+    "reagent-bottle",
+    "graduated-cylinder-10ml",
+    "beral-pipette",
+    "cuvette"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "spectrophotometer-1",
+        "definitionId": "spectrophotometer",
+        "label": "Spectrophotometer",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "reaction-tube-1",
+        "definitionId": "test-tube",
+        "label": "Reaction tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "first-solution-bottle-1",
+        "definitionId": "sample-bottle",
+        "label": "25.0 micromolar crystal violet",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "25.0 micromolar crystal violet",
+          "solutes": [
+            {
+              "id": "crystal-violet",
+              "label": "Crystal violet",
+              "amount": 0.000001,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "purple-solution",
+          "volumeMl": 40
+        }
+      },
+      {
+        "id": "second-solution-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "0.200 M sodium hydroxide",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.200 M sodium hydroxide",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 40
+        }
+      },
+      {
+        "id": "first-cylinder-1",
+        "definitionId": "graduated-cylinder-10ml",
+        "label": "First cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "second-cylinder-1",
+        "definitionId": "graduated-cylinder-10ml",
+        "label": "Second cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "transfer-pipette-1",
+        "definitionId": "beral-pipette",
+        "label": "Transfer pipette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "reaction-cuvette-1",
+        "definitionId": "cuvette",
+        "label": "Reaction cuvette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "place-tube",
+      "verb": "place",
+      "label": "Place the test tube",
+      "parameters": {
+        "equipmentDefinitionId": "test-tube",
+        "equipmentInstanceId": "reaction-tube-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Place the test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The test tube is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Place the test tube",
+        "type": "dragToZone",
+        "sourceDefinitionId": "test-tube",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.select-clean-dry-receiving-vessel",
+      "equipmentRoleBindings": {
+        "receiving-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "place-first-cylinder",
+      "verb": "place",
+      "label": "Place a graduated cylinder",
+      "parameters": {
+        "equipmentDefinitionId": "graduated-cylinder-10ml",
+        "equipmentInstanceId": "first-cylinder-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Place a graduated cylinder: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The first cylinder is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Place a graduated cylinder",
+        "type": "dragToZone",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.variable-volume-device",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-10ml"
+      }
+    },
+    {
+      "id": "measure-first",
+      "verb": "measureVolume",
+      "label": "Measure the first solution",
+      "parameters": {
+        "sourceInstanceId": "first-solution-bottle-1",
+        "targetInstanceId": "first-cylinder-1",
+        "measurementId": "first-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the first solution: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The first solution is measured.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the first solution",
+        "type": "pourInto",
+        "sourceDefinitionId": "sample-bottle",
+        "targetDefinitionId": "graduated-cylinder-10ml"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-10ml",
+        "liquid-source": "sample-bottle"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.firstVolumeMl}}"
+      }
+    },
+    {
+      "id": "pour-first",
+      "verb": "transfer",
+      "label": "Pour the first solution into the test tube",
+      "parameters": {
+        "sourceInstanceId": "first-cylinder-1",
+        "targetInstanceId": "reaction-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the first solution into the test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The first solution is in the test tube.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the first solution into the test tube",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder-10ml",
+        "receiving-vessel": "test-tube"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "first-volume"
+      }
+    },
+    {
+      "id": "place-second-cylinder",
+      "verb": "place",
+      "label": "Place a graduated cylinder",
+      "parameters": {
+        "equipmentDefinitionId": "graduated-cylinder-10ml",
+        "equipmentInstanceId": "second-cylinder-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Place a graduated cylinder: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The second cylinder is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Place a graduated cylinder",
+        "type": "dragToZone",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.variable-volume-device",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-10ml"
+      }
+    },
+    {
+      "id": "measure-second",
+      "verb": "measureVolume",
+      "label": "Measure the second solution",
+      "parameters": {
+        "sourceInstanceId": "second-solution-bottle-1",
+        "targetInstanceId": "second-cylinder-1",
+        "measurementId": "second-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the second solution: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The second solution is measured.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the second solution",
+        "type": "pourInto",
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "graduated-cylinder-10ml"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-10ml",
+        "liquid-source": "reagent-bottle"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.secondVolumeMl}}"
+      }
+    },
+    {
+      "id": "start-reaction",
+      "verb": "transfer",
+      "label": "Pour in the second solution: time zero",
+      "parameters": {
+        "sourceInstanceId": "second-cylinder-1",
+        "targetInstanceId": "reaction-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour in the second solution: time zero: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The two solutions have met; the time starts now.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour in the second solution: time zero",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.transfer.initiate-timed-reaction",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder-10ml",
+        "reaction-vessel": "test-tube"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "second-volume"
+      }
+    },
+    {
+      "id": "note-mixing",
+      "verb": "observe",
+      "label": "Note the mixing",
+      "parameters": {
+        "note": "Mixed at once when the second solution met the first; the time counts from that moment and keeps running.",
+        "tag": "timed-mixing"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Note the mixing: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The mixing is noted.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe"
+      ],
+      "interaction": {
+        "accessibleLabel": "Note the mixing",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      }
+    },
+    {
+      "id": "draw-portion",
+      "verb": "measureVolume",
+      "label": "Draw a portion into the pipette",
+      "parameters": {
+        "sourceInstanceId": "reaction-tube-1",
+        "targetInstanceId": "transfer-pipette-1",
+        "measurementId": "portion-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Draw a portion into the pipette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The pipette holds a portion of the reacting mixture.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Draw a portion into the pipette",
+        "type": "pourInto",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "beral-pipette"
+      },
+      "atomId": "atom.measure.photometric-aliquot",
+      "equipmentRoleBindings": {
+        "sample-source": "test-tube",
+        "photometric-aliquot-tool": "beral-pipette"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.portionVolumeMl}}"
+      }
+    },
+    {
+      "id": "fill-cuvette",
+      "verb": "transfer",
+      "label": "Fill the cuvette",
+      "parameters": {
+        "sourceInstanceId": "transfer-pipette-1",
+        "targetInstanceId": "reaction-cuvette-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Fill the cuvette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The cuvette holds the reacting mixture.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Fill the cuvette",
+        "type": "pourInto",
+        "sourceDefinitionId": "beral-pipette",
+        "targetDefinitionId": "cuvette"
+      },
+      "atomId": "atom.transfer.fill-cuvette",
+      "equipmentRoleBindings": {
+        "sample-source": "beral-pipette",
+        "photometer-sample-holder": "cuvette"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "portion-volume"
+      }
+    },
+    {
+      "id": "insert-cuvette",
+      "verb": "place",
+      "label": "Put the cuvette in",
+      "parameters": {
+        "equipmentInstanceId": "reaction-cuvette-1",
+        "targetInstanceId": "spectrophotometer-1",
+        "snapZoneId": "spectrophotometer-cuvette-slot"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the cuvette in: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The reacting mixture is in the cuvette slot.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Put the cuvette in",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "cuvette",
+        "targetDefinitionId": "spectrophotometer",
+        "snapZoneId": "spectrophotometer-cuvette-slot"
+      },
+      "atomId": "atom.place.insert-cuvette",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer",
+        "photometer-sample-holder": "cuvette"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "place-tube-node",
+    "nodes": [
+      {
+        "id": "place-tube-node",
+        "type": "action",
+        "title": "Place the test tube",
+        "description": "Place a clean, dry tube on the bench for the reaction.",
+        "actionId": "place-tube",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-tube-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-tube was completed.",
+            "actionId": "place-tube"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Place the test tube complete.",
+          "retry": "Review Place the test tube and try again."
+        }
+      },
+      {
+        "id": "place-first-cylinder-node",
+        "type": "action",
+        "title": "Place the first cylinder",
+        "description": "Place the first cylinder on the bench. It is for the crystal violet only.",
+        "actionId": "place-first-cylinder",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-first-cylinder-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-first-cylinder was completed.",
+            "actionId": "place-first-cylinder"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Place the first cylinder complete.",
+          "retry": "Review Place the first cylinder and try again."
+        }
+      },
+      {
+        "id": "measure-first-node",
+        "type": "action",
+        "title": "Measure the first solution",
+        "description": "Pour the crystal violet into the first cylinder up to the {{config.firstVolumeMl}} mL line.",
+        "actionId": "measure-first",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-first-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the first solution was recorded.",
+            "measurementId": "first-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the first solution complete.",
+          "retry": "Review Measure the first solution and try again."
+        }
+      },
+      {
+        "id": "pour-first-node",
+        "type": "action",
+        "title": "Pour in the first solution",
+        "description": "Pour all of the measured crystal violet into the tube.",
+        "actionId": "pour-first",
+        "config": {},
+        "validation": [
+          {
+            "id": "pour-first-node-done",
+            "type": "actionEvidence",
+            "label": "Action pour-first was completed.",
+            "actionId": "pour-first"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour in the first solution complete.",
+          "retry": "Review Pour in the first solution and try again."
+        }
+      },
+      {
+        "id": "place-second-cylinder-node",
+        "type": "action",
+        "title": "Place the second cylinder",
+        "description": "Place the second cylinder on the bench. It is for the sodium hydroxide only.",
+        "actionId": "place-second-cylinder",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-second-cylinder-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-second-cylinder was completed.",
+            "actionId": "place-second-cylinder"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Place the second cylinder complete.",
+          "retry": "Review Place the second cylinder and try again."
+        }
+      },
+      {
+        "id": "measure-second-node",
+        "type": "action",
+        "title": "Measure the second solution",
+        "description": "Pour the sodium hydroxide into the second cylinder up to the {{config.secondVolumeMl}} mL line.",
+        "actionId": "measure-second",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-second-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the second solution was recorded.",
+            "measurementId": "second-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the second solution complete.",
+          "retry": "Review Measure the second solution and try again."
+        }
+      },
+      {
+        "id": "start-reaction-node",
+        "type": "action",
+        "title": "Start the reaction",
+        "description": "Pour all of the measured sodium hydroxide into the tube. The moment it meets the crystal violet is time zero.",
+        "actionId": "start-reaction",
+        "config": {},
+        "validation": [
+          {
+            "id": "start-reaction-node-done",
+            "type": "actionEvidence",
+            "label": "Action start-reaction was completed.",
+            "actionId": "start-reaction"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Start the reaction complete.",
+          "retry": "Review Start the reaction and try again."
+        }
+      },
+      {
+        "id": "note-mixing-node",
+        "type": "observation",
+        "title": "Note the mixing",
+        "description": "Mix at once, and note that the time counts from the moment the two solutions met. It keeps running while you fill the cuvette.",
+        "actionId": "note-mixing",
+        "config": {},
+        "validation": [
+          {
+            "id": "note-mixing-node-done",
+            "type": "notebookEntry",
+            "label": "Note the mixing was completed.",
+            "notebookTag": "timed-mixing"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Note the mixing complete.",
+          "retry": "Review Note the mixing and try again."
+        }
+      },
+      {
+        "id": "draw-portion-node",
+        "type": "action",
+        "title": "Draw a portion",
+        "description": "Draw {{config.portionVolumeMl}} mL of the reacting mixture from the tube into the pipette.",
+        "actionId": "draw-portion",
+        "config": {},
+        "validation": [
+          {
+            "id": "draw-portion-node-done",
+            "type": "measurementRecorded",
+            "label": "Draw a portion was recorded.",
+            "measurementId": "portion-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Draw a portion complete.",
+          "retry": "Review Draw a portion and try again."
+        }
+      },
+      {
+        "id": "fill-cuvette-node",
+        "type": "action",
+        "title": "Fill the cuvette",
+        "description": "Run the mixture from the pipette into the cuvette.",
+        "actionId": "fill-cuvette",
+        "config": {},
+        "validation": [
+          {
+            "id": "fill-cuvette-node-done",
+            "type": "actionEvidence",
+            "label": "Action fill-cuvette was completed.",
+            "actionId": "fill-cuvette"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Fill the cuvette complete.",
+          "retry": "Review Fill the cuvette and try again."
+        }
+      },
+      {
+        "id": "insert-cuvette-node",
+        "type": "action",
+        "title": "Put the cuvette in",
+        "description": "Put the cuvette into the spectrophotometer's cuvette slot.",
+        "actionId": "insert-cuvette",
+        "config": {},
+        "validation": [
+          {
+            "id": "insert-cuvette-node-done",
+            "type": "actionEvidence",
+            "label": "Action insert-cuvette was completed.",
+            "actionId": "insert-cuvette"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put the cuvette in complete.",
+          "retry": "Review Put the cuvette in and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "place-tube-node",
+        "to": "place-first-cylinder-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "place-first-cylinder-node",
+        "to": "measure-first-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "measure-first-node",
+        "to": "pour-first-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "pour-first-node",
+        "to": "place-second-cylinder-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "place-second-cylinder-node",
+        "to": "measure-second-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "measure-second-node",
+        "to": "start-reaction-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "start-reaction-node",
+        "to": "note-mixing-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "note-mixing-node",
+        "to": "draw-portion-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "draw-portion-node",
+        "to": "fill-cuvette-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "fill-cuvette-node",
+        "to": "insert-cuvette-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "timed-reaction-practice-success",
+      "type": "actionEvidence",
+      "label": "Action insert-cuvette was completed.",
+      "actionId": "insert-cuvette"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "technique",
+      "spectrophotometry",
+      "kinetics"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "place-tube-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "insert-cuvette-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "photometer-instrument",
+        "required": true,
+        "allowedDefinitionIds": [
+          "spectrophotometer"
+        ],
+        "sourceInstanceIds": [
+          "spectrophotometer-1"
+        ]
+      },
+      {
+        "roleId": "receiving-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "reaction-tube-1"
+        ]
+      },
+      {
+        "roleId": "variable-volume-measuring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-10ml"
+        ],
+        "sourceInstanceIds": [
+          "first-cylinder-1",
+          "second-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "liquid-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "sample-bottle",
+          "reagent-bottle"
+        ],
+        "sourceInstanceIds": [
+          "first-solution-bottle-1",
+          "second-solution-bottle-1"
+        ]
+      },
+      {
+        "roleId": "measured-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-10ml"
+        ],
+        "sourceInstanceIds": [
+          "first-cylinder-1",
+          "second-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "reaction-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "reaction-tube-1"
+        ]
+      },
+      {
+        "roleId": "sample-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube",
+          "beral-pipette"
+        ],
+        "sourceInstanceIds": [
+          "reaction-tube-1",
+          "transfer-pipette-1"
+        ]
+      },
+      {
+        "roleId": "photometric-aliquot-tool",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beral-pipette"
+        ],
+        "sourceInstanceIds": [
+          "transfer-pipette-1"
+        ]
+      },
+      {
+        "roleId": "photometer-sample-holder",
+        "required": true,
+        "allowedDefinitionIds": [
+          "cuvette"
+        ],
+        "sourceInstanceIds": [
+          "reaction-cuvette-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "firstVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "secondVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "portionVolumeMl",
+        "valueType": "number",
+        "required": true
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "first-volume",
+        "kind": "measurement",
+        "actionId": "measure-first",
+        "referenceId": "first-volume"
+      },
+      {
+        "id": "second-volume",
+        "kind": "measurement",
+        "actionId": "measure-second",
+        "referenceId": "second-volume"
+      },
+      {
+        "id": "portion-volume",
+        "kind": "measurement",
+        "actionId": "draw-portion",
+        "referenceId": "portion-volume"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "first-volume",
+        "second-volume",
+        "portion-volume"
+      ],
+      "requiredValidationRuleIds": [
+        "timed-reaction-practice-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "note-mixing",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

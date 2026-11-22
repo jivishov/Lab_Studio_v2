@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-3da7fcf3",
+  "version": "catalogue-fnv1a-ca2432ad",
   "parts": [
     {
       "schemaVersion": 1,
@@ -3180,6 +3180,488 @@
         "process/nodes/#insert-cuvette-node/description": "Put the {{item.sample-cuvette-1}} into the {{noun.spectrophotometer-1}}'s cuvette slot.",
         "process/nodes/#read-absorbance-node/description": "Read the absorbance the {{noun.spectrophotometer-1}} shows for the {{word.sample}}, and enter it.",
         "process/nodes/#remove-cuvette-node/description": "Take the {{item.sample-cuvette-1}} out of the {{noun.spectrophotometer-1}} and set it on the bench."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "timed-reaction",
+      "generic": true,
+      "title": "Start a Timed Reaction",
+      "description": "Measure two solutions in their own cylinders, pour them together to start the reaction, and put a portion in the spectrophotometer.",
+      "family": "spectrophotometry",
+      "basedOn": "crystal-violet-kinetics",
+      "techniqueId": "timed-reaction-practice",
+      "file": "timed-reaction-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "spectrophotometer-1",
+          "label": "the spectrophotometer, zeroed before",
+          "kind": "spectrophotometer",
+          "allowedKinds": [
+            "spectrophotometer"
+          ]
+        },
+        {
+          "itemId": "reaction-tube-1",
+          "label": "the test tube the reaction runs in",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "first-solution-bottle-1",
+          "label": "the bottle of the first solution",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            }
+          ],
+          "kind": "sample-bottle",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "second-solution-bottle-1",
+          "label": "the bottle of the second solution",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            }
+          ],
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "first-cylinder-1",
+          "label": "the cylinder the first solution is measured in",
+          "kind": "graduated-cylinder-10ml",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-10ml",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "second-cylinder-1",
+          "label": "the cylinder the second solution is measured in",
+          "kind": "graduated-cylinder-10ml",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-10ml",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "transfer-pipette-1",
+          "label": "the pipette the portion is drawn with",
+          "kind": "beral-pipette",
+          "allowedKinds": [
+            "beral-pipette"
+          ]
+        },
+        {
+          "itemId": "reaction-cuvette-1",
+          "label": "the cuvette the reacting mixture is read in",
+          "kind": "cuvette",
+          "allowedKinds": [
+            "cuvette"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "first",
+          "label": "the first solution, as the steps name it",
+          "defaultValue": "crystal violet"
+        },
+        {
+          "id": "second",
+          "label": "the second solution, as the steps name it",
+          "defaultValue": "sodium hydroxide"
+        }
+      ],
+      "materials": [
+        {
+          "id": "first",
+          "label": "the first solution",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "25.0 micromolar crystal violet",
+            "kind": "solution",
+            "visualState": "purple-solution",
+            "solutes": [
+              {
+                "id": "crystal-violet",
+                "label": "Crystal violet",
+                "amount": 0.000001,
+                "unit": "mol"
+              }
+            ]
+          },
+          "items": [
+            "first-solution-bottle-1"
+          ]
+        },
+        {
+          "id": "second",
+          "label": "the second solution",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "0.200 M sodium hydroxide",
+            "kind": "solution",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "second-solution-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "firstVolumeMl",
+          "label": "First solution measured",
+          "unit": "mL",
+          "min": 0,
+          "help": "The line the first solution is poured to in its cylinder; it must fit in the cylinder. The crystal violet fading uses 5 mL of crystal violet.",
+          "valueType": "number",
+          "defaultValue": 5
+        },
+        {
+          "slot": "secondVolumeMl",
+          "label": "Second solution measured",
+          "unit": "mL",
+          "min": 0,
+          "help": "The line the second solution is poured to in its own cylinder; the two together must fit in the tube. The crystal violet fading uses 5 mL of 0.200 M sodium hydroxide.",
+          "valueType": "number",
+          "defaultValue": 5
+        },
+        {
+          "slot": "portionVolumeMl",
+          "label": "Portion read",
+          "unit": "mL",
+          "min": 0,
+          "help": "How much of the reacting mixture goes into the cuvette; it must fit in the cuvette. The crystal violet fading uses 3 mL.",
+          "valueType": "number",
+          "defaultValue": 3
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "first-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the first solution's volume",
+          "actionId": "measure-first"
+        },
+        {
+          "name": "second-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the second solution's volume",
+          "actionId": "measure-second"
+        },
+        {
+          "name": "portion-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the portion's volume",
+          "actionId": "draw-portion"
+        }
+      ],
+      "handsOn": {
+        "receives": "spectrophotometer-1",
+        "passes": "reaction-cuvette-1"
+      },
+      "capacity": [
+        {
+          "itemId": "first-cylinder-1",
+          "slots": [
+            "firstVolumeMl"
+          ]
+        },
+        {
+          "itemId": "second-cylinder-1",
+          "slots": [
+            "secondVolumeMl"
+          ]
+        },
+        {
+          "itemId": "reaction-tube-1",
+          "slots": [
+            "firstVolumeMl",
+            "secondVolumeMl"
+          ]
+        },
+        {
+          "itemId": "reaction-cuvette-1",
+          "slots": [
+            "portionVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "firstVolumeMl": 5,
+        "secondVolumeMl": 5,
+        "portionVolumeMl": 3
+      },
+      "presets": [
+        {
+          "id": "timed-reaction-3d",
+          "composable": true,
+          "choices": {
+            "dropSteps": [
+              "place-spectrophotometer"
+            ]
+          },
+          "file": "timed-reaction-3d.json",
+          "settings": [
+            "firstVolumeMl",
+            "secondVolumeMl",
+            "portionVolumeMl"
+          ],
+          "needs": [],
+          "results": [
+            "first-volume",
+            "second-volume",
+            "portion-volume"
+          ]
+        }
+      ],
+      "templates": {
+        "initialState/equipment/#first-solution-bottle-1/label": "{{material.first}}",
+        "initialState/equipment/#second-solution-bottle-1/label": "{{material.second}}",
+        "process/nodes/#place-spectrophotometer-node/description": "Place the {{noun.spectrophotometer-1}} on the bench.",
+        "process/nodes/#place-tube-node/description": "Place a clean, dry {{noun.reaction-tube-1}} on the bench for the reaction.",
+        "process/nodes/#place-first-cylinder-node/description": "Place the {{item.first-cylinder-1}} on the bench. It is for the {{word.first}} only.",
+        "process/nodes/#measure-first-node/description": "Pour the {{word.first}} into the {{item.first-cylinder-1}} up to the {{config.firstVolumeMl}} mL line.",
+        "process/nodes/#pour-first-node/description": "Pour all of the measured {{word.first}} into the {{noun.reaction-tube-1}}.",
+        "process/nodes/#place-second-cylinder-node/description": "Place the {{item.second-cylinder-1}} on the bench. It is for the {{word.second}} only.",
+        "process/nodes/#measure-second-node/description": "Pour the {{word.second}} into the {{item.second-cylinder-1}} up to the {{config.secondVolumeMl}} mL line.",
+        "process/nodes/#start-reaction-node/description": "Pour all of the measured {{word.second}} into the {{noun.reaction-tube-1}}. The moment it meets the {{word.first}} is time zero.",
+        "process/nodes/#draw-portion-node/description": "Draw {{config.portionVolumeMl}} mL of the reacting mixture from the {{noun.reaction-tube-1}} into the {{noun.transfer-pipette-1}}.",
+        "process/nodes/#fill-cuvette-node/description": "Run the mixture from the {{noun.transfer-pipette-1}} into the {{noun.reaction-cuvette-1}}.",
+        "process/nodes/#insert-cuvette-node/description": "Put the {{noun.reaction-cuvette-1}} into the {{noun.spectrophotometer-1}}'s cuvette slot."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "timed-reading",
+      "generic": true,
+      "title": "Read Absorbance at a Set Time",
+      "description": "At a set time after the reaction started, note the time and read and record the absorbance of the mixture in the spectrophotometer.",
+      "family": "spectrophotometry",
+      "basedOn": "crystal-violet-kinetics",
+      "techniqueId": "timed-reading-practice",
+      "file": "timed-reading-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "spectrophotometer-1",
+          "label": "the spectrophotometer, zeroed before",
+          "kind": "spectrophotometer",
+          "allowedKinds": [
+            "spectrophotometer"
+          ]
+        },
+        {
+          "itemId": "blank-cuvette-1",
+          "label": "the blank cuvette, which only the part played alone uses",
+          "kind": "cuvette",
+          "allowedKinds": [
+            "cuvette"
+          ]
+        },
+        {
+          "itemId": "reaction-cuvette-1",
+          "label": "the cuvette of reacting mixture in the spectrophotometer",
+          "kind": "cuvette",
+          "allowedKinds": [
+            "cuvette"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "blank",
+          "label": "the blank",
+          "type": "contents",
+          "accepts": [
+            "solution",
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Teacher-approved blank",
+            "kind": "solution",
+            "visualState": "clear-liquid"
+          },
+          "items": [
+            "blank-cuvette-1"
+          ]
+        },
+        {
+          "id": "mixture",
+          "label": "the reacting mixture, played alone",
+          "type": "contents",
+          "accepts": [
+            "solution",
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Reacting crystal violet and sodium hydroxide",
+            "kind": "solution",
+            "visualState": "purple-solution"
+          },
+          "items": [
+            "reaction-cuvette-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "wavelengthNm",
+          "label": "Wavelength",
+          "unit": "nm",
+          "min": 0,
+          "help": "Only when the part is played alone; in an experiment Blank the Spectrophotometer sets it. The wavelength the spectrophotometer is set to and shows. 590 nm is the value usually quoted for crystal violet, and 630 nm for Blue #1. More than 0.",
+          "valueType": "number",
+          "defaultValue": 590
+        },
+        {
+          "slot": "zeroNotebookTag",
+          "label": "The blank's name in the notebook",
+          "help": "The zeroing writes it and each reading looks for it. Leave it as it is, unless two spectrophotometers are on the bench.",
+          "valueType": "string",
+          "defaultValue": "photometer-blanked"
+        },
+        {
+          "slot": "elapsedTimeS",
+          "label": "Time of the reading",
+          "unit": "s",
+          "min": 0,
+          "help": "Seconds after time zero when this reading is taken; the student notes it. The crystal violet fading reads every 30 s from 15 s to 225 s.",
+          "valueType": "number",
+          "defaultValue": 15
+        },
+        {
+          "slot": "absorbanceReading",
+          "label": "The absorbance at that time",
+          "unit": "absorbance",
+          "min": 0,
+          "help": "The reading recorded at that time; it is written in the notebook, not shown on the display. The crystal violet fading's profile gives 0.397 at 15 s.",
+          "valueType": "number",
+          "defaultValue": 0.397
+        }
+      ],
+      "needs": [
+        {
+          "slot": "wavelengthMeasurementId",
+          "kind": "measurement",
+          "unit": "nm",
+          "label": "the wavelength the spectrophotometer was zeroed at",
+          "standIn": "set-wavelength",
+          "defaultValue": "wavelength"
+        }
+      ],
+      "results": [
+        {
+          "name": "elapsed-time",
+          "kind": "measurement",
+          "unit": "s",
+          "label": "the time of the reading",
+          "actionId": "note-time"
+        },
+        {
+          "name": "absorbance",
+          "kind": "measurement",
+          "unit": "absorbance",
+          "label": "the absorbance at that time",
+          "actionId": "read-absorbance"
+        }
+      ],
+      "handsOn": {
+        "receives": "reaction-cuvette-1",
+        "passes": "reaction-cuvette-1"
+      },
+      "capacity": [],
+      "values": {
+        "wavelengthNm": 590,
+        "zeroNotebookTag": "photometer-blanked",
+        "elapsedTimeS": 15,
+        "absorbanceReading": 0.397
+      },
+      "presets": [
+        {
+          "id": "timed-reading-3d",
+          "composable": true,
+          "choices": {
+            "dropSteps": [
+              "place-spectrophotometer",
+              "set-wavelength",
+              "insert-blank",
+              "zero-on-blank",
+              "remove-blank",
+              "insert-cuvette"
+            ],
+            "dropSlots": [
+              "wavelengthNm"
+            ]
+          },
+          "file": "timed-reading-3d.json",
+          "settings": [
+            "zeroNotebookTag",
+            "elapsedTimeS",
+            "absorbanceReading"
+          ],
+          "needs": [
+            "wavelengthMeasurementId"
+          ],
+          "results": [
+            "elapsed-time",
+            "absorbance"
+          ]
+        }
+      ],
+      "templates": {
+        "initialState/equipment/#blank-cuvette-1/label": "{{material.blank}}",
+        "process/nodes/#place-spectrophotometer-node/description": "Place the {{noun.spectrophotometer-1}} on the bench.",
+        "process/nodes/#set-wavelength-node/description": "Set the {{noun.spectrophotometer-1}} to {{config.wavelengthNm}} nm, the wavelength your teacher chose, to read absorbance.",
+        "process/nodes/#insert-blank-node/description": "Put the {{item.blank-cuvette-1}} into the {{noun.spectrophotometer-1}}'s cuvette slot.",
+        "process/nodes/#zero-on-blank-node/description": "With the blank in the slot, zero the {{noun.spectrophotometer-1}}.",
+        "process/nodes/#remove-blank-node/description": "Take the {{item.blank-cuvette-1}} out of the {{noun.spectrophotometer-1}} and set it on the bench.",
+        "process/nodes/#insert-cuvette-node/description": "Put the {{item.reaction-cuvette-1}} into the {{noun.spectrophotometer-1}}'s cuvette slot.",
+        "process/nodes/#read-absorbance-node/description": "Read the absorbance of the mixture in the {{noun.spectrophotometer-1}} now, at {{config.elapsedTimeS}} s."
       }
     }
   ]

@@ -226,6 +226,23 @@ const PARTS: Record<string, ExpectedPart> = {
   // job has one kind: the reading pours from a test tube, which a bottle, standing on the bench, cannot stand in for.
   ...eachKind("ok", "Blank the Spectrophotometer", "photometer-blank-practice", [], "completes in 5 steps", []),
   ...eachKind("ok", "Read a Sample's Absorbance", "photometer-reading-practice", [], "completes in 10 steps", []),
+  // The crystal violet fading started, and one reading at a set time (the absorbance pack, 2026-11-22). The two
+  // solutions may come in any liquid source but the two labelled bottles, and each cylinder may be any of the three.
+  ...eachKind("ok", "Start a Timed Reaction", "timed-reaction-practice", [
+    "first-solution-bottle-1 as reagent-bottle",
+    "first-solution-bottle-1 as sample-bottle-1l",
+    "first-solution-bottle-1 as volumetric-flask",
+    "first-solution-bottle-1 as wash-bottle",
+    "second-solution-bottle-1 as sample-bottle",
+    "second-solution-bottle-1 as sample-bottle-1l",
+    "second-solution-bottle-1 as volumetric-flask",
+    "second-solution-bottle-1 as wash-bottle",
+    "first-cylinder-1 as graduated-cylinder",
+    "first-cylinder-1 as graduated-cylinder-25ml",
+    "second-cylinder-1 as graduated-cylinder",
+    "second-cylinder-1 as graduated-cylinder-25ml",
+  ], "completes in 12 steps", []),
+  ...eachKind("ok", "Read Absorbance at a Set Time", "timed-reading-practice", [], "completes in 9 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
