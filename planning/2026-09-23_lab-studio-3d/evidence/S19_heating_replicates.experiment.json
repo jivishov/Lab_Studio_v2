@@ -1,0 +1,153 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "heat-carbonate-replicates",
+  "title": "Heat a Carbonate Mixture in Replicate",
+  "description": "After the teacher approves the plan, heat two portions of a carbonate mixture to constant mass, one after the other on the same stand and burner, each on its own balance, and compare the two mass losses.",
+  "audience": "Chemistry students preparing for or reflecting on Mixture Purification",
+  "learningGoals": [
+    "Use lid-askew heating, tongs, cooling, and one balance to establish constant mass safely.",
+    "Determine mixture composition from the balanced decomposition stoichiometry and recorded mass loss.",
+    "Compare the mass losses of two replicates."
+  ],
+  "safetyNotes": [
+    "Never ignite a burner under a fully covered crucible; keep the lid askew with a visible vent gap.",
+    "Move a hot or warm crucible with crucible tongs and cool it on the heat-safe pad.",
+    "Never place a hot crucible on a balance; heat can damage the instrument and convection can bias the reading.",
+    "Use the same balance for the empty, loaded, and every cooled-cycle mass.",
+    "Keep unheated mixture and heated product in separately labeled recovery containers."
+  ],
+  "bench": [
+    { "id": "heat-safe-pad-1", "definitionId": "heat-safe-pad", "label": "Heat-safe pad", "location": "workbench", "x": 212, "y": 300,
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "analytical-balance-a", "definitionId": "analytical-balance", "label": "Analytical balance A", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "analytical-balance-b", "definitionId": "analytical-balance", "label": "Analytical balance B", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "crucible-1", "definitionId": "crucible-with-lid", "label": "Crucible with lid, replicate 1", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "crucible-2", "definitionId": "crucible-with-lid", "label": "Crucible with lid, replicate 2", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "mixture-1", "definitionId": "small-vial", "label": "Mixture issued to you, replicate 1", "location": "shelf",
+      "contents": { "kind": "solid", "label": "NaHCO3 / Na2CO3 mixture", "massG": 2.5, "solutes": [], "contamination": [], "wetState": "dry", "visualState": "powder" } },
+    { "id": "mixture-2", "definitionId": "small-vial", "label": "Mixture issued to you, replicate 2", "location": "shelf",
+      "contents": { "kind": "solid", "label": "NaHCO3 / Na2CO3 mixture", "massG": 2.5, "solutes": [], "contamination": [], "wetState": "dry", "visualState": "powder" } },
+    { "id": "ring-stand-1", "definitionId": "ring-stand", "label": "Ring stand", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "clay-triangle-1", "definitionId": "clay-triangle", "label": "Clay triangle", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "bunsen-burner-1", "definitionId": "bunsen-burner", "label": "Bunsen burner", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "crucible-tongs-1", "definitionId": "crucible-tongs", "label": "Crucible tongs", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "unused-sample-recovery-1", "definitionId": "beaker-250ml", "label": "Unused Sample — unheated", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "heated-product-recovery-1", "definitionId": "beaker-250ml", "label": "Product Made from Heating Samples", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } }
+  ],
+  "parts": [
+    {
+      "instanceId": "replicate-1",
+      "title": "Replicate 1",
+      "part": "thermal-decomposition-mass-loss-3d",
+      "items": {
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "analytical-balance-a": "analytical-balance-a",
+        "analytical-balance-b": "analytical-balance-b",
+        "crucible-with-lid-1": "crucible-1",
+        "working-sample-portion-1": "mixture-1",
+        "ring-stand-1": "ring-stand-1",
+        "clay-triangle-1": "clay-triangle-1",
+        "bunsen-burner-1": "bunsen-burner-1",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "unused-sample-recovery-1": "unused-sample-recovery-1",
+        "heated-product-recovery-1": "heated-product-recovery-1"
+      },
+      "values": {
+        "crucibleMassG": { "setup": "crucibleMassG" },
+        "sampleMassG": { "setup": "sampleMassG" },
+        "residueMassG": { "setup": "residueMassG" },
+        "warmMinutes": { "setup": "warmMinutes" },
+        "heatingMinutes": { "setup": "heatingMinutes" },
+        "heatingIntensity": "strong"
+      }
+    },
+    {
+      "instanceId": "replicate-2",
+      "title": "Replicate 2",
+      "part": "thermal-decomposition-mass-loss-3d",
+      "items": {
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "analytical-balance-a": "analytical-balance-b",
+        "analytical-balance-b": "analytical-balance-a",
+        "crucible-with-lid-1": "crucible-2",
+        "working-sample-portion-1": "mixture-2",
+        "ring-stand-1": "ring-stand-1",
+        "clay-triangle-1": "clay-triangle-1",
+        "bunsen-burner-1": "bunsen-burner-1",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "unused-sample-recovery-1": "unused-sample-recovery-1",
+        "heated-product-recovery-1": "heated-product-recovery-1"
+      },
+      "values": {
+        "crucibleMassG": { "setup": "crucibleMassG" },
+        "sampleMassG": { "setup": "sampleMassG" },
+        "residueMassG": { "setup": "residueMassG" },
+        "warmMinutes": { "setup": "warmMinutes" },
+        "heatingMinutes": { "setup": "heatingMinutes" },
+        "heatingIntensity": "strong"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "plan",
+      "title": "The plan",
+      "steps": [
+        {
+          "kind": "approval",
+          "id": "approve-heating-plan",
+          "title": "Teacher's approval",
+          "description": "Your teacher checks your plan before you light a burner: the sample mass, the lid askew, the burner off before the crucible moves, and one balance for every weighing of a portion.",
+          "tag": "heating-plan-approved"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare the replicates",
+      "after": "replicate-2",
+      "steps": [
+        {
+          "kind": "calculation",
+          "id": "compare-replicates",
+          "title": "Compare the two replicates",
+          "description": "Work out the percent difference between the two replicates' mass losses: their difference over their mean, times 100.",
+          "parameters": {
+            "calculationId": "replicate-mass-loss-difference",
+            "template": "percentDifferenceCalculations",
+            "firstCalculationId": { "from": { "part": "replicate-1", "output": "composition-analysis" } },
+            "secondCalculationId": { "from": { "part": "replicate-2", "output": "composition-analysis" } },
+            "unit": "%"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [
+    { "id": "crucibleMassG", "label": "Each empty crucible and lid's mass", "unit": "g", "kind": "number", "defaultValue": 25,
+      "help": "What the balance shows for a clean, dry, cool crucible with its lid." },
+    { "id": "sampleMassG", "label": "Planned sample mass", "unit": "g", "kind": "number", "defaultValue": 2,
+      "help": "About this much mixture is tapped into each crucible; each vial holds 2.5 g." },
+    { "id": "residueMassG", "label": "Residue after heating (the model's value)", "unit": "g", "kind": "number", "defaultValue": 1.557,
+      "help": "What each sample leaves once its sodium hydrogen carbonate has decomposed. 1.557 g from 2.000 g is a mixture of 60 % sodium hydrogen carbonate." },
+    { "id": "warmMinutes", "label": "Gentle warming", "unit": "min", "kind": "number", "defaultValue": 2,
+      "help": "How long each crucible is warmed gently, lid askew, before the heating." },
+    { "id": "heatingMinutes", "label": "Each heating", "unit": "min", "kind": "number", "defaultValue": 10,
+      "help": "Every heating lasts the same time." }
+  ],
+  "rules": [
+    { "fields": ["sampleMassG"], "plus": 0, "atMost": 2.5, "message": "Each vial holds 2.5 g of mixture: plan a smaller sample." },
+    { "fields": ["residueMassG"], "plus": 0, "atMost": "sampleMassG", "message": "The residue cannot weigh more than the sample it came from." }
+  ]
+}
