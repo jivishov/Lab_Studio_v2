@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-852d3ddb",
+  "version": "catalogue-fnv1a-333243e1",
   "parts": [
     {
       "schemaVersion": 1,
@@ -1567,6 +1567,505 @@
         "process/nodes/#pour-below-line-node/description": "Pour the {{word.sampleName}} from its bottle into the cylinder until the level is just below the {{config.targetVolumeMl}} mL line.",
         "process/nodes/#fill-pipette-node/description": "Draw {{word.sample}} from the small {{noun.sample-portion-1}} into the dropping pipette.",
         "process/nodes/#drops-to-line-node/description": "Hold the pipette over the cylinder and add {{word.sample}} a drop at a time until, at eye level, the bottom of the meniscus sits on the line. If it goes past, draw the excess back up with the pipette."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "weighing",
+      "generic": true,
+      "title": "Weigh a Solid",
+      "description": "Zero a balance with an empty weighing boat on the pan, tap a solid onto it, and read its mass.",
+      "family": "weighing",
+      "basedOn": "weighing",
+      "techniqueId": "weighing-practice",
+      "file": "weighing-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "analytical-balance-1",
+          "label": "the balance the solid is weighed on",
+          "kind": "analytical-balance",
+          "allowedKinds": [
+            "analytical-balance"
+          ]
+        },
+        {
+          "itemId": "weigh-boat-1",
+          "label": "the weighing boat the solid is weighed onto",
+          "kind": "weigh-boat",
+          "allowedKinds": [
+            "weigh-boat"
+          ]
+        },
+        {
+          "itemId": "reagent-bottle-1",
+          "label": "the container the solid is taken from",
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "small-vial"
+          ]
+        },
+        {
+          "itemId": "spatula-1",
+          "label": "the tool that moves the solid",
+          "kind": "spatula",
+          "allowedKinds": [
+            "scoopula",
+            "spatula"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "solid",
+          "label": "the solid, as the steps name it",
+          "defaultValue": "sodium carbonate"
+        }
+      ],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "solidMassG",
+          "label": "Solid to weigh (planned)",
+          "unit": "g",
+          "help": "About this much is tapped onto the boat; the student records what the balance shows.",
+          "valueType": "number",
+          "defaultValue": 1.06
+        },
+        {
+          "slot": "reagentStockMassG",
+          "label": "Solid in the stock container",
+          "unit": "g",
+          "help": "Only when the part is played alone; in an experiment the experiment's bench fills the container.",
+          "valueType": "number",
+          "defaultValue": 10
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "solid-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the solid's mass, as the student reads it",
+          "actionId": "read-mass"
+        }
+      ],
+      "handsOn": {
+        "passes": "weigh-boat-1"
+      },
+      "capacity": [],
+      "values": {
+        "solidMassG": 1.06
+      },
+      "presets": [
+        {
+          "id": "weighing-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "reagentStockMassG"
+            ]
+          },
+          "file": "weighing-3d.json",
+          "settings": [
+            "solidMassG"
+          ],
+          "needs": [],
+          "results": [
+            "solid-mass"
+          ]
+        }
+      ],
+      "templates": {
+        "actions/#add-solid/label": "Tap the {{word.solid}} onto the boat",
+        "actions/#add-solid/stateChanges/0": "Tap the {{word.solid}} onto the boat: changes the named equipment and contents only.",
+        "actions/#add-solid/feedback/success": "The {{word.solid}} is on the boat, ready to weigh.",
+        "actions/#add-solid/interaction/accessibleLabel": "Tap the {{word.solid}} onto the boat",
+        "actions/#read-mass/label": "Read the mass of the {{word.solid}}",
+        "actions/#read-mass/parameters/inputLabel": "Balance display for the {{word.solid}} on the boat (g)",
+        "actions/#read-mass/stateChanges/0": "Read the mass of the {{word.solid}}: changes the named equipment and contents only.",
+        "actions/#read-mass/interaction/accessibleLabel": "Read the mass of the {{word.solid}}",
+        "process/nodes/#add-solid-node/description": "Use the {{noun.spatula-1}} to tap about {{config.solidMassG}} g of {{word.solid}} from its {{noun.reagent-bottle-1}} onto the boat.",
+        "process/nodes/#read-mass-node/description": "Read the balance: it shows the mass of the {{word.solid}} alone. Enter it to the last digit.",
+        "process/nodes/#record-mass-node/description": "Record the mass of the {{word.solid}} in your notebook."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "making-solution",
+      "generic": true,
+      "title": "Make a Solution",
+      "description": "Tip a weighed solid into a volumetric flask, rinse it in, dissolve it, make up to the mark and mix.",
+      "family": "measurement",
+      "basedOn": "making-solution",
+      "techniqueId": "making-solution-practice",
+      "file": "making-solution-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "volumetric-flask-1",
+          "label": "the volumetric flask the solution is made up in",
+          "kind": "volumetric-flask",
+          "allowedKinds": [
+            "volumetric-flask"
+          ]
+        },
+        {
+          "itemId": "weigh-boat-1",
+          "label": "the weighing boat holding the weighed solid",
+          "kind": "weigh-boat",
+          "allowedKinds": [
+            "weigh-boat"
+          ]
+        },
+        {
+          "itemId": "funnel-1",
+          "label": "the funnel the solid goes in through",
+          "kind": "funnel",
+          "allowedKinds": [
+            "funnel"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the wash bottle of water for rinsing and filling",
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "water-beaker-1",
+          "label": "the beaker of water the dropping pipette draws from",
+          "kind": "beaker-150ml",
+          "allowedKinds": [
+            "beaker-100ml",
+            "beaker-150ml",
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "water-pipette-1",
+          "label": "the dropping pipette",
+          "kind": "beral-pipette",
+          "allowedKinds": [
+            "beral-pipette"
+          ]
+        },
+        {
+          "itemId": "flask-stopper-1",
+          "label": "the flask's stopper",
+          "kind": "rubber-stopper-set",
+          "allowedKinds": [
+            "rubber-stopper-set"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "soluteMassG",
+          "label": "Sodium carbonate in the weighing boat",
+          "unit": "g",
+          "max": 10,
+          "help": "Only when the part is played alone; in an experiment the boat holds what was weighed. At most 10 g, so it dissolves in the half-full flask.",
+          "valueType": "number",
+          "defaultValue": 1.06
+        },
+        {
+          "slot": "solutionObservation",
+          "label": "The solution's appearance",
+          "help": "What the student records once the solution is mixed.",
+          "valueType": "string",
+          "defaultValue": "Clear and colourless"
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "final-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the solution's volume, at the flask's mark",
+          "actionId": "bring-to-mark-dropwise"
+        },
+        {
+          "name": "solution-observation",
+          "kind": "notebook",
+          "label": "the student's note on the solution",
+          "actionId": "observe-solution"
+        }
+      ],
+      "handsOn": {
+        "receives": "weigh-boat-1",
+        "passes": "volumetric-flask-1"
+      },
+      "capacity": [],
+      "values": {
+        "soluteMassG": 1.06,
+        "solutionObservation": "Clear and colourless"
+      },
+      "presets": [
+        {
+          "id": "making-solution-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "soluteMassG"
+            ]
+          },
+          "file": "making-solution-3d.json",
+          "settings": [
+            "solutionObservation"
+          ],
+          "needs": [],
+          "results": [
+            "final-volume",
+            "solution-observation"
+          ]
+        }
+      ],
+      "templates": {}
+    },
+    {
+      "schemaVersion": 1,
+      "id": "dilution",
+      "generic": true,
+      "title": "Dilute a Stock Solution",
+      "description": "Deliver an aliquot of a stock solution into a volumetric flask, make it up to the mark, mix, and work out the dilution.",
+      "family": "measurement",
+      "basedOn": "dilution",
+      "techniqueId": "dilution-practice",
+      "file": "dilution-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "volumetric-flask-1",
+          "label": "the volumetric flask the stock is diluted in",
+          "kind": "volumetric-flask",
+          "allowedKinds": [
+            "volumetric-flask"
+          ]
+        },
+        {
+          "itemId": "stock-bottle-1",
+          "label": "the bottle of stock solution",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            }
+          ],
+          "kind": "sample-bottle",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "stock-beaker-1",
+          "label": "the beaker the working portion is poured into",
+          "kind": "beaker-150ml",
+          "allowedKinds": [
+            "beaker-100ml",
+            "beaker-150ml",
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "graduated-pipette-1",
+          "label": "the graduated pipette the aliquot is measured with",
+          "kind": "graduated-pipette-10ml",
+          "allowedKinds": [
+            "graduated-pipette-10ml"
+          ]
+        },
+        {
+          "itemId": "pipette-pump-1",
+          "label": "the pipette pump",
+          "kind": "pipette-pump",
+          "allowedKinds": [
+            "pipette-pump"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the wash bottle of water for filling",
+          "excludes": [
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "reagent-bottle",
+              "reason": "it holds 250 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "sample-bottle",
+              "reason": "it holds 125 mL, and the wash bottle starts with 500 mL of water"
+            }
+          ],
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "sample-bottle-1l",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "water-beaker-1",
+          "label": "the beaker of water the dropping pipette draws from",
+          "kind": "beaker-150ml",
+          "allowedKinds": [
+            "beaker-100ml",
+            "beaker-150ml",
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "water-pipette-1",
+          "label": "the dropping pipette",
+          "kind": "beral-pipette",
+          "allowedKinds": [
+            "beral-pipette"
+          ]
+        },
+        {
+          "itemId": "flask-stopper-1",
+          "label": "the flask's stopper",
+          "kind": "rubber-stopper-set",
+          "allowedKinds": [
+            "rubber-stopper-set"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "stock",
+          "label": "the stock, as the steps name it",
+          "defaultValue": "stock solution"
+        }
+      ],
+      "materials": [
+        {
+          "id": "stock",
+          "label": "the stock solution",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "Sodium carbonate solution",
+            "kind": "solution",
+            "visualState": "clear-solution",
+            "solutes": [
+              {
+                "id": "sodium-carbonate",
+                "label": "Sodium carbonate"
+              }
+            ]
+          },
+          "items": [
+            "stock-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "aliquotVolumeMl",
+          "label": "Aliquot of stock delivered",
+          "unit": "mL",
+          "min": 0.05,
+          "max": 10,
+          "help": "The line the pipette delivers to, from its zero mark; the 10 mL pipette holds at most 10 mL.",
+          "valueType": "number",
+          "defaultValue": 10
+        },
+        {
+          "slot": "stockConcentrationM",
+          "label": "The stock's concentration",
+          "unit": "M",
+          "help": "Named in the first step and used in the last calculation. More than 0.",
+          "valueType": "number",
+          "defaultValue": 0.1
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "aliquot-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the aliquot delivered, at the pipette's line",
+          "actionId": "deliver-aliquot-to-line"
+        },
+        {
+          "name": "final-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the diluted solution's volume, at the flask's mark",
+          "actionId": "bring-to-mark-dropwise"
+        },
+        {
+          "name": "dilution-factor",
+          "kind": "calculation",
+          "unit": "x",
+          "label": "the dilution factor",
+          "actionId": "calculate-dilution-factor"
+        },
+        {
+          "name": "diluted-concentration",
+          "kind": "calculation",
+          "unit": "M",
+          "label": "the diluted solution's concentration",
+          "actionId": "calculate-diluted-concentration"
+        }
+      ],
+      "handsOn": {
+        "receives": "stock-bottle-1",
+        "passes": "volumetric-flask-1"
+      },
+      "capacity": [],
+      "values": {
+        "aliquotVolumeMl": 10,
+        "stockConcentrationM": 0.1
+      },
+      "presets": [
+        {
+          "id": "dilution-3d",
+          "composable": true,
+          "choices": {},
+          "file": "dilution-3d.json",
+          "settings": [
+            "aliquotVolumeMl",
+            "stockConcentrationM"
+          ],
+          "needs": [],
+          "results": [
+            "aliquot-volume",
+            "final-volume",
+            "dilution-factor",
+            "diluted-concentration"
+          ]
+        }
+      ],
+      "templates": {
+        "initialState/equipment/#stock-bottle-1/label": "{{material.stock}}",
+        "process/nodes/#pour-stock-into-beaker-node/description": "Pour about 20 mL of the {{config.stockConcentrationM}} M {{word.stock}} into the {{noun.stock-beaker-1}}. Never put a pipette into the stock bottle.",
+        "process/nodes/#fill-pipette-to-zero-node/description": "With the pump, draw the {{word.stock}} from the {{noun.stock-beaker-1}} up to the 0 mark of the pipette.",
+        "process/nodes/#deliver-aliquot-to-line-node/description": "Let the {{word.stock}} run into the flask, then drop by drop, until the meniscus reaches the {{config.aliquotVolumeMl}} mL line.",
+        "process/nodes/#draw-water-into-pipette-node/description": "Draw deionized water from the {{noun.water-beaker-1}} into the dropping pipette."
       }
     }
   ]

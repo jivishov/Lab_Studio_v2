@@ -139,6 +139,17 @@ const PARTS: Record<string, ExpectedPart> = {
     // Breaks up the solid by its blade's end, which its model marks (S14, Emil 2026-11-16: "Mark its blade end").
     "scoopula-1 as spatula",
   ], "completes in 26 steps; 1 error", [DRYING_OVENS], false),
+  // Generic since S19 (2026-11-22). "Heat the mixture" gives off water and carbon dioxide as gas, which the ledger
+  // reads as solid vanishing, and names the residue, which it reads as sodium carbonate appearing: a heat step does
+  // not declare its change yet (C3D_S19_HEATING_EVIDENCE.md, a follow-up there).
+  ...eachKind("ok", "Heat and Reweigh a Carbonate Mixture", "thermal-decomposition-mass-loss-practice", [
+    "working-sample-portion-1 as reagent-bottle",
+    "working-sample-portion-1 as sample-bottle",
+    "unused-sample-recovery-1 as erlenmeyer-flask-125ml",
+    "unused-sample-recovery-1 as erlenmeyer-flask-250ml",
+    "heated-product-recovery-1 as erlenmeyer-flask-125ml",
+    "heated-product-recovery-1 as erlenmeyer-flask-250ml",
+  ], "completes in 36 steps; 2 warnings", ["warning vanishes part--heat-mixture-node", "warning appears part--heat-mixture-node"]),
   // Not generic yet (S05 converts only the hard-water chain): each preset experiments compose, from its own file.
   // Both complete alone and as two copies, each copy with its own readings, since the 3D build gives each copy its
   // own `measurementPrefix` (B3 item 5, decided 2026-11-10). Before that, each stopped at "Calculate each band's Rf"
@@ -165,6 +176,29 @@ const PARTS: Record<string, ExpectedPart> = {
     "sample-portion-1 as beaker-100ml",
     "sample-portion-1 as beaker-250ml",
   ], "completes in 5 steps", []),
+  // The weighing and solutions pack (S19, 2026-11-22). Make a Solution's swirl dissolves the solid, a change its
+  // step declares. Dilute's wash bottle allows no bottle too small for its 500 mL of water.
+  ...eachKind("ok", "Weigh a Solid", "weighing-practice", [
+    "reagent-bottle-1 as sample-bottle",
+    "reagent-bottle-1 as small-vial",
+    "spatula-1 as scoopula",
+  ], "completes in 6 steps", []),
+  ...eachKind("ok", "Make a Solution", "making-solution-practice", [
+    "wash-bottle-1 as distilled-water-bottle",
+    "water-beaker-1 as beaker-100ml",
+    "water-beaker-1 as beaker-250ml",
+  ], "completes in 14 steps", []),
+  ...eachKind("ok", "Dilute a Stock Solution", "dilution-practice", [
+    "stock-bottle-1 as reagent-bottle",
+    "stock-bottle-1 as sample-bottle-1l",
+    "stock-bottle-1 as wash-bottle",
+    "stock-beaker-1 as beaker-100ml",
+    "stock-beaker-1 as beaker-250ml",
+    "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as sample-bottle-1l",
+    "water-beaker-1 as beaker-100ml",
+    "water-beaker-1 as beaker-250ml",
+  ], "completes in 12 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
@@ -224,6 +258,19 @@ describe("S03 checks on made-up cases", () => {
     expect(change.amount).toBeCloseTo(0.0025, 9);
     expect(isDeclaredChange({ verb: "precipitate", parameters: {} } as never, change)).toBe(true);
     expect(isDeclaredChange({ verb: "transfer", parameters: {} } as never, change)).toBe(false);
+  });
+
+  it("lets a dissolve step turn a solid into a solution, its substance still counted (S19)", () => {
+    const solute = { id: "sodium-carbonate", label: "Sodium carbonate", amount: 1.06, unit: "g" };
+    const before = ledgerOf(stateOf(["flask", contents({ kind: "mixture", volumeMl: 50, massG: 1.06, solutes: [solute] })]));
+    const after = ledgerOf(stateOf(["flask", contents({ kind: "solution", volumeMl: 50, solutes: [solute] })]));
+    const [change, ...others] = ledgerChanges(before, after);
+    expect(others).toEqual([]);
+    expect(change).toMatchObject({ key: "solid", amount: -1.06, lostBy: ["flask"], gainedBy: [] });
+    expect(isDeclaredChange({ verb: "dissolve", parameters: {} } as never, change)).toBe(true);
+    expect(isDeclaredChange({ verb: "transfer", parameters: {} } as never, change)).toBe(false);
+    // Liquid lost at a dissolve step is still reported.
+    expect(isDeclaredChange({ verb: "dissolve", parameters: {} } as never, { ...change, key: "liquid", unit: "mL" })).toBe(false);
   });
 
   it("reports a placeholder left in a step's text and a branch the player did not take", async () => {

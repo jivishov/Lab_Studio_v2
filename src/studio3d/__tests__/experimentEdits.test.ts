@@ -320,11 +320,12 @@ describe("The parts library in experiment mode", () => {
     for (const card of before.flatMap((family) => family.cards).filter((card) => !card.unavailable)) made.set(card.id, madePart((await toAdd(card.id)).technique));
     const families = partFamilies(catalogue, made);
     expect(families.map((family) => [family.label, family.cards.map((card) => card.id)])).toEqual([
-      ["Measurement", ["transfer-3d", "measuring-volume-3d"]],
+      ["Measurement", ["transfer-3d", "measuring-volume-3d", "making-solution-3d", "dilution-3d"]],
       ["Gravimetry", ["hard-water-precipitation-3d", "drying-3d", "hard-water-calculation-3d"]],
       ["Filtration", ["filtration-3d"]],
       ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d"]],
       ["Chromatography", ["paper-chromatography-water-3d", "paper-chromatography-propanol-3d"]],
+      ["Weighing", ["weighing-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
     // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part
@@ -833,8 +834,11 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // The figure the evidence note gives Emil: how many of the library's jobs offer a real choice of kind. S12 added
     // one (2026-11-15): where Dry and Weigh's filtrate goes, the sink or a waste container. S15 added two
     // (2026-11-16): Measure Liquid Volume's cylinder, 25 mL or the new 10 mL, and Filter a Precipitate's filtrate
-    // flask, 250 mL or the new 125 mL.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 14, all: 34 });
+    // flask, 250 mL or the new 125 mL. S19 (2026-11-22) added Heat and Reweigh's 11 jobs, 3 with a choice (its sample
+    // container and two recovery containers), and the weighing and solutions pack's 20, 8 with a choice: Weigh a
+    // Solid's stock container and spatula, Make a Solution's wash bottle and water beaker, and Dilute's stock bottle,
+    // working-portion beaker, wash bottle and water beaker.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 25, all: 65 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

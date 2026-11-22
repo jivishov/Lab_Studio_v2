@@ -112,7 +112,9 @@ export const ledgerChanges = (before: Ledger, after: Ledger, tolerance = LEDGER_
  * Whether a step itself declares a change, as the brief lists them: a precipitation turns dissolved material
  * into a solid (a precipitate may grow, a dissolved substance may shrink; the precipitate's mass is the
  * teacher's set value, not the reagent's), pouring down the drain takes material off the bench, and drying
- * removes liquid. A transfer loses nothing, and waste is waste: what goes into a waste container stays counted.
+ * removes liquid. Dissolving turns a solid into a solution: the solid goes, and its substance, counted in grams in
+ * the solid already, stays dissolved (S19, Make a Solution's swirl). A transfer loses nothing, and waste is waste:
+ * what goes into a waste container stays counted.
  */
 export const isDeclaredChange = (action: ActionDefinition | undefined, change: LedgerChange): boolean => {
   if (!action) return false;
@@ -121,6 +123,7 @@ export const isDeclaredChange = (action: ActionDefinition | undefined, change: L
   }
   if (action.verb === "transfer" && action.parameters.toDrain === true) return change.amount < 0;
   if (action.verb === "dry") return change.key === "liquid" && change.amount < 0;
+  if (action.verb === "dissolve") return change.key === "solid" && change.amount < 0;
   return false;
 };
 

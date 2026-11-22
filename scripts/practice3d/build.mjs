@@ -45,8 +45,17 @@ const PRACTICE = [
   { module: "./parts/calculation.mjs", basedOn: "hard-water-calculation", pack: 3 },
 ];
 
-/** Twins with no practice version of their own, composed by the 3D labs only (you, 2026-10-10). */
-const TWINS = [{ module: "./parts/measuringVolume.mjs", basedOn: "measuring-volume" }];
+/**
+ * Parts with no entry in the practice list, composed by the 3D labs only: Measure Liquid Volume, a twin itself (you,
+ * 2026-10-10), and the weighing and solutions pack (S19, 2026-11-22), whose Pack 1 originals already play in 3D from
+ * `public/techniques/`. A module may write presets (`twins`), which must be its sheet's.
+ */
+const TWINS = [
+  { module: "./parts/measuringVolume.mjs", basedOn: "measuring-volume" },
+  { module: "./parts/weighing.mjs", basedOn: "weighing" },
+  { module: "./parts/makingSolution.mjs", basedOn: "making-solution" },
+  { module: "./parts/dilution.mjs", basedOn: "dilution" },
+];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */
 const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"];
@@ -78,8 +87,11 @@ for (const entry of PRACTICE) {
   }
 }
 for (const entry of TWINS) {
-  const { default: definition, sheet } = await import(entry.module);
+  const { default: definition, sheet, twins = [] } = await import(entry.module);
   files.set(`techniques-3d/${definition.id}.json`, json(definition));
+  const named = sheet.presets.map((preset) => preset.id).join(", ");
+  if (twins.map((twin) => twin.id).join(", ") !== named) throw new Error(`"${definition.id}" writes twins that are not its sheet's presets (${named}).`);
+  for (const twin of twins) files.set(`techniques-3d/${twin.id}.json`, json(twin));
   parts.push(cataloguePart(definition, sheet, entry.basedOn));
 }
 files.set("techniques-3d/index.json", json(index));

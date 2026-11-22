@@ -56,12 +56,17 @@ const completes = (lab: LabDefinition, answers?: Record<string, string>, mistake
 const stopReason = (lab: LabDefinition, mistakes: Mistakes) => playLab(lab, {}, mistakes).stop?.reason;
 function contents(state: RuntimeState, id: string) { return state.equipmentInstances.find((item) => item.id === id)?.contents; }
 
+/** Parts whose practice version is in the catalogue only, not the practice list (S19). */
+const OUT_OF_PRACTICE_LIST = ["weighing", "making-solution", "dilution"];
+
 describe("D8 twins", () => {
-  it("lists the eight twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
+  it("lists the twelve twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
     // Pack 3a adds Dry and Weigh's and Calculate Hardness's, in the practice list's order (2026-10-10), and Paper
-    // Chromatography's two trials, water then 2-propanol, both from its one module (2026-10-11).
+    // Chromatography's two trials, water then 2-propanol, both from its one module (2026-10-11). Stage S19 adds Heat and
+    // Reweigh's, in the practice list's order, and the weighing and solutions pack's three after Measure Liquid Volume.
     expect(twins.map((twin) => twin.id)).toEqual(["transfer-3d", "hard-water-precipitation-3d", "filtration-3d", "drying-3d",
-      "paper-chromatography-water-3d", "paper-chromatography-propanol-3d", "hard-water-calculation-3d", "measuring-volume-3d"]);
+      "thermal-decomposition-mass-loss-3d", "paper-chromatography-water-3d", "paper-chromatography-propanol-3d", "hard-water-calculation-3d",
+      "measuring-volume-3d", "weighing-3d", "making-solution-3d", "dilution-3d"]);
     for (const twin of twins) {
       const raw = read(`public/techniques-3d/${twin.file}`) as TechniqueDefinition;
       expect(validateTechniqueDefinition(raw).errors ?? []).toEqual([]);
@@ -71,8 +76,11 @@ describe("D8 twins", () => {
       expect(practiceIndex.some((entry) => entry.id === twin.id)).toBe(false);
       expect(catalogue.some((entry) => entry.id === twin.id)).toBe(false);
       // Measure Liquid Volume has no practice version: its twin is the part's default, built on the Pack 1 original.
-      if (twin.preset) expect(practiceIndex.some((entry) => entry.id === twin.part.techniqueId)).toBe(true);
-      else expect(catalogue.some((entry) => entry.id === twin.part.basedOn)).toBe(true);
+      // The weighing and solutions pack's practice versions stay out of the practice list, where their Pack 1
+      // originals already play in 3D (S19): their twins are presets, built on the original too.
+      const practised = practiceIndex.some((entry) => entry.id === twin.part.techniqueId);
+      if (twin.preset && !OUT_OF_PRACTICE_LIST.includes(twin.part.id)) expect(practised, twin.id).toBe(true);
+      else expect([practised, catalogue.some((entry) => entry.id === twin.part.basedOn)], twin.id).toEqual([false, true]);
     }
     const measuring = twins.find((twin) => twin.id === "measuring-volume-3d")!;
     expect({ file: measuring.file, preset: measuring.preset, basedOn: measuring.part.basedOn })
