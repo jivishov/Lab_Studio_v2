@@ -75,6 +75,12 @@ export interface DocumentPart {
   models?: Record<string, string>;
   /** Ids the part keeps as its technique wrote them, as the compiler defines it. */
   preserveIds?: TechniqueInstanceIdBindings;
+  /**
+   * The item the part receives arrives stoppered from an earlier part, so the part begins by taking the stopper out
+   * (C20, decided 2026-11-22; `stoppers.ts`). `items` then also names the stopper's bench item, for the job the
+   * parts library's `handsOn.unstopper` gives it. The Studio sets it from the run order.
+   */
+  receivesStoppered?: boolean;
 }
 
 /** A note to read and confirm, or with `input`, a question the student answers in words or by a choice. */
@@ -225,6 +231,7 @@ export const documentShapeProblems = (raw: unknown): string[] => {
     if (!isObj(entry.values)) problems.push(`${name} needs its values.`);
     for (const key of ["words", "models"] as const) if (entry[key] !== undefined && !isTextRecord(entry[key])) problems.push(`${name}'s ${key} must each be text.`);
     for (const key of ["materials", "preserveIds"] as const) if (entry[key] !== undefined && !isObj(entry[key])) problems.push(`${name}'s ${key} must be a set of named values.`);
+    if (entry.receivesStoppered !== undefined && typeof entry.receivesStoppered !== "boolean") problems.push(`${name}'s receivesStoppered must be true or false.`);
     if (entry.formula !== undefined && !(isObj(entry.formula) && isObj(entry.formula.tree) && isObj(entry.formula.inputs) && isText(entry.formula.unit))) {
       problems.push(`${name}'s formula needs its arithmetic, its inputs and its unit.`);
     }

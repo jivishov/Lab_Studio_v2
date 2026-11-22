@@ -1,4 +1,4 @@
-import type { TechniqueConfigurationValue } from "../../domain/types";
+import type { ActionDefinition, EquipmentInstance, ProcessNode, TechniqueConfigurationValue } from "../../domain/types";
 import type { ContentsMaterial, ContentsMaterialKind, PartChoices, ProductMaterial } from "./partChoices";
 
 /**
@@ -198,6 +198,32 @@ export interface PartWorkedOut {
 export interface PartHandsOn {
   receives?: string;
   passes?: string;
+  /**
+   * The job whose stopper is still seated in the item the part passes on when the part ends: Make a Solution's
+   * stopper, since its flask ends stoppered and inverted (C20, decided 2026-11-22). A later part that receives the item
+   * takes the stopper out first, when it has an `unstopper`.
+   */
+  passesStoppered?: string;
+  /**
+   * The step that takes a stopper out of the item the part receives (C20). The part begins with it only when an
+   * experiment hands that item on stoppered (`receivesStoppered` in `PartChoices`), and only when the item is the
+   * kind the step names as `attachmentParentDefinitionId`.
+   */
+  unstopper?: PartUnstopper;
+}
+
+/**
+ * The first step of a part whose received item arrives stoppered (C20): the stopper as the part starts with it,
+ * seated in that item; the step that takes it out (the registry's `atom.place.remove-stopper`); and the step's
+ * process node. Its strings may hold placeholders, as the technique's do. The part's default technique has none of
+ * it, so a part with nothing chosen is made exactly as before.
+ */
+export interface PartUnstopper {
+  /** What the Studio calls the stopper's job: "the stopper in the stock's flask". */
+  label: string;
+  stopper: EquipmentInstance;
+  action: ActionDefinition;
+  node: ProcessNode;
 }
 
 /** A named set of choices: today's experiment-specific versions of the part. */

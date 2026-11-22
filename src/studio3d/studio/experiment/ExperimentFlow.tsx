@@ -191,7 +191,7 @@ const ExperimentCanvas = ({ experiment, onInspect, onToast, onAddPart, focusVers
   };
 
   const remove = (card: RunCard) => {
-    const done = edit(`Remove ${card.title}`, (current) => (card.kind === "part" ? removePart(current, card.id) : removeStepGroup(current, card.id)), { selection: undefined });
+    const done = edit(`Remove ${card.title}`, (current) => (card.kind === "part" ? removePart(current, card.id, catalogue) : removeStepGroup(current, card.id)), { selection: undefined });
     if (done) onToast(`Removed ${card.title}.`, { label: "Undo", run: experiment.undo });
   };
 

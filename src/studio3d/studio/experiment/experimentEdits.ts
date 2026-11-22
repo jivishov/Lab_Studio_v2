@@ -7,6 +7,7 @@ import { connectionProblem, declaredIn, suggestConnections } from "../../experim
 import { kindName, kindText } from "../../experiment/words";
 import type { ContentsMaterial, FormulaChoice } from "../../experiment/partChoices";
 import type { PartContentsMaterial, PartProductMaterial, PartWord } from "../../experiment/partSheet";
+import { stoppersHandedOn } from "../../experiment/stoppers";
 import {
   EXPERIMENT_FORMAT,
   isResultReference,
@@ -115,7 +116,8 @@ export const startingValue = (entry: CatalogueTechnique, slot: { id: string; def
  *
  * With the parts library (`library`, S10): the part shares the vessel the part before it hands on (`handedOn`), and
  * each result it reads is connected to the nearest earlier part's result that fits (`suggestConnections`), marked as
- * a guess when another would have fitted as well.
+ * a guess when another would have fitted as well. A part that takes the vessel still stoppered begins by taking the
+ * stopper out (`settleStoppers`, C20).
  */
 export const addPart = (document: ExperimentDocument, { entry, technique }: PartToAdd, index = document.parts.length, library?: CatalogueFile): ExperimentDocument => {
   const contract = technique.composition;
@@ -162,7 +164,34 @@ export const addPart = (document: ExperimentDocument, { entry, technique }: Part
     parts,
     ...(added.length ? { chromatographyModels: [...(document.chromatographyModels ?? []), ...added] } : {}),
   };
-  return library ? connectSuggested(next, instanceId, library) : next;
+  return library ? connectSuggested(settleStoppers(next, library), instanceId, library) : next;
+};
+
+/**
+ * Gives each part the stopper step the run order calls for (C20, decided 2026-11-22; `stoppers.ts`): a part that
+ * receives an item an earlier part leaves stoppered, and can take the stopper out, takes it out first
+ * (`receivesStoppered`, with the stopper's bench item for the step's job); any other part does not. Run after every
+ * change to the run order, so a part moved, removed or put between them leaves no step that cannot be done. A
+ * stopper a part stops using leaves the bench when no part uses it any more.
+ */
+export const settleStoppers = (document: ExperimentDocument, library: CatalogueFile): ExperimentDocument => {
+  const handsOnOf = (id: string) => catalogueTechnique(library, id)?.part.handsOn;
+  const handed = new Map(stoppersHandedOn(document, handsOnOf).map((entry) => [entry.part.instanceId, entry.stopperId]));
+  const dropped: string[] = [];
+  let changed = false;
+  const parts = document.parts.map((part) => {
+    const unstopper = handsOnOf(part.part)?.unstopper;
+    if (!unstopper) return part;
+    const stopperId = handed.get(part.instanceId);
+    const jobId = unstopper.stopper.id;
+    if (stopperId ? part.receivesStoppered === true && part.items[jobId] === stopperId : !part.receivesStoppered && !(jobId in part.items)) return part;
+    changed = true;
+    const { receivesStoppered: _was, ...rest } = part;
+    const { [jobId]: before, ...items } = part.items;
+    if (before !== undefined && before !== stopperId) dropped.push(before);
+    return stopperId ? { ...rest, items: { ...items, [jobId]: stopperId }, receivesStoppered: true } : { ...rest, items };
+  });
+  return changed ? dropUnusedItems({ ...document, parts }, dropped) : document;
 };
 
 /**
@@ -230,9 +259,9 @@ const dropUnusedFields = (document: ExperimentDocument, candidates: Iterable<str
  * Removes a part, and what only it used: the bench items no other part uses, the setup fields nothing else reads
  * (with their rules), the models no other part binds, its model answers and its place on the canvas. Lab steps that
  * ran after it now run after the part before it (or first). A lab step that names its results stays, and the check
- * says so.
+ * says so. With the parts library, the stopper steps follow the new run order (`settleStoppers`).
  */
-export const removePart = (document: ExperimentDocument, instanceId: string): ExperimentDocument => {
+export const removePart = (document: ExperimentDocument, instanceId: string, library?: CatalogueFile): ExperimentDocument => {
   const removed = partOf(document, instanceId);
   const index = document.parts.indexOf(removed);
   const parts = document.parts.filter((part) => part !== removed);
@@ -264,15 +293,16 @@ export const removePart = (document: ExperimentDocument, instanceId: string): Ex
     ...(document.layout ? { layout } : {}),
   };
   if (next.chromatographyModels?.length === 0) delete next.chromatographyModels;
-  return dropUnusedFields(next, candidates);
+  const settled = dropUnusedFields(next, candidates);
+  return library ? settleStoppers(settled, library) : settled;
 };
 
-/** Moves a part to `index` in the run order; the lab steps after it move with it. */
-export const movePart = (document: ExperimentDocument, instanceId: string, index: number): ExperimentDocument => {
+/** Moves a part to `index` in the run order; the lab steps after it move with it. With the library, so do the stopper steps (`settleStoppers`). */
+export const movePart = (document: ExperimentDocument, instanceId: string, index: number, library?: CatalogueFile): ExperimentDocument => {
   const part = partOf(document, instanceId);
   const parts = document.parts.filter((entry) => entry !== part);
   parts.splice(Math.max(0, Math.min(index, parts.length)), 0, part);
-  return { ...document, parts };
+  return library ? settleStoppers({ ...document, parts }, library) : { ...document, parts };
 };
 
 /** The part's short title on its step cards; an empty one goes back to the technique's own title. */

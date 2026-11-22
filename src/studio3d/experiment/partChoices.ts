@@ -16,6 +16,11 @@ export interface PartChoices {
   materials?: Record<string, MaterialChoice>;
   /** A formula for the part's calculate step, when the sheet has a formula input (S06). */
   formula?: FormulaChoice;
+  /**
+   * The item the part receives arrives stoppered, so the part begins by taking the stopper out (C20, decided
+   * 2026-11-22): only for a part whose sheet has `handsOn.unstopper`, with the item of the kind that step names.
+   */
+  receivesStoppered?: boolean;
   /** Presets only: steps (action ids) that stand in for an earlier part. */
   dropSteps?: string[];
   /** Presets only: configuration slots that only fill the practice bench. */

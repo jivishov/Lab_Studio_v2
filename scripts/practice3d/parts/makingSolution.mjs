@@ -302,7 +302,8 @@ const built = partFrom(template, {
     { name: "final-volume", kind: "measurement", unit: "mL", label: "the solution's volume, at the flask's mark", actionId: "bring-to-mark-dropwise" },
     { name: "solution-observation", kind: "notebook", label: "the student's note on the solution", actionId: "observe-solution" },
   ],
-  handsOn: { receives: BOAT, passes: FLASK },
+  // The flask ends stoppered and inverted, so a part that pours from it takes the stopper out first (C20, 2026-11-22).
+  handsOn: { receives: BOAT, passes: FLASK, passesStoppered: STOPPER },
   presets: [{
     // The composable twin a 3D lab composes: it drops the boat's mass, which only fills the practice bench.
     id: "making-solution-3d",

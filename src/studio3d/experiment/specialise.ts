@@ -654,8 +654,12 @@ const normalise = (part: TechniqueDefinition, sheet: PartSheet, choices: PartCho
   const where = `${sheet.id}`;
   const keep = <T>(entries: Record<string, T> | undefined, changes: (id: string, value: T) => boolean) =>
     Object.fromEntries(Object.entries(entries ?? {}).filter(([id, value]) => changes(id, value)).sort(([a], [b]) => a.localeCompare(b)));
-  const items = keep(choices.items, (id, kind) => benchItem(part, id, where).definitionId !== kind);
-  const labels = keep(choices.labels, (id, label) => benchItem(part, id, where).label !== label);
+  if (choices.receivesStoppered && !sheet.handsOn.unstopper) throw new Error(`${where}: the part has no step that takes a stopper out of what it receives.`);
+  // A part that receives its item stoppered has the stopper among its items too (C20).
+  const stopper = choices.receivesStoppered ? sheet.handsOn.unstopper!.stopper : undefined;
+  const itemOf = (id: string): EquipmentInstance => (id === stopper?.id ? stopper : benchItem(part, id, where));
+  const items = keep(choices.items, (id, kind) => itemOf(id).definitionId !== kind);
+  const labels = keep(choices.labels, (id, label) => itemOf(id).label !== label);
   const words = keep(choices.words, (id, text) => {
     const word = sheet.words.find((candidate) => candidate.id === id);
     if (!word) throw new Error(`${where}: there is no wording input "${id}".`);
@@ -677,6 +681,7 @@ const normalise = (part: TechniqueDefinition, sheet: PartSheet, choices: PartCho
     ...(Object.keys(words).length ? { words } : {}),
     ...(Object.keys(materials).length ? { materials } : {}),
     ...(choices.formula !== undefined ? { formula: choices.formula } : {}),
+    ...(choices.receivesStoppered ? { receivesStoppered: true } : {}),
     ...(dropSteps.length ? { dropSteps } : {}),
     ...(dropSlots.length ? { dropSlots } : {}),
   };
@@ -696,6 +701,44 @@ const checkMaterial = (sheet: PartSheet, id: string, value: MaterialChoice): voi
   if (contents.kind !== undefined && !input.accepts.includes(contents.kind)) {
     throw new Error(`${sheet.id}: the material "${id}" can be ${input.accepts.join(" or ")}, not ${contents.kind}.`);
   }
+};
+
+/**
+ * Puts the part's unstopper step first (C20, decided 2026-11-22): the stopper, seated in the item the part receives,
+ * goes on the bench just after that item; the step and its node go first; its bindings join the part's roles with
+ * the items the step names. The received item must already be the kind the step takes a stopper out of. Returns the
+ * templates with the step's own, so its placeholders are filled with the rest; `dropFrom` chains the nodes again.
+ */
+const withUnstopper = (technique: TechniqueDefinition, sheet: PartSheet, templates: Record<string, string>): Record<string, string> => {
+  const { receives, unstopper } = sheet.handsOn;
+  if (!receives || !unstopper) throw new Error(`${sheet.id}: the part has no step that takes a stopper out of what it receives.`);
+  const fragment = structuredClone(unstopper);
+  const received = benchItem(technique, receives, sheet.id);
+  const kind = parametersOf(fragment.action).attachmentParentDefinitionId;
+  if (received.definitionId !== kind) {
+    const name = (id: unknown) => equipmentById.get(String(id))?.label ?? String(id);
+    throw new Error(`${sheet.id}: only a ${name(kind)} can arrive stoppered as "${receives}", and here it is a ${name(received.definitionId)}.`);
+  }
+  const bench = benchOf(technique);
+  bench.splice(bench.indexOf(received) + 1, 0, fragment.stopper);
+  technique.actions.unshift(fragment.action);
+  technique.process.nodes.unshift(fragment.node);
+  if (!technique.requiredEquipment.includes(fragment.stopper.definitionId)) technique.requiredEquipment.push(fragment.stopper.definitionId);
+  const composition = technique.composition;
+  if (!composition) throw new Error(`${sheet.id}: the part has no composition for the unstopper step's roles.`);
+  const named = new Set(Object.values(parametersOf(fragment.action)).filter((value): value is string => typeof value === "string"));
+  for (const [roleId, roleKind] of Object.entries(roleBindingsOf(fragment.action))) {
+    const ids = bench.filter((item) => item.definitionId === roleKind && named.has(item.id)).map((item) => item.id);
+    let role = composition.equipmentRoles.find((entry) => entry.roleId === roleId);
+    if (!role) {
+      role = { roleId, required: true, allowedDefinitionIds: [], sourceInstanceIds: [] };
+      composition.equipmentRoles.push(role);
+    }
+    if (role.allowedDefinitionIds && !role.allowedDefinitionIds.includes(roleKind)) role.allowedDefinitionIds.push(roleKind);
+    role.sourceInstanceIds = [...new Set([...(role.sourceInstanceIds ?? []), ...ids])];
+  }
+  const own = { initialState: { equipment: [fragment.stopper] }, actions: [fragment.action], process: { nodes: [fragment.node] } };
+  return { ...templates, ...templatesOf(own as unknown as TechniqueDefinition) };
 };
 
 /** The part's default technique with normalised choices applied. The id is the part's; callers name the result. */
@@ -722,6 +765,7 @@ const apply = (part: TechniqueDefinition, sheet: PartSheet, choices: PartChoices
   }
   const technique = structuredClone(base);
   if (choices.items) rewriteKinds(technique, base, choices.items);
+  if (choices.receivesStoppered) templates = withUnstopper(technique, sheet, templates);
   for (const [itemId, label] of Object.entries(choices.labels ?? {})) benchItem(technique, itemId, sheet.id).label = label;
   applyTemplates(technique, templates === sheet.templates ? sheet : { ...sheet, templates }, choices);
   for (const input of sheet.materials) {
@@ -775,6 +819,7 @@ export const presetOf = (part: TechniqueDefinition, sheet: PartSheet | undefined
     words: { ...preset.choices.words, ...extra.words },
     materials: { ...preset.choices.materials, ...extra.materials },
     formula: extra.formula ?? preset.choices.formula,
+    receivesStoppered: extra.receivesStoppered ?? preset.choices.receivesStoppered,
     dropSteps: [...(preset.choices.dropSteps ?? []), ...(extra.dropSteps ?? [])],
     dropSlots: [...(preset.choices.dropSlots ?? []), ...(extra.dropSlots ?? [])],
   };
@@ -870,8 +915,11 @@ const checkDeclarations = (part: TechniqueDefinition, sheet: PartSheet): void =>
     if (!recordsOf(action)[need.kind].includes(`{{config.${need.slot}}}`)) throw new Error(`${where}: the stand-in "${need.standIn}" does not record the ${need.kind} "${need.slot}" names.`);
     if (unitOf(action) !== undefined && unitOf(action) !== need.unit) throw new Error(`${where}: the stand-in "${need.standIn}" records in ${String(unitOf(action))}, not ${need.unit}.`);
   }
-  for (const itemId of [sheet.handsOn.receives, sheet.handsOn.passes]) {
+  for (const itemId of [sheet.handsOn.receives, sheet.handsOn.passes, sheet.handsOn.passesStoppered]) {
     if (itemId !== undefined && !sheet.jobs.some((job) => job.itemId === itemId)) throw new Error(`${where}: the hand-on mark "${itemId}" is not a job.`);
+  }
+  if (sheet.handsOn.passesStoppered !== undefined && sheet.handsOn.passes === undefined) {
+    throw new Error(`${where}: the part hands an item on stoppered but does not say which item it hands on.`);
   }
   if (sheet.formula) {
     const { actionId, label, tolerance } = sheet.formula;
@@ -923,7 +971,35 @@ export const partFrom = (template: TechniqueDefinition, sheet: Omit<PartSheet, "
     for (const alternative of job.alternatives ?? []) checkAlternative(part, full, job, alternative);
   }
   checkDeclarations(part, full);
+  checkUnstopper(part, full);
   return { part, sheet: full };
+};
+
+/**
+ * Throws unless the part's unstopper step (C20) takes its own stopper out of the item the part receives, has ids of
+ * its own, and makes a part: the part specialised with the received item of the step's kind, stoppered.
+ */
+const checkUnstopper = (part: TechniqueDefinition, sheet: PartSheet): void => {
+  const { receives, unstopper } = sheet.handsOn;
+  if (!unstopper) return;
+  const where = sheet.id;
+  if (!receives) throw new Error(`${where}: the unstopper step takes a stopper out of what the part receives, and the part receives nothing.`);
+  if (!unstopper.label.trim()) throw new Error(`${where}: the unstopper step's stopper has no job label for teachers.`);
+  const parameters = parametersOf(unstopper.action);
+  if (parameters.attachmentParentInstanceId !== receives || parameters.attachmentChildInstanceId !== unstopper.stopper.id) {
+    throw new Error(`${where}: the unstopper step must take "${unstopper.stopper.id}" out of "${receives}".`);
+  }
+  if (unstopper.node.actionId !== unstopper.action.id) throw new Error(`${where}: the unstopper step's node does not run its step.`);
+  if (benchOf(part).some((item) => item.id === unstopper.stopper.id) || part.actions.some((action) => action.id === unstopper.action.id)
+    || part.process.nodes.some((node) => node.id === unstopper.node.id)) {
+    throw new Error(`${where}: the unstopper step's ids are already the part's.`);
+  }
+  const kind = parameters.attachmentParentDefinitionId;
+  if (typeof kind !== "string" || !jobKinds(part, sheet, receives).includes(kind)) {
+    throw new Error(`${where}: "${receives}" cannot be ${String(kind)}, the kind the unstopper step takes a stopper out of.`);
+  }
+  const own = benchItem(part, receives, where).definitionId;
+  apply(part, sheet, normalise(part, sheet, { ...(own !== kind ? { items: { [receives]: kind } } : {}), receivesStoppered: true }));
 };
 
 /**

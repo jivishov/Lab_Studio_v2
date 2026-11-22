@@ -16,6 +16,11 @@ import { action, emptyContents, item, node, technique } from "../common.mjs";
  *
  * As a part it receives the stock bottle and hands on the flask of diluted solution. Its preset, the composable twin,
  * changes nothing: every slot is the experiment's to set.
+ *
+ * When the stock arrives in a flask an earlier part left stoppered (Make a Solution's), the part begins by taking that
+ * stopper out (C20, decided 2026-11-22: "Take stopper out"), with the registry's step for it, the one Pack 1's
+ * transmittance dilution uses (`atom.place.remove-stopper`). The part has that step only when an experiment says the
+ * stock arrives stoppered (`receivesStoppered`), which the Studio works out from the run order.
  */
 const FLASK = "volumetric-flask-1";
 const STOCK = "stock-bottle-1";
@@ -26,6 +31,7 @@ const WASH = "wash-bottle-1";
 const WATER = "water-beaker-1";
 const DROPPER = "water-pipette-1";
 const STOPPER = "flask-stopper-1";
+const STOCK_STOPPER = "stock-stopper-1";
 
 // 0.100 mol/L sodium carbonate: 1.060 g (0.0100 mol at 105.9884 g/mol) made up to 100 mL, Make a Solution's defaults.
 const stockSolution = {
@@ -230,7 +236,7 @@ const actions = [
 const nodes = [
   node("place-flask", "Place the volumetric flask", "Place the clean 100 mL volumetric flask on the bench."),
   node("pour-stock-into-beaker", "Pour the stock into a beaker",
-    `Pour about 20 mL of the {{config.stockConcentrationM}} M {{word.stock}} into the {{noun.${PORTION}}}. Never put a pipette into the stock bottle.`),
+    `Pour about 20 mL of the {{config.stockConcentrationM}} M {{word.stock}} into the {{noun.${PORTION}}}. Never put a pipette into the stock {{noun.${STOCK}}}.`),
   node("fit-pipette-pump", "Fit the pipette pump", "Fit the pipette pump onto the top of the 10 mL graduated pipette. Never pipette by mouth."),
   node("fill-pipette-to-zero", "Fill the pipette to zero", `With the pump, draw the {{word.stock}} from the {{noun.${PORTION}}} up to the 0 mark of the pipette.`),
   node("deliver-aliquot-to-line", "Deliver the aliquot",
@@ -246,6 +252,33 @@ const nodes = [
   node("calculate-diluted-concentration", "Calculate the diluted concentration",
     "Calculate the concentration of the diluted solution from the stock concentration and the dilution."),
 ];
+
+// The first step when the stock arrives stoppered (C20): the stopper starts seated in the stock's flask and is set on
+// the bench, as in transmittance-dilution's "Remove the stopper" (public/techniques/transmittance-dilution.json).
+const unstopper = {
+  label: "the stopper in the stock's flask",
+  stopper: { ...item(STOCK_STOPPER, "rubber-stopper-set", "Stock flask stopper", emptyContents(), "snapZone"), snapZoneId: "volumetric-flask-stopper-seat" },
+  action: action("unstopper-stock", "place", `Take the stopper out of the {{noun.${STOCK}}}`, {
+    equipmentDefinitionId: "rubber-stopper-set",
+    sourceDefinitionId: "rubber-stopper-set",
+    location: "workbench",
+    requiredAttachmentState: "attached",
+    attachmentParentDefinitionId: "volumetric-flask",
+    attachmentChildDefinitionId: "rubber-stopper-set",
+    attachmentSnapZoneId: "volumetric-flask-stopper-seat",
+    attachmentParentInstanceId: STOCK,
+    attachmentChildInstanceId: STOCK_STOPPER,
+    enforceInstanceIdentity: true,
+    sourceInstanceId: STOCK_STOPPER,
+  }, {
+    atomId: "atom.place.remove-stopper",
+    interaction: { type: "dragToZone", sourceDefinitionId: "rubber-stopper-set", stationId: "workbench" },
+    roles: { "final-volume-vessel": "volumetric-flask", "vessel-stopper": "rubber-stopper-set" },
+    success: "The stopper is out and on the bench.",
+  }),
+  node: node("unstopper-stock", "Take the stopper out",
+    `The {{word.stock}} is in the {{item.${STOCK}}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.`),
+};
 
 const template = technique({
   id: "dilution-practice",
@@ -332,7 +365,7 @@ const built = partFrom(template, {
     { name: "dilution-factor", kind: "calculation", unit: "x", label: "the dilution factor", actionId: "calculate-dilution-factor" },
     { name: "diluted-concentration", kind: "calculation", unit: "M", label: "the diluted solution's concentration", actionId: "calculate-diluted-concentration" },
   ],
-  handsOn: { receives: STOCK, passes: FLASK },
+  handsOn: { receives: STOCK, passes: FLASK, unstopper },
   presets: [{
     // The composable twin a 3D lab composes: every slot is the experiment's, so it changes nothing.
     id: "dilution-3d",

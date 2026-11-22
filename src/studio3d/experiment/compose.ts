@@ -39,6 +39,7 @@ import {
 } from "./document";
 import { expandLabStep, readsRecord, type ExpandedLabStep } from "./labSteps";
 import type { PartChoices, ResolvePart } from "./partChoices";
+import { stoppersHandedOn } from "./stoppers";
 
 /**
  * Checking and composing an experiment document (stage S07 of the composable 3D plan, 2026-11-10): the compose
@@ -201,6 +202,8 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     }
     return resolved.name;
   };
+
+  if (declared) stopperProblems(document, declared, problem, warning);
 
   const parts: Lab3DPart[] = [];
   const techniqueInstances: TechniqueInstanceRef[] = [];
@@ -503,12 +506,17 @@ export const composeExperiment = (document: ExperimentDocument, techniqueFor: Te
  * A bench item of another kind also lends the part its label (S10, 2026-11-11), so the step text names the item on
  * the bench ("the 150 mL beaker"), not the part's own. An item of the part's own kind does not, so a part sharing a
  * vessel of its own kind, and every shipped experiment, is made exactly as before.
+ *
+ * A part that receives its item stoppered (C20, 2026-11-22) chooses that too. The stopper it then takes out is not
+ * one of its own items, nor is any other item the part does not have, so neither is a choice of kind: the check
+ * reports one the made part still lacks.
  */
 export const documentChoices = (document: ExperimentDocument, part: DocumentPart, own: Map<string, string>): PartChoices => {
   const byId = new Map(document.bench.map((entry) => [entry.id, entry]));
   const changed = Object.entries(part.items)
     .map(([itemId, benchId]) => [itemId, byId.get(benchId)] as const)
-    .filter((entry): entry is readonly [string, NonNullable<typeof entry[1]>] => entry[1] !== undefined && entry[1].definitionId !== own.get(entry[0]));
+    .filter((entry): entry is readonly [string, NonNullable<typeof entry[1]>] =>
+      entry[1] !== undefined && own.has(entry[0]) && entry[1].definitionId !== own.get(entry[0]));
   const items = Object.fromEntries(changed.map(([itemId, item]) => [itemId, item.definitionId]));
   const labels = Object.fromEntries(changed.filter(([, item]) => item.label.trim()).map(([itemId, item]) => [itemId, item.label]));
   return {
@@ -516,7 +524,45 @@ export const documentChoices = (document: ExperimentDocument, part: DocumentPart
     ...(part.words && Object.keys(part.words).length ? { words: part.words } : {}),
     ...(part.materials && Object.keys(part.materials).length ? { materials: part.materials as PartChoices["materials"] } : {}),
     ...(part.formula ? { formula: part.formula } : {}),
+    ...(part.receivesStoppered ? { receivesStoppered: true } : {}),
   };
+};
+
+/**
+ * Where a document's stopper steps disagree with its run order (C20, 2026-11-22; `stoppers.ts`): a part that takes a
+ * stopper out of an item no earlier part leaves stoppered, or takes out another stopper than the one in it, is an
+ * error, since the step cannot be done; a part that pours from an item still stoppered, when it could take the
+ * stopper out, is a warning, since the runtime lets it pour.
+ */
+const stopperProblems = (
+  document: ExperimentDocument,
+  declared: DeclaredFor,
+  problem: (message: string, at?: At) => void,
+  warning: (message: string, at?: At) => void,
+): void => {
+  const byId = new Map(document.bench.map((entry) => [entry.id, entry]));
+  const label = (benchId: string | undefined) => `“${(benchId && byId.get(benchId)?.label) || benchId || "its item"}”`;
+  const expected = new Map(stoppersHandedOn(document, (id) => declared(id)?.handsOn).map((entry) => [entry.part.instanceId, entry]));
+  const titleOf = (instanceId: string) => {
+    const part = document.parts.find((entry) => entry.instanceId === instanceId);
+    return part ? partName(part).replace(/^The /, "the ") : instanceId;
+  };
+  for (const part of document.parts) {
+    const at = { instanceId: part.instanceId };
+    const handsOn = declared(part.part)?.handsOn;
+    const handed = expected.get(part.instanceId);
+    const item = handsOn?.receives ? part.items[handsOn.receives] : undefined;
+    if (part.receivesStoppered) {
+      const stopperId = handsOn?.unstopper ? part.items[handsOn.unstopper.stopper.id] : undefined;
+      if (!handed) {
+        problem(`${partName(part)} begins by taking the stopper out of ${label(item)}, but no part before it leaves a stopper in it.`, at);
+      } else if (stopperId !== handed.stopperId) {
+        problem(`${partName(part)} takes ${label(stopperId)} out of ${label(item)}, but the stopper in it is ${label(handed.stopperId)}, from ${titleOf(handed.from)}.`, at);
+      }
+    } else if (handed) {
+      warning(`${partName(part)} starts with ${label(handed.benchId)} still stoppered (${titleOf(handed.from)} leaves it so) and does not take the stopper out first.`, at);
+    }
+  }
 };
 
 /**

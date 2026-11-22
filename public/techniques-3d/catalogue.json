@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-2101c107",
+  "version": "catalogue-fnv1a-7d712787",
   "parts": [
     {
       "schemaVersion": 1,
@@ -1807,7 +1807,8 @@
       ],
       "handsOn": {
         "receives": "weigh-boat-1",
-        "passes": "volumetric-flask-1"
+        "passes": "volumetric-flask-1",
+        "passesStoppered": "flask-stopper-1"
       },
       "capacity": [],
       "values": {
@@ -2043,7 +2044,106 @@
       ],
       "handsOn": {
         "receives": "stock-bottle-1",
-        "passes": "volumetric-flask-1"
+        "passes": "volumetric-flask-1",
+        "unstopper": {
+          "label": "the stopper in the stock's flask",
+          "stopper": {
+            "id": "stock-stopper-1",
+            "definitionId": "rubber-stopper-set",
+            "label": "Stock flask stopper",
+            "location": "snapZone",
+            "contents": {
+              "kind": "empty",
+              "label": "empty",
+              "solutes": [],
+              "contamination": [],
+              "wetState": "dry",
+              "visualState": "empty"
+            },
+            "snapZoneId": "volumetric-flask-stopper-seat"
+          },
+          "action": {
+            "id": "unstopper-stock",
+            "verb": "place",
+            "label": "Take the stopper out of the {{noun.stock-bottle-1}}",
+            "parameters": {
+              "equipmentDefinitionId": "rubber-stopper-set",
+              "sourceDefinitionId": "rubber-stopper-set",
+              "location": "workbench",
+              "requiredAttachmentState": "attached",
+              "attachmentParentDefinitionId": "volumetric-flask",
+              "attachmentChildDefinitionId": "rubber-stopper-set",
+              "attachmentSnapZoneId": "volumetric-flask-stopper-seat",
+              "attachmentParentInstanceId": "stock-bottle-1",
+              "attachmentChildInstanceId": "stock-stopper-1",
+              "enforceInstanceIdentity": true,
+              "sourceInstanceId": "stock-stopper-1"
+            },
+            "prerequisites": [],
+            "stateChanges": [
+              "Take the stopper out of the {{noun.stock-bottle-1}}: changes the named equipment and contents only."
+            ],
+            "invalidCases": [
+              {
+                "id": "wrong-order",
+                "when": "current node expects a different action",
+                "message": "That action is out of sequence for the current technique step.",
+                "recovery": "Check the process map and perform the highlighted step first."
+              },
+              {
+                "id": "missing-source",
+                "when": "source equipment or contents are missing",
+                "message": "The selected source does not contain the material required for this action.",
+                "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+              },
+              {
+                "id": "overflow",
+                "when": "target capacity would be exceeded",
+                "message": "The target equipment cannot hold the requested volume.",
+                "recovery": "Use a larger container or transfer a smaller measured amount."
+              }
+            ],
+            "feedback": {
+              "success": "The stopper is out and on the bench.",
+              "invalid": "The simulator could not complete that action. Review the step requirements."
+            },
+            "evidence": [
+              "place"
+            ],
+            "interaction": {
+              "accessibleLabel": "Take the stopper out of the {{noun.stock-bottle-1}}",
+              "type": "dragToZone",
+              "sourceDefinitionId": "rubber-stopper-set",
+              "stationId": "workbench"
+            },
+            "atomId": "atom.place.remove-stopper",
+            "equipmentRoleBindings": {
+              "final-volume-vessel": "volumetric-flask",
+              "vessel-stopper": "rubber-stopper-set"
+            }
+          },
+          "node": {
+            "id": "unstopper-stock-node",
+            "type": "action",
+            "title": "Take the stopper out",
+            "description": "The {{word.stock}} is in the {{item.stock-bottle-1}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.",
+            "actionId": "unstopper-stock",
+            "config": {},
+            "validation": [
+              {
+                "id": "unstopper-stock-node-done",
+                "type": "actionEvidence",
+                "label": "Action unstopper-stock was completed.",
+                "actionId": "unstopper-stock"
+              }
+            ],
+            "hints": [],
+            "feedback": {
+              "success": "Take the stopper out complete.",
+              "retry": "Review Take the stopper out and try again."
+            }
+          }
+        }
       },
       "capacity": [],
       "values": {
@@ -2071,7 +2171,7 @@
       ],
       "templates": {
         "initialState/equipment/#stock-bottle-1/label": "{{material.stock}}",
-        "process/nodes/#pour-stock-into-beaker-node/description": "Pour about 20 mL of the {{config.stockConcentrationM}} M {{word.stock}} into the {{noun.stock-beaker-1}}. Never put a pipette into the stock bottle.",
+        "process/nodes/#pour-stock-into-beaker-node/description": "Pour about 20 mL of the {{config.stockConcentrationM}} M {{word.stock}} into the {{noun.stock-beaker-1}}. Never put a pipette into the stock {{noun.stock-bottle-1}}.",
         "process/nodes/#fill-pipette-to-zero-node/description": "With the pump, draw the {{word.stock}} from the {{noun.stock-beaker-1}} up to the 0 mark of the pipette.",
         "process/nodes/#deliver-aliquot-to-line-node/description": "Let the {{word.stock}} run into the flask, then drop by drop, until the meniscus reaches the {{config.aliquotVolumeMl}} mL line.",
         "process/nodes/#draw-water-into-pipette-node/description": "Draw deionized water from the {{noun.water-beaker-1}} into the dropping pipette."

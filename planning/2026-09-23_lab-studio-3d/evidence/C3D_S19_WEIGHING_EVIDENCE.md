@@ -11,8 +11,9 @@ dissolves. With the same yes, a volumetric flask can now be poured from, so Dilu
 Make a Solution has just filled.
 
 One new question came out of that chaining, C20 in the plan's `DECISIONS_FOR_EMIL.md`. When Make a Solution ends,
-its flask is stoppered, and nothing takes the stopper out before Dilute pours from it. It is explained under
-"Known limits" below.
+its flask is stoppered, and nothing took the stopper out before Dilute poured from it. Emil answered "Take stopper
+out", and that is now built: when Dilute's stock arrives stoppered, Dilute begins by taking the stopper out. It is
+explained under "The stopper on the stock flask (C20)" below.
 
 ## What now works
 
@@ -207,6 +208,23 @@ The four test files that list parts now list the four new ones. They also list H
 - `acceptance.test.ts` checks every kind of each new part, plus Heat and Reweigh's six kinds. Heat and Reweigh
   has its two known heating warnings and nothing else.
 
+**After C20 was built**, all run again on 2026-11-22:
+
+- `npx tsc -p tsconfig.app.json --noEmit`: no errors.
+- `npm run practice3d:check`: every generated file matches; `npm run registries:check`: current.
+- `npm run c3d:check -- --parts`: the same seven failures and nothing new. Dilute on its own still completes in
+  12 steps, with every kind of stock, since it has the stopper step only inside an experiment.
+- Both experiment documents with the check script: make and dilute **ok** in 33 steps, with the same numbers as
+  before; weigh and dissolve **ok** in 15 steps, unchanged.
+- Vitest, 3D files only, in one run with `--pool=forks`: 25 files, 284 tests, all pass. Among them the new
+  `stopperHandOn.test.tsx`, 5 tests: Dilute's step as the parts library makes it; the two refusals; the Studio
+  adding it after Make a Solution; moving or removing a part, and the check's error and warning; and the 3D bench
+  lifting the stopper. The other 24 files are `specialise`, `catalogue`, `experimentEdits`, `experimentDocument`,
+  `experimentBuild`, `connections`, `lab3d`, `acceptance`, `labSteps`, `shelfRoutes`, `sameExperiment`, `share`,
+  `dissolvingStir`, `makingSolutionScene`, `milestoneA`, `milestoneB`, `player3DHandControl`, `workedOutMass`,
+  `stepRules`, `sceneToIntent`, `experimentSetup`, `weighAnimation`, `studio3d` and `startingItemInspector`. None
+  needed changing.
+
 **Intentionally not run:**
 
 - the whole Vitest suite (B1);
@@ -236,14 +254,16 @@ Solid, Make a Solution and Dilute on one bench of 15 items:
 2. **Make up the solution** (Make a Solution). It takes the same weighing boat, so what was weighed is what goes
    into the flask.
 3. **Dilute the stock** (Dilute). Since C19 its stock is the flask step 2 filled; the bench bottle of ready-made
-   solution is gone. It dilutes into its own flask with its own stopper, and shares the wash bottle, the water
-   beaker and the dropping pipette with step 2.
+   solution is gone. Since C20 it begins by taking out the stopper step 2 left in that flask. It dilutes into its
+   own flask with its own stopper, and shares the wash bottle, the water beaker and the dropping pipette with
+   step 2.
 
 Three setup fields with the parts' defaults: 1.06 g to weigh, a 10 mL aliquot, and a 0.1 M stock. The stock's
 concentration is the planned one, typed in, not worked out from the mass the student weighed; its help line says so.
 Two setup rules: at most 10 g of solid, and at most a 10 mL aliquot.
 
-Result: **ok, completes in 32 steps** (6 + 14 + 12), with no building diagnostics and no findings. The playback:
+Result: **ok, completes in 33 steps** (6 + 14 + 13), with no building diagnostics and no findings. Before C20 it
+was 32 steps; the extra one is Dilute's "Take the stopper out". The playback, the same as before C20:
 
 - the solid's mass, 1.06 g, and the made-up volume, 100 mL;
 - the aliquot, 10 mL, and the diluted volume, 100 mL;
@@ -261,6 +281,54 @@ This is the first half of the practice preparation.
 Result: **ok, completes in 15 steps** (6 + 9), with no diagnostics and no findings. The playback: the solid's mass,
 2.037 g; the water measured, 20 mL; at the end the boat is empty and the beaker holds 34 mL of sodium carbonate
 solution with all 2.037 g dissolved (20 mL of water, plus the boat's three rinses and the rod's rinse).
+
+## The stopper on the stock flask (C20)
+
+Emil answered C20 on 2026-11-22: "Take stopper out". Dilute gets one extra first step, taking the stopper out of
+its stock, and the Studio includes it only when the stock is handed on stoppered. It is built in 3D code only.
+Neither the runtime nor any shared file changed, so nothing had to come back to Emil.
+
+**What the parts library says now.** Make a Solution says it hands its flask on stoppered, and names the stopper.
+Dilute carries a step it can begin with, "Take the stopper out". It uses the registry's existing step for that
+(`atom.place.remove-stopper`), the same one Pack 1's transmittance dilution uses for its test tube. The stopper
+starts seated in the stock's flask and the student sets it on the bench. Dilute has the step only when an
+experiment says its stock arrives stoppered, and only when the stock is in a volumetric flask; asking for it on a
+bottle, or on a part with no such step, is refused with a sentence saying why.
+
+**What the Studio does.** Every time a part is added, moved or removed, the Studio walks the run order. A part that
+receives an item an earlier part left stoppered, and can take the stopper out, gets the step, with the stopper that
+earlier part put in. Every other part loses it. So Dilute straight after Make a Solution gets the step; move Dilute
+first, or take Make a Solution out, and the step goes. A part placed between them that does not use the flask
+leaves it alone. In the inspector the stopper shows as one of Dilute's items, named "the stopper in the stock's
+flask", with nothing to choose: which stopper it is follows from the run order.
+
+**What the check says.** A document can still be written by hand or loaded from a file, so the check compares it
+with the run order. If the document gives Dilute the step when no earlier part leaves a stopper in its stock, or
+names a different stopper from the one in it, that is an error, since the step could not be done. If the stock is
+stoppered and Dilute does not take the stopper out, that is a warning, since the runtime still lets the pour
+happen. For this experiment with the step taken away, the warning reads: The part "Dilute the stock" starts with
+"100 mL volumetric flask (stock solution)" still stoppered (the part "Make up the solution" leaves it so) and does
+not take the stopper out first.
+
+**One wording fix on the way.** Dilute's pour step said "Never put a pipette into the stock bottle", whatever the
+stock was in. It now names the kind: "stock flask" here, and still "stock bottle" for the bottle it has on its own.
+
+**The 3D bench needed nothing new.** The bench already lets a student lift a seated part off at the step that
+takes it off, and keeps it seated before that step. The new test file plays this on the composed experiment: just
+before the step the stopper is held in the flask; at the step it is still seated and free to lift; set down on
+the bench, the step completes, the stopper is off the flask and on the bench, and the run moves on to Dilute's
+own first step, placing its dilution flask.
+
+In the run, the stopper step is step 21, straight after Make a Solution's "Record the solution's appearance".
+Its text reads: "The stock solution is in the 100 mL volumetric flask (stock solution), still stoppered. Take the
+stopper out and set it on the bench before you pour from it."
+
+The files: in `src/studio3d/experiment/`, `partSheet.ts`, `partChoices.ts`, `document.ts`, `connections.ts`,
+`specialise.ts`, `compose.ts` and the new `stoppers.ts`, which follows stoppered items through the run order; in
+`src/studio3d/studio/experiment/`, `experimentEdits.ts`, `partEquipment.ts`, `ExperimentFlow.tsx` and
+`ExperimentInspector.tsx`; the two part modules, `dilution.mjs` and `makingSolution.mjs`; the regenerated
+`public/techniques-3d/catalogue.json`; this experiment document; and the new test,
+`src/studio3d/__tests__/stopperHandOn.test.tsx`.
 
 ## The coverage report
 
@@ -281,12 +349,13 @@ What the report now says:
 
 ## Known limits
 
-- **The stock flask is still stoppered when Dilute pours from it (C20).** Make a Solution ends with the flask
-  stoppered and inverted, which is right. Dilute then starts by pouring a working portion from it, but nothing
-  takes the stopper out first. The runtime does not stop a pour from a stoppered vessel, so the experiment plays
-  and its numbers are right. On the 3D bench, though, the student would tip the flask with its stopper still
-  seated. A part cannot add a step only when its stock happens to be stoppered, and an experiment's own steps
-  can only be records, calculations or teacher approvals. C20 asks Emil how to fix it.
+- **Dilute with the stopper step only works inside an experiment.** If that version of Dilute were played on its
+  own, the runtime would seat its starting stopper in the first volumetric flask on the bench, which is Dilute's
+  own dilution flask, not the stock. Inside an experiment this cannot happen: the stopper is the one Make a
+  Solution put into the stock flask. The Studio adds the step only inside an experiment, and no route plays a
+  part on its own, so no student meets it.
+- **A teacher cannot turn the stopper step off.** The Studio decides it from the run order. A teacher who wanted
+  the stock left open would have to change the run order.
 - **The whole practice preparation is not composed yet.** It would be: weigh the sodium carbonate, dissolve it;
   weigh the calcium chloride, dissolve it; then Precipitation, with the calcium chloride beaker as the sample and
   the carbonate beaker as the reagent. The parts allow it, but the figures do not line up yet. The carbonate
@@ -313,7 +382,7 @@ What the report now says:
 
 ## Follow-ups
 
-- **C20**, above: the stopper on the stock flask.
+- **A switch for the stopper step**, if a teacher ever wants the stock handed on open (above). 3D-only code.
 - **Compose the whole practice preparation** once the amounts are chosen (above).
 - **A solid material input for part sheets**, so Weigh a Solid, Make a Solution and Dissolve a Solid can offer any
   solid. 3D-only code.
@@ -338,5 +407,8 @@ What the report now says:
 - `164f0d3` The 3D player shows a solid stirred until it dissolves.
 - `a738e9f` Dissolve a Solid, the catalogue regenerated (with the flask as Dilute's possible stock and the two jobs
   that rule it out), and the tests.
-- The last commit: the chained experiment, the Weigh and Dissolve experiment, the check script printing beakers,
-  the solutions pack leaving the coverage list, and this note.
+- `1101e48` The chained experiment, the Weigh and Dissolve experiment, the check script printing beakers, the
+  solutions pack leaving the coverage list, and this note.
+- `36ab35b` C20's answer recorded in the repository's `DECISIONS.md`.
+- The last commit: C20 built (Dilute takes the stopper out of a stock handed on stoppered), the regenerated
+  catalogue, the experiment document with the step, the new test file, and this note.

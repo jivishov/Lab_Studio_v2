@@ -54,6 +54,8 @@ const itemChoiceLabel = (document: ExperimentDocument, part: DocumentPart, item:
  * uses, then a new item of each kind it allows; a new item of the kind it has now is offered only to stop sharing it
  * with another part. A job with nothing else to offer has no list. (Until S11 a job that allows one kind had no list
  * at all, so a teacher could not share, say, the balance between two parts; the rebuild of hard water needed six.)
+ * The stopper a part takes out of what it receives (C20) is named by the parts library and has no list: it is the
+ * one an earlier part left in, which the run order decides (`settleStoppers`).
  */
 export const jobRows = (document: ExperimentDocument, instanceId: string, entry: CatalogueTechnique, titleOf: (instanceId: string) => string): JobRow[] => {
   const part = document.parts.find((candidate) => candidate.instanceId === instanceId);
@@ -63,9 +65,14 @@ export const jobRows = (document: ExperimentDocument, instanceId: string, entry:
   return [...declared.map((job) => job.itemId), ...rest].map((itemId) => {
     const benchId = part.items[itemId];
     const item = document.bench.find((candidate) => candidate.id === benchId);
-    const job = declared.find((candidate) => candidate.itemId === itemId) ?? undeclaredJob(itemId, item);
+    const unstopper = entry.part.handsOn.unstopper;
+    const stopper = part.receivesStoppered && unstopper?.stopper.id === itemId ? unstopper : undefined;
+    const job = declared.find((candidate) => candidate.itemId === itemId)
+      ?? (stopper ? { itemId, label: stopper.label, kind: stopper.stopper.definitionId, allowedKinds: [stopper.stopper.definitionId] } as CatalogueJob : undefined)
+      ?? undeclaredJob(itemId, item);
     const sharedWith = usersOf(document, benchId).filter((other) => other !== part).map((other) => other.instanceId);
     const row: JobRow = { job, benchId, ...(item ? { item } : {}), sharedWith };
+    if (stopper) return row;
     const busy = new Set(Object.entries(part.items).filter(([other]) => other !== itemId).map(([, id]) => id));
     const onBench = document.bench.filter((candidate) => job.allowedKinds.includes(candidate.definitionId) && !busy.has(candidate.id));
     const kinds = job.allowedKinds.filter((kind) => !(item && kind === item.definitionId && !sharedWith.length));

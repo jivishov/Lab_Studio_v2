@@ -4,7 +4,7 @@ import type { Reaction } from "../chemistry/tables";
 import type { TechniqueDefinition, TechniqueInstanceIdBindings } from "../../domain/types";
 import type { CatalogueFile } from "./catalogue";
 import { isResultReference, type DocumentPart, type ExperimentDocument, type ResultReference } from "./document";
-import type { PartNeed, PartRecordKind, PartResult, PartWorkedOut } from "./partSheet";
+import type { PartHandsOn, PartNeed, PartRecordKind, PartResult, PartWorkedOut } from "./partSheet";
 
 /**
  * Result connections (stage S08 of the composable 3D plan, 2026-11-11): one part's value pointing at another part's
@@ -161,6 +161,8 @@ export interface PartConnections {
   formulaActionId?: string;
   /** The setting an experiment may work out from amounts (S17), when the part, or the preset, keeps it. */
   workedOut?: DeclaredWorkedOut;
+  /** Which jobs carry the work along, and the stopper a part hands on or takes out (C20); a preset keeps its part's. */
+  handsOn?: PartHandsOn;
 }
 
 /** A worked-out setting as compose reads it: the sheet's declaration, the setting's limits and the product's substance. */
@@ -197,11 +199,11 @@ export const declaredIn = (catalogue: Pick<CatalogueFile, "parts">): DeclaredFor
       return { workedOut: { ...declared, ...(soluteId ? { soluteId } : {}),
         ...(setting?.min !== undefined ? { min: setting.min } : {}), ...(setting?.max !== undefined ? { max: setting.max } : {}) } };
     };
-    if (part.id === id || part.techniqueId === id) return { results: part.results, needs: part.needs, ...formula, ...workedOut() };
+    if (part.id === id || part.techniqueId === id) return { results: part.results, needs: part.needs, ...formula, ...workedOut(), handsOn: part.handsOn };
     const preset = part.presets.find((entry) => entry.id === id);
     if (preset) {
       return { results: part.results.filter((result) => preset.results.includes(result.name)), needs: part.needs.filter((need) => preset.needs.includes(need.slot)),
-        ...formula, ...workedOut(preset.settings) };
+        ...formula, ...workedOut(preset.settings), handsOn: part.handsOn };
     }
   }
   return undefined;

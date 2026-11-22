@@ -218,7 +218,7 @@ const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
   // The values the part reads from earlier parts are in the Connections section, not here.
   const records = rows?.filter((row) => row.role === "name") ?? [];
   const remove = () => {
-    if (edit(`Remove ${card.title}`, (current) => removePart(current, part.instanceId), { selection: undefined })) {
+    if (edit(`Remove ${card.title}`, (current) => removePart(current, part.instanceId, catalogue), { selection: undefined })) {
       onToast(`Removed ${card.title}.`, { label: "Undo", run: experiment.undo });
     }
   };
@@ -240,9 +240,9 @@ const PartInspector = ({ experiment, card, cards, onToast, onPreview }: {
         <p className="s3d-small">Left empty, the part keeps its own title{technique ? `: “${technique.title}”` : ""}.</p>
         <div className="s3d-row">
           <button type="button" className="s3d-button" disabled={index === 0}
-            onClick={() => edit(`Move ${card.title} earlier`, (current) => movePart(current, part.instanceId, index - 1))}><Icon name="chevron-up" />Earlier</button>
+            onClick={() => edit(`Move ${card.title} earlier`, (current) => movePart(current, part.instanceId, index - 1, catalogue))}><Icon name="chevron-up" />Earlier</button>
           <button type="button" className="s3d-button" disabled={index === document.parts.length - 1}
-            onClick={() => edit(`Move ${card.title} later`, (current) => movePart(current, part.instanceId, index + 1))}><Icon name="chevron-down" />Later</button>
+            onClick={() => edit(`Move ${card.title} later`, (current) => movePart(current, part.instanceId, index + 1, catalogue))}><Icon name="chevron-down" />Later</button>
         </div>
       </Section>
       <Section title="Values">
