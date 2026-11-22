@@ -26,7 +26,8 @@ const USAGE = "Usage: coverage.mts [--out <file>] [--entry <technique>.<setting>
 /**
  * Candidate packs: families of techniques that share equipment and steps, grouped by hand from this report's own
  * figures (S19 part one). Every listed technique that is not yet a Studio part is in exactly one pack, or the
- * script stops. A note holds what the figures cannot show, with where it was found.
+ * script stops. A note holds what the figures cannot show, with where it was found. A finished pack leaves the
+ * list: "heating" did when its technique became the part "thermal-decomposition" (S19, 2026-11-22).
  */
 const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly string[]; note?: string }> = [
   { id: "solutions", title: "Weighing and making solutions", techniques: ["weighing", "making-solution", "dilution", "hard-water-practice-preparation"] },
@@ -46,12 +47,6 @@ const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly str
     techniques: ["hard-water-gravimetry", "tablet-separation", "gravimetric-vacuum-filtration", "two-stage-precipitate-drying", "hard-water-two-sample-inquiry", "inquiry-plan-approval"],
   },
   {
-    id: "heating",
-    title: "Heating and mass change",
-    techniques: ["thermal-decomposition-mass-loss"],
-    note: "The 2D experiment that uses it, green-chemistry-mixture-purification, plays in its own route (`customPlayerRoutes` in src/App.tsx), with its own model under src/investigations/purifyMixtureGreenChemistry/.",
-  },
-  {
     id: "titration",
     title: "Titration",
     techniques: ["titration-endpoint", "redox-titration", "beverage-ph-volume-titration", "ph-volume-formal-titration-trial", "titration-curve-analysis"],
@@ -61,6 +56,11 @@ const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly str
   { id: "qualitative", title: "Qualitative tests", techniques: ["bonding-solids-tests", "quick-ache-property-evidence", "equilibrium-rainbow-inquiry"] },
   { id: "extraction", title: "Extraction and recovery", techniques: ["quick-ache-extraction-recovery", "quick-ache-design-approval", "quick-ache-analysis-report"] },
 ];
+
+/** What the figures cannot show about an experiment, with where it was found. */
+const EXPERIMENT_NOTES: Readonly<Record<string, string>> = {
+  "green-chemistry-mixture-purification": "It plays in its own route (`customPlayerRoutes` in src/App.tsx), with its own model under src/investigations/purifyMixtureGreenChemistry/, so a 3D remake needs more than its part; `C3D_S19_HEATING_EVIDENCE.md` lists what.",
+};
 
 /** What a step of each interaction type does, in a teacher's words. */
 const TYPE_WORDS: Readonly<Record<ActionInteractionType, string>> = {
@@ -297,7 +297,9 @@ const ranked: Array<{ pack: (typeof PACKS)[number]; work: Work; alone: Work; unl
 const covered = new Set(coverage.filter((entry) => entry.status === "part").map((entry) => entry.id));
 const nothingDone = (): Done => ({ models: new Set(), abilities: new Set(), kinds: new Set() });
 const done = nothingDone();
-const unlocked = new Set<string>();
+// An experiment every technique of which is already a part needs no pack, so no pack is credited with it.
+const unlockedNow = open.filter((lab) => !ownBlocked(lab) && labTechniques(lab).every((id) => covered.has(id)));
+const unlocked = new Set(unlockedNow.map((lab) => lab.id));
 const remaining = [...PACKS];
 while (remaining.length) {
   const scored = remaining.map((pack) => {
@@ -416,6 +418,11 @@ say(
   "",
   "Ranked by experiments unlocked per unit of work, each pack counted after the ones above it, so models and step kinds an earlier pack makes are not counted again. Where two packs unlock the same share, the one covering more techniques per unit goes first. A pack that only prepares the way shows no experiment; the pack that completes one names it.",
   "",
+  ...(unlockedNow.length ? [
+    `${plural(unlockedNow.length, "experiment is", "experiments are")} unlocked already, so no pack is credited with ${unlockedNow.length === 1 ? "it" : "them"}:`,
+    ...unlockedNow.map((lab) => `- ${lab.title} (\`${lab.id}\`).${EXPERIMENT_NOTES[lab.id] ? ` ${EXPERIMENT_NOTES[lab.id]}` : ""}`),
+    "",
+  ] : []),
 );
 ranked.forEach(({ pack, work, alone: own, unlocks, closer }, index) => {
   const members = pack.techniques.map((id) => byId.get(id)!);
