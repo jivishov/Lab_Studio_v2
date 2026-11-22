@@ -111,9 +111,10 @@
       "unknown-acid-bottle",
       "wash-bottle",
       "sample-bottle-1l",
-      "distilled-water-bottle-2l"
+      "distilled-water-bottle-2l",
+      "volumetric-flask"
     ],
-    "rationale": "Stock containers and droppers from which a graduated device measures a stated volume. They originate the liquid but do not establish the measurement precision. The user-configured stock variants retain the permitted bottle delivery mode; only their stock capacities change, not measurement precision."
+    "rationale": "Stock containers and droppers from which a graduated device measures a stated volume. They originate the liquid but do not establish the measurement precision. The user-configured stock variants retain the permitted bottle delivery mode; only their stock capacities change, not measurement precision. A volumetric flask is a source once its solution is made up, so a solution made in it can be the stock a dilution draws from (C19, decided 2026-11-22)."
   },
   {
     "id": "solid-reagent-source",

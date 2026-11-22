@@ -901,10 +901,11 @@ const validateActionContract15 = (
     && !(actionVerb === "mix" && stringRecordField(input.parameters, "mixOperation") === "invert") && !benchSpec) errors.push(`${path} requires extractionOperation for this verb.`);
   // Swirling to dissolve (decided 2026-10-04) is the one dissolve done through the process control: it
   // names the vessel and the solid already in it, and the runtime dissolves that solid, never a new one.
+  // Stirring with a rod until the solid dissolves is done the same way (C19, decided 2026-11-22).
   const processControlDissolve = actionVerb === "dissolve" && isObject(input.interaction) && input.interaction.type === "recordNotebook";
   if (processControlDissolve || stringRecordField(input.parameters, "dissolveSoluteId") !== undefined) {
     if (actionVerb !== "dissolve") errors.push(`${path}.parameters.dissolveSoluteId is legal only on dissolve actions.`);
-    if (processControlDissolve && stringRecordField(input.parameters, "mixOperation") !== "swirl") errors.push(`${path} requires parameters.mixOperation "swirl" to dissolve through the process control.`);
+    if (processControlDissolve && !["swirl", "stir"].includes(stringRecordField(input.parameters, "mixOperation") ?? "")) errors.push(`${path} requires parameters.mixOperation "swirl" or "stir" to dissolve through the process control.`);
     if (processControlDissolve) requireString(errors, stringRecordField(input.parameters, "dissolveSoluteId"), `${path}.parameters.dissolveSoluteId`);
     requireString(errors, stringRecordField(input.parameters, "targetInstanceId"), `${path}.parameters.targetInstanceId`);
     requireString(errors, stringRecordField(input.parameters, "targetDefinitionId"), `${path}.parameters.targetDefinitionId`);

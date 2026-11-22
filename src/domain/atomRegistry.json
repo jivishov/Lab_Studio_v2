@@ -513,11 +513,13 @@
       "documentationLabel": "Dissolve a weighed solid in its own measured solvent portion",
       "verb": "dissolve",
       "allowedInteractionTypes": [
-        "pourInto"
+        "pourInto",
+        "recordNotebook"
       ],
       "effectContract": {
         "classes": [
-          "apparatus-material-instrument-state"
+          "apparatus-material-instrument-state",
+          "evidence-recording"
         ],
         "targets": [
           {
@@ -528,6 +530,9 @@
           },
           {
             "domain": "instrument"
+          },
+          {
+            "domain": "evidence"
           }
         ]
       },
