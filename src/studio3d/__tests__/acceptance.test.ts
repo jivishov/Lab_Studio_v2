@@ -261,7 +261,7 @@ describe("S03 checks on made-up cases", () => {
   });
 
   it("lets a dissolve step turn a solid into a solution, its substance still counted (S19)", () => {
-    const solute = { id: "sodium-carbonate", label: "Sodium carbonate", amount: 1.06, unit: "g" };
+    const solute = { id: "sodium-carbonate", label: "Sodium carbonate", amount: 1.06, unit: "g" as const };
     const before = ledgerOf(stateOf(["flask", contents({ kind: "mixture", volumeMl: 50, massG: 1.06, solutes: [solute] })]));
     const after = ledgerOf(stateOf(["flask", contents({ kind: "solution", volumeMl: 50, solutes: [solute] })]));
     const [change, ...others] = ledgerChanges(before, after);
