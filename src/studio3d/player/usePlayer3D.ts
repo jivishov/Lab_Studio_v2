@@ -76,6 +76,8 @@ export interface BenchOpAnimation {
   after: SceneContents;
   /** A chromatography strip developing (Pack 3a): the strip as the runtime has it once the solvent has risen. */
   strip?: SceneStrip;
+  /** A solid stirred until it dissolves (C19): the stir draws the vessel's contents changing from `before` to `after`. */
+  dissolves?: boolean;
   id: number;
 }
 
@@ -490,6 +492,16 @@ export const usePlayer3D = (definition: RuntimeDefinition, initialMode: RuntimeS
       if (vesselId) {
         pourSeq.current += 1;
         setSwirl({ vesselId, staging: pourStagingScene(before, next, definition, { sourceId: vesselId, targetId: vesselId }),
+          before: contentsIn(before, vesselId), after: contentsIn(next, vesselId), id: pourSeq.current });
+      }
+    } else if (!failed && result.action.verb === "dissolve" && result.action.parameters.mixOperation === "stir") {
+      // A solid stirred until it dissolves (C19, decided 2026-11-22): the rod standing in the beaker stirs, its
+      // contents drawn as they were, then as the runtime has them. No minutes are stated, so no clock runs.
+      const vesselId = result.request.targetInstanceId;
+      if (vesselId) {
+        pourSeq.current += 1;
+        setBenchOpRun({ operation: "stir", vesselId, label: "Stirring", dissolves: true,
+          staging: pourStagingScene(before, next, definition, { sourceId: vesselId, targetId: vesselId }),
           before: contentsIn(before, vesselId), after: contentsIn(next, vesselId), id: pourSeq.current });
       }
     }

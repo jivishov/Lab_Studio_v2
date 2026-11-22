@@ -343,7 +343,7 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
       // Drawn over what is left of the clock, so the bench and the clock end together.
       const seconds = run.clockSeconds !== undefined
         ? Math.max(0.1, run.clockSeconds - (performance.now() - (run.startedAt ?? performance.now())) / 1000) : 3;
-      if (run.operation === "stir") await engine.animateStir(run.vesselId, seconds);
+      if (run.operation === "stir") await engine.animateStir(run.vesselId, seconds, undefined, run.dissolves ? { before: run.before, after: run.after } : undefined);
       // The solvent climbs the strip and carries the dyes up with it (Pack 3a).
       else if (run.operation === "develop" && run.strip) await engine.animateStripDevelop(run.vesselId, run.strip, seconds);
       else if (run.operation === "settle-precipitate" || run.operation === "dry-in-oven" || run.operation === "cool-on-pad"
@@ -685,8 +685,12 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
   const swirlVesselId = typeof swirlParams?.targetInstanceId === "string" ? swirlParams.targetInstanceId : undefined;
   const isSwirlTarget = (id: string): boolean => Boolean(swirlVesselId) && id === swirlVesselId;
   // Stirring with the rod (Pack 2): a click on the beaker or the rod standing in it, Enter on either,
-  // the step card's Stir, or a closed hand moved in a circle.
-  const stirVesselId = player.benchOp?.operation === "stir" ? player.benchOp.vesselInstanceId : undefined;
+  // the step card's Stir, or a closed hand moved in a circle. Stirring a solid until it dissolves (C19,
+  // decided 2026-11-22) is done the same ways, and dissolves the solid in the beaker.
+  const stirDissolveParams = runtime.expectedAction?.verb === "dissolve" && runtime.expectedAction.parameters.mixOperation === "stir" && !flow.nodeCompleted
+    ? runtime.expectedAction.parameters : undefined;
+  const stirVesselId = player.benchOp?.operation === "stir" ? player.benchOp.vesselInstanceId
+    : typeof stirDissolveParams?.targetInstanceId === "string" ? stirDissolveParams.targetInstanceId : undefined;
   // A drying stage's time on the clock (Pack 2 decision 9): the oven (a model that heats inside a door) is not opened
   // before it is up.
   const refuseEarlyOpen = (instanceId: string): boolean => {
@@ -1136,6 +1140,7 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
     : markStep ? `Drag the pipette onto the ${markVesselLabel} and let go to hold it there, or use the step card. Right-drag to look around.`
     : invertVesselId ? `Click the stoppered ${invertVesselNoun} to invert it, or use Invert in the step card. Right-drag to look around.`
     : swirlVesselId ? "Click the flask to swirl it until the solid dissolves, or use Swirl in the step card. Right-drag to look around."
+    : stirDissolveParams && stirVesselId ? "Click the beaker to stir it with the rod until the solid dissolves, or use Stir in the step card. Right-drag to look around."
     : stirVesselId ? "Click the beaker to stir it with the rod, or use Stir in the step card. Right-drag to look around."
     : player.benchOp?.operation === "settle-precipitate" ? "Leave the beaker still: use Wait in the step card while the precipitate settles."
     : foldPaperId ? (scene.bench.find((i) => i.instanceId === foldPaperId)?.placement.kind === "bench"

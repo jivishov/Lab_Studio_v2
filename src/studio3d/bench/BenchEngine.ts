@@ -1496,9 +1496,12 @@ export class BenchEngine {
    * `stir-with`, S14): its tip sweeps round the
    * floor of the vessel while its top circles near the rim, `turns` times in `seconds`; presentation
    * only, after the runtime has recorded the stir, or while a portion is poured in. Resolves at once
-   * under reduced motion or when nothing stands in the vessel to stir with.
+   * under reduced motion or when nothing stands in the vessel to stir with. A solid stirred until it
+   * dissolves (C19, decided 2026-11-22) passes `contents`: drawn as they were until the last quarter of
+   * the stir, then as the runtime has them, as a swirl draws them.
    */
-  animateStir(vesselId: string, seconds: number, turns = Math.max(2, Math.round(seconds * 1.2))): Promise<void> {
+  animateStir(vesselId: string, seconds: number, turns = Math.max(2, Math.round(seconds * 1.2)),
+    contents?: { before: SceneContents; after: SceneContents }): Promise<void> {
     this.stopMixRun();
     const vessel = this.items.get(vesselId);
     const rods = (this.lastScene?.bench ?? []).filter((item) => item.placement.kind === "seated"
@@ -1507,9 +1510,13 @@ export class BenchEngine {
     if (!vessel || !views.length || this.options.reducedMotion || seconds <= 0) return Promise.resolve();
     const axis = vessel.root.position.clone();
     const ease = (u: number): number => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
+    const entry = vessel.entry;
+    if (contents && entry) this.replaceContents(vessel, buildContents(entry, contents.before));
+    let swapped = false;
     let elapsed = 0;
     return new Promise((resolve) => {
       const finish = () => {
+        if (contents && entry && !swapped && this.items.get(vesselId) === vessel) this.replaceContents(vessel, buildContents(entry, contents.after));
         this.poseSeatedChildren(vesselId);
         this.shadowsDirty = true;
         this.requestRender();
@@ -1522,6 +1529,10 @@ export class BenchEngine {
         // Starts and ends where it rests; the sweep eases in and out.
         const angle = 2 * Math.PI * turns * ease(u);
         const turn = new THREE.Quaternion().setFromAxisAngle(UP, angle);
+        if (contents && entry && !swapped && u > 0.75) {
+          swapped = true;
+          this.replaceContents(vessel, buildContents(entry, contents.after));
+        }
         this.poseSeatedChildren(vesselId);
         for (const view of views) {
           view.root.position.sub(axis).applyQuaternion(turn).add(axis);

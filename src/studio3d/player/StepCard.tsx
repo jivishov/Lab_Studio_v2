@@ -157,6 +157,7 @@ export const StepCard = ({ player, controls, onShowMe, onHoldOver, holdOverReady
                 : player.benchOp ? player.benchOp.control
                 : player.chromStep ? player.chromStep.control
                 : runtime.expectedAction?.parameters.mixOperation === "swirl" ? "Swirl"
+                : runtime.expectedAction?.parameters.mixOperation === "stir" ? "Stir"
                 : runtime.expectedAction?.parameters.mixOperation === "invert"
                   ? `Invert (${runtime.state.mixInversions?.[runtime.expectedAction.id] ?? 0} of ${Number(runtime.expectedAction.parameters.inversions ?? 10)})`
                   : "Record"}
