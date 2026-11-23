@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { displayedReading, instrumentDisplay } from "../adapters/instrumentDisplay";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
 import { buildFromDocument, type BuildResult } from "../experiment/build";
@@ -85,6 +86,27 @@ describe("The timed reaction parts", () => {
     expect(calculation("second-order-fit")).toEqual([expect.closeTo(0.896, 3), "R^2", true]);
     expect(calculation("order-w")).toEqual([1, "order", true]);
     expect(calculation("k-star")).toEqual([expect.closeTo(0.01193, 5), "s^-1", true]);
+  });
+
+  it("show each reading on the spectrophotometer in turn, as the time for it comes (C22)", async () => {
+    const { build } = await library();
+    const built = builtOf(await build(await evidence(SAVED)));
+    // What the display shows after each step, step by step through the whole run.
+    const shown = new Map<string, string | undefined>();
+    const played = autoPlay(built.lab, {
+      answers: {},
+      observe: (state, node) => {
+        const photometer = state.equipmentInstances.find((item) => item.definitionId === "spectrophotometer");
+        if (node && photometer) shown.set(node.id, displayedReading(instrumentDisplay("photometer-settings-status-and-entry", built.lab, state, photometer)));
+      },
+    });
+    expect(played.completes).toBe(true);
+    // Once a reading's time is noted the display shows that time's reading, and still shows it when it is read.
+    expect(READINGS.map((_, index) => shown.get(`reading-${index + 1}--note-time-node`)))
+      .toEqual(READINGS.map(([, absorbance]) => `A\u2009${absorbance}`));
+    expect(shown.get("reading-8--record-absorbance-node")).toBe("A\u20090.032");
+    // The calibration's cuvettes, each read once, show their one reading.
+    expect(shown.get("read-05--read-absorbance-node")).toBe("A\u20090.19");
   });
 
   it("go together in the Studio: each reading takes the cuvette the one before it hands on, the instrument is picked by hand", async () => {

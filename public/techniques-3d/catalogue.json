@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-ca2432ad",
+  "version": "catalogue-fnv1a-c9a080e7",
   "parts": [
     {
       "schemaVersion": 1,
@@ -3579,7 +3579,7 @@
           "label": "The absorbance at that time",
           "unit": "absorbance",
           "min": 0,
-          "help": "The reading recorded at that time; it is written in the notebook, not shown on the display. The crystal violet fading's profile gives 0.397 at 15 s.",
+          "help": "The reading the display shows at that time, and the one recorded in the notebook. The crystal violet fading's profile gives 0.397 at 15 s.",
           "valueType": "number",
           "defaultValue": 0.397
         }

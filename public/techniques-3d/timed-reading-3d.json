@@ -116,6 +116,7 @@
         "label": "Absorbance",
         "photometricQuantity": "absorbance",
         "instrumentReadingValue": "{{config.absorbanceReading}}",
+        "teacherPreparedReading": "{{config.absorbanceReading}}",
         "unit": "absorbance"
       },
       "prerequisites": [],

@@ -154,6 +154,11 @@ const QUANTITY_UNIT: Record<string, string> = { percentTransmittance: "%T", abso
  * The photometer's reading, once it is zeroed on the blank: with the blank in the slot 100 %T (the
  * meaning of zeroing on it); with a sample, the reading the teacher prepared for that cuvette, in
  * the quantity its read step declares (`teacherPreparedReading`). Otherwise nothing.
+ *
+ * The read step is the cuvette's next one not yet done, in the order the steps run, or its last once
+ * every one is done (C22, 2026-11-23). A cuvette read once, as in every shipped 3D experiment, shows
+ * its one reading before and after it is taken; a cuvette read at several times, as in a timed
+ * reaction, shows each reading in turn.
  */
 const photometerReadout = (definition: DefinitionWithActions, state: RuntimeState, instance: EquipmentInstance, zeroed: boolean): DisplayLine | undefined => {
   if (!zeroed) return undefined;
@@ -163,7 +168,9 @@ const photometerReadout = (definition: DefinitionWithActions, state: RuntimeStat
   const actions = actionsFor(definition, instance.id);
   const blank = actions.find((action) => action.parameters.photometerOperation === "zero");
   if (blank?.parameters.cuvetteInstanceId === cuvette.id) return { key: READOUT_KEY, text: `100${THIN}%T`, source: "bench" };
-  const read = actions.find((action) => action.parameters.photometerOperation === "read" && action.parameters.cuvetteInstanceId === cuvette.id);
+  const reads = inStepOrder(definition, actions.filter((action) =>
+    action.parameters.photometerOperation === "read" && action.parameters.cuvetteInstanceId === cuvette.id));
+  const read = reads.find((action) => !definitionNodeCompleted(definition, state, action.id)) ?? reads.at(-1);
   const prepared = num(read?.parameters.teacherPreparedReading);
   const unit = QUANTITY_UNIT[String(read?.parameters.photometricQuantity)];
   if (prepared === undefined || !unit) return undefined;
@@ -216,10 +223,23 @@ const photometerLines = (definition: DefinitionWithActions, state: RuntimeState,
   return readout ? [...lines, readout] : [...lines, ...learnerEntryLines(definition, state, instance.id)];
 };
 
+/** The steps of a process, if the definition has one. */
+const processNodes = (definition: DefinitionWithActions): Array<{ id: string; actionId?: string }> =>
+  (definition as { process?: { nodes: Array<{ id: string; actionId?: string }> } }).process?.nodes ?? [];
+
+/** Actions in the order their steps run; one with no step keeps its place, after those with one. */
+const inStepOrder = (definition: DefinitionWithActions, actions: ActionDefinition[]): ActionDefinition[] => {
+  const nodes = processNodes(definition);
+  const position = (action: ActionDefinition) => {
+    const index = nodes.findIndex((node) => node.actionId === action.id);
+    return index < 0 ? nodes.length : index;
+  };
+  return [...actions].sort((a, b) => position(a) - position(b));
+};
+
 /** Whether the node that runs `actionId` is complete. */
 const definitionNodeCompleted = (definition: DefinitionWithActions, state: RuntimeState, actionId: string): boolean => {
-  const process = (definition as { process?: { nodes: Array<{ id: string; actionId?: string }> } }).process;
-  return Boolean(process?.nodes.some((node) => node.actionId === actionId && state.completedNodes.includes(node.id)));
+  return processNodes(definition).some((node) => node.actionId === actionId && state.completedNodes.includes(node.id));
 };
 
 /** The display model for one instrument instance under its registry policy. */

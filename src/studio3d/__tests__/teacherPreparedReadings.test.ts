@@ -1,8 +1,8 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
-import type { AttachmentRelation, EquipmentInstance, RuntimeState, TechniqueDefinition } from "../../domain/types";
+import type { ActionDefinition, AttachmentRelation, EquipmentInstance, RuntimeState, TechniqueDefinition } from "../../domain/types";
 import { createRuntimeState } from "../../runtime";
 import { DEFAULT_EMPTY_MASS_G, displayedReading, instrumentDisplay, READOUT_KEY, readingShownFor } from "../adapters/instrumentDisplay";
 
@@ -95,5 +95,59 @@ describe("the photometer's reading", () => {
 
   it("shows nothing with an empty slot", () => {
     expect(readout(blanked(createRuntimeState(technique)))).toBeUndefined();
+  });
+
+  it("keeps showing a cuvette's one reading after it is read", () => {
+    const readNode = technique.process.nodes.find((node) =>
+      technique.actions.find((action) => action.id === node.actionId)?.parameters.photometerOperation === "read")!;
+    const state = inSlot(blanked(createRuntimeState(technique)), "sample-cuvette-1");
+    expect(readout({ ...state, completedNodes: [...state.completedNodes, readNode.id] })?.text).toBe(`42.5${T}%T`);
+  });
+
+  it("shows each reading in turn for a cuvette read at several times, in the order the steps run (C22)", () => {
+    // Three timed reads of one cuvette, listed out of order, with steps in time order.
+    const read = (id: string, absorbance: number) => ({ id, verb: "observe", label: id, parameters: {
+      photometerInstanceId: "spectrophotometer-1", photometerOperation: "read", cuvetteInstanceId: "sample-cuvette-1",
+      photometricQuantity: "absorbance", teacherPreparedReading: absorbance } }) as unknown as ActionDefinition;
+    const timed = {
+      actions: [read("read-3", 0.193), read("read-1", 0.397), read("read-2", 0.277)],
+      process: { nodes: ["read-1", "read-2", "read-3"].map((id) => ({ id: `${id}-node`, actionId: id })) },
+    };
+    const state = inSlot(blanked(createRuntimeState(technique)), "sample-cuvette-1");
+    const shown = (completedNodes: string[]) =>
+      instrumentDisplay("photometer-settings-status-and-entry", timed, { ...state, completedNodes }, photometer(state)).lines.find((l) => l.key === READOUT_KEY)?.text;
+    expect([shown([]), shown(["read-1-node"]), shown(["read-1-node", "read-2-node"]), shown(["read-1-node", "read-2-node", "read-3-node"])])
+      .toEqual([`A${T}0.397`, `A${T}0.277`, `A${T}0.193`, `A${T}0.193`]);
+  });
+
+  it("shows what it showed before C22 in every shipped definition: no cuvette read twice has a reading to show", () => {
+    // The display used to take a cuvette's first read step; now its next one not yet done. They differ only for a
+    // cuvette read more than once with a prepared reading. Every shipped definition is read here, 2D and 3D.
+    const folders = ["techniques", "techniques-3d", "labs", "labs-3d", join("labs-3d", "documents")];
+    const readTwice: string[] = [];
+    for (const folder of folders) {
+      for (const file of readdirSync(join(process.cwd(), "public", folder)).filter((name) => name.endsWith(".json")).sort()) {
+        const definition = JSON.parse(readFileSync(join(process.cwd(), "public", folder, file), "utf8")) as { actions?: unknown };
+        if (!Array.isArray(definition.actions)) continue;
+        const reads = new Map<string, ActionDefinition[]>();
+        for (const action of definition.actions as ActionDefinition[]) {
+          if (action.parameters?.photometerOperation !== "read") continue;
+          const key = `${String(action.parameters.photometerInstanceId ?? action.parameters.targetInstanceId)}/${String(action.parameters.cuvetteInstanceId)}`;
+          reads.set(key, [...(reads.get(key) ?? []), action]);
+        }
+        for (const [key, actions] of reads) {
+          if (actions.length < 2) continue;
+          readTwice.push(`${folder}/${file} ${key}`);
+          expect(actions.filter((action) => action.parameters.teacherPreparedReading !== undefined), `${file} ${key}`).toEqual([]);
+        }
+      }
+    }
+    // These four, all 2D, show the learner's entry and no reading, before and after the change.
+    expect(readTwice).toEqual([
+      "techniques/blue1-percent-transmittance.json i1-spectrophotometer/i1-unknown-cuvette",
+      "techniques/brass-spectrophotometry.json spectrophotometer/measurement-cuvette",
+      "techniques/brass-spectrophotometry.json spectrophotometer/salt-a-scan-cuvette",
+      "techniques/brass-spectrophotometry.json spectrophotometer/salt-b-scan-cuvette",
+    ]);
   });
 });

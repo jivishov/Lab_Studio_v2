@@ -17,10 +17,9 @@ import {
  * and the record step only copies it. The numbers are the shipped Rate Law of Crystal Violet Fading's bindings
  * (`public/labs/crystal-violet-rate-law.json`, kinetics-reading-1 to -8): 15 s and 0.397 for the first reading.
  *
- * The spectrophotometer's display does not show this reading. The 3D display shows the reading the teacher prepared
- * for the cuvette in the slot (`teacherPreparedReading`, src/studio3d/adapters/instrumentDisplay.ts), taken from the
- * first read step that names that cuvette; eight readings of one cuvette would all show the first one's value, so
- * the part leaves the display blank rather than show a wrong number, and the student reads the value in the notebook.
+ * The spectrophotometer's display shows the same reading (`teacherPreparedReading`). The 3D display takes it from the
+ * cuvette's next read step not yet done (src/studio3d/adapters/instrumentDisplay.ts, C22, 2026-11-23), so a cuvette
+ * read at eight times shows each time's reading in turn.
  *
  * No clock is on the bench (C21): the time is the set time, as the shipped step records it.
  *
@@ -58,6 +57,7 @@ const actions = [
     label: "Absorbance",
     photometricQuantity: "absorbance",
     instrumentReadingValue: "{{config.absorbanceReading}}",
+    teacherPreparedReading: "{{config.absorbanceReading}}",
     unit: "absorbance",
   }, {
     atomId: "atom.observe.read-photometer",
@@ -136,7 +136,7 @@ const built = partFrom(template, {
     { slot: "elapsedTimeS", label: "Time of the reading", unit: "s", min: 0,
       help: "Seconds after time zero when this reading is taken; the student notes it. The crystal violet fading reads every 30 s from 15 s to 225 s." },
     { slot: "absorbanceReading", label: "The absorbance at that time", unit: "absorbance", min: 0,
-      help: "The reading recorded at that time; it is written in the notebook, not shown on the display. The crystal violet fading's profile gives 0.397 at 15 s." },
+      help: "The reading the display shows at that time, and the one recorded in the notebook. The crystal violet fading's profile gives 0.397 at 15 s." },
   ],
   needs: [
     { slot: "wavelengthMeasurementId", kind: "measurement", unit: "nm", label: "the wavelength the spectrophotometer was zeroed at", standIn: "set-wavelength" },
