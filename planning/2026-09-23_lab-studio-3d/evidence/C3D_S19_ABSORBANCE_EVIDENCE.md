@@ -1,29 +1,34 @@
 # Composable 3D, stage S19: the colour and absorbance pack
 
-Built 2026-11-22 on `claude/lab-studio-3d`, starting from `f56e9a5` (C20 built, the end of the weighing pack).
-Nothing was pushed, merged or deployed.
+Built 2026-11-22 and 2026-11-23 on `claude/lab-studio-3d`, starting from `f56e9a5` (C20 built, the end of the
+weighing pack). Nothing was pushed, merged or deployed.
 
 The pack lists ten techniques from two shipped experiments: Spectroscopy of Blue #1 Dye in a Sports Drink and
-Rate Law of Crystal Violet Fading Using Beer's Law. The crystal violet experiment now plays in 3D almost whole,
-as saved experiments built from five new Studio parts:
+Rate Law of Crystal Violet Fading Using Beer's Law. Both now play in 3D in part, as saved experiments built from six
+new Studio parts:
 
-- the dilution series, through Mix a Dilution from Measured Volumes;
+- the dilution series, through Mix a Dilution from Measured Volumes (crystal violet and Blue #1 alike);
 - the calibration, through Blank the Spectrophotometer and Read a Sample's Absorbance;
+- Blue #1's readings, through Read a Sample's Percent Transmittance;
 - the kinetics, through Start a Timed Reaction and Read Absorbance at a Set Time;
-- the integrated rate-law comparison, as the experiment's own calculation steps.
+- the integrated rate-law comparison and Blue #1's conversions, as the experiments' own calculation steps.
 
 The saved experiment `evidence/S19_cv_fading.experiment.json` makes four standards, fits the calibration line,
 starts the fading, reads it eight times and finds the order and the rate constant, all with the shipped numbers,
-in 108 steps with nothing for the 3D check to report. It leaves out three things:
+in 108 steps with nothing for the 3D check to report. `evidence/S19_blue1_calibration.experiment.json` makes six
+Blue #1 standards, reads each one's percent transmittance and turns it into decimal transmittance and absorbance,
+in 107 steps, also with nothing to report. What they leave out:
 
-- the 25 micromolar calibration point, for a reason given below;
+- the 25 micromolar crystal violet point and Blue #1's two end standards, for the reasons given below;
+- the sports drink, and Blue #1's class pooling, plots and calibration fit;
 - the shipped design and approval steps;
 - the waste treatment, which Emil chose to leave out of 3D for now (C21).
 
-The pack stopped twice, as the brief asks. The first time, for figures no shipped file gives: Emil answered C21 (below).
-The second time, for Blue #1, which still lacks numbers, and for one small change to shared 3D display code.
-Those are C22 in the plan's `DECISIONS_FOR_EMIL.md`. Nothing in the pack has changed shared code or data, no
-shipped 3D file has changed, and no new 3D model was made.
+The pack stopped twice, as the brief asks, and Emil answered both times. C21 settled the figures no shipped file
+gave for crystal violet. C22 settled Blue #1's numbers, which come from Emil's own Blue #1 app, and allowed one
+change to 3D display code every 3D experiment shares. Nothing in the pack changed shared code or data (the
+runtime, `src/domain/`, the registries). No shipped 3D file has changed apart from the regenerated catalogue, and
+no new 3D model was made.
 
 ## Emil's answers that shaped the pack (C21)
 
@@ -33,13 +38,33 @@ recommendation of making neither." What they mean here:
 
 - **The wavelengths.** The spectrophotometer defaults to 590 nm for crystal violet, as a teacher setting that can
   be changed. 590 nm, and the 630 nm for Blue #1, are the values commonly quoted, which Emil accepted. They do not
-  come from his handouts, and no shipped file gives them. Only 590 nm is used so far, because Blue #1 is not built.
+  come from his handouts, and no shipped file gives them. Emil's own Blue #1 app also uses 630 nm (C22).
 - **The waste treatment** stays out of 3D, so the crystal violet experiment ends after the readings and the
   analysis. Its cleanup and waste safety notes go with it.
-- **The Blue #1 stock concentration** has no default; the teacher types it in. See C22 for why that cannot yet be
-  built.
+- **The Blue #1 stock concentration** was to have no default, the teacher typing it in. That could not be built
+  as it stood (no Studio setting starts empty), and C22 replaced it: the stock is a default the teacher can change.
 - **No new models.** The existing distilled water bottle stands in for the 1 L one; the marker, the stopwatch and
   the pH paper stay off the 3D bench, so the readings play without a clock.
+
+## Emil's answers to the second stop (C22)
+
+Given 2026-11-23 and relayed by the session that started the pack: "C:\Users\EmilJivishov\Projects\virtual_lab\experiments\spectrophotometry_3D\v2-studio
+For the blue stock concentration and the ratings refer to the app in this path. And for the other ones, for the
+items 3 and 4, go with the recommendations." ("Ratings" means the readings.) What that meant here:
+
+- **The Blue #1 stock and readings** are taken from Emil's Blue #1 app, read only: nothing in `virtual_lab` was
+  edited, built or run. The app works out each reading from a table, so the readings for the shipped volumes were
+  worked out the way the app does; the working is under "Where the numbers come from". They are the defaults of
+  teacher settings, like the wavelength, so no shared change was needed. They are Emil's app's numbers, chosen by
+  him.
+- **The spectrophotometer's display** now shows the reading of the cuvette's next read step not yet done, instead
+  of its first read step (`src/studio3d/adapters/instrumentDisplay.ts`, commit `711b8c1`). In every shipped
+  definition, 2D or 3D, no cuvette with a prepared reading is read more than once, so nothing they show changes; a
+  test reads every one of them to prove it. The timed reading now shows each time's absorbance on the instrument.
+- **The sample rack and the data collection interface** stay off the 3D bench; neither model was made.
+
+The answer is recorded in the plan's `DECISIONS_FOR_EMIL.md` (C22) and in the repository's `DECISIONS.md`
+(commit `32eb874`).
 
 ## The parts
 
@@ -97,6 +122,13 @@ stopper out. The reading only goes ahead if the instrument was zeroed at the wav
 Spectrophotometer set: the part reads that result and looks for the zero note. The default reading is 0.19, the
 shipped calibration's 5 micromolar value. Played alone, it does the blanking steps first as stand-ins (10 steps).
 
+**Read a Sample's Percent Transmittance** (`photometerTransmittance.mjs`, part `photometer-transmittance`, preset
+`photometer-transmittance-3d`, commit `5d53df7`) is the same part reading percent transmittance instead, from 0 to
+100 %T, as the shipped Blue #1 Percent-Transmittance Measurement reads it. Both parts now come from one builder in
+`photometerReading.mjs`; the absorbance part's generated files did not change by a byte. Its defaults are from
+Emil's Blue #1 app: 630 nm, the 4 mL stock / 6 mL water standard (0.924 micromolar) and 77 %T. Every one is a
+setting. Played alone it takes 10 steps; in an experiment, the same five (six when the tube comes stoppered).
+
 **Start a Timed Reaction** (`timedReaction.mjs`, part `timed-reaction`, preset `timed-reaction-3d`, commit
 `43a729c`) starts the fading in eleven steps in an experiment:
 
@@ -123,8 +155,9 @@ the three. It plays alone with every choice (12 steps, with the spectrophotomete
 3. record it.
 
 Each copy is set to its time and its reading, 15 s and 0.397 by default. It receives the cuvette and hands it on,
-so the next copy reads the same mixture. Played alone, it blanks the instrument and puts a cuvette of mixture in
-first, as stand-ins (9 steps).
+so the next copy reads the same mixture. Since C22 the spectrophotometer shows each copy's reading in turn, as its
+time comes (commit `711b8c1`); before, the display stayed blank and the reading was only in the notebook. Played
+alone, it blanks the instrument and puts a cuvette of mixture in first, as stand-ins (9 steps).
 
 The words "kinetic", "timer" and "reaction start" are kept out of the two timed parts on purpose. The runtime
 turns off its ordinary check that liquid is neither made nor lost for steps named that way. Without those words,
@@ -132,7 +165,7 @@ the check runs: the 3D check confirms 5 + 5 mL in the tube, 3 mL in the cuvette,
 
 ## The experiments
 
-All three are saved in `planning/2026-09-23_lab-studio-3d/evidence/`; none is shipped.
+All four are saved in `planning/2026-09-23_lab-studio-3d/evidence/`; none is shipped.
 
 **Four Crystal Violet Standards** (`S19_cv_standards.experiment.json`, commit `17e2789`). Four copies of Mix a
 Dilution share one stock bottle, one cylinder and one water bottle, each with its own tube and stopper, set to
@@ -171,6 +204,21 @@ It plays in 108 steps with nothing for the 3D check to report. Its results:
 
 Its safety notes are the shipped experiment's first two, word for word, the ones that name sodium hydroxide.
 
+**Blue #1 Calibration** (`S19_blue1_calibration.experiment.json`, commit `5d53df7`). Six copies of Mix a Dilution
+make the standards from one bottle of 2.31 micromolar Blue #1 stock (34 mL, as the shipped Blue #1 bench has it):
+8 + 2, 6 + 4, 4 + 6, 3 + 7, 2 + 8 and 1 + 9 mL of stock and water. The spectrophotometer is zeroed once at 630 nm,
+and each standard is read in its own cuvette with Read a Sample's Percent Transmittance. Then, as the experiment's
+own steps, each reading is turned into decimal transmittance, T = (%T)/100, as the shipped Blue #1 Class
+Calibration does, and then into absorbance, A = -log T, as Emil's app does. It plays in 107 steps with nothing
+for the 3D check to report:
+- the concentrations are 1.848, 1.386, 0.924, 0.693, 0.462 and 0.231 micromolar, every calculation passed;
+- the readings, also shown on the instrument, are 58, 65.1, 77, 81, 87 and 95 %T;
+- the absorbances are 0.2366, 0.1864, 0.1135, 0.0915, 0.0605 and 0.0223, every conversion passed;
+- each cuvette holds 3 mL and each tube 7 mL; the stock has 10 mL left and the water 14 mL.
+
+Its two safety notes are the shipped Blue #1 experiment's first and third, word for word; the second is about
+disposal, which stays out with the waste treatment (C21).
+
 ## Where the numbers come from
 
 - 25.0 micromolar crystal violet, 40 mL in a sample bottle; 50 mL of distilled water; four standards of 2, 4, 6
@@ -189,15 +237,53 @@ Its safety notes are the shipped experiment's first two, word for word, the ones
 - The fading's safety notes: `public/labs/crystal-violet-rate-law.json`, its first two. The calibration's and the
   standards' two notes are cut down from them, keeping only what applies with no sodium hydroxide on the bench.
 
+Blue #1's numbers are Emil's app's, chosen by him (C22). The app is
+`virtual_lab/experiments/spectrophotometry_3D/v2-studio`; the file is `src/model.js` unless said otherwise.
+
+- The stock, 2.31 micromolar: line 5, `STOCK_CONCENTRATION = 2.31`. The README (line 32) says the stock, the
+  dilution volumes and the teaching transmittances are kept from the app's first version.
+- The wavelength, 630 nm: line 6, `TARGET_WAVELENGTH = 630`, the same as C21's default.
+- Each standard's concentration: lines 16 to 20, 2.31 x mL of stock / (mL of stock + mL of water). For the shipped
+  volumes that gives 1.848, 1.386, 0.924, 0.693, 0.462 and 0.231 micromolar, and 2.31 and 0 for the two end
+  standards.
+- The readings: line 11, the table `LOOKUP`, which pairs 0, 0.231, 0.462, 0.693, 0.924, 1.39, 1.85 and 2.31
+  micromolar with 100, 95, 87, 81, 77, 65, 58 and 49 %T. Lines 29 to 41 read the table, joining neighbouring rows
+  by a straight line between them, and line 310 (`signal`) uses it for every standard. Four shipped standards fall
+  on a row: 0.924 is 77, 0.693 is 81, 0.462 is 87 and 0.231 is 95 %T. Two fall between rows:
+  - 1.848 micromolar: 65 + (58 - 65) x (1.848 - 1.39) / (1.85 - 1.39) = 58.03 %T;
+  - 1.386 micromolar: 77 + (65 - 77) x (1.386 - 0.924) / (1.39 - 0.924) = 65.10 %T.
+- One decimal: the app shows every reading to one decimal (line 341, the measure step's message; also
+  `src/scene.js` line 194 and `src/notebook.js` line 44), so the student sees 58.0 and 65.1. Those are the
+  defaults, since the student types what the display shows.
+- The absorbance: A = -log10(%T/100), the app's (lines 43 and 334, and README line 32), shown to four decimals.
+  From the shown 58.0 the 3D experiment gets 0.2366, where the app, working from the unrounded 58.03, shows 0.2363;
+  the other five agree to four decimals.
+- The tolerance on each absorbance, 0.0001: my choice, not a shipped figure. The app shows absorbance to four
+  decimals (lines 334 and 341), and no shipped file sets a tolerance for this conversion. See the known limits.
+- The decimal transmittance step, T = (%T)/100 with a tolerance of 0: `public/techniques/blue1-class-calibration.json`.
+- The percent transmittance part's default sample: the 4 mL stock / 6 mL water standard, 10 mL at 0.924
+  micromolar, so 9.24 x 10^-9 mol of dye; the experiment's stock, 34 mL x 2.31 x 10^-6 mol/L = 7.854 x 10^-8 mol.
+- Not built, for the record: the end standards read 49 %T (2.31 micromolar) and 100 %T (water); the undiluted
+  sports drink reads 39 %T (line 7, `UNDILUTED_PERCENT_T`), and 5 mL of drink with 5 mL of water about 62.45 %T
+  (README line 40; T = 0.39 raised to the fraction of drink, README line 34).
+- The 34 mL stock bottle, the six ratios and the tube labels: `public/techniques/blue1-standard-dilutions.json`.
+  The app makes its own six samples (10/0, 8/2, 6/4, 4/6, 2/8, 0/10); the shipped technique's eight ratios add
+  3/7 and 1/9, and all eight fall in the app's table, so the app and the shipped technique agree.
+- The read step's range and unit (0 to 100 %T): `public/techniques/blue1-percent-transmittance.json`.
+- The safety notes: `public/labs/blue1-spectroscopy.json`, its first and third.
+- The look of Blue #1 ("blue-dye-solution"): `src/equipment/visualStateRegistry.json`, which declares the Blue #1
+  stock to look the same.
+
 ## Checks
 
-All run on 2026-11-22, after the last change:
+All run on 2026-11-23, after the last change:
 
 - `npx tsc -p tsconfig.app.json --noEmit`: no errors.
-- `npm run practice3d:check`: every generated file matches what the modules describe.
+- `npm run practice3d:check`: every generated file matches what the modules describe. The absorbance part's two
+  files were unchanged by the move to one builder, which this check proves.
 - `npm run c3d:check`: every shipped experiment as before, no failures.
 - `npm run registries:check`: current.
-- `npm run c3d:check -- --parts`: all 25 subjects of the five new parts are **ok**. The command still exits 1, for the
+- `npm run c3d:check -- --parts`: every subject of the six new parts is **ok**. The command still exits 1, for the
   seven failures already on record: the 10 mL cylinder in Transfer Liquid and in Measure Liquid Volume is overfull
   (S15), and five Dry and Weigh subjects stop at the closed oven door (S05, C1).
 - Vitest, 3D files only, with `--pool=forks`:
@@ -205,13 +291,19 @@ All run on 2026-11-22, after the last change:
   - `photometer.test.ts`: plays the calibration, runs the 3D check on it, and adds the two spectrophotometer parts
     one by one the way the Studio does.
   - `fading.test.ts`: plays the fading experiment, checks every reading and calculation, runs the 3D check on it,
-    and adds the two timed parts the way the Studio does.
-  - `catalogue`, `experimentEdits`, `lab3d` and `acceptance` list the new parts. The catalogue holds 34 entries.
-    Jobs with a choice are 35 of 93. Eighteen twins. The acceptance test plays every kind of every new part.
-  - `connections.test.ts` lists every composable part that reads another part's result. It was failing from
-    `9c99f31` until the last commit, because the two reading parts were not on its list; they are now.
-  - The whole `src/studio3d` folder in one run: 64 files, 691 tests. All pass but one, the known `home.test.ts`
-    camera test ("keeps Home's angle and comes closer on a wide screen"), which predates S17.
+    and adds the two timed parts the way the Studio does. It also checks what the display shows at every step:
+    each time's absorbance once its time is noted (C22).
+  - `teacherPreparedReadings.test.ts`: a cuvette read once keeps its reading after it is read; one read at three
+    times shows each reading in turn, in the order the steps run; and every shipped definition, 2D and 3D, is read
+    to prove that no cuvette with a prepared reading is read twice, so the display change alters nothing shipped.
+    Four 2D cuvettes are read twice, none with a prepared reading.
+  - `blue1.test.ts`: plays the Blue #1 calibration, checks every concentration, reading, display and conversion,
+    runs the 3D check on it, and adds the percent transmittance part the way the Studio does.
+  - `catalogue`, `experimentEdits`, `lab3d`, `acceptance` and `connections` list the new parts. The catalogue holds
+    36 entries. Jobs with a choice are 35 of 97. Nineteen twins. The acceptance test plays every kind of every new
+    part.
+  - The whole `src/studio3d` folder in one run: 65 files, 697 tests. All pass but one, the known
+    `home.test.ts` camera test ("keeps Home's angle and comes closer on a wide screen"), which predates S17.
 
 **Intentionally not run:**
 
@@ -221,34 +313,62 @@ All run on 2026-11-22, after the last change:
 
 ## The coverage report
 
-`reference/COVERAGE.md` (in the plan folder) was regenerated with the brief's command
-(`--entry weighing.solidMassG=2.037`). The crystal violet calibration and kinetics left the pack's list in
-`scripts/practice3d/coverage.mts`, and the pack's note now points to C22.
+`reference/COVERAGE.md` (in the plan folder) was regenerated on 2026-11-23 with the brief's command
+(`--entry weighing.solidMassG=2.037`). Blue #1 Percent-Transmittance Measurement left the pack's list in
+`scripts/practice3d/coverage.mts`, and the pack's note says what is left.
 
 What the report now says:
 
-- 15 of the 42 techniques in the 2D catalogue are Studio parts, up from 13. 26 do not play in 3D, down from 28.
-- The colour and absorbance pack has seven techniques left, and the report's suggested order now puts it first.
-  Its count of models rose from 2 to 5 for that reason only: the pack that goes first is charged for models it
-  shares with later packs. The data collection interface, the sample rack and the pH paper moved over from the
-  titration pack, whose count fell from 10 to 7. By C21, the pH paper and the marker stay off the bench and the
-  distilled water bottle does the 1 L bottle's job. The data collection interface and the sample rack, like the
-  marker, sit on a shipped bench but no step uses them; C22 asks about them.
-- Rate Law of Crystal Violet Fading Using Beer's Law shows its dilution series, calibration and kinetics as parts.
-  Integrated Rate-Law Comparison still shows as not in 3D, because it is a list of calculations that the saved
-  experiment holds as its own steps rather than a part, and the report counts parts only.
+- 16 of the 42 techniques in the 2D catalogue are Studio parts, up from 15. 25 do not play in 3D, down from 26.
+- The colour and absorbance pack is still first in the suggested order, now for 12 units of work instead of 17:
+  six techniques to make into parts, four models and two step kinds.
+- Read this with care: the report counts a technique as done once a part is based on it. Read a Sample's Percent
+  Transmittance covers the shipped Blue #1 reading of the standards, not the sports drink's repeat reading and
+  dilution, which are not built. That is why two step kinds (a repeated read, and a dilution that records its
+  factor) and the 1 L distilled water bottle left the pack's count. One more step kind, a notebook record of what
+  is left in a container, moved to the brass pack, which also uses it.
+- The four models still counted are the data collection interface, the sample rack, the marker and the pH paper.
+  By C21 and C22 none of them is made: each sits on a shipped bench, but no step the 3D experiments play uses it.
 
 ## Known limits
+
+For Blue #1:
+
+- **Six standards of eight.** The 10 mL stock / 0 mL water standard is the stock itself, so it would be read
+  straight from the bottle, which the reading part cannot do (as the 25 micromolar crystal violet point). The
+  0 mL stock / 10 mL water one is water, the blank the spectrophotometer is zeroed on (100 %T by definition). The
+  dilution part cannot make either, since it measures both stock and water.
+- **No sports drink.** The shipped experiment then reads a blue sports drink, checks it is in range, dilutes it if
+  not and works back to the drink's concentration. The app gives the numbers (39 %T undiluted, about 62.45 %T for
+  5 mL of drink and 5 mL of water), but the 3D parts cannot yet: a dilution of the drink would end in Mix a
+  Dilution's concentration step, and the drink's concentration is what is unknown.
+- **No calibration fit.** The shipped class calibration pools the class's rows, has the student compare five plots
+  in words, and leaves the final relationship to the teacher, with its confirmation point unresolved. The app
+  fits absorbance against concentration through zero (0.13148 absorbance per micromolar, README line 40). In 3D
+  the runtime's line fit reads recorded readings only, not worked-out absorbances, so a fit of the converted
+  absorbances needs shared runtime code. A fit over readings would work if the standards were read in absorbance
+  with Read a Sample's Absorbance, at the app's absorbances; that is a teacher's choice in the Studio, not done here.
+- **The concentration step is loose for Blue #1.** Mix a Dilution's concentration step sets no tolerance, so the
+  runtime accepts anything within 0.5 micromolar of the answer. For crystal violet's 5 to 20 micromolar that is
+  fairly wide; for Blue #1's 0.231 to 1.848 it is wider than the gap between any two neighbouring standards. The
+  shipped Blue #1 step uses 0. A tolerance setting on the part is small, but it is a grading number, so it is a
+  follow-up rather than a guess.
+- **The absorbance step is strict.** The experiment accepts an absorbance within 0.0001, the app's four decimals,
+  so a student who answers to three decimals (0.237 for 58.0 %T) is marked wrong. No shipped file gives a figure:
+  Analyze Transmittance of a Dilution's absorbance step sets none, and Blue #1 Class Calibration stops at decimal
+  transmittance (tolerance 0). The experiment is saved evidence, not shipped, so this is Emil's to choose before
+  it is.
+- **The stock shows as "0.00000231 M"** in the measuring step, since the part names the stock in mol/L. Correct,
+  but hard to read; a micromolar wording would need the part's text to change.
+- **58.0 rather than 58.03.** The 8 + 2 standard's default is the reading the app shows, so its absorbance comes
+  out 0.2366 where the app shows 0.2363.
+
+For crystal violet:
 
 - **No 25 micromolar point.** The shipped calibration reads its fifth point straight from the stock bottle. The
   reading part pours from a test tube, and a bottle, which stands on the bench, is not handled like a tube, so the
   Studio will not let it do that job. The four-point slope, 0.0381, is inside the shipped tolerance. A reading
   part that pours from a bottle is 3D work, with no question to ask.
-- **The timed readings show no number on the instrument.** The 3D spectrophotometer's display shows the reading
-  the teacher prepared for the cuvette in its slot. It takes that from the first read step that names the cuvette
-  (`src/studio3d/adapters/instrumentDisplay.ts`). Eight readings of one cuvette would all show the first value, so
-  the timed part leaves the display blank and the student reads each value in the notebook. The fix is small but
-  is in display code every 3D experiment shares, so it is C22's third question.
 - **No clock.** With no stopwatch on the bench (C21), the reading "at 45 s" plays simply as the next reading; the
   time is the set time, as the shipped step records it.
 - **Cylinders, not pipettes.** The shipped series and the shipped fading measure with 10 mL graduated pipettes,
@@ -264,23 +384,33 @@ What the report now says:
 - **Some items are picked by hand in the Studio.** A part is connected automatically only to the item the part
   before it hands on. So after the calibration, the teacher picks the spectrophotometer, the stock bottle and the
   blank cuvette for the timed parts from the bench. The tests do exactly that and the result plays.
-- From the first part: the series asks the student to work out the concentration made, not first how much stock
+
+For both experiments:
+
+- **The standards are recorded as "clear-solution" after mixing**, crystal violet's as well as Blue #1's: the
+  runtime's mixing rule sets that look, not the parts. How the 3D bench then draws the tubes and cuvettes was not
+  looked at in the browser.
+- From Mix a Dilution: the series asks the student to work out the concentration made, not first how much stock
   to measure. The teacher types the stock concentration, which is not read from Make a Solution. The dye amount
   inside the tube does not follow that setting. The final volume cannot be connected to a later part. After mixing,
   the tube reads "Diluted solution".
 
 ## Follow-ups
 
-- **C22**, waiting for Emil:
-  - the Blue #1 readings and stock concentration;
-  - the timed-reading display;
-  - the two unused bench models.
-- **A reading part that pours from a bottle**, for the 25 micromolar point. 3D work.
-- **The Blue #1 end tubes** (all stock, all water) need the dilution part to be able to skip its water or stock
-  step. 3D work, worth doing only once Blue #1 has its numbers.
+- **A reading part that pours from a bottle**, for the 25 micromolar crystal violet point and Blue #1's stock
+  standard. The role the cuvette-filling step plays already allows a sample bottle; only the part's own job is
+  limited to test tubes, so this is a variant of the reading part, 3D work with no shared change.
+- **The sports drink**: a dilution part that ends without the concentration step, then the drink read at the
+  app's 39 %T (undiluted) or 62.45 %T (5 + 5 mL), then the dilution factor and the back-calculation, which the
+  runtime already has templates for.
+- **A tolerance setting** on Mix a Dilution's concentration step, with Emil choosing the number (the shipped Blue
+  #1 step uses 0).
+- **The absorbance tolerance** in the Blue #1 experiment, 0.0001 for now, for Emil to choose.
+- **A fit over worked-out absorbances**, if Emil wants Blue #1's calibration line in 3D: a shared runtime change.
 - **A pipette version** of the dilution part, with the 10 mL graduated pipette and pump the shipped series use.
-- **A "how much stock?" calculation** before the measuring, as the shipped series has.
+- **A "how much stock?" calculation** before the measuring, as the shipped crystal violet series has.
 - **Connecting the stock concentration** from Make a Solution's result, so the teacher does not type it.
+- **A look in the browser** at the saved experiments, including how the mixed standards are drawn.
 
 ## The commits
 
@@ -292,5 +422,11 @@ What the report now says:
 - `b875140` The calibration experiment and `photometer.test.ts`.
 - `43a729c` Start a Timed Reaction and Read Absorbance at a Set Time, their presets, and the list tests.
 - `0a24b2e` The fading experiment, `fading.test.ts`, and the 3D check added to the calibration test.
-- The last commit: this note, the coverage script's pack list, and the two reading parts added to
+- `06d9773` This note's second version, the coverage script's pack list, C22, and the two reading parts added to
   `connections.test.ts`.
+- `32eb874` Emil's answers to C22 recorded in `DECISIONS.md`.
+- `711b8c1` The display shows a cuvette's next reading not yet taken; the timed reading's value on the display;
+  the tests, including the scan of every shipped definition.
+- `5d53df7` Read a Sample's Percent Transmittance, the one builder for both reading parts, the Blue #1 calibration
+  experiment, `blue1.test.ts`, and the list tests.
+- The last commit: this note and the coverage script's pack list.
