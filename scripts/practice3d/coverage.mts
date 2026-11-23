@@ -30,7 +30,8 @@ const USAGE = "Usage: coverage.mts [--out <file>] [--entry <technique>.<setting>
  * list: "heating" did when its technique became the part "thermal-decomposition" (S19, 2026-11-22). A pack part
  * done keeps only what is left until it is finished: "solutions" lost weighing, making-solution and dilution to
  * their parts the same day, and left the list once the practice preparation became the part "dissolving" (C19).
- * "absorbance" lost the crystal violet dilution series to the part "measured-dilution" the same day.
+ * "absorbance" lost the crystal violet dilution series to the part "measured-dilution" the same day, and the crystal
+ * violet calibration and kinetics to the spectrophotometer and timed-reading parts after C21.
  */
 const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly string[]; note?: string }> = [
   {
@@ -38,12 +39,13 @@ const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly str
     title: "Colour and absorbance",
     techniques: [
       "transmittance-dilution", "beers-law-calibration", "blue1-standard-dilutions", "blue1-percent-transmittance", "blue1-class-calibration",
-      "crystal-violet-spectrophotometer-calibration", "crystal-violet-kinetics", "crystal-violet-integrated-rate-law-comparison",
-      "crystal-violet-waste-treatment",
+      "crystal-violet-integrated-rate-law-comparison", "crystal-violet-waste-treatment",
     ],
     note:
-      "The shipped crystal-violet-rate-law experiment gives the calibration and kinetics readings, but no shipped file gives the photometer's " +
-      "wavelength, the acid that neutralises the treated waste or the Blue #1 stock concentration, so the pack waits on C21 in the plan folder.",
+      "The crystal violet calibration and kinetics are Studio parts, and the saved experiment `evidence/S19_cv_fading.experiment.json` runs " +
+      "the Integrated Rate-Law Comparison as its own calculation steps, so only that experiment's waste treatment is left, out of 3D for now " +
+      "by C21. No shipped file gives a percent-transmittance reading for Blue #1 or Beer's Law Calibration, nor the Blue #1 stock " +
+      "concentration, so the rest waits on C22 in the plan folder.",
   },
   { id: "metal-colorimetry", title: "Dissolving a metal for colorimetry", techniques: ["brass-spectrophotometry"] },
   {

@@ -306,7 +306,9 @@ describe("which inputs can take another part's result", () => {
       ...(part.composable ? [{ id: part.techniqueId, needs: part.needs }] : []),
       ...part.presets.filter((preset) => preset.composable).map((preset) => ({ id: preset.id, needs: part.needs.filter((need) => preset.needs.includes(need.slot)) })),
     ]).filter((entry) => entry.needs.length);
-    expect(offered.map((entry) => entry.id)).toEqual(["drying-3d", "hard-water-calculation-3d"]);
+    // The colour and absorbance pack (S19, 2026-11-22) adds the two reading parts, each reading the wavelength the
+    // spectrophotometer was zeroed at.
+    expect(offered.map((entry) => entry.id)).toEqual(["drying-3d", "hard-water-calculation-3d", "photometer-reading-3d", "timed-reading-3d"]);
     for (const { id, needs } of offered) {
       const technique = await resolvePart(lib, id, {});
       for (const need of needs) {
