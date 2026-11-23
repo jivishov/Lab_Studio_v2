@@ -1,0 +1,1026 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "crystal-violet-fading",
+  "title": "Crystal Violet Fading",
+  "description": "Make four crystal violet standards and fit the calibration line, then start the fading with sodium hydroxide, read the absorbance every 30 s from 15 s to 225 s, and compare the integrated rate-law plots to find the order and k*.",
+  "audience": "Chemistry students working through Rate Law of Crystal Violet Fading Using Beer's Law.",
+  "learningGoals": [
+    "Prepare four independent 10. mL crystal violet standards from 25.0 micromolar stock.",
+    "Measure stock and water in a graduated cylinder, mix each standard by inverting its stoppered tube, and work out its concentration with M1V1 = M2V2.",
+    "Zero the spectrophotometer on the blank at the chosen wavelength, read each standard's absorbance in its own cuvette, and fit absorbance against concentration.",
+    "Start the fading with 5 mL of crystal violet and 5 mL of 0.200 M sodium hydroxide, and read the absorbance of one cuvette of the mixture at eight set times.",
+    "Determine w by comparing zero-, first-, and second-order integrated plots and calculate k* with correct sign and units."
+  ],
+  "safetyNotes": [
+    "Wear a lab apron, splash-proof goggles, and disposable gloves while handling crystal violet and sodium hydroxide.",
+    "Crystal violet stains and 0.200 M sodium hydroxide is corrosive; wash skin contact with copious water."
+  ],
+  "bench": [
+    {
+      "id": "cv-stock-bottle-1",
+      "definitionId": "sample-bottle",
+      "label": "25.0 micromolar crystal violet stock",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Crystal violet solution",
+        "volumeMl": 40,
+        "solutes": [
+          {
+            "id": "crystal-violet",
+            "label": "Crystal violet",
+            "amount": 0.000001,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "purple-solution"
+      }
+    },
+    {
+      "id": "water-bottle-1",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "volumeMl": 50,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid"
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-10ml",
+      "label": "10 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-05-tube",
+      "definitionId": "test-tube",
+      "label": "5 micromolar standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-05-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "5 micromolar tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-10-tube",
+      "definitionId": "test-tube",
+      "label": "10 micromolar standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-10-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "10 micromolar tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-15-tube",
+      "definitionId": "test-tube",
+      "label": "15 micromolar standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-15-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "15 micromolar tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-20-tube",
+      "definitionId": "test-tube",
+      "label": "20 micromolar standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-20-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "20 micromolar tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "spectrophotometer-1",
+      "definitionId": "spectrophotometer",
+      "label": "Spectrophotometer",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "blank-cuvette-1",
+      "definitionId": "cuvette",
+      "label": "Teacher-approved blank",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Teacher-approved blank",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 3
+      }
+    },
+    {
+      "id": "standard-05-cuvette",
+      "definitionId": "cuvette",
+      "label": "5 micromolar cuvette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-10-cuvette",
+      "definitionId": "cuvette",
+      "label": "10 micromolar cuvette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-15-cuvette",
+      "definitionId": "cuvette",
+      "label": "15 micromolar cuvette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-20-cuvette",
+      "definitionId": "cuvette",
+      "label": "20 micromolar cuvette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "naoh-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "0.200 M sodium hydroxide",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.200 M sodium hydroxide",
+        "volumeMl": 40,
+        "solutes": [],
+        "concentration": {
+          "value": 0.2,
+          "unit": "M"
+        },
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid"
+      }
+    },
+    {
+      "id": "reaction-tube-1",
+      "definitionId": "test-tube",
+      "label": "Reaction tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "cv-cylinder-1",
+      "definitionId": "graduated-cylinder-10ml",
+      "label": "Crystal violet cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "naoh-cylinder-1",
+      "definitionId": "graduated-cylinder-10ml",
+      "label": "Sodium hydroxide cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "transfer-pipette-1",
+      "definitionId": "beral-pipette",
+      "label": "Transfer pipette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "reaction-cuvette-1",
+      "definitionId": "cuvette",
+      "label": "Reaction cuvette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "standard-05",
+      "title": "Make the 5 micromolar standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-05-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "cv-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-05-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 2,
+        "waterVolumeMl": 8,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.000025
+      }
+    },
+    {
+      "instanceId": "standard-10",
+      "title": "Make the 10 micromolar standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-10-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "cv-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-10-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 4,
+        "waterVolumeMl": 6,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.000025
+      }
+    },
+    {
+      "instanceId": "standard-15",
+      "title": "Make the 15 micromolar standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-15-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "cv-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-15-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 6,
+        "waterVolumeMl": 4,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.000025
+      }
+    },
+    {
+      "instanceId": "standard-20",
+      "title": "Make the 20 micromolar standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-20-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "cv-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-20-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 8,
+        "waterVolumeMl": 2,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.000025
+      }
+    },
+    {
+      "instanceId": "blank",
+      "title": "Zero the spectrophotometer on the blank",
+      "part": "photometer-blank-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1"
+      },
+      "values": {
+        "wavelengthNm": 590,
+        "zeroNotebookTag": "photometer-blanked"
+      }
+    },
+    {
+      "instanceId": "read-05",
+      "title": "Read the 5 micromolar standard",
+      "part": "photometer-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "sample-tube-1": "standard-05-tube",
+        "sample-cuvette-1": "standard-05-cuvette",
+        "sample-stopper-1": "standard-05-stopper"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "absorbanceReading": 0.19
+      },
+      "words": {
+        "sample": "5 micromolar standard"
+      },
+      "receivesStoppered": true
+    },
+    {
+      "instanceId": "read-10",
+      "title": "Read the 10 micromolar standard",
+      "part": "photometer-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "sample-tube-1": "standard-10-tube",
+        "sample-cuvette-1": "standard-10-cuvette",
+        "sample-stopper-1": "standard-10-stopper"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "absorbanceReading": 0.381
+      },
+      "words": {
+        "sample": "10 micromolar standard"
+      },
+      "receivesStoppered": true
+    },
+    {
+      "instanceId": "read-15",
+      "title": "Read the 15 micromolar standard",
+      "part": "photometer-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "sample-tube-1": "standard-15-tube",
+        "sample-cuvette-1": "standard-15-cuvette",
+        "sample-stopper-1": "standard-15-stopper"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "absorbanceReading": 0.57
+      },
+      "words": {
+        "sample": "15 micromolar standard"
+      },
+      "receivesStoppered": true
+    },
+    {
+      "instanceId": "read-20",
+      "title": "Read the 20 micromolar standard",
+      "part": "photometer-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "sample-tube-1": "standard-20-tube",
+        "sample-cuvette-1": "standard-20-cuvette",
+        "sample-stopper-1": "standard-20-stopper"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "absorbanceReading": 0.762
+      },
+      "words": {
+        "sample": "20 micromolar standard"
+      },
+      "receivesStoppered": true
+    },
+    {
+      "instanceId": "start-fading",
+      "title": "Start the fading",
+      "part": "timed-reaction-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "reaction-tube-1": "reaction-tube-1",
+        "first-solution-bottle-1": "cv-stock-bottle-1",
+        "second-solution-bottle-1": "naoh-bottle-1",
+        "first-cylinder-1": "cv-cylinder-1",
+        "second-cylinder-1": "naoh-cylinder-1",
+        "transfer-pipette-1": "transfer-pipette-1",
+        "reaction-cuvette-1": "reaction-cuvette-1"
+      },
+      "values": {
+        "firstVolumeMl": 5,
+        "secondVolumeMl": 5,
+        "portionVolumeMl": 3
+      },
+      "words": {
+        "first": "crystal violet",
+        "second": "sodium hydroxide"
+      }
+    },
+    {
+      "instanceId": "reading-1",
+      "title": "Read at 15 s",
+      "part": "timed-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "reaction-cuvette-1": "reaction-cuvette-1"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "elapsedTimeS": 15,
+        "absorbanceReading": 0.397
+      }
+    },
+    {
+      "instanceId": "reading-2",
+      "title": "Read at 45 s",
+      "part": "timed-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "reaction-cuvette-1": "reaction-cuvette-1"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "elapsedTimeS": 45,
+        "absorbanceReading": 0.277
+      }
+    },
+    {
+      "instanceId": "reading-3",
+      "title": "Read at 75 s",
+      "part": "timed-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "reaction-cuvette-1": "reaction-cuvette-1"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "elapsedTimeS": 75,
+        "absorbanceReading": 0.193
+      }
+    },
+    {
+      "instanceId": "reading-4",
+      "title": "Read at 105 s",
+      "part": "timed-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "reaction-cuvette-1": "reaction-cuvette-1"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "elapsedTimeS": 105,
+        "absorbanceReading": 0.134
+      }
+    },
+    {
+      "instanceId": "reading-5",
+      "title": "Read at 135 s",
+      "part": "timed-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "reaction-cuvette-1": "reaction-cuvette-1"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "elapsedTimeS": 135,
+        "absorbanceReading": 0.094
+      }
+    },
+    {
+      "instanceId": "reading-6",
+      "title": "Read at 165 s",
+      "part": "timed-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "reaction-cuvette-1": "reaction-cuvette-1"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "elapsedTimeS": 165,
+        "absorbanceReading": 0.065
+      }
+    },
+    {
+      "instanceId": "reading-7",
+      "title": "Read at 195 s",
+      "part": "timed-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "reaction-cuvette-1": "reaction-cuvette-1"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "elapsedTimeS": 195,
+        "absorbanceReading": 0.046
+      }
+    },
+    {
+      "instanceId": "reading-8",
+      "title": "Read at 225 s",
+      "part": "timed-reading-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "reaction-cuvette-1": "reaction-cuvette-1"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "elapsedTimeS": 225,
+        "absorbanceReading": 0.032
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "calibration",
+      "title": "Fit the calibration line",
+      "after": "read-20",
+      "steps": [
+        {
+          "kind": "calculation",
+          "id": "fit-calibration",
+          "title": "Fit absorbance against crystal violet concentration",
+          "description": "Fit a straight line to the four standards' absorbance against their concentration; its slope is the calibration.",
+          "parameters": {
+            "calculationId": "calibration-regression",
+            "template": "linearRegressionMeasurements",
+            "expected": 0.03802,
+            "tolerance": 0.002,
+            "unit": "absorbance/uM",
+            "xQuantity": "[CV+]",
+            "xUnit": "micromolar",
+            "yQuantity": "absorbance",
+            "equation": "A=m[CV+]+b",
+            "sourceMeasurements": [
+              {
+                "from": {
+                  "part": "read-05",
+                  "output": "absorbance"
+                }
+              },
+              {
+                "from": {
+                  "part": "read-10",
+                  "output": "absorbance"
+                }
+              },
+              {
+                "from": {
+                  "part": "read-15",
+                  "output": "absorbance"
+                }
+              },
+              {
+                "from": {
+                  "part": "read-20",
+                  "output": "absorbance"
+                }
+              }
+            ],
+            "sourceValues": [
+              "5",
+              "10",
+              "15",
+              "20"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rate-law",
+      "title": "Find the rate law",
+      "after": "reading-8",
+      "steps": [
+        {
+          "kind": "calculation",
+          "id": "concentration-series",
+          "title": "Turn each absorbance into a concentration",
+          "description": "Use the calibration line to turn each recorded absorbance into the crystal violet concentration at its time.",
+          "parameters": {
+            "calculationId": "concentration-series",
+            "template": "concentrationSeriesFromCalibration",
+            "tolerance": 0.2,
+            "unit": "micromolar at first recorded time",
+            "equation": "[CV+]=(A-b)/m",
+            "sourceMeasurements": [
+              {
+                "from": {
+                  "part": "reading-1",
+                  "output": "absorbance"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-2",
+                  "output": "absorbance"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-3",
+                  "output": "absorbance"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-4",
+                  "output": "absorbance"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-5",
+                  "output": "absorbance"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-6",
+                  "output": "absorbance"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-7",
+                  "output": "absorbance"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-8",
+                  "output": "absorbance"
+                }
+              }
+            ],
+            "timeMeasurements": [
+              {
+                "from": {
+                  "part": "reading-1",
+                  "output": "elapsed-time"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-2",
+                  "output": "elapsed-time"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-3",
+                  "output": "elapsed-time"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-4",
+                  "output": "elapsed-time"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-5",
+                  "output": "elapsed-time"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-6",
+                  "output": "elapsed-time"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-7",
+                  "output": "elapsed-time"
+                }
+              },
+              {
+                "from": {
+                  "part": "reading-8",
+                  "output": "elapsed-time"
+                }
+              }
+            ],
+            "calibrationCalculationId": "calibration-regression"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "zero-order",
+          "title": "Plot [CV+] against time",
+          "description": "Fit a straight line to the concentration against time: the zero-order plot.",
+          "parameters": {
+            "calculationId": "zero-order-fit",
+            "template": "regressionFromCalculationSeries",
+            "transformTemplate": "identity",
+            "tolerance": 0.02,
+            "unit": "R^2",
+            "transform": "[CV+]",
+            "slopeUnit": "micromolar/s",
+            "fitRole": "candidate-zero-order",
+            "sourceCalculationId": "concentration-series"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "first-order",
+          "title": "Plot ln[CV+] against time",
+          "description": "Fit a straight line to the natural log of the concentration against time: the first-order plot.",
+          "parameters": {
+            "calculationId": "first-order-fit",
+            "template": "regressionFromCalculationSeries",
+            "transformTemplate": "ln",
+            "tolerance": 0.001,
+            "unit": "R^2",
+            "transform": "ln[CV+]",
+            "slopeUnit": "s^-1",
+            "fitRole": "candidate-first-order",
+            "sourceCalculationId": "concentration-series"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "second-order",
+          "title": "Plot 1/[CV+] against time",
+          "description": "Fit a straight line to one over the concentration against time: the second-order plot.",
+          "parameters": {
+            "calculationId": "second-order-fit",
+            "template": "regressionFromCalculationSeries",
+            "transformTemplate": "reciprocal",
+            "tolerance": 0.02,
+            "unit": "R^2",
+            "transform": "1/[CV+]",
+            "slopeUnit": "micromolar^-1 s^-1",
+            "fitRole": "candidate-second-order",
+            "sourceCalculationId": "concentration-series"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "compare-fits",
+          "title": "Compare the three plots",
+          "description": "Record a comparison of equations, residual patterns, and fit metrics already calculated for [CV+], ln[CV+], and 1/[CV+] versus time before selecting w. This evidence action does not perform the regressions.",
+          "tag": "integrated-rate-law-comparison"
+        },
+        {
+          "kind": "calculation",
+          "id": "order-w",
+          "title": "Choose the order w",
+          "description": "Choose the order of the reaction in crystal violet from the plot that is the straightest line.",
+          "parameters": {
+            "calculationId": "order-w",
+            "template": "bestRegressionOrder",
+            "inputMode": "numeric",
+            "inputRole": "studentResponse",
+            "inputLabel": "Selected crystal-violet order w",
+            "inputMin": 0,
+            "inputMax": 2,
+            "inputStep": 1,
+            "requireStudentValue": true,
+            "unit": "order",
+            "basis": "linearity of the three integrated-rate-law plots",
+            "sourceCalculationIds": [
+              "zero-order-fit",
+              "first-order-fit",
+              "second-order-fit"
+            ],
+            "sourceOrders": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "k-star",
+          "title": "Work out k*",
+          "description": "Work out the pseudo rate constant k* from the slope of the first-order plot.",
+          "parameters": {
+            "calculationId": "k-star",
+            "template": "rateConstantFromRegression",
+            "unit": "s^-1",
+            "equation": "rate=k*[CV+]^w",
+            "relationship": "k*=k[OH-]^z",
+            "slopeRule": "For w=1, k* is the negative of the ln[CV+] versus time slope.",
+            "sign": "positive rate constant from negative integrated-plot slope",
+            "sourceRegressionCalculationId": "first-order-fit",
+            "orderCalculationId": "order-w"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [],
+  "rules": []
+}

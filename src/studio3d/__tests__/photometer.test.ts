@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
+import { checkExperiment } from "../check/checkExperiment";
 import { buildFromDocument, type BuildResult } from "../experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
 import { declaredIn } from "../experiment/connections";
@@ -61,6 +62,8 @@ describe("The spectrophotometer parts", () => {
     // Each reading looks for the zero the blanking part made, at its wavelength: the notebook name is kept as written.
     const read = lab.actions.find((action) => action.id === "read-05--read-absorbance")!;
     expect(read.parameters).toMatchObject({ wavelengthMeasurementId: "blank--wavelength", requiresZeroNotebookTag: "photometer-blanked" });
+    // The 3D check finds nothing: every step plays, nothing vanishes, the bench is not too heavy.
+    expect(checkExperiment({ lab, parts: result.ok ? result.built.parts : new Map() }, { answers: {} })).toEqual({ completes: true, steps: 66, findings: [] });
 
     const played = autoPlay(lab, { answers: {} });
     expect([played.completes, (played as { stop?: unknown }).stop]).toEqual([true, undefined]);
