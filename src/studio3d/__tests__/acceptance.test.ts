@@ -226,6 +226,8 @@ const PARTS: Record<string, ExpectedPart> = {
   // job has one kind: the reading pours from a test tube, which a bottle, standing on the bench, cannot stand in for.
   ...eachKind("ok", "Blank the Spectrophotometer", "photometer-blank-practice", [], "completes in 5 steps", []),
   ...eachKind("ok", "Read a Sample's Absorbance", "photometer-reading-practice", [], "completes in 10 steps", []),
+  // The same reading in percent transmittance, Blue #1's (2026-11-23, C22): its jobs have one kind each too.
+  ...eachKind("ok", "Read a Sample's Percent Transmittance", "photometer-transmittance-practice", [], "completes in 10 steps", []),
   // The crystal violet fading started, and one reading at a set time (the absorbance pack, 2026-11-22). The two
   // solutions may come in any liquid source but the two labelled bottles, and each cylinder may be any of the three.
   ...eachKind("ok", "Start a Timed Reaction", "timed-reaction-practice", [

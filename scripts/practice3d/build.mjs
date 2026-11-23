@@ -61,6 +61,7 @@ const TWINS = [
   { module: "./parts/measuredDilution.mjs", basedOn: "crystal-violet-micromolar-dilution-series" },
   { module: "./parts/photometerBlank.mjs", basedOn: "crystal-violet-spectrophotometer-calibration" },
   { module: "./parts/photometerReading.mjs", basedOn: "crystal-violet-spectrophotometer-calibration" },
+  { module: "./parts/photometerTransmittance.mjs", basedOn: "blue1-percent-transmittance" },
   { module: "./parts/timedReaction.mjs", basedOn: "crystal-violet-kinetics" },
   { module: "./parts/timedReading.mjs", basedOn: "crystal-violet-kinetics" },
 ];

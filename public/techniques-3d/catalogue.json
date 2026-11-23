@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-c9a080e7",
+  "version": "catalogue-fnv1a-eaccd256",
   "parts": [
     {
       "schemaVersion": 1,
@@ -3179,6 +3179,300 @@
         "process/nodes/#fill-cuvette-node/description": "Pour 3 mL of the {{word.sample}} from the {{noun.sample-tube-1}} into the {{item.sample-cuvette-1}}.",
         "process/nodes/#insert-cuvette-node/description": "Put the {{item.sample-cuvette-1}} into the {{noun.spectrophotometer-1}}'s cuvette slot.",
         "process/nodes/#read-absorbance-node/description": "Read the absorbance the {{noun.spectrophotometer-1}} shows for the {{word.sample}}, and enter it.",
+        "process/nodes/#remove-cuvette-node/description": "Take the {{item.sample-cuvette-1}} out of the {{noun.spectrophotometer-1}} and set it on the bench."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "photometer-transmittance",
+      "generic": true,
+      "title": "Read a Sample's Percent Transmittance",
+      "description": "Pour a sample into a cuvette, read its percent transmittance on the zeroed spectrophotometer, and record it.",
+      "family": "spectrophotometry",
+      "basedOn": "blue1-percent-transmittance",
+      "techniqueId": "photometer-transmittance-practice",
+      "file": "photometer-transmittance-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "spectrophotometer-1",
+          "label": "the spectrophotometer, zeroed before",
+          "kind": "spectrophotometer",
+          "allowedKinds": [
+            "spectrophotometer"
+          ]
+        },
+        {
+          "itemId": "blank-cuvette-1",
+          "label": "the blank cuvette, which only the part played alone uses",
+          "kind": "cuvette",
+          "allowedKinds": [
+            "cuvette"
+          ]
+        },
+        {
+          "itemId": "sample-tube-1",
+          "label": "the tube the sample is poured from",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "sample-cuvette-1",
+          "label": "the cuvette the sample is read in",
+          "kind": "cuvette",
+          "allowedKinds": [
+            "cuvette"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "sample",
+          "label": "the sample, as the steps name it",
+          "defaultValue": "0.924 micromolar standard"
+        }
+      ],
+      "materials": [
+        {
+          "id": "blank",
+          "label": "the blank",
+          "type": "contents",
+          "accepts": [
+            "solution",
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Teacher-approved blank",
+            "kind": "solution",
+            "visualState": "clear-liquid"
+          },
+          "items": [
+            "blank-cuvette-1"
+          ]
+        },
+        {
+          "id": "sample",
+          "label": "the sample",
+          "type": "contents",
+          "accepts": [
+            "solution",
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "0.924 micromolar Blue #1",
+            "kind": "solution",
+            "visualState": "blue-dye-solution",
+            "solutes": [
+              {
+                "id": "blue-1",
+                "label": "Blue #1",
+                "amount": 9.24e-9,
+                "unit": "mol"
+              }
+            ]
+          },
+          "items": [
+            "sample-tube-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "wavelengthNm",
+          "label": "Wavelength",
+          "unit": "nm",
+          "min": 0,
+          "help": "Only when the part is played alone; in an experiment Blank the Spectrophotometer sets it. The wavelength the spectrophotometer is set to and shows. 590 nm is the value usually quoted for crystal violet, and 630 nm for Blue #1. More than 0.",
+          "valueType": "number",
+          "defaultValue": 630
+        },
+        {
+          "slot": "zeroNotebookTag",
+          "label": "The blank's name in the notebook",
+          "help": "The zeroing writes it and each reading looks for it. Leave it as it is, unless two spectrophotometers are on the bench.",
+          "valueType": "string",
+          "defaultValue": "photometer-blanked"
+        },
+        {
+          "slot": "percentTransmittanceReading",
+          "label": "The percent transmittance the display shows",
+          "unit": "%T",
+          "min": 0,
+          "max": 100,
+          "help": "What the spectrophotometer shows for this sample once it is zeroed; the student types it in, and the entry is not marked against it. The Blue #1 spectrophotometry app gives 77 %T for its 0.924 micromolar standard (4 mL of stock, 6 mL of water).",
+          "valueType": "number",
+          "defaultValue": 77
+        }
+      ],
+      "needs": [
+        {
+          "slot": "wavelengthMeasurementId",
+          "kind": "measurement",
+          "unit": "nm",
+          "label": "the wavelength the spectrophotometer was zeroed at",
+          "standIn": "set-wavelength",
+          "defaultValue": "wavelength"
+        }
+      ],
+      "results": [
+        {
+          "name": "percent-transmittance",
+          "kind": "measurement",
+          "unit": "%T",
+          "label": "the sample's percent transmittance",
+          "actionId": "read-percent-transmittance"
+        }
+      ],
+      "handsOn": {
+        "receives": "sample-tube-1",
+        "unstopper": {
+          "label": "the stopper in the sample's tube",
+          "stopper": {
+            "id": "sample-stopper-1",
+            "definitionId": "rubber-stopper-set",
+            "label": "Sample tube stopper",
+            "location": "snapZone",
+            "contents": {
+              "kind": "empty",
+              "label": "empty",
+              "solutes": [],
+              "contamination": [],
+              "wetState": "dry",
+              "visualState": "empty"
+            },
+            "snapZoneId": "test-tube-stopper-seat"
+          },
+          "action": {
+            "id": "unstopper-tube",
+            "verb": "place",
+            "label": "Take the stopper out of the {{noun.sample-tube-1}}",
+            "parameters": {
+              "equipmentDefinitionId": "rubber-stopper-set",
+              "sourceDefinitionId": "rubber-stopper-set",
+              "location": "workbench",
+              "requiredAttachmentState": "attached",
+              "attachmentParentDefinitionId": "test-tube",
+              "attachmentChildDefinitionId": "rubber-stopper-set",
+              "attachmentSnapZoneId": "test-tube-stopper-seat",
+              "attachmentParentInstanceId": "sample-tube-1",
+              "attachmentChildInstanceId": "sample-stopper-1",
+              "enforceInstanceIdentity": true,
+              "sourceInstanceId": "sample-stopper-1"
+            },
+            "prerequisites": [],
+            "stateChanges": [
+              "Take the stopper out of the {{noun.sample-tube-1}}: changes the named equipment and contents only."
+            ],
+            "invalidCases": [
+              {
+                "id": "wrong-order",
+                "when": "current node expects a different action",
+                "message": "That action is out of sequence for the current technique step.",
+                "recovery": "Check the process map and perform the highlighted step first."
+              },
+              {
+                "id": "missing-source",
+                "when": "source equipment or contents are missing",
+                "message": "The selected source does not contain the material required for this action.",
+                "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+              },
+              {
+                "id": "overflow",
+                "when": "target capacity would be exceeded",
+                "message": "The target equipment cannot hold the requested volume.",
+                "recovery": "Use a larger container or transfer a smaller measured amount."
+              }
+            ],
+            "feedback": {
+              "success": "The stopper is out and on the bench.",
+              "invalid": "The simulator could not complete that action. Review the step requirements."
+            },
+            "evidence": [
+              "place"
+            ],
+            "interaction": {
+              "accessibleLabel": "Take the stopper out of the {{noun.sample-tube-1}}",
+              "type": "dragToZone",
+              "sourceDefinitionId": "rubber-stopper-set",
+              "stationId": "workbench"
+            },
+            "atomId": "atom.place.remove-stopper",
+            "equipmentRoleBindings": {
+              "final-volume-vessel": "test-tube",
+              "vessel-stopper": "rubber-stopper-set"
+            }
+          },
+          "node": {
+            "id": "unstopper-tube-node",
+            "type": "action",
+            "title": "Take the stopper out",
+            "description": "The {{word.sample}} is in the {{item.sample-tube-1}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.",
+            "actionId": "unstopper-tube",
+            "config": {},
+            "validation": [
+              {
+                "id": "unstopper-tube-node-done",
+                "type": "actionEvidence",
+                "label": "Action unstopper-tube was completed.",
+                "actionId": "unstopper-tube"
+              }
+            ],
+            "hints": [],
+            "feedback": {
+              "success": "Take the stopper out complete.",
+              "retry": "Review Take the stopper out and try again."
+            }
+          }
+        }
+      },
+      "capacity": [],
+      "values": {
+        "wavelengthNm": 630,
+        "zeroNotebookTag": "photometer-blanked",
+        "percentTransmittanceReading": 77
+      },
+      "presets": [
+        {
+          "id": "photometer-transmittance-3d",
+          "composable": true,
+          "choices": {
+            "dropSteps": [
+              "place-spectrophotometer",
+              "set-wavelength",
+              "insert-blank",
+              "zero-on-blank",
+              "remove-blank"
+            ],
+            "dropSlots": [
+              "wavelengthNm"
+            ]
+          },
+          "file": "photometer-transmittance-3d.json",
+          "settings": [
+            "zeroNotebookTag",
+            "percentTransmittanceReading"
+          ],
+          "needs": [
+            "wavelengthMeasurementId"
+          ],
+          "results": [
+            "percent-transmittance"
+          ]
+        }
+      ],
+      "templates": {
+        "initialState/equipment/#blank-cuvette-1/label": "{{material.blank}}",
+        "initialState/equipment/#sample-tube-1/label": "{{material.sample}}",
+        "process/nodes/#place-spectrophotometer-node/description": "Place the {{noun.spectrophotometer-1}} on the bench.",
+        "process/nodes/#set-wavelength-node/description": "Set the {{noun.spectrophotometer-1}} to {{config.wavelengthNm}} nm, the wavelength your teacher chose, to read absorbance.",
+        "process/nodes/#insert-blank-node/description": "Put the {{item.blank-cuvette-1}} into the {{noun.spectrophotometer-1}}'s cuvette slot.",
+        "process/nodes/#zero-on-blank-node/description": "With the blank in the slot, zero the {{noun.spectrophotometer-1}}.",
+        "process/nodes/#remove-blank-node/description": "Take the {{item.blank-cuvette-1}} out of the {{noun.spectrophotometer-1}} and set it on the bench.",
+        "process/nodes/#fill-cuvette-node/description": "Pour 3 mL of the {{word.sample}} from the {{noun.sample-tube-1}} into the {{item.sample-cuvette-1}}.",
+        "process/nodes/#insert-cuvette-node/description": "Put the {{item.sample-cuvette-1}} into the {{noun.spectrophotometer-1}}'s cuvette slot.",
+        "process/nodes/#read-percent-transmittance-node/description": "Read the percent transmittance the {{noun.spectrophotometer-1}} shows for the {{word.sample}}, and enter it.",
         "process/nodes/#remove-cuvette-node/description": "Take the {{item.sample-cuvette-1}} out of the {{noun.spectrophotometer-1}} and set it on the bench."
       }
     },

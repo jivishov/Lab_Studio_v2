@@ -49,6 +49,8 @@ describe("the parts library", () => {
       "measured-dilution generic",
       "photometer-blank generic",
       "photometer-reading generic",
+      // The same reading in percent transmittance, for Blue #1 (2026-11-23, C22).
+      "photometer-transmittance generic",
       "timed-reaction generic",
       "timed-reading generic",
     ]);
@@ -110,8 +112,9 @@ describe("the parts library", () => {
     const catalogue = await library();
     const techniques = catalogueTechniques(catalogue);
     // Mix a Dilution from Measured Volumes (S19, the absorbance pack) added two: its default and its preset; Blank the
-    // Spectrophotometer, Read a Sample's Absorbance, Start a Timed Reaction and Read Absorbance at a Set Time two each.
-    expect(techniques).toHaveLength(34);
+    // Spectrophotometer, Read a Sample's Absorbance, Start a Timed Reaction and Read Absorbance at a Set Time two each;
+    // Read a Sample's Percent Transmittance two more (2026-11-23).
+    expect(techniques).toHaveLength(36);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

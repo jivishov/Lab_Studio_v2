@@ -34,81 +34,14 @@ import {
  * As a part it receives the sample's tube. When the tube arrives stoppered, as Mix a Dilution from Measured Volumes
  * hands its standard on, the part begins by taking the stopper out (C20), with Analyze Transmittance's own step for
  * that ("Remove the stopper"). It hands nothing on: the next reading takes another tube.
+ *
+ * Read a Sample's Percent Transmittance (`photometerTransmittance.mjs`, 2026-11-23) is the same part reading percent
+ * transmittance instead; `readingPart` below builds both from one set of steps.
  */
 const TUBE = "sample-tube-1";
 const CUVETTE = "sample-cuvette-1";
 const TUBE_STOPPER = "sample-stopper-1";
 const STAND_INS = ["place-spectrophotometer", "set-wavelength", "insert-blank", "zero-on-blank", "remove-blank"];
-
-// The 5 micromolar crystal violet standard (crystal-violet-micromolar-dilution-series.json): 10 mL, 5.0 x 10^-8 mol.
-const sampleMaterial = {
-  label: "5 micromolar crystal violet",
-  kind: "solution",
-  visualState: "purple-solution",
-  solutes: [{ id: "crystal-violet", label: "Crystal violet", amount: 0.00000005, unit: "mol" }],
-};
-const sample = { ...emptyContents(), ...sampleMaterial, volumeMl: 10, wetState: "wet" };
-
-const blanking = blankingSteps("{{config.wavelengthMeasurementId}}");
-
-const actions = [
-  ...blanking.actions,
-  {
-    ...action("fill-cuvette", "transfer", "Fill the cuvette with the sample", {
-      sourceInstanceId: TUBE,
-      targetInstanceId: CUVETTE,
-    }, {
-      atomId: "atom.transfer.fill-cuvette",
-      interaction: { type: "pourInto", sourceDefinitionId: "test-tube", targetDefinitionId: "cuvette" },
-      roles: { "sample-source": "test-tube", "photometer-sample-holder": "cuvette" },
-      success: "The cuvette holds the sample.",
-    }),
-    // 3 mL, as the calibration fills each cuvette from its standard's tube.
-    volume: { source: "literal", valueMl: 3 },
-  },
-  insertCuvette("insert-cuvette", CUVETTE, "Put the sample in", "The sample is in the cuvette slot."),
-  action("read-absorbance", "observe", "Read the absorbance", {
-    photometerInstanceId: PHOTOMETER,
-    cuvetteInstanceId: CUVETTE,
-    wavelengthMeasurementId: "{{config.wavelengthMeasurementId}}",
-    requiresZeroNotebookTag: "{{config.zeroNotebookTag}}",
-    photometerOperation: "read",
-    measurementId: "absorbance",
-    photometricQuantity: "absorbance",
-    teacherPreparedReading: "{{config.absorbanceReading}}",
-    inputMode: "numeric",
-    inputRole: "studentResponse",
-    inputRequired: true,
-    inputLabel: "Absorbance shown by the spectrophotometer",
-    inputMin: 0,
-    unit: "absorbance",
-  }, {
-    atomId: "atom.observe.read-photometer",
-    interaction: { type: "readInstrument", sourceDefinitionId: "spectrophotometer", stationId: "spectrophotometer" },
-    roles: { "photometer-instrument": "spectrophotometer", "photometer-sample-holder": "cuvette" },
-    success: "The absorbance is read.",
-  }),
-  action("record-absorbance", "record", "Record the absorbance", {
-    measurementId: "absorbance",
-    unit: "absorbance",
-  }, {
-    atomId: "atom.record.photometer-reading",
-    interaction: { type: "recordNotebook", valueParameter: "measurementId" },
-    roles: { "photometer-instrument": "spectrophotometer", "photometer-sample-holder": "cuvette" },
-    success: "The absorbance is in the notebook.",
-  }),
-  removeCuvette("remove-cuvette", CUVETTE, "Take the sample out", "The sample cuvette is on the bench."),
-];
-
-const nodes = [
-  ...blanking.nodes,
-  node("fill-cuvette", "Fill the cuvette", `Pour 3 mL of the {{word.sample}} from the {{noun.${TUBE}}} into the {{item.${CUVETTE}}}.`),
-  node("insert-cuvette", "Put the sample in", `Put the {{item.${CUVETTE}}} into the {{noun.${PHOTOMETER}}}'s cuvette slot.`),
-  node("read-absorbance", "Read the absorbance", `Read the absorbance the {{noun.${PHOTOMETER}}} shows for the {{word.sample}}, and enter it.`,
-    { measurementId: "absorbance" }, "observation"),
-  node("record-absorbance", "Record the absorbance", "Record the absorbance in your notebook.", { measurementId: "absorbance" }, "observation"),
-  node("remove-cuvette", "Take the sample out", `Take the {{item.${CUVETTE}}} out of the {{noun.${PHOTOMETER}}} and set it on the bench.`),
-];
 
 // The first step when the tube arrives stoppered (C20): Analyze Transmittance's "Remove the stopper", the stopper
 // starting seated in the tube and set on the bench, as Mix a Dilution's own step does for a flask.
@@ -137,73 +70,181 @@ const unstopper = {
     `The {{word.sample}} is in the {{item.${TUBE}}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.`),
 };
 
-const template = technique({
-  id: "photometer-reading-practice",
+/**
+ * The steps and sheet shared by the parts that read one sample on a zeroed spectrophotometer: Read a Sample's
+ * Absorbance (below) and Read a Sample's Percent Transmittance (`photometerTransmittance.mjs`). They differ only in
+ * the quantity read, its wording and setting, the sample they start with and the wavelength played alone; a variant
+ * names those, and the steps, hand-ons and preset are the same.
+ */
+export const readingPart = (variant) => {
+  const { reading } = variant;
+  const readId = `read-${reading.stepSuffix}`;
+  const recordId = `record-${reading.stepSuffix}`;
+  const sample = { ...emptyContents(), ...variant.sampleMaterial, volumeMl: 10, wetState: "wet" };
+  const blanking = blankingSteps("{{config.wavelengthMeasurementId}}");
+
+  const actions = [
+    ...blanking.actions,
+    {
+      ...action("fill-cuvette", "transfer", "Fill the cuvette with the sample", {
+        sourceInstanceId: TUBE,
+        targetInstanceId: CUVETTE,
+      }, {
+        atomId: "atom.transfer.fill-cuvette",
+        interaction: { type: "pourInto", sourceDefinitionId: "test-tube", targetDefinitionId: "cuvette" },
+        roles: { "sample-source": "test-tube", "photometer-sample-holder": "cuvette" },
+        success: "The cuvette holds the sample.",
+      }),
+      // 3 mL, as the calibration fills each cuvette from its standard's tube.
+      volume: { source: "literal", valueMl: 3 },
+    },
+    insertCuvette("insert-cuvette", CUVETTE, "Put the sample in", "The sample is in the cuvette slot."),
+    action(readId, "observe", `Read the ${reading.noun}`, {
+      photometerInstanceId: PHOTOMETER,
+      cuvetteInstanceId: CUVETTE,
+      wavelengthMeasurementId: "{{config.wavelengthMeasurementId}}",
+      requiresZeroNotebookTag: "{{config.zeroNotebookTag}}",
+      photometerOperation: "read",
+      measurementId: reading.measurementId,
+      photometricQuantity: reading.quantity,
+      teacherPreparedReading: `{{config.${reading.slot}}}`,
+      inputMode: "numeric",
+      inputRole: "studentResponse",
+      inputRequired: true,
+      inputLabel: reading.inputLabel,
+      inputMin: 0,
+      ...(reading.inputMax !== undefined ? { inputMax: reading.inputMax } : {}),
+      unit: reading.unit,
+    }, {
+      atomId: "atom.observe.read-photometer",
+      interaction: { type: "readInstrument", sourceDefinitionId: "spectrophotometer", stationId: "spectrophotometer" },
+      roles: { "photometer-instrument": "spectrophotometer", "photometer-sample-holder": "cuvette" },
+      success: `The ${reading.noun} is read.`,
+    }),
+    action(recordId, "record", `Record the ${reading.noun}`, {
+      measurementId: reading.measurementId,
+      unit: reading.unit,
+    }, {
+      atomId: "atom.record.photometer-reading",
+      interaction: { type: "recordNotebook", valueParameter: "measurementId" },
+      roles: { "photometer-instrument": "spectrophotometer", "photometer-sample-holder": "cuvette" },
+      success: `The ${reading.noun} is in the notebook.`,
+    }),
+    removeCuvette("remove-cuvette", CUVETTE, "Take the sample out", "The sample cuvette is on the bench."),
+  ];
+
+  const nodes = [
+    ...blanking.nodes,
+    node("fill-cuvette", "Fill the cuvette", `Pour 3 mL of the {{word.sample}} from the {{noun.${TUBE}}} into the {{item.${CUVETTE}}}.`),
+    node("insert-cuvette", "Put the sample in", `Put the {{item.${CUVETTE}}} into the {{noun.${PHOTOMETER}}}'s cuvette slot.`),
+    node(readId, `Read the ${reading.noun}`, `Read the ${reading.noun} the {{noun.${PHOTOMETER}}} shows for the {{word.sample}}, and enter it.`,
+      { measurementId: reading.measurementId }, "observation"),
+    node(recordId, `Record the ${reading.noun}`, `Record the ${reading.noun} in your notebook.`, { measurementId: reading.measurementId }, "observation"),
+    node("remove-cuvette", "Take the sample out", `Take the {{item.${CUVETTE}}} out of the {{noun.${PHOTOMETER}}} and set it on the bench.`),
+  ];
+
+  const template = technique({
+    id: variant.techniqueId,
+    title: variant.title,
+    learningGoal: variant.learningGoal,
+    equipment: [
+      ...photometerItems(),
+      item(TUBE, "test-tube", "{{material.sample}}", sample, "workbench"),
+      item(CUVETTE, "cuvette", "Sample cuvette"),
+    ],
+    actions,
+    nodes,
+    slots: [
+      { id: "wavelengthMeasurementId", valueType: "string", required: true, defaultValue: "wavelength" },
+      ...blankingSlots,
+      { id: reading.slot, valueType: "number", required: true },
+    ],
+    evidenceOutputs: [
+      { id: "wavelength", kind: "measurement", actionId: "set-wavelength", referenceId: "{{config.wavelengthMeasurementId}}" },
+      { id: reading.measurementId, kind: "measurement", actionId: readId, referenceId: reading.measurementId },
+    ],
+    successActionId: recordId,
+    tags: ["technique", "spectrophotometry", reading.tag],
+  });
+
+  const built = partFrom(template, {
+    schemaVersion: 1,
+    id: variant.partId,
+    techniqueId: variant.techniqueId,
+    description: variant.description,
+    family: "spectrophotometry",
+    jobs: [
+      { itemId: PHOTOMETER, label: "the spectrophotometer, zeroed before" },
+      { itemId: BLANK_CUVETTE, label: "the blank cuvette, which only the part played alone uses" },
+      { itemId: TUBE, label: "the tube the sample is poured from" },
+      { itemId: CUVETTE, label: "the cuvette the sample is read in" },
+    ],
+    words: [{ id: "sample", label: "the sample, as the steps name it", defaultValue: variant.sampleWord }],
+    materials: [
+      blankMaterialInput,
+      { id: "sample", label: "the sample", type: "contents", accepts: ["solution", "liquid"], defaultValue: variant.sampleMaterial, items: [TUBE] },
+    ],
+    capacity: [],
+    values: { wavelengthNm: variant.wavelengthNm, zeroNotebookTag: ZERO_TAG, [reading.slot]: reading.defaultValue },
+    settings: [
+      ...blankingSettings.map((setting) => (setting.slot === "wavelengthNm"
+        ? { ...setting, help: `Only when the part is played alone; in an experiment Blank the Spectrophotometer sets it. ${setting.help}` }
+        : setting)),
+      { slot: reading.slot, ...reading.setting },
+    ],
+    needs: [
+      { slot: "wavelengthMeasurementId", kind: "measurement", unit: "nm", label: "the wavelength the spectrophotometer was zeroed at", standIn: "set-wavelength" },
+    ],
+    results: [
+      { name: reading.measurementId, kind: "measurement", unit: reading.unit, label: reading.resultLabel, actionId: readId },
+    ],
+    handsOn: { receives: TUBE, unstopper },
+    presets: [{
+      // The composable twin an experiment composes: the reading alone. The blanking stand-ins and the wavelength they
+      // alone read go; the wavelength's name, the zero's notebook name and the reading stay.
+      id: variant.presetId,
+      composable: true,
+      choices: { dropSteps: STAND_INS, dropSlots: ["wavelengthNm"] },
+    }],
+  });
+  return { part: built.part, sheet: built.sheet, twins: [applyPreset(built.part, built.sheet, variant.presetId)] };
+};
+
+// The 5 micromolar crystal violet standard (crystal-violet-micromolar-dilution-series.json): 10 mL, 5.0 x 10^-8 mol.
+const sampleMaterial = {
+  label: "5 micromolar crystal violet",
+  kind: "solution",
+  visualState: "purple-solution",
+  solutes: [{ id: "crystal-violet", label: "Crystal violet", amount: 0.00000005, unit: "mol" }],
+};
+
+const built = readingPart({
+  partId: "photometer-reading",
+  techniqueId: "photometer-reading-practice",
+  presetId: "photometer-reading-3d",
   title: "Read a Sample's Absorbance",
   learningGoal: "Read one sample's absorbance on a zeroed spectrophotometer and record it.",
-  equipment: [
-    ...photometerItems(),
-    item(TUBE, "test-tube", "{{material.sample}}", sample, "workbench"),
-    item(CUVETTE, "cuvette", "Sample cuvette"),
-  ],
-  actions,
-  nodes,
-  slots: [
-    { id: "wavelengthMeasurementId", valueType: "string", required: true, defaultValue: "wavelength" },
-    ...blankingSlots,
-    { id: "absorbanceReading", valueType: "number", required: true },
-  ],
-  evidenceOutputs: [
-    { id: "wavelength", kind: "measurement", actionId: "set-wavelength", referenceId: "{{config.wavelengthMeasurementId}}" },
-    { id: "absorbance", kind: "measurement", actionId: "read-absorbance", referenceId: "absorbance" },
-  ],
-  successActionId: "record-absorbance",
-  tags: ["technique", "spectrophotometry", "absorbance"],
-});
-
-const built = partFrom(template, {
-  schemaVersion: 1,
-  id: "photometer-reading",
-  techniqueId: "photometer-reading-practice",
   description: "Pour a sample into a cuvette, read its absorbance on the zeroed spectrophotometer, and record it.",
-  family: "spectrophotometry",
-  jobs: [
-    { itemId: PHOTOMETER, label: "the spectrophotometer, zeroed before" },
-    { itemId: BLANK_CUVETTE, label: "the blank cuvette, which only the part played alone uses" },
-    { itemId: TUBE, label: "the tube the sample is poured from" },
-    { itemId: CUVETTE, label: "the cuvette the sample is read in" },
-  ],
-  words: [{ id: "sample", label: "the sample, as the steps name it", defaultValue: "5 micromolar standard" }],
-  materials: [
-    blankMaterialInput,
-    { id: "sample", label: "the sample", type: "contents", accepts: ["solution", "liquid"], defaultValue: sampleMaterial, items: [TUBE] },
-  ],
-  capacity: [],
-  values: { wavelengthNm: CRYSTAL_VIOLET_NM, zeroNotebookTag: ZERO_TAG, absorbanceReading: 0.19 },
-  settings: [
-    ...blankingSettings.map((setting) => (setting.slot === "wavelengthNm"
-      ? { ...setting, help: `Only when the part is played alone; in an experiment Blank the Spectrophotometer sets it. ${setting.help}` }
-      : setting)),
-    { slot: "absorbanceReading", label: "The absorbance the display shows", unit: "absorbance", min: 0,
+  sampleMaterial,
+  sampleWord: "5 micromolar standard",
+  wavelengthNm: CRYSTAL_VIOLET_NM,
+  reading: {
+    stepSuffix: "absorbance",
+    noun: "absorbance",
+    measurementId: "absorbance",
+    quantity: "absorbance",
+    unit: "absorbance",
+    tag: "absorbance",
+    inputLabel: "Absorbance shown by the spectrophotometer",
+    slot: "absorbanceReading",
+    defaultValue: 0.19,
+    resultLabel: "the sample's absorbance",
+    setting: { label: "The absorbance the display shows", unit: "absorbance", min: 0,
       help: "What the spectrophotometer shows for this sample once it is zeroed; the student types it in, and the entry is not marked against it. The crystal violet calibration's profile gives 0.19 for the 5 micromolar standard." },
-  ],
-  needs: [
-    { slot: "wavelengthMeasurementId", kind: "measurement", unit: "nm", label: "the wavelength the spectrophotometer was zeroed at", standIn: "set-wavelength" },
-  ],
-  results: [
-    { name: "absorbance", kind: "measurement", unit: "absorbance", label: "the sample's absorbance", actionId: "read-absorbance" },
-  ],
-  handsOn: { receives: TUBE, unstopper },
-  presets: [{
-    // The composable twin an experiment composes: the reading alone. The blanking stand-ins and the wavelength they
-    // alone read go; the wavelength's name, the zero's notebook name and the reading stay.
-    id: "photometer-reading-3d",
-    composable: true,
-    choices: { dropSteps: STAND_INS, dropSlots: ["wavelengthNm"] },
-  }],
+  },
 });
 
 /** The part with the sheet's defaults, played alone. */
 export default built.part;
 export const sheet = built.sheet;
-export const twins = [applyPreset(built.part, built.sheet, "photometer-reading-3d")];
+export const twins = built.twins;
