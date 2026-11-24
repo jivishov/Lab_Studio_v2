@@ -268,6 +268,23 @@ const PARTS: Record<string, ExpectedPart> = {
     "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
     "warning unchecked-path part--deliver-retry-reset-node",
   ]),
+  // Titrate a Hydrogen Peroxide Sample (2026-11-24): the same trial with 1 mL of Sample A, which takes 17 mL of the
+  // permanganate, after the two steps that stand in for the standardization; the same ways go unchecked.
+  ...eachKind("ok", "Titrate a Hydrogen Peroxide Sample", "peroxide-sample-3d", [
+    "titration-flask-1 as erlenmeyer-flask-125ml",
+    ...["distilled-water-bottle", "propanol-bottle", "reagent-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+      .map((kind) => `analyte-bottle-1 as ${kind}`),
+    ...["distilled-water-bottle", "propanol-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+      .map((kind) => `acid-bottle-1 as ${kind}`),
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 170 steps; 6 warnings", [
+    "warning unchecked-path part--check-tip-node",
+    "warning unchecked-path part--deliver-decide-node",
+    "warning unchecked-path part--deliver-retry-dispose-node",
+    "warning unchecked-path part--deliver-retry-dispose-rinse-node",
+    "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
+    "warning unchecked-path part--deliver-retry-reset-node",
+  ]),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

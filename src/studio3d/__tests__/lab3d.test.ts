@@ -58,22 +58,25 @@ function contents(state: RuntimeState, id: string) { return state.equipmentInsta
 
 /** Parts whose practice version is in the catalogue only, not the practice list (S19). */
 const OUT_OF_PRACTICE_LIST = ["weighing", "making-solution", "dilution", "dissolving", "measured-dilution", "photometer-blank", "photometer-reading",
-  "photometer-transmittance", "timed-reaction", "timed-reading", "burette-preparation", "permanganate-standardization"];
+  "photometer-transmittance", "timed-reaction", "timed-reading", "burette-preparation", "permanganate-standardization",
+  "peroxide-sample"];
 
 describe("D8 twins", () => {
-  it("lists the twenty-one twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
+  it("lists the twenty-three twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
     // Pack 3a adds Dry and Weigh's and Calculate Hardness's, in the practice list's order (2026-10-10), and Paper
     // Chromatography's two trials, water then 2-propanol, both from its one module (2026-10-11). Stage S19 adds Heat and
     // Reweigh's, in the practice list's order, and the weighing and solutions pack's four after Measure Liquid Volume;
     // the colour and absorbance pack adds Mix a Dilution from Measured Volumes's, Blank the Spectrophotometer's and Read
     // a Sample's Absorbance's, then Start a Timed Reaction's and Read Absorbance at a Set Time's last; Read a Sample's
     // Percent Transmittance's follows Read a Sample's Absorbance's (2026-11-23). The titration pack adds Prepare a Burette's
-    // and Standardize the Permanganate's last.
+    // and Standardize the Permanganate's last, then Titrate a Hydrogen Peroxide Sample's
+    // default and its preset.
     expect(twins.map((twin) => twin.id)).toEqual(["transfer-3d", "hard-water-precipitation-3d", "filtration-3d", "drying-3d",
       "thermal-decomposition-mass-loss-3d", "paper-chromatography-water-3d", "paper-chromatography-propanol-3d", "hard-water-calculation-3d",
       "measuring-volume-3d", "weighing-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d",
       "photometer-blank-3d", "photometer-reading-3d", "photometer-transmittance-3d", "timed-reaction-3d", "timed-reading-3d",
-      "burette-preparation-3d", "permanganate-standardization-3d"]);
+      "burette-preparation-3d", "permanganate-standardization-3d", "peroxide-sample-3d",
+      "peroxide-sample-standardized-3d"]);
     for (const twin of twins) {
       const raw = read(`public/techniques-3d/${twin.file}`) as TechniqueDefinition;
       expect(validateTechniqueDefinition(raw).errors ?? []).toEqual([]);

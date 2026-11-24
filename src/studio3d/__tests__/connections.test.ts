@@ -307,9 +307,10 @@ describe("which inputs can take another part's result", () => {
       ...part.presets.filter((preset) => preset.composable).map((preset) => ({ id: preset.id, needs: part.needs.filter((need) => preset.needs.includes(need.slot)) })),
     ]).filter((entry) => entry.needs.length);
     // The colour and absorbance pack (S19, 2026-11-22) adds the reading parts, each reading the wavelength the
-    // spectrophotometer was zeroed at: absorbance, percent transmittance (2026-11-23) and absorbance at a set time.
+    // spectrophotometer was zeroed at: absorbance, percent transmittance (2026-11-23) and absorbance at a set time. The
+    // titration pack (2026-11-24) adds the hydrogen peroxide sample, reading the permanganate's standardized molarity.
     expect(offered.map((entry) => entry.id)).toEqual(["drying-3d", "hard-water-calculation-3d", "photometer-reading-3d",
-      "photometer-transmittance-3d", "timed-reading-3d"]);
+      "photometer-transmittance-3d", "timed-reading-3d", "peroxide-sample-3d", "peroxide-sample-standardized-3d"]);
     for (const { id, needs } of offered) {
       const technique = await resolvePart(lib, id, {});
       for (const need of needs) {
