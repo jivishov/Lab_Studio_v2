@@ -23,6 +23,7 @@ import { buildRoom, roomBackground, type Room } from "./look/room";
 import { RoomReflections } from "./look/roomReflections";
 import { buildSpines, type Spines } from "./look/spines";
 import { disposeTextures, makeTextures, type BenchTextures } from "./look/textures";
+import { carriedOriginLiftMm } from "./scene/carryLift";
 import { buildContents, buildTiltingLiquid, disposeObject, liquidOpacity3D, parseCssColour } from "./scene/contents";
 import { buildDisplayFace, type DisplayFace } from "./scene/displays";
 import { onsetTilt, pourGeometry, pourQuaternion, rootForLip, streamGeometry, surfaceHeight, UP, vesselSlices } from "./scene/pour";
@@ -1892,7 +1893,8 @@ export class BenchEngine {
     if (!view) return;
     const base = toWorld(xMm, yMm);
     const rest = this.restPositions.get(instanceId);
-    view.root.position.set(base.x, liftMm * MM, base.z);
+    // An item resting upright and lifted (the pH meter) is raised by that lift too, so it stands on its case (C25).
+    view.root.position.set(base.x, carriedOriginLiftMm(view.entry, liftMm) * MM, base.z);
     // Pour cue (handoff §3.7): over a pour target the source turns its lip to it and tilts about
     // 30° at the lip. No stream; nothing is poured until the runtime accepts the release.
     const towardView = pourToward ? this.items.get(pourToward) : undefined;
