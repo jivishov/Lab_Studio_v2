@@ -34,8 +34,8 @@ describe("what each 3D model can do", () => {
   it("gives every declared ability to at least one model, from its Blender module", () => {
     for (const ability of DECLARED_MODEL_ABILITIES) expect(holders(ability), ability).not.toHaveLength(0);
     expect(holders("stir-with")).toEqual(["stirring-rod"]);
-    expect(holders("back-of-bench")).toEqual(["ring-stand"]);
-    expect(holders("side-station").sort()).toEqual(["bunsen-burner", "ring-stand"]);
+    expect(holders("back-of-bench").sort()).toEqual(["ring-stand", "ring-stand-clamp"]);
+    expect(holders("side-station").sort()).toEqual(["bunsen-burner", "ring-stand", "ring-stand-clamp"]);
   });
 
   it("refuses a declared ability or an empty mass the registry contract does not know", () => {

@@ -426,6 +426,16 @@
       "bytes": 39728
     },
     {
+      "id": "ring-stand-clamp",
+      "file": "ring-stand-clamp.glb",
+      "triangles": 3016,
+      "draws": 10,
+      "vertices": 2098,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 31656
+    },
+    {
       "id": "rubber-stopper-set",
       "file": "rubber-stopper-set.glb",
       "triangles": 1280,

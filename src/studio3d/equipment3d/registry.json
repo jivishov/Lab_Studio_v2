@@ -2214,6 +2214,59 @@
       }
     },
     {
+      "definitionId": "ring-stand-clamp",
+      "model": "ring-stand-clamp.glb",
+      "thumbnail": "thumbs/ring-stand-clamp.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 130.0,
+        "depth": 210.0
+      },
+      "grip": {
+        "heightMm": 387.0
+      },
+      "graduations": null,
+      "displays": [],
+      "states": {},
+      "abilities": [
+        "side-station",
+        "back-of-bench"
+      ],
+      "anchors": {
+        "ring-stand-burette-clamp": {
+          "positionMm": [
+            0.0,
+            0.0,
+            147.0
+          ]
+        },
+        "ring-stand-burette-receiver": {
+          "positionMm": [
+            0.0,
+            0.0,
+            12.0
+          ]
+        }
+      },
+      "boundsMm": {
+        "min": [
+          -65.0,
+          -105.0,
+          0.0
+        ],
+        "max": [
+          65.0,
+          111.0,
+          762.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/ring_stand_clamp.py",
+        "sourceHash": "db0768fc2c20b5497389c58fc391424bdcc455729eff85afd378b21b530556dc"
+      }
+    },
+    {
       "definitionId": "rubber-stopper-set",
       "model": "rubber-stopper-set.glb",
       "thumbnail": "thumbs/rubber-stopper-set.png",
