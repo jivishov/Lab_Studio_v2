@@ -329,7 +329,8 @@ describe("The parts library in experiment mode", () => {
       ["Spectrophotometry", ["photometer-blank-3d", "photometer-reading-3d", "photometer-transmittance-3d", "timed-reaction-3d",
         "timed-reading-3d"]],
       ["Titration", ["burette-preparation-3d", "permanganate-standardization-3d", "peroxide-sample-3d",
-        "peroxide-sample-standardized-3d"]],
+        "peroxide-sample-standardized-3d", "standardization-mean-3d", "standardization-mean-of-trials-3d", "sample-mean-3d",
+        "sample-mean-of-trials-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
     // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part

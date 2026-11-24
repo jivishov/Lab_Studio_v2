@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-d8c2924a",
+  "version": "catalogue-fnv1a-1dfd799c",
   "parts": [
     {
       "schemaVersion": 1,
@@ -4640,6 +4640,213 @@
         "process/nodes/#deliver-retry-dispose-rinse-node/description": "Squirt {{config.rinseVolumeMl}} mL of water from the {{item.wash-bottle-1}} round the inside of the flask.",
         "process/nodes/#deliver-retry-dispose-discard-rinse-node/description": "Pour the rinsings into the {{item.waste-beaker-1}}."
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "standardization-mean",
+      "generic": true,
+      "title": "Average the Standardizations",
+      "description": "The mean of three standardization trials: the permanganate's standardized molarity, which the sample trials read.",
+      "family": "titration",
+      "basedOn": "redox-titration",
+      "techniqueId": "standardization-mean-3d",
+      "file": "standardization-mean-3d.json",
+      "composable": true,
+      "jobs": [],
+      "words": [],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "firstTrialResult",
+          "label": "The first trial's result",
+          "unit": "M KMnO4",
+          "min": 0,
+          "help": "Only when the part is played alone; in an experiment the first trial works it out. The hydrogen peroxide titration's stock is 0.020408 M.",
+          "valueType": "number",
+          "defaultValue": 0.020408
+        },
+        {
+          "slot": "secondTrialResult",
+          "label": "The second trial's result",
+          "unit": "M KMnO4",
+          "min": 0,
+          "help": "Only when the part is played alone; in an experiment the second trial works it out. The hydrogen peroxide titration's stock is 0.020408 M.",
+          "valueType": "number",
+          "defaultValue": 0.020408
+        },
+        {
+          "slot": "thirdTrialResult",
+          "label": "The third trial's result",
+          "unit": "M KMnO4",
+          "min": 0,
+          "help": "Only when the part is played alone; in an experiment the third trial works it out. The hydrogen peroxide titration's stock is 0.020408 M.",
+          "valueType": "number",
+          "defaultValue": 0.020408
+        }
+      ],
+      "needs": [
+        {
+          "slot": "firstTrialCalculationId",
+          "kind": "calculation",
+          "unit": "M KMnO4",
+          "label": "the first trial's KMnO4 molarity",
+          "standIn": "take-first-trial",
+          "defaultValue": "first-trial-standardized-kmno4-molarity"
+        },
+        {
+          "slot": "secondTrialCalculationId",
+          "kind": "calculation",
+          "unit": "M KMnO4",
+          "label": "the second trial's KMnO4 molarity",
+          "standIn": "take-second-trial",
+          "defaultValue": "second-trial-standardized-kmno4-molarity"
+        },
+        {
+          "slot": "thirdTrialCalculationId",
+          "kind": "calculation",
+          "unit": "M KMnO4",
+          "label": "the third trial's KMnO4 molarity",
+          "standIn": "take-third-trial",
+          "defaultValue": "third-trial-standardized-kmno4-molarity"
+        }
+      ],
+      "results": [
+        {
+          "name": "standardized-kmno4-molarity",
+          "kind": "calculation",
+          "unit": "M KMnO4",
+          "label": "the permanganate's standardized molarity",
+          "actionId": "calculate-mean"
+        }
+      ],
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [
+        {
+          "id": "standardization-mean-of-trials-3d",
+          "composable": true,
+          "choices": {
+            "dropSteps": [
+              "note-first-trial",
+              "take-first-trial",
+              "note-second-trial",
+              "take-second-trial",
+              "note-third-trial",
+              "take-third-trial"
+            ],
+            "dropSlots": [
+              "firstTrialResult",
+              "secondTrialResult",
+              "thirdTrialResult"
+            ]
+          },
+          "file": "standardization-mean-of-trials-3d.json",
+          "settings": [],
+          "needs": [
+            "firstTrialCalculationId",
+            "secondTrialCalculationId",
+            "thirdTrialCalculationId"
+          ],
+          "results": [
+            "standardized-kmno4-molarity"
+          ]
+        }
+      ],
+      "templates": {}
+    },
+    {
+      "schemaVersion": 1,
+      "id": "sample-mean",
+      "generic": true,
+      "title": "Average a Sample's Trials",
+      "description": "The mean of a hydrogen peroxide sample's two trials: its percent H2O2 by mass.",
+      "family": "titration",
+      "basedOn": "redox-titration",
+      "techniqueId": "sample-mean-3d",
+      "file": "sample-mean-3d.json",
+      "composable": true,
+      "jobs": [],
+      "words": [],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "firstTrialResult",
+          "label": "The first trial's result",
+          "unit": "% H2O2 by mass",
+          "min": 0,
+          "help": "Only when the part is played alone; in an experiment the first trial works it out. The hydrogen peroxide titration labels Sample A 3.0%.",
+          "valueType": "number",
+          "defaultValue": 3
+        },
+        {
+          "slot": "secondTrialResult",
+          "label": "The second trial's result",
+          "unit": "% H2O2 by mass",
+          "min": 0,
+          "help": "Only when the part is played alone; in an experiment the second trial works it out. The hydrogen peroxide titration labels Sample A 3.0%.",
+          "valueType": "number",
+          "defaultValue": 3
+        }
+      ],
+      "needs": [
+        {
+          "slot": "firstTrialCalculationId",
+          "kind": "calculation",
+          "unit": "% H2O2 by mass",
+          "label": "the first trial's percent H2O2",
+          "standIn": "take-first-trial",
+          "defaultValue": "first-trial-sample-mean-percent"
+        },
+        {
+          "slot": "secondTrialCalculationId",
+          "kind": "calculation",
+          "unit": "% H2O2 by mass",
+          "label": "the second trial's percent H2O2",
+          "standIn": "take-second-trial",
+          "defaultValue": "second-trial-sample-mean-percent"
+        }
+      ],
+      "results": [
+        {
+          "name": "sample-mean-percent",
+          "kind": "calculation",
+          "unit": "% H2O2 by mass",
+          "label": "the sample's percent H2O2",
+          "actionId": "calculate-mean"
+        }
+      ],
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [
+        {
+          "id": "sample-mean-of-trials-3d",
+          "composable": true,
+          "choices": {
+            "dropSteps": [
+              "note-first-trial",
+              "take-first-trial",
+              "note-second-trial",
+              "take-second-trial"
+            ],
+            "dropSlots": [
+              "firstTrialResult",
+              "secondTrialResult"
+            ]
+          },
+          "file": "sample-mean-of-trials-3d.json",
+          "settings": [],
+          "needs": [
+            "firstTrialCalculationId",
+            "secondTrialCalculationId"
+          ],
+          "results": [
+            "sample-mean-percent"
+          ]
+        }
+      ],
+      "templates": {}
     }
   ]
 }

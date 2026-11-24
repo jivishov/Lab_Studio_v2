@@ -1,0 +1,618 @@
+{
+  "id": "sample-mean-3d",
+  "title": "Average a Sample's Trials",
+  "learningGoal": "Average a hydrogen peroxide sample's two trials and report its percent H2O2 by mass.",
+  "requiredEquipment": [],
+  "initialState": {
+    "equipment": []
+  },
+  "actions": [
+    {
+      "id": "note-first-trial",
+      "verb": "observe",
+      "label": "Note the first trial's result",
+      "parameters": {
+        "measurementId": "noted-first-trial",
+        "inputMode": "numeric",
+        "inputRole": "teacherConfiguration",
+        "inputLabel": "First trial's percent H2O2 (% H2O2 by mass)",
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "unit": "% H2O2 by mass",
+        "configuredValue": "{{config.firstTrialResult}}",
+        "configurationQuantity": "first trial percent H2O2",
+        "configurationProvenance": "teacher-configured",
+        "tag": "note-first-trial-done"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Note the first trial's result: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Trial result noted.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "atomId": "atom.observe.record-teacher-configured-numeric-value"
+    },
+    {
+      "id": "take-first-trial",
+      "verb": "calculate",
+      "label": "Take the noted result as the first trial's",
+      "parameters": {
+        "calculationId": "{{config.firstTrialCalculationId}}",
+        "template": "formula",
+        "unit": "% H2O2 by mass",
+        "tolerance": 0
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take the noted result as the first trial's: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The first trial's result is ready to average.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "formula": {
+        "tree": {
+          "input": "result"
+        },
+        "inputs": {
+          "result": {
+            "sourceMeasurementId": "noted-first-trial",
+            "label": "the first trial's result"
+          }
+        }
+      }
+    },
+    {
+      "id": "note-second-trial",
+      "verb": "observe",
+      "label": "Note the second trial's result",
+      "parameters": {
+        "measurementId": "noted-second-trial",
+        "inputMode": "numeric",
+        "inputRole": "teacherConfiguration",
+        "inputLabel": "Second trial's percent H2O2 (% H2O2 by mass)",
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "unit": "% H2O2 by mass",
+        "configuredValue": "{{config.secondTrialResult}}",
+        "configurationQuantity": "second trial percent H2O2",
+        "configurationProvenance": "teacher-configured",
+        "tag": "note-second-trial-done"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Note the second trial's result: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Trial result noted.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "atomId": "atom.observe.record-teacher-configured-numeric-value"
+    },
+    {
+      "id": "take-second-trial",
+      "verb": "calculate",
+      "label": "Take the noted result as the second trial's",
+      "parameters": {
+        "calculationId": "{{config.secondTrialCalculationId}}",
+        "template": "formula",
+        "unit": "% H2O2 by mass",
+        "tolerance": 0
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take the noted result as the second trial's: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The second trial's result is ready to average.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "formula": {
+        "tree": {
+          "input": "result"
+        },
+        "inputs": {
+          "result": {
+            "sourceMeasurementId": "noted-second-trial",
+            "label": "the second trial's result"
+          }
+        }
+      }
+    },
+    {
+      "id": "calculate-mean",
+      "verb": "calculate",
+      "label": "Average the sample's percent H2O2",
+      "parameters": {
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Mean percent H2O2",
+        "requireStudentValue": true,
+        "calculationId": "sample-mean-percent",
+        "template": "formula",
+        "tolerance": 0.15,
+        "unit": "% H2O2 by mass"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Average the sample's percent H2O2: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Sample mean calculated.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "sample",
+        "replicate-mean"
+      ],
+      "interaction": {
+        "accessibleLabel": "Average the accepted replicate percentages.",
+        "type": "submitCalculation",
+        "valueParameter": "calculationId"
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "input": "first"
+                },
+                {
+                  "input": "second"
+                }
+              ]
+            },
+            {
+              "number": 2
+            }
+          ]
+        },
+        "inputs": {
+          "first": {
+            "sourceCalculationId": "{{config.firstTrialCalculationId}}",
+            "label": "the first trial's result"
+          },
+          "second": {
+            "sourceCalculationId": "{{config.secondTrialCalculationId}}",
+            "label": "the second trial's result"
+          }
+        }
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "note-first-trial-node",
+    "nodes": [
+      {
+        "id": "note-first-trial-node",
+        "type": "observation",
+        "title": "Note the first trial's result",
+        "description": "Note the percent H2O2 the first trial gave.",
+        "actionId": "note-first-trial",
+        "config": {},
+        "validation": [
+          {
+            "id": "note-first-trial-node-done",
+            "type": "measurementRecorded",
+            "label": "Note the first trial's result was recorded.",
+            "measurementId": "noted-first-trial"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Note the first trial's result complete.",
+          "retry": "Review Note the first trial's result and try again."
+        }
+      },
+      {
+        "id": "take-first-trial-node",
+        "type": "calculation",
+        "title": "Take the noted result as the first trial's",
+        "description": "The mean is worked out from it.",
+        "actionId": "take-first-trial",
+        "config": {},
+        "validation": [
+          {
+            "id": "take-first-trial-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Take the noted result as the first trial's was submitted.",
+            "calculationId": "{{config.firstTrialCalculationId}}"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take the noted result as the first trial's complete.",
+          "retry": "Review Take the noted result as the first trial's and try again."
+        }
+      },
+      {
+        "id": "note-second-trial-node",
+        "type": "observation",
+        "title": "Note the second trial's result",
+        "description": "Note the percent H2O2 the second trial gave.",
+        "actionId": "note-second-trial",
+        "config": {},
+        "validation": [
+          {
+            "id": "note-second-trial-node-done",
+            "type": "measurementRecorded",
+            "label": "Note the second trial's result was recorded.",
+            "measurementId": "noted-second-trial"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Note the second trial's result complete.",
+          "retry": "Review Note the second trial's result and try again."
+        }
+      },
+      {
+        "id": "take-second-trial-node",
+        "type": "calculation",
+        "title": "Take the noted result as the second trial's",
+        "description": "The mean is worked out from it.",
+        "actionId": "take-second-trial",
+        "config": {},
+        "validation": [
+          {
+            "id": "take-second-trial-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Take the noted result as the second trial's was submitted.",
+            "calculationId": "{{config.secondTrialCalculationId}}"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take the noted result as the second trial's complete.",
+          "retry": "Review Take the noted result as the second trial's and try again."
+        }
+      },
+      {
+        "id": "calculate-mean-node",
+        "type": "calculation",
+        "title": "Average the sample's percent H2O2",
+        "description": "Average the two trials' percent H2O2 and enter the mean.",
+        "actionId": "calculate-mean",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-mean-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Average the sample's percent H2O2 was submitted.",
+            "calculationId": "sample-mean-percent"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Average the sample's percent H2O2 complete.",
+          "retry": "Review Average the sample's percent H2O2 and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "note-first-trial-node",
+        "to": "take-first-trial-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "take-first-trial-node",
+        "to": "note-second-trial-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "note-second-trial-node",
+        "to": "take-second-trial-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "take-second-trial-node",
+        "to": "calculate-mean-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "sample-mean-3d-success",
+      "type": "calculationWithinTolerance",
+      "label": "Sample mean calculated.",
+      "calculationId": "sample-mean-percent"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "titration",
+      "calculation",
+      "hydrogen-peroxide"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "note-first-trial-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "calculate-mean-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "firstTrialResult",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 3
+      },
+      {
+        "id": "secondTrialResult",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 3
+      },
+      {
+        "id": "firstTrialCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "first-trial-sample-mean-percent"
+      },
+      {
+        "id": "secondTrialCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "second-trial-sample-mean-percent"
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "first-trial",
+        "kind": "calculation",
+        "actionId": "take-first-trial",
+        "referenceId": "{{config.firstTrialCalculationId}}"
+      },
+      {
+        "id": "second-trial",
+        "kind": "calculation",
+        "actionId": "take-second-trial",
+        "referenceId": "{{config.secondTrialCalculationId}}"
+      },
+      {
+        "id": "sample-mean-percent",
+        "kind": "calculation",
+        "actionId": "calculate-mean",
+        "referenceId": "sample-mean-percent"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "first-trial",
+        "second-trial",
+        "sample-mean-percent"
+      ],
+      "requiredValidationRuleIds": [
+        "sample-mean-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "take-first-trial",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "take-second-trial",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "calculate-mean",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

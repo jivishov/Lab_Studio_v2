@@ -1,0 +1,235 @@
+{
+  "id": "sample-mean-of-trials-3d",
+  "title": "Average a Sample's Trials",
+  "learningGoal": "Average a hydrogen peroxide sample's two trials and report its percent H2O2 by mass.",
+  "requiredEquipment": [],
+  "initialState": {
+    "equipment": []
+  },
+  "actions": [
+    {
+      "id": "calculate-mean",
+      "verb": "calculate",
+      "label": "Average the sample's percent H2O2",
+      "parameters": {
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Mean percent H2O2",
+        "requireStudentValue": true,
+        "calculationId": "sample-mean-percent",
+        "template": "formula",
+        "tolerance": 0.15,
+        "unit": "% H2O2 by mass"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Average the sample's percent H2O2: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Sample mean calculated.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "sample",
+        "replicate-mean"
+      ],
+      "interaction": {
+        "accessibleLabel": "Average the accepted replicate percentages.",
+        "type": "submitCalculation",
+        "valueParameter": "calculationId"
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "input": "first"
+                },
+                {
+                  "input": "second"
+                }
+              ]
+            },
+            {
+              "number": 2
+            }
+          ]
+        },
+        "inputs": {
+          "first": {
+            "sourceCalculationId": "{{config.firstTrialCalculationId}}",
+            "label": "the first trial's result"
+          },
+          "second": {
+            "sourceCalculationId": "{{config.secondTrialCalculationId}}",
+            "label": "the second trial's result"
+          }
+        }
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "calculate-mean-node",
+    "nodes": [
+      {
+        "id": "calculate-mean-node",
+        "type": "calculation",
+        "title": "Average the sample's percent H2O2",
+        "description": "Average the two trials' percent H2O2 and enter the mean.",
+        "actionId": "calculate-mean",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-mean-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Average the sample's percent H2O2 was submitted.",
+            "calculationId": "sample-mean-percent"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Average the sample's percent H2O2 complete.",
+          "retry": "Review Average the sample's percent H2O2 and try again."
+        }
+      }
+    ],
+    "edges": []
+  },
+  "successCriteria": [
+    {
+      "id": "sample-mean-3d-success",
+      "type": "calculationWithinTolerance",
+      "label": "Sample mean calculated.",
+      "calculationId": "sample-mean-percent"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "titration",
+      "calculation",
+      "hydrogen-peroxide"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "calculate-mean-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "calculate-mean-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "firstTrialCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "first-trial-sample-mean-percent"
+      },
+      {
+        "id": "secondTrialCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "second-trial-sample-mean-percent"
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "sample-mean-percent",
+        "kind": "calculation",
+        "actionId": "calculate-mean",
+        "referenceId": "sample-mean-percent"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "sample-mean-percent"
+      ],
+      "requiredValidationRuleIds": [
+        "sample-mean-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "calculate-mean",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

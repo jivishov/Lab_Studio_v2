@@ -1,0 +1,249 @@
+{
+  "id": "standardization-mean-of-trials-3d",
+  "title": "Average the Standardizations",
+  "learningGoal": "Average the three standardization trials' molarities and accept the permanganate's standardized molarity.",
+  "requiredEquipment": [],
+  "initialState": {
+    "equipment": []
+  },
+  "actions": [
+    {
+      "id": "calculate-mean",
+      "verb": "calculate",
+      "label": "Accept standardized KMnO4 mean",
+      "parameters": {
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Mean standardized KMnO4 molarity",
+        "requireStudentValue": true,
+        "calculationId": "standardized-kmno4-molarity",
+        "template": "formula",
+        "tolerance": 0.0005,
+        "unit": "M KMnO4"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Accept standardized KMnO4 mean: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Standardization accepted; the H2O2 analysis branch is unlocked.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "standardization-gate",
+        "replicate-mean",
+        "precision"
+      ],
+      "interaction": {
+        "accessibleLabel": "Average the accepted standardization trials.",
+        "type": "submitCalculation",
+        "valueParameter": "calculationId"
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "input": "first"
+                },
+                {
+                  "input": "second"
+                },
+                {
+                  "input": "third"
+                }
+              ]
+            },
+            {
+              "number": 3
+            }
+          ]
+        },
+        "inputs": {
+          "first": {
+            "sourceCalculationId": "{{config.firstTrialCalculationId}}",
+            "label": "the first trial's result"
+          },
+          "second": {
+            "sourceCalculationId": "{{config.secondTrialCalculationId}}",
+            "label": "the second trial's result"
+          },
+          "third": {
+            "sourceCalculationId": "{{config.thirdTrialCalculationId}}",
+            "label": "the third trial's result"
+          }
+        }
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "calculate-mean-node",
+    "nodes": [
+      {
+        "id": "calculate-mean-node",
+        "type": "calculation",
+        "title": "Accept standardized KMnO4 mean",
+        "description": "Average the three trials' KMnO4 molarities and enter the mean.",
+        "actionId": "calculate-mean",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-mean-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Accept standardized KMnO4 mean was submitted.",
+            "calculationId": "standardized-kmno4-molarity"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Accept standardized KMnO4 mean complete.",
+          "retry": "Review Accept standardized KMnO4 mean and try again."
+        }
+      }
+    ],
+    "edges": []
+  },
+  "successCriteria": [
+    {
+      "id": "standardization-mean-3d-success",
+      "type": "calculationWithinTolerance",
+      "label": "Standardization accepted; the H2O2 analysis branch is unlocked.",
+      "calculationId": "standardized-kmno4-molarity"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "titration",
+      "calculation",
+      "standardization"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "calculate-mean-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "calculate-mean-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "firstTrialCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "first-trial-standardized-kmno4-molarity"
+      },
+      {
+        "id": "secondTrialCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "second-trial-standardized-kmno4-molarity"
+      },
+      {
+        "id": "thirdTrialCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "third-trial-standardized-kmno4-molarity"
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "standardized-kmno4-molarity",
+        "kind": "calculation",
+        "actionId": "calculate-mean",
+        "referenceId": "standardized-kmno4-molarity"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "standardized-kmno4-molarity"
+      ],
+      "requiredValidationRuleIds": [
+        "standardization-mean-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "calculate-mean",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

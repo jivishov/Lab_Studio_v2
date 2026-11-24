@@ -285,6 +285,10 @@ const PARTS: Record<string, ExpectedPart> = {
     "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
     "warning unchecked-path part--deliver-retry-reset-node",
   ]),
+  // The two averages (2026-11-24): played alone, each trial's result is noted and taken, then averaged. Nothing on the
+  // bench is handled, so no job has another kind.
+  ...eachKind("ok", "Average the Standardizations", "standardization-mean-3d", [], "completes in 7 steps", []),
+  ...eachKind("ok", "Average a Sample's Trials", "sample-mean-3d", [], "completes in 5 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
