@@ -143,6 +143,13 @@ def build_one(def_id, mod, args):
     if registry.get('stateObjects'):
         hidden = apply_states(coll, registry)
         lo, hi = bounds_mm([ob for ob in coll.all_objects if ob.name not in hidden])
+    # An item modelled in its working pose above where it rests (the pH meter, hanging from its seat with its case
+    # below) stands on the studio floor as it rests on the bench: lifted by its rest's lift (`benchRest`, unturned).
+    rest = registry.get('benchRest')
+    if rest and abs(rest['rollDeg']) < 1:
+        root.location.z += rest['liftMm'] * MM
+        bpy.context.view_layer.update()
+        lo, hi = [lo[0], lo[1], lo[2] + rest['liftMm']], [hi[0], hi[1], hi[2] + rest['liftMm']]
     studio = bpy.data.collections.new('studio')
     scene.collection.children.link(studio)
     build_studio(studio)

@@ -376,6 +376,16 @@
       "bytes": 22772
     },
     {
+      "id": "ph-meter",
+      "file": "ph-meter.glb",
+      "triangles": 6644,
+      "draws": 26,
+      "vertices": 5104,
+      "materials": 11,
+      "textures": 0,
+      "bytes": 76184
+    },
+    {
       "id": "pipette-pump",
       "file": "pipette-pump.glb",
       "triangles": 7340,

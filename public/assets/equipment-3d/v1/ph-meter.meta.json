@@ -1,0 +1,87 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "ph-meter",
+  "model": "ph-meter.glb",
+  "thumbnail": "thumbs/ph-meter.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 299.4,
+      "depth": 204.4
+    },
+    "grip": {
+      "heightMm": 28.5
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [
+      {
+        "id": "main",
+        "policy": "simulator-readout",
+        "centreMm": [
+          -185.0,
+          21.79,
+          -118.78
+        ],
+        "sizeMm": [
+          104.0,
+          42.0
+        ],
+        "normalMm": [
+          0.0,
+          -0.15,
+          0.9887
+        ]
+      }
+    ],
+    "states": {},
+    "benchRest": {
+      "rollDeg": 0.0,
+      "liftMm": 167.0,
+      "shiftMm": [
+        143.31,
+        -13.21
+      ]
+    }
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -293.0,
+        -89.0,
+        -167.0
+      ],
+      "max": [
+        6.38,
+        115.42,
+        45.85
+      ]
+    },
+    "triangles": 6644,
+    "materials": [
+      "Black phenolic knob",
+      "Black rubber",
+      "Blue PVC hose",
+      "Borosilicate glass",
+      "Brushed stainless",
+      "Display glass",
+      "Instrument housing dark grey",
+      "Instrument housing light grey",
+      "Keypad membrane",
+      "Nichrome wire",
+      "Pipe clay"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/ph_meter.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "86a92ad93d6f8b9ba99292fbab0bfabd3326a1b199339723f7150022d09fe27d",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

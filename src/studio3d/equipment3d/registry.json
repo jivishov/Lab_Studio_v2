@@ -1892,6 +1892,67 @@
       }
     },
     {
+      "definitionId": "ph-meter",
+      "model": "ph-meter.glb",
+      "thumbnail": "thumbs/ph-meter.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 299.4,
+        "depth": 204.4
+      },
+      "grip": {
+        "heightMm": 28.5
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [
+        {
+          "id": "main",
+          "policy": "simulator-readout",
+          "centreMm": [
+            -185.0,
+            21.79,
+            -118.78
+          ],
+          "sizeMm": [
+            104.0,
+            42.0
+          ],
+          "normalMm": [
+            0.0,
+            -0.15,
+            0.9887
+          ]
+        }
+      ],
+      "states": {},
+      "benchRest": {
+        "rollDeg": 0.0,
+        "liftMm": 167.0,
+        "shiftMm": [
+          143.31,
+          -13.21
+        ]
+      },
+      "boundsMm": {
+        "min": [
+          -293.0,
+          -89.0,
+          -167.0
+        ],
+        "max": [
+          6.38,
+          115.42,
+          45.85
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/ph_meter.py",
+        "sourceHash": "86a92ad93d6f8b9ba99292fbab0bfabd3326a1b199339723f7150022d09fe27d"
+      }
+    },
+    {
       "definitionId": "pipette-pump",
       "model": "pipette-pump.glb",
       "thumbnail": "thumbs/pipette-pump.png",

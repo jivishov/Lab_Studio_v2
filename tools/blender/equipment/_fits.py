@@ -59,8 +59,9 @@ RING_STAND = dict(base_w=130.0, base_d=210.0, base_h=12.0, rod_d=12.7, rod_h=500
 ERLENMEYER_250 = dict(base_r=42.5, height=145.0, neck_od=34.0, neck_id=30.0, neck_h=25.0, wall=1.6, floor=2.2)
 # S19 (decided 2026-11-23, C23). The 50 mL burette, DURAN's class AS burette with straight stopcock: 750 mm tall
 # (Buch & Holm item 7022044), its scale about 500 mm long (Hirschmann's DURAN 50:0.1 mL class AS, part 9.270 163),
-# so its bore is 100 mm^2; the 1.3 mm wall is the 25 mL cylinder's, not in the catalogue. Its origin is the tip.
-BURETTE_50 = dict(height=750.0, scale=500.0, capacity_ml=50, wall=1.3)
+# so its bore is 100 mm^2; the 1.3 mm wall is the 25 mL cylinder's, not in the catalogue. Its origin is the tip. The
+# stem's and the tip's outer radii and the taper between them are drawn; the pH meter's electrode must clear them.
+BURETTE_50 = dict(height=750.0, scale=500.0, capacity_ml=50, wall=1.3, tip_r=1.6, stem_r=3.5, tip_taper=28.0)
 # The burette stand (S19): the support stand's base with a 750 mm rod, the longest Wikipedia's "Clamp stand" article
 # gives, and a burette clamp on a boss below the rod's top holding the burette over the middle of the base, its tip
 # inside the neck of a 250 mL flask standing on the base. The clamp's height and the tip's depth are drawn, not from
@@ -78,6 +79,16 @@ def burette_radii(b=BURETTE_50):
 def burette_tip_z(stand=RING_STAND, flask=ERLENMEYER_250, b=BURETTE_STAND):
     """The clamped burette's tip height above the bench: inside the neck of a 250 mL flask on the stand's base."""
     return stand['base_h'] + flask['height'] - b['tip_into_neck']
+
+
+def burette_outer_r(dz, b=BURETTE_50):
+    """The burette's outer radius `dz` mm above its tip: the tip's radius widening along the taper to the stem's.
+    An upper bound, since the drawn taper's rounded shoulder only narrows it."""
+    if dz >= b['tip_taper']:
+        return b['stem_r']
+    return b['tip_r'] + (b['stem_r'] - b['tip_r']) * max(dz, 0.0) / b['tip_taper']
+
+
 # 9 cm filter paper, folded in quarters and opened into a 60 degree cone, as the funnel is.
 FILTER_PAPER = dict(radius=45.0, thickness=0.2)
 # The porcelain crucible: rim and foot radii and height; its origin is the centre of its foot.
