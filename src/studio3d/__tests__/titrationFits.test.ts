@@ -1,4 +1,8 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import type { ActionDefinition } from "../../domain/types";
+import { stepNeeds, unmetNeeds } from "../equipment3d/modelAbilities";
 import { equipment3dEntry } from "../equipment3d/readiness";
 
 // S19 titration pack (decided 2026-11-23, C23): the titration models fit each other through the registry's seats.
@@ -17,5 +21,19 @@ describe("titration models fit together", () => {
     // At rest it stands on its case, lifted by the same drop, as it is carried and set down upright.
     expect(meter?.benchRest).toMatchObject({ rollDeg: 0 });
     expect(meter?.benchRest?.liftMm).toBeCloseTo(drop, 2);
+  });
+
+  it("adds indicator from the dropping bottle's spout tip, as the shipped titration's step asks", () => {
+    const technique = JSON.parse(readFileSync(join(process.cwd(), "public", "techniques", "titration-endpoint.json"), "utf8"));
+    const step = (technique.actions as ActionDefinition[]).find((action) => action.id === "add-indicator");
+    if (!step) throw new Error("titration-endpoint has no add-indicator step");
+    const source = stepNeeds(step).find((need) => need.part === "source");
+    expect(source?.instanceId).toBe("phenolphthalein-dropper-1");
+    expect(unmetNeeds("phenolphthalein-dropper", source?.needs ?? [])).toEqual([]);
+    // The drops leave the tip of the spout, on the bottle's axis at its very top, above the liquid it holds.
+    const dropper = equipment3dEntry("phenolphthalein-dropper");
+    expect(dropper?.pour).toMatchObject({ lipMm: [0, 0, dropper?.boundsMm?.max[2]], style: "pour" });
+    expect(dropper?.pour?.lipMm[2]).toBeGreaterThan(dropper?.fill?.innerProfileMm?.at(-1)?.[1] ?? Infinity);
+    expect(dropper?.fill?.capacityMl).toBe(30);
   });
 });

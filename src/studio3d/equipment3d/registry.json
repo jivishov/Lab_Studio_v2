@@ -1953,6 +1953,78 @@
       }
     },
     {
+      "definitionId": "phenolphthalein-dropper",
+      "model": "phenolphthalein-dropper.glb",
+      "thumbnail": "thumbs/phenolphthalein-dropper.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 17.145
+      },
+      "grip": {
+        "heightMm": 32.0
+      },
+      "pour": {
+        "lipMm": [
+          0.0,
+          0.0,
+          99.06
+        ],
+        "tiltDeg": 135.0,
+        "style": "pour"
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            13.745,
+            1.0
+          ],
+          [
+            16.145,
+            3.4
+          ],
+          [
+            16.145,
+            52.6
+          ],
+          [
+            9.0,
+            63.0
+          ],
+          [
+            9.0,
+            76.2
+          ]
+        ],
+        "capacityMl": 30,
+        "meniscus": "flat"
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -17.15,
+          -17.15,
+          0.08
+        ],
+        "max": [
+          17.15,
+          19.0,
+          99.06
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/phenolphthalein_dropper.py",
+        "sourceHash": "f92595125654f83fb215147fc3a772a953c8d60df365d83708ff66bfae452875"
+      }
+    },
+    {
       "definitionId": "pipette-pump",
       "model": "pipette-pump.glb",
       "thumbnail": "thumbs/pipette-pump.png",

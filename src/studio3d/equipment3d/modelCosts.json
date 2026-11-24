@@ -386,6 +386,16 @@
       "bytes": 76184
     },
     {
+      "id": "phenolphthalein-dropper",
+      "file": "phenolphthalein-dropper.glb",
+      "triangles": 12228,
+      "draws": 5,
+      "vertices": 6921,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 78132
+    },
+    {
       "id": "pipette-pump",
       "file": "pipette-pump.glb",
       "triangles": 7340,
