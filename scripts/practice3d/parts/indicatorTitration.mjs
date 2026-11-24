@@ -1,8 +1,8 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
 import { action, emptyContents, item, node, technique } from "../common.mjs";
 import {
-  ANALYTE_BOTTLE, BURETTE, CYLINDER, ENDPOINT_SETTINGS, ENDPOINT_SLOTS, FLASK, FUNNEL, INDICATOR, PH_METER, SODIUM_HYDROXIDE, STAND,
-  TITRANT_BOTTLE, UNKNOWN_ACID, WASH, WASTE, acidBaseTrialBench, materialOf, titrationTrial,
+  ANALYTE_BOTTLE, BURETTE, CYLINDER, ENDPOINT_SETTINGS, ENDPOINT_SLOTS, FLASK, FUNNEL, INDICATOR, INDICATOR_PH_SETTINGS, INDICATOR_PH_SLOTS,
+  PH_METER, SODIUM_HYDROXIDE, STAND, TITRANT_BOTTLE, UNKNOWN_ACID, WASH, WASTE, acidBaseTrialBench, materialOf, titrationTrial,
 } from "./titrationSteps.mjs";
 
 /**
@@ -47,7 +47,7 @@ const calculate = {
 
 const trial = titrationTrial({
   modelId: MODEL,
-  acidBase: true,
+  mode: "endpoint",
   aliquot: {
     label: "Measure the acid aliquot",
     description: `Measure {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} in the {{item.${CYLINDER}}}.`,
@@ -77,8 +77,7 @@ const definition = technique({
     { id: "aliquotVolumeMl", valueType: "number", required: true, defaultValue: 25 },
     { id: "indicatorVolumeMl", valueType: "number", required: true, defaultValue: 0.1 },
     ...ENDPOINT_SLOTS,
-    { id: "indicatorStartPh", valueType: "number", required: true, defaultValue: 8.2 },
-    { id: "indicatorStrongPh", valueType: "number", required: true, defaultValue: 10 },
+    ...INDICATOR_PH_SLOTS,
   ],
   evidenceOutputs: [{ id: "acid-molarity", kind: "calculation", actionId: "calculate", referenceId: "acid-molarity" }],
   successActionId: "discard-mixture-discard-rinse",
@@ -145,10 +144,7 @@ const built = partFrom(template, {
     { slot: "indicatorVolumeMl", label: "Phenolphthalein added to the acid", unit: "mL", min: 0,
       help: "A few drops from the dropper bottle. The shipped acid-base titration adds 0.1 mL." },
     ...ENDPOINT_SETTINGS,
-    { slot: "indicatorStartPh", label: "pH at which the indicator turns pink", unit: "pH", min: 7,
-      help: "Below this pH the mixture stays colourless. The shipped titration uses 8.2 for phenolphthalein." },
-    { slot: "indicatorStrongPh", label: "pH above which the pink counts as overshot", unit: "pH", min: 7,
-      help: "Past this pH the mixture is dark pink and the trial is over-titrated. The shipped titration uses 10." },
+    ...INDICATOR_PH_SETTINGS,
   ],
   needs: [],
   results: [{ name: "acid-molarity", kind: "calculation", unit: "M", label: "the acid's molarity from this trial", actionId: "calculate" }],

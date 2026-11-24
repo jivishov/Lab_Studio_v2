@@ -1,0 +1,4528 @@
+{
+  "id": "ph-curve-titration-3d",
+  "title": "Titrate an Acid and Record its pH Curve",
+  "learningGoal": "Titrate a measured acid with the base in the burette, reading the pH after every addition and on past the endpoint, then pick the equivalence volume from the curve and work out the acid's concentration.",
+  "requiredEquipment": [
+    "ring-stand-clamp",
+    "burette-50ml",
+    "erlenmeyer-flask-250ml",
+    "reagent-bottle",
+    "sample-bottle",
+    "graduated-pipette-10ml",
+    "phenolphthalein-dropper",
+    "ph-meter",
+    "funnel",
+    "wash-bottle",
+    "waste-beaker"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "ring-stand-1",
+        "definitionId": "ring-stand-clamp",
+        "label": "Ring stand and burette clamp",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "burette-1",
+        "definitionId": "burette-50ml",
+        "label": "50 mL burette",
+        "location": "snapZone",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        },
+        "snapZoneId": "ring-stand-burette-clamp"
+      },
+      {
+        "id": "titration-flask-1",
+        "definitionId": "erlenmeyer-flask-250ml",
+        "label": "Titration flask",
+        "location": "snapZone",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        },
+        "snapZoneId": "ring-stand-burette-receiver"
+      },
+      {
+        "id": "titrant-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "0.10 M NaOH",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.10 M NaOH",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 250,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "analyte-bottle-1",
+        "definitionId": "sample-bottle",
+        "label": "Teacher-assigned beverage A",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Teacher-assigned beverage A; identity and state required",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "teacher-configured-beverage",
+          "volumeMl": 100
+        }
+      },
+      {
+        "id": "graduated-pipette-1",
+        "definitionId": "graduated-pipette-10ml",
+        "label": "10 mL graduated quantitative pipette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "indicator-dropper-1",
+        "definitionId": "phenolphthalein-dropper",
+        "label": "Phenolphthalein indicator",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Phenolphthalein indicator",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "indicator-solution",
+          "volumeMl": 10
+        }
+      },
+      {
+        "id": "ph-meter-1",
+        "definitionId": "ph-meter",
+        "label": "pH meter and probe",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "funnel-1",
+        "definitionId": "funnel",
+        "label": "Burette filling funnel",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Deionized-water wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      },
+      {
+        "id": "waste-beaker-1",
+        "definitionId": "waste-beaker",
+        "label": "Teacher-directed titration waste receiver",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "seat-funnel",
+      "verb": "place",
+      "label": "Seat the filling funnel in the burette",
+      "parameters": {
+        "equipmentDefinitionId": "funnel",
+        "sourceDefinitionId": "funnel",
+        "targetDefinitionId": "burette-50ml",
+        "snapZoneId": "burette-funnel-seat",
+        "sourceInstanceId": "funnel-1",
+        "targetInstanceId": "burette-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Seat the filling funnel in the burette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The filling funnel is seated upright in the burette opening.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place",
+        "titration-setup"
+      ],
+      "interaction": {
+        "accessibleLabel": "Seat the filling funnel in the burette",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "funnel",
+        "targetDefinitionId": "burette-50ml",
+        "snapZoneId": "burette-funnel-seat"
+      },
+      "atomId": "atom.place.burette-filling-funnel",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "burette-filling-funnel": "funnel"
+      }
+    },
+    {
+      "id": "refill-burette",
+      "verb": "transfer",
+      "label": "Fill the burette for this trial",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "sourceInstanceId": "titrant-bottle-1",
+        "targetDefinitionId": "burette-50ml",
+        "targetInstanceId": "burette-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Fill the burette for this trial: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The burette is filled with titrant.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "titration-setup"
+      ],
+      "interaction": {
+        "accessibleLabel": "Fill the burette for this trial",
+        "type": "pourInto",
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "burette-50ml",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.fill-burette",
+      "equipmentRoleBindings": {
+        "titrant-source": "reagent-bottle",
+        "titrant-delivery-device": "burette-50ml"
+      },
+      "volume": {
+        "source": "target-remaining-capacity"
+      }
+    },
+    {
+      "id": "purge-tip",
+      "verb": "transfer",
+      "label": "Clear the refilled burette tip",
+      "parameters": {
+        "sourceInstanceId": "burette-1",
+        "sourceDefinitionId": "burette-50ml",
+        "targetInstanceId": "waste-beaker-1",
+        "targetDefinitionId": "waste-beaker",
+        "volumeMl": "{{config.tipPurgeMl}}",
+        "note": "Use only the approved waste route entered before this run."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Clear the refilled burette tip: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Titrant has run through the tip into the waste.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "disposal"
+      ],
+      "interaction": {
+        "accessibleLabel": "Clear the refilled burette tip",
+        "type": "pourInto",
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "waste-beaker"
+      },
+      "atomId": "atom.transfer.burette-rinsate-to-waste",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "waste-receiver": "waste-beaker"
+      }
+    },
+    {
+      "id": "check-tip",
+      "verb": "observe",
+      "label": "Inspect the liquid-filled tip",
+      "parameters": {
+        "note": "Confirm no visible air bubbles after the purge.",
+        "tag": "check-tip",
+        "inputMode": "choice",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Inspect the liquid-filled tip",
+        "inputOptions": [
+          "No visible air bubbles",
+          "Bubbles remain: purge again"
+        ],
+        "sourceDefinitionId": "burette-50ml",
+        "sourceInstanceId": "burette-1",
+        "repeatPurgeNodeId": "purge-tip-node",
+        "tipInspectionOperation": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Inspect the liquid-filled tip: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The tip is full of titrant.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "check-tip"
+      ],
+      "interaction": {
+        "accessibleLabel": "Inspect the liquid-filled tip",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.burette-tip-inspection",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml"
+      }
+    },
+    {
+      "id": "remove-funnel",
+      "verb": "place",
+      "label": "Remove the filling funnel",
+      "parameters": {
+        "equipmentDefinitionId": "funnel",
+        "sourceDefinitionId": "funnel",
+        "location": "workbench",
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "burette-50ml",
+        "attachmentChildDefinitionId": "funnel",
+        "attachmentSnapZoneId": "burette-funnel-seat",
+        "attachmentParentInstanceId": "burette-1",
+        "attachmentChildInstanceId": "funnel-1",
+        "sourceInstanceId": "funnel-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Remove the filling funnel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The filling funnel is removed and placed on the workbench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place",
+        "titration-setup"
+      ],
+      "interaction": {
+        "accessibleLabel": "Remove the filling funnel",
+        "type": "dragToZone",
+        "sourceDefinitionId": "funnel",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.remove-burette-filling-funnel",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "burette-filling-funnel": "funnel"
+      }
+    },
+    {
+      "id": "read-initial-burette",
+      "verb": "observe",
+      "label": "Read the initial burette level",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "read-initial",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "measurementId": "initial-reading"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the initial burette level: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Initial burette level read.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "read-initial-burette"
+      ],
+      "interaction": {
+        "accessibleLabel": "Read the initial burette level",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-read-initial",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "record-initial-burette",
+      "verb": "record",
+      "label": "Record the initial burette reading",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "record-initial",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "measurementId": "initial-reading"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the initial burette reading: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Initial burette reading recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "record-initial-burette"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record the initial burette reading",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.record.titration-record-initial",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "measure-aliquot",
+      "verb": "measureVolume",
+      "label": "Measure the acid aliquot",
+      "parameters": {
+        "sourceDefinitionId": "sample-bottle",
+        "sourceInstanceId": "analyte-bottle-1",
+        "targetDefinitionId": "graduated-pipette-10ml",
+        "targetInstanceId": "graduated-pipette-1",
+        "measurementId": "aliquot",
+        "volumeMl": "{{config.aliquotVolumeMl}}",
+        "tolerance": 0.2
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the acid aliquot: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Acid aliquot measured.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume",
+        "measurement"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the acid aliquot",
+        "type": "pourInto",
+        "sourceDefinitionId": "sample-bottle",
+        "targetDefinitionId": "graduated-pipette-10ml",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-pipette-10ml",
+        "liquid-source": "sample-bottle"
+      }
+    },
+    {
+      "id": "transfer-aliquot",
+      "verb": "transfer",
+      "label": "Transfer the acid to the receiving flask",
+      "parameters": {
+        "sourceDefinitionId": "graduated-pipette-10ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "sourceInstanceId": "graduated-pipette-1",
+        "targetInstanceId": "titration-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Transfer the acid to the receiving flask: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The measured acid is in the flask.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Transfer the acid to the receiving flask",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-pipette-10ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-pipette-10ml",
+        "receiving-vessel": "erlenmeyer-flask-250ml"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "aliquot"
+      }
+    },
+    {
+      "id": "add-indicator",
+      "verb": "transfer",
+      "label": "Add indicator to the analyte",
+      "parameters": {
+        "sourceDefinitionId": "phenolphthalein-dropper",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "volumeMl": "{{config.indicatorVolumeMl}}",
+        "indicatorChoiceIsTeacherConfigured": true,
+        "dropCountIsUnstated": true,
+        "sourceInstanceId": "indicator-dropper-1",
+        "targetInstanceId": "titration-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Add indicator to the analyte: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Indicator added to the analyte.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "indicator"
+      ],
+      "interaction": {
+        "accessibleLabel": "Add indicator to the analyte",
+        "type": "pourInto",
+        "sourceDefinitionId": "phenolphthalein-dropper",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.add-indicator",
+      "equipmentRoleBindings": {
+        "indicator-source": "phenolphthalein-dropper",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "confirm-ph-meter-ready",
+      "verb": "observe",
+      "label": "Confirm pH meter readiness",
+      "parameters": {
+        "note": "Instructor-approved calibration, probe rinsing, stability criterion, and sample color interference are confirmed.",
+        "tag": "ph-meter-ready",
+        "inputMode": "choice",
+        "inputRole": "teacherConfiguration",
+        "inputRequired": true,
+        "inputLabel": "Confirm pH meter readiness",
+        "inputOptions": [
+          "Teacher approved"
+        ],
+        "configurationRequired": true,
+        "unlocked": false
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Confirm pH meter readiness: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Teacher-approved pH meter readiness confirmed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "confirm-ph-meter-ready"
+      ],
+      "interaction": {
+        "accessibleLabel": "Confirm pH meter readiness",
+        "type": "recordNotebook"
+      }
+    },
+    {
+      "id": "place-ph-meter",
+      "verb": "place",
+      "label": "Place the pH meter on the workbench",
+      "parameters": {
+        "equipmentDefinitionId": "ph-meter",
+        "equipmentInstanceId": "ph-meter-1",
+        "location": "workbench",
+        "sourceInstanceId": "ph-meter-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Place the pH meter on the workbench: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The pH meter is ready on the workbench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Place the pH meter on the workbench",
+        "type": "dragToZone",
+        "sourceDefinitionId": "ph-meter",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.probe-instrument",
+      "equipmentRoleBindings": {
+        "immersed-probe-instrument": "ph-meter"
+      }
+    },
+    {
+      "id": "immerse-probe",
+      "verb": "place",
+      "label": "Immerse the pH probe",
+      "parameters": {
+        "equipmentDefinitionId": "ph-meter",
+        "sourceDefinitionId": "ph-meter",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "snapZoneId": "erlenmeyer-ph-probe-zone",
+        "phProbeOperation": "immerse",
+        "meterReadinessNotebookTag": "ph-meter-ready",
+        "trialReferenceId": "deliver",
+        "sourceInstanceId": "ph-meter-1",
+        "targetInstanceId": "titration-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Immerse the pH probe: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The probe is immersed in the acid.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place",
+        "probe"
+      ],
+      "interaction": {
+        "accessibleLabel": "Immerse the pH probe",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "ph-meter",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "snapZoneId": "erlenmeyer-ph-probe-zone"
+      },
+      "atomId": "atom.place.immersed-ph-probe",
+      "equipmentRoleBindings": {
+        "immersed-probe-instrument": "ph-meter",
+        "immersed-probe-vessel": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "initial-observe",
+      "verb": "observe",
+      "label": "Inspect the mixed solution in the receiving vessel",
+      "parameters": {
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "observe",
+        "sourceInstanceId": "titration-flask-1",
+        "targetInstanceId": "titration-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Inspect the mixed solution in the receiving vessel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The colour is observed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "initial-observe"
+      ],
+      "interaction": {
+        "accessibleLabel": "Inspect the mixed solution in the receiving vessel",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-observe",
+      "equipmentRoleBindings": {
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "initial-read-ph",
+      "verb": "observe",
+      "label": "Read initial pH at zero titrant addition",
+      "parameters": {
+        "sourceDefinitionId": "ph-meter",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "read-ph",
+        "sourceInstanceId": "ph-meter-1",
+        "targetInstanceId": "titration-flask-1",
+        "measurementId": "ph-reading"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read initial pH at zero titrant addition: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The pH is read.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "initial-read-ph"
+      ],
+      "interaction": {
+        "accessibleLabel": "Read initial pH at zero titrant addition",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-read-ph",
+      "equipmentRoleBindings": {
+        "immersed-probe-instrument": "ph-meter",
+        "immersed-probe-vessel": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "initial-record-point",
+      "verb": "record",
+      "label": "Record the initial pH/volume/color row",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "record-point",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the initial pH/volume/color row: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The first row is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "initial-record-point"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record the initial pH/volume/color row",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.record.titration-record-point",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver",
+      "verb": "transfer",
+      "label": "Deliver one student-selected titrant increment",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "deliver",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "inputMax": "{{config.maximumIncrementMl}}",
+        "inputStep": 0.01,
+        "inputLabel": "Addition in mL (smaller drops near endpoint)"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Deliver one student-selected titrant increment: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Titrant added.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver"
+      ],
+      "interaction": {
+        "accessibleLabel": "Deliver one student-selected titrant increment",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.transfer.titration-deliver",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-mix",
+      "verb": "mix",
+      "label": "Swirl the receiving vessel to mix the current addition",
+      "parameters": {
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "mix",
+        "sourceInstanceId": "titration-flask-1",
+        "targetInstanceId": "titration-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Swirl the receiving vessel to mix the current addition: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The addition is mixed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-mix"
+      ],
+      "interaction": {
+        "accessibleLabel": "Swirl the receiving vessel to mix the current addition",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.mix.titration-mix",
+      "equipmentRoleBindings": {
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-observe",
+      "verb": "observe",
+      "label": "Inspect the mixed solution in the receiving vessel",
+      "parameters": {
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "observe",
+        "sourceInstanceId": "titration-flask-1",
+        "targetInstanceId": "titration-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Inspect the mixed solution in the receiving vessel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The colour is observed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-observe"
+      ],
+      "interaction": {
+        "accessibleLabel": "Inspect the mixed solution in the receiving vessel",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-observe",
+      "equipmentRoleBindings": {
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-read-ph",
+      "verb": "observe",
+      "label": "Read the pH of this mixed addition",
+      "parameters": {
+        "sourceDefinitionId": "ph-meter",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "read-ph",
+        "sourceInstanceId": "ph-meter-1",
+        "targetInstanceId": "titration-flask-1",
+        "measurementId": "ph-reading"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the pH of this mixed addition: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The pH is read.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-read-ph"
+      ],
+      "interaction": {
+        "accessibleLabel": "Read the pH of this mixed addition",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-read-ph",
+      "equipmentRoleBindings": {
+        "immersed-probe-instrument": "ph-meter",
+        "immersed-probe-vessel": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-record-point",
+      "verb": "record",
+      "label": "Record this addition and observation",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "record-point",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record this addition and observation: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The addition, its pH and its colour are recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-record-point"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record this addition and observation",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.record.titration-record-point",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-decide",
+      "verb": "observe",
+      "label": "Decide whether to continue, accept, or restart",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "decide",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "inputMode": "choice",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Titration decision",
+        "inputOptions": [
+          "Continue delivery",
+          "Accept endpoint",
+          "Dispose and restart trial"
+        ],
+        "continueNodeId": "deliver-node",
+        "retryNodeId": "deliver-retry-dispose-node",
+        "loopNodeIds": [
+          "deliver-node",
+          "deliver-mix-node",
+          "deliver-observe-node",
+          "deliver-read-ph-node",
+          "deliver-record-point-node",
+          "deliver-decide-node"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Decide whether to continue, accept, or restart: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Decision made.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-decide"
+      ],
+      "interaction": {
+        "accessibleLabel": "Decide whether to continue, accept, or restart",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-decide",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-read-final",
+      "verb": "observe",
+      "label": "Read the final burette level",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "read-final",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "measurementId": "final-reading"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the final burette level: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Final burette level read.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-read-final"
+      ],
+      "interaction": {
+        "accessibleLabel": "Read the final burette level",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-read-final",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "record-final-burette",
+      "verb": "record",
+      "label": "Record the final burette reading",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "record-final",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "measurementId": "final-reading"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the final burette reading: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Final burette reading recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "record-final-burette"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record the final burette reading",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.record.titration-record-final",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-post",
+      "verb": "transfer",
+      "label": "Deliver one student-selected titrant increment",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "deliver",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "inputMax": "{{config.maximumIncrementMl}}",
+        "inputStep": 0.01,
+        "inputLabel": "Addition in mL (smaller drops near endpoint)",
+        "allowPostEndpoint": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Deliver one student-selected titrant increment: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Titrant added.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-post"
+      ],
+      "interaction": {
+        "accessibleLabel": "Deliver one student-selected titrant increment",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.transfer.titration-deliver",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-mix-post",
+      "verb": "mix",
+      "label": "Swirl the receiving vessel to mix the current addition",
+      "parameters": {
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "mix",
+        "sourceInstanceId": "titration-flask-1",
+        "targetInstanceId": "titration-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Swirl the receiving vessel to mix the current addition: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The addition is mixed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-mix-post"
+      ],
+      "interaction": {
+        "accessibleLabel": "Swirl the receiving vessel to mix the current addition",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.mix.titration-mix",
+      "equipmentRoleBindings": {
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-observe-post",
+      "verb": "observe",
+      "label": "Inspect the mixed solution in the receiving vessel",
+      "parameters": {
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "observe",
+        "sourceInstanceId": "titration-flask-1",
+        "targetInstanceId": "titration-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Inspect the mixed solution in the receiving vessel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The colour is observed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-observe-post"
+      ],
+      "interaction": {
+        "accessibleLabel": "Inspect the mixed solution in the receiving vessel",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-observe",
+      "equipmentRoleBindings": {
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-read-ph-post",
+      "verb": "observe",
+      "label": "Read the pH of this mixed addition",
+      "parameters": {
+        "sourceDefinitionId": "ph-meter",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "read-ph",
+        "sourceInstanceId": "ph-meter-1",
+        "targetInstanceId": "titration-flask-1",
+        "measurementId": "ph-reading"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the pH of this mixed addition: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The pH is read.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-read-ph-post"
+      ],
+      "interaction": {
+        "accessibleLabel": "Read the pH of this mixed addition",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-read-ph",
+      "equipmentRoleBindings": {
+        "immersed-probe-instrument": "ph-meter",
+        "immersed-probe-vessel": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-record-point-post",
+      "verb": "record",
+      "label": "Record this addition and observation",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "record-point",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record this addition and observation: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The addition, its pH and its colour are recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-record-point-post"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record this addition and observation",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.record.titration-record-point",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "finish-curve",
+      "verb": "observe",
+      "label": "Decide whether to continue the curve or finish it",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "decide-curve",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "inputMode": "choice",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Titration decision",
+        "inputOptions": [
+          "Continue delivery",
+          "Finish curve"
+        ],
+        "continueNodeId": "deliver-post-node",
+        "loopNodeIds": [
+          "deliver-post-node",
+          "deliver-mix-post-node",
+          "deliver-observe-post-node",
+          "deliver-read-ph-post-node",
+          "deliver-record-point-post-node",
+          "finish-curve-node"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Decide whether to continue the curve or finish it: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Decision made.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "finish-curve"
+      ],
+      "interaction": {
+        "accessibleLabel": "Decide whether to continue the curve or finish it",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-decide-curve",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "select-equivalence",
+      "verb": "observe",
+      "label": "Select an equivalence volume from the recorded curve",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "select-equivalence",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "inputMax": 45,
+        "inputStep": 0.01,
+        "inputLabel": "Equivalence volume selected from the recorded pH curve (mL)",
+        "calculationId": "acid-concentration"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Select an equivalence volume from the recorded curve: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Equivalence volume selected.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "select-equivalence"
+      ],
+      "interaction": {
+        "accessibleLabel": "Select an equivalence volume from the recorded curve",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-select-equivalence",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "justify-equivalence",
+      "verb": "observe",
+      "label": "Justify the selected equivalence region",
+      "parameters": {
+        "note": "Refer to the recorded pH-volume change, balanced equation and indicator endpoint; explain the uncertainty of the selected equivalence volume.",
+        "tag": "justify-equivalence",
+        "inputMode": "text",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Justify the selected equivalence region"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Justify the selected equivalence region: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Justification recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "justify-equivalence"
+      ],
+      "interaction": {
+        "accessibleLabel": "Justify the selected equivalence region",
+        "type": "recordNotebook"
+      }
+    },
+    {
+      "id": "approve-equivalence",
+      "verb": "observe",
+      "label": "Instructor review of the justified inference",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "approve-equivalence",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "inputMode": "choice",
+        "inputRole": "teacherConfiguration",
+        "inputRequired": true,
+        "inputLabel": "Instructor review of the justified inference",
+        "inputOptions": [
+          "Approve justified inference"
+        ],
+        "calculationId": "acid-concentration"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Instructor review of the justified inference: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The teacher approved the justified inference.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "approve-equivalence"
+      ],
+      "interaction": {
+        "accessibleLabel": "Instructor review of the justified inference",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-approve-equivalence",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "calculate",
+      "verb": "calculate",
+      "label": "Calculate acid concentration from the recorded curve",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "calculate-curve",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "inputStep": 0.01,
+        "inputLabel": "Calculated concentration from approved equivalence, aliquot and stoichiometry (mol/L; 1% arithmetic tolerance)",
+        "calculationId": "acid-concentration"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Calculate acid concentration from the recorded curve: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Acid concentration calculated.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "interaction": {
+        "accessibleLabel": "Calculate acid concentration from the recorded curve",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.calculate.titration-calculate-curve",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "equivalence-analysis",
+      "verb": "observe",
+      "label": "Compare indicator endpoint with curve equivalence",
+      "parameters": {
+        "note": "Use the recorded pH-volume-color curve to identify the equivalence region; compare it with the indicator endpoint. Show the balanced equation and any model-dependent or mixed-acid limitations.",
+        "tag": "equivalence-analysis",
+        "inputMode": "text",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Compare indicator endpoint with curve equivalence"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Compare indicator endpoint with curve equivalence: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Comparison recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "equivalence-analysis"
+      ],
+      "interaction": {
+        "accessibleLabel": "Compare indicator endpoint with curve equivalence",
+        "type": "recordNotebook"
+      }
+    },
+    {
+      "id": "discard-mixture",
+      "verb": "transfer",
+      "label": "Discard the titrated mixture",
+      "parameters": {
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "waste-beaker",
+        "disposalStreamIsTeacherConfigured": true,
+        "note": "Route the spent mixture only through the instructor-designated acid-base waste container.",
+        "sourceInstanceId": "titration-flask-1",
+        "targetInstanceId": "waste-beaker-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Discard the titrated mixture: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The titrated mixture is in the waste.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "disposal"
+      ],
+      "interaction": {
+        "accessibleLabel": "Discard the titrated mixture",
+        "type": "pourInto",
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "waste-beaker"
+      },
+      "atomId": "atom.transfer.discard-titrated-mixture",
+      "equipmentRoleBindings": {
+        "analyte-receiver": "erlenmeyer-flask-250ml",
+        "waste-receiver": "waste-beaker"
+      }
+    },
+    {
+      "id": "discard-mixture-rinse",
+      "verb": "rinse",
+      "label": "Rinse the emptied flask",
+      "parameters": {
+        "sourceDefinitionId": "wash-bottle",
+        "sourceInstanceId": "wash-bottle-1",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "targetInstanceId": "titration-flask-1",
+        "volumeMl": "{{config.rinseVolumeMl}}",
+        "rinseType": "rinse",
+        "collectRinseVolume": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Rinse the emptied flask: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The flask is rinsed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "discard-mixture-rinse"
+      ],
+      "interaction": {
+        "accessibleLabel": "Rinse the emptied flask",
+        "type": "rinseTarget",
+        "sourceDefinitionId": "wash-bottle",
+        "targetDefinitionId": "erlenmeyer-flask-250ml"
+      },
+      "atomId": "atom.rinse.clean-titration-receiver",
+      "equipmentRoleBindings": {
+        "rinse-water-source": "wash-bottle",
+        "rinsed-vessel": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "discard-mixture-discard-rinse",
+      "verb": "transfer",
+      "label": "Pour the rinsings to waste",
+      "parameters": {
+        "sourceInstanceId": "titration-flask-1",
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetInstanceId": "waste-beaker-1",
+        "targetDefinitionId": "waste-beaker",
+        "note": "Use only the approved waste route entered before this run."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the rinsings to waste: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The flask is empty and ready for a fresh trial.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "disposal"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the rinsings to waste",
+        "type": "pourInto",
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "waste-beaker"
+      },
+      "atomId": "atom.transfer.discard-titrated-mixture",
+      "equipmentRoleBindings": {
+        "analyte-receiver": "erlenmeyer-flask-250ml",
+        "waste-receiver": "waste-beaker"
+      }
+    },
+    {
+      "id": "deliver-retry-dispose",
+      "verb": "transfer",
+      "label": "Dispose of the rejected trial by the approved route",
+      "parameters": {
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "waste-beaker",
+        "disposalStreamIsTeacherConfigured": true,
+        "note": "Route the spent mixture only through the instructor-designated acid-base waste container.",
+        "sourceInstanceId": "titration-flask-1",
+        "targetInstanceId": "waste-beaker-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Dispose of the rejected trial by the approved route: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The rejected trial is in the waste.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "disposal"
+      ],
+      "interaction": {
+        "accessibleLabel": "Dispose of the rejected trial by the approved route",
+        "type": "pourInto",
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "waste-beaker"
+      },
+      "atomId": "atom.transfer.discard-titrated-mixture",
+      "equipmentRoleBindings": {
+        "analyte-receiver": "erlenmeyer-flask-250ml",
+        "waste-receiver": "waste-beaker"
+      }
+    },
+    {
+      "id": "deliver-retry-dispose-rinse",
+      "verb": "rinse",
+      "label": "Rinse the emptied flask",
+      "parameters": {
+        "sourceDefinitionId": "wash-bottle",
+        "sourceInstanceId": "wash-bottle-1",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "targetInstanceId": "titration-flask-1",
+        "volumeMl": "{{config.rinseVolumeMl}}",
+        "rinseType": "rinse",
+        "collectRinseVolume": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Rinse the emptied flask: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The flask is rinsed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-retry-dispose-rinse"
+      ],
+      "interaction": {
+        "accessibleLabel": "Rinse the emptied flask",
+        "type": "rinseTarget",
+        "sourceDefinitionId": "wash-bottle",
+        "targetDefinitionId": "erlenmeyer-flask-250ml"
+      },
+      "atomId": "atom.rinse.clean-titration-receiver",
+      "equipmentRoleBindings": {
+        "rinse-water-source": "wash-bottle",
+        "rinsed-vessel": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "deliver-retry-dispose-discard-rinse",
+      "verb": "transfer",
+      "label": "Pour the rinsings to waste",
+      "parameters": {
+        "sourceInstanceId": "titration-flask-1",
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetInstanceId": "waste-beaker-1",
+        "targetDefinitionId": "waste-beaker",
+        "note": "Use only the approved waste route entered before this run."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the rinsings to waste: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The flask is empty and ready for a fresh trial.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "disposal"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the rinsings to waste",
+        "type": "pourInto",
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "waste-beaker"
+      },
+      "atomId": "atom.transfer.discard-titrated-mixture",
+      "equipmentRoleBindings": {
+        "analyte-receiver": "erlenmeyer-flask-250ml",
+        "waste-receiver": "waste-beaker"
+      }
+    },
+    {
+      "id": "deliver-retry-reset",
+      "verb": "observe",
+      "label": "Reset only the rejected trial evidence",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "trialReferenceId": "deliver",
+        "buretteInstanceId": "burette-1",
+        "receiverInstanceId": "titration-flask-1",
+        "titrationModelId": "beverage-a-sample",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 45,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": true,
+        "meterInstanceId": "ph-meter-1",
+        "readinessNotebookTag": "ph-meter-ready",
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "archive-retry",
+        "sourceInstanceId": "burette-1",
+        "targetInstanceId": "titration-flask-1",
+        "restartNodeId": "seat-funnel-node",
+        "trialNodeIds": [
+          "seat-funnel-node",
+          "refill-burette-node",
+          "purge-tip-node",
+          "check-tip-node",
+          "remove-funnel-node",
+          "read-initial-burette-node",
+          "record-initial-burette-node",
+          "measure-aliquot-node",
+          "transfer-aliquot-node",
+          "add-indicator-node",
+          "confirm-ph-meter-ready-node",
+          "place-ph-meter-node",
+          "immerse-probe-node",
+          "initial-observe-node",
+          "initial-read-ph-node",
+          "initial-record-point-node",
+          "deliver-node",
+          "deliver-mix-node",
+          "deliver-observe-node",
+          "deliver-read-ph-node",
+          "deliver-record-point-node",
+          "deliver-decide-node",
+          "deliver-retry-dispose-node",
+          "deliver-retry-dispose-rinse-node",
+          "deliver-retry-dispose-discard-rinse-node",
+          "deliver-retry-reset-node"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Reset only the rejected trial evidence: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The rejected trial's records are set aside.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-retry-reset"
+      ],
+      "interaction": {
+        "accessibleLabel": "Reset only the rejected trial evidence",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-archive-retry",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "analyte-receiver": "erlenmeyer-flask-250ml"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "seat-funnel-node",
+    "nodes": [
+      {
+        "id": "seat-funnel-node",
+        "type": "action",
+        "title": "Seat the filling funnel in the burette",
+        "description": "Seat the burette filling funnel upright in the burette's open top.",
+        "actionId": "seat-funnel",
+        "config": {},
+        "validation": [
+          {
+            "id": "seat-funnel-node-done",
+            "type": "actionEvidence",
+            "label": "Action seat-funnel was completed.",
+            "actionId": "seat-funnel"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Seat the filling funnel in the burette complete.",
+          "retry": "Review Seat the filling funnel in the burette and try again."
+        }
+      },
+      {
+        "id": "refill-burette-node",
+        "type": "action",
+        "title": "Fill the burette for this trial",
+        "description": "Pour the titrant from the 0.10 M NaOH through the funnel into the burette.",
+        "actionId": "refill-burette",
+        "config": {},
+        "validation": [
+          {
+            "id": "refill-burette-node-done",
+            "type": "actionEvidence",
+            "label": "Action refill-burette was completed.",
+            "actionId": "refill-burette"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Fill the burette for this trial complete.",
+          "retry": "Review Fill the burette for this trial and try again."
+        }
+      },
+      {
+        "id": "purge-tip-node",
+        "type": "action",
+        "title": "Clear the refilled burette tip",
+        "description": "Open the stopcock and run {{config.tipPurgeMl}} mL of titrant through the tip into the teacher-directed titration waste receiver. Use only the approved waste route entered before this run.",
+        "actionId": "purge-tip",
+        "config": {},
+        "validation": [
+          {
+            "id": "purge-tip-node-done",
+            "type": "actionEvidence",
+            "label": "Action purge-tip was completed.",
+            "actionId": "purge-tip"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Clear the refilled burette tip complete.",
+          "retry": "Review Clear the refilled burette tip and try again."
+        }
+      },
+      {
+        "id": "check-tip-node",
+        "type": "action",
+        "title": "Inspect the liquid-filled tip",
+        "description": "Confirm no visible air bubbles after the purge. If bubbles remain, purge again.",
+        "actionId": "check-tip",
+        "config": {},
+        "validation": [
+          {
+            "id": "check-tip-node-done",
+            "type": "actionEvidence",
+            "label": "Action check-tip was completed.",
+            "actionId": "check-tip"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Inspect the liquid-filled tip complete.",
+          "retry": "Review Inspect the liquid-filled tip and try again."
+        }
+      },
+      {
+        "id": "remove-funnel-node",
+        "type": "action",
+        "title": "Remove the filling funnel",
+        "description": "Lift the funnel out of the burette and stand it on the bench. Never read or titrate with the funnel in place.",
+        "actionId": "remove-funnel",
+        "config": {},
+        "validation": [
+          {
+            "id": "remove-funnel-node-done",
+            "type": "actionEvidence",
+            "label": "Action remove-funnel was completed.",
+            "actionId": "remove-funnel"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Remove the filling funnel complete.",
+          "retry": "Review Remove the filling funnel and try again."
+        }
+      },
+      {
+        "id": "read-initial-burette-node",
+        "type": "action",
+        "title": "Read the initial burette level",
+        "description": "Read the burette at the bottom of the meniscus, with your eye level with it.",
+        "actionId": "read-initial-burette",
+        "config": {},
+        "validation": [
+          {
+            "id": "read-initial-burette-node-done",
+            "type": "actionEvidence",
+            "label": "Action read-initial-burette was completed.",
+            "actionId": "read-initial-burette"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the initial burette level complete.",
+          "retry": "Review Read the initial burette level and try again."
+        }
+      },
+      {
+        "id": "record-initial-burette-node",
+        "type": "action",
+        "title": "Record the initial burette reading",
+        "description": "Record the initial reading to 0.01 mL.",
+        "actionId": "record-initial-burette",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-initial-burette-node-done",
+            "type": "actionEvidence",
+            "label": "Action record-initial-burette was completed.",
+            "actionId": "record-initial-burette"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the initial burette reading complete.",
+          "retry": "Review Record the initial burette reading and try again."
+        }
+      },
+      {
+        "id": "measure-aliquot-node",
+        "type": "action",
+        "title": "Measure the acid aliquot",
+        "description": "Draw {{config.aliquotVolumeMl}} mL of the teacher-assigned beverage A into the 10 mL graduated quantitative pipette.",
+        "actionId": "measure-aliquot",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-aliquot-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the acid aliquot was recorded.",
+            "measurementId": "aliquot"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the acid aliquot complete.",
+          "retry": "Review Measure the acid aliquot and try again."
+        }
+      },
+      {
+        "id": "transfer-aliquot-node",
+        "type": "action",
+        "title": "Transfer the acid to the receiving flask",
+        "description": "Pour the measured acid from the 10 mL graduated quantitative pipette into the titration flask under the burette.",
+        "actionId": "transfer-aliquot",
+        "config": {},
+        "validation": [
+          {
+            "id": "transfer-aliquot-node-done",
+            "type": "actionEvidence",
+            "label": "Action transfer-aliquot was completed.",
+            "actionId": "transfer-aliquot"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Transfer the acid to the receiving flask complete.",
+          "retry": "Review Transfer the acid to the receiving flask and try again."
+        }
+      },
+      {
+        "id": "add-indicator-node",
+        "type": "action",
+        "title": "Add indicator to the analyte",
+        "description": "Add a few drops of the phenolphthalein indicator to the acid in the titration flask.",
+        "actionId": "add-indicator",
+        "config": {},
+        "validation": [
+          {
+            "id": "add-indicator-node-done",
+            "type": "actionEvidence",
+            "label": "Action add-indicator was completed.",
+            "actionId": "add-indicator"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Add indicator to the analyte complete.",
+          "retry": "Review Add indicator to the analyte and try again."
+        }
+      },
+      {
+        "id": "confirm-ph-meter-ready-node",
+        "type": "action",
+        "title": "Confirm pH meter readiness",
+        "description": "Instructor-approved calibration, probe rinsing, stability criterion, and sample color interference are confirmed.",
+        "actionId": "confirm-ph-meter-ready",
+        "config": {},
+        "validation": [
+          {
+            "id": "confirm-ph-meter-ready-node-done",
+            "type": "actionEvidence",
+            "label": "Action confirm-ph-meter-ready was completed.",
+            "actionId": "confirm-ph-meter-ready"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Confirm pH meter readiness complete.",
+          "retry": "Review Confirm pH meter readiness and try again."
+        }
+      },
+      {
+        "id": "place-ph-meter-node",
+        "type": "action",
+        "title": "Place the pH meter on the workbench",
+        "description": "Move the pH meter and probe from the shelf to a steady place on the workbench.",
+        "actionId": "place-ph-meter",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-ph-meter-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-ph-meter was completed.",
+            "actionId": "place-ph-meter"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Place the pH meter on the workbench complete.",
+          "retry": "Review Place the pH meter on the workbench and try again."
+        }
+      },
+      {
+        "id": "immerse-probe-node",
+        "type": "action",
+        "title": "Immerse the pH probe",
+        "description": "Lower only the probe into the acid in the flask; leave the meter body on the workbench. It stays there for the whole curve.",
+        "actionId": "immerse-probe",
+        "config": {},
+        "validation": [
+          {
+            "id": "immerse-probe-node-done",
+            "type": "actionEvidence",
+            "label": "Action immerse-probe was completed.",
+            "actionId": "immerse-probe"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Immerse the pH probe complete.",
+          "retry": "Review Immerse the pH probe and try again."
+        }
+      },
+      {
+        "id": "initial-observe-node",
+        "type": "action",
+        "title": "Inspect the mixed solution in the receiving vessel",
+        "description": "Look at the colour of the acid in the flask before any titrant goes in.",
+        "actionId": "initial-observe",
+        "config": {},
+        "validation": [
+          {
+            "id": "initial-observe-node-done",
+            "type": "actionEvidence",
+            "label": "Action initial-observe was completed.",
+            "actionId": "initial-observe"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Inspect the mixed solution in the receiving vessel complete.",
+          "retry": "Review Inspect the mixed solution in the receiving vessel and try again."
+        }
+      },
+      {
+        "id": "initial-read-ph-node",
+        "type": "action",
+        "title": "Read initial pH at zero titrant addition",
+        "description": "Read the pH the meter shows before any titrant goes in.",
+        "actionId": "initial-read-ph",
+        "config": {},
+        "validation": [
+          {
+            "id": "initial-read-ph-node-done",
+            "type": "actionEvidence",
+            "label": "Action initial-read-ph was completed.",
+            "actionId": "initial-read-ph"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read initial pH at zero titrant addition complete.",
+          "retry": "Review Read initial pH at zero titrant addition and try again."
+        }
+      },
+      {
+        "id": "initial-record-point-node",
+        "type": "action",
+        "title": "Record the initial pH/volume/color row",
+        "description": "Record the first row of your table: no titrant added, the pH and the colour.",
+        "actionId": "initial-record-point",
+        "config": {},
+        "validation": [
+          {
+            "id": "initial-record-point-node-done",
+            "type": "actionEvidence",
+            "label": "Action initial-record-point was completed.",
+            "actionId": "initial-record-point"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the initial pH/volume/color row complete.",
+          "retry": "Review Record the initial pH/volume/color row and try again."
+        }
+      },
+      {
+        "id": "deliver-node",
+        "type": "action",
+        "title": "Deliver one student-selected titrant increment",
+        "description": "Add titrant from the burette in the amount you choose: larger portions at first, smaller ones as the pink lasts longer.",
+        "actionId": "deliver",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver was completed.",
+            "actionId": "deliver"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Deliver one student-selected titrant increment complete.",
+          "retry": "Review Deliver one student-selected titrant increment and try again."
+        }
+      },
+      {
+        "id": "deliver-mix-node",
+        "type": "action",
+        "title": "Swirl the receiving vessel to mix the current addition",
+        "description": "Swirl the flask to mix in the addition.",
+        "actionId": "deliver-mix",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-mix-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-mix was completed.",
+            "actionId": "deliver-mix"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Swirl the receiving vessel to mix the current addition complete.",
+          "retry": "Review Swirl the receiving vessel to mix the current addition and try again."
+        }
+      },
+      {
+        "id": "deliver-observe-node",
+        "type": "action",
+        "title": "Inspect the mixed solution in the receiving vessel",
+        "description": "Look at the colour of the mixture in the flask.",
+        "actionId": "deliver-observe",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-observe-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-observe was completed.",
+            "actionId": "deliver-observe"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Inspect the mixed solution in the receiving vessel complete.",
+          "retry": "Review Inspect the mixed solution in the receiving vessel and try again."
+        }
+      },
+      {
+        "id": "deliver-read-ph-node",
+        "type": "action",
+        "title": "Read the pH of this mixed addition",
+        "description": "Read the pH the meter shows for the mixture after this addition.",
+        "actionId": "deliver-read-ph",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-read-ph-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-read-ph was completed.",
+            "actionId": "deliver-read-ph"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the pH of this mixed addition complete.",
+          "retry": "Review Read the pH of this mixed addition and try again."
+        }
+      },
+      {
+        "id": "deliver-record-point-node",
+        "type": "action",
+        "title": "Record this addition and observation",
+        "description": "Record the volume added, the pH and the colour you see.",
+        "actionId": "deliver-record-point",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-record-point-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-record-point was completed.",
+            "actionId": "deliver-record-point"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record this addition and observation complete.",
+          "retry": "Review Record this addition and observation and try again."
+        }
+      },
+      {
+        "id": "deliver-decide-node",
+        "type": "action",
+        "title": "Decide whether to continue, accept, or restart",
+        "description": "Continue while the mixture turns colourless again; accept when the first faint pink lasts; dispose and restart if you have gone past it.",
+        "actionId": "deliver-decide",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-decide-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-decide was completed.",
+            "actionId": "deliver-decide"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Decide whether to continue, accept, or restart complete.",
+          "retry": "Review Decide whether to continue, accept, or restart and try again."
+        }
+      },
+      {
+        "id": "deliver-read-final-node",
+        "type": "action",
+        "title": "Read the final burette level",
+        "description": "Read the burette at the bottom of the meniscus, with your eye level with it.",
+        "actionId": "deliver-read-final",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-read-final-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-read-final was completed.",
+            "actionId": "deliver-read-final"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the final burette level complete.",
+          "retry": "Review Read the final burette level and try again."
+        }
+      },
+      {
+        "id": "record-final-burette-node",
+        "type": "action",
+        "title": "Record the final burette reading",
+        "description": "Record the final reading to 0.01 mL.",
+        "actionId": "record-final-burette",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-final-burette-node-done",
+            "type": "actionEvidence",
+            "label": "Action record-final-burette was completed.",
+            "actionId": "record-final-burette"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the final burette reading complete.",
+          "retry": "Review Record the final burette reading and try again."
+        }
+      },
+      {
+        "id": "deliver-post-node",
+        "type": "action",
+        "title": "Deliver one student-selected titrant increment",
+        "description": "Keep adding titrant past the endpoint, in amounts you choose, to record the rest of the curve.",
+        "actionId": "deliver-post",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-post-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-post was completed.",
+            "actionId": "deliver-post"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Deliver one student-selected titrant increment complete.",
+          "retry": "Review Deliver one student-selected titrant increment and try again."
+        }
+      },
+      {
+        "id": "deliver-mix-post-node",
+        "type": "action",
+        "title": "Swirl the receiving vessel to mix the current addition",
+        "description": "Swirl the flask to mix in the addition.",
+        "actionId": "deliver-mix-post",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-mix-post-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-mix-post was completed.",
+            "actionId": "deliver-mix-post"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Swirl the receiving vessel to mix the current addition complete.",
+          "retry": "Review Swirl the receiving vessel to mix the current addition and try again."
+        }
+      },
+      {
+        "id": "deliver-observe-post-node",
+        "type": "action",
+        "title": "Inspect the mixed solution in the receiving vessel",
+        "description": "Look at the colour of the mixture in the flask.",
+        "actionId": "deliver-observe-post",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-observe-post-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-observe-post was completed.",
+            "actionId": "deliver-observe-post"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Inspect the mixed solution in the receiving vessel complete.",
+          "retry": "Review Inspect the mixed solution in the receiving vessel and try again."
+        }
+      },
+      {
+        "id": "deliver-read-ph-post-node",
+        "type": "action",
+        "title": "Read the pH of this mixed addition",
+        "description": "Read the pH the meter shows for the mixture after this addition.",
+        "actionId": "deliver-read-ph-post",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-read-ph-post-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-read-ph-post was completed.",
+            "actionId": "deliver-read-ph-post"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the pH of this mixed addition complete.",
+          "retry": "Review Read the pH of this mixed addition and try again."
+        }
+      },
+      {
+        "id": "deliver-record-point-post-node",
+        "type": "action",
+        "title": "Record this addition and observation",
+        "description": "Record the volume added, the pH and the colour you see.",
+        "actionId": "deliver-record-point-post",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-record-point-post-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-record-point-post was completed.",
+            "actionId": "deliver-record-point-post"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record this addition and observation complete.",
+          "retry": "Review Record this addition and observation and try again."
+        }
+      },
+      {
+        "id": "finish-curve-node",
+        "type": "action",
+        "title": "Decide whether to continue the curve or finish it",
+        "description": "Continue to record more of the curve past the endpoint, or finish the curve once it has readings beyond the endpoint.",
+        "actionId": "finish-curve",
+        "config": {},
+        "validation": [
+          {
+            "id": "finish-curve-node-done",
+            "type": "actionEvidence",
+            "label": "Action finish-curve was completed.",
+            "actionId": "finish-curve"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Decide whether to continue the curve or finish it complete.",
+          "retry": "Review Decide whether to continue the curve or finish it and try again."
+        }
+      },
+      {
+        "id": "select-equivalence-node",
+        "type": "action",
+        "title": "Select an equivalence volume from the recorded curve",
+        "description": "From the pH-volume curve you recorded, choose the volume of titrant at the equivalence point.",
+        "actionId": "select-equivalence",
+        "config": {},
+        "validation": [
+          {
+            "id": "select-equivalence-node-done",
+            "type": "actionEvidence",
+            "label": "Action select-equivalence was completed.",
+            "actionId": "select-equivalence"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Select an equivalence volume from the recorded curve complete.",
+          "retry": "Review Select an equivalence volume from the recorded curve and try again."
+        }
+      },
+      {
+        "id": "justify-equivalence-node",
+        "type": "action",
+        "title": "Justify the selected equivalence region",
+        "description": "Refer to the recorded pH-volume change, balanced equation and indicator endpoint; explain the uncertainty of the selected equivalence volume.",
+        "actionId": "justify-equivalence",
+        "config": {},
+        "validation": [
+          {
+            "id": "justify-equivalence-node-done",
+            "type": "actionEvidence",
+            "label": "Action justify-equivalence was completed.",
+            "actionId": "justify-equivalence"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Justify the selected equivalence region complete.",
+          "retry": "Review Justify the selected equivalence region and try again."
+        }
+      },
+      {
+        "id": "approve-equivalence-node",
+        "type": "action",
+        "title": "Instructor review of the justified inference",
+        "description": "Your teacher reviews the equivalence volume you chose and your justification before you calculate.",
+        "actionId": "approve-equivalence",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-equivalence-node-done",
+            "type": "actionEvidence",
+            "label": "Action approve-equivalence was completed.",
+            "actionId": "approve-equivalence"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Instructor review of the justified inference complete.",
+          "retry": "Review Instructor review of the justified inference and try again."
+        }
+      },
+      {
+        "id": "calculate-node",
+        "type": "calculation",
+        "title": "Calculate acid concentration from the recorded curve",
+        "description": "Calculate the acid's concentration in mol/L from the approved equivalence volume, the acid you measured and the reaction's mole ratio.",
+        "actionId": "calculate",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-node-done",
+            "type": "actionEvidence",
+            "label": "Action calculate was completed.",
+            "actionId": "calculate"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Calculate acid concentration from the recorded curve complete.",
+          "retry": "Review Calculate acid concentration from the recorded curve and try again."
+        }
+      },
+      {
+        "id": "equivalence-analysis-node",
+        "type": "action",
+        "title": "Compare indicator endpoint with curve equivalence",
+        "description": "Use the recorded pH-volume-color curve to identify the equivalence region; compare it with the indicator endpoint. Show the balanced equation and any model-dependent or mixed-acid limitations.",
+        "actionId": "equivalence-analysis",
+        "config": {},
+        "validation": [
+          {
+            "id": "equivalence-analysis-node-done",
+            "type": "actionEvidence",
+            "label": "Action equivalence-analysis was completed.",
+            "actionId": "equivalence-analysis"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Compare indicator endpoint with curve equivalence complete.",
+          "retry": "Review Compare indicator endpoint with curve equivalence and try again."
+        }
+      },
+      {
+        "id": "discard-mixture-node",
+        "type": "action",
+        "title": "Discard the titrated mixture",
+        "description": "Pour the titrated mixture into the teacher-directed titration waste receiver. Route the spent mixture only through the instructor-designated acid-base waste container.",
+        "actionId": "discard-mixture",
+        "config": {},
+        "validation": [
+          {
+            "id": "discard-mixture-node-done",
+            "type": "actionEvidence",
+            "label": "Action discard-mixture was completed.",
+            "actionId": "discard-mixture"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Discard the titrated mixture complete.",
+          "retry": "Review Discard the titrated mixture and try again."
+        }
+      },
+      {
+        "id": "discard-mixture-rinse-node",
+        "type": "action",
+        "title": "Rinse the emptied flask",
+        "description": "Squirt {{config.rinseVolumeMl}} mL of water from the deionized-water wash bottle round the inside of the flask.",
+        "actionId": "discard-mixture-rinse",
+        "config": {},
+        "validation": [
+          {
+            "id": "discard-mixture-rinse-node-done",
+            "type": "actionEvidence",
+            "label": "Action discard-mixture-rinse was completed.",
+            "actionId": "discard-mixture-rinse"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Rinse the emptied flask complete.",
+          "retry": "Review Rinse the emptied flask and try again."
+        }
+      },
+      {
+        "id": "discard-mixture-discard-rinse-node",
+        "type": "action",
+        "title": "Pour the rinsings to waste",
+        "description": "Pour the rinsings into the teacher-directed titration waste receiver.",
+        "actionId": "discard-mixture-discard-rinse",
+        "config": {},
+        "validation": [
+          {
+            "id": "discard-mixture-discard-rinse-node-done",
+            "type": "actionEvidence",
+            "label": "Action discard-mixture-discard-rinse was completed.",
+            "actionId": "discard-mixture-discard-rinse"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour the rinsings to waste complete.",
+          "retry": "Review Pour the rinsings to waste and try again."
+        }
+      },
+      {
+        "id": "deliver-retry-dispose-node",
+        "type": "action",
+        "title": "Dispose of the rejected trial by the approved route",
+        "description": "Pour the rejected mixture into the teacher-directed titration waste receiver. Route the spent mixture only through the instructor-designated acid-base waste container.",
+        "actionId": "deliver-retry-dispose",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-retry-dispose-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-retry-dispose was completed.",
+            "actionId": "deliver-retry-dispose"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Dispose of the rejected trial by the approved route complete.",
+          "retry": "Review Dispose of the rejected trial by the approved route and try again."
+        }
+      },
+      {
+        "id": "deliver-retry-dispose-rinse-node",
+        "type": "action",
+        "title": "Rinse the emptied flask",
+        "description": "Squirt {{config.rinseVolumeMl}} mL of water from the deionized-water wash bottle round the inside of the flask.",
+        "actionId": "deliver-retry-dispose-rinse",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-retry-dispose-rinse-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-retry-dispose-rinse was completed.",
+            "actionId": "deliver-retry-dispose-rinse"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Rinse the emptied flask complete.",
+          "retry": "Review Rinse the emptied flask and try again."
+        }
+      },
+      {
+        "id": "deliver-retry-dispose-discard-rinse-node",
+        "type": "action",
+        "title": "Pour the rinsings to waste",
+        "description": "Pour the rinsings into the teacher-directed titration waste receiver.",
+        "actionId": "deliver-retry-dispose-discard-rinse",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-retry-dispose-discard-rinse-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-retry-dispose-discard-rinse was completed.",
+            "actionId": "deliver-retry-dispose-discard-rinse"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour the rinsings to waste complete.",
+          "retry": "Review Pour the rinsings to waste and try again."
+        }
+      },
+      {
+        "id": "deliver-retry-reset-node",
+        "type": "action",
+        "title": "Reset only the rejected trial evidence",
+        "description": "Set aside the rejected trial's readings. The trial starts again by filling the burette.",
+        "actionId": "deliver-retry-reset",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-retry-reset-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-retry-reset was completed.",
+            "actionId": "deliver-retry-reset"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Reset only the rejected trial evidence complete.",
+          "retry": "Review Reset only the rejected trial evidence and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "seat-funnel-node",
+        "to": "refill-burette-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "refill-burette-node",
+        "to": "purge-tip-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "purge-tip-node",
+        "to": "check-tip-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "check-tip-node",
+        "to": "remove-funnel-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "remove-funnel-node",
+        "to": "read-initial-burette-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "read-initial-burette-node",
+        "to": "record-initial-burette-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "record-initial-burette-node",
+        "to": "measure-aliquot-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "measure-aliquot-node",
+        "to": "transfer-aliquot-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "transfer-aliquot-node",
+        "to": "add-indicator-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "add-indicator-node",
+        "to": "confirm-ph-meter-ready-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "confirm-ph-meter-ready-node",
+        "to": "place-ph-meter-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "place-ph-meter-node",
+        "to": "immerse-probe-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "immerse-probe-node",
+        "to": "initial-observe-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "initial-observe-node",
+        "to": "initial-read-ph-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "initial-read-ph-node",
+        "to": "initial-record-point-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "initial-record-point-node",
+        "to": "deliver-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-node",
+        "to": "deliver-mix-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-mix-node",
+        "to": "deliver-observe-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-observe-node",
+        "to": "deliver-read-ph-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-read-ph-node",
+        "to": "deliver-record-point-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-record-point-node",
+        "to": "deliver-decide-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-decide-node",
+        "to": "deliver-read-final-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-read-final-node",
+        "to": "record-final-burette-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "record-final-burette-node",
+        "to": "deliver-post-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-post-node",
+        "to": "deliver-mix-post-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-mix-post-node",
+        "to": "deliver-observe-post-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-observe-post-node",
+        "to": "deliver-read-ph-post-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-read-ph-post-node",
+        "to": "deliver-record-point-post-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-record-point-post-node",
+        "to": "finish-curve-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "finish-curve-node",
+        "to": "select-equivalence-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "select-equivalence-node",
+        "to": "justify-equivalence-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "justify-equivalence-node",
+        "to": "approve-equivalence-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "approve-equivalence-node",
+        "to": "calculate-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "calculate-node",
+        "to": "equivalence-analysis-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "equivalence-analysis-node",
+        "to": "discard-mixture-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "discard-mixture-node",
+        "to": "discard-mixture-rinse-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "discard-mixture-rinse-node",
+        "to": "discard-mixture-discard-rinse-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "check-tip-node",
+        "to": "purge-tip-node",
+        "label": "Purge again after observing bubbles",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-decide-node",
+        "to": "deliver-node",
+        "label": "Continue",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-decide-node",
+        "to": "deliver-retry-dispose-node",
+        "label": "Reject and prepare fresh trial",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "finish-curve-node",
+        "to": "deliver-post-node",
+        "label": "Continue",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-retry-dispose-node",
+        "to": "deliver-retry-dispose-rinse-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-retry-dispose-rinse-node",
+        "to": "deliver-retry-dispose-discard-rinse-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-retry-dispose-discard-rinse-node",
+        "to": "deliver-retry-reset-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-retry-reset-node",
+        "to": "seat-funnel-node",
+        "label": "Fresh trial",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "ph-curve-titration-3d-success",
+      "type": "actionEvidence",
+      "label": "Action discard-mixture-discard-rinse was completed.",
+      "actionId": "discard-mixture-discard-rinse"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "titration",
+      "acid-base",
+      "ph-curve"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "seat-funnel-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "discard-mixture-discard-rinse-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "titrant-delivery-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "burette-50ml"
+        ],
+        "sourceInstanceIds": [
+          "burette-1"
+        ]
+      },
+      {
+        "roleId": "burette-filling-funnel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "funnel"
+        ],
+        "sourceInstanceIds": [
+          "funnel-1"
+        ]
+      },
+      {
+        "roleId": "titrant-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "reagent-bottle"
+        ],
+        "sourceInstanceIds": [
+          "titrant-bottle-1"
+        ]
+      },
+      {
+        "roleId": "waste-receiver",
+        "required": true,
+        "allowedDefinitionIds": [
+          "waste-beaker"
+        ],
+        "sourceInstanceIds": [
+          "waste-beaker-1"
+        ]
+      },
+      {
+        "roleId": "analyte-receiver",
+        "required": true,
+        "allowedDefinitionIds": [
+          "erlenmeyer-flask-250ml"
+        ],
+        "sourceInstanceIds": [
+          "titration-flask-1"
+        ]
+      },
+      {
+        "roleId": "variable-volume-measuring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-pipette-10ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-pipette-1"
+        ]
+      },
+      {
+        "roleId": "liquid-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "sample-bottle"
+        ],
+        "sourceInstanceIds": [
+          "analyte-bottle-1"
+        ]
+      },
+      {
+        "roleId": "measured-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-pipette-10ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-pipette-1"
+        ]
+      },
+      {
+        "roleId": "receiving-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "erlenmeyer-flask-250ml"
+        ],
+        "sourceInstanceIds": [
+          "titration-flask-1"
+        ]
+      },
+      {
+        "roleId": "indicator-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "phenolphthalein-dropper"
+        ],
+        "sourceInstanceIds": [
+          "indicator-dropper-1"
+        ]
+      },
+      {
+        "roleId": "immersed-probe-instrument",
+        "required": true,
+        "allowedDefinitionIds": [
+          "ph-meter"
+        ],
+        "sourceInstanceIds": [
+          "ph-meter-1"
+        ]
+      },
+      {
+        "roleId": "immersed-probe-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "erlenmeyer-flask-250ml"
+        ],
+        "sourceInstanceIds": [
+          "titration-flask-1"
+        ]
+      },
+      {
+        "roleId": "rinse-water-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "wash-bottle"
+        ],
+        "sourceInstanceIds": [
+          "wash-bottle-1"
+        ]
+      },
+      {
+        "roleId": "rinsed-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "erlenmeyer-flask-250ml"
+        ],
+        "sourceInstanceIds": [
+          "titration-flask-1"
+        ]
+      }
+    ],
+    "modelSlots": [
+      {
+        "id": "beverage-a-sample",
+        "kind": "titration",
+        "sourceModelId": "beverage-a-sample",
+        "required": true
+      }
+    ],
+    "configurationSlots": [
+      {
+        "id": "aliquotVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 10
+      },
+      {
+        "id": "indicatorVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.1
+      },
+      {
+        "id": "tipPurgeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.2
+      },
+      {
+        "id": "maximumIncrementMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 1
+      },
+      {
+        "id": "endpointWindowMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.05
+      },
+      {
+        "id": "persistenceSeconds",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 5
+      },
+      {
+        "id": "rinseVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 2
+      },
+      {
+        "id": "indicatorStartPh",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 8.2
+      },
+      {
+        "id": "indicatorStrongPh",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 10
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "acid-concentration",
+        "kind": "calculation",
+        "actionId": "calculate",
+        "referenceId": "acid-concentration"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "acid-concentration"
+      ],
+      "requiredValidationRuleIds": [
+        "ph-curve-titration-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "confirm-ph-meter-ready",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "justify-equivalence",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "equivalence-analysis",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "titrationModels": [
+    {
+      "id": "beverage-a-sample",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.0992,
+      "analyteVolumeMl": 10,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ]
+}

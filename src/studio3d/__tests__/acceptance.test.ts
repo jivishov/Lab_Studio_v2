@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { resolveActionInteraction } from "../../domain/interactions";
 import type { ContentState, RuntimeState } from "../../domain/types";
 import { checkExperiment, FINDING_KINDS, formatVerdict } from "../check/checkExperiment";
-import { checkPart } from "../check/checkPart";
+import { checkPart, STAND_IN_ANSWER, standInAnswers } from "../check/checkPart";
 import { isDeclaredChange, ledgerChanges, ledgerOf } from "../check/conservation";
 import { buildShippedExperiment, judgeExperiments, judgeParts, report, type JudgedSubject } from "../check/shipped";
 import { hasAbility } from "../equipment3d/modelAbilities";
@@ -321,6 +321,23 @@ const PARTS: Record<string, ExpectedPart> = {
     "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
     "warning unchecked-path part--deliver-retry-reset-node",
   ]),
+  // Titrate an Acid and Record its pH Curve (2026-11-24): the fruit juice titration's trial, 10 mL of the acid with the
+  // pH read after each addition, to the first lasting pink and on past it, then the equivalence volume and the
+  // concentration; the same ways go unchecked, and so does "continue the curve". Its two written answers are the
+  // check's stand-ins. Every bottle the acid can come from holds the lab's 100 mL.
+  ...eachKind("ok", "Titrate an Acid and Record its pH Curve", "ph-curve-titration-3d", [
+    ...["distilled-water-bottle", "propanol-bottle", "reagent-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+      .map((kind) => `analyte-bottle-1 as ${kind}`),
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 178 steps; 7 warnings", [
+    "warning unchecked-path part--check-tip-node",
+    "warning unchecked-path part--deliver-decide-node",
+    "warning unchecked-path part--finish-curve-node",
+    "warning unchecked-path part--deliver-retry-dispose-node",
+    "warning unchecked-path part--deliver-retry-dispose-rinse-node",
+    "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
+    "warning unchecked-path part--deliver-retry-reset-node",
+  ]),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
@@ -428,6 +445,18 @@ describe("S03 checks on made-up cases", () => {
     expect(verdict.completes).toBe(false);
     expect(verdict.findings.map((finding) => `${finding.severity} ${finding.kind}`)).toEqual(["error no-defaults"]);
   });
+
+  it("types a stand-in only where the student writes in their own words, and a given answer wins (S19)", async () => {
+    const curve = await read("techniques-3d", "ph-curve-titration-3d.json");
+    // The two written answers; not the teacher's readiness choice, the approval, the equivalence volume or the calculation.
+    expect(standInAnswers(curve as never)).toEqual({ "justify-equivalence": STAND_IN_ANSWER, "equivalence-analysis": STAND_IN_ANSWER });
+    expect(standInAnswers((await read("techniques-3d", "indicator-titration-3d.json")) as never)).toEqual({});
+    // An answer given for the step is the one played: a blank one is not sent, so the part stops there.
+    const verdict = await checkPart(curve, { answers: { "justify-equivalence": " " } });
+    expect(verdict.completes).toBe(false);
+    expect(verdict.findings.filter((finding) => finding.severity === "error").map((finding) => `${finding.kind} ${finding.nodeId}`))
+      .toEqual(["stops part--justify-equivalence-node"]);
+  }, 120_000);
 
   it("keeps every kind of finding in one list", () => {
     expect(new Set(FINDING_KINDS).size).toBe(FINDING_KINDS.length);

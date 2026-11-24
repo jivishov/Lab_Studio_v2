@@ -8,6 +8,7 @@ import type {
   TechniqueModelKind,
 } from "../../domain/types";
 import { validateTechniqueDefinition } from "../../domain/validation";
+import { actionInputField } from "../../runtime/actionInputs";
 import { buildExperiment, type BuildResult, type BuiltExperiment } from "../experiment/build";
 import { runExperimentChecks, stepName, stopFinding, type ExperimentVerdict, type Finding } from "./checkExperiment";
 
@@ -24,7 +25,10 @@ import { runExperimentChecks, stepName, stopFinding, type ExperimentVerdict, typ
 export interface PartContext {
   /** Values for the part's configuration slots, over the slots' own defaults (S05 keeps defaults in the part's sheet). */
   values?: Record<string, TechniqueConfigurationValue>;
-  /** By the part's own action id: what a student writes where the player cannot work it out. */
+  /**
+   * By the part's own action id: what a student writes where the player cannot work it out. A required free-text
+   * step left out here gets `STAND_IN_ANSWER` (`standInAnswers`).
+   */
   answers?: Record<string, string | number>;
   /**
    * Configuration slots whose value names a record the part's own steps make: a value it needs from an earlier
@@ -198,6 +202,23 @@ const buildCopies = (part: TechniqueDefinition, setup: PartSetup, ownNames: stri
   });
 };
 
+/** What the check types at a part's required free-text step that no answer was given for. */
+export const STAND_IN_ANSWER = "A stand-in answer typed by the part check.";
+
+/**
+ * A stand-in answer for each step where the student must write something in their own words (S19, the titration
+ * pack, 2026-11-24). Those words are an experiment's (its `modelAnswers`, which the shipped check hands the parts it
+ * composes), and a part no shipped experiment composes has none, yet the runtime asks of such an entry only that it
+ * is not empty; so a stand-in proves as much about the part as a model answer would. Only text typed by the student
+ * gets one: a choice, a number and a teacher's setting the player works out as before. An experiment that composes
+ * the part and leaves the answer out still stops at that step when the experiment is judged.
+ */
+export const standInAnswers = (part: TechniqueDefinition): Record<string, string> =>
+  Object.fromEntries(part.actions.flatMap((action) => {
+    const field = actionInputField(action);
+    return field?.mode === "text" && field.required && field.role === "studentResponse" ? [[action.id, STAND_IN_ANSWER]] : [];
+  }));
+
 const answersFor = (answers: Record<string, string | number>, instanceIds: string[]): Record<string, string | number> =>
   Object.fromEntries(instanceIds.flatMap((instanceId) => Object.entries(answers).map(([actionId, answer]) => [`${instanceId}--${actionId}`, answer])));
 
@@ -326,7 +347,7 @@ export const checkPart = async (input: unknown, context: PartContext = {}): Prom
   }
   const ownNames = context.ownNames ?? [];
 
-  const answers = context.answers ?? {};
+  const answers = { ...standInAnswers(part), ...context.answers };
   const alone = await buildCopies(part, setup, ownNames, ALONE);
   if (!alone.ok) return stop(noBuild(alone, "The part on its own"));
   const solo = runExperimentChecks(alone.built, { answers: answersFor(answers, ALONE) });

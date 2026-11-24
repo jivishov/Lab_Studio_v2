@@ -9,7 +9,8 @@ import { action, emptyContents, evidenceEffect, item, next, node } from "../comm
  * -titration.json`, `initialState.equipment`): its ring stand and burette clamp, its 50 mL burette, its titration
  * flask, its waste container and its potassium permanganate stock, which that lab standardizes against the iron(II)
  * standard, and the acid, glassware and wash bottle each trial uses. The acid-base parts add the acid-base
- * titration's bottles, indicator and pH meter (`public/labs/acid-base-titration.json`), below.
+ * titration's bottles, indicator and pH meter (`public/labs/acid-base-titration.json`), and the pH-curve part the fruit
+ * juice titration's (`public/labs/beverage-acidity.json`), below.
  */
 export const STAND = "ring-stand-1";
 export const BURETTE = "burette-1";
@@ -118,6 +119,43 @@ export const RINSE_WATER = {
   visualState: "clear-liquid",
 };
 
+/** The fruit juice titration's titrant (`quantitative-naoh-010`). */
+export const BEVERAGE_NAOH = {
+  kind: "solution",
+  label: "0.10 M NaOH",
+  volumeMl: 250,
+  concentration: { value: 0.1, unit: "M" },
+  solutes: [],
+  contamination: [],
+  wetState: "wet",
+  visualState: "clear-liquid",
+};
+
+/**
+ * Its first beverage (`beverage-a-sample`). What the beverage is the teacher says; its acid is the lab's
+ * `beverage-a-sample` model, so the bottle names no solute.
+ */
+export const BEVERAGE_A = {
+  kind: "solution",
+  label: "Teacher-assigned beverage A; identity and state required",
+  volumeMl: 100,
+  solutes: [],
+  contamination: [],
+  wetState: "wet",
+  visualState: "teacher-configured-beverage",
+};
+
+/** Its phenolphthalein (`phenolphthalein-practice-dropper`). */
+export const BEVERAGE_INDICATOR = {
+  kind: "solution",
+  label: "Phenolphthalein indicator",
+  volumeMl: 10,
+  solutes: [],
+  contamination: [],
+  wetState: "wet",
+  visualState: "indicator-solution",
+};
+
 /** What a titrant material names: the contents a teacher may swap, not the amounts in the bottle. */
 export const materialOf = (contents) => ({ label: contents.label, kind: contents.kind, visualState: contents.visualState, solutes: contents.solutes });
 
@@ -172,6 +210,23 @@ export const acidBaseTrialBench = (analyteBottle) => [
 ];
 
 /**
+ * The same for a pH-curve trial, with the fruit juice titration's bench: its 0.10 M NaOH in the titrant bottle, the
+ * beverage given, the pipette it is measured with, its phenolphthalein, pH meter, wash bottle of deionized water and
+ * waste receiver.
+ */
+export const curveTrialBench = (analyteBottle) => [
+  ...preparedStand(),
+  titrantBottle(BEVERAGE_NAOH),
+  analyteBottle,
+  item(PIPETTE, "graduated-pipette-10ml", "10 mL graduated quantitative pipette"),
+  item(INDICATOR, "phenolphthalein-dropper", "Phenolphthalein indicator", { ...emptyContents(), ...BEVERAGE_INDICATOR }),
+  item(PH_METER, "ph-meter", "pH meter and probe"),
+  item(FUNNEL, "funnel", "Burette filling funnel"),
+  item(WASH, "wash-bottle", "Deionized-water wash bottle", { ...emptyContents(), ...DEIONIZED_WATER, volumeMl: 500 }),
+  item(WASTE, "waste-beaker", "Teacher-directed titration waste receiver"),
+];
+
+/**
  * The settings every trial reads, with the hydrogen peroxide titration's values (its `bindings.configuration` for
  * `redox-titration`): the titrant purged through the tip, the largest addition, the endpoint's window and how long
  * its colour must last, and the rinse water. The acid-base titration uses the same five values (its
@@ -203,6 +258,21 @@ export const ENDPOINT_SETTINGS = [
 ];
 export const TRIAL_SETTINGS = [ACID_SETTING, ...ENDPOINT_SETTINGS];
 
+/**
+ * The phenolphthalein's colour model every acid-base trial reads, with the acid-base titrations' values (their
+ * `indicatorStartPh` and `indicatorStrongPh`): pink from pH 8.2, overshot above pH 10.
+ */
+export const INDICATOR_PH_SLOTS = [
+  { id: "indicatorStartPh", valueType: "number", required: true, defaultValue: 8.2 },
+  { id: "indicatorStrongPh", valueType: "number", required: true, defaultValue: 10 },
+];
+export const INDICATOR_PH_SETTINGS = [
+  { slot: "indicatorStartPh", label: "pH at which the indicator turns pink", unit: "pH", min: 7,
+    help: "Below this pH the mixture stays colourless. The shipped titration uses 8.2 for phenolphthalein." },
+  { slot: "indicatorStrongPh", label: "pH above which the pink counts as overshot", unit: "pH", min: 7,
+    help: "Past this pH the mixture is dark pink and the trial is over-titrated. The shipped titration uses 10." },
+];
+
 /** The trial's own records: the aliquot, the acid, the two burette readings and the endpoint's colour. */
 const ALIQUOT = "aliquot";
 const ACID = "acid-volume";
@@ -211,6 +281,9 @@ const FINAL = "final-reading";
 /** An acid-base trial's pH at the accepted endpoint, and the notebook entry that says the meter is ready. */
 const ENDPOINT_PH = "endpoint-ph";
 const METER_READY = "ph-meter-ready";
+/** A pH-curve trial's pH, read after each addition (the latest kept), and its concentration worked out from the curve. */
+const PH = "ph-reading";
+const CONCENTRATION = "acid-concentration";
 
 /**
  * What every titration operation names: the trial, its burette and flask, its model and readings, its limits. An
@@ -244,6 +317,8 @@ const ACID_BASE_METER = {
   indicatorStartPh: "{{config.indicatorStartPh}}",
   indicatorStrongPh: "{{config.indicatorStrongPh}}",
 };
+/** A pH-curve trial's: the same, and every row needs a pH read first, as the fruit juice titration requires. */
+const CURVE_METER = { requirePh: true, ...ACID_BASE_METER };
 
 const BURETTE_AND_FLASK = { "titrant-delivery-device": "burette-50ml", "analyte-receiver": "erlenmeyer-flask-250ml" };
 const FLASK_ONLY = { "analyte-receiver": "erlenmeyer-flask-250ml" };
@@ -258,8 +333,9 @@ const operation = (id, label, modelId, op, extra, roles, success, meter) => acti
   success,
 });
 
-/** The redox titration's word for where a spent mixture goes. */
+/** The redox titration's word for where a spent mixture goes, and the fruit juice titration's. */
 const REDOX_WASTE_NOTE = "Route the spent mixture only through the instructor-designated redox waste container.";
+const ACID_BASE_WASTE_NOTE = "Route the spent mixture only through the instructor-designated acid-base waste container.";
 
 /**
  * Pour the flask's contents to waste, rinse the flask and pour the rinsings after them: after a trial, or a rejected
@@ -325,20 +401,32 @@ const emptyFlaskNodes = (id, title, description) => [
  * emptied and rinsed, its records are set aside, and a fresh aliquot starts it again. The steps' words are the shipped
  * trial's, without its trial numbers: an experiment titles each copy.
  *
- * With `acidBase`, it is the shipped acid-base titration's trial (`public/techniques/titration-endpoint.json`), in its
+ * With `mode` "endpoint", it is the shipped acid-base titration's trial (`public/techniques/titration-endpoint.json`), in its
  * order: fill the burette through the funnel, clear the tip and check it, take the funnel out and read the burette;
  * then measure the acid, pour it into the flask and add the indicator; titrate to the first lasting faint pink as
  * above; read the final level and confirm the endpoint's colour; stand the pH meter on the bench, confirm it is
  * ready, put its probe in the mixture, read the pH and note it; note the final reading, work out the result, and empty
  * and rinse the flask. A rejected trial starts again from filling the burette, as that technique's does.
  *
+ * With `mode` "curve", it is the shipped fruit juice titration's trial (`public/techniques/beverage-ph-volume
+ * -titration.json`, "Beverage A trial 1"), in its order: fill and read the burette, measure the acid and add the
+ * indicator as above; confirm the pH meter is ready, stand it on the bench and put its probe in the acid; note the
+ * acid's colour and pH before any titrant goes in; then add, swirl, look, read the pH and note each row, deciding as
+ * above, until the first faint pink lasts; read and note the final level; go on adding past the endpoint, row by row,
+ * until the student finishes the curve; pick the equivalence volume from the curve, justify it, have the teacher
+ * approve it, work out the acid's concentration from it and compare the endpoint with the curve; then empty and rinse
+ * the flask. A rejected trial starts again from filling the burette. The trial's result is its own, so it takes no
+ * `calculate`.
+ *
  * `aliquot` says how the aliquot is measured: the item it comes from, the glassware that measures it, their kinds,
  * the slot holding its volume and the step's words. `calculate` is the trial's own result, as an action and its node.
  * Returns the steps, their nodes in order (the retry path last), the branching edges and the atomless steps' effects;
  * the trial ends at the last rinse's pour, `exitNodeId`.
  */
-export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }) => {
-  const meter = acidBase ? ACID_BASE_METER : undefined;
+export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox" }) => {
+  const acidBase = mode !== "redox";
+  const curve = mode === "curve";
+  const meter = curve ? CURVE_METER : acidBase ? ACID_BASE_METER : undefined;
   const op = (id, label, o, extra, roles, success) => operation(id, label, modelId, o, extra, roles, success, meter);
   // The volume is the step's own `volumeMl`, not a volume rule: the runtime's check that one burette can titrate the
   // aliquot (and that the acid is enough for it) reads that parameter, and the validator refuses the two together.
@@ -373,16 +461,22 @@ export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }
     volume: { source: "measurement", referenceId: measurementId },
   });
 
-  const loop = ["deliver", "deliver-mix", "deliver-observe", "deliver-record-point", "deliver-decide"];
+  const loop = ["deliver", "deliver-mix", "deliver-observe", ...(curve ? ["deliver-read-ph"] : []), "deliver-record-point", "deliver-decide"];
+  /** A pH curve's additions past the endpoint, until the student finishes the curve. */
+  const post = ["deliver-post", "deliver-mix-post", "deliver-observe-post", "deliver-read-ph-post", "deliver-record-point-post", "finish-curve"];
   const retry = ["deliver-retry-dispose", "deliver-retry-dispose-rinse", "deliver-retry-dispose-discard-rinse", "deliver-retry-reset"];
   const fill = ["seat-funnel", "refill-burette"];
   const before = acidBase
-    ? [...fill, "purge-tip", "check-tip", "remove-funnel", "read-initial-burette", "record-initial-burette", "measure-aliquot", "transfer-aliquot", "add-indicator"]
+    ? [...fill, "purge-tip", "check-tip", "remove-funnel", "read-initial-burette", "record-initial-burette", "measure-aliquot", "transfer-aliquot", "add-indicator",
+      ...(curve ? ["confirm-ph-meter-ready", "place-ph-meter", "immerse-probe", "initial-observe", "initial-read-ph", "initial-record-point"] : [])]
     : ["measure-aliquot", "transfer-aliquot", "measure-acid", "acidify-analyte", "record-acid-volume", ...fill,
       "remove-funnel", "purge-tip", "check-tip", "read-initial-burette", "record-initial-burette"];
-  const endpoint = acidBase
-    ? ["deliver-read-final", "observe-endpoint", "place-ph-meter", "confirm-ph-meter-ready", "immerse-probe", "read-endpoint-ph", "record-endpoint-ph", "record-final-burette"]
-    : ["deliver-read-final", "observe-endpoint", "record-final-burette"];
+  // What follows the accepted endpoint, to the trial's result.
+  const endpoint = curve
+    ? ["deliver-read-final", "record-final-burette", ...post, "select-equivalence", "justify-equivalence", "approve-equivalence", "calculate", "equivalence-analysis"]
+    : acidBase
+      ? ["deliver-read-final", "observe-endpoint", "place-ph-meter", "confirm-ph-meter-ready", "immerse-probe", "read-endpoint-ph", "record-endpoint-ph", "record-final-burette", calculate.action.id]
+      : ["deliver-read-final", "observe-endpoint", "record-final-burette", calculate.action.id];
   const ids = (list) => list.map((id) => `${id}-node`);
 
   /** Each step's action and node, by its id. */
@@ -538,7 +632,8 @@ export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }
   add({ ...op("record-initial-burette", "Record the initial burette reading", "record-initial", { measurementId: INITIAL },
     BURETTE_AND_FLASK, "Initial burette reading recorded."), atomId: "atom.record.titration-record-initial", verb: "record" },
   node("record-initial-burette", "Record the initial burette reading", "Record the initial reading to 0.01 mL."));
-  add({ ...op("deliver", "Deliver one student-selected titrant increment", "deliver", {
+  /** One addition of titrant, in an amount the student types; `extra` is the step's own. */
+  const deliver = (id, description, extra = {}) => add({ ...op(id, "Deliver one student-selected titrant increment", "deliver", {
     inputMode: "numeric",
     inputRole: "studentResponse",
     inputRequired: true,
@@ -547,19 +642,30 @@ export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }
     inputMax: "{{config.maximumIncrementMl}}",
     inputStep: 0.01,
     inputLabel: "Addition in mL (smaller drops near endpoint)",
+    ...extra,
   }, BURETTE_AND_FLASK, "Titrant added."), atomId: "atom.transfer.titration-deliver", verb: "transfer" },
-  node("deliver", "Deliver one student-selected titrant increment",
-    "Add titrant from the burette in the amount you choose: larger portions at first, smaller ones as the pink lasts longer."));
-  add({ ...op("deliver-mix", "Swirl the receiving vessel to mix the current addition", "mix",
+  node(id, "Deliver one student-selected titrant increment", description));
+  const mix = (id) => add({ ...op(id, "Swirl the receiving vessel to mix the current addition", "mix",
     { sourceDefinitionId: "erlenmeyer-flask-250ml", sourceInstanceId: FLASK }, FLASK_ONLY, "The addition is mixed."),
   atomId: "atom.mix.titration-mix", verb: "mix" },
-  node("deliver-mix", "Swirl the receiving vessel to mix the current addition", "Swirl the flask to mix in the addition."));
-  add(op("deliver-observe", "Inspect the mixed solution in the receiving vessel", "observe",
+  node(id, "Swirl the receiving vessel to mix the current addition", "Swirl the flask to mix in the addition."));
+  const observe = (id, description) => add(op(id, "Inspect the mixed solution in the receiving vessel", "observe",
     { sourceDefinitionId: "erlenmeyer-flask-250ml", sourceInstanceId: FLASK }, FLASK_ONLY, "The colour is observed."),
-  node("deliver-observe", "Inspect the mixed solution in the receiving vessel", "Look at the colour of the mixture in the flask."));
-  add({ ...op("deliver-record-point", "Record this addition and observation", "record-point", {},
-    BURETTE_AND_FLASK, "The addition and its colour are recorded."), atomId: "atom.record.titration-record-point", verb: "record" },
-  node("deliver-record-point", "Record this addition and observation", "Record the volume added and the colour you see."));
+  node(id, "Inspect the mixed solution in the receiving vessel", description));
+  /** A pH-curve reading: the meter's pH for the mixture as it is now, kept as the trial's latest. */
+  const readPh = (id, label, description) => add(op(id, label, "read-ph",
+    { sourceDefinitionId: "ph-meter", sourceInstanceId: PH_METER, measurementId: PH }, PROBE_IN_FLASK, "The pH is read."),
+  node(id, label, description));
+  const recordPoint = (id, label, description, success) => add({ ...op(id, label, "record-point", {},
+    BURETTE_AND_FLASK, success), atomId: "atom.record.titration-record-point", verb: "record" },
+  node(id, label, description));
+  const ROW = curve ? "Record the volume added, the pH and the colour you see." : "Record the volume added and the colour you see.";
+  const ROW_DONE = curve ? "The addition, its pH and its colour are recorded." : "The addition and its colour are recorded.";
+  deliver("deliver", "Add titrant from the burette in the amount you choose: larger portions at first, smaller ones as the pink lasts longer.");
+  mix("deliver-mix");
+  observe("deliver-observe", "Look at the colour of the mixture in the flask.");
+  if (curve) readPh("deliver-read-ph", "Read the pH of this mixed addition", "Read the pH the meter shows for the mixture after this addition.");
+  recordPoint("deliver-record-point", "Record this addition and observation", ROW, ROW_DONE);
   add(op("deliver-decide", "Decide whether to continue, accept, or restart", "decide", {
     inputMode: "choice",
     inputRole: "studentResponse",
@@ -575,7 +681,7 @@ export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }
   add(op("deliver-read-final", "Read the final burette level", "read-final", { measurementId: FINAL },
     BURETTE_AND_FLASK, "Final burette level read."),
   node("deliver-read-final", "Read the final burette level", "Read the burette at the bottom of the meniscus, with your eye level with it."));
-  if (acidBase) {
+  if (acidBase && !curve) {
     add(action("observe-endpoint", "observe", "Confirm the indicator endpoint", {
       note: "Describe the accepted endpoint color without treating it as a pH measurement.",
       tag: "endpoint",
@@ -586,6 +692,8 @@ export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }
       success: "Qualitative indicator endpoint confirmed.",
     }), node("observe-endpoint", "Confirm the indicator endpoint",
       "Describe the accepted endpoint colour without treating it as a pH measurement."));
+  }
+  if (acidBase) {
     add(action("place-ph-meter", "place", "Place the pH meter on the workbench", {
       equipmentDefinitionId: "ph-meter",
       equipmentInstanceId: PH_METER,
@@ -599,6 +707,47 @@ export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }
       success: "The pH meter is ready on the workbench.",
     }), node("place-ph-meter", "Place the pH meter on the workbench",
       `Move the {{item.${PH_METER}}} from the shelf to a steady place on the workbench.`));
+  }
+  if (curve) {
+    const ready = "Instructor-approved calibration, probe rinsing, stability criterion, and sample color interference are confirmed.";
+    add(action("confirm-ph-meter-ready", "observe", "Confirm pH meter readiness", {
+      note: ready,
+      tag: METER_READY,
+      inputMode: "choice",
+      inputRole: "teacherConfiguration",
+      inputRequired: true,
+      inputLabel: "Confirm pH meter readiness",
+      inputOptions: ["Teacher approved"],
+      configurationRequired: true,
+      unlocked: false,
+    }, {
+      evidence: ["confirm-ph-meter-ready"],
+      interaction: { type: "recordNotebook" },
+      success: "Teacher-approved pH meter readiness confirmed.",
+    }), node("confirm-ph-meter-ready", "Confirm pH meter readiness", ready));
+    add(action("immerse-probe", "place", "Immerse the pH probe", {
+      equipmentDefinitionId: "ph-meter",
+      sourceDefinitionId: "ph-meter",
+      targetDefinitionId: "erlenmeyer-flask-250ml",
+      snapZoneId: "erlenmeyer-ph-probe-zone",
+      phProbeOperation: "immerse",
+      meterReadinessNotebookTag: METER_READY,
+      trialReferenceId: "deliver",
+      sourceInstanceId: PH_METER,
+      targetInstanceId: FLASK,
+    }, {
+      atomId: "atom.place.immersed-ph-probe",
+      evidence: ["place", "probe"],
+      interaction: { type: "snapIntoTarget", sourceDefinitionId: "ph-meter", targetDefinitionId: "erlenmeyer-flask-250ml", snapZoneId: "erlenmeyer-ph-probe-zone" },
+      roles: PROBE_IN_FLASK,
+      success: "The probe is immersed in the acid.",
+    }), node("immerse-probe", "Immerse the pH probe",
+      "Lower only the probe into the acid in the flask; leave the meter body on the workbench. It stays there for the whole curve."));
+    observe("initial-observe", "Look at the colour of the acid in the flask before any titrant goes in.");
+    readPh("initial-read-ph", "Read initial pH at zero titrant addition", "Read the pH the meter shows before any titrant goes in.");
+    recordPoint("initial-record-point", "Record the initial pH/volume/color row",
+      "Record the first row of your table: no titrant added, the pH and the colour.", "The first row is recorded.");
+  } else if (acidBase) {
     add(action("confirm-ph-meter-ready", "observe", "Confirm pH meter readiness", {
       note: "Teacher-approved pH meter readiness was confirmed. Calibration buffers, probe rinsing, and stability criteria remain classroom configuration choices and are not supplied by this exercise.",
       tag: METER_READY,
@@ -639,6 +788,8 @@ export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }
       success: "The probe is immersed in the endpoint mixture.",
     }), node("immerse-probe", "Immerse the pH probe",
       "Lower only the probe into the endpoint mixture in the flask; leave the meter body on the workbench."));
+  }
+  if (acidBase && !curve) {
     add(op("read-endpoint-ph", "Read the endpoint pH", "read-ph",
       { sourceDefinitionId: "ph-meter", sourceInstanceId: PH_METER, measurementId: ENDPOINT_PH }, PROBE_IN_FLASK, "Endpoint pH read."),
     node("read-endpoint-ph", "Read the endpoint pH", "Read the pH the meter shows for the mixture at the endpoint you accepted.",
@@ -655,7 +806,8 @@ export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }
       interaction: { type: "recordNotebook", valueParameter: "measurementId" },
       success: "The displayed pH was recorded without replacement.",
     }), node("record-endpoint-ph", "Record the endpoint pH", "Copy the pH the meter shows into your notebook exactly as displayed."));
-  } else {
+  }
+  if (!acidBase) {
     add(action("observe-endpoint", "observe", "Record the endpoint colour", {
       note: "The first faint pink that persists for the configured time is the endpoint; colourless means insufficient KMnO4 and dark red-purple means overshoot.",
       tag: "endpoint",
@@ -671,11 +823,91 @@ export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }
   add({ ...op("record-final-burette", "Record the final burette reading", "record-final", { measurementId: FINAL },
     BURETTE_AND_FLASK, "Final burette reading recorded."), atomId: "atom.record.titration-record-final", verb: "record" },
   node("record-final-burette", "Record the final burette reading", "Record the final reading to 0.01 mL."));
-  add(calculate.action, calculate.node);
-  const wasteNote = acidBase ? undefined : REDOX_WASTE_NOTE;
-  const pourToWaste = acidBase
-    ? (what) => `Pour the ${what} into the {{item.${WASTE}}}. Use only the approved waste route entered before this run.`
-    : (what) => `Pour the ${what} into the {{item.${WASTE}}}. ${REDOX_WASTE_NOTE}`;
+  if (curve) {
+    deliver("deliver-post", "Keep adding titrant past the endpoint, in amounts you choose, to record the rest of the curve.", { allowPostEndpoint: true });
+    mix("deliver-mix-post");
+    observe("deliver-observe-post", "Look at the colour of the mixture in the flask.");
+    readPh("deliver-read-ph-post", "Read the pH of this mixed addition", "Read the pH the meter shows for the mixture after this addition.");
+    recordPoint("deliver-record-point-post", "Record this addition and observation", ROW, ROW_DONE);
+    add(op("finish-curve", "Decide whether to continue the curve or finish it", "decide-curve", {
+      inputMode: "choice",
+      inputRole: "studentResponse",
+      inputRequired: true,
+      inputLabel: "Titration decision",
+      inputOptions: ["Continue delivery", "Finish curve"],
+      continueNodeId: "deliver-post-node",
+      loopNodeIds: ids(post),
+    }, BURETTE_AND_FLASK, "Decision made."),
+    node("finish-curve", "Decide whether to continue the curve or finish it",
+      "Continue to record more of the curve past the endpoint, or finish the curve once it has readings beyond the endpoint."));
+    add(op("select-equivalence", "Select an equivalence volume from the recorded curve", "select-equivalence", {
+      inputMode: "numeric",
+      inputRole: "studentResponse",
+      inputRequired: true,
+      inputMin: 0,
+      inputMinExclusive: true,
+      inputMax: 45,
+      inputStep: 0.01,
+      inputLabel: "Equivalence volume selected from the recorded pH curve (mL)",
+      calculationId: CONCENTRATION,
+    }, BURETTE_AND_FLASK, "Equivalence volume selected."),
+    node("select-equivalence", "Select an equivalence volume from the recorded curve",
+      "From the pH-volume curve you recorded, choose the volume of titrant at the equivalence point."));
+    const justify = "Refer to the recorded pH-volume change, balanced equation and indicator endpoint; explain the uncertainty of the selected equivalence volume.";
+    add(action("justify-equivalence", "observe", "Justify the selected equivalence region", {
+      note: justify,
+      tag: "justify-equivalence",
+      inputMode: "text",
+      inputRole: "studentResponse",
+      inputRequired: true,
+      inputLabel: "Justify the selected equivalence region",
+    }, {
+      evidence: ["justify-equivalence"],
+      interaction: { type: "recordNotebook" },
+      success: "Justification recorded.",
+    }), node("justify-equivalence", "Justify the selected equivalence region", justify));
+    add(op("approve-equivalence", "Instructor review of the justified inference", "approve-equivalence", {
+      inputMode: "choice",
+      inputRole: "teacherConfiguration",
+      inputRequired: true,
+      inputLabel: "Instructor review of the justified inference",
+      inputOptions: ["Approve justified inference"],
+      calculationId: CONCENTRATION,
+    }, BURETTE_AND_FLASK, "The teacher approved the justified inference."),
+    node("approve-equivalence", "Instructor review of the justified inference",
+      "Your teacher reviews the equivalence volume you chose and your justification before you calculate."));
+    add({ ...op("calculate", "Calculate acid concentration from the recorded curve", "calculate-curve", {
+      inputMode: "numeric",
+      inputRole: "studentResponse",
+      inputRequired: true,
+      inputMin: 0,
+      inputMinExclusive: true,
+      inputStep: 0.01,
+      inputLabel: "Calculated concentration from approved equivalence, aliquot and stoichiometry (mol/L; 1% arithmetic tolerance)",
+      calculationId: CONCENTRATION,
+    }, BURETTE_AND_FLASK, "Acid concentration calculated."), atomId: "atom.calculate.titration-calculate-curve", verb: "calculate" },
+    node("calculate", "Calculate acid concentration from the recorded curve",
+      "Calculate the acid's concentration in mol/L from the approved equivalence volume, the acid you measured and the reaction's mole ratio.",
+      // Done once the runtime takes the answer: it judges the arithmetic itself and records no expected value to compare.
+      { action: "calculate" }, "calculation"));
+    const compare = "Use the recorded pH-volume-color curve to identify the equivalence region; compare it with the indicator endpoint. Show the balanced equation and any model-dependent or mixed-acid limitations.";
+    add(action("equivalence-analysis", "observe", "Compare indicator endpoint with curve equivalence", {
+      note: compare,
+      tag: "equivalence-analysis",
+      inputMode: "text",
+      inputRole: "studentResponse",
+      inputRequired: true,
+      inputLabel: "Compare indicator endpoint with curve equivalence",
+    }, {
+      evidence: ["equivalence-analysis"],
+      interaction: { type: "recordNotebook" },
+      success: "Comparison recorded.",
+    }), node("equivalence-analysis", "Compare indicator endpoint with curve equivalence", compare));
+  } else {
+    add(calculate.action, calculate.node);
+  }
+  const wasteNote = curve ? ACID_BASE_WASTE_NOTE : acidBase ? undefined : REDOX_WASTE_NOTE;
+  const pourToWaste = (what) => `Pour the ${what} into the {{item.${WASTE}}}. ${wasteNote ?? "Use only the approved waste route entered before this run."}`;
   addAll(emptyFlask("discard-mixture", "Discard the titrated mixture", "The titrated mixture is in the waste.", wasteNote),
     emptyFlaskNodes("discard-mixture", "Discard the titrated mixture", pourToWaste("titrated mixture")));
   addAll(emptyFlask("deliver-retry-dispose", "Dispose of the rejected trial by the approved route", "The rejected trial is in the waste.", wasteNote),
@@ -689,24 +921,27 @@ export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }
     : "Set aside the rejected trial's readings. The trial starts again with a fresh aliquot."));
 
   // The main way through first: where a step has more than one way on, the runtime takes the first unless the step names another.
-  const main = [...before, ...loop, ...endpoint, calculate.action.id, "discard-mixture", "discard-mixture-rinse", "discard-mixture-discard-rinse"];
+  const main = [...before, ...loop, ...endpoint, "discard-mixture", "discard-mixture-rinse", "discard-mixture-discard-rinse"];
   const order = [...main, ...retry];
   const edges = [
     ...main.slice(1).map((id, i) => next(`${main[i]}-node`, `${id}-node`)),
     next("check-tip-node", "purge-tip-node", "Purge again after observing bubbles"),
     next("deliver-decide-node", "deliver-node", "Continue"),
     next("deliver-decide-node", "deliver-retry-dispose-node", "Reject and prepare fresh trial"),
+    ...(curve ? [next("finish-curve-node", "deliver-post-node", "Continue")] : []),
     ...retry.slice(1).map((id, i) => next(`${retry[i]}-node`, `${id}-node`)),
     next("deliver-retry-reset-node", `${before[0]}-node`, "Fresh trial"),
   ];
-  const atomless = acidBase ? ["observe-endpoint", "confirm-ph-meter-ready", "record-endpoint-ph"] : ["record-acid-volume", "observe-endpoint"];
+  const atomless = curve ? ["confirm-ph-meter-ready", "justify-equivalence", "equivalence-analysis"]
+    : acidBase ? ["observe-endpoint", "confirm-ph-meter-ready", "record-endpoint-ph"] : ["record-acid-volume", "observe-endpoint"];
 
   return {
     actions: order.map((id) => steps.get(id).action),
     nodes: order.map((id) => steps.get(id).node),
     edges,
     exitNodeId: "discard-mixture-discard-rinse-node",
-    legacyActionEffects: [...atomless.map(evidenceEffect),
-      { actionId: calculate.action.id, effect: { classes: ["calculation-analysis"], targets: [{ domain: "analysis" }, { domain: "evidence" }] } }],
+    // A part's own calculation has no atom, so it says what it does; the curve's has one.
+    legacyActionEffects: [...atomless.map(evidenceEffect), ...(curve ? []
+      : [{ actionId: calculate.action.id, effect: { classes: ["calculation-analysis"], targets: [{ domain: "analysis" }, { domain: "evidence" }] } }])],
   };
 };
