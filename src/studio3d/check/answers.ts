@@ -1,4 +1,5 @@
-import type { ActionDefinition, RuntimeState } from "../../domain/types";
+import { findTitrationModel } from "../../domain/titrationModels";
+import type { ActionDefinition, RuntimeState, TitrationTrialState } from "../../domain/types";
 import type { RuntimeDefinition } from "../../runtime/createRuntime";
 import { quantiseRulerReadingMm } from "../../runtime/calculations";
 import { actionInputField, resolveActionInput, type ActionInputField } from "../../runtime/actionInputs";
@@ -17,6 +18,9 @@ import { readingVesselId } from "../player/stepRules";
  *   left empty is not sent, as the step card does not send it, and the player stops (`needs-answer`); at any
  *   other step it is sent empty and the runtime decides: a teacher's setting needs no entry, a required one is
  *   refused.
+ *
+ * A titration step (S19, the titration pack, 2026-11-23) is answered from the trial the runtime keeps for it and
+ * the chemistry settings the step names (`titrationAnswer`); the choices it makes are the runtime's own words.
  */
 export interface Answer {
   text: string;
@@ -103,6 +107,104 @@ const calculationAnswer = (action: ActionDefinition, field: ActionInputField, tr
   return Math.abs(Number(rounded) - record.expected) <= (record.tolerance ?? 0) ? rounded : plain;
 };
 
+/** The runtime's own words for a titration decision (src/runtime/titrationProcedure.ts). */
+const CONTINUE = "Continue delivery";
+const ACCEPT = "Accept endpoint";
+const FINISH = ["Finish curve", "Finish after stability review"];
+/** How far short of the equivalence volume the player slows to small portions: the last millilitre. */
+const SLOW_DOWN_ML = 1;
+
+/** The titration operation a step performs, a practice run's included; undefined for any other step. */
+const titrationOperation = (action: ActionDefinition) => stringParameter(action, "titrationOperation")?.replace(/^practice-/, "");
+
+const trialOf = (state: RuntimeState, action: ActionDefinition): TitrationTrialState | undefined =>
+  state.titrationTrials?.[stringParameter(action, "trialReferenceId") ?? ""];
+
+/**
+ * The step's titration chemistry: the model the runtime reads for it (a formal pH-volume trial's context model
+ * first), as `executeTitrationStep` finds it.
+ */
+const titrationModelFor = (definition: RuntimeDefinition, action: ActionDefinition) => {
+  const formal = stringParameter(action, "endpointEvidenceMode") === "recorded-ph-curve-stability";
+  const modelId = (formal ? stringParameter(action, "formalContextModelId") : undefined) ?? stringParameter(action, "titrationModelId");
+  return modelId ? findTitrationModel(definition, modelId) : undefined;
+};
+
+/** The trial's equivalence volume, worked out as the runtime works it out from the model and the aliquot. */
+const equivalenceMl = (definition: RuntimeDefinition, action: ActionDefinition, trial: TitrationTrialState) => {
+  const model = titrationModelFor(definition, action);
+  const ratio = model?.stoichiometricRatio;
+  return model && ratio ? model.analyteMolarityM * trial.aliquot * ratio.titrant / (model.titrantMolarityM * ratio.analyte) : undefined;
+};
+
+/**
+ * How much titrant to add, as a student who has made a rough trial adds it: large portions (the step's largest)
+ * until the last millilitre, then the endpoint's small portions (the step's endpoint window, or its smallest
+ * allowed addition), and once a millilitre past the equivalence volume, as a pH curve goes on, a millilitre at a
+ * time. Small portions near the equivalence volume land a faint pink without overshooting it.
+ */
+const titrantAddition = (definition: RuntimeDefinition, state: RuntimeState, action: ActionDefinition, field: ActionInputField) => {
+  const trial = trialOf(state, action);
+  const equivalence = trial ? equivalenceMl(definition, action, trial) : undefined;
+  if (!trial || equivalence === undefined) return undefined;
+  const smallest = numberParameter(action, "minimumIncrementMl") ?? field.step ?? 0.01;
+  const small = Math.max(numberParameter(action, "endpointWindowMl") ?? smallest, smallest);
+  const largest = numberParameter(action, "maximumIncrementMl") ?? field.max ?? small;
+  const short = equivalence - trial.delivered;
+  const ml = short > SLOW_DOWN_ML + small ? Math.min(largest, short - SLOW_DOWN_ML)
+    : short < -SLOW_DOWN_ML ? Math.min(largest, SLOW_DOWN_ML)
+    : small;
+  return written(Math.max(ml, smallest), field.step);
+};
+
+/**
+ * What to decide after an addition: finish a curve when the runtime would take it (tried on a copy of the state),
+ * accept a faint pink not yet accepted, and otherwise go on. An overshot trial goes on too, which the runtime
+ * refuses in its own words, so a run that overshoots stops and says why instead of starting again for ever.
+ */
+const titrationDecision = (state: RuntimeState, action: ActionDefinition, options: string[], trial: Trial) => {
+  const finish = options.find((option) => FINISH.includes(option) && trial(option) !== undefined);
+  if (finish) return finish;
+  const run = trialOf(state, action);
+  if (run?.color === "faint-pink" && !run.accepted && options.includes(ACCEPT)) return ACCEPT;
+  return options.includes(CONTINUE) ? CONTINUE : undefined;
+};
+
+/**
+ * A titration step's entry, or undefined for any other step and for one the trial cannot answer yet:
+ * - add titrant: `titrantAddition`;
+ * - decide: `titrationDecision`;
+ * - pick the equivalence point on a pH curve: the endpoint volume the trial accepted, to the field's step;
+ * - the concentration from that pick: the titrant's molarity times the picked volume over the aliquot, by the
+ *   model's ratio, to four significant figures (the runtime's tolerance is 1 per cent).
+ * Every other titration step (a reading, a record, an approval) is answered as any other step is.
+ */
+const titrationAnswer = (definition: RuntimeDefinition, state: RuntimeState, action: ActionDefinition, field: ActionInputField, trial: Trial) => {
+  const operation = titrationOperation(action);
+  if (operation === "deliver" && field.mode === "numeric") return titrantAddition(definition, state, action, field);
+  if ((operation === "decide" || operation === "decide-curve") && field.mode === "choice") return titrationDecision(state, action, field.options, trial);
+  const run = trialOf(state, action);
+  if (operation === "select-equivalence" && run?.endpointVolumeMl !== undefined) return written(run.endpointVolumeMl, field.step);
+  if (operation === "calculate-curve" && run?.equivalenceVolumeMl !== undefined) {
+    const model = titrationModelFor(definition, action);
+    const ratio = model?.stoichiometricRatio;
+    if (!model || !ratio) return undefined;
+    return String(Number((model.titrantMolarityM * run.equivalenceVolumeMl * ratio.analyte / (run.aliquot * ratio.titrant)).toPrecision(4)));
+  }
+  return undefined;
+};
+
+/**
+ * How long a student waits before sending this entry, in milliseconds: the endpoint's persistence time before
+ * accepting it, since the runtime accepts a faint pink only once it has lasted that long, by the computer's clock
+ * (src/runtime/titrationProcedure.ts). Nothing else waits.
+ */
+export const waitBeforeMs = (action: ActionDefinition, text: string): number => {
+  const operation = titrationOperation(action);
+  const waits = (operation === "decide" || operation === "decide-curve") && text === ACCEPT;
+  return waits ? (numberParameter(action, "persistenceSeconds") ?? 0) * 1000 : 0;
+};
+
 export const answerFor = (
   definition: RuntimeDefinition,
   state: RuntimeState,
@@ -114,6 +216,8 @@ export const answerFor = (
   if (given !== undefined) return { text: String(given), source: "given" };
   const field = actionInputField(action);
   if (!field) return BLANK;
+  const titration = titrationAnswer(definition, state, action, field, trial);
+  if (titration !== undefined) return workedOut(titration);
   if (field.mode === "choice") return field.options[0] === undefined ? BLANK : workedOut(field.options[0]);
   if (field.mode !== "numeric") return BLANK;
   const text = field.role === "studentResponse" && action.verb === "calculate"

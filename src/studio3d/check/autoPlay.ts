@@ -5,7 +5,7 @@ import { createRuntimeState, getActions, getProcess, type RuntimeDefinition } fr
 import { resolveInteractionIntent, type RuntimeInteractionIntent } from "../../runtime/interactionIntents";
 import { performRuntimeAction } from "../../runtime/reducer";
 import { benchMoveRequest, benchOpStepFor, intentTypeForInteraction, mergeActionInput } from "../adapters/sceneToIntent";
-import { answerFor } from "./answers";
+import { answerFor, waitBeforeMs } from "./answers";
 
 /**
  * The automatic player (S02): plays a compiled experiment, or a single technique with its configuration already
@@ -122,6 +122,22 @@ const send = (definition: RuntimeDefinition, state: RuntimeState, action: Action
   return { state: next, refusal: error?.message, performed: 1 };
 };
 
+/**
+ * Plays `play` as if `ms` more had passed, for the wait a student makes before a step (`waitBeforeMs`: watching an
+ * endpoint's colour last). The runtime reads the computer's clock for it, so the clock is moved on for this one
+ * synchronous call and put back after; the player never sleeps.
+ */
+const afterWaiting = <T>(ms: number, play: () => T): T => {
+  if (ms <= 0) return play();
+  const now = Date.now;
+  Date.now = () => now() + ms;
+  try {
+    return play();
+  } finally {
+    Date.now = now;
+  }
+};
+
 interface Attempt { state: RuntimeState; refusal?: string; needsAnswer?: boolean; performed: number }
 
 const attempt = (definition: RuntimeDefinition, state: RuntimeState, options: AutoPlayOptions): Attempt => {
@@ -146,7 +162,7 @@ const attempt = (definition: RuntimeDefinition, state: RuntimeState, options: Au
   if (cardOnly && input.field && !configuredByTeacher && !input.valid) return { state, refusal: input.error, needsAnswer, performed: 0 };
 
   if (interaction.type !== "dispenseDrops") {
-    const sent = send(definition, state, action, input, mainIntent);
+    const sent = afterWaiting(waitBeforeMs(action, answer.text), () => send(definition, state, action, input, mainIntent));
     return { ...sent, needsAnswer: needsAnswer && Boolean(sent.refusal) };
   }
   // A drop-to-the-line step: the drops, a squeeze at a time; any drawn back; then "at the line".
