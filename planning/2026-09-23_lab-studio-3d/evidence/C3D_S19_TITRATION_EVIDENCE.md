@@ -3,7 +3,8 @@
 Built 2026-11-23 and 2026-11-24 on `claude/lab-studio-3d`, starting from `fe1b0c4`, the end of the colour and
 absorbance pack. A session on Emil's work account built it as far as `14d2c9a` and stopped at its five-hour limit on
 2026-11-24. A session on his personal account took it over at 14:17 the same day, finished the last part and the
-curves experiment, and wrote this note. Nothing was pushed, merged or deployed.
+curves experiment, and wrote this note. Once Emil answered C26 that afternoon, a session on the same account
+finished the fruit juice experiment and closed the pack. Nothing was pushed, merged or deployed.
 
 The pack lists five techniques from four shipped experiments: Acid-Base Titration, Determining Hydrogen Peroxide
 Concentration by Redox Titration, How Much Acid Is in Fruit Juice and Soft Drinks?, and Exploring Acid-Base
@@ -23,8 +24,8 @@ collection interface, and no shipped experiment uses it.
 Four new 3D models came first: the 50 mL burette, the ring stand with burette clamp, the pH meter and the
 phenolphthalein dropper.
 
-Three of the four experiments are saved in the evidence folder and check clean, each with the shipped lab's
-chemistry, bottles, words and safety notes:
+All four experiments are saved in the evidence folder and check clean, each with the shipped lab's chemistry,
+bottles, words and safety notes:
 
 - `S19_peroxide_titration.experiment.json`: the burette prepared, three standardizations averaged, then two
   samples titrated twice each and averaged. 1,224 steps; every result passes.
@@ -33,14 +34,13 @@ chemistry, bottles, words and safety notes:
 - `S19_titration_curves.experiment.json`: the lab's plan question, the burette prepared, a pH curve with no
   indicator, then the lab's interpretation, uncertainty and disposal questions. 185 steps; the pH jumps from
   3.70 to 10.30 across 25.00 mL.
-
-The fourth, the fruit juice experiment, is put together and plays to the end with every result passing, but the 3D
-check refuses it: its bench does not fit on the 3D shelf. That waits on Emil's answer to C26, so it is not
-committed. Its draft is in seat A, untracked, and a copy is in the plan's `handoff/` folder.
+- `S19_fruit_juice_titration.experiment.json`: two drop-count practices, the planning questions and the teacher's
+  approval, the burette prepared, then two trials of each drink with the pH read after every addition, and the
+  write-up. 1,546 steps; the acid comes out at 0.0992 M in all four trials.
 
 Nothing in the pack changed shared code or data: no file in `src/runtime/`, `src/domain/`, `src/data/`, the 2D
 player, the original Studio, `public/techniques/` or `public/labs/` changed, and the registries are as they were.
-The changes outside the part modules are all 3D code, listed under "What else changed in 3D code". No existing 3D
+The changes outside the part modules are all 3D code, the shelf's new rule for a full shelf (C26) among them, listed under "What else changed in 3D code". No existing 3D
 part's generated file changed; the catalogue was regenerated.
 
 ## Emil's answers that shaped the pack
@@ -67,11 +67,18 @@ answered the same day, "Yes, both", relayed by the session that started the pack
   origin (the electrode's top) rode just above the bench, so the case hung under the bench top. It is the only
   item that rests upright and lifted, so nothing else is carried differently.
 
+**C26** (asked 2026-11-24): the fruit juice bench does not fit on the shelf. Answered the same day, "Recommended",
+relayed by the session that started the pack (recorded in `864a725`):
+
+- The fruit juice experiment uses one bottle of the lab's 0.10 M sodium hydroxide for both practices and the
+  burette, where the shipped lab has two bottles of the same base, and one test tube for both practices: the HCl
+  practice empties and rinses it, and the acetic acid practice uses it next. What the student does is unchanged.
+- When the items in the teacher's order would overfill a tier, the 3D shelf places them again longest first, each
+  on the tier with more room left, and each tier still runs left to right in the teacher's order. A shelf that fits
+  in the teacher's order is placed exactly as before, and a test pins it.
+
 **Still open:**
 
-- **C26** (asked 2026-11-24): the fruit juice bench does not fit on the shelf. The recommendation is to share one
-  sodium hydroxide bottle and one practice test tube, and to let the shelf place the longest items first when the
-  teacher's order would not fit. Only the fruit juice experiment waits on it.
 - **C27** (asked 2026-11-24): the runtime's stability review can accept a weak acid's or weak base's pH curve
   before its steep rise. The recommendation is to judge the steep part by pH change per millilitre in the runtime,
   which is shared code. Nothing in the pack waits on it; see the known limits.
@@ -134,6 +141,15 @@ compression (`benchCost.test.ts`), and `modelCosts.json` was regenerated each ti
 - **The model tools:** the burette's named exception (C24); `build_equipment3d.py` lifts a model that rests
   lifted, the pH meter, for its thumbnail and review renders; `_fits.py` holds the burette's sizes, which the meter
   checks its clearances against.
+- **A full shelf is placed longest first** (`src/studio3d/adapters/shelfSpots.ts`; `59f7871`), as C26 allowed.
+  The shelf deals its items to the two tiers in the teacher's order, as before; only when that would overfill a
+  tier does it deal them again longest first, each to the tier with more room left. Either way each tier stands its
+  items left to right in the teacher's order. `shelfRoutes.test.ts` pins that of the 51 shelves the 3D labs, parts
+  and saved experiments start with, only the fruit juice one is placed the new way; the three calculation parts
+  start with an empty shelf. A one-off comparison of every one of those shelves under the old and new code found the
+  same: only the fruit juice shelf changed, and it was the only one that overflowed before. `shelfSpots.test.ts`
+  tests the fruit juice shelf in its own right: nothing overflows, the two longest items go to different tiers, and
+  items keep their spots as others leave the shelf.
 - **The tests' shared helpers** (`src/studio3d/__tests__/support/experimentLibrary.ts`; `f66ef65`): five tests of
   composed experiments carried the same copies of the library loader and build helpers. They now share one, which
   also holds the Studio session the titration experiments are built with. No test changed what it checks.
@@ -265,17 +281,32 @@ The test also changes the two pairing settings, as a teacher would, and plays th
 A pairing given another pairing's chemistry is refused by the runtime at the trial's first reading, so the check
 stops there. The test plays the thrown-out trial done again as well.
 
-**How Much Acid Is in Fruit Juice and Soft Drinks?** (not committed; waits on C26). Put together from two
-drop-count practices (hydrochloric and acetic acid), the planning questions, Prepare a Burette, and two trials of
-each drink with the pH read after every addition. It plays to the end with every result passing, 0.0992 M acid in
-each trial. It keeps the 17 bench items the lab's steps use, of its 23: the sample rack, the student-chosen
-indicator's bottle, the pH paper, the stirring rod, the pipette pump and the 0.25 M sodium hydroxide option stay
-off, since no step uses them. The 3D check refuses it with one error: "Quantitative NaOH burette does not fit on
-the shelf at the start." Fifteen of the items go on the shelf's two tiers, which hold 2,264 mm; with their gaps they
-take 2,350 mm, the burette alone 750 mm lying along a tier. The draft is
-`planning/2026-09-23_lab-studio-3d/evidence/S19_fruit_juice_titration.experiment.json` and
-`src/studio3d/__tests__/fruitJuiceTitration.test.ts` in seat A, untracked; its test is still a working draft. Copies
-are in the plan's `handoff/` folder.
+**How Much Acid Is in Fruit Juice and Soft Drinks?** (`S19_fruit_juice_titration.experiment.json`,
+`fruitJuiceTitration.test.ts`; `c9cbeaf`). Seven parts: Count Drops to an Indicator Endpoint twice, for the lab's
+hydrochloric and acetic acid practices; Prepare a Burette with the 0.10 M sodium hydroxide; then Titrate an Acid and
+Record its pH Curve four times, two trials of each drink. The lab's planning questions and the teacher's approval
+come after the practices, and its class comparison and postlab reasoning after the last trial, as the experiment's
+own steps with the lab's words. The lab's four chemistries, safety notes and all four learning goals. One thing was
+done by hand, because the Studio has no control for a part's chemistry: the acetic acid practice and the two
+Beverage B trials are bound to the lab's own.
+
+The bench has 15 items. Of the lab's 23, six stay off because no step uses them: the sample rack, the
+student-chosen indicator's bottle, the pH paper, the stirring rod, the pipette pump and the 0.25 M sodium hydroxide
+option. Two more are shared, as C26 allowed: the second bottle of 0.10 M sodium hydroxide and the second practice
+test tube. Thirteen go on the shelf's two tiers and fill 1,068 mm of each tier's 1,132; the ring stand and the pH
+meter stand at the side station.
+
+It builds to 214 steps and the 3D check plays it in 1,546, leaving only the branches no default answer takes in
+each practice and trial. Every result passes:
+
+- the HCl practice reaches the first lasting pink after 101 drops (5.05 mL), the acetic acid practice after 100
+  (5.00 mL), each from 5 mL of 0.1 M acid;
+- in each trial the burette reads 0.20 mL before and 10.12 mL at the endpoint, the curve is finished at pH 10.40,
+  and the acid comes out at 0.0992 M;
+- the one bottle of base gives the practices 10.05 mL and the burette 81.51 mL, and ends with 158.44 mL left.
+
+The test also plays the branches the check leaves: the HCl practice and a beverage trial thrown out and done again,
+a second purge of the tip, and a curve carried on past the point where it could be finished.
 
 ## Where the numbers come from
 
@@ -312,7 +343,10 @@ Run on 2026-11-24 after the last change (the coverage script's pack list):
 
 Vitest, with `--pool=forks`, only the files this pack touched or added:
 
-- after `532f145`, in this session: `titrationCurves`, `acidBaseTitration` and `peroxideTitration` (10 tests);
+- after `c9cbeaf`, closing the pack: `fruitJuiceTitration`, `shelfSpots`, `shelfRoutes`, `shelfCarry` and
+  `shelfList` (41 tests). All pass. `typecheck`, `practice3d:check`, `c3d:check` and `registries:check` exit 0 again,
+  and `c3d:check -- --parts` exits 1 with the same 11 failures, none about the shelf.
+- after `532f145`, in the session that wrote this note: `titrationCurves`, `acidBaseTitration` and `peroxideTitration` (10 tests);
   `acceptance`, `titrationLoop` and `titrationFits` (18); `catalogue`, `lab3d` and `experimentEdits` (73). All pass.
 - earlier, in the work account's session, with each commit: the new parts' and experiments' own tests, the list
   tests, `carryLift`, `modelAbilities` and `benchCost`. Up to `60adc75` it also ran the whole `src/studio3d` folder,
@@ -333,8 +367,8 @@ Vitest, with `--pool=forks`, only the files this pack touched or added:
 Titration Curve Analysis, with a note on what was built. What the report says now:
 
 - 20 of the 42 techniques in the 2D catalogue are Studio parts, up from 16; 21 do not play in 3D, down from 25.
-- All four titration experiments count as unlocked. Read this with care: the report counts an experiment unlocked
-  once its techniques are parts, and the fruit juice experiment does not yet pass the 3D check (C26).
+- All four titration experiments count as unlocked, and all four now pass the 3D check (the fruit juice one since
+  C26).
 - The report names one part per technique, so Redox Titration shows as "Prepare a Burette", the first of its five.
   It also lists one step kind of the shipped redox technique as not shown in 3D, the review that accepts the
   standardizations' mean: the 3D average works it out as a calculation instead.
@@ -353,7 +387,9 @@ Titration Curve Analysis, with a note on what was built. What the report says no
   (weak acid, equivalence 20 mL) or 17.95 mL (weak base, 18.75 mL), before its steep rise. The automatic player now
   goes a millilitre past equivalence, so the tests record the full curve, but a student in either player can still
   finish early. The shipped default pairing is not affected.
-- **The fruit juice experiment is not shippable** until the shelf question is settled (C26).
+- **The fruit juice shelf is nearly full.** Its two tiers hold 1,068 mm of 1,132 each, so a teacher who adds much
+  more to that experiment will find it does not fit. A longer shelf or a third tier would be a change to the shelf
+  model and every experiment's layout (C26's third option), left for later.
 - **The Studio has no control for a part's chemistry.** In the hydrogen peroxide experiment, Sample B's trials
   were bound to its chemistry by hand. In the curves experiment the pairing is two settings that must agree, and a
   mismatch is only caught when the first reading is refused, not in the Studio.
@@ -362,7 +398,8 @@ Titration Curve Analysis, with a note on what was built. What the report says no
   full, so a second restarted trial in one run would overflow it.
 - **Left off the benches, as no step uses them:** the pipette pump and stirring rod (hydrogen peroxide, fruit
   juice), the sample rack, the student-chosen indicator's bottle, the pH paper and the 0.25 M sodium hydroxide
-  option (fruit juice).
+  option (fruit juice). The fruit juice bench also shares one bottle of base and one practice test tube where the lab
+  has two of each (C26).
 - **Learning goals left out:** the hydrogen peroxide lab's class comparison (no part), and the acid-base lab's
   conditioning through the funnel (3D conditions straight from the bottle).
 - **The standardizations' mean is a calculation,** not the shipped review step, as the coverage report shows.
@@ -373,8 +410,6 @@ Titration Curve Analysis, with a note on what was built. What the report says no
 
 ## Follow-ups
 
-- **Finish the fruit juice experiment** once Emil answers C26: apply his choice, put the test in final form like
-  `acidBaseTitration.test.ts`, regenerate the saved file, run it, record the answer and commit.
 - **C27,** if Emil wants the runtime's stability review changed: judge the steep part per millilitre, with a test,
   in shared code. Otherwise a line in the curves lab's teacher notes.
 - **A Studio control for a titration part's chemistry,** so a teacher can bind a trial to a sample's chemistry, or
@@ -383,6 +418,7 @@ Titration Curve Analysis, with a note on what was built. What the report says no
 - **A look in the browser** at each saved experiment at 1536 by 864, including the burette's level falling, the
   flask's colour and the meter's reading as the student titrates.
 - **Titration Curve Analysis,** only if a shipped experiment comes to use it.
+- **A longer shelf or a third tier,** if a bench ever needs more than the two tiers hold (C26's third option).
 
 ## The commits
 
@@ -410,4 +446,8 @@ Titration Curve Analysis, with a note on what was built. What the report says no
 - `96fc9d6` Record an Indicator-Free pH Curve.
 - `532f145` The titration curves experiment and its test; the automatic player's formal curve one millilitre past
   equivalence.
-- The last commit: this note and the coverage script's pack list.
+- `d480049` This note and the coverage script's pack list.
+- `864a725` Emil's answer to C26 recorded in `DECISIONS.md`.
+- `59f7871` A full shelf placed longest first (C26).
+- `c9cbeaf` The fruit juice experiment and its test.
+- The last commit: this note brought up to date, and the coverage script's note on the fruit juice experiment.

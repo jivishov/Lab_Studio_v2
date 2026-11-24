@@ -64,9 +64,9 @@ const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly str
     techniques: ["titration-curve-analysis"],
     note:
       "The four titration trials are Studio parts, with Prepare a Burette, the two averages and the drop-count practice beside them. " +
-      "Saved experiments: `evidence/S19_peroxide_titration.experiment.json`, `evidence/S19_acid_base_titration.experiment.json` and " +
-      "`evidence/S19_titration_curves.experiment.json`; the fruit juice experiment plays to the end but its bench does not fit on the " +
-      "3D shelf, which waits on C26. Left: Titration Curve Analysis, an older drop-by-drop technique with a data collection interface " +
+      "Saved experiments: `evidence/S19_peroxide_titration.experiment.json`, `evidence/S19_acid_base_titration.experiment.json`, " +
+      "`evidence/S19_titration_curves.experiment.json` and `evidence/S19_fruit_juice_titration.experiment.json` (its bench shares one " +
+      "bottle of base and one practice test tube, by C26). Left: Titration Curve Analysis, an older drop-by-drop technique with a data collection interface " +
       "that no shipped experiment uses, left out by C23.",
   },
   { id: "temperature-time", title: "Temperature and time", techniques: ["hand-warmer-calorimetry", "marble-gas-syringe-kinetics"] },
