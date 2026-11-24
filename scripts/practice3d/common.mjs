@@ -32,11 +32,17 @@ export const item = (id, definitionId, label, contents = emptyContents(), locati
   contents,
 });
 
+/** One way from a step to the next, as the steps' chain writes it. */
+export const next = (from, to, label = "Next") => ({ from, to, label, condition: { type: "validationPassed" } });
+
 /**
  * The whole technique. Process edges run node to node in order; the composition's roles come from
  * the actions' role bindings, matched to the starting items of the bound definitions.
+ *
+ * A part whose steps branch (S19, the titration pack: a titration's decision, a tip check) gives its own `edges`
+ * and, when its last step in the list is not where it ends, its `exitNodeId`.
  */
-export const technique = ({ id, title, learningGoal, equipment, actions, nodes, slots, evidenceOutputs, successActionId, tags, legacyActionEffects = [], requiredEquipment }) => {
+export const technique = ({ id, title, learningGoal, equipment, actions, nodes, slots, evidenceOutputs, successActionId, tags, legacyActionEffects = [], requiredEquipment, edges, exitNodeId }) => {
   const roles = new Map();
   for (const entry of actions) {
     for (const [roleId, definitionId] of Object.entries(entry.equipmentRoleBindings ?? {})) {
@@ -56,7 +62,8 @@ export const technique = ({ id, title, learningGoal, equipment, actions, nodes, 
     }
   }
   const first = nodes[0];
-  const last = nodes.at(-1);
+  const last = exitNodeId === undefined ? nodes.at(-1) : nodes.find((entry) => entry.id === exitNodeId);
+  if (!last) throw new Error(`${id}: no step "${exitNodeId}" to end at.`);
   return {
     id,
     title,
@@ -67,7 +74,7 @@ export const technique = ({ id, title, learningGoal, equipment, actions, nodes, 
     process: {
       startNodeId: first.id,
       nodes,
-      edges: nodes.slice(1).map((next, i) => ({ from: nodes[i].id, to: next.id, label: "Next", condition: { type: "validationPassed" } })),
+      edges: edges ?? nodes.slice(1).map((entry, i) => next(nodes[i].id, entry.id)),
     },
     successCriteria: [{ id: `${id}-success`, type: "actionEvidence", label: `Action ${successActionId} was completed.`, actionId: successActionId }],
     commonMistakes: INVALID_CASES,

@@ -533,10 +533,72 @@ const configReferences = (value: unknown, path = ""): Array<{ slotId: string; pa
   return [];
 };
 
+/** Whether the steps run one after another, each to the next and nowhere else: every part before the titration pack. */
+const isChain = (process: TechniqueDefinition["process"]): boolean =>
+  process.startNodeId === process.nodes[0]?.id
+  && process.edges.length === process.nodes.length - 1
+  && process.edges.every((edge, i) => edge.from === process.nodes[i].id && edge.to === process.nodes[i + 1].id);
+
+/**
+ * The process without the dropped nodes, for a part whose steps branch (S19, the titration pack, 2026-11-23: a
+ * titration's decision goes back for more titrant or to a fresh trial, and a tip check back to purge again). A way
+ * into a dropped node goes on to where the node led, keeping its own label and condition, and the ways out of it go.
+ * A node that leads on more than one way cannot be dropped. Returns the start.
+ */
+const rerouted = (technique: TechniqueDefinition, name: string, droppedNodeIds: ReadonlySet<string>): string => {
+  const process = technique.process;
+  let edges = process.edges.map((edge) => ({ ...edge }));
+  let start = process.startNodeId;
+  for (const node of process.nodes) {
+    if (!droppedNodeIds.has(node.id)) continue;
+    const onward = edges.filter((edge) => edge.from === node.id && edge.to !== node.id);
+    if (onward.length > 1) throw new Error(`${name}: the step "${node.actionId}" leads on more than one way, so it cannot be dropped.`);
+    const to = onward[0]?.to;
+    if (start === node.id) {
+      if (to === undefined) throw new Error(`${name}: the part's first step "${node.actionId}" leads nowhere, so it cannot be dropped.`);
+      start = to;
+    }
+    edges = edges.filter((edge) => edge.from !== node.id)
+      .flatMap((edge) => (edge.to !== node.id ? [edge] : to === undefined || to === edge.from ? [] : [{ ...edge, to }]));
+  }
+  const seen = new Set<string>();
+  process.edges = edges.filter((edge) => {
+    const key = `${edge.from}\u0000${edge.to}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  process.nodes = process.nodes.filter((node) => !droppedNodeIds.has(node.id));
+  process.startNodeId = start;
+  return start;
+};
+
+/**
+ * A kept step's names for dropped nodes (`continueNodeId`, `trialNodeIds`, any `...NodeId(s)`): a list forgets
+ * them; a single name refuses the drop, as the step could not do what it says.
+ */
+const forgetDroppedNodes = (technique: TechniqueDefinition, name: string, droppedNodeIds: ReadonlySet<string>): void => {
+  if (!droppedNodeIds.size) return;
+  for (const action of technique.actions) {
+    const parameters = parametersOf(action);
+    for (const [key, value] of Object.entries(parameters)) {
+      if (!/NodeIds?$/.test(key) && key !== "nodeId") continue;
+      if (typeof value === "string" && droppedNodeIds.has(value)) {
+        throw new Error(`${name}: the step "${action.id}" goes to "${value}" (${key}), which is dropped.`);
+      }
+      if (Array.isArray(value) && value.some((entry) => droppedNodeIds.has(entry))) {
+        parameters[key] = value.filter((entry) => !droppedNodeIds.has(entry));
+      }
+    }
+  }
+};
+
 /**
  * Leaves out the steps that stand in for a part played before (action ids) and the slots that only fill the
- * practice bench, re-chains the steps, and empties bench contents that name a dropped slot. Throws when a dropped
- * slot is used anywhere else, a reference is undeclared, or a kept slot is unused.
+ * practice bench, joins up the steps again, and empties bench contents that name a dropped slot. Steps that run one
+ * after another are chained again in order, as before the titration pack; a part whose steps branch keeps its
+ * branches (`rerouted`). Throws when a dropped slot is used anywhere else, a reference is undeclared, or a kept
+ * slot is unused.
  */
 const dropFrom = (technique: TechniqueDefinition, name: string, dropSteps: string[], dropSlots: string[]): void => {
   const composition = technique.composition!;
@@ -548,11 +610,22 @@ const dropFrom = (technique: TechniqueDefinition, name: string, dropSteps: strin
     throw new Error(`${name}: a dropped step is the success step.`);
   }
   technique.actions = technique.actions.filter((entry) => !dropped.has(entry.id));
-  const nodes = technique.process.nodes.filter((entry) => !dropped.has(entry.actionId ?? ""));
-  technique.process.nodes = nodes;
-  technique.process.startNodeId = nodes[0].id;
-  technique.process.edges = nodes.slice(1).map((next, i) => ({ from: nodes[i].id, to: next.id, label: "Next", condition: { type: "validationPassed" } }));
-  composition.ports = composition.ports.map((port) => ({ ...port, nodeId: port.kind === "entry" ? nodes[0].id : nodes.at(-1)!.id }));
+  const droppedNodeIds = new Set(technique.process.nodes.filter((entry) => dropped.has(entry.actionId ?? "")).map((entry) => entry.id));
+  if (isChain(technique.process)) {
+    const nodes = technique.process.nodes.filter((entry) => !droppedNodeIds.has(entry.id));
+    technique.process.nodes = nodes;
+    technique.process.startNodeId = nodes[0].id;
+    technique.process.edges = nodes.slice(1).map((next, i) => ({ from: nodes[i].id, to: next.id, label: "Next", condition: { type: "validationPassed" } }));
+    composition.ports = composition.ports.map((port) => ({ ...port, nodeId: port.kind === "entry" ? nodes[0].id : nodes.at(-1)!.id }));
+  } else {
+    const start = rerouted(technique, name, droppedNodeIds);
+    composition.ports = composition.ports.map((port) => {
+      if (port.kind === "entry") return { ...port, nodeId: start };
+      if (droppedNodeIds.has(port.nodeId)) throw new Error(`${name}: the part's exit step is dropped.`);
+      return port;
+    });
+  }
+  forgetDroppedNodes(technique, name, droppedNodeIds);
   composition.evidenceOutputs = composition.evidenceOutputs.filter((output) => !dropped.has(output.actionId ?? ""));
   const outputIds = new Set(composition.evidenceOutputs.map((output) => output.id));
   composition.completion.requiredEvidenceOutputIds = composition.completion.requiredEvidenceOutputIds.filter((outputId) => outputIds.has(outputId));
@@ -707,7 +780,8 @@ const checkMaterial = (sheet: PartSheet, id: string, value: MaterialChoice): voi
  * Puts the part's unstopper step first (C20, decided 2026-11-22): the stopper, seated in the item the part receives,
  * goes on the bench just after that item; the step and its node go first; its bindings join the part's roles with
  * the items the step names. The received item must already be the kind the step takes a stopper out of. Returns the
- * templates with the step's own, so its placeholders are filled with the rest; `dropFrom` chains the nodes again.
+ * templates with the step's own, so its placeholders are filled with the rest. The step leads to the part's old first
+ * step, so the steps are still a chain when they were one, and a part whose steps branch keeps its way in.
  */
 const withUnstopper = (technique: TechniqueDefinition, sheet: PartSheet, templates: Record<string, string>): Record<string, string> => {
   const { receives, unstopper } = sheet.handsOn;
@@ -722,7 +796,9 @@ const withUnstopper = (technique: TechniqueDefinition, sheet: PartSheet, templat
   const bench = benchOf(technique);
   bench.splice(bench.indexOf(received) + 1, 0, fragment.stopper);
   technique.actions.unshift(fragment.action);
+  technique.process.edges.unshift({ from: fragment.node.id, to: technique.process.startNodeId, label: "Next", condition: { type: "validationPassed" } });
   technique.process.nodes.unshift(fragment.node);
+  technique.process.startNodeId = fragment.node.id;
   if (!technique.requiredEquipment.includes(fragment.stopper.definitionId)) technique.requiredEquipment.push(fragment.stopper.definitionId);
   const composition = technique.composition;
   if (!composition) throw new Error(`${sheet.id}: the part has no composition for the unstopper step's roles.`);
