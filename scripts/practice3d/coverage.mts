@@ -32,7 +32,8 @@ const USAGE = "Usage: coverage.mts [--out <file>] [--entry <technique>.<setting>
  * their parts the same day, and left the list once the practice preparation became the part "dissolving" (C19).
  * "absorbance" lost the crystal violet dilution series to the part "measured-dilution" the same day, the crystal
  * violet calibration and kinetics to the spectrophotometer and timed-reading parts after C21, and Blue #1's
- * percent-transmittance measurement to the part "photometer-transmittance" after C22 (2026-11-23).
+ * percent-transmittance measurement to the part "photometer-transmittance" after C22 (2026-11-23). "titration" lost
+ * its four trials to the titration parts (2026-11-24) and keeps only Titration Curve Analysis, which C23 left out.
  */
 const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly string[]; note?: string }> = [
   {
@@ -60,8 +61,13 @@ const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly str
   {
     id: "titration",
     title: "Titration",
-    techniques: ["titration-endpoint", "redox-titration", "beverage-ph-volume-titration", "ph-volume-formal-titration-trial", "titration-curve-analysis"],
-    note: "The runtime keeps each titration trial in a record of its own, `state.titrationTrials` (src/runtime/titrationProcedure.ts), beside the contents of the vessels. The 2D experiment acid-base-titration-curves plays in its own route (`customPlayerRoutes` in src/App.tsx).",
+    techniques: ["titration-curve-analysis"],
+    note:
+      "The four titration trials are Studio parts, with Prepare a Burette, the two averages and the drop-count practice beside them. " +
+      "Saved experiments: `evidence/S19_peroxide_titration.experiment.json`, `evidence/S19_acid_base_titration.experiment.json` and " +
+      "`evidence/S19_titration_curves.experiment.json`; the fruit juice experiment plays to the end but its bench does not fit on the " +
+      "3D shelf, which waits on C26. Left: Titration Curve Analysis, an older drop-by-drop technique with a data collection interface " +
+      "that no shipped experiment uses, left out by C23.",
   },
   { id: "temperature-time", title: "Temperature and time", techniques: ["hand-warmer-calorimetry", "marble-gas-syringe-kinetics"] },
   { id: "qualitative", title: "Qualitative tests", techniques: ["bonding-solids-tests", "quick-ache-property-evidence", "equilibrium-rainbow-inquiry"] },
