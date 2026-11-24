@@ -1,0 +1,380 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "acid-base-titration-curves",
+  "title": "Exploring Acid-Base Titration Curves",
+  "description": "Record the approved plan, prepare the burette with the titrant, then titrate 25 mL of the sample with no indicator, reading the pH after every addition until the curve has passed its steepest change and levelled off, and interpret the curve.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Compare how strong and weak acid/base structure changes pH-volume titration curves.",
+    "Determine an unknown molarity from equivalence stoichiometry.",
+    "Use weak-system curve evidence to calculate percent ionization, Ka or Kb, and percent error."
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles and chemical-resistant gloves.",
+    "Review the instructor-provided SDS information for every assigned acid and base.",
+    "Add acid to water when dilution is authorized; never add water to concentrated acid.",
+    "Report spills immediately and rinse exposed skin with running water for 15 minutes.",
+    "Neutralize waste, test pH, and dispose only by the instructor's configured procedure."
+  ],
+  "bench": [
+    {
+      "id": "ring-stand-1",
+      "definitionId": "ring-stand-clamp",
+      "label": "Ring stand and burette clamp",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "burette-1",
+      "definitionId": "burette-50ml",
+      "label": "Formal-trial titrant burette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "titration-flask-1",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Indicator-free formal titration receiver",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "titrant-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Configured formal-trial titrant",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Configured formal-trial titrant; identity is supplied by the selected context model",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 250,
+        "concentration": {
+          "value": 0.1,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "waste-beaker-1",
+      "definitionId": "waste-beaker",
+      "label": "Teacher-directed titration waste receiver",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analyte-bottle-1",
+      "definitionId": "sample-bottle",
+      "label": "Configured formal-trial analyte",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Configured formal-trial analyte; identity is supplied by the selected context model",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 125,
+        "concentration": {
+          "value": 0.1,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder for the configured 10-25 mL aliquot",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "ph-meter-1",
+      "definitionId": "ph-meter",
+      "label": "pH meter and probe",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "funnel-1",
+      "definitionId": "funnel",
+      "label": "Burette filling funnel",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Deionized-water wash bottle",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "burette-preparation",
+      "part": "burette-preparation-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "conditioningVolumeMl": 1
+      },
+      "title": "Prepare the burette",
+      "materials": {
+        "titrant": {
+          "label": "Configured formal-trial titrant; identity is supplied by the selected context model",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "formal-ph-curve",
+      "part": "formal-ph-curve-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "aliquotMl": 25,
+        "contextId": "strong-acid-strong-base",
+        "formalContextModelId": "formal-strong-acid-strong-base-model",
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 5,
+        "rinseVolumeMl": 2,
+        "maximumDeliveryMl": 50,
+        "stabilityDeltaPh": 0.12,
+        "stabilityConsecutiveReadings": 2,
+        "minimumPostSteepRegionMl": 6
+      },
+      "models": {
+        "formal-strong-acid-strong-base-model": "formal-strong-acid-strong-base-model",
+        "formal-weak-acid-strong-base-model": "formal-weak-acid-strong-base-model",
+        "formal-weak-base-strong-acid-model": "formal-weak-base-strong-acid-model"
+      },
+      "title": "Record the pH curve"
+    }
+  ],
+  "setup": [],
+  "rules": [],
+  "titrationModels": [
+    {
+      "id": "formal-strong-acid-strong-base-model",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "HCl",
+        "role": "acid",
+        "strength": "strong"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.1,
+      "analyteVolumeMl": 25,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 0,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    },
+    {
+      "id": "formal-weak-acid-strong-base-model",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.000018
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.08,
+      "analyteVolumeMl": 25,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 0,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    },
+    {
+      "id": "formal-weak-base-strong-acid-model",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "NH3",
+        "role": "base",
+        "strength": "weak",
+        "equilibriumConstant": 0.000018
+      },
+      "titrant": {
+        "formula": "HCl",
+        "role": "acid",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.075,
+      "analyteVolumeMl": 25,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 0,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ],
+  "steps": [
+    {
+      "id": "plan-the-titration",
+      "title": "Plan the titration",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "ACID-PLAN-01",
+          "title": "Record the approved comparative titration plan",
+          "description": "Record the teacher-approved question, hypothesis, combinations, volumes, increments, and replicate plan.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Record the approved comparative titration plan before starting physical acquisition."
+          }
+        }
+      ]
+    },
+    {
+      "id": "interpret-the-curve",
+      "title": "Interpret the curve",
+      "after": "formal-ph-curve",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "ACID-ANALYSIS-01",
+          "title": "Record curve landmarks and comparison interpretation",
+          "description": "Record comparisons from the measured pH-volume tables and the imported analysis evidence.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Record the curve landmarks and compare the configured acid-base structures using the recorded evidence."
+          }
+        },
+        {
+          "kind": "record",
+          "id": "ACID-UNCERTAINTY-01",
+          "title": "Record uncertainty and provenance limits",
+          "description": "Record instrument, increment, stability, and provenance limits without overwriting raw measurements.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Record uncertainty sources and provenance limits for the curve analysis."
+          }
+        },
+        {
+          "kind": "record",
+          "id": "ACID-CLEANUP-01",
+          "title": "Confirm configured neutralization and disposal",
+          "description": "Confirm the measured waste pH is inside the teacher-configured range and record the instructor disposal route.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Record the measured waste pH and instructor-confirmed neutralization and disposal route."
+          }
+        }
+      ]
+    }
+  ],
+  "modelAnswers": {
+    "ACID-PLAN-01": "Question: how does the strength of the acid change the shape of its curve? Hypothesis: the strong acid's curve rises most steeply at equivalence. Strong acid with strong base, a 25 mL aliquot, smaller additions near the steep rise, one trial, approved by the teacher.",
+    "ACID-ANALYSIS-01": "The pH stays low and rises slowly, then jumps steeply around the equivalence volume and levels off again; the equivalence point is the middle of the steepest rise, and the aliquot's molarity follows from the titrant's moles there.",
+    "ACID-UNCERTAINTY-01": "The burette reads to 0.01 mL and the pH to 0.01; the larger additions far from equivalence hide the curve's exact shape there, and the stability review decided when the curve was finished.",
+    "ACID-CLEANUP-01": "The titrated mixture and the rinsings went into the teacher-directed waste receiver, and the waste is disposed of by the teacher's route."
+  }
+}

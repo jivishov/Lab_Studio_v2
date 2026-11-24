@@ -161,9 +161,14 @@ const titrantAddition = (definition: RuntimeDefinition, state: RuntimeState, act
  * What to decide after an addition: finish a curve when the runtime would take it (tried on a copy of the state),
  * accept a faint pink not yet accepted, and otherwise go on. An overshot trial goes on too, which the runtime
  * refuses in its own words, so a run that overshoots stops and says why instead of starting again for ever.
+ *
+ * A formal pH-volume curve is finished only once it is a millilitre past its equivalence volume (`throughEquivalence`),
+ * as a student finishes one. The runtime's stability review takes the largest single pH change recorded as the
+ * steep part, so a weak acid's or weak base's curve, whose first large addition moves the pH most, passes it with the
+ * small additions just short of equivalence and the steep rise never recorded (S19, 2026-11-24; C27).
  */
-const titrationDecision = (state: RuntimeState, action: ActionDefinition, options: string[], trial: Trial) => {
-  const finish = options.find((option) => FINISH.includes(option) && trial(option) !== undefined);
+const titrationDecision = (state: RuntimeState, action: ActionDefinition, options: string[], trial: Trial, throughEquivalence = true) => {
+  const finish = throughEquivalence ? options.find((option) => FINISH.includes(option) && trial(option) !== undefined) : undefined;
   if (finish) return finish;
   const run = trialOf(state, action);
   if (run?.color === "faint-pink" && !run.accepted && options.includes(ACCEPT)) return ACCEPT;
@@ -182,8 +187,13 @@ const titrationDecision = (state: RuntimeState, action: ActionDefinition, option
 const titrationAnswer = (definition: RuntimeDefinition, state: RuntimeState, action: ActionDefinition, field: ActionInputField, trial: Trial) => {
   const operation = titrationOperation(action);
   if (operation === "deliver" && field.mode === "numeric") return titrantAddition(definition, state, action, field);
-  if ((operation === "decide" || operation === "decide-curve") && field.mode === "choice") return titrationDecision(state, action, field.options, trial);
   const run = trialOf(state, action);
+  if ((operation === "decide" || operation === "decide-curve") && field.mode === "choice") {
+    const formal = stringParameter(action, "endpointEvidenceMode") === "recorded-ph-curve-stability";
+    const equivalence = formal && run ? equivalenceMl(definition, action, run) : undefined;
+    const through = !formal || (run !== undefined && equivalence !== undefined && run.delivered >= equivalence + SLOW_DOWN_ML);
+    return titrationDecision(state, action, field.options, trial, through);
+  }
   if (operation === "select-equivalence" && run?.endpointVolumeMl !== undefined) return written(run.endpointVolumeMl, field.step);
   if (operation === "calculate-curve" && run?.equivalenceVolumeMl !== undefined) {
     const model = titrationModelFor(definition, action);
