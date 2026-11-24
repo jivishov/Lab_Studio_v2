@@ -8,7 +8,8 @@ import { action, emptyContents, evidenceEffect, item, next, node } from "../comm
  * The labels and contents are the hydrogen peroxide titration's bench (`public/labs/hydrogen-peroxide-redox
  * -titration.json`, `initialState.equipment`): its ring stand and burette clamp, its 50 mL burette, its titration
  * flask, its waste container and its potassium permanganate stock, which that lab standardizes against the iron(II)
- * standard, and the acid, glassware and wash bottle each trial uses.
+ * standard, and the acid, glassware and wash bottle each trial uses. The acid-base parts add the acid-base
+ * titration's bottles, indicator and pH meter (`public/labs/acid-base-titration.json`), below.
  */
 export const STAND = "ring-stand-1";
 export const BURETTE = "burette-1";
@@ -21,6 +22,8 @@ export const CYLINDER = "graduated-cylinder-1";
 export const PIPETTE = "graduated-pipette-1";
 export const FUNNEL = "funnel-1";
 export const WASH = "wash-bottle-1";
+export const INDICATOR = "indicator-dropper-1";
+export const PH_METER = "ph-meter-1";
 
 /** The hydrogen peroxide titration's titrant, as its bench holds it (`permanganate-stock-1`). */
 export const PERMANGANATE = {
@@ -69,6 +72,52 @@ export const DEIONIZED_WATER = {
   visualState: "clear-liquid",
 };
 
+/** The acid-base titration's titrant (`naoh-bottle-1`). */
+export const SODIUM_HYDROXIDE = {
+  kind: "solution",
+  label: "0.100 M NaOH",
+  volumeMl: 120,
+  solutes: [{ id: "sodium-hydroxide", label: "Sodium hydroxide", amount: 0.012, unit: "mol" }],
+  concentration: { value: 0.1, unit: "M" },
+  contamination: [],
+  wetState: "wet",
+  visualState: "clear-solution",
+};
+
+/** Its acid of unknown concentration, acetic acid (`unknown-acid-bottle-1`). */
+export const UNKNOWN_ACID = {
+  kind: "solution",
+  label: "Acetic acid of unknown learner-facing concentration",
+  volumeMl: 120,
+  solutes: [{ id: "acetic-acid", label: "Acetic acid", amount: 0.011904, unit: "mol" }],
+  concentration: { value: 0.0992, unit: "M" },
+  contamination: [],
+  wetState: "wet",
+  visualState: "clear-solution",
+};
+
+/** Its indicator (`phenolphthalein-dropper-1`). */
+export const PHENOLPHTHALEIN = {
+  kind: "solution",
+  label: "Phenolphthalein indicator",
+  volumeMl: 30,
+  solutes: [{ id: "phenolphthalein", label: "Phenolphthalein", amount: 0.03, unit: "g" }],
+  contamination: [],
+  wetState: "wet",
+  visualState: "indicator-solution",
+};
+
+/** Its wash bottle's rinse water (`titration-rinse-water`). */
+export const RINSE_WATER = {
+  kind: "liquid",
+  label: "Rinse water",
+  volumeMl: 500,
+  solutes: [],
+  contamination: [],
+  wetState: "wet",
+  visualState: "clear-liquid",
+};
+
 /** What a titrant material names: the contents a teacher may swap, not the amounts in the bottle. */
 export const materialOf = (contents) => ({ label: contents.label, kind: contents.kind, visualState: contents.visualState, solutes: contents.solutes });
 
@@ -79,20 +128,25 @@ export const buretteItem = () => item(BURETTE, "burette-50ml", "50 mL burette");
 /** The 250 mL Erlenmeyer flask each trial is titrated in, on the tray. */
 export const flaskItem = () => item(FLASK, "erlenmeyer-flask-250ml", "Titration flask");
 
-/** The titrant's bottle, named for the titrant material, holding the hydrogen peroxide titration's stock. */
-export const titrantBottle = () => item(TITRANT_BOTTLE, "reagent-bottle", "{{material.titrant}}", { ...emptyContents(), ...PERMANGANATE });
+/** The titrant's bottle, named for the titrant material, holding the hydrogen peroxide titration's stock unless told otherwise. */
+export const titrantBottle = (contents = PERMANGANATE) => item(TITRANT_BOTTLE, "reagent-bottle", "{{material.titrant}}", { ...emptyContents(), ...contents });
 
 /** The empty waste beaker the rinsings and spent mixtures go into. */
 export const wasteBeaker = () => item(WASTE, "waste-beaker", "Instructor-designated waste container");
+
+/** What Prepare a Burette leaves: the stand on the bench, the empty burette clamped in it and the empty flask under its tip. */
+const preparedStand = () => [
+  item(STAND, "ring-stand-clamp", "Ring stand and burette clamp", emptyContents(), "workbench"),
+  { ...item(BURETTE, "burette-50ml", "50 mL burette", emptyContents(), "snapZone"), snapZoneId: "ring-stand-burette-clamp" },
+  { ...item(FLASK, "erlenmeyer-flask-250ml", "Titration flask", emptyContents(), "snapZone"), snapZoneId: "ring-stand-burette-receiver" },
+];
 
 /**
  * The bench a trial starts from when its part plays alone: what Prepare a Burette leaves, the stand on the bench with
  * the empty burette clamped in it and the empty flask under its tip, and the rest on the tray.
  */
 export const trialBench = (analyteBottle) => [
-  item(STAND, "ring-stand-clamp", "Ring stand and burette clamp", emptyContents(), "workbench"),
-  { ...item(BURETTE, "burette-50ml", "50 mL burette", emptyContents(), "snapZone"), snapZoneId: "ring-stand-burette-clamp" },
-  { ...item(FLASK, "erlenmeyer-flask-250ml", "Titration flask", emptyContents(), "snapZone"), snapZoneId: "ring-stand-burette-receiver" },
+  ...preparedStand(),
   titrantBottle(),
   analyteBottle,
   item(ACID_BOTTLE, "reagent-bottle", "6 M H2SO4 solution", { ...emptyContents(), ...SULFURIC_ACID }),
@@ -102,22 +156,40 @@ export const trialBench = (analyteBottle) => [
 ];
 
 /**
+ * The same for an acid-base trial, with the acid-base titration's bench: its NaOH in the titrant bottle, the acid
+ * bottle given, its phenolphthalein, pH meter and rinse water, and the cylinder the acid is measured in.
+ */
+export const acidBaseTrialBench = (analyteBottle) => [
+  ...preparedStand(),
+  titrantBottle(SODIUM_HYDROXIDE),
+  analyteBottle,
+  item(CYLINDER, "graduated-cylinder", "Graduated cylinder"),
+  item(INDICATOR, "phenolphthalein-dropper", "Phenolphthalein", { ...emptyContents(), ...PHENOLPHTHALEIN }),
+  item(PH_METER, "ph-meter", "pH meter"),
+  item(FUNNEL, "funnel", "Burette filling funnel"),
+  item(WASH, "wash-bottle", "Approved rinse water", { ...emptyContents(), ...RINSE_WATER }),
+  wasteBeaker(),
+];
+
+/**
  * The settings every trial reads, with the hydrogen peroxide titration's values (its `bindings.configuration` for
  * `redox-titration`): the titrant purged through the tip, the largest addition, the endpoint's window and how long
- * its colour must last, and the rinse water. The acid volume is its `acidVolumeMl`.
+ * its colour must last, and the rinse water. The acid-base titration uses the same five values (its
+ * `bindings.configuration` for `titration-endpoint`). A redox trial also reads the acid volume, its `acidVolumeMl`.
  */
-export const TRIAL_SLOTS = [
-  { id: "acidVolumeMl", valueType: "number", required: true, defaultValue: 5 },
+const ACID_SLOT = { id: "acidVolumeMl", valueType: "number", required: true, defaultValue: 5 };
+export const ENDPOINT_SLOTS = [
   { id: "tipPurgeMl", valueType: "number", required: true, defaultValue: 0.2 },
   { id: "maximumIncrementMl", valueType: "number", required: true, defaultValue: 1 },
   { id: "endpointWindowMl", valueType: "number", required: true, defaultValue: 0.05 },
   { id: "persistenceSeconds", valueType: "number", required: true, defaultValue: 5 },
   { id: "rinseVolumeMl", valueType: "number", required: true, defaultValue: 2 },
 ];
+export const TRIAL_SLOTS = [ACID_SLOT, ...ENDPOINT_SLOTS];
 
-export const TRIAL_SETTINGS = [
-  { slot: "acidVolumeMl", label: "6 M sulfuric acid added to each aliquot", unit: "mL", min: 0,
-    help: "Measured with the graduated pipette. The hydrogen peroxide titration adds 5 mL; the runtime refuses a dose too small for the aliquot." },
+const ACID_SETTING = { slot: "acidVolumeMl", label: "6 M sulfuric acid added to each aliquot", unit: "mL", min: 0,
+  help: "Measured with the graduated pipette. The hydrogen peroxide titration adds 5 mL; the runtime refuses a dose too small for the aliquot." };
+export const ENDPOINT_SETTINGS = [
   { slot: "tipPurgeMl", label: "Titrant run through the tip after filling", unit: "mL", min: 0,
     help: "Clears the air from the burette's tip into the waste. The shipped titration uses 0.2 mL." },
   { slot: "maximumIncrementMl", label: "Largest single addition", unit: "mL", min: 0,
@@ -129,15 +201,22 @@ export const TRIAL_SETTINGS = [
   { slot: "rinseVolumeMl", label: "Rinse water for the emptied flask", unit: "mL", min: 0,
     help: "Deionized water squirted round the flask after each trial, then poured to waste. The shipped titration uses 2 mL." },
 ];
+export const TRIAL_SETTINGS = [ACID_SETTING, ...ENDPOINT_SETTINGS];
 
 /** The trial's own records: the aliquot, the acid, the two burette readings and the endpoint's colour. */
 const ALIQUOT = "aliquot";
 const ACID = "acid-volume";
 const INITIAL = "initial-reading";
 const FINAL = "final-reading";
+/** An acid-base trial's pH at the accepted endpoint, and the notebook entry that says the meter is ready. */
+const ENDPOINT_PH = "endpoint-ph";
+const METER_READY = "ph-meter-ready";
 
-/** What every titration operation names: the trial, its burette and flask, its model and readings, its limits. */
-const trialParameters = (modelId, operation) => ({
+/**
+ * What every titration operation names: the trial, its burette and flask, its model and readings, its limits. An
+ * acid-base trial also names its pH meter, the meter's readiness note and the indicator's colour-change pHs (`meter`).
+ */
+const trialParameters = (modelId, operation, meter) => ({
   sourceDefinitionId: "burette-50ml",
   targetDefinitionId: "erlenmeyer-flask-250ml",
   trialReferenceId: "deliver",
@@ -152,16 +231,26 @@ const trialParameters = (modelId, operation) => ({
   maximumDeliveryMl: 45,
   persistenceSeconds: "{{config.persistenceSeconds}}",
   requirePh: false,
+  ...meter,
   titrationOperation: operation,
   sourceInstanceId: BURETTE,
   targetInstanceId: FLASK,
 });
 
+/** An acid-base trial's additions to every titration operation, as the acid-base titration names them. */
+const ACID_BASE_METER = {
+  meterInstanceId: PH_METER,
+  readinessNotebookTag: METER_READY,
+  indicatorStartPh: "{{config.indicatorStartPh}}",
+  indicatorStrongPh: "{{config.indicatorStrongPh}}",
+};
+
 const BURETTE_AND_FLASK = { "titrant-delivery-device": "burette-50ml", "analyte-receiver": "erlenmeyer-flask-250ml" };
 const FLASK_ONLY = { "analyte-receiver": "erlenmeyer-flask-250ml" };
+const PROBE_IN_FLASK = { "immersed-probe-instrument": "ph-meter", "immersed-probe-vessel": "erlenmeyer-flask-250ml" };
 
 /** A titration operation the student performs from the step card. */
-const operation = (id, label, modelId, op, extra, roles, success) => action(id, "observe", label, { ...trialParameters(modelId, op), ...extra }, {
+const operation = (id, label, modelId, op, extra, roles, success, meter) => action(id, "observe", label, { ...trialParameters(modelId, op, meter), ...extra }, {
   atomId: `atom.observe.titration-${op}`,
   evidence: [id],
   interaction: { type: "recordNotebook" },
@@ -169,13 +258,19 @@ const operation = (id, label, modelId, op, extra, roles, success) => action(id, 
   success,
 });
 
-/** Pour the flask's contents to waste, rinse the flask and pour the rinsings after them: after a trial, or a rejected one. */
-const emptyFlask = (id, label, success) => [
+/** The redox titration's word for where a spent mixture goes. */
+const REDOX_WASTE_NOTE = "Route the spent mixture only through the instructor-designated redox waste container.";
+
+/**
+ * Pour the flask's contents to waste, rinse the flask and pour the rinsings after them: after a trial, or a rejected
+ * one. `note` is the waste route's word on the pour; the acid-base titration gives none.
+ */
+const emptyFlask = (id, label, success, note) => [
   action(id, "transfer", label, {
     sourceDefinitionId: "erlenmeyer-flask-250ml",
     targetDefinitionId: "waste-beaker",
     disposalStreamIsTeacherConfigured: true,
-    note: "Route the spent mixture only through the instructor-designated redox waste container.",
+    ...(note === undefined ? {} : { note }),
     sourceInstanceId: FLASK,
     targetInstanceId: WASTE,
   }, {
@@ -222,29 +317,38 @@ const emptyFlaskNodes = (id, title, description) => [
 ];
 
 /**
- * One titration trial with permanganate, as the shipped redox titration's trials run it (`public/techniques/redox-
- * titration.json`, "Standardization trial 1" and "Sample A trial 1"): measure the aliquot, add the acid and note how
- * much, fill the burette through the funnel and take the funnel out, clear the tip, read the burette, add titrant,
- * swirl, look, note each addition and decide, until the first faint pink lasts; then read and note the final level,
- * work out the result, and empty and rinse the flask. A rejected trial is emptied and rinsed, its records are set
- * aside, and a fresh aliquot starts it again. The steps' words are the shipped trial's, without its trial numbers:
- * an experiment titles each copy.
+ * One titration trial, as the shipped titrations run it. With permanganate (the default) it is the shipped redox
+ * titration's trial (`public/techniques/redox-titration.json`, "Standardization trial 1" and "Sample A trial 1"):
+ * measure the aliquot, add the acid and note how much, fill the burette through the funnel and take the funnel out,
+ * clear the tip, read the burette, add titrant, swirl, look, note each addition and decide, until the first faint pink
+ * lasts; then read and note the final level, work out the result, and empty and rinse the flask. A rejected trial is
+ * emptied and rinsed, its records are set aside, and a fresh aliquot starts it again. The steps' words are the shipped
+ * trial's, without its trial numbers: an experiment titles each copy.
+ *
+ * With `acidBase`, it is the shipped acid-base titration's trial (`public/techniques/titration-endpoint.json`), in its
+ * order: fill the burette through the funnel, clear the tip and check it, take the funnel out and read the burette;
+ * then measure the acid, pour it into the flask and add the indicator; titrate to the first lasting faint pink as
+ * above; read the final level and confirm the endpoint's colour; stand the pH meter on the bench, confirm it is
+ * ready, put its probe in the mixture, read the pH and note it; note the final reading, work out the result, and empty
+ * and rinse the flask. A rejected trial starts again from filling the burette, as that technique's does.
  *
  * `aliquot` says how the aliquot is measured: the item it comes from, the glassware that measures it, their kinds,
  * the slot holding its volume and the step's words. `calculate` is the trial's own result, as an action and its node.
  * Returns the steps, their nodes in order (the retry path last), the branching edges and the atomless steps' effects;
  * the trial ends at the last rinse's pour, `exitNodeId`.
  */
-export const titrationTrial = ({ modelId, aliquot, calculate }) => {
+export const titrationTrial = ({ modelId, aliquot, calculate, acidBase = false }) => {
+  const meter = acidBase ? ACID_BASE_METER : undefined;
+  const op = (id, label, o, extra, roles, success) => operation(id, label, modelId, o, extra, roles, success, meter);
   // The volume is the step's own `volumeMl`, not a volume rule: the runtime's check that one burette can titrate the
   // aliquot (and that the acid is enough for it) reads that parameter, and the validator refuses the two together.
+  // That check is for a redox model only; an acid-base aliquot is measured as the acid-base titration measures it.
   const measure = (id, label, source, sourceKind, tool, toolKind, extra, success) =>
     action(id, "measureVolume", label, {
       sourceDefinitionId: sourceKind,
       sourceInstanceId: source,
       targetDefinitionId: toolKind,
       targetInstanceId: tool,
-      titrationPreparationModelId: modelId,
       ...extra,
     }, {
       atomId: "atom.measure.variable-volume",
@@ -271,30 +375,69 @@ export const titrationTrial = ({ modelId, aliquot, calculate }) => {
 
   const loop = ["deliver", "deliver-mix", "deliver-observe", "deliver-record-point", "deliver-decide"];
   const retry = ["deliver-retry-dispose", "deliver-retry-dispose-rinse", "deliver-retry-dispose-discard-rinse", "deliver-retry-reset"];
-  const before = ["measure-aliquot", "transfer-aliquot", "measure-acid", "acidify-analyte", "record-acid-volume", "seat-funnel",
-    "refill-burette", "remove-funnel", "purge-tip", "check-tip", "read-initial-burette", "record-initial-burette"];
+  const fill = ["seat-funnel", "refill-burette"];
+  const before = acidBase
+    ? [...fill, "purge-tip", "check-tip", "remove-funnel", "read-initial-burette", "record-initial-burette", "measure-aliquot", "transfer-aliquot", "add-indicator"]
+    : ["measure-aliquot", "transfer-aliquot", "measure-acid", "acidify-analyte", "record-acid-volume", ...fill,
+      "remove-funnel", "purge-tip", "check-tip", "read-initial-burette", "record-initial-burette"];
+  const endpoint = acidBase
+    ? ["deliver-read-final", "observe-endpoint", "place-ph-meter", "confirm-ph-meter-ready", "immerse-probe", "read-endpoint-ph", "record-endpoint-ph", "record-final-burette"]
+    : ["deliver-read-final", "observe-endpoint", "record-final-burette"];
   const ids = (list) => list.map((id) => `${id}-node`);
 
-  const actions = [
-    measure("measure-aliquot", aliquot.label, aliquot.source, aliquot.sourceKind, aliquot.tool, aliquot.toolKind, {
+  /** Each step's action and node, by its id. */
+  const steps = new Map();
+  const add = (actionEntry, nodeEntry) => steps.set(actionEntry.id, { action: actionEntry, node: nodeEntry });
+  const addAll = (actionEntries, nodeEntries) => actionEntries.forEach((entry, index) => add(entry, nodeEntries[index]));
+
+  add(measure("measure-aliquot", aliquot.label, aliquot.source, aliquot.sourceKind, aliquot.tool, aliquot.toolKind, acidBase
+    ? { measurementId: ALIQUOT, volumeMl: `{{config.${aliquot.slot}}}`, tolerance: 0.2 }
+    : {
+      titrationPreparationModelId: modelId,
       measurementId: ALIQUOT,
       unit: "mL",
       volumeMl: `{{config.${aliquot.slot}}}`,
       aliquotIsTeacherConfigured: true,
       maximumTrialDeliveryMl: 45,
-    }, "Aliquot measured."),
-    pourMeasured("transfer-aliquot", "Transfer the aliquot to the flask", aliquot.tool, aliquot.toolKind, ALIQUOT, ["transfer"],
-      "Aliquot delivered to the titration flask."),
-    measure("measure-acid", "Measure the approved acidification volume", ACID_BOTTLE, "reagent-bottle", PIPETTE, "graduated-pipette-10ml", {
+    }, aliquot.success ?? "Aliquot measured."),
+  node("measure-aliquot", aliquot.label, aliquot.description, { measurementId: ALIQUOT }));
+  add(pourMeasured("transfer-aliquot", aliquot.transferLabel ?? "Transfer the aliquot to the flask", aliquot.tool, aliquot.toolKind, ALIQUOT, ["transfer"],
+    aliquot.transferSuccess ?? "Aliquot delivered to the titration flask."),
+  node("transfer-aliquot", aliquot.transferLabel ?? "Transfer the aliquot to the flask",
+    `Pour the measured ${aliquot.noun ?? "aliquot"} from the {{item.${aliquot.tool}}} into the {{item.${FLASK}}} under the burette.`));
+  if (acidBase) {
+    add(action("add-indicator", "transfer", "Add indicator to the analyte", {
+      sourceDefinitionId: "phenolphthalein-dropper",
+      targetDefinitionId: "erlenmeyer-flask-250ml",
+      volumeMl: "{{config.indicatorVolumeMl}}",
+      indicatorChoiceIsTeacherConfigured: true,
+      dropCountIsUnstated: true,
+      sourceInstanceId: INDICATOR,
+      targetInstanceId: FLASK,
+    }, {
+      atomId: "atom.transfer.add-indicator",
+      evidence: ["transfer", "indicator"],
+      interaction: { type: "pourInto", sourceDefinitionId: "phenolphthalein-dropper", targetDefinitionId: "erlenmeyer-flask-250ml", valueParameter: "volumeMl" },
+      roles: { "indicator-source": "phenolphthalein-dropper", "analyte-receiver": "erlenmeyer-flask-250ml" },
+      success: "Indicator added to the analyte.",
+    }), node("add-indicator", "Add indicator to the analyte",
+      `Add a few drops of the {{item.${INDICATOR}}} to the acid in the {{item.${FLASK}}}.`));
+  } else {
+    add(measure("measure-acid", "Measure the approved acidification volume", ACID_BOTTLE, "reagent-bottle", PIPETTE, "graduated-pipette-10ml", {
+      titrationPreparationModelId: modelId,
       measurementId: ACID,
       unit: "mL",
       volumeMl: "{{config.acidVolumeMl}}",
       acidVolumeIsTeacherConfigured: true,
       titrationAcidAliquotMeasurementId: ALIQUOT,
     }, "Acid measured."),
-    pourMeasured("acidify-analyte", "Acidify the analyte", PIPETTE, "graduated-pipette-10ml", ACID, ["transfer", "acidified-analyte"],
+    node("measure-acid", "Measure the approved acidification volume",
+      `Draw {{config.acidVolumeMl}} mL of the {{item.${ACID_BOTTLE}}} into the {{item.${PIPETTE}}}. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.`,
+      { measurementId: ACID }));
+    add(pourMeasured("acidify-analyte", "Acidify the analyte", PIPETTE, "graduated-pipette-10ml", ACID, ["transfer", "acidified-analyte"],
       "The analyte is acidified."),
-    action("record-acid-volume", "record", "Record the acid volume", {
+    node("acidify-analyte", "Acidify the analyte", `Run the acid from the {{item.${PIPETTE}}} into the {{item.${FLASK}}}.`));
+    add(action("record-acid-volume", "record", "Record the acid volume", {
       measurementId: ACID,
       label: "6 M H2SO4 volume",
       unit: "mL",
@@ -304,121 +447,216 @@ export const titrationTrial = ({ modelId, aliquot, calculate }) => {
       evidence: ["record", "measurement", "notebook"],
       interaction: { type: "recordNotebook", valueParameter: "measurementId" },
       success: "Acid volume recorded.",
-    }),
-    action("seat-funnel", "place", "Seat the filling funnel in the burette", {
-      equipmentDefinitionId: "funnel",
-      sourceDefinitionId: "funnel",
+    }), node("record-acid-volume", "Record the acid volume", "Record the volume of acid you added in your notebook."));
+  }
+  add(action("seat-funnel", "place", "Seat the filling funnel in the burette", {
+    equipmentDefinitionId: "funnel",
+    sourceDefinitionId: "funnel",
+    targetDefinitionId: "burette-50ml",
+    snapZoneId: "burette-funnel-seat",
+    sourceInstanceId: FUNNEL,
+    targetInstanceId: BURETTE,
+  }, {
+    atomId: "atom.place.burette-filling-funnel",
+    evidence: ["place", "titration-setup"],
+    interaction: { type: "snapIntoTarget", sourceDefinitionId: "funnel", targetDefinitionId: "burette-50ml", snapZoneId: "burette-funnel-seat" },
+    roles: { "titrant-delivery-device": "burette-50ml", "burette-filling-funnel": "funnel" },
+    success: "The filling funnel is seated upright in the burette opening.",
+  }), node("seat-funnel", "Seat the filling funnel in the burette", `Seat the {{item.${FUNNEL}}} upright in the burette's open top.`));
+  add({
+    ...action("refill-burette", "transfer", "Fill the burette for this trial", {
+      sourceDefinitionId: "reagent-bottle",
+      sourceInstanceId: TITRANT_BOTTLE,
       targetDefinitionId: "burette-50ml",
-      snapZoneId: "burette-funnel-seat",
-      sourceInstanceId: FUNNEL,
       targetInstanceId: BURETTE,
     }, {
-      atomId: "atom.place.burette-filling-funnel",
-      evidence: ["place", "titration-setup"],
-      interaction: { type: "snapIntoTarget", sourceDefinitionId: "funnel", targetDefinitionId: "burette-50ml", snapZoneId: "burette-funnel-seat" },
-      roles: { "titrant-delivery-device": "burette-50ml", "burette-filling-funnel": "funnel" },
-      success: "The filling funnel is seated upright in the burette opening.",
+      atomId: "atom.transfer.fill-burette",
+      evidence: ["transfer", "titration-setup"],
+      interaction: { type: "pourInto", sourceDefinitionId: "reagent-bottle", targetDefinitionId: "burette-50ml", valueParameter: "volumeMl" },
+      roles: { "titrant-source": "reagent-bottle", "titrant-delivery-device": "burette-50ml" },
+      success: "The burette is filled with titrant.",
     }),
-    {
-      ...action("refill-burette", "transfer", "Fill the burette for this trial", {
-        sourceDefinitionId: "reagent-bottle",
-        sourceInstanceId: TITRANT_BOTTLE,
-        targetDefinitionId: "burette-50ml",
-        targetInstanceId: BURETTE,
-      }, {
-        atomId: "atom.transfer.fill-burette",
-        evidence: ["transfer", "titration-setup"],
-        interaction: { type: "pourInto", sourceDefinitionId: "reagent-bottle", targetDefinitionId: "burette-50ml", valueParameter: "volumeMl" },
-        roles: { "titrant-source": "reagent-bottle", "titrant-delivery-device": "burette-50ml" },
-        success: "The burette is filled with titrant.",
-      }),
-      volume: { source: "target-remaining-capacity" },
-    },
-    action("remove-funnel", "place", "Remove the filling funnel", {
-      equipmentDefinitionId: "funnel",
-      sourceDefinitionId: "funnel",
+    volume: { source: "target-remaining-capacity" },
+  }, node("refill-burette", "Fill the burette for this trial",
+    `Pour the titrant from the {{item.${TITRANT_BOTTLE}}} through the funnel into the burette.`));
+  add(action("remove-funnel", "place", "Remove the filling funnel", {
+    equipmentDefinitionId: "funnel",
+    sourceDefinitionId: "funnel",
+    location: "workbench",
+    requiredAttachmentState: "attached",
+    attachmentParentDefinitionId: "burette-50ml",
+    attachmentChildDefinitionId: "funnel",
+    attachmentSnapZoneId: "burette-funnel-seat",
+    attachmentParentInstanceId: BURETTE,
+    attachmentChildInstanceId: FUNNEL,
+    sourceInstanceId: FUNNEL,
+  }, {
+    atomId: "atom.place.remove-burette-filling-funnel",
+    evidence: ["place", "titration-setup"],
+    interaction: { type: "dragToZone", sourceDefinitionId: "funnel", stationId: "workbench" },
+    roles: { "titrant-delivery-device": "burette-50ml", "burette-filling-funnel": "funnel" },
+    success: "The filling funnel is removed and placed on the workbench.",
+  }), node("remove-funnel", "Remove the filling funnel",
+    "Lift the funnel out of the burette and stand it on the bench. Never read or titrate with the funnel in place."));
+  add(action("purge-tip", "transfer", "Clear the refilled burette tip", {
+    sourceInstanceId: BURETTE,
+    sourceDefinitionId: "burette-50ml",
+    targetInstanceId: WASTE,
+    targetDefinitionId: "waste-beaker",
+    volumeMl: "{{config.tipPurgeMl}}",
+    note: "Use only the approved waste route entered before this run.",
+  }, {
+    atomId: "atom.transfer.burette-rinsate-to-waste",
+    evidence: ["transfer", "disposal"],
+    interaction: { type: "pourInto", sourceDefinitionId: "burette-50ml", targetDefinitionId: "waste-beaker" },
+    roles: { "titrant-delivery-device": "burette-50ml", "waste-receiver": "waste-beaker" },
+    success: "Titrant has run through the tip into the waste.",
+  }), node("purge-tip", "Clear the refilled burette tip",
+    `Open the stopcock and run {{config.tipPurgeMl}} mL of titrant through the tip into the {{item.${WASTE}}}. Use only the approved waste route entered before this run.`));
+  add(action("check-tip", "observe", "Inspect the liquid-filled tip", {
+    note: "Confirm no visible air bubbles after the purge.",
+    tag: "check-tip",
+    inputMode: "choice",
+    inputRole: "studentResponse",
+    inputRequired: true,
+    inputLabel: "Inspect the liquid-filled tip",
+    inputOptions: ["No visible air bubbles", "Bubbles remain: purge again"],
+    sourceDefinitionId: "burette-50ml",
+    sourceInstanceId: BURETTE,
+    repeatPurgeNodeId: "purge-tip-node",
+    tipInspectionOperation: true,
+  }, {
+    atomId: "atom.observe.burette-tip-inspection",
+    evidence: ["check-tip"],
+    interaction: { type: "recordNotebook" },
+    roles: { "titrant-delivery-device": "burette-50ml" },
+    success: "The tip is full of titrant.",
+  }), node("check-tip", "Inspect the liquid-filled tip", "Confirm no visible air bubbles after the purge. If bubbles remain, purge again."));
+  add(op("read-initial-burette", "Read the initial burette level", "read-initial", { measurementId: INITIAL },
+    BURETTE_AND_FLASK, "Initial burette level read."),
+  node("read-initial-burette", "Read the initial burette level", "Read the burette at the bottom of the meniscus, with your eye level with it."));
+  add({ ...op("record-initial-burette", "Record the initial burette reading", "record-initial", { measurementId: INITIAL },
+    BURETTE_AND_FLASK, "Initial burette reading recorded."), atomId: "atom.record.titration-record-initial", verb: "record" },
+  node("record-initial-burette", "Record the initial burette reading", "Record the initial reading to 0.01 mL."));
+  add({ ...op("deliver", "Deliver one student-selected titrant increment", "deliver", {
+    inputMode: "numeric",
+    inputRole: "studentResponse",
+    inputRequired: true,
+    inputMin: 0,
+    inputMinExclusive: true,
+    inputMax: "{{config.maximumIncrementMl}}",
+    inputStep: 0.01,
+    inputLabel: "Addition in mL (smaller drops near endpoint)",
+  }, BURETTE_AND_FLASK, "Titrant added."), atomId: "atom.transfer.titration-deliver", verb: "transfer" },
+  node("deliver", "Deliver one student-selected titrant increment",
+    "Add titrant from the burette in the amount you choose: larger portions at first, smaller ones as the pink lasts longer."));
+  add({ ...op("deliver-mix", "Swirl the receiving vessel to mix the current addition", "mix",
+    { sourceDefinitionId: "erlenmeyer-flask-250ml", sourceInstanceId: FLASK }, FLASK_ONLY, "The addition is mixed."),
+  atomId: "atom.mix.titration-mix", verb: "mix" },
+  node("deliver-mix", "Swirl the receiving vessel to mix the current addition", "Swirl the flask to mix in the addition."));
+  add(op("deliver-observe", "Inspect the mixed solution in the receiving vessel", "observe",
+    { sourceDefinitionId: "erlenmeyer-flask-250ml", sourceInstanceId: FLASK }, FLASK_ONLY, "The colour is observed."),
+  node("deliver-observe", "Inspect the mixed solution in the receiving vessel", "Look at the colour of the mixture in the flask."));
+  add({ ...op("deliver-record-point", "Record this addition and observation", "record-point", {},
+    BURETTE_AND_FLASK, "The addition and its colour are recorded."), atomId: "atom.record.titration-record-point", verb: "record" },
+  node("deliver-record-point", "Record this addition and observation", "Record the volume added and the colour you see."));
+  add(op("deliver-decide", "Decide whether to continue, accept, or restart", "decide", {
+    inputMode: "choice",
+    inputRole: "studentResponse",
+    inputRequired: true,
+    inputLabel: "Titration decision",
+    inputOptions: ["Continue delivery", "Accept endpoint", "Dispose and restart trial"],
+    continueNodeId: "deliver-node",
+    retryNodeId: "deliver-retry-dispose-node",
+    loopNodeIds: ids(loop),
+  }, BURETTE_AND_FLASK, "Decision made."),
+  node("deliver-decide", "Decide whether to continue, accept, or restart",
+    "Continue while the mixture turns colourless again; accept when the first faint pink lasts; dispose and restart if you have gone past it."));
+  add(op("deliver-read-final", "Read the final burette level", "read-final", { measurementId: FINAL },
+    BURETTE_AND_FLASK, "Final burette level read."),
+  node("deliver-read-final", "Read the final burette level", "Read the burette at the bottom of the meniscus, with your eye level with it."));
+  if (acidBase) {
+    add(action("observe-endpoint", "observe", "Confirm the indicator endpoint", {
+      note: "Describe the accepted endpoint color without treating it as a pH measurement.",
+      tag: "endpoint",
+      overshootNote: "the solution is darker pink, indicating excess NaOH and an alkaline titration mixture",
+    }, {
+      evidence: ["observe", "notebook"],
+      interaction: { type: "recordNotebook", valueParameter: "tag" },
+      success: "Qualitative indicator endpoint confirmed.",
+    }), node("observe-endpoint", "Confirm the indicator endpoint",
+      "Describe the accepted endpoint colour without treating it as a pH measurement."));
+    add(action("place-ph-meter", "place", "Place the pH meter on the workbench", {
+      equipmentDefinitionId: "ph-meter",
+      equipmentInstanceId: PH_METER,
       location: "workbench",
-      requiredAttachmentState: "attached",
-      attachmentParentDefinitionId: "burette-50ml",
-      attachmentChildDefinitionId: "funnel",
-      attachmentSnapZoneId: "burette-funnel-seat",
-      attachmentParentInstanceId: BURETTE,
-      attachmentChildInstanceId: FUNNEL,
-      sourceInstanceId: FUNNEL,
+      sourceInstanceId: PH_METER,
     }, {
-      atomId: "atom.place.remove-burette-filling-funnel",
-      evidence: ["place", "titration-setup"],
-      interaction: { type: "dragToZone", sourceDefinitionId: "funnel", stationId: "workbench" },
-      roles: { "titrant-delivery-device": "burette-50ml", "burette-filling-funnel": "funnel" },
-      success: "The filling funnel is removed and placed on the workbench.",
-    }),
-    action("purge-tip", "transfer", "Clear the refilled burette tip", {
-      sourceInstanceId: BURETTE,
-      sourceDefinitionId: "burette-50ml",
-      targetInstanceId: WASTE,
-      targetDefinitionId: "waste-beaker",
-      volumeMl: "{{config.tipPurgeMl}}",
-      note: "Use only the approved waste route entered before this run.",
-    }, {
-      atomId: "atom.transfer.burette-rinsate-to-waste",
-      evidence: ["transfer", "disposal"],
-      interaction: { type: "pourInto", sourceDefinitionId: "burette-50ml", targetDefinitionId: "waste-beaker" },
-      roles: { "titrant-delivery-device": "burette-50ml", "waste-receiver": "waste-beaker" },
-      success: "Titrant has run through the tip into the waste.",
-    }),
-    action("check-tip", "observe", "Inspect the liquid-filled tip", {
-      note: "Confirm no visible air bubbles after the purge.",
-      tag: "check-tip",
+      atomId: "atom.place.probe-instrument",
+      evidence: ["place"],
+      interaction: { type: "dragToZone", sourceDefinitionId: "ph-meter", stationId: "workbench" },
+      roles: { "immersed-probe-instrument": "ph-meter" },
+      success: "The pH meter is ready on the workbench.",
+    }), node("place-ph-meter", "Place the pH meter on the workbench",
+      `Move the {{item.${PH_METER}}} from the shelf to a steady place on the workbench.`));
+    add(action("confirm-ph-meter-ready", "observe", "Confirm pH meter readiness", {
+      note: "Teacher-approved pH meter readiness was confirmed. Calibration buffers, probe rinsing, and stability criteria remain classroom configuration choices and are not supplied by this exercise.",
+      tag: METER_READY,
+      meterReadinessIsTeacherConfirmed: true,
+      probeCalibrationIsTeacherConfigured: true,
+      probeRinsingIsTeacherConfigured: true,
+      phStabilityCriterionIsTeacherConfigured: true,
+      configurationRequired: true,
+      unlocked: false,
+      inputRole: "teacherConfiguration",
       inputMode: "choice",
-      inputRole: "studentResponse",
       inputRequired: true,
-      inputLabel: "Inspect the liquid-filled tip",
-      inputOptions: ["No visible air bubbles", "Bubbles remain: purge again"],
-      sourceDefinitionId: "burette-50ml",
-      sourceInstanceId: BURETTE,
-      repeatPurgeNodeId: "purge-tip-node",
-      tipInspectionOperation: true,
+      inputLabel: "Teacher pH-meter readiness decision",
+      inputOptions: ["Teacher confirms the pH meter is ready"],
+      inputKey: "endpoint-ph-meter-readiness",
     }, {
-      atomId: "atom.observe.burette-tip-inspection",
-      evidence: ["check-tip"],
+      evidence: ["observe", "configuration"],
       interaction: { type: "recordNotebook" },
-      roles: { "titrant-delivery-device": "burette-50ml" },
-      success: "The tip is full of titrant.",
-    }),
-    operation("read-initial-burette", "Read the initial burette level", modelId, "read-initial", { measurementId: INITIAL },
-      BURETTE_AND_FLASK, "Initial burette level read."),
-    { ...operation("record-initial-burette", "Record the initial burette reading", modelId, "record-initial", { measurementId: INITIAL },
-      BURETTE_AND_FLASK, "Initial burette reading recorded."), atomId: "atom.record.titration-record-initial", verb: "record" },
-    { ...operation("deliver", "Deliver one student-selected titrant increment", modelId, "deliver", {
-      inputMode: "numeric",
-      inputRole: "studentResponse",
-      inputRequired: true,
-      inputMin: 0,
-      inputMinExclusive: true,
-      inputMax: "{{config.maximumIncrementMl}}",
-      inputStep: 0.01,
-      inputLabel: "Addition in mL (smaller drops near endpoint)",
-    }, BURETTE_AND_FLASK, "Titrant added."), atomId: "atom.transfer.titration-deliver", verb: "transfer" },
-    { ...operation("deliver-mix", "Swirl the receiving vessel to mix the current addition", modelId, "mix",
-      { sourceDefinitionId: "erlenmeyer-flask-250ml", sourceInstanceId: FLASK }, FLASK_ONLY, "The addition is mixed."),
-    atomId: "atom.mix.titration-mix", verb: "mix" },
-    operation("deliver-observe", "Inspect the mixed solution in the receiving vessel", modelId, "observe",
-      { sourceDefinitionId: "erlenmeyer-flask-250ml", sourceInstanceId: FLASK }, FLASK_ONLY, "The colour is observed."),
-    { ...operation("deliver-record-point", "Record this addition and observation", modelId, "record-point", {},
-      BURETTE_AND_FLASK, "The addition and its colour are recorded."), atomId: "atom.record.titration-record-point", verb: "record" },
-    operation("deliver-decide", "Decide whether to continue, accept, or restart", modelId, "decide", {
-      inputMode: "choice",
-      inputRole: "studentResponse",
-      inputRequired: true,
-      inputLabel: "Titration decision",
-      inputOptions: ["Continue delivery", "Accept endpoint", "Dispose and restart trial"],
-      continueNodeId: "deliver-node",
-      retryNodeId: "deliver-retry-dispose-node",
-      loopNodeIds: ids(loop),
-    }, BURETTE_AND_FLASK, "Decision made."),
-    operation("deliver-read-final", "Read the final burette level", modelId, "read-final", { measurementId: FINAL },
-      BURETTE_AND_FLASK, "Final burette level read."),
-    action("observe-endpoint", "observe", "Record the endpoint colour", {
+      success: "Teacher-approved pH meter readiness confirmed.",
+    }), node("confirm-ph-meter-ready", "Confirm pH meter readiness",
+      "Confirm that your teacher has approved the pH meter's calibration, probe rinsing and stability rules before you use the probe."));
+    add(action("immerse-probe", "place", "Immerse the pH probe", {
+      equipmentDefinitionId: "ph-meter",
+      sourceDefinitionId: "ph-meter",
+      targetDefinitionId: "erlenmeyer-flask-250ml",
+      snapZoneId: "erlenmeyer-ph-probe-zone",
+      phProbeOperation: "immerse",
+      dispenseActionId: "deliver",
+      meterReadinessNotebookTag: METER_READY,
+      trialReferenceId: "deliver",
+      sourceInstanceId: PH_METER,
+      targetInstanceId: FLASK,
+    }, {
+      atomId: "atom.place.immersed-ph-probe",
+      evidence: ["place", "probe"],
+      interaction: { type: "snapIntoTarget", sourceDefinitionId: "ph-meter", targetDefinitionId: "erlenmeyer-flask-250ml", snapZoneId: "erlenmeyer-ph-probe-zone" },
+      roles: PROBE_IN_FLASK,
+      success: "The probe is immersed in the endpoint mixture.",
+    }), node("immerse-probe", "Immerse the pH probe",
+      "Lower only the probe into the endpoint mixture in the flask; leave the meter body on the workbench."));
+    add(op("read-endpoint-ph", "Read the endpoint pH", "read-ph",
+      { sourceDefinitionId: "ph-meter", sourceInstanceId: PH_METER, measurementId: ENDPOINT_PH }, PROBE_IN_FLASK, "Endpoint pH read."),
+    node("read-endpoint-ph", "Read the endpoint pH", "Read the pH the meter shows for the mixture at the endpoint you accepted.",
+      { measurementId: ENDPOINT_PH }));
+    add(action("record-endpoint-ph", "record", "Record the endpoint pH", {
+      measurementId: ENDPOINT_PH,
+      label: "Accepted-endpoint pH",
+      unit: "pH",
+      copyExistingMeasurementOnly: true,
+      titrationModelId: modelId,
+      phReadingMode: "acceptedEndpoint",
+    }, {
+      evidence: ["record", "measurement"],
+      interaction: { type: "recordNotebook", valueParameter: "measurementId" },
+      success: "The displayed pH was recorded without replacement.",
+    }), node("record-endpoint-ph", "Record the endpoint pH", "Copy the pH the meter shows into your notebook exactly as displayed."));
+  } else {
+    add(action("observe-endpoint", "observe", "Record the endpoint colour", {
       note: "The first faint pink that persists for the configured time is the endpoint; colourless means insufficient KMnO4 and dark red-purple means overshoot.",
       tag: "endpoint",
       dispenseActionId: "deliver",
@@ -427,75 +665,48 @@ export const titrationTrial = ({ modelId, aliquot, calculate }) => {
       evidence: ["observe", "notebook"],
       interaction: { type: "recordNotebook", valueParameter: "tag" },
       success: "Endpoint colour recorded.",
-    }),
-    { ...operation("record-final-burette", "Record the final burette reading", modelId, "record-final", { measurementId: FINAL },
-      BURETTE_AND_FLASK, "Final burette reading recorded."), atomId: "atom.record.titration-record-final", verb: "record" },
-    calculate.action,
-    ...emptyFlask("discard-mixture", "Discard the titrated mixture", "The titrated mixture is in the waste."),
-    ...emptyFlask("deliver-retry-dispose", "Dispose of the rejected trial by the approved route", "The rejected trial is in the waste."),
-    operation("deliver-retry-reset", "Reset only the rejected trial evidence", modelId, "archive-retry", {
-      restartNodeId: "measure-aliquot-node",
-      trialNodeIds: ids([...before, ...loop, ...retry]),
-    }, BURETTE_AND_FLASK, "The rejected trial's records are set aside."),
-  ];
-
-  const nodes = [
-    node("measure-aliquot", aliquot.label, aliquot.description, { measurementId: ALIQUOT }),
-    node("transfer-aliquot", "Transfer the aliquot to the flask",
-      `Pour the measured aliquot from the {{item.${aliquot.tool}}} into the {{item.${FLASK}}} under the burette.`),
-    node("measure-acid", "Measure the approved acidification volume",
-      `Draw {{config.acidVolumeMl}} mL of the {{item.${ACID_BOTTLE}}} into the {{item.${PIPETTE}}}. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.`,
-      { measurementId: ACID }),
-    node("acidify-analyte", "Acidify the analyte", `Run the acid from the {{item.${PIPETTE}}} into the {{item.${FLASK}}}.`),
-    node("record-acid-volume", "Record the acid volume", "Record the volume of acid you added in your notebook."),
-    node("seat-funnel", "Seat the filling funnel in the burette", `Seat the {{item.${FUNNEL}}} upright in the burette's open top.`),
-    node("refill-burette", "Fill the burette for this trial",
-      `Pour the titrant from the {{item.${TITRANT_BOTTLE}}} through the funnel into the burette.`),
-    node("remove-funnel", "Remove the filling funnel",
-      "Lift the funnel out of the burette and stand it on the bench. Never read or titrate with the funnel in place."),
-    node("purge-tip", "Clear the refilled burette tip",
-      `Open the stopcock and run {{config.tipPurgeMl}} mL of titrant through the tip into the {{item.${WASTE}}}. Use only the approved waste route entered before this run.`),
-    node("check-tip", "Inspect the liquid-filled tip", "Confirm no visible air bubbles after the purge. If bubbles remain, purge again."),
-    node("read-initial-burette", "Read the initial burette level", "Read the burette at the bottom of the meniscus, with your eye level with it."),
-    node("record-initial-burette", "Record the initial burette reading", "Record the initial reading to 0.01 mL."),
-    node("deliver", "Deliver one student-selected titrant increment",
-      "Add titrant from the burette in the amount you choose: larger portions at first, smaller ones as the pink lasts longer."),
-    node("deliver-mix", "Swirl the receiving vessel to mix the current addition", "Swirl the flask to mix in the addition."),
-    node("deliver-observe", "Inspect the mixed solution in the receiving vessel", "Look at the colour of the mixture in the flask."),
-    node("deliver-record-point", "Record this addition and observation", "Record the volume added and the colour you see."),
-    node("deliver-decide", "Decide whether to continue, accept, or restart",
-      "Continue while the mixture turns colourless again; accept when the first faint pink lasts; dispose and restart if you have gone past it."),
-    node("deliver-read-final", "Read the final burette level", "Read the burette at the bottom of the meniscus, with your eye level with it."),
-    node("observe-endpoint", "Record the endpoint colour",
-      "The first faint pink that persists for the configured time is the endpoint; colourless means insufficient KMnO4 and dark red-purple means overshoot."),
-    node("record-final-burette", "Record the final burette reading", "Record the final reading to 0.01 mL."),
-    calculate.node,
-    ...emptyFlaskNodes("discard-mixture", "Discard the titrated mixture",
-      `Pour the titrated mixture into the {{item.${WASTE}}}. Route the spent mixture only through the instructor-designated redox waste container.`),
-    ...emptyFlaskNodes("deliver-retry-dispose", "Dispose of the rejected trial by the approved route",
-      `Pour the rejected mixture into the {{item.${WASTE}}}. Route the spent mixture only through the instructor-designated redox waste container.`),
-    node("deliver-retry-reset", "Reset only the rejected trial evidence",
-      "Set aside the rejected trial's readings. The trial starts again with a fresh aliquot."),
-  ];
+    }), node("observe-endpoint", "Record the endpoint colour",
+      "The first faint pink that persists for the configured time is the endpoint; colourless means insufficient KMnO4 and dark red-purple means overshoot."));
+  }
+  add({ ...op("record-final-burette", "Record the final burette reading", "record-final", { measurementId: FINAL },
+    BURETTE_AND_FLASK, "Final burette reading recorded."), atomId: "atom.record.titration-record-final", verb: "record" },
+  node("record-final-burette", "Record the final burette reading", "Record the final reading to 0.01 mL."));
+  add(calculate.action, calculate.node);
+  const wasteNote = acidBase ? undefined : REDOX_WASTE_NOTE;
+  const pourToWaste = acidBase
+    ? (what) => `Pour the ${what} into the {{item.${WASTE}}}. Use only the approved waste route entered before this run.`
+    : (what) => `Pour the ${what} into the {{item.${WASTE}}}. ${REDOX_WASTE_NOTE}`;
+  addAll(emptyFlask("discard-mixture", "Discard the titrated mixture", "The titrated mixture is in the waste.", wasteNote),
+    emptyFlaskNodes("discard-mixture", "Discard the titrated mixture", pourToWaste("titrated mixture")));
+  addAll(emptyFlask("deliver-retry-dispose", "Dispose of the rejected trial by the approved route", "The rejected trial is in the waste.", wasteNote),
+    emptyFlaskNodes("deliver-retry-dispose", "Dispose of the rejected trial by the approved route", pourToWaste("rejected mixture")));
+  add(op("deliver-retry-reset", "Reset only the rejected trial evidence", "archive-retry", {
+    restartNodeId: `${before[0]}-node`,
+    trialNodeIds: ids([...before, ...loop, ...retry]),
+  }, BURETTE_AND_FLASK, "The rejected trial's records are set aside."),
+  node("deliver-retry-reset", "Reset only the rejected trial evidence", acidBase
+    ? "Set aside the rejected trial's readings. The trial starts again by filling the burette."
+    : "Set aside the rejected trial's readings. The trial starts again with a fresh aliquot."));
 
   // The main way through first: where a step has more than one way on, the runtime takes the first unless the step names another.
-  const main = [...before, ...loop, "deliver-read-final", "observe-endpoint", "record-final-burette", calculate.node.actionId,
-    "discard-mixture", "discard-mixture-rinse", "discard-mixture-discard-rinse"];
+  const main = [...before, ...loop, ...endpoint, calculate.action.id, "discard-mixture", "discard-mixture-rinse", "discard-mixture-discard-rinse"];
+  const order = [...main, ...retry];
   const edges = [
     ...main.slice(1).map((id, i) => next(`${main[i]}-node`, `${id}-node`)),
     next("check-tip-node", "purge-tip-node", "Purge again after observing bubbles"),
     next("deliver-decide-node", "deliver-node", "Continue"),
     next("deliver-decide-node", "deliver-retry-dispose-node", "Reject and prepare fresh trial"),
     ...retry.slice(1).map((id, i) => next(`${retry[i]}-node`, `${id}-node`)),
-    next("deliver-retry-reset-node", "measure-aliquot-node", "Fresh trial"),
+    next("deliver-retry-reset-node", `${before[0]}-node`, "Fresh trial"),
   ];
+  const atomless = acidBase ? ["observe-endpoint", "confirm-ph-meter-ready", "record-endpoint-ph"] : ["record-acid-volume", "observe-endpoint"];
 
   return {
-    actions,
-    nodes,
+    actions: order.map((id) => steps.get(id).action),
+    nodes: order.map((id) => steps.get(id).node),
     edges,
     exitNodeId: "discard-mixture-discard-rinse-node",
-    legacyActionEffects: [evidenceEffect("record-acid-volume"), evidenceEffect("observe-endpoint"),
+    legacyActionEffects: [...atomless.map(evidenceEffect),
       { actionId: calculate.action.id, effect: { classes: ["calculation-analysis"], targets: [{ domain: "analysis" }, { domain: "evidence" }] } }],
   };
 };

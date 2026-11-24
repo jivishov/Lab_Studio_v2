@@ -51,7 +51,8 @@ const PRACTICE = [
  * `public/techniques/`; Dissolve a Solid is the dissolving Hard-Water Practice Preparation does twice. Mix a Dilution
  * from Measured Volumes is one standard of the Micromolar Crystal Violet Dilution Series (the colour and absorbance pack). Prepare a
  * Burette is the shipped titrations' burette preparation (the titration pack, 2026-11-23), and Standardize the Permanganate and Titrate a
- * Hydrogen Peroxide Sample one trial each of the redox titration, and its two averages of trials. A module may write presets (`twins`),
+ * Hydrogen Peroxide Sample one trial each of the redox titration, and its two averages of trials; Titrate an Acid to an
+ * Indicator Endpoint is one trial of the acid-base titration. A module may write presets (`twins`),
  * which must be its sheet's.
  */
 const TWINS = [
@@ -71,6 +72,7 @@ const TWINS = [
   { module: "./parts/peroxideSample.mjs", basedOn: "redox-titration" },
   { module: "./parts/standardizationMean.mjs", basedOn: "redox-titration" },
   { module: "./parts/sampleMean.mjs", basedOn: "redox-titration" },
+  { module: "./parts/indicatorTitration.mjs", basedOn: "titration-endpoint" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */

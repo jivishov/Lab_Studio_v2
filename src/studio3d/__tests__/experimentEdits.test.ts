@@ -346,7 +346,7 @@ describe("The parts library in experiment mode", () => {
         "timed-reading-3d"]],
       ["Titration", ["burette-preparation-3d", "permanganate-standardization-3d", "peroxide-sample-3d",
         "peroxide-sample-standardized-3d", "standardization-mean-3d", "standardization-mean-of-trials-3d", "sample-mean-3d",
-        "sample-mean-of-trials-3d"]],
+        "sample-mean-of-trials-3d", "indicator-titration-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
     // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part
@@ -870,8 +870,10 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // reagent bottle and the waste beaker are each the only kind that does the job. Standardize the Permanganate
     // (2026-11-24) added 11, 5 with a choice: the flask, the iron(II) standard's and the acid's bottles, the cylinder and
     // the wash bottle. Titrate a Hydrogen Peroxide Sample added 10, 4 with a choice: the flask, the sample's and the
-    // acid's bottles and the wash bottle.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 45, all: 123 });
+    // acid's bottles and the wash bottle. Titrate an Acid to an Indicator Endpoint added 11, 3 with a choice: the acid's
+    // bottle, the cylinder and the wash bottle; its flask has no other kind, since the 125 mL flask has no place for
+    // the pH meter's probe.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 48, all: 134 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

@@ -289,6 +289,38 @@ const PARTS: Record<string, ExpectedPart> = {
   // bench is handled, so no job has another kind.
   ...eachKind("ok", "Average the Standardizations", "standardization-mean-3d", [], "completes in 7 steps", []),
   ...eachKind("ok", "Average a Sample's Trials", "sample-mean-3d", [], "completes in 5 steps", []),
+  // Titrate an Acid to an Indicator Endpoint (2026-11-24): the acid-base trial, 25 mL of the acid to the first lasting
+  // pink with 0.100 M NaOH, then the pH at the endpoint; the same ways go unchecked. Two sizes are too small for the
+  // acid-base titration's own amounts: the 100 mL volumetric flask cannot hold the 120 mL of acid the lab starts with,
+  // and the 10 mL cylinder cannot measure the 25 mL of acid (the Studio warns of that one).
+  ...eachKind("ok", "Titrate an Acid to an Indicator Endpoint", "indicator-titration-3d", [
+    ...["distilled-water-bottle", "propanol-bottle", "reagent-bottle", "sample-bottle-1l"].map((kind) => `analyte-bottle-1 as ${kind}`),
+    { choice: "analyte-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 203 steps; 1 error, 6 warnings", findings: [
+      "warning unchecked-path part--check-tip-node",
+      "warning unchecked-path part--deliver-decide-node",
+      "warning unchecked-path part--deliver-retry-dispose-node",
+      "warning unchecked-path part--deliver-retry-dispose-rinse-node",
+      "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
+      "warning unchecked-path part--deliver-retry-reset-node",
+      "error overfull -",
+    ] },
+    "analyte-bottle-1 as wash-bottle",
+    { choice: TEN_ML_CYLINDER, status: "FAIL", result: "stops after 7 steps; 2 errors, 2 warnings", findings: [
+      "error stops part--measure-aliquot-node",
+      "warning unchecked-path part--check-tip-node",
+      "warning unchecked-path part--deliver-decide-node",
+      "error overfull -",
+    ] },
+    "graduated-cylinder-1 as graduated-cylinder-25ml",
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 203 steps; 6 warnings", [
+    "warning unchecked-path part--check-tip-node",
+    "warning unchecked-path part--deliver-decide-node",
+    "warning unchecked-path part--deliver-retry-dispose-node",
+    "warning unchecked-path part--deliver-retry-dispose-rinse-node",
+    "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
+    "warning unchecked-path part--deliver-retry-reset-node",
+  ]),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
