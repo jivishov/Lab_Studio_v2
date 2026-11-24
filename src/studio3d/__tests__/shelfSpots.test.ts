@@ -5,7 +5,9 @@ import { describe, expect, it } from "vitest";
 import { createRuntimeState, type RuntimeDefinition } from "../../runtime";
 import { BENCH_MM } from "../adapters/benchCoordinates";
 import { applyView, DEFAULT_VIEW } from "../bench/camera/benchCamera";
-import { LOWER_TIER_CLEAR_MM, SHELF, SIDE_STATION, shelfSpots, stableShelfOrder, type ShelfSpot } from "../adapters/shelfSpots";
+import {
+  LOWER_TIER_CLEAR_MM, SHELF, SIDE_STATION, shelfDealtLongestFirst, shelfSpots, stableShelfOrder, type ShelfSpot,
+} from "../adapters/shelfSpots";
 import { equipment3dRegistry } from "../equipment3d/readiness";
 
 const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
@@ -177,6 +179,37 @@ describe("the shelf's spots (option B, approved 2026-10-11)", () => {
         if (xs.length > 1) expect(Math.max(...xs) - Math.min(...xs), id).toBeGreaterThan(SHELF.lengthMm / 2);
       }
     }
+  });
+
+  it("deals a shelf that start order would overfill longest first, each tier still in start order (C26)", () => {
+    // The fruit juice titration's bench, in the teacher's order: the burette comes after the practices' items, and in
+    // start order it would find both tiers already too full for it.
+    const kinds = ["test-tube", "reagent-bottle", "reagent-bottle", "graduated-pipette-10ml", "phenolphthalein-dropper", "wash-bottle", "waste-beaker",
+      "reagent-bottle", "ring-stand-clamp", "burette-50ml", "erlenmeyer-flask-250ml", "sample-bottle", "ph-meter", "funnel", "sample-bottle"];
+    const members = kinds.map((definitionId, i) => ({ instanceId: `${definitionId}-${i}`, definitionId }));
+    expect(shelfDealtLongestFirst(members)).toBe(true);
+    const spots = shelfSpots(members);
+    expect([...spots.values()].filter((spot) => spot.overflow)).toEqual([]);
+    expect([...spots.values()].filter((spot) => spot.place === "station")).toHaveLength(2);
+    // The two longest go to different tiers.
+    expect(spots.get("burette-50ml-9")!.tier).not.toBe(spots.get("graduated-pipette-10ml-3")!.tier);
+    for (const tier of [0, 1] as const) {
+      // Left to right in start order, apart, and within the shelf.
+      const row = members.map((member) => spots.get(member.instanceId)!).filter((spot) => spot.place === "tier" && spot.tier === tier);
+      row.forEach((spot, i) => {
+        expect(spot.centre.xMm - spot.widthMm / 2).toBeGreaterThanOrEqual(SHELF.centre.xMm - SHELF.lengthMm / 2 + SHELF.uprightMm);
+        expect(spot.centre.xMm + spot.widthMm / 2).toBeLessThanOrEqual(SHELF.centre.xMm + SHELF.lengthMm / 2 - SHELF.uprightMm);
+        if (i > 0) expect(spot.centre.xMm - spot.widthMm / 2).toBeGreaterThanOrEqual(row[i - 1].centre.xMm + row[i - 1].widthMm / 2);
+      });
+    }
+    // As on any shelf, an item keeps its spot while others leave it.
+    const instances = members.map((member, i) => ({ id: member.instanceId, definitionId: member.definitionId, location: i % 2 ? "workbench" : "shelf" }));
+    const after = shelfSpots(stableShelfOrder(instances, members.map((member) => member.instanceId)));
+    for (const member of members) expect(after.get(member.instanceId)).toEqual(spots.get(member.instanceId));
+    // The same bench with the burette's part added first fits in start order, and is dealt as before. That every shelf
+    // the 3D labs, parts and saved experiments start with is still dealt in start order is pinned in shelfRoutes.
+    const burette = members.findIndex((member) => member.definitionId === "burette-50ml");
+    expect(shelfDealtLongestFirst([members[burette], ...members.filter((_, i) => i !== burette)])).toBe(false);
   });
 
   it("matches the reagent shelf model the room draws", () => {

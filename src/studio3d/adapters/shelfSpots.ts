@@ -10,9 +10,10 @@ import type { BenchPointMm } from "./benchCoordinates";
  *
  * - **The reagent shelf** (D9 scenery, `reagent-shelf`) stands behind the working area on two tiers. An item longer
  *   than the shelf is deep lies along the tier; one too tall for the gap under the upper tier stands on the upper
- *   tier. Each of the rest goes to the tier holding fewer, so the two hold their share. On each tier the items
- *   stand left to right in start order, spread evenly along it, as a stocked shelf is: apart enough to tell, tag and
- *   take one at the Home view (touch targets of at least 44 px where the count allows).
+ *   tier. Each of the rest goes to the tier holding fewer, so the two hold their share. When that order would
+ *   overfill a tier, the rest go longest first, each to the tier with more room left (C26, 2026-11-24). On each tier
+ *   the items stand left to right in start order, spread evenly along it, as a stocked shelf is: apart enough to
+ *   tell, tag and take one at the Home view (touch targets of at least 44 px where the count allows).
  * - **The side station** is the bench's continuation past its right end (decided 2026-10-11). The large stations
  *   (ring stand, analytical balance, Bunsen burner, spectrophotometer; decision 2 and its fidelity note) stand
  *   there in rows, back to front, in start order: each model that declares it, and anything too deep for a tier
@@ -150,23 +151,26 @@ export const isLargeStation = (definitionId: string, entry = equipment3dEntry(de
   return Math.min(extent.x[1] - extent.x[0], extent.y[1] - extent.y[0]) > TIER_DEPTH_MM;
 };
 
+type EntryFor = (definitionId: string) => Equipment3DEntry | undefined;
+type TierItem = ShelfMember & { extent: Extent; yawDeg: number };
+
+const width = (extent: Extent) => extent.x[1] - extent.x[0];
+const tierRoom = tierXMax - tierXMin;
+const isTall = (item: TierItem) => item.extent.height > LOWER_TIER_CLEAR_MM - HEADROOM_MM;
+
 /**
- * One spot per member, in the order given (start order first, stableShelfOrder). Pure and deterministic: the same
- * members give the same spots. `entryFor` is the registry lookup, replaceable in tests.
+ * The members sorted out: the side station's, the start items on the tiers (each with its tier) and the late ones.
+ * Tall items stand on the upper tier. Each of the rest, in start order, goes to the tier holding fewer (the one with
+ * more room left on a tie, then the lower) if it fits there, else to the other: an even count keeps neighbours apart.
+ * When that leaves a tier overfull (a long item met tiers already partly filled), the rest are dealt again longest
+ * first, each to the tier with more room left (the lower on a tie), so they fit wherever they can (C26, 2026-11-24).
+ * Only the tiers change: each tier still stands its items in start order, and a shelf that fits in start order is
+ * dealt exactly as before.
  */
-export const shelfSpots = (
-  members: readonly ShelfMember[],
-  entryFor: (definitionId: string) => Equipment3DEntry | undefined = equipment3dEntry,
-): Map<string, ShelfSpot> => {
-  const spots = new Map<string, ShelfSpot>();
-  type TierItem = ShelfMember & { extent: Extent; yawDeg: number };
+const dealShelf = (members: readonly ShelfMember[], entryFor: EntryFor) => {
   const station: Array<ShelfMember & { extent: Extent }> = [];
   const items: TierItem[] = [];
   const late: TierItem[] = [];
-  const width = (extent: Extent) => extent.x[1] - extent.x[0];
-  const tierRoom = tierXMax - tierXMin;
-  const isTall = (item: TierItem) => item.extent.height > LOWER_TIER_CLEAR_MM - HEADROOM_MM;
-
   for (const member of members) {
     const entry = entryFor(member.definitionId);
     const raw = drawnExtent(entry);
@@ -180,26 +184,54 @@ export const shelfSpots = (
     (member.late ? late : items).push(item);
   }
 
-  // Tall items stand on the upper tier. Each of the rest, in start order, goes to the tier holding fewer (the one with
-  // more room left on a tie, then the lower) if it fits there, else to the other: an even count keeps neighbours apart.
-  const used: [number, number] = [0, 0];
-  const count: [number, number] = [0, 0];
-  const tierOf = new Map<string, 0 | 1>();
-  for (const item of items.filter(isTall)) {
-    tierOf.set(item.instanceId, 1);
-    used[1] += width(item.extent) + GAP_MM;
-    count[1] += 1;
-  }
-  for (const item of items) {
-    if (tierOf.has(item.instanceId)) continue;
-    const need = width(item.extent) + GAP_MM;
-    const roomier: 0 | 1 = count[0] !== count[1] ? (count[0] < count[1] ? 0 : 1) : used[0] <= used[1] ? 0 : 1;
-    const other: 0 | 1 = roomier === 0 ? 1 : 0;
-    const tier = used[roomier] + need - GAP_MM <= tierRoom || used[other] + need - GAP_MM > tierRoom ? roomier : other;
-    tierOf.set(item.instanceId, tier);
-    used[tier] += need;
-    count[tier] += 1;
-  }
+  const deal = (longestFirst: boolean) => {
+    const used: [number, number] = [0, 0];
+    const count: [number, number] = [0, 0];
+    const tierOf = new Map<string, 0 | 1>();
+    for (const item of items.filter(isTall)) {
+      tierOf.set(item.instanceId, 1);
+      used[1] += width(item.extent) + GAP_MM;
+      count[1] += 1;
+    }
+    // Longest first keeps start order among equals (the sort is stable).
+    const order = longestFirst ? [...items].sort((a, b) => width(b.extent) - width(a.extent)) : items;
+    for (const item of order) {
+      if (tierOf.has(item.instanceId)) continue;
+      const need = width(item.extent) + GAP_MM;
+      let tier: 0 | 1;
+      if (longestFirst) tier = used[0] <= used[1] ? 0 : 1;
+      else {
+        const roomier: 0 | 1 = count[0] !== count[1] ? (count[0] < count[1] ? 0 : 1) : used[0] <= used[1] ? 0 : 1;
+        const other: 0 | 1 = roomier === 0 ? 1 : 0;
+        tier = used[roomier] + need - GAP_MM <= tierRoom || used[other] + need - GAP_MM > tierRoom ? roomier : other;
+      }
+      tierOf.set(item.instanceId, tier);
+      used[tier] += need;
+      count[tier] += 1;
+    }
+    // A tier is overfull when its items and the gaps between them are longer than its room (as `fits` below).
+    const overfull = used.some((length) => length - GAP_MM > tierRoom + 0.01);
+    return { tierOf, overfull };
+  };
+  const inStartOrder = deal(false);
+  const longestFirst = inStartOrder.overfull;
+  return { station, items, late, tierOf: longestFirst ? deal(true).tierOf : inStartOrder.tierOf, longestFirst };
+};
+
+/**
+ * Whether the start order would overfill a tier, so the shelf deals its items longest first (C26). Every shelf a
+ * shipped 3D experiment had before C26 fits in start order, so none of them moved; a test pins it.
+ */
+export const shelfDealtLongestFirst = (members: readonly ShelfMember[], entryFor: EntryFor = equipment3dEntry): boolean =>
+  dealShelf(members, entryFor).longestFirst;
+
+/**
+ * One spot per member, in the order given (start order first, stableShelfOrder). Pure and deterministic: the same
+ * members give the same spots. `entryFor` is the registry lookup, replaceable in tests.
+ */
+export const shelfSpots = (members: readonly ShelfMember[], entryFor: EntryFor = equipment3dEntry): Map<string, ShelfSpot> => {
+  const spots = new Map<string, ShelfSpot>();
+  const { station, items, late, tierOf } = dealShelf(members, entryFor);
 
   const shelfY = SHELF.centre.yMm;
   const place = (item: TierItem, tier: 0 | 1, left: number, overflow: boolean) => {

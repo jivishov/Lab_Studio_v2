@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { compileBundledLabCompositionWithPolicy } from "../../data/bundledCatalogPolicyBoundary";
@@ -8,9 +8,11 @@ import { createRuntimeState, type RuntimeDefinition } from "../../runtime";
 import { autoPlay } from "../check/autoPlay";
 import { catalogueTechnique, loadCatalogue, type CatalogueFile } from "../experiment/catalogue";
 import { specialisedTechniques } from "../experiment/compose";
+import { shelfDealtLongestFirst, stableShelfOrder } from "../adapters/shelfSpots";
 import { applyLab3DSetup, type Lab3DSummary } from "../labs3dSetup";
 import { describeTechnique } from "../studio/techniqueCatalog";
 import { shelfLaidOut, shelfObserver } from "./shelfLayout";
+import { builtOf, EVIDENCE, library as partsLibrary } from "./support/experimentLibrary";
 
 /**
  * Tray-to-shelf build, phase 4: every 3D technique and lab starts with its items on the shelf or at the side station,
@@ -68,6 +70,9 @@ const play = (technique: TechniqueDefinition, answers?: Record<string, string>):
   return result.state;
 };
 
+/** The parts that only calculate: they bring nothing to the shelf. */
+const EMPTY_SHELVES = ["hard-water-calculation-practice.json", "standardization-mean-3d.json", "sample-mean-3d.json"];
+
 describe("every 3D technique and lab, with the shelf in place of the tray", () => {
   it("covers the seven practice versions, the four 2D techniques that open in 3D, and the four labs", () => {
     expect(practice).toHaveLength(7);
@@ -90,5 +95,28 @@ describe("every 3D technique and lab, with the shelf in place of the tray", () =
   it.each(labs.map((entry) => entry.id))("the %s lab starts with its items on the shelf or at the side station, each on its own spot", async (id) => {
     const lab = await compileLab(labs.find((entry) => entry.id === id)!);
     shelfLaidOut(createRuntimeState(lab), lab as never, id);
+  });
+
+  it("deals every shelf a 3D lab, part or saved experiment starts with in start order, as before C26, but the fruit juice titration's", async () => {
+    // C26 (2026-11-24): a shelf whose start order would overfill a tier is dealt longest first. A shelf that fits in
+    // start order is dealt exactly as before, so this list is every start shelf whose layout C26 changed.
+    const shelves: Array<{ id: string; definition: RuntimeDefinition }> = [];
+    for (const file of new Set([...practice, ...library.parts].map((entry) => entry.file))) {
+      shelves.push({ id: file, definition: read(`public/techniques-3d/${file}`) });
+    }
+    for (const id of Object.keys(PLAYS)) {
+      shelves.push({ id, definition: applyTechniqueConfiguration(opensIn3D.find((t) => t.id === id)!, PLAYS[id].config) as never });
+    }
+    for (const entry of labs) shelves.push({ id: entry.id, definition: await compileLab(entry) });
+    const { build } = await partsLibrary();
+    for (const file of readdirSync(EVIDENCE).filter((name) => name.endsWith(".experiment.json"))) {
+      const document = JSON.parse(readFileSync(join(EVIDENCE, file), "utf8"));
+      shelves.push({ id: file, definition: builtOf(await build(document)).lab as never });
+    }
+    const starts = shelves.map(({ id, definition }) => ({ id, order: stableShelfOrder(createRuntimeState(definition).equipmentInstances, undefined) }));
+    // Only the calculation parts start with nothing on the shelf.
+    expect(starts.filter(({ order }) => order.length === 0).map(({ id }) => id)).toEqual(EMPTY_SHELVES);
+    expect(starts.filter(({ order }) => order.length > 0).length).toBeGreaterThan(40);
+    expect(starts.filter(({ order }) => shelfDealtLongestFirst(order)).map(({ id }) => id)).toEqual(["S19_fruit_juice_titration.experiment.json"]);
   });
 });
