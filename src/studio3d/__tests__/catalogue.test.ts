@@ -53,8 +53,10 @@ describe("the parts library", () => {
       "photometer-transmittance generic",
       "timed-reaction generic",
       "timed-reading generic",
-      // The titration pack (S19, 2026-11-23): the burette set up in its stand and conditioned with titrant.
+      // The titration pack (S19, 2026-11-23): the burette set up in its stand and conditioned with titrant; one
+      // titration of the iron(II) standard that gives the permanganate's molarity (2026-11-24).
       "burette-preparation generic",
+      "permanganate-standardization generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -115,8 +117,9 @@ describe("the parts library", () => {
     const techniques = catalogueTechniques(catalogue);
     // Mix a Dilution from Measured Volumes (S19, the absorbance pack) added two: its default and its preset; Blank the
     // Spectrophotometer, Read a Sample's Absorbance, Start a Timed Reaction and Read Absorbance at a Set Time two each;
-    // Read a Sample's Percent Transmittance two more (2026-11-23). Prepare a Burette (the titration pack) one: its default.
-    expect(techniques).toHaveLength(37);
+    // Read a Sample's Percent Transmittance two more (2026-11-23). Prepare a Burette (the titration pack) one: its default;
+    // Standardize the Permanganate one more (2026-11-24).
+    expect(techniques).toHaveLength(38);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

@@ -247,6 +247,27 @@ const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Read Absorbance at a Set Time", "timed-reading-practice", [], "completes in 9 steps", []),
   // The titration pack (S19, 2026-11-23): Prepare a Burette has no practice version, so it is judged as its composable part.
   ...eachKind("ok", "Prepare a Burette", "burette-preparation-3d", ["titration-flask-1 as erlenmeyer-flask-125ml"], "completes in 5 steps", []),
+  // Standardize the Permanganate (2026-11-24): the automatic player adds titrant in large portions, then small ones, so
+  // one trial takes 136 steps. It never sees bubbles in the tip and never rejects a trial, so the tip check's and the
+  // decision's other ways and the rejected trial's four steps go unchecked here; the hydrogen peroxide experiment's
+  // test plays them.
+  ...eachKind("ok", "Standardize the Permanganate", "permanganate-standardization-3d", [
+    "titration-flask-1 as erlenmeyer-flask-125ml",
+    ...["distilled-water-bottle", "propanol-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+      .map((kind) => `analyte-bottle-1 as ${kind}`),
+    ...["distilled-water-bottle", "propanol-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+      .map((kind) => `acid-bottle-1 as ${kind}`),
+    "graduated-cylinder-1 as graduated-cylinder-10ml",
+    "graduated-cylinder-1 as graduated-cylinder-25ml",
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 136 steps; 6 warnings", [
+    "warning unchecked-path part--check-tip-node",
+    "warning unchecked-path part--deliver-decide-node",
+    "warning unchecked-path part--deliver-retry-dispose-node",
+    "warning unchecked-path part--deliver-retry-dispose-rinse-node",
+    "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
+    "warning unchecked-path part--deliver-retry-reset-node",
+  ]),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

@@ -328,7 +328,7 @@ describe("The parts library in experiment mode", () => {
       ["Weighing", ["weighing-3d"]],
       ["Spectrophotometry", ["photometer-blank-3d", "photometer-reading-3d", "photometer-transmittance-3d", "timed-reaction-3d",
         "timed-reading-3d"]],
-      ["Titration", ["burette-preparation-3d"]],
+      ["Titration", ["burette-preparation-3d", "permanganate-standardization-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
     // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part
@@ -849,8 +849,10 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // a Set Time added 3, none with a choice. Read a Sample's Percent Transmittance (2026-11-23) added 4, none with a
     // choice, as Read a Sample's Absorbance. Prepare a Burette (the titration pack, 2026-11-23) added 5, 1 with a
     // choice: the titration flask, 250 mL or 125 mL; the ring stand with burette clamp, the burette, the titrant's
-    // reagent bottle and the waste beaker are each the only kind that does the job.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 36, all: 102 });
+    // reagent bottle and the waste beaker are each the only kind that does the job. Standardize the Permanganate
+    // (2026-11-24) added 11, 5 with a choice: the flask, the iron(II) standard's and the acid's bottles, the cylinder and
+    // the wash bottle.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 41, all: 113 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

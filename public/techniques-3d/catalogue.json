@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-695e53f2",
+  "version": "catalogue-fnv1a-74e83f3d",
   "parts": [
     {
       "schemaVersion": 1,
@@ -4065,6 +4065,274 @@
         "process/nodes/#position-flask-node/description": "Stand the {{item.titration-flask-1}} on the stand's base, under the burette's tip.",
         "process/nodes/#condition-burette-node/description": "Condition the empty burette directly through its open mouth with {{config.conditioningVolumeMl}} mL of the titrant from the {{item.titrant-bottle-1}}. Filling through the funnel is a later operation.",
         "process/nodes/#discard-rinsate-node/description": "Drain the conditioning portion into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "permanganate-standardization",
+      "generic": true,
+      "title": "Standardize the Permanganate",
+      "description": "One titration of the iron(II) standard with the permanganate in the clamped burette, to the first lasting faint pink, and the permanganate's molarity worked out from it.",
+      "family": "titration",
+      "basedOn": "redox-titration",
+      "techniqueId": "permanganate-standardization-3d",
+      "file": "permanganate-standardization-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "ring-stand-1",
+          "label": "the stand holding the burette",
+          "kind": "ring-stand-clamp",
+          "allowedKinds": [
+            "ring-stand-clamp"
+          ]
+        },
+        {
+          "itemId": "burette-1",
+          "label": "the burette",
+          "kind": "burette-50ml",
+          "allowedKinds": [
+            "burette-50ml"
+          ]
+        },
+        {
+          "itemId": "titration-flask-1",
+          "label": "the flask the titration is done in",
+          "kind": "erlenmeyer-flask-250ml",
+          "allowedKinds": [
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        },
+        {
+          "itemId": "titrant-bottle-1",
+          "label": "the bottle of titrant",
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "reagent-bottle"
+          ]
+        },
+        {
+          "itemId": "analyte-bottle-1",
+          "label": "the bottle of iron(II) standard",
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "propanol-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "acid-bottle-1",
+          "label": "the bottle of sulfuric acid",
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "propanol-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the cylinder the standard is measured in",
+          "kind": "graduated-cylinder",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-10ml",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "graduated-pipette-1",
+          "label": "the pipette the acid is measured in",
+          "kind": "graduated-pipette-10ml",
+          "allowedKinds": [
+            "graduated-pipette-10ml"
+          ]
+        },
+        {
+          "itemId": "funnel-1",
+          "label": "the funnel the burette is filled through",
+          "kind": "funnel",
+          "allowedKinds": [
+            "funnel"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the wash bottle",
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "waste-beaker-1",
+          "label": "the waste beaker",
+          "kind": "waste-beaker",
+          "allowedKinds": [
+            "waste-beaker"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "titrant",
+          "label": "the titrant",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "Potassium permanganate solution",
+            "kind": "solution",
+            "visualState": "permanganate-solution",
+            "solutes": [
+              {
+                "id": "potassium-permanganate",
+                "label": "Potassium permanganate",
+                "amount": 0.00489792,
+                "unit": "mol"
+              }
+            ]
+          },
+          "items": [
+            "titrant-bottle-1"
+          ]
+        },
+        {
+          "id": "standard",
+          "label": "the iron(II) standard",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "0.100 M Fe(NH4)2(SO4)2 solution",
+            "kind": "solution",
+            "visualState": "redox-colorless-solution",
+            "solutes": [
+              {
+                "id": "iron-ii",
+                "label": "Fe2+",
+                "amount": 0.01,
+                "unit": "mol"
+              }
+            ]
+          },
+          "items": [
+            "analyte-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "aliquotVolumeMl",
+          "label": "Iron(II) standard in each trial",
+          "unit": "mL",
+          "min": 0,
+          "help": "Measured in the graduated cylinder. The hydrogen peroxide titration uses 10 mL; the runtime refuses an aliquot one burette could not titrate.",
+          "valueType": "number",
+          "defaultValue": 10
+        },
+        {
+          "slot": "acidVolumeMl",
+          "label": "6 M sulfuric acid added to each aliquot",
+          "unit": "mL",
+          "min": 0,
+          "help": "Measured with the graduated pipette. The hydrogen peroxide titration adds 5 mL; the runtime refuses a dose too small for the aliquot.",
+          "valueType": "number",
+          "defaultValue": 5
+        },
+        {
+          "slot": "tipPurgeMl",
+          "label": "Titrant run through the tip after filling",
+          "unit": "mL",
+          "min": 0,
+          "help": "Clears the air from the burette's tip into the waste. The shipped titration uses 0.2 mL.",
+          "valueType": "number",
+          "defaultValue": 0.2
+        },
+        {
+          "slot": "maximumIncrementMl",
+          "label": "Largest single addition",
+          "unit": "mL",
+          "min": 0,
+          "help": "The most the student may add from the burette at once. The shipped titration allows 1 mL.",
+          "valueType": "number",
+          "defaultValue": 1
+        },
+        {
+          "slot": "endpointWindowMl",
+          "label": "How close to the endpoint counts",
+          "unit": "mL",
+          "min": 0,
+          "help": "An endpoint accepted within this volume of the true one passes. The shipped titration uses 0.05 mL.",
+          "valueType": "number",
+          "defaultValue": 0.05
+        },
+        {
+          "slot": "persistenceSeconds",
+          "label": "How long the endpoint colour must last",
+          "unit": "s",
+          "min": 0,
+          "help": "The student waits this long before accepting the endpoint. The shipped titration uses 5 s.",
+          "valueType": "number",
+          "defaultValue": 5
+        },
+        {
+          "slot": "rinseVolumeMl",
+          "label": "Rinse water for the emptied flask",
+          "unit": "mL",
+          "min": 0,
+          "help": "Deionized water squirted round the flask after each trial, then poured to waste. The shipped titration uses 2 mL.",
+          "valueType": "number",
+          "defaultValue": 2
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "titrant-molarity",
+          "kind": "calculation",
+          "unit": "M KMnO4",
+          "label": "the permanganate's molarity from this trial",
+          "actionId": "calculate"
+        }
+      ],
+      "handsOn": {
+        "receives": "burette-1",
+        "passes": "burette-1"
+      },
+      "capacity": [],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#titrant-bottle-1/label": "{{material.titrant}}",
+        "initialState/equipment/#analyte-bottle-1/label": "{{material.standard}}",
+        "process/nodes/#measure-aliquot-node/description": "Measure {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} in the {{item.graduated-cylinder-1}}.",
+        "process/nodes/#transfer-aliquot-node/description": "Pour the measured aliquot from the {{item.graduated-cylinder-1}} into the {{item.titration-flask-1}} under the burette.",
+        "process/nodes/#measure-acid-node/description": "Draw {{config.acidVolumeMl}} mL of the {{item.acid-bottle-1}} into the {{item.graduated-pipette-1}}. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.",
+        "process/nodes/#acidify-analyte-node/description": "Run the acid from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}}.",
+        "process/nodes/#seat-funnel-node/description": "Seat the {{item.funnel-1}} upright in the burette's open top.",
+        "process/nodes/#refill-burette-node/description": "Pour the titrant from the {{item.titrant-bottle-1}} through the funnel into the burette.",
+        "process/nodes/#purge-tip-node/description": "Open the stopcock and run {{config.tipPurgeMl}} mL of titrant through the tip into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run.",
+        "process/nodes/#discard-mixture-node/description": "Pour the titrated mixture into the {{item.waste-beaker-1}}. Route the spent mixture only through the instructor-designated redox waste container.",
+        "process/nodes/#discard-mixture-rinse-node/description": "Squirt {{config.rinseVolumeMl}} mL of water from the {{item.wash-bottle-1}} round the inside of the flask.",
+        "process/nodes/#discard-mixture-discard-rinse-node/description": "Pour the rinsings into the {{item.waste-beaker-1}}.",
+        "process/nodes/#deliver-retry-dispose-node/description": "Pour the rejected mixture into the {{item.waste-beaker-1}}. Route the spent mixture only through the instructor-designated redox waste container.",
+        "process/nodes/#deliver-retry-dispose-rinse-node/description": "Squirt {{config.rinseVolumeMl}} mL of water from the {{item.wash-bottle-1}} round the inside of the flask.",
+        "process/nodes/#deliver-retry-dispose-discard-rinse-node/description": "Pour the rinsings into the {{item.waste-beaker-1}}."
       }
     }
   ]
