@@ -1,15 +1,10 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { displayedReading, instrumentDisplay } from "../adapters/instrumentDisplay";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
-import { buildFromDocument, type BuildResult } from "../experiment/build";
-import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
-import { declaredIn } from "../experiment/connections";
 import type { ExperimentDocument } from "../experiment/document";
-import type { PartChoices } from "../experiment/partChoices";
 import { addPart, assignJob, settleStoppers } from "../studio/experiment/experimentEdits";
+import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
 
 /**
  * Read a Sample's Percent Transmittance (stage S19, the colour and absorbance pack, 2026-11-23), against the parts
@@ -21,30 +16,12 @@ import { addPart, assignJob, settleStoppers } from "../studio/experiment/experim
  * him (C22). The two end standards are left out: the 10 mL stock / 0 mL water one is read straight from the stock,
  * and the 0 mL stock / 10 mL water one is the water blank.
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
-const evidence = async (file: string) =>
-  JSON.parse(await readFile(join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence", file), "utf8")) as ExperimentDocument;
 const SAVED = "S19_blue1_calibration.experiment.json";
 /** Each standard: mL of stock and of water, its concentration in micromolar (2.31 x stock / 10), and the app's %T. */
 const STANDARDS: Array<[string, number, number]> = [
   ["8-2", 1.848, 58], ["6-4", 1.386, 65.1], ["4-6", 0.924, 77], ["3-7", 0.693, 81], ["2-8", 0.462, 87], ["1-9", 0.231, 95],
 ];
 const TAGS = STANDARDS.map(([tag]) => tag);
-
-const library = async () => {
-  const catalogue: Catalogue = await loadCatalogue(readPublic);
-  const resolve = (part: string, choices: PartChoices) => resolvePart(catalogue, part, choices);
-  const toAdd = async (id: string) => ({ entry: catalogueTechnique(catalogue, id)!, technique: await resolve(id, {}) });
-  const build = (document: ExperimentDocument) =>
-    buildFromDocument({ document, resolvePart: resolve, authority: "teacher", declared: declaredIn(catalogue) });
-  return { catalogue, toAdd, build };
-};
-const errors = (diagnostics: Array<{ severity: string; message: string }>) => diagnostics.filter((entry) => entry.severity !== "info");
-const builtOf = (result: BuildResult) => {
-  if (!result.ok) throw new Error(result.diagnostics.map((entry) => entry.message).join("\n"));
-  return result.built;
-};
 
 describe("The percent transmittance part", () => {
   it("reads six Blue #1 standards and turns each reading into absorbance in the experiment S19 saved", async () => {

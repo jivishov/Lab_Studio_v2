@@ -1,13 +1,8 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
-import { buildFromDocument, type BuildResult } from "../experiment/build";
-import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
-import { declaredIn } from "../experiment/connections";
 import type { ExperimentDocument } from "../experiment/document";
-import type { PartChoices } from "../experiment/partChoices";
 import { addPart, removePart, settleStoppers } from "../studio/experiment/experimentEdits";
+import { errors, evidence, labOf, library } from "./support/experimentLibrary";
 
 /**
  * Mix a Dilution from Measured Volumes (stage S19, the colour and absorbance pack, 2026-11-22): one standard of a
@@ -15,32 +10,16 @@ import { addPart, removePart, settleStoppers } from "../studio/experiment/experi
  * crystal violet series' four standards; composed after Make a Solution, the part takes the stopper out of the stock
  * flask first (C20), as Dilute does.
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 const STOCK = "stock-bottle-1";
 const STOPPER_JOB = "stock-stopper-1";
 /** The experiment S19 saved: four crystal violet standards from one stock bottle, one cylinder and one water bottle. */
 const SAVED = "S19_cv_standards.experiment.json";
 
-const library = async () => {
-  const catalogue: Catalogue = await loadCatalogue(readPublic);
-  const resolve = (part: string, choices: PartChoices) => resolvePart(catalogue, part, choices);
-  const toAdd = async (id: string) => ({ entry: catalogueTechnique(catalogue, id)!, technique: await resolve(id, {}) });
-  const build = (document: ExperimentDocument) =>
-    buildFromDocument({ document, resolvePart: resolve, authority: "teacher", declared: declaredIn(catalogue) });
-  return { catalogue, toAdd, build };
-};
-const errors = (diagnostics: Array<{ severity: string; message: string }>) => diagnostics.filter((entry) => entry.severity !== "info");
-const labOf = (result: BuildResult) => {
-  if (!result.ok) throw new Error(result.diagnostics.map((entry) => entry.message).join("\n"));
-  return result.built.lab;
-};
-
 describe("Mix a Dilution from Measured Volumes", () => {
   it("makes the shipped series' four crystal violet standards in the experiment S19 saved", async () => {
     const { catalogue, build } = await library();
-    const document = JSON.parse(await readFile(join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence", SAVED), "utf8")) as ExperimentDocument;
+    const document = await evidence(SAVED);
     // No part hands its stock on stoppered, so the Studio would leave the document as it is.
     expect(settleStoppers(document, catalogue)).toBe(document);
     const result = await build(document);
@@ -74,7 +53,7 @@ describe("Mix a Dilution from Measured Volumes", () => {
     // The weighing pack's saved experiment (weigh, make up 0.100 M sodium carbonate, dilute), with Dilute swapped for
     // this part as the Studio does it: removed, then added after Make a Solution.
     const { toAdd, build, catalogue } = await library();
-    const saved = JSON.parse(await readFile(join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence", "S19_weighing_solutions.experiment.json"), "utf8")) as ExperimentDocument;
+    const saved = await evidence("S19_weighing_solutions.experiment.json");
     const added = addPart(removePart(saved, "dilute", catalogue), await toAdd("measured-dilution-3d"), undefined, catalogue);
     const [, make, mix] = added.parts;
     expect(mix.part).toBe("measured-dilution-3d");

@@ -1,14 +1,8 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
-import { buildFromDocument, type BuildResult } from "../experiment/build";
-import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
-import { declaredIn } from "../experiment/connections";
-import type { ExperimentDocument } from "../experiment/document";
-import type { PartChoices } from "../experiment/partChoices";
 import { addPart, assignJob, settleStoppers } from "../studio/experiment/experimentEdits";
+import { errors, evidence, labOf, library } from "./support/experimentLibrary";
 
 /**
  * Blank the Spectrophotometer and Read a Sample's Absorbance (stage S19, the colour and absorbance pack, 2026-11-22),
@@ -17,28 +11,10 @@ import { addPart, assignJob, settleStoppers } from "../studio/experiment/experim
  * calibration line: the shipped Crystal Violet Spectrophotometer Calibration without its 25 micromolar point, which
  * is read straight from the stock bottle, and a bottle cannot do the reading part's test tube's job.
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
-const evidence = async (file: string) =>
-  JSON.parse(await readFile(join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence", file), "utf8")) as ExperimentDocument;
 /** The experiment S19 saved, and the four standards it starts from. */
 const SAVED = "S19_cv_calibration.experiment.json";
 const STANDARDS = "S19_cv_standards.experiment.json";
 const TAGS = ["05", "10", "15", "20"];
-
-const library = async () => {
-  const catalogue: Catalogue = await loadCatalogue(readPublic);
-  const resolve = (part: string, choices: PartChoices) => resolvePart(catalogue, part, choices);
-  const toAdd = async (id: string) => ({ entry: catalogueTechnique(catalogue, id)!, technique: await resolve(id, {}) });
-  const build = (document: ExperimentDocument) =>
-    buildFromDocument({ document, resolvePart: resolve, authority: "teacher", declared: declaredIn(catalogue) });
-  return { catalogue, toAdd, build };
-};
-const errors = (diagnostics: Array<{ severity: string; message: string }>) => diagnostics.filter((entry) => entry.severity !== "info");
-const labOf = (result: BuildResult) => {
-  if (!result.ok) throw new Error(result.diagnostics.map((entry) => entry.message).join("\n"));
-  return result.built.lab;
-};
 
 describe("The spectrophotometer parts", () => {
   it("read the four crystal violet standards and fit the calibration line in the experiment S19 saved", async () => {

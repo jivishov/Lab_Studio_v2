@@ -1,15 +1,9 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { displayedReading, instrumentDisplay } from "../adapters/instrumentDisplay";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
-import { buildFromDocument, type BuildResult } from "../experiment/build";
-import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
-import { declaredIn } from "../experiment/connections";
-import type { ExperimentDocument } from "../experiment/document";
-import type { PartChoices } from "../experiment/partChoices";
 import { addPart, assignJob, settleStoppers } from "../studio/experiment/experimentEdits";
+import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
 
 /**
  * Start a Timed Reaction and Read Absorbance at a Set Time (stage S19, the colour and absorbance pack, 2026-11-22),
@@ -18,30 +12,11 @@ import { addPart, assignJob, settleStoppers } from "../studio/experiment/experim
  * cuvette at the shipped eight times, and the shipped integrated rate-law steps: the readings turned into
  * concentrations with the calibration line, the three plots fitted, the order chosen and k* worked out.
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
-const evidence = async (file: string) =>
-  JSON.parse(await readFile(join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence", file), "utf8")) as ExperimentDocument;
 /** The experiment S19 saved, and the calibration it continues. */
 const SAVED = "S19_cv_fading.experiment.json";
 const CALIBRATION = "S19_cv_calibration.experiment.json";
 /** The shipped Rate Law of Crystal Violet Fading's eight readings (kinetics-reading-1 to -8): time in s, absorbance. */
 const READINGS: Array<[number, number]> = [[15, 0.397], [45, 0.277], [75, 0.193], [105, 0.134], [135, 0.094], [165, 0.065], [195, 0.046], [225, 0.032]];
-
-const library = async () => {
-  const catalogue: Catalogue = await loadCatalogue(readPublic);
-  const resolve = (part: string, choices: PartChoices) => resolvePart(catalogue, part, choices);
-  const toAdd = async (id: string) => ({ entry: catalogueTechnique(catalogue, id)!, technique: await resolve(id, {}) });
-  const build = (document: ExperimentDocument) =>
-    buildFromDocument({ document, resolvePart: resolve, authority: "teacher", declared: declaredIn(catalogue) });
-  const job = (part: string, itemId: string) => catalogue.parts.find((entry) => entry.id === part)!.jobs.find((entry) => entry.itemId === itemId)!;
-  return { catalogue, toAdd, build, job };
-};
-const errors = (diagnostics: Array<{ severity: string; message: string }>) => diagnostics.filter((entry) => entry.severity !== "info");
-const builtOf = (result: BuildResult) => {
-  if (!result.ok) throw new Error(result.diagnostics.map((entry) => entry.message).join("\n"));
-  return result.built;
-};
 
 describe("The timed reaction parts", () => {
   it("start the crystal violet fading, read it eight times and find the rate law in the experiment S19 saved", async () => {

@@ -1,18 +1,11 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { TitrationModelDefinition } from "../../domain/types";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
-import { buildFromDocument, type BuildResult } from "../experiment/build";
-import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
-import { declaredIn } from "../experiment/connections";
-import type { DocumentPart, ExperimentDocument } from "../experiment/document";
-import type { PartChoices } from "../experiment/partChoices";
+import type { ExperimentDocument } from "../experiment/document";
 import type { PartContentsMaterial } from "../experiment/partSheet";
-import {
-  addPart, assignJob, blankExperiment, connectResult, renamePart, setContentsMaterial, setExperimentInfo, writeBenchItem,
-} from "../studio/experiment/experimentEdits";
+import { blankExperiment, setContentsMaterial, setExperimentInfo, writeBenchItem } from "../studio/experiment/experimentEdits";
+import { builtOf, errors, evidence as saved, library, readPublic, studioSession } from "./support/experimentLibrary";
 
 /**
  * Determine Hydrogen Peroxide by Redox Titration (stage S19, the titration pack, 2026-11-24): the pack's parts on one
@@ -26,11 +19,8 @@ import {
  * thing the Studio cannot do: choose which titration chemistry a part uses. Each trial part brings Sample A's, so the
  * two Sample B trials are bound to the lab's `sample-b-peroxide` by hand (`byHand` below).
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
-const EVIDENCE = join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence");
 const SAVED = "S19_peroxide_titration.experiment.json";
-const evidence = async () => JSON.parse(await readFile(join(EVIDENCE, SAVED), "utf8")) as ExperimentDocument;
+const evidence = () => saved(SAVED);
 
 interface ShippedLab {
   title: string;
@@ -42,20 +32,6 @@ interface ShippedLab {
 }
 const shippedLab = async () => (await readPublic("labs", "hydrogen-peroxide-redox-titration.json")) as ShippedLab;
 
-const library = async () => {
-  const catalogue: Catalogue = await loadCatalogue(readPublic);
-  const resolve = (part: string, choices: PartChoices) => resolvePart(catalogue, part, choices);
-  const toAdd = async (id: string) => ({ entry: catalogueTechnique(catalogue, id)!, technique: await resolve(id, {}) });
-  const build = (document: ExperimentDocument) =>
-    buildFromDocument({ document, resolvePart: resolve, authority: "teacher", declared: declaredIn(catalogue) });
-  return { catalogue, toAdd, build };
-};
-const errors = (diagnostics: Array<{ severity: string; message: string }>) => diagnostics.filter((entry) => entry.severity !== "info");
-const builtOf = (result: BuildResult) => {
-  if (!result.ok) throw new Error(result.diagnostics.map((entry) => entry.message).join("\n"));
-  return result.built;
-};
-
 /** Every item a trial shares with the standardization before it: all but the bottle it titrates. */
 const SHARED = ["ring-stand-1", "titration-flask-1", "titrant-bottle-1", "acid-bottle-1", "funnel-1", "wash-bottle-1", "waste-beaker-1", "graduated-pipette-1"];
 
@@ -63,32 +39,15 @@ const SHARED = ["ring-stand-1", "titration-flask-1", "titrant-bottle-1", "acid-b
 const inTheStudio = async () => {
   const { catalogue, toAdd } = await library();
   const lab = await shippedLab();
-  let document = setExperimentInfo(blankExperiment(), {
+  const studio = studioSession({ catalogue, toAdd }, setExperimentInfo(blankExperiment(), {
     title: "Determine Hydrogen Peroxide by Redox Titration",
     description: "Prepare the burette, standardize the permanganate three times against the iron(II) standard, then titrate two hydrogen peroxide samples twice each and report each sample's percent H2O2 by mass.",
     audience: lab.audience,
     // The lab's first three goals: its fourth, the class comparison, has no part here.
     learningGoals: lab.learningGoals.slice(0, 3),
     safetyNotes: lab.safetyNotes,
-  });
-  const jobsOf = (part: DocumentPart) => catalogue.parts.find((entry) => entry.techniqueId === part.part || entry.presets.some((preset) => preset.id === part.part))!.jobs;
-  const add = async (id: string, title: string) => {
-    document = addPart(document, await toAdd(id), undefined, catalogue);
-    const instanceId = document.parts.at(-1)!.instanceId;
-    document = renamePart(document, instanceId, title);
-    return instanceId;
-  };
-  const partNamed = (instanceId: string) => document.parts.find((part) => part.instanceId === instanceId)!;
-  /** Gives each of the part's listed jobs to the bench item that does it in `from`. */
-  const share = (instanceId: string, from: string, itemIds: string[]) => {
-    for (const itemId of itemIds) {
-      const job = jobsOf(partNamed(instanceId)).find((entry) => entry.itemId === itemId)!;
-      document = assignJob(document, instanceId, job, partNamed(from).items[itemId]);
-    }
-  };
-  const connect = (instanceId: string, slot: string, part: string, output: string) => {
-    document = connectResult(document, instanceId, slot, { part, output }, catalogue);
-  };
+  }));
+  const { add, share, connect } = studio;
 
   const prepare = await add("burette-preparation-3d", "Prepare the burette");
   const standardizations: string[] = [];
@@ -123,16 +82,16 @@ const inTheStudio = async () => {
   // part's material), then its concentration on the bench.
   const input = catalogue.parts.find((entry) => entry.id === "peroxide-sample")!.materials.find((entry) => entry.id === "sample") as PartContentsMaterial;
   for (const trial of sampleB) {
-    document = setContentsMaterial(document, trial, input, {
+    studio.edit((document) => setContentsMaterial(document, trial, input, {
       label: "Assigned H2O2 Sample B (label claim 6.0%)",
       kind: "solution",
       visualState: "redox-colorless-solution",
       solutes: [{ id: "hydrogen-peroxide-b", label: "H2O2", amount: 0.0528, unit: "mol" }],
-    });
+    }));
   }
-  const bottleB = document.bench.find((item) => item.id === partNamed(sampleB[0]).items["analyte-bottle-1"])!;
+  const bottleB = studio.document.bench.find((item) => item.id === studio.part(sampleB[0]).items["analyte-bottle-1"])!;
   const shippedB = lab.initialState.equipment.find((item) => item.id === "peroxide-sample-b")!;
-  document = writeBenchItem(document, { ...bottleB, contents: { ...bottleB.contents, volumeMl: shippedB.contents.volumeMl, concentration: { value: 1.76, unit: "M" } } } as never);
+  studio.edit((document) => writeBenchItem(document, { ...bottleB, contents: { ...bottleB.contents, volumeMl: shippedB.contents.volumeMl, concentration: { value: 1.76, unit: "M" } } } as never));
 
   // By hand: the Studio has no control for a part's titration chemistry. The two Sample B trials use the lab's own.
   const byHand = (current: ExperimentDocument): ExperimentDocument => ({
@@ -141,7 +100,7 @@ const inTheStudio = async () => {
     parts: current.parts.map((part) => (sampleB.includes(part.instanceId) ? { ...part, models: { "peroxide-sample": "sample-b-peroxide" } } : part)),
     titrationModels: [...current.titrationModels!, structuredClone(lab.titrationModels.find((model) => model.id === "sample-b-peroxide")!)],
   });
-  return byHand(document);
+  return byHand(studio.document);
 };
 
 /** What a run leaves in each bottle, the burette and the waste, to 0.01 mL. */
