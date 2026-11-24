@@ -346,7 +346,8 @@ describe("The parts library in experiment mode", () => {
         "timed-reading-3d"]],
       ["Titration", ["burette-preparation-3d", "permanganate-standardization-3d", "peroxide-sample-3d",
         "peroxide-sample-standardized-3d", "standardization-mean-3d", "standardization-mean-of-trials-3d", "sample-mean-3d",
-        "sample-mean-of-trials-3d", "indicator-titration-3d", "ph-curve-titration-3d", "drop-count-practice-3d"]],
+        "sample-mean-of-trials-3d", "indicator-titration-3d", "ph-curve-titration-3d", "drop-count-practice-3d",
+        "formal-ph-curve-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
     // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part
@@ -875,8 +876,10 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // the pH meter's probe. Titrate an Acid and Record its pH Curve added 11, 2 with a choice: the acid's bottle and the
     // wash bottle; the 10 mL graduated pipette is the only kind that measures with a pipette. Count Drops to an
     // Indicator Endpoint added 7, 2 with a choice: the acid's bottle and the wash bottle; the base's bottle has none,
-    // and neither has the test tube, the pipette, the indicator's dropper bottle or the waste beaker.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 52, all: 152 });
+    // and neither has the test tube, the pipette, the indicator's dropper bottle or the waste beaker. Record an
+    // Indicator-Free pH Curve added 10, 3 with a choice: the sample's bottle, the 25 mL cylinder and the wash bottle; its
+    // flask has none, as Titrate an Acid to an Indicator Endpoint's.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 55, all: 162 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

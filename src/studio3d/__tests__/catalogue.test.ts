@@ -63,6 +63,7 @@ describe("the parts library", () => {
       "indicator-titration generic",
       "ph-curve-titration generic",
       "drop-count-practice generic",
+      "formal-ph-curve generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -126,8 +127,9 @@ describe("the parts library", () => {
     // Read a Sample's Percent Transmittance two more (2026-11-23). Prepare a Burette (the titration pack) one: its default;
     // Standardize the Permanganate one more (2026-11-24), and Titrate a Hydrogen Peroxide Sample two: its default and
     // its preset; the two averages two each; Titrate an Acid to an Indicator Endpoint one: its default; Titrate an Acid
-    // and Record its pH Curve one: its default; Count Drops to an Indicator Endpoint one: its default.
-    expect(techniques).toHaveLength(47);
+    // and Record its pH Curve one: its default; Count Drops to an Indicator Endpoint one: its default; Record an
+    // Indicator-Free pH Curve one: its default.
+    expect(techniques).toHaveLength(48);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

@@ -53,7 +53,8 @@ const PRACTICE = [
  * Burette is the shipped titrations' burette preparation (the titration pack, 2026-11-23), and Standardize the Permanganate and Titrate a
  * Hydrogen Peroxide Sample one trial each of the redox titration, and its two averages of trials; Titrate an Acid to an
  * Indicator Endpoint is one trial of the acid-base titration, and Titrate an Acid and Record its pH Curve one beverage
- * trial of the fruit juice titration. A module may write presets (`twins`),
+ * trial of the fruit juice titration, its Count Drops to an Indicator Endpoint the beverage practice; Record an
+ * Indicator-Free pH Curve is the formal trial of the titration curves experiment. A module may write presets (`twins`),
  * which must be its sheet's.
  */
 const TWINS = [
@@ -76,6 +77,7 @@ const TWINS = [
   { module: "./parts/indicatorTitration.mjs", basedOn: "titration-endpoint" },
   { module: "./parts/phCurveTitration.mjs", basedOn: "beverage-ph-volume-titration" },
   { module: "./parts/dropCountPractice.mjs", basedOn: "beverage-ph-volume-titration" },
+  { module: "./parts/formalPhCurve.mjs", basedOn: "ph-volume-formal-titration-trial" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */

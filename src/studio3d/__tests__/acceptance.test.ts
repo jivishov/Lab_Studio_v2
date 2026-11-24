@@ -353,6 +353,39 @@ const PARTS: Record<string, ExpectedPart> = {
     "warning unchecked-path part--retry-dispose-discard-rinse-node",
     "warning unchecked-path part--retry-reset-node",
   ]),
+  // Record an Indicator-Free pH Curve (2026-11-24): the titration curves experiment's formal trial, 25 mL of 0.1 M HCl
+  // titrated with 0.1 M NaOH and no indicator, the pH read after each addition until the runtime's stability review
+  // lets the curve finish; the same ways go unchecked as in the other trials. Its two sizes too small are the
+  // acid-base titration's: the 100 mL volumetric flask cannot hold the 125 mL of sample the lab starts with, and the
+  // 10 mL cylinder cannot measure the 25 mL aliquot.
+  ...eachKind("ok", "Record an Indicator-Free pH Curve", "formal-ph-curve-3d", [
+    ...["distilled-water-bottle", "propanol-bottle", "reagent-bottle", "sample-bottle-1l"].map((kind) => `analyte-bottle-1 as ${kind}`),
+    { choice: "analyte-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 176 steps; 1 error, 6 warnings", findings: [
+      "warning unchecked-path part--check-tip-node",
+      "warning unchecked-path part--deliver-decide-node",
+      "warning unchecked-path part--deliver-retry-dispose-node",
+      "warning unchecked-path part--deliver-retry-dispose-rinse-node",
+      "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
+      "warning unchecked-path part--deliver-retry-reset-node",
+      "error overfull -",
+    ] },
+    "analyte-bottle-1 as wash-bottle",
+    "graduated-cylinder-1 as graduated-cylinder",
+    { choice: TEN_ML_CYLINDER, status: "FAIL", result: "stops after 7 steps; 2 errors, 2 warnings", findings: [
+      "error stops part--measure-aliquot-node",
+      "warning unchecked-path part--check-tip-node",
+      "warning unchecked-path part--deliver-decide-node",
+      "error overfull -",
+    ] },
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 176 steps; 6 warnings", [
+    "warning unchecked-path part--check-tip-node",
+    "warning unchecked-path part--deliver-decide-node",
+    "warning unchecked-path part--deliver-retry-dispose-node",
+    "warning unchecked-path part--deliver-retry-dispose-rinse-node",
+    "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
+    "warning unchecked-path part--deliver-retry-reset-node",
+  ]),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
