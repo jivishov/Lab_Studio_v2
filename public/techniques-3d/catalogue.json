@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-eaccd256",
+  "version": "catalogue-fnv1a-d64f9b7d",
   "parts": [
     {
       "schemaVersion": 1,
@@ -3956,6 +3956,105 @@
         "process/nodes/#remove-blank-node/description": "Take the {{item.blank-cuvette-1}} out of the {{noun.spectrophotometer-1}} and set it on the bench.",
         "process/nodes/#insert-cuvette-node/description": "Put the {{item.reaction-cuvette-1}} into the {{noun.spectrophotometer-1}}'s cuvette slot.",
         "process/nodes/#read-absorbance-node/description": "Read the absorbance of the mixture in the {{noun.spectrophotometer-1}} now, at {{config.elapsedTimeS}} s."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "burette-preparation",
+      "generic": true,
+      "title": "Prepare a Burette",
+      "description": "Set up the burette stand, clamp the burette in it, and condition the burette with a little titrant, discarded to waste.",
+      "family": "titration",
+      "basedOn": "redox-titration",
+      "techniqueId": "burette-preparation-3d",
+      "file": "burette-preparation-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "ring-stand-1",
+          "label": "the stand that holds the burette",
+          "kind": "ring-stand-clamp",
+          "allowedKinds": [
+            "ring-stand-clamp"
+          ]
+        },
+        {
+          "itemId": "burette-1",
+          "label": "the burette",
+          "kind": "burette-50ml",
+          "allowedKinds": [
+            "burette-50ml"
+          ]
+        },
+        {
+          "itemId": "titrant-bottle-1",
+          "label": "the bottle of titrant the burette is conditioned with",
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "reagent-bottle"
+          ]
+        },
+        {
+          "itemId": "waste-beaker-1",
+          "label": "the waste beaker the rinsings go into",
+          "kind": "waste-beaker",
+          "allowedKinds": [
+            "waste-beaker"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "titrant",
+          "label": "the titrant",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "Potassium permanganate solution",
+            "kind": "solution",
+            "visualState": "permanganate-solution",
+            "solutes": [
+              {
+                "id": "potassium-permanganate",
+                "label": "Potassium permanganate",
+                "amount": 0.00489792,
+                "unit": "mol"
+              }
+            ]
+          },
+          "items": [
+            "titrant-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "conditioningVolumeMl",
+          "label": "Titrant used to condition the burette",
+          "unit": "mL",
+          "min": 0,
+          "help": "The small portion of titrant the student rinses the empty burette with before draining it to waste. The shipped titrations use 1 mL.",
+          "valueType": "number",
+          "defaultValue": 1
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {
+        "passes": "burette-1"
+      },
+      "capacity": [],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#titrant-bottle-1/label": "{{material.titrant}}",
+        "process/nodes/#place-stand-node/description": "Stand the {{item.ring-stand-1}} on the bench.",
+        "process/nodes/#mount-burette-node/description": "Clamp the {{item.burette-1}} upright in the stand's burette clamp, with the stopcock where you can reach it.",
+        "process/nodes/#condition-burette-node/description": "Condition the empty burette directly through its open mouth with {{config.conditioningVolumeMl}} mL of the titrant from the {{item.titrant-bottle-1}}. Filling through the funnel is a later operation.",
+        "process/nodes/#discard-rinsate-node/description": "Drain the conditioning portion into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run."
       }
     }
   ]

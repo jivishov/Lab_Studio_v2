@@ -49,8 +49,9 @@ const PRACTICE = [
  * Parts with no entry in the practice list, composed by the 3D labs only: Measure Liquid Volume, a twin itself (you,
  * 2026-10-10), and the weighing and solutions pack (S19, 2026-11-22), whose Pack 1 originals already play in 3D from
  * `public/techniques/`; Dissolve a Solid is the dissolving Hard-Water Practice Preparation does twice. Mix a Dilution
- * from Measured Volumes is one standard of the Micromolar Crystal Violet Dilution Series (the colour and absorbance pack). A module may
- * write presets (`twins`), which must be its sheet's.
+ * from Measured Volumes is one standard of the Micromolar Crystal Violet Dilution Series (the colour and absorbance pack). Prepare a
+ * Burette is the shipped titrations' burette preparation (the titration pack, 2026-11-23). A module may write presets (`twins`),
+ * which must be its sheet's.
  */
 const TWINS = [
   { module: "./parts/measuringVolume.mjs", basedOn: "measuring-volume" },
@@ -64,6 +65,7 @@ const TWINS = [
   { module: "./parts/photometerTransmittance.mjs", basedOn: "blue1-percent-transmittance" },
   { module: "./parts/timedReaction.mjs", basedOn: "crystal-violet-kinetics" },
   { module: "./parts/timedReading.mjs", basedOn: "crystal-violet-kinetics" },
+  { module: "./parts/burettePreparation.mjs", basedOn: "redox-titration" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */

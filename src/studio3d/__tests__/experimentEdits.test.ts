@@ -328,6 +328,7 @@ describe("The parts library in experiment mode", () => {
       ["Weighing", ["weighing-3d"]],
       ["Spectrophotometry", ["photometer-blank-3d", "photometer-reading-3d", "photometer-transmittance-3d", "timed-reaction-3d",
         "timed-reading-3d"]],
+      ["Titration", ["burette-preparation-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
     // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part
@@ -846,8 +847,9 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // spectrophotometer, the cuvettes and the sample's test tube are each the only kind that does the job. Start a
     // Timed Reaction added 8 jobs, 4 with a choice: its two solution bottles and its two cylinders; Read Absorbance at
     // a Set Time added 3, none with a choice. Read a Sample's Percent Transmittance (2026-11-23) added 4, none with a
-    // choice, as Read a Sample's Absorbance.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 35, all: 97 });
+    // choice, as Read a Sample's Absorbance. Prepare a Burette (the titration pack, 2026-11-23) added 4, none with a
+    // choice: the ring stand with burette clamp, the burette, the titrant's reagent bottle and the waste beaker.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 35, all: 101 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

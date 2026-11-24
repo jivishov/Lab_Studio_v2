@@ -1,0 +1,544 @@
+{
+  "id": "burette-preparation-3d",
+  "title": "Prepare a Burette",
+  "learningGoal": "Set up the burette stand, clamp the burette upright, and condition it with a small portion of titrant before filling it.",
+  "requiredEquipment": [
+    "ring-stand-clamp",
+    "burette-50ml",
+    "reagent-bottle",
+    "waste-beaker"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "ring-stand-1",
+        "definitionId": "ring-stand-clamp",
+        "label": "Ring stand and burette clamp",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "burette-1",
+        "definitionId": "burette-50ml",
+        "label": "50 mL burette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "titrant-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Potassium permanganate solution",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Potassium permanganate solution",
+          "solutes": [
+            {
+              "id": "potassium-permanganate",
+              "label": "Potassium permanganate",
+              "amount": 0.00489792,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "permanganate-solution",
+          "volumeMl": 240,
+          "concentration": {
+            "value": 0.020408,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "waste-beaker-1",
+        "definitionId": "waste-beaker",
+        "label": "Instructor-designated waste container",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "place-stand",
+      "verb": "place",
+      "label": "Set up the burette stand and clamp",
+      "parameters": {
+        "equipmentDefinitionId": "ring-stand-clamp",
+        "sourceInstanceId": "ring-stand-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Set up the burette stand and clamp: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The stand is upright with the clamp positioned.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place",
+        "titration-setup"
+      ],
+      "interaction": {
+        "accessibleLabel": "Set up the burette stand and clamp",
+        "type": "dragToZone",
+        "sourceDefinitionId": "ring-stand-clamp",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.burette-support",
+      "equipmentRoleBindings": {
+        "burette-support": "ring-stand-clamp"
+      }
+    },
+    {
+      "id": "mount-burette",
+      "verb": "place",
+      "label": "Mount the burette in the clamp",
+      "parameters": {
+        "equipmentDefinitionId": "burette-50ml",
+        "sourceDefinitionId": "burette-50ml",
+        "sourceInstanceId": "burette-1",
+        "targetDefinitionId": "ring-stand-clamp",
+        "targetInstanceId": "ring-stand-1",
+        "snapZoneId": "ring-stand-burette-clamp"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Mount the burette in the clamp: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The burette is clamped vertically with the stopcock reachable.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place",
+        "titration-setup"
+      ],
+      "interaction": {
+        "accessibleLabel": "Mount the burette in the clamp",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "ring-stand-clamp",
+        "snapZoneId": "ring-stand-burette-clamp"
+      },
+      "atomId": "atom.place.mount-burette",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "burette-support": "ring-stand-clamp"
+      }
+    },
+    {
+      "id": "condition-burette",
+      "verb": "rinse",
+      "label": "Condition the burette with titrant",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "sourceInstanceId": "titrant-bottle-1",
+        "targetDefinitionId": "burette-50ml",
+        "targetInstanceId": "burette-1",
+        "rinseType": "condition",
+        "buretteConditioningIsTeacherConfigured": true,
+        "volumeMl": "{{config.conditioningVolumeMl}}",
+        "collectRinseVolume": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Condition the burette with titrant: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The burette is conditioned with titrant.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "rinse",
+        "titration-setup"
+      ],
+      "interaction": {
+        "accessibleLabel": "Condition the burette with titrant",
+        "type": "rinseTarget",
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "burette-50ml"
+      },
+      "atomId": "atom.rinse.condition-burette",
+      "equipmentRoleBindings": {
+        "titrant-source": "reagent-bottle",
+        "titrant-delivery-device": "burette-50ml",
+        "waste-receiver": "waste-beaker"
+      }
+    },
+    {
+      "id": "discard-rinsate",
+      "verb": "transfer",
+      "label": "Transfer rinsate to the instructor-designated waste",
+      "parameters": {
+        "sourceDefinitionId": "burette-50ml",
+        "sourceInstanceId": "burette-1",
+        "targetDefinitionId": "waste-beaker",
+        "targetInstanceId": "waste-beaker-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Transfer rinsate to the instructor-designated waste: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The conditioning portion is in the waste beaker.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "disposal"
+      ],
+      "interaction": {
+        "accessibleLabel": "Transfer rinsate to the instructor-designated waste",
+        "type": "pourInto",
+        "sourceDefinitionId": "burette-50ml",
+        "targetDefinitionId": "waste-beaker"
+      },
+      "atomId": "atom.transfer.burette-rinsate-to-waste",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "waste-receiver": "waste-beaker"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "place-stand-node",
+    "nodes": [
+      {
+        "id": "place-stand-node",
+        "type": "action",
+        "title": "Set up the burette stand and clamp",
+        "description": "Stand the ring stand and burette clamp on the bench.",
+        "actionId": "place-stand",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-stand-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-stand was completed.",
+            "actionId": "place-stand"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Set up the burette stand and clamp complete.",
+          "retry": "Review Set up the burette stand and clamp and try again."
+        }
+      },
+      {
+        "id": "mount-burette-node",
+        "type": "action",
+        "title": "Mount the burette in the clamp",
+        "description": "Clamp the 50 mL burette upright in the stand's burette clamp, with the stopcock where you can reach it.",
+        "actionId": "mount-burette",
+        "config": {},
+        "validation": [
+          {
+            "id": "mount-burette-node-done",
+            "type": "actionEvidence",
+            "label": "Action mount-burette was completed.",
+            "actionId": "mount-burette"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Mount the burette in the clamp complete.",
+          "retry": "Review Mount the burette in the clamp and try again."
+        }
+      },
+      {
+        "id": "condition-burette-node",
+        "type": "action",
+        "title": "Condition the burette with titrant",
+        "description": "Condition the empty burette directly through its open mouth with {{config.conditioningVolumeMl}} mL of the titrant from the potassium permanganate solution. Filling through the funnel is a later operation.",
+        "actionId": "condition-burette",
+        "config": {},
+        "validation": [
+          {
+            "id": "condition-burette-node-done",
+            "type": "actionEvidence",
+            "label": "Action condition-burette was completed.",
+            "actionId": "condition-burette"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Condition the burette with titrant complete.",
+          "retry": "Review Condition the burette with titrant and try again."
+        }
+      },
+      {
+        "id": "discard-rinsate-node",
+        "type": "action",
+        "title": "Transfer rinsate to the instructor-designated waste",
+        "description": "Drain the conditioning portion into the instructor-designated waste container. Use only the approved waste route entered before this run.",
+        "actionId": "discard-rinsate",
+        "config": {},
+        "validation": [
+          {
+            "id": "discard-rinsate-node-done",
+            "type": "actionEvidence",
+            "label": "Action discard-rinsate was completed.",
+            "actionId": "discard-rinsate"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Transfer rinsate to the instructor-designated waste complete.",
+          "retry": "Review Transfer rinsate to the instructor-designated waste and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "place-stand-node",
+        "to": "mount-burette-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "mount-burette-node",
+        "to": "condition-burette-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "condition-burette-node",
+        "to": "discard-rinsate-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "burette-preparation-3d-success",
+      "type": "actionEvidence",
+      "label": "Action discard-rinsate was completed.",
+      "actionId": "discard-rinsate"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "titration",
+      "burette"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "place-stand-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "discard-rinsate-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "burette-support",
+        "required": true,
+        "allowedDefinitionIds": [
+          "ring-stand-clamp"
+        ],
+        "sourceInstanceIds": [
+          "ring-stand-1"
+        ]
+      },
+      {
+        "roleId": "titrant-delivery-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "burette-50ml"
+        ],
+        "sourceInstanceIds": [
+          "burette-1"
+        ]
+      },
+      {
+        "roleId": "titrant-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "reagent-bottle"
+        ],
+        "sourceInstanceIds": [
+          "titrant-bottle-1"
+        ]
+      },
+      {
+        "roleId": "waste-receiver",
+        "required": true,
+        "allowedDefinitionIds": [
+          "waste-beaker"
+        ],
+        "sourceInstanceIds": [
+          "waste-beaker-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "conditioningVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 1
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [],
+      "requiredValidationRuleIds": [
+        "burette-preparation-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": []
+  }
+}
