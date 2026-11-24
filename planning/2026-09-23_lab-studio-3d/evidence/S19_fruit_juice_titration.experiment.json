@@ -1,0 +1,696 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "beverage-acidity-titration",
+  "title": "How Much Acid Is in Fruit Juice and Soft Drinks?",
+  "description": "Count drops of base to the indicator's colour change in a strong and a weak practice acid, plan the investigation and have it approved, prepare the burette with 0.10 M NaOH, then titrate two beverages twice each, reading the pH after every addition, and compare the endpoint with the curve's equivalence.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Compare strong-acid and weak-acid indicator behavior using separate uncalibrated drop-count practice trials.",
+    "Design and obtain approval for a beverage-acidity investigation with a research question, hypothesis, equipment plan, safety precautions, indicator justification, and balanced acid-base model.",
+    "Collect beverage-specific quantitative titration evidence as cumulative NaOH volume, pH, and indicator color, then distinguish endpoint from equivalence.",
+    "Calculate model-dependent beverage acid concentration and compare source-labeled replicate and class results without overstating the evidence."
+  ],
+  "safetyNotes": [
+    "Review the relevant teacher-provided SDS or MSDS information for every selected chemical before beginning.",
+    "Record at least three specific precautions supported by the reviewed safety information.",
+    "Wear instructor-required PPE and follow the instructor-approved handling protocol.",
+    "Treat sodium hydroxide as corrosive and avoid skin and eye contact according to the approved SDS.",
+    "Use only the instructor-provided disposal protocol for titrated beverage and sodium hydroxide mixtures."
+  ],
+  "bench": [
+    {
+      "id": "test-tube-1",
+      "definitionId": "test-tube",
+      "label": "Fresh practice test tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analyte-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "0.10 M HCl practice solution",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.10 M HCl",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 50,
+        "concentration": {
+          "value": 0.1,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "titrant-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Standardized 0.10 M NaOH option",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.10 M NaOH",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 250,
+        "concentration": {
+          "value": 0.1,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "graduated-pipette-1",
+      "definitionId": "graduated-pipette-10ml",
+      "label": "10 mL graduated quantitative pipette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "indicator-dropper-1",
+      "definitionId": "phenolphthalein-dropper",
+      "label": "Phenolphthalein indicator",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Phenolphthalein indicator",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "indicator-solution",
+        "volumeMl": 10
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Deionized-water wash bottle",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    },
+    {
+      "id": "waste-beaker-1",
+      "definitionId": "waste-beaker",
+      "label": "Teacher-directed titration waste receiver",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analyte-bottle-2",
+      "definitionId": "reagent-bottle",
+      "label": "0.10 M acetic acid practice solution",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.10 M acetic acid",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 50,
+        "concentration": {
+          "value": 0.1,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "ring-stand-1",
+      "definitionId": "ring-stand-clamp",
+      "label": "Ring stand and burette clamp",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "burette-1",
+      "definitionId": "burette-50ml",
+      "label": "Quantitative NaOH burette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "titration-flask-1",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Beverage titration flask",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analyte-bottle-3",
+      "definitionId": "sample-bottle",
+      "label": "Teacher-assigned beverage A",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Teacher-assigned beverage A; identity and state required",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "teacher-configured-beverage",
+        "volumeMl": 100
+      }
+    },
+    {
+      "id": "ph-meter-1",
+      "definitionId": "ph-meter",
+      "label": "pH meter and probe",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "funnel-1",
+      "definitionId": "funnel",
+      "label": "Burette filling funnel",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analyte-bottle-4",
+      "definitionId": "sample-bottle",
+      "label": "Teacher-assigned beverage B",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Teacher-assigned beverage B; identity and state required",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "teacher-configured-beverage",
+        "volumeMl": 100
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "drop-count-practice",
+      "part": "drop-count-practice-3d",
+      "items": {
+        "test-tube-1": "test-tube-1",
+        "analyte-bottle-1": "analyte-bottle-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "graduated-pipette-1": "graduated-pipette-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "aliquotVolumeMl": 5,
+        "indicatorVolumeMl": 0.1,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "models": {
+        "practice-hcl": "practice-hcl"
+      },
+      "title": "HCl drop-count practice"
+    },
+    {
+      "instanceId": "drop-count-practice-2",
+      "part": "drop-count-practice-3d",
+      "items": {
+        "test-tube-1": "test-tube-1",
+        "analyte-bottle-1": "analyte-bottle-2",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "graduated-pipette-1": "graduated-pipette-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "aliquotVolumeMl": 5,
+        "indicatorVolumeMl": 0.1,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "models": {
+        "practice-hcl": "practice-acetic"
+      },
+      "title": "Acetic acid drop-count practice",
+      "materials": {
+        "acid": {
+          "label": "0.10 M acetic acid",
+          "kind": "solution",
+          "visualState": "clear-liquid",
+          "solutes": []
+        }
+      },
+      "words": {
+        "indicatorNote": "This supported practice selects phenolphthalein for acetic acid. Justify its suitability against the expected equivalence region. A different student-selected indicator requires a different supported color model and a fresh approved activity."
+      }
+    },
+    {
+      "instanceId": "burette-preparation",
+      "part": "burette-preparation-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "conditioningVolumeMl": 1
+      },
+      "title": "Prepare the burette",
+      "materials": {
+        "titrant": {
+          "label": "0.10 M NaOH",
+          "kind": "solution",
+          "visualState": "clear-liquid",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "ph-curve-titration",
+      "part": "ph-curve-titration-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-3",
+        "graduated-pipette-1": "graduated-pipette-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "aliquotVolumeMl": 10,
+        "indicatorVolumeMl": 0.1,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "models": {
+        "beverage-a-sample": "beverage-a-sample"
+      },
+      "title": "Beverage A trial 1"
+    },
+    {
+      "instanceId": "ph-curve-titration-2",
+      "part": "ph-curve-titration-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-3",
+        "graduated-pipette-1": "graduated-pipette-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "aliquotVolumeMl": 10,
+        "indicatorVolumeMl": 0.1,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "models": {
+        "beverage-a-sample": "beverage-a-sample"
+      },
+      "title": "Beverage A trial 2"
+    },
+    {
+      "instanceId": "ph-curve-titration-3",
+      "part": "ph-curve-titration-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-4",
+        "graduated-pipette-1": "graduated-pipette-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "aliquotVolumeMl": 10,
+        "indicatorVolumeMl": 0.1,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "models": {
+        "beverage-a-sample": "beverage-b-sample"
+      },
+      "title": "Beverage B trial 1"
+    },
+    {
+      "instanceId": "ph-curve-titration-4",
+      "part": "ph-curve-titration-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-4",
+        "graduated-pipette-1": "graduated-pipette-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "aliquotVolumeMl": 10,
+        "indicatorVolumeMl": 0.1,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "models": {
+        "beverage-a-sample": "beverage-b-sample"
+      },
+      "title": "Beverage B trial 2"
+    }
+  ],
+  "setup": [],
+  "rules": [],
+  "titrationModels": [
+    {
+      "id": "practice-hcl",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "HCl",
+        "role": "acid",
+        "strength": "strong"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.1,
+      "analyteVolumeMl": 5,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    },
+    {
+      "id": "beverage-a-sample",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.0992,
+      "analyteVolumeMl": 10,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    },
+    {
+      "id": "practice-acetic",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.1,
+      "analyteVolumeMl": 5,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    },
+    {
+      "id": "beverage-b-sample",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.0992,
+      "analyteVolumeMl": 10,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ],
+  "steps": [
+    {
+      "id": "plan-the-investigation",
+      "title": "Plan the investigation",
+      "after": "drop-count-practice-2",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "submit-research-question-hypothesis",
+          "title": "Submit a beverage-acidity research question and hypothesis",
+          "description": "State a testable beverage-acid question and a hypothesis that predicts a measurable comparison before viewing quantitative results.",
+          "tag": "question-hypothesis",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Research question and testable hypothesis"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "submit-variables-equipment-plan",
+          "title": "Submit variables, equipment, and labeled setup plan",
+          "description": "Identify independent, dependent, and controlled variables; select the beverage or beverages, choose 0.10 M or 0.25 M NaOH, propose the aliquot, increments, measurements, and apparatus; and label analyte, titrant, burette, flask, quantitative pipette, indicator, and pH probe in the setup plan.",
+          "tag": "equipment-plan",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Variables, equipment, and labeled setup plan"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "record-three-safety-precautions",
+          "title": "Record at least three SDS-supported safety precautions",
+          "description": "Preserve at least three specific precautions connected to the reviewed teacher-provided SDS or MSDS information for the selected chemicals.",
+          "tag": "three-safety-precautions",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Three or more source-supported safety precautions"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "submit-acid-models-indicator-justification",
+          "title": "Submit balanced acid models and indicator justification",
+          "description": "For every proposed beverage acid model, write the balanced neutralization equation, identify the analyte-to-NaOH ratio, and justify the indicator transition range relative to expected equivalence behavior and sample color.",
+          "tag": "stoichiometry-indicator",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Balanced acid models, ratios, and indicator justification"
+          }
+        },
+        {
+          "kind": "approval",
+          "id": "record-teacher-approval",
+          "title": "Obtain and record teacher approval",
+          "description": "Only after the instructor has approved the plan, preserve the approval and the configured beverage identities, acid models, stoichiometry, degassing, aliquots, selected NaOH concentration, indicators, increments, replicates, endpoint, tolerances, instrument protocols, and disposal.",
+          "option": "Teacher approved",
+          "tag": "teacher-approval"
+        }
+      ]
+    },
+    {
+      "id": "compare-and-conclude",
+      "title": "Compare and conclude",
+      "after": "ph-curve-titration-4",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "compare-class-data-with-provenance",
+          "title": "Compare source-labeled class data",
+          "description": "Append results from three groups or the instructor as required. Preserve group, beverage, sample state, replicate, NaOH molarity, aliquot, indicator, acid model, and calculation basis before comparing trends.",
+          "tag": "class-data",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Source-labeled class data and comparison"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "submit-postlab-reasoning",
+          "title": "Submit postlab reasoning and evidence limits",
+          "description": "Address degassing for cola, strong-versus-weak acid practice, indicator choice and color interference, endpoint versus equivalence, stoichiometric calculation, replicate uncertainty, class comparison, procedural improvement, and unsupported health or product claims.",
+          "tag": "postlab",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Postlab reasoning, uncertainty, and evidence limits"
+          }
+        }
+      ]
+    }
+  ],
+  "modelAnswers": {
+    "drop-count-practice--indicator-choice": "Phenolphthalein, a few drops, as the teacher approved.",
+    "drop-count-practice-2--indicator-choice": "Phenolphthalein: a weak acid with a strong base reaches equivalence above pH 7, where phenolphthalein turns pink.",
+    "submit-research-question-hypothesis": "Which beverage, A or B, holds more acid per millilitre? Hypothesis: beverage A needs more NaOH to reach equivalence for the same aliquot.",
+    "submit-variables-equipment-plan": "Independent: the beverage. Dependent: the NaOH volume at equivalence. Controlled: the aliquot, the NaOH concentration, the indicator. Burette of 0.10 M NaOH, flask, 10 mL pipette, phenolphthalein, pH meter.",
+    "record-three-safety-precautions": "Wear the PPE the teacher requires; treat sodium hydroxide as corrosive and keep it off skin and eyes; pour titrated mixtures only into the teacher-directed waste.",
+    "submit-acid-models-indicator-justification": "HA + NaOH -> NaA + H2O, one acid to one NaOH. Phenolphthalein turns pink from pH 8.2, near a weak acid's equivalence point.",
+    "compare-class-data-with-provenance": "Our results beside two other groups', each labelled with group, beverage, sample state, replicate, NaOH molarity, aliquot, indicator and acid model.",
+    "submit-postlab-reasoning": "Drop counts are not calibrated volumes, so the practices compare indicator behaviour only. Each trial's endpoint was compared with its curve's equivalence; the concentrations hold for the stated acid model only, and support no health claim.",
+    "ph-curve-titration--justify-equivalence": "The middle of the steepest rise in pH on my curve.",
+    "ph-curve-titration--equivalence-analysis": "The first lasting pink came close to the steepest part of the curve, so the endpoint is near equivalence.",
+    "ph-curve-titration-2--justify-equivalence": "The middle of the steepest rise in pH on my curve.",
+    "ph-curve-titration-2--equivalence-analysis": "The first lasting pink came close to the steepest part of the curve, so the endpoint is near equivalence.",
+    "ph-curve-titration-3--justify-equivalence": "The middle of the steepest rise in pH on my curve.",
+    "ph-curve-titration-3--equivalence-analysis": "The first lasting pink came close to the steepest part of the curve, so the endpoint is near equivalence.",
+    "ph-curve-titration-4--justify-equivalence": "The middle of the steepest rise in pH on my curve.",
+    "ph-curve-titration-4--equivalence-analysis": "The first lasting pink came close to the steepest part of the curve, so the endpoint is near equivalence."
+  }
+}
