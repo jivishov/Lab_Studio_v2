@@ -1,15 +1,17 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
 import { action, node, technique } from "../common.mjs";
-import { BURETTE, PERMANGANATE, STAND, TITRANT_BOTTLE, WASTE, buretteItem, materialOf, standItem, titrantBottle, wasteBeaker } from "./titrationSteps.mjs";
+import { BURETTE, FLASK, PERMANGANATE, STAND, TITRANT_BOTTLE, WASTE, buretteItem, flaskItem, materialOf, standItem, titrantBottle, wasteBeaker } from "./titrationSteps.mjs";
 
 /**
  * Prepare a Burette, a generic part (stage S19, the titration pack, 2026-11-23). The student stands the ring stand
- * with its burette clamp on the bench, clamps the 50 mL burette in it, conditions the empty burette with a small
- * portion of the titrant and pours the rinsings into the waste beaker. An experiment does this once; each titration
- * after it fills the burette, clears the tip and titrates (`titratePermanganate.mjs`).
+ * with its burette clamp on the bench, clamps the 50 mL burette in it, stands the titration flask under the burette's
+ * tip, conditions the empty burette with a small portion of the titrant and pours the rinsings into the waste beaker.
+ * An experiment does this once; each titration after it fills the burette, clears the tip and titrates into the flask
+ * where it stands, emptying and rinsing it there for the next trial.
  *
  * The steps and their wording are the shipped titrations' preparation (`public/techniques/redox-titration.json`
- * and `titration-endpoint.json`: place the stand, mount the burette, condition it, discard the rinsate), with the
+ * and `titration-endpoint.json`: place the stand, mount the burette, place the receiving flask under it, condition
+ * the burette, discard the rinsate), in the redox titration's order, with the
  * first "drain any residual titrant" pour left out: the burette always starts empty in 3D, so it could only drain
  * nothing (C23, Emil, 2026-11-23: "Yes, all three"). The burette is conditioned through its open mouth, as the
  * redox titration says; filling through the funnel comes later. The portion is the shipped labs' 1 mL
@@ -43,6 +45,20 @@ const actions = [
     interaction: { type: "snapIntoTarget", sourceDefinitionId: "burette-50ml", targetDefinitionId: "ring-stand-clamp", snapZoneId: "ring-stand-burette-clamp" },
     roles: { "titrant-delivery-device": "burette-50ml", "burette-support": "ring-stand-clamp" },
     success: "The burette is clamped vertically with the stopcock reachable.",
+  }),
+  action("position-flask", "place", "Place the receiving flask under the burette", {
+    equipmentDefinitionId: "erlenmeyer-flask-250ml",
+    sourceDefinitionId: "erlenmeyer-flask-250ml",
+    sourceInstanceId: FLASK,
+    targetDefinitionId: "ring-stand-clamp",
+    targetInstanceId: STAND,
+    snapZoneId: "ring-stand-burette-receiver",
+  }, {
+    atomId: "atom.place.titration-receiver",
+    evidence: ["place", "titration-setup"],
+    interaction: { type: "snapIntoTarget", sourceDefinitionId: "erlenmeyer-flask-250ml", targetDefinitionId: "ring-stand-clamp", snapZoneId: "ring-stand-burette-receiver" },
+    roles: { "analyte-receiver": "erlenmeyer-flask-250ml", "burette-support": "ring-stand-clamp" },
+    success: "The flask is positioned beneath the burette tip.",
   }),
   action("condition-burette", "rinse", "Condition the burette with titrant", {
     sourceDefinitionId: "reagent-bottle",
@@ -78,6 +94,8 @@ const nodes = [
   node("place-stand", "Set up the burette stand and clamp", `Stand the {{item.${STAND}}} on the bench.`),
   node("mount-burette", "Mount the burette in the clamp",
     `Clamp the {{item.${BURETTE}}} upright in the stand's burette clamp, with the stopcock where you can reach it.`),
+  node("position-flask", "Place the receiving flask under the burette",
+    `Stand the {{item.${FLASK}}} on the stand's base, under the burette's tip.`),
   node("condition-burette", "Condition the burette with titrant",
     `Condition the empty burette directly through its open mouth with {{config.conditioningVolumeMl}} mL of the titrant from the {{item.${TITRANT_BOTTLE}}}. Filling through the funnel is a later operation.`),
   node("discard-rinsate", "Transfer rinsate to the instructor-designated waste",
@@ -87,10 +105,11 @@ const nodes = [
 const template = asComposable(technique({
   id: "burette-preparation-3d",
   title: "Prepare a Burette",
-  learningGoal: "Set up the burette stand, clamp the burette upright, and condition it with a small portion of titrant before filling it.",
+  learningGoal: "Set up the burette stand, clamp the burette upright with the flask under its tip, and condition it with a small portion of titrant before filling it.",
   equipment: [
     standItem(),
     buretteItem(),
+    flaskItem(),
     titrantBottle(),
     wasteBeaker(),
   ],
@@ -108,11 +127,12 @@ const built = partFrom(template, {
   schemaVersion: 1,
   id: "burette-preparation",
   techniqueId: "burette-preparation-3d",
-  description: "Set up the burette stand, clamp the burette in it, and condition the burette with a little titrant, discarded to waste.",
+  description: "Set up the burette stand, clamp the burette in it with the titration flask under its tip, and condition the burette with a little titrant, discarded to waste.",
   family: "titration",
   jobs: [
     { itemId: STAND, label: "the stand that holds the burette" },
     { itemId: BURETTE, label: "the burette" },
+    { itemId: FLASK, label: "the flask the titrations are done in" },
     { itemId: TITRANT_BOTTLE, label: "the bottle of titrant the burette is conditioned with" },
     { itemId: WASTE, label: "the waste beaker the rinsings go into" },
   ],

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-d64f9b7d",
+  "version": "catalogue-fnv1a-695e53f2",
   "parts": [
     {
       "schemaVersion": 1,
@@ -3963,7 +3963,7 @@
       "id": "burette-preparation",
       "generic": true,
       "title": "Prepare a Burette",
-      "description": "Set up the burette stand, clamp the burette in it, and condition the burette with a little titrant, discarded to waste.",
+      "description": "Set up the burette stand, clamp the burette in it with the titration flask under its tip, and condition the burette with a little titrant, discarded to waste.",
       "family": "titration",
       "basedOn": "redox-titration",
       "techniqueId": "burette-preparation-3d",
@@ -3984,6 +3984,15 @@
           "kind": "burette-50ml",
           "allowedKinds": [
             "burette-50ml"
+          ]
+        },
+        {
+          "itemId": "titration-flask-1",
+          "label": "the flask the titrations are done in",
+          "kind": "erlenmeyer-flask-250ml",
+          "allowedKinds": [
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml"
           ]
         },
         {
@@ -4053,6 +4062,7 @@
         "initialState/equipment/#titrant-bottle-1/label": "{{material.titrant}}",
         "process/nodes/#place-stand-node/description": "Stand the {{item.ring-stand-1}} on the bench.",
         "process/nodes/#mount-burette-node/description": "Clamp the {{item.burette-1}} upright in the stand's burette clamp, with the stopcock where you can reach it.",
+        "process/nodes/#position-flask-node/description": "Stand the {{item.titration-flask-1}} on the stand's base, under the burette's tip.",
         "process/nodes/#condition-burette-node/description": "Condition the empty burette directly through its open mouth with {{config.conditioningVolumeMl}} mL of the titrant from the {{item.titrant-bottle-1}}. Filling through the funnel is a later operation.",
         "process/nodes/#discard-rinsate-node/description": "Drain the conditioning portion into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run."
       }

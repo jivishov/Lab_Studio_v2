@@ -847,9 +847,10 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // spectrophotometer, the cuvettes and the sample's test tube are each the only kind that does the job. Start a
     // Timed Reaction added 8 jobs, 4 with a choice: its two solution bottles and its two cylinders; Read Absorbance at
     // a Set Time added 3, none with a choice. Read a Sample's Percent Transmittance (2026-11-23) added 4, none with a
-    // choice, as Read a Sample's Absorbance. Prepare a Burette (the titration pack, 2026-11-23) added 4, none with a
-    // choice: the ring stand with burette clamp, the burette, the titrant's reagent bottle and the waste beaker.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 35, all: 101 });
+    // choice, as Read a Sample's Absorbance. Prepare a Burette (the titration pack, 2026-11-23) added 5, 1 with a
+    // choice: the titration flask, 250 mL or 125 mL; the ring stand with burette clamp, the burette, the titrant's
+    // reagent bottle and the waste beaker are each the only kind that does the job.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 36, all: 102 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

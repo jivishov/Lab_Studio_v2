@@ -246,7 +246,7 @@ const PARTS: Record<string, ExpectedPart> = {
   ], "completes in 12 steps", []),
   ...eachKind("ok", "Read Absorbance at a Set Time", "timed-reading-practice", [], "completes in 9 steps", []),
   // The titration pack (S19, 2026-11-23): Prepare a Burette has no practice version, so it is judged as its composable part.
-  ...eachKind("ok", "Prepare a Burette", "burette-preparation-3d", [], "completes in 4 steps", []),
+  ...eachKind("ok", "Prepare a Burette", "burette-preparation-3d", ["titration-flask-1 as erlenmeyer-flask-125ml"], "completes in 5 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

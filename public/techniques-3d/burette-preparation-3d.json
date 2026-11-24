@@ -1,10 +1,11 @@
 {
   "id": "burette-preparation-3d",
   "title": "Prepare a Burette",
-  "learningGoal": "Set up the burette stand, clamp the burette upright, and condition it with a small portion of titrant before filling it.",
+  "learningGoal": "Set up the burette stand, clamp the burette upright with the flask under its tip, and condition it with a small portion of titrant before filling it.",
   "requiredEquipment": [
     "ring-stand-clamp",
     "burette-50ml",
+    "erlenmeyer-flask-250ml",
     "reagent-bottle",
     "waste-beaker"
   ],
@@ -28,6 +29,20 @@
         "id": "burette-1",
         "definitionId": "burette-50ml",
         "label": "50 mL burette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "titration-flask-1",
+        "definitionId": "erlenmeyer-flask-250ml",
+        "label": "Titration flask",
         "location": "shelf",
         "contents": {
           "kind": "empty",
@@ -191,6 +206,63 @@
       }
     },
     {
+      "id": "position-flask",
+      "verb": "place",
+      "label": "Place the receiving flask under the burette",
+      "parameters": {
+        "equipmentDefinitionId": "erlenmeyer-flask-250ml",
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "sourceInstanceId": "titration-flask-1",
+        "targetDefinitionId": "ring-stand-clamp",
+        "targetInstanceId": "ring-stand-1",
+        "snapZoneId": "ring-stand-burette-receiver"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Place the receiving flask under the burette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The flask is positioned beneath the burette tip.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place",
+        "titration-setup"
+      ],
+      "interaction": {
+        "accessibleLabel": "Place the receiving flask under the burette",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "ring-stand-clamp",
+        "snapZoneId": "ring-stand-burette-receiver"
+      },
+      "atomId": "atom.place.titration-receiver",
+      "equipmentRoleBindings": {
+        "analyte-receiver": "erlenmeyer-flask-250ml",
+        "burette-support": "ring-stand-clamp"
+      }
+    },
+    {
       "id": "condition-burette",
       "verb": "rinse",
       "label": "Condition the burette with titrant",
@@ -350,6 +422,27 @@
         }
       },
       {
+        "id": "position-flask-node",
+        "type": "action",
+        "title": "Place the receiving flask under the burette",
+        "description": "Stand the titration flask on the stand's base, under the burette's tip.",
+        "actionId": "position-flask",
+        "config": {},
+        "validation": [
+          {
+            "id": "position-flask-node-done",
+            "type": "actionEvidence",
+            "label": "Action position-flask was completed.",
+            "actionId": "position-flask"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Place the receiving flask under the burette complete.",
+          "retry": "Review Place the receiving flask under the burette and try again."
+        }
+      },
+      {
         "id": "condition-burette-node",
         "type": "action",
         "title": "Condition the burette with titrant",
@@ -403,6 +496,14 @@
       },
       {
         "from": "mount-burette-node",
+        "to": "position-flask-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "position-flask-node",
         "to": "condition-burette-node",
         "label": "Next",
         "condition": {
@@ -494,6 +595,16 @@
         ],
         "sourceInstanceIds": [
           "burette-1"
+        ]
+      },
+      {
+        "roleId": "analyte-receiver",
+        "required": true,
+        "allowedDefinitionIds": [
+          "erlenmeyer-flask-250ml"
+        ],
+        "sourceInstanceIds": [
+          "titration-flask-1"
         ]
       },
       {
