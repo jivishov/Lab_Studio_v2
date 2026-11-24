@@ -1,0 +1,658 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "hydrogen-peroxide-titration",
+  "title": "Determine Hydrogen Peroxide by Redox Titration",
+  "description": "Prepare the burette, standardize the permanganate three times against the iron(II) standard, then titrate two hydrogen peroxide samples twice each and report each sample's percent H2O2 by mass.",
+  "audience": "Chemistry students preparing for or reflecting on a wet-lab permanganate titration",
+  "learningGoals": [
+    "Standardize KMnO4 solution against acidified 0.100 M Fe2+ using fresh burette readings and the 1:5 permanganate-to-iron stoichiometry.",
+    "Distinguish a colorless pre-endpoint mixture, a persistent faint-pink endpoint, and a dark red-purple overshoot that invalidates a quantitative trial.",
+    "Determine percent H2O2 by mass for two assigned samples using standardized KMnO4, 2:5 permanganate-to-peroxide stoichiometry, and a configured density of 1.00 g/mL."
+  ],
+  "safetyNotes": [
+    "Review the SDS or instructor-provided safety information for KMnO4 solution, H2O2 samples, 6 M H2SO4, and Fe(NH4)2(SO4)2·6H2O before beginning.",
+    "Wear splash-proof goggles and a lab apron; gloves are strongly recommended, and proper ventilation is required.",
+    "Never combine solid KMnO4 with H2SO4. This investigation uses KMnO4 solution only; the solid-acid combination can be explosive.",
+    "Treat sulfuric acid and permanganate as capable of causing skin burns and eye damage. Immediately wash a skin spill with copious water and notify the instructor.",
+    "Use only the teacher-configured local/state/instructor waste procedure. This activity does not invent or assume a drain-disposal route."
+  ],
+  "bench": [
+    {
+      "id": "ring-stand-1",
+      "definitionId": "ring-stand-clamp",
+      "label": "Ring stand and burette clamp",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "burette-1",
+      "definitionId": "burette-50ml",
+      "label": "50 mL burette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "titration-flask-1",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Titration flask",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "titrant-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Potassium permanganate solution",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Potassium permanganate solution",
+        "solutes": [
+          {
+            "id": "potassium-permanganate",
+            "label": "Potassium permanganate",
+            "amount": 0.00489792,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "permanganate-solution",
+        "volumeMl": 240,
+        "concentration": {
+          "value": 0.020408,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "waste-beaker-1",
+      "definitionId": "waste-beaker",
+      "label": "Instructor-designated waste container",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analyte-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "0.100 M Fe(NH4)2(SO4)2 solution",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.100 M Fe(NH4)2(SO4)2 solution",
+        "solutes": [
+          {
+            "id": "iron-ii",
+            "label": "Fe2+",
+            "amount": 0.01,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "redox-colorless-solution",
+        "volumeMl": 100,
+        "concentration": {
+          "value": 0.1,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "acid-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "6 M H2SO4 solution",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "6 M sulfuric acid",
+        "solutes": [
+          {
+            "id": "sulfuric-acid",
+            "label": "H2SO4",
+            "amount": 0.6,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "redox-colorless-solution",
+        "volumeMl": 100,
+        "concentration": {
+          "value": 6,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "funnel-1",
+      "definitionId": "funnel",
+      "label": "Glass funnel for burette filling",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Deionized-water wash bottle",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder",
+      "label": "Graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "graduated-pipette-1",
+      "definitionId": "graduated-pipette-10ml",
+      "label": "10 mL graduated pipette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analyte-bottle-2",
+      "definitionId": "sample-bottle",
+      "label": "Assigned H2O2 Sample A (label claim 3.0%)",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Assigned H2O2 Sample A (label claim 3.0%)",
+        "solutes": [
+          {
+            "id": "hydrogen-peroxide-a",
+            "label": "H2O2",
+            "amount": 0.0264,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "redox-colorless-solution",
+        "volumeMl": 30,
+        "concentration": {
+          "value": 0.88,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "analyte-bottle-3",
+      "definitionId": "sample-bottle",
+      "label": "Assigned H2O2 Sample B (label claim 6.0%)",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Assigned H2O2 Sample B (label claim 6.0%)",
+        "solutes": [
+          {
+            "id": "hydrogen-peroxide-b",
+            "label": "H2O2",
+            "amount": 0.0528,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "redox-colorless-solution",
+        "volumeMl": 30,
+        "concentration": {
+          "value": 1.76,
+          "unit": "M"
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "burette-preparation",
+      "part": "burette-preparation-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "conditioningVolumeMl": 1
+      },
+      "title": "Prepare the burette"
+    },
+    {
+      "instanceId": "permanganate-standardization",
+      "part": "permanganate-standardization-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-1",
+        "acid-bottle-1": "acid-bottle-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "graduated-pipette-1": "graduated-pipette-1"
+      },
+      "values": {
+        "aliquotVolumeMl": 10,
+        "acidVolumeMl": 5,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2
+      },
+      "models": {
+        "iron-standardization": "iron-standardization"
+      },
+      "title": "Standardization trial 1"
+    },
+    {
+      "instanceId": "permanganate-standardization-2",
+      "part": "permanganate-standardization-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-1",
+        "acid-bottle-1": "acid-bottle-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "graduated-pipette-1": "graduated-pipette-1"
+      },
+      "values": {
+        "aliquotVolumeMl": 10,
+        "acidVolumeMl": 5,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2
+      },
+      "models": {
+        "iron-standardization": "iron-standardization"
+      },
+      "title": "Standardization trial 2"
+    },
+    {
+      "instanceId": "permanganate-standardization-3",
+      "part": "permanganate-standardization-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-1",
+        "acid-bottle-1": "acid-bottle-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "graduated-pipette-1": "graduated-pipette-1"
+      },
+      "values": {
+        "aliquotVolumeMl": 10,
+        "acidVolumeMl": 5,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2
+      },
+      "models": {
+        "iron-standardization": "iron-standardization"
+      },
+      "title": "Standardization trial 3"
+    },
+    {
+      "instanceId": "standardization-mean-of-trials",
+      "part": "standardization-mean-of-trials-3d",
+      "items": {},
+      "values": {
+        "firstTrialCalculationId": {
+          "from": {
+            "part": "permanganate-standardization",
+            "output": "titrant-molarity"
+          }
+        },
+        "secondTrialCalculationId": {
+          "from": {
+            "part": "permanganate-standardization-2",
+            "output": "titrant-molarity"
+          }
+        },
+        "thirdTrialCalculationId": {
+          "from": {
+            "part": "permanganate-standardization-3",
+            "output": "titrant-molarity"
+          }
+        }
+      },
+      "title": "Average the standardizations"
+    },
+    {
+      "instanceId": "peroxide-sample-standardized",
+      "part": "peroxide-sample-standardized-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-2",
+        "acid-bottle-1": "acid-bottle-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1",
+        "graduated-pipette-1": "graduated-pipette-1"
+      },
+      "values": {
+        "permanganateCalculationId": {
+          "from": {
+            "part": "standardization-mean-of-trials",
+            "output": "standardized-kmno4-molarity"
+          }
+        },
+        "aliquotVolumeMl": 1,
+        "acidVolumeMl": 5,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2
+      },
+      "models": {
+        "peroxide-sample": "sample-a-peroxide"
+      },
+      "title": "Sample A trial 1"
+    },
+    {
+      "instanceId": "peroxide-sample-standardized-2",
+      "part": "peroxide-sample-standardized-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-2",
+        "acid-bottle-1": "acid-bottle-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1",
+        "graduated-pipette-1": "graduated-pipette-1"
+      },
+      "values": {
+        "permanganateCalculationId": {
+          "from": {
+            "part": "standardization-mean-of-trials",
+            "output": "standardized-kmno4-molarity"
+          }
+        },
+        "aliquotVolumeMl": 1,
+        "acidVolumeMl": 5,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2
+      },
+      "models": {
+        "peroxide-sample": "sample-a-peroxide"
+      },
+      "title": "Sample A trial 2"
+    },
+    {
+      "instanceId": "sample-mean-of-trials",
+      "part": "sample-mean-of-trials-3d",
+      "items": {},
+      "values": {
+        "firstTrialCalculationId": {
+          "from": {
+            "part": "peroxide-sample-standardized",
+            "output": "sample-percent"
+          }
+        },
+        "secondTrialCalculationId": {
+          "from": {
+            "part": "peroxide-sample-standardized-2",
+            "output": "sample-percent"
+          }
+        }
+      },
+      "title": "Average Sample A"
+    },
+    {
+      "instanceId": "peroxide-sample-standardized-3",
+      "part": "peroxide-sample-standardized-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-3",
+        "acid-bottle-1": "acid-bottle-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1",
+        "graduated-pipette-1": "graduated-pipette-1"
+      },
+      "values": {
+        "permanganateCalculationId": {
+          "from": {
+            "part": "standardization-mean-of-trials",
+            "output": "standardized-kmno4-molarity"
+          }
+        },
+        "aliquotVolumeMl": 1,
+        "acidVolumeMl": 5,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2
+      },
+      "models": {
+        "peroxide-sample": "sample-b-peroxide"
+      },
+      "title": "Sample B trial 1",
+      "materials": {
+        "sample": {
+          "label": "Assigned H2O2 Sample B (label claim 6.0%)",
+          "kind": "solution",
+          "visualState": "redox-colorless-solution",
+          "solutes": [
+            {
+              "id": "hydrogen-peroxide-b",
+              "label": "H2O2",
+              "amount": 0.0528,
+              "unit": "mol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instanceId": "peroxide-sample-standardized-4",
+      "part": "peroxide-sample-standardized-3d",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-3",
+        "acid-bottle-1": "acid-bottle-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1",
+        "graduated-pipette-1": "graduated-pipette-1"
+      },
+      "values": {
+        "permanganateCalculationId": {
+          "from": {
+            "part": "standardization-mean-of-trials",
+            "output": "standardized-kmno4-molarity"
+          }
+        },
+        "aliquotVolumeMl": 1,
+        "acidVolumeMl": 5,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2
+      },
+      "models": {
+        "peroxide-sample": "sample-b-peroxide"
+      },
+      "title": "Sample B trial 2",
+      "materials": {
+        "sample": {
+          "label": "Assigned H2O2 Sample B (label claim 6.0%)",
+          "kind": "solution",
+          "visualState": "redox-colorless-solution",
+          "solutes": [
+            {
+              "id": "hydrogen-peroxide-b",
+              "label": "H2O2",
+              "amount": 0.0528,
+              "unit": "mol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instanceId": "sample-mean-of-trials-2",
+      "part": "sample-mean-of-trials-3d",
+      "items": {},
+      "values": {
+        "firstTrialCalculationId": {
+          "from": {
+            "part": "peroxide-sample-standardized-3",
+            "output": "sample-percent"
+          }
+        },
+        "secondTrialCalculationId": {
+          "from": {
+            "part": "peroxide-sample-standardized-4",
+            "output": "sample-percent"
+          }
+        }
+      },
+      "title": "Average Sample B"
+    }
+  ],
+  "setup": [],
+  "rules": [],
+  "titrationModels": [
+    {
+      "id": "iron-standardization",
+      "type": "redox",
+      "analyteMolarityM": 0.1,
+      "analyteVolumeMl": 10,
+      "titrantMolarityM": 0.02040816326530612,
+      "stoichiometricRatio": {
+        "analyte": 5,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.2,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 1
+    },
+    {
+      "id": "sample-a-peroxide",
+      "type": "redox",
+      "analyteMolarityM": 0.88,
+      "analyteVolumeMl": 1,
+      "titrantMolarityM": 0.02040816326530612,
+      "stoichiometricRatio": {
+        "analyte": 5,
+        "titrant": 2
+      },
+      "dropVolumeMl": 0.2,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 1,
+      "analyteMolarMassGPerMol": 34.0147,
+      "sampleDensityGPerMl": 1
+    },
+    {
+      "id": "sample-b-peroxide",
+      "type": "redox",
+      "analyteMolarityM": 1.76,
+      "analyteVolumeMl": 1,
+      "titrantMolarityM": 0.02040816326530612,
+      "stoichiometricRatio": {
+        "analyte": 5,
+        "titrant": 2
+      },
+      "dropVolumeMl": 0.2,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 1,
+      "analyteMolarMassGPerMol": 34.0147,
+      "sampleDensityGPerMl": 1
+    }
+  ]
+}
