@@ -75,6 +75,7 @@ const TWINS = [
   { module: "./parts/sampleMean.mjs", basedOn: "redox-titration" },
   { module: "./parts/indicatorTitration.mjs", basedOn: "titration-endpoint" },
   { module: "./parts/phCurveTitration.mjs", basedOn: "beverage-ph-volume-titration" },
+  { module: "./parts/dropCountPractice.mjs", basedOn: "beverage-ph-volume-titration" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */

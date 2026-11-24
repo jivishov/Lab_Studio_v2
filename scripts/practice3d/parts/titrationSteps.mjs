@@ -274,9 +274,9 @@ export const INDICATOR_PH_SETTINGS = [
 ];
 
 /** The trial's own records: the aliquot, the acid, the two burette readings and the endpoint's colour. */
-const ALIQUOT = "aliquot";
+export const ALIQUOT = "aliquot";
 const ACID = "acid-volume";
-const INITIAL = "initial-reading";
+export const INITIAL = "initial-reading";
 const FINAL = "final-reading";
 /** An acid-base trial's pH at the accepted endpoint, and the notebook entry that says the meter is ready. */
 const ENDPOINT_PH = "endpoint-ph";
@@ -286,36 +286,55 @@ const PH = "ph-reading";
 const CONCENTRATION = "acid-concentration";
 
 /**
- * What every titration operation names: the trial, its burette and flask, its model and readings, its limits. An
- * acid-base trial also names its pH meter, the meter's readiness note and the indicator's colour-change pHs (`meter`).
+ * What a trial titrates from and into, and the most it may add: the burette and the flask under it, as every
+ * burette trial has them. A drop-count practice drops base from a bottle into a test tube instead
+ * (`dropCountPractice.mjs`).
  */
-const trialParameters = (modelId, operation, meter) => ({
-  sourceDefinitionId: "burette-50ml",
-  targetDefinitionId: "erlenmeyer-flask-250ml",
+const BURETTE_RIG = {
   trialReferenceId: "deliver",
-  buretteInstanceId: BURETTE,
-  receiverInstanceId: FLASK,
+  source: BURETTE,
+  sourceKind: "burette-50ml",
+  receiver: FLASK,
+  receiverKind: "erlenmeyer-flask-250ml",
+  maximumDeliveryMl: 45,
+};
+
+/**
+ * What every titration operation names: the trial, what it titrates from and into (`rig`), its model and readings,
+ * its limits. An acid-base trial also names its pH meter, the meter's readiness note and the indicator's
+ * colour-change pHs (`meter`).
+ */
+const trialParameters = (modelId, operation, meter, rig = BURETTE_RIG) => ({
+  sourceDefinitionId: rig.sourceKind,
+  targetDefinitionId: rig.receiverKind,
+  trialReferenceId: rig.trialReferenceId,
+  buretteInstanceId: rig.source,
+  receiverInstanceId: rig.receiver,
   titrationModelId: modelId,
   aliquotMeasurementId: ALIQUOT,
   initialMeasurementId: INITIAL,
   finalMeasurementId: FINAL,
   endpointWindowMl: "{{config.endpointWindowMl}}",
   maximumIncrementMl: "{{config.maximumIncrementMl}}",
-  maximumDeliveryMl: 45,
+  maximumDeliveryMl: rig.maximumDeliveryMl,
   persistenceSeconds: "{{config.persistenceSeconds}}",
   requirePh: false,
   ...meter,
   titrationOperation: operation,
-  sourceInstanceId: BURETTE,
-  targetInstanceId: FLASK,
+  sourceInstanceId: rig.source,
+  targetInstanceId: rig.receiver,
 });
 
+/** The indicator's colour-change pHs, which every acid-base operation names. */
+export const INDICATOR_COLOURS = {
+  indicatorStartPh: "{{config.indicatorStartPh}}",
+  indicatorStrongPh: "{{config.indicatorStrongPh}}",
+};
 /** An acid-base trial's additions to every titration operation, as the acid-base titration names them. */
 const ACID_BASE_METER = {
   meterInstanceId: PH_METER,
   readinessNotebookTag: METER_READY,
-  indicatorStartPh: "{{config.indicatorStartPh}}",
-  indicatorStrongPh: "{{config.indicatorStrongPh}}",
+  ...INDICATOR_COLOURS,
 };
 /** A pH-curve trial's: the same, and every row needs a pH read first, as the fruit juice titration requires. */
 const CURVE_METER = { requirePh: true, ...ACID_BASE_METER };
@@ -325,7 +344,7 @@ const FLASK_ONLY = { "analyte-receiver": "erlenmeyer-flask-250ml" };
 const PROBE_IN_FLASK = { "immersed-probe-instrument": "ph-meter", "immersed-probe-vessel": "erlenmeyer-flask-250ml" };
 
 /** A titration operation the student performs from the step card. */
-const operation = (id, label, modelId, op, extra, roles, success, meter) => action(id, "observe", label, { ...trialParameters(modelId, op, meter), ...extra }, {
+export const operation = (id, label, modelId, op, extra, roles, success, meter, rig) => action(id, "observe", label, { ...trialParameters(modelId, op, meter, rig), ...extra }, {
   atomId: `atom.observe.titration-${op}`,
   evidence: [id],
   interaction: { type: "recordNotebook" },
@@ -335,62 +354,111 @@ const operation = (id, label, modelId, op, extra, roles, success, meter) => acti
 
 /** The redox titration's word for where a spent mixture goes, and the fruit juice titration's. */
 const REDOX_WASTE_NOTE = "Route the spent mixture only through the instructor-designated redox waste container.";
-const ACID_BASE_WASTE_NOTE = "Route the spent mixture only through the instructor-designated acid-base waste container.";
+export const ACID_BASE_WASTE_NOTE = "Route the spent mixture only through the instructor-designated acid-base waste container.";
 
 /**
- * Pour the flask's contents to waste, rinse the flask and pour the rinsings after them: after a trial, or a rejected
+ * The vessel a trial is titrated in, as its emptying steps name it: the item, its kind, the word for it, the atom
+ * that pours its mixture to waste and the role it plays there. A burette trial's is the flask.
+ */
+const FLASK_VESSEL = {
+  id: FLASK,
+  kind: "erlenmeyer-flask-250ml",
+  noun: "flask",
+  discardAtom: "atom.transfer.discard-titrated-mixture",
+  role: "analyte-receiver",
+};
+
+/**
+ * Pour the vessel's contents to waste, rinse it and pour the rinsings after them: after a trial, or a rejected
  * one. `note` is the waste route's word on the pour; the acid-base titration gives none.
  */
-const emptyFlask = (id, label, success, note) => [
+export const emptyVessel = (id, label, success, note, vessel = FLASK_VESSEL) => [
   action(id, "transfer", label, {
-    sourceDefinitionId: "erlenmeyer-flask-250ml",
+    sourceDefinitionId: vessel.kind,
     targetDefinitionId: "waste-beaker",
     disposalStreamIsTeacherConfigured: true,
     ...(note === undefined ? {} : { note }),
-    sourceInstanceId: FLASK,
+    sourceInstanceId: vessel.id,
     targetInstanceId: WASTE,
   }, {
-    atomId: "atom.transfer.discard-titrated-mixture",
+    atomId: vessel.discardAtom,
     evidence: ["transfer", "disposal"],
-    interaction: { type: "pourInto", sourceDefinitionId: "erlenmeyer-flask-250ml", targetDefinitionId: "waste-beaker" },
-    roles: { "analyte-receiver": "erlenmeyer-flask-250ml", "waste-receiver": "waste-beaker" },
+    interaction: { type: "pourInto", sourceDefinitionId: vessel.kind, targetDefinitionId: "waste-beaker" },
+    roles: { [vessel.role]: vessel.kind, "waste-receiver": "waste-beaker" },
     success,
   }),
-  action(`${id}-rinse`, "rinse", "Rinse the emptied flask", {
+  action(`${id}-rinse`, "rinse", `Rinse the emptied ${vessel.noun}`, {
     sourceDefinitionId: "wash-bottle",
     sourceInstanceId: WASH,
-    targetDefinitionId: "erlenmeyer-flask-250ml",
-    targetInstanceId: FLASK,
+    targetDefinitionId: vessel.kind,
+    targetInstanceId: vessel.id,
     volumeMl: "{{config.rinseVolumeMl}}",
     rinseType: "rinse",
     collectRinseVolume: true,
   }, {
     atomId: "atom.rinse.clean-titration-receiver",
     evidence: [`${id}-rinse`],
-    interaction: { type: "rinseTarget", sourceDefinitionId: "wash-bottle", targetDefinitionId: "erlenmeyer-flask-250ml" },
-    roles: { "rinse-water-source": "wash-bottle", "rinsed-vessel": "erlenmeyer-flask-250ml" },
-    success: "The flask is rinsed.",
+    interaction: { type: "rinseTarget", sourceDefinitionId: "wash-bottle", targetDefinitionId: vessel.kind },
+    roles: { "rinse-water-source": "wash-bottle", "rinsed-vessel": vessel.kind },
+    success: `The ${vessel.noun} is rinsed.`,
   }),
   action(`${id}-discard-rinse`, "transfer", "Pour the rinsings to waste", {
-    sourceInstanceId: FLASK,
-    sourceDefinitionId: "erlenmeyer-flask-250ml",
+    sourceInstanceId: vessel.id,
+    sourceDefinitionId: vessel.kind,
     targetInstanceId: WASTE,
     targetDefinitionId: "waste-beaker",
     note: "Use only the approved waste route entered before this run.",
   }, {
-    atomId: "atom.transfer.discard-titrated-mixture",
+    atomId: vessel.discardAtom,
     evidence: ["transfer", "disposal"],
-    interaction: { type: "pourInto", sourceDefinitionId: "erlenmeyer-flask-250ml", targetDefinitionId: "waste-beaker" },
-    roles: { "analyte-receiver": "erlenmeyer-flask-250ml", "waste-receiver": "waste-beaker" },
-    success: "The flask is empty and ready for a fresh trial.",
+    interaction: { type: "pourInto", sourceDefinitionId: vessel.kind, targetDefinitionId: "waste-beaker" },
+    roles: { [vessel.role]: vessel.kind, "waste-receiver": "waste-beaker" },
+    success: `The ${vessel.noun} is empty and ready for a fresh trial.`,
   }),
 ];
 
-const emptyFlaskNodes = (id, title, description) => [
+export const emptyVesselNodes = (id, title, description, vessel = FLASK_VESSEL) => [
   node(id, title, description),
-  node(`${id}-rinse`, "Rinse the emptied flask", `Squirt {{config.rinseVolumeMl}} mL of water from the {{item.${WASH}}} round the inside of the flask.`),
+  node(`${id}-rinse`, `Rinse the emptied ${vessel.noun}`,
+    `Squirt {{config.rinseVolumeMl}} mL of water from the {{item.${WASH}}} round the inside of the ${vessel.noun}.`),
   node(`${id}-discard-rinse`, "Pour the rinsings to waste", `Pour the rinsings into the {{item.${WASTE}}}.`),
 ];
+
+// The volume is the step's own `volumeMl`, not a volume rule: the runtime's check that one burette can titrate the
+// aliquot (and that the acid is enough for it) reads that parameter, and the validator refuses the two together.
+// That check is for a redox model only; an acid-base aliquot is measured as the acid-base titration measures it.
+/** Measure a volume of liquid from an item into the glassware that measures it. */
+export const measure = (id, label, source, sourceKind, tool, toolKind, extra, success) =>
+  action(id, "measureVolume", label, {
+    sourceDefinitionId: sourceKind,
+    sourceInstanceId: source,
+    targetDefinitionId: toolKind,
+    targetInstanceId: tool,
+    ...extra,
+  }, {
+    atomId: "atom.measure.variable-volume",
+    evidence: ["measureVolume", "measurement"],
+    interaction: { type: "pourInto", sourceDefinitionId: sourceKind, targetDefinitionId: toolKind, valueParameter: "volumeMl" },
+    roles: { "variable-volume-measuring-device": toolKind, "liquid-source": sourceKind },
+    success,
+  });
+
+/** Pour what was measured (`measurementId`) from its glassware into the trial's vessel. */
+export const pourMeasured = (id, label, tool, toolKind, measurementId, evidence, success, vessel = FLASK_VESSEL) => ({
+  ...action(id, "transfer", label, {
+    sourceDefinitionId: toolKind,
+    targetDefinitionId: vessel.kind,
+    sourceInstanceId: tool,
+    targetInstanceId: vessel.id,
+  }, {
+    atomId: "atom.transfer.measured-liquid",
+    evidence,
+    interaction: { type: "pourInto", sourceDefinitionId: toolKind, targetDefinitionId: vessel.kind, valueParameter: "volumeMl" },
+    roles: { "measured-solvent-source": toolKind, "receiving-vessel": vessel.kind },
+    success,
+  }),
+  volume: { source: "measurement", referenceId: measurementId },
+});
 
 /**
  * One titration trial, as the shipped titrations run it. With permanganate (the default) it is the shipped redox
@@ -428,38 +496,6 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox" }) 
   const curve = mode === "curve";
   const meter = curve ? CURVE_METER : acidBase ? ACID_BASE_METER : undefined;
   const op = (id, label, o, extra, roles, success) => operation(id, label, modelId, o, extra, roles, success, meter);
-  // The volume is the step's own `volumeMl`, not a volume rule: the runtime's check that one burette can titrate the
-  // aliquot (and that the acid is enough for it) reads that parameter, and the validator refuses the two together.
-  // That check is for a redox model only; an acid-base aliquot is measured as the acid-base titration measures it.
-  const measure = (id, label, source, sourceKind, tool, toolKind, extra, success) =>
-    action(id, "measureVolume", label, {
-      sourceDefinitionId: sourceKind,
-      sourceInstanceId: source,
-      targetDefinitionId: toolKind,
-      targetInstanceId: tool,
-      ...extra,
-    }, {
-      atomId: "atom.measure.variable-volume",
-      evidence: ["measureVolume", "measurement"],
-      interaction: { type: "pourInto", sourceDefinitionId: sourceKind, targetDefinitionId: toolKind, valueParameter: "volumeMl" },
-      roles: { "variable-volume-measuring-device": toolKind, "liquid-source": sourceKind },
-      success,
-    });
-  const pourMeasured = (id, label, tool, toolKind, measurementId, evidence, success) => ({
-    ...action(id, "transfer", label, {
-      sourceDefinitionId: toolKind,
-      targetDefinitionId: "erlenmeyer-flask-250ml",
-      sourceInstanceId: tool,
-      targetInstanceId: FLASK,
-    }, {
-      atomId: "atom.transfer.measured-liquid",
-      evidence,
-      interaction: { type: "pourInto", sourceDefinitionId: toolKind, targetDefinitionId: "erlenmeyer-flask-250ml", valueParameter: "volumeMl" },
-      roles: { "measured-solvent-source": toolKind, "receiving-vessel": "erlenmeyer-flask-250ml" },
-      success,
-    }),
-    volume: { source: "measurement", referenceId: measurementId },
-  });
 
   const loop = ["deliver", "deliver-mix", "deliver-observe", ...(curve ? ["deliver-read-ph"] : []), "deliver-record-point", "deliver-decide"];
   /** A pH curve's additions past the endpoint, until the student finishes the curve. */
@@ -908,10 +944,10 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox" }) 
   }
   const wasteNote = curve ? ACID_BASE_WASTE_NOTE : acidBase ? undefined : REDOX_WASTE_NOTE;
   const pourToWaste = (what) => `Pour the ${what} into the {{item.${WASTE}}}. ${wasteNote ?? "Use only the approved waste route entered before this run."}`;
-  addAll(emptyFlask("discard-mixture", "Discard the titrated mixture", "The titrated mixture is in the waste.", wasteNote),
-    emptyFlaskNodes("discard-mixture", "Discard the titrated mixture", pourToWaste("titrated mixture")));
-  addAll(emptyFlask("deliver-retry-dispose", "Dispose of the rejected trial by the approved route", "The rejected trial is in the waste.", wasteNote),
-    emptyFlaskNodes("deliver-retry-dispose", "Dispose of the rejected trial by the approved route", pourToWaste("rejected mixture")));
+  addAll(emptyVessel("discard-mixture", "Discard the titrated mixture", "The titrated mixture is in the waste.", wasteNote),
+    emptyVesselNodes("discard-mixture", "Discard the titrated mixture", pourToWaste("titrated mixture")));
+  addAll(emptyVessel("deliver-retry-dispose", "Dispose of the rejected trial by the approved route", "The rejected trial is in the waste.", wasteNote),
+    emptyVesselNodes("deliver-retry-dispose", "Dispose of the rejected trial by the approved route", pourToWaste("rejected mixture")));
   add(op("deliver-retry-reset", "Reset only the rejected trial evidence", "archive-retry", {
     restartNodeId: `${before[0]}-node`,
     trialNodeIds: ids([...before, ...loop, ...retry]),

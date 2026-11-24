@@ -338,6 +338,21 @@ const PARTS: Record<string, ExpectedPart> = {
     "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
     "warning unchecked-path part--deliver-retry-reset-node",
   ]),
+  // Count Drops to an Indicator Endpoint (2026-11-24): the fruit juice titration's drop-count practice, 5.0 mL of
+  // 0.10 M HCl in a test tube and the base dropped in from its bottle, counted to the first pink (about 100 drops);
+  // the way that throws a practice out and starts again goes unchecked. Every bottle the acid can come from holds the
+  // lab's 50 mL.
+  ...eachKind("ok", "Count Drops to an Indicator Endpoint", "drop-count-practice-3d", [
+    ...["distilled-water-bottle", "propanol-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+      .map((kind) => `analyte-bottle-1 as ${kind}`),
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 413 steps; 5 warnings", [
+    "warning unchecked-path part--deliver-decide-node",
+    "warning unchecked-path part--retry-dispose-node",
+    "warning unchecked-path part--retry-dispose-rinse-node",
+    "warning unchecked-path part--retry-dispose-discard-rinse-node",
+    "warning unchecked-path part--retry-reset-node",
+  ]),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

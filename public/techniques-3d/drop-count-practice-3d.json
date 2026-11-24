@@ -1,0 +1,1954 @@
+{
+  "id": "drop-count-practice-3d",
+  "title": "Count Drops to an Indicator Endpoint",
+  "learningGoal": "Add base one counted drop at a time to a measured acid with phenolphthalein, mixing and looking after each, and record the drop count at the first lasting colour change.",
+  "requiredEquipment": [
+    "test-tube",
+    "reagent-bottle",
+    "graduated-pipette-10ml",
+    "phenolphthalein-dropper",
+    "wash-bottle",
+    "waste-beaker"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "test-tube-1",
+        "definitionId": "test-tube",
+        "label": "Fresh practice test tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analyte-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "0.10 M HCl",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.10 M HCl",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 50,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "titrant-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "0.10 M NaOH",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.10 M NaOH",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 100,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "graduated-pipette-1",
+        "definitionId": "graduated-pipette-10ml",
+        "label": "10 mL graduated quantitative pipette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "indicator-dropper-1",
+        "definitionId": "phenolphthalein-dropper",
+        "label": "Phenolphthalein indicator",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Phenolphthalein indicator",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "indicator-solution",
+          "volumeMl": 10
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Deionized-water wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      },
+      {
+        "id": "waste-beaker-1",
+        "definitionId": "waste-beaker",
+        "label": "Teacher-directed titration waste receiver",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "measure-aliquot",
+      "verb": "measureVolume",
+      "label": "Measure the practice acid",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "sourceInstanceId": "analyte-bottle-1",
+        "targetDefinitionId": "graduated-pipette-10ml",
+        "targetInstanceId": "graduated-pipette-1",
+        "measurementId": "aliquot",
+        "unit": "mL",
+        "volumeMl": "{{config.aliquotVolumeMl}}",
+        "aliquotIsTeacherConfigured": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the practice acid: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Practice acid measured.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume",
+        "measurement"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the practice acid",
+        "type": "pourInto",
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "graduated-pipette-10ml",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-pipette-10ml",
+        "liquid-source": "reagent-bottle"
+      }
+    },
+    {
+      "id": "transfer-aliquot",
+      "verb": "transfer",
+      "label": "Transfer the acid to the test tube",
+      "parameters": {
+        "sourceDefinitionId": "graduated-pipette-10ml",
+        "targetDefinitionId": "test-tube",
+        "sourceInstanceId": "graduated-pipette-1",
+        "targetInstanceId": "test-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Transfer the acid to the test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The measured acid is in the test tube.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Transfer the acid to the test tube",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-pipette-10ml",
+        "targetDefinitionId": "test-tube",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-pipette-10ml",
+        "receiving-vessel": "test-tube"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "aliquot"
+      }
+    },
+    {
+      "id": "indicator-choice",
+      "verb": "observe",
+      "label": "Confirm the practice indicator",
+      "parameters": {
+        "note": "The manual specifies phenolphthalein for HCl. Record the approved few-drop amount.",
+        "tag": "practice-indicator-choice",
+        "inputMode": "text",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Confirm the practice indicator"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Confirm the practice indicator: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Practice indicator confirmed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "indicator-choice"
+      ],
+      "interaction": {
+        "accessibleLabel": "Confirm the practice indicator",
+        "type": "recordNotebook"
+      }
+    },
+    {
+      "id": "add-indicator",
+      "verb": "transfer",
+      "label": "Add the approved practice indicator amount",
+      "parameters": {
+        "sourceDefinitionId": "phenolphthalein-dropper",
+        "targetDefinitionId": "test-tube",
+        "volumeMl": "{{config.indicatorVolumeMl}}",
+        "sourceInstanceId": "indicator-dropper-1",
+        "targetInstanceId": "test-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Add the approved practice indicator amount: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Indicator added to the practice acid.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "indicator"
+      ],
+      "interaction": {
+        "accessibleLabel": "Add the approved practice indicator amount",
+        "type": "pourInto",
+        "sourceDefinitionId": "phenolphthalein-dropper",
+        "targetDefinitionId": "test-tube",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.add-practice-indicator",
+      "equipmentRoleBindings": {
+        "indicator-source": "phenolphthalein-dropper",
+        "reaction-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "start-count",
+      "verb": "observe",
+      "label": "Start a fresh uncalibrated drop-count practice",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "test-tube",
+        "trialReferenceId": "practice",
+        "buretteInstanceId": "titrant-bottle-1",
+        "receiverInstanceId": "test-tube-1",
+        "titrationModelId": "practice-hcl",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 10,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": false,
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "practice-read-initial",
+        "sourceInstanceId": "titrant-bottle-1",
+        "targetInstanceId": "test-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Start a fresh uncalibrated drop-count practice: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Drop count started.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "start-count"
+      ],
+      "interaction": {
+        "accessibleLabel": "Start a fresh uncalibrated drop-count practice",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-practice-read-initial",
+      "equipmentRoleBindings": {
+        "liquid-source": "reagent-bottle",
+        "reaction-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "deliver",
+      "verb": "transfer",
+      "label": "Add one uncalibrated practice drop",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "test-tube",
+        "trialReferenceId": "practice",
+        "buretteInstanceId": "titrant-bottle-1",
+        "receiverInstanceId": "test-tube-1",
+        "titrationModelId": "practice-hcl",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 10,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": false,
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "practice-deliver",
+        "sourceInstanceId": "titrant-bottle-1",
+        "targetInstanceId": "test-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Add one uncalibrated practice drop: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "One drop added.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver"
+      ],
+      "interaction": {
+        "accessibleLabel": "Add one uncalibrated practice drop",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.transfer.titration-practice-deliver",
+      "equipmentRoleBindings": {
+        "liquid-source": "reagent-bottle",
+        "reaction-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "deliver-mix",
+      "verb": "mix",
+      "label": "Mix the practice addition",
+      "parameters": {
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "test-tube",
+        "trialReferenceId": "practice",
+        "buretteInstanceId": "titrant-bottle-1",
+        "receiverInstanceId": "test-tube-1",
+        "titrationModelId": "practice-hcl",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 10,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": false,
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "practice-mix",
+        "sourceInstanceId": "test-tube-1",
+        "targetInstanceId": "test-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Mix the practice addition: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The drop is mixed in.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-mix"
+      ],
+      "interaction": {
+        "accessibleLabel": "Mix the practice addition",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.mix.titration-practice-mix",
+      "equipmentRoleBindings": {
+        "reaction-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "deliver-observe",
+      "verb": "observe",
+      "label": "Observe the practice indicator",
+      "parameters": {
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "test-tube",
+        "trialReferenceId": "practice",
+        "buretteInstanceId": "titrant-bottle-1",
+        "receiverInstanceId": "test-tube-1",
+        "titrationModelId": "practice-hcl",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 10,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": false,
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "practice-observe",
+        "sourceInstanceId": "test-tube-1",
+        "targetInstanceId": "test-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Observe the practice indicator: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The colour is observed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-observe"
+      ],
+      "interaction": {
+        "accessibleLabel": "Observe the practice indicator",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-practice-observe",
+      "equipmentRoleBindings": {
+        "reaction-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "deliver-record-point",
+      "verb": "record",
+      "label": "Record drop count and color",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "test-tube",
+        "trialReferenceId": "practice",
+        "buretteInstanceId": "titrant-bottle-1",
+        "receiverInstanceId": "test-tube-1",
+        "titrationModelId": "practice-hcl",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 10,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": false,
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "practice-record-point",
+        "sourceInstanceId": "titrant-bottle-1",
+        "targetInstanceId": "test-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record drop count and color: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The drop and its colour are recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-record-point"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record drop count and color",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.record.titration-practice-record-point",
+      "equipmentRoleBindings": {
+        "liquid-source": "reagent-bottle",
+        "reaction-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "deliver-decide",
+      "verb": "observe",
+      "label": "Continue, accept, or retry practice",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "test-tube",
+        "trialReferenceId": "practice",
+        "buretteInstanceId": "titrant-bottle-1",
+        "receiverInstanceId": "test-tube-1",
+        "titrationModelId": "practice-hcl",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 10,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": false,
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "practice-decide",
+        "sourceInstanceId": "titrant-bottle-1",
+        "targetInstanceId": "test-tube-1",
+        "inputMode": "choice",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Practice endpoint decision",
+        "inputOptions": [
+          "Continue delivery",
+          "Accept endpoint",
+          "Dispose and restart trial"
+        ],
+        "continueNodeId": "deliver-node",
+        "retryNodeId": "retry-dispose-node",
+        "loopNodeIds": [
+          "deliver-node",
+          "deliver-mix-node",
+          "deliver-observe-node",
+          "deliver-record-point-node",
+          "deliver-decide-node"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Continue, accept, or retry practice: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Decision made.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "deliver-decide"
+      ],
+      "interaction": {
+        "accessibleLabel": "Continue, accept, or retry practice",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-practice-decide",
+      "equipmentRoleBindings": {
+        "liquid-source": "reagent-bottle",
+        "reaction-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "discard-mixture",
+      "verb": "transfer",
+      "label": "Discard the practice mixture",
+      "parameters": {
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "waste-beaker",
+        "disposalStreamIsTeacherConfigured": true,
+        "note": "Route the spent mixture only through the instructor-designated acid-base waste container.",
+        "sourceInstanceId": "test-tube-1",
+        "targetInstanceId": "waste-beaker-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Discard the practice mixture: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The practice mixture is in the waste.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "disposal"
+      ],
+      "interaction": {
+        "accessibleLabel": "Discard the practice mixture",
+        "type": "pourInto",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "waste-beaker"
+      },
+      "atomId": "atom.transfer.discard-practice-mixture",
+      "equipmentRoleBindings": {
+        "reaction-vessel": "test-tube",
+        "waste-receiver": "waste-beaker"
+      }
+    },
+    {
+      "id": "discard-mixture-rinse",
+      "verb": "rinse",
+      "label": "Rinse the emptied test tube",
+      "parameters": {
+        "sourceDefinitionId": "wash-bottle",
+        "sourceInstanceId": "wash-bottle-1",
+        "targetDefinitionId": "test-tube",
+        "targetInstanceId": "test-tube-1",
+        "volumeMl": "{{config.rinseVolumeMl}}",
+        "rinseType": "rinse",
+        "collectRinseVolume": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Rinse the emptied test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The test tube is rinsed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "discard-mixture-rinse"
+      ],
+      "interaction": {
+        "accessibleLabel": "Rinse the emptied test tube",
+        "type": "rinseTarget",
+        "sourceDefinitionId": "wash-bottle",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.rinse.clean-titration-receiver",
+      "equipmentRoleBindings": {
+        "rinse-water-source": "wash-bottle",
+        "rinsed-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "discard-mixture-discard-rinse",
+      "verb": "transfer",
+      "label": "Pour the rinsings to waste",
+      "parameters": {
+        "sourceInstanceId": "test-tube-1",
+        "sourceDefinitionId": "test-tube",
+        "targetInstanceId": "waste-beaker-1",
+        "targetDefinitionId": "waste-beaker",
+        "note": "Use only the approved waste route entered before this run."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the rinsings to waste: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The test tube is empty and ready for a fresh trial.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "disposal"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the rinsings to waste",
+        "type": "pourInto",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "waste-beaker"
+      },
+      "atomId": "atom.transfer.discard-practice-mixture",
+      "equipmentRoleBindings": {
+        "reaction-vessel": "test-tube",
+        "waste-receiver": "waste-beaker"
+      }
+    },
+    {
+      "id": "retry-dispose",
+      "verb": "transfer",
+      "label": "Dispose of the rejected practice by the approved route",
+      "parameters": {
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "waste-beaker",
+        "disposalStreamIsTeacherConfigured": true,
+        "note": "Route the spent mixture only through the instructor-designated acid-base waste container.",
+        "sourceInstanceId": "test-tube-1",
+        "targetInstanceId": "waste-beaker-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Dispose of the rejected practice by the approved route: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The rejected practice is in the waste.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "disposal"
+      ],
+      "interaction": {
+        "accessibleLabel": "Dispose of the rejected practice by the approved route",
+        "type": "pourInto",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "waste-beaker"
+      },
+      "atomId": "atom.transfer.discard-practice-mixture",
+      "equipmentRoleBindings": {
+        "reaction-vessel": "test-tube",
+        "waste-receiver": "waste-beaker"
+      }
+    },
+    {
+      "id": "retry-dispose-rinse",
+      "verb": "rinse",
+      "label": "Rinse the emptied test tube",
+      "parameters": {
+        "sourceDefinitionId": "wash-bottle",
+        "sourceInstanceId": "wash-bottle-1",
+        "targetDefinitionId": "test-tube",
+        "targetInstanceId": "test-tube-1",
+        "volumeMl": "{{config.rinseVolumeMl}}",
+        "rinseType": "rinse",
+        "collectRinseVolume": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Rinse the emptied test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The test tube is rinsed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "retry-dispose-rinse"
+      ],
+      "interaction": {
+        "accessibleLabel": "Rinse the emptied test tube",
+        "type": "rinseTarget",
+        "sourceDefinitionId": "wash-bottle",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.rinse.clean-titration-receiver",
+      "equipmentRoleBindings": {
+        "rinse-water-source": "wash-bottle",
+        "rinsed-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "retry-dispose-discard-rinse",
+      "verb": "transfer",
+      "label": "Pour the rinsings to waste",
+      "parameters": {
+        "sourceInstanceId": "test-tube-1",
+        "sourceDefinitionId": "test-tube",
+        "targetInstanceId": "waste-beaker-1",
+        "targetDefinitionId": "waste-beaker",
+        "note": "Use only the approved waste route entered before this run."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the rinsings to waste: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The test tube is empty and ready for a fresh trial.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "disposal"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the rinsings to waste",
+        "type": "pourInto",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "waste-beaker"
+      },
+      "atomId": "atom.transfer.discard-practice-mixture",
+      "equipmentRoleBindings": {
+        "reaction-vessel": "test-tube",
+        "waste-receiver": "waste-beaker"
+      }
+    },
+    {
+      "id": "retry-reset",
+      "verb": "observe",
+      "label": "Archive rejected practice and prepare a fresh aliquot",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "test-tube",
+        "trialReferenceId": "practice",
+        "buretteInstanceId": "titrant-bottle-1",
+        "receiverInstanceId": "test-tube-1",
+        "titrationModelId": "practice-hcl",
+        "aliquotMeasurementId": "aliquot",
+        "initialMeasurementId": "initial-reading",
+        "finalMeasurementId": "final-reading",
+        "endpointWindowMl": "{{config.endpointWindowMl}}",
+        "maximumIncrementMl": "{{config.maximumIncrementMl}}",
+        "maximumDeliveryMl": 10,
+        "persistenceSeconds": "{{config.persistenceSeconds}}",
+        "requirePh": false,
+        "indicatorStartPh": "{{config.indicatorStartPh}}",
+        "indicatorStrongPh": "{{config.indicatorStrongPh}}",
+        "titrationOperation": "practice-archive-retry",
+        "sourceInstanceId": "titrant-bottle-1",
+        "targetInstanceId": "test-tube-1",
+        "restartNodeId": "measure-aliquot-node",
+        "trialNodeIds": [
+          "measure-aliquot-node",
+          "transfer-aliquot-node",
+          "indicator-choice-node",
+          "add-indicator-node",
+          "start-count-node",
+          "deliver-node",
+          "deliver-mix-node",
+          "deliver-observe-node",
+          "deliver-record-point-node",
+          "deliver-decide-node",
+          "retry-dispose-node",
+          "retry-dispose-rinse-node",
+          "retry-dispose-discard-rinse-node",
+          "retry-reset-node"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Archive rejected practice and prepare a fresh aliquot: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The rejected practice's count is set aside.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "retry-reset"
+      ],
+      "interaction": {
+        "accessibleLabel": "Archive rejected practice and prepare a fresh aliquot",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.titration-practice-archive-retry",
+      "equipmentRoleBindings": {
+        "liquid-source": "reagent-bottle",
+        "reaction-vessel": "test-tube"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "measure-aliquot-node",
+    "nodes": [
+      {
+        "id": "measure-aliquot-node",
+        "type": "action",
+        "title": "Measure the practice acid",
+        "description": "Draw {{config.aliquotVolumeMl}} mL of the 0.10 M HCl into the 10 mL graduated quantitative pipette.",
+        "actionId": "measure-aliquot",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-aliquot-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the practice acid was recorded.",
+            "measurementId": "aliquot"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the practice acid complete.",
+          "retry": "Review Measure the practice acid and try again."
+        }
+      },
+      {
+        "id": "transfer-aliquot-node",
+        "type": "action",
+        "title": "Transfer the acid to the test tube",
+        "description": "Run the measured acid from the 10 mL graduated quantitative pipette into the fresh practice test tube.",
+        "actionId": "transfer-aliquot",
+        "config": {},
+        "validation": [
+          {
+            "id": "transfer-aliquot-node-done",
+            "type": "actionEvidence",
+            "label": "Action transfer-aliquot was completed.",
+            "actionId": "transfer-aliquot"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Transfer the acid to the test tube complete.",
+          "retry": "Review Transfer the acid to the test tube and try again."
+        }
+      },
+      {
+        "id": "indicator-choice-node",
+        "type": "action",
+        "title": "Confirm the practice indicator",
+        "description": "The manual specifies phenolphthalein for HCl. Record the approved few-drop amount.",
+        "actionId": "indicator-choice",
+        "config": {},
+        "validation": [
+          {
+            "id": "indicator-choice-node-done",
+            "type": "actionEvidence",
+            "label": "Action indicator-choice was completed.",
+            "actionId": "indicator-choice"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Confirm the practice indicator complete.",
+          "retry": "Review Confirm the practice indicator and try again."
+        }
+      },
+      {
+        "id": "add-indicator-node",
+        "type": "action",
+        "title": "Add the approved practice indicator amount",
+        "description": "Add a few drops of the phenolphthalein indicator to the acid in the fresh practice test tube.",
+        "actionId": "add-indicator",
+        "config": {},
+        "validation": [
+          {
+            "id": "add-indicator-node-done",
+            "type": "actionEvidence",
+            "label": "Action add-indicator was completed.",
+            "actionId": "add-indicator"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Add the approved practice indicator amount complete.",
+          "retry": "Review Add the approved practice indicator amount and try again."
+        }
+      },
+      {
+        "id": "start-count-node",
+        "type": "action",
+        "title": "Start a fresh uncalibrated drop-count practice",
+        "description": "Start counting drops from zero. The drops are counted, not measured: no volume is claimed for a drop.",
+        "actionId": "start-count",
+        "config": {},
+        "validation": [
+          {
+            "id": "start-count-node-done",
+            "type": "actionEvidence",
+            "label": "Action start-count was completed.",
+            "actionId": "start-count"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Start a fresh uncalibrated drop-count practice complete.",
+          "retry": "Review Start a fresh uncalibrated drop-count practice and try again."
+        }
+      },
+      {
+        "id": "deliver-node",
+        "type": "action",
+        "title": "Add one uncalibrated practice drop",
+        "description": "Add one drop of the 0.10 M NaOH to the fresh practice test tube.",
+        "actionId": "deliver",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver was completed.",
+            "actionId": "deliver"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Add one uncalibrated practice drop complete.",
+          "retry": "Review Add one uncalibrated practice drop and try again."
+        }
+      },
+      {
+        "id": "deliver-mix-node",
+        "type": "action",
+        "title": "Mix the practice addition",
+        "description": "Swirl the test tube to mix in the drop.",
+        "actionId": "deliver-mix",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-mix-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-mix was completed.",
+            "actionId": "deliver-mix"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Mix the practice addition complete.",
+          "retry": "Review Mix the practice addition and try again."
+        }
+      },
+      {
+        "id": "deliver-observe-node",
+        "type": "action",
+        "title": "Observe the practice indicator",
+        "description": "Look at the colour of the mixture in the test tube.",
+        "actionId": "deliver-observe",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-observe-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-observe was completed.",
+            "actionId": "deliver-observe"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Observe the practice indicator complete.",
+          "retry": "Review Observe the practice indicator and try again."
+        }
+      },
+      {
+        "id": "deliver-record-point-node",
+        "type": "action",
+        "title": "Record drop count and color",
+        "description": "Record the number of drops so far and the colour you see.",
+        "actionId": "deliver-record-point",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-record-point-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-record-point was completed.",
+            "actionId": "deliver-record-point"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record drop count and color complete.",
+          "retry": "Review Record drop count and color and try again."
+        }
+      },
+      {
+        "id": "deliver-decide-node",
+        "type": "action",
+        "title": "Continue, accept, or retry practice",
+        "description": "Continue while the mixture turns colourless again; accept at the first colour change that lasts; dispose and restart if you have gone past it.",
+        "actionId": "deliver-decide",
+        "config": {},
+        "validation": [
+          {
+            "id": "deliver-decide-node-done",
+            "type": "actionEvidence",
+            "label": "Action deliver-decide was completed.",
+            "actionId": "deliver-decide"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Continue, accept, or retry practice complete.",
+          "retry": "Review Continue, accept, or retry practice and try again."
+        }
+      },
+      {
+        "id": "discard-mixture-node",
+        "type": "action",
+        "title": "Discard the practice mixture",
+        "description": "Pour the practice mixture into the teacher-directed titration waste receiver. Route the spent mixture only through the instructor-designated acid-base waste container.",
+        "actionId": "discard-mixture",
+        "config": {},
+        "validation": [
+          {
+            "id": "discard-mixture-node-done",
+            "type": "actionEvidence",
+            "label": "Action discard-mixture was completed.",
+            "actionId": "discard-mixture"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Discard the practice mixture complete.",
+          "retry": "Review Discard the practice mixture and try again."
+        }
+      },
+      {
+        "id": "discard-mixture-rinse-node",
+        "type": "action",
+        "title": "Rinse the emptied test tube",
+        "description": "Squirt {{config.rinseVolumeMl}} mL of water from the deionized-water wash bottle round the inside of the test tube.",
+        "actionId": "discard-mixture-rinse",
+        "config": {},
+        "validation": [
+          {
+            "id": "discard-mixture-rinse-node-done",
+            "type": "actionEvidence",
+            "label": "Action discard-mixture-rinse was completed.",
+            "actionId": "discard-mixture-rinse"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Rinse the emptied test tube complete.",
+          "retry": "Review Rinse the emptied test tube and try again."
+        }
+      },
+      {
+        "id": "discard-mixture-discard-rinse-node",
+        "type": "action",
+        "title": "Pour the rinsings to waste",
+        "description": "Pour the rinsings into the teacher-directed titration waste receiver.",
+        "actionId": "discard-mixture-discard-rinse",
+        "config": {},
+        "validation": [
+          {
+            "id": "discard-mixture-discard-rinse-node-done",
+            "type": "actionEvidence",
+            "label": "Action discard-mixture-discard-rinse was completed.",
+            "actionId": "discard-mixture-discard-rinse"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour the rinsings to waste complete.",
+          "retry": "Review Pour the rinsings to waste and try again."
+        }
+      },
+      {
+        "id": "retry-dispose-node",
+        "type": "action",
+        "title": "Dispose of the rejected practice by the approved route",
+        "description": "Pour the rejected mixture into the teacher-directed titration waste receiver. Route the spent mixture only through the instructor-designated acid-base waste container.",
+        "actionId": "retry-dispose",
+        "config": {},
+        "validation": [
+          {
+            "id": "retry-dispose-node-done",
+            "type": "actionEvidence",
+            "label": "Action retry-dispose was completed.",
+            "actionId": "retry-dispose"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Dispose of the rejected practice by the approved route complete.",
+          "retry": "Review Dispose of the rejected practice by the approved route and try again."
+        }
+      },
+      {
+        "id": "retry-dispose-rinse-node",
+        "type": "action",
+        "title": "Rinse the emptied test tube",
+        "description": "Squirt {{config.rinseVolumeMl}} mL of water from the deionized-water wash bottle round the inside of the test tube.",
+        "actionId": "retry-dispose-rinse",
+        "config": {},
+        "validation": [
+          {
+            "id": "retry-dispose-rinse-node-done",
+            "type": "actionEvidence",
+            "label": "Action retry-dispose-rinse was completed.",
+            "actionId": "retry-dispose-rinse"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Rinse the emptied test tube complete.",
+          "retry": "Review Rinse the emptied test tube and try again."
+        }
+      },
+      {
+        "id": "retry-dispose-discard-rinse-node",
+        "type": "action",
+        "title": "Pour the rinsings to waste",
+        "description": "Pour the rinsings into the teacher-directed titration waste receiver.",
+        "actionId": "retry-dispose-discard-rinse",
+        "config": {},
+        "validation": [
+          {
+            "id": "retry-dispose-discard-rinse-node-done",
+            "type": "actionEvidence",
+            "label": "Action retry-dispose-discard-rinse was completed.",
+            "actionId": "retry-dispose-discard-rinse"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour the rinsings to waste complete.",
+          "retry": "Review Pour the rinsings to waste and try again."
+        }
+      },
+      {
+        "id": "retry-reset-node",
+        "type": "action",
+        "title": "Archive rejected practice and prepare a fresh aliquot",
+        "description": "Keep the rejected drop count in your notebook. The practice starts again with fresh acid.",
+        "actionId": "retry-reset",
+        "config": {},
+        "validation": [
+          {
+            "id": "retry-reset-node-done",
+            "type": "actionEvidence",
+            "label": "Action retry-reset was completed.",
+            "actionId": "retry-reset"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Archive rejected practice and prepare a fresh aliquot complete.",
+          "retry": "Review Archive rejected practice and prepare a fresh aliquot and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "measure-aliquot-node",
+        "to": "transfer-aliquot-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "transfer-aliquot-node",
+        "to": "indicator-choice-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "indicator-choice-node",
+        "to": "add-indicator-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "add-indicator-node",
+        "to": "start-count-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "start-count-node",
+        "to": "deliver-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-node",
+        "to": "deliver-mix-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-mix-node",
+        "to": "deliver-observe-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-observe-node",
+        "to": "deliver-record-point-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-record-point-node",
+        "to": "deliver-decide-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-decide-node",
+        "to": "discard-mixture-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "discard-mixture-node",
+        "to": "discard-mixture-rinse-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "discard-mixture-rinse-node",
+        "to": "discard-mixture-discard-rinse-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-decide-node",
+        "to": "deliver-node",
+        "label": "Continue practice",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "deliver-decide-node",
+        "to": "retry-dispose-node",
+        "label": "Retry",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "retry-dispose-node",
+        "to": "retry-dispose-rinse-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "retry-dispose-rinse-node",
+        "to": "retry-dispose-discard-rinse-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "retry-dispose-discard-rinse-node",
+        "to": "retry-reset-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "retry-reset-node",
+        "to": "measure-aliquot-node",
+        "label": "Fresh practice",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "drop-count-practice-3d-success",
+      "type": "actionEvidence",
+      "label": "Action discard-mixture-discard-rinse was completed.",
+      "actionId": "discard-mixture-discard-rinse"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "titration",
+      "acid-base",
+      "indicator",
+      "practice"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "measure-aliquot-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "discard-mixture-discard-rinse-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "variable-volume-measuring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-pipette-10ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-pipette-1"
+        ]
+      },
+      {
+        "roleId": "liquid-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "reagent-bottle"
+        ],
+        "sourceInstanceIds": [
+          "analyte-bottle-1",
+          "titrant-bottle-1"
+        ]
+      },
+      {
+        "roleId": "measured-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-pipette-10ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-pipette-1"
+        ]
+      },
+      {
+        "roleId": "receiving-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "test-tube-1"
+        ]
+      },
+      {
+        "roleId": "indicator-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "phenolphthalein-dropper"
+        ],
+        "sourceInstanceIds": [
+          "indicator-dropper-1"
+        ]
+      },
+      {
+        "roleId": "reaction-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "test-tube-1"
+        ]
+      },
+      {
+        "roleId": "waste-receiver",
+        "required": true,
+        "allowedDefinitionIds": [
+          "waste-beaker"
+        ],
+        "sourceInstanceIds": [
+          "waste-beaker-1"
+        ]
+      },
+      {
+        "roleId": "rinse-water-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "wash-bottle"
+        ],
+        "sourceInstanceIds": [
+          "wash-bottle-1"
+        ]
+      },
+      {
+        "roleId": "rinsed-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "test-tube-1"
+        ]
+      }
+    ],
+    "modelSlots": [
+      {
+        "id": "practice-hcl",
+        "kind": "titration",
+        "sourceModelId": "practice-hcl",
+        "required": true
+      }
+    ],
+    "configurationSlots": [
+      {
+        "id": "aliquotVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 5
+      },
+      {
+        "id": "indicatorVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.1
+      },
+      {
+        "id": "maximumIncrementMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 1
+      },
+      {
+        "id": "endpointWindowMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.05
+      },
+      {
+        "id": "persistenceSeconds",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 5
+      },
+      {
+        "id": "rinseVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 2
+      },
+      {
+        "id": "indicatorStartPh",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 8.2
+      },
+      {
+        "id": "indicatorStrongPh",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 10
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [],
+      "requiredValidationRuleIds": [
+        "drop-count-practice-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "indicator-choice",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "titrationModels": [
+    {
+      "id": "practice-hcl",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "HCl",
+        "role": "acid",
+        "strength": "strong"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.1,
+      "analyteVolumeMl": 5,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ]
+}

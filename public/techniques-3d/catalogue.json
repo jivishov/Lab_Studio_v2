@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-497b18f6",
+  "version": "catalogue-fnv1a-48464d95",
   "parts": [
     {
       "schemaVersion": 1,
@@ -5400,6 +5400,229 @@
         "process/nodes/#deliver-retry-dispose-node/description": "Pour the rejected mixture into the {{item.waste-beaker-1}}. Route the spent mixture only through the instructor-designated acid-base waste container.",
         "process/nodes/#deliver-retry-dispose-rinse-node/description": "Squirt {{config.rinseVolumeMl}} mL of water from the {{item.wash-bottle-1}} round the inside of the flask.",
         "process/nodes/#deliver-retry-dispose-discard-rinse-node/description": "Pour the rinsings into the {{item.waste-beaker-1}}."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "drop-count-practice",
+      "generic": true,
+      "title": "Count Drops to an Indicator Endpoint",
+      "description": "A warm-up titration in a test tube: a measured acid with phenolphthalein, then base from its bottle one counted drop at a time, mixed, looked at and written down after each, to the first colour change that lasts. Drops are counted, not measured.",
+      "family": "titration",
+      "basedOn": "beverage-ph-volume-titration",
+      "techniqueId": "drop-count-practice-3d",
+      "file": "drop-count-practice-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "test-tube-1",
+          "label": "the test tube the practice is done in",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "analyte-bottle-1",
+          "label": "the bottle of acid",
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "propanol-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "titrant-bottle-1",
+          "label": "the bottle of base",
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "reagent-bottle"
+          ]
+        },
+        {
+          "itemId": "graduated-pipette-1",
+          "label": "the pipette the acid is measured with",
+          "kind": "graduated-pipette-10ml",
+          "allowedKinds": [
+            "graduated-pipette-10ml"
+          ]
+        },
+        {
+          "itemId": "indicator-dropper-1",
+          "label": "the indicator's dropper bottle",
+          "kind": "phenolphthalein-dropper",
+          "allowedKinds": [
+            "phenolphthalein-dropper"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the wash bottle",
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "waste-beaker-1",
+          "label": "the waste beaker",
+          "kind": "waste-beaker",
+          "allowedKinds": [
+            "waste-beaker"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "indicatorNote",
+          "label": "what the student is told about the indicator",
+          "defaultValue": "The manual specifies phenolphthalein for HCl. Record the approved few-drop amount."
+        }
+      ],
+      "materials": [
+        {
+          "id": "titrant",
+          "label": "the base",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "0.10 M NaOH",
+            "kind": "solution",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "titrant-bottle-1"
+          ]
+        },
+        {
+          "id": "acid",
+          "label": "the acid",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "0.10 M HCl",
+            "kind": "solution",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "analyte-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "aliquotVolumeMl",
+          "label": "Acid in each practice",
+          "unit": "mL",
+          "min": 0,
+          "help": "Measured with the graduated pipette. The shipped fruit juice titration's practice measures 5.0 mL.",
+          "valueType": "number",
+          "defaultValue": 5
+        },
+        {
+          "slot": "indicatorVolumeMl",
+          "label": "Phenolphthalein added to the acid",
+          "unit": "mL",
+          "min": 0,
+          "help": "A few drops from the dropper bottle. The shipped fruit juice titration adds 0.1 mL.",
+          "valueType": "number",
+          "defaultValue": 0.1
+        },
+        {
+          "slot": "maximumIncrementMl",
+          "label": "Largest single addition",
+          "unit": "mL",
+          "min": 0,
+          "help": "A practice drop may be no larger than this. The shipped fruit juice titration allows 1 mL.",
+          "valueType": "number",
+          "defaultValue": 1
+        },
+        {
+          "slot": "endpointWindowMl",
+          "label": "How close to the endpoint counts",
+          "unit": "mL",
+          "min": 0,
+          "help": "An endpoint accepted within this volume of the true one passes. The shipped titration uses 0.05 mL.",
+          "valueType": "number",
+          "defaultValue": 0.05
+        },
+        {
+          "slot": "persistenceSeconds",
+          "label": "How long the endpoint colour must last",
+          "unit": "s",
+          "min": 0,
+          "help": "The student waits this long before accepting the endpoint. The shipped titration uses 5 s.",
+          "valueType": "number",
+          "defaultValue": 5
+        },
+        {
+          "slot": "rinseVolumeMl",
+          "label": "Rinse water for the emptied test tube",
+          "unit": "mL",
+          "min": 0,
+          "help": "Deionized water squirted round the test tube after each practice, then poured to waste. The shipped titration uses 2 mL.",
+          "valueType": "number",
+          "defaultValue": 2
+        },
+        {
+          "slot": "indicatorStartPh",
+          "label": "pH at which the indicator turns pink",
+          "unit": "pH",
+          "min": 7,
+          "help": "Below this pH the mixture stays colourless. The shipped titration uses 8.2 for phenolphthalein.",
+          "valueType": "number",
+          "defaultValue": 8.2
+        },
+        {
+          "slot": "indicatorStrongPh",
+          "label": "pH above which the pink counts as overshot",
+          "unit": "pH",
+          "min": 7,
+          "help": "Past this pH the mixture is dark pink and the trial is over-titrated. The shipped titration uses 10.",
+          "valueType": "number",
+          "defaultValue": 10
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "graduated-pipette-1",
+          "slots": [
+            "aliquotVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#analyte-bottle-1/label": "{{material.acid}}",
+        "initialState/equipment/#titrant-bottle-1/label": "{{material.titrant}}",
+        "actions/#indicator-choice/parameters/note": "{{word.indicatorNote}}",
+        "process/nodes/#measure-aliquot-node/description": "Draw {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} into the {{item.graduated-pipette-1}}.",
+        "process/nodes/#transfer-aliquot-node/description": "Run the measured acid from the {{item.graduated-pipette-1}} into the {{item.test-tube-1}}.",
+        "process/nodes/#indicator-choice-node/description": "{{word.indicatorNote}}",
+        "process/nodes/#add-indicator-node/description": "Add a few drops of the {{item.indicator-dropper-1}} to the acid in the {{item.test-tube-1}}.",
+        "process/nodes/#deliver-node/description": "Add one drop of the {{item.titrant-bottle-1}} to the {{item.test-tube-1}}.",
+        "process/nodes/#discard-mixture-node/description": "Pour the practice mixture into the {{item.waste-beaker-1}}. Route the spent mixture only through the instructor-designated acid-base waste container.",
+        "process/nodes/#discard-mixture-rinse-node/description": "Squirt {{config.rinseVolumeMl}} mL of water from the {{item.wash-bottle-1}} round the inside of the test tube.",
+        "process/nodes/#discard-mixture-discard-rinse-node/description": "Pour the rinsings into the {{item.waste-beaker-1}}.",
+        "process/nodes/#retry-dispose-node/description": "Pour the rejected mixture into the {{item.waste-beaker-1}}. Route the spent mixture only through the instructor-designated acid-base waste container.",
+        "process/nodes/#retry-dispose-rinse-node/description": "Squirt {{config.rinseVolumeMl}} mL of water from the {{item.wash-bottle-1}} round the inside of the test tube.",
+        "process/nodes/#retry-dispose-discard-rinse-node/description": "Pour the rinsings into the {{item.waste-beaker-1}}."
       }
     }
   ]
