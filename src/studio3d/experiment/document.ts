@@ -1,4 +1,6 @@
-import type { ActionParameterValue, ChromatographyBandModel, ContentState, EquipmentInstance, TechniqueInstanceIdBindings } from "../../domain/types";
+import type {
+  ActionParameterValue, ChromatographyBandModel, ContentState, EquipmentInstance, TechniqueInstanceIdBindings, TitrationModelDefinition,
+} from "../../domain/types";
 import type { ActionInputMode } from "../../runtime/actionInputs";
 import { AMOUNT_IDS, isAmountId } from "../chemistry/workedOut";
 import type { Lab3DRule, Lab3DSetupField } from "../labs3dSetup";
@@ -164,6 +166,12 @@ export interface ExperimentDocument {
   setup: DocumentSetupField[];
   rules: DocumentRule[];
   chromatographyModels?: DocumentChromatographyModel[];
+  /**
+   * The experiment's titration chemistry (S19, the titration pack, 2026-11-24), each as a lab's `titrationModels`
+   * hold it: a titration part binds its model slot to one through `models`, so two copies of one part can titrate two
+   * samples. Fixed numbers: no setup field reaches them yet.
+   */
+  titrationModels?: TitrationModelDefinition[];
   /** What a student writes in the free-text steps, by compiled action id: the automatic player's answers. */
   modelAnswers?: Record<string, string>;
   /** Where the Studio draws each part; the build never reads it. */
@@ -202,7 +210,7 @@ export const documentShapeProblems = (raw: unknown): string[] => {
   for (const key of ["id", "title", "description", "audience"] as const) if (typeof raw[key] !== "string") problems.push(`The experiment's ${key} must be text.`);
   for (const key of ["learningGoals", "safetyNotes"] as const) if (!isTextList(raw[key])) problems.push(`The experiment's ${key} must be a list of sentences.`);
   for (const key of ["bench", "parts", "setup", "rules"] as const) if (!Array.isArray(raw[key])) problems.push(`The experiment has no list of ${key}.`);
-  for (const key of ["steps", "chromatographyModels"] as const) if (raw[key] !== undefined && !Array.isArray(raw[key])) problems.push(`The experiment's ${key} must be a list.`);
+  for (const key of ["steps", "chromatographyModels", "titrationModels"] as const) if (raw[key] !== undefined && !Array.isArray(raw[key])) problems.push(`The experiment's ${key} must be a list.`);
   if (raw.modelAnswers !== undefined && !isTextRecord(raw.modelAnswers)) problems.push("The experiment's model answers must each be text.");
   if (problems.length) return problems;
 
@@ -263,6 +271,12 @@ export const documentShapeProblems = (raw: unknown): string[] => {
     }
   });
   twice("chromatography models", ((raw.chromatographyModels as unknown[] | undefined) ?? []).map((entry) => (isObj(entry) ? entry.id : undefined)));
+  (raw.titrationModels as unknown[] | undefined)?.forEach((entry, index) => {
+    if (!isObj(entry) || !isText(entry.id) || (entry.type !== "redox" && entry.type !== "acidBase")) {
+      problems.push(`${named("titration model", entry, index)} needs an id and a type, "redox" or "acidBase".`);
+    }
+  });
+  twice("titration models", ((raw.titrationModels as unknown[] | undefined) ?? []).map((entry) => (isObj(entry) ? entry.id : undefined)));
   return problems;
 };
 

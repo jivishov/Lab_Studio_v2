@@ -1,4 +1,4 @@
-import type { EquipmentInstance, TechniqueConfigurationValue, TechniqueDefinition } from "../../../domain/types";
+import type { EquipmentInstance, TechniqueConfigurationValue, TechniqueDefinition, TitrationModelDefinition } from "../../../domain/types";
 import { equipmentById } from "../../../equipment/catalog";
 import { liquidStyleKeys } from "../../../equipment/liquidRendering/styles";
 import type { AmountId } from "../../chemistry/workedOut";
@@ -145,15 +145,20 @@ export const addPart = (document: ExperimentDocument, { entry, technique }: Part
   }
   const models: Record<string, string> = {};
   const added: DocumentChromatographyModel[] = [];
-  const present = new Set((document.chromatographyModels ?? []).map((model) => model.id));
+  const addedTitration: TitrationModelDefinition[] = [];
+  const present = new Set([...document.chromatographyModels ?? [], ...document.titrationModels ?? []].map((model) => model.id));
   for (const slot of contract!.modelSlots) {
     const model = slot.kind === "chromatography" ? technique.chromatographyModels?.find((candidate) => candidate.id === slot.sourceModelId) : undefined;
-    if (!model) continue;
-    models[slot.id] = model.id;
-    if (present.has(model.id)) continue;
-    present.add(model.id);
+    // A titration part's chemistry (S19) is copied as it is.
+    const titration = slot.kind === "titration" ? technique.titrationModels?.find((candidate) => candidate.id === slot.sourceModelId) : undefined;
+    if (!model && !titration) continue;
+    const id = (model ?? titration)!.id;
+    models[slot.id] = id;
+    if (present.has(id)) continue;
+    present.add(id);
     // The experiment's copy: compose works each band's expected Rf out from the distances again.
-    added.push({ id: model.id, solventFrontMm: model.solventFrontMm, bands: model.bands.map(({ expectedRf: _rf, ...band }) => ({ ...band })) });
+    if (model) added.push({ id: model.id, solventFrontMm: model.solventFrontMm, bands: model.bands.map(({ expectedRf: _rf, ...band }) => ({ ...band })) });
+    else addedTitration.push(structuredClone(titration!));
   }
   const part: DocumentPart = { instanceId, part: entry.id, items, values, ...(Object.keys(models).length ? { models } : {}) };
   const parts = [...document.parts];
@@ -163,6 +168,7 @@ export const addPart = (document: ExperimentDocument, { entry, technique }: Part
     bench: [...document.bench, ...bench],
     parts,
     ...(added.length ? { chromatographyModels: [...(document.chromatographyModels ?? []), ...added] } : {}),
+    ...(addedTitration.length ? { titrationModels: [...(document.titrationModels ?? []), ...addedTitration] } : {}),
   };
   return library ? connectSuggested(settleStoppers(next, library), instanceId, library) : next;
 };
@@ -268,7 +274,9 @@ export const removePart = (document: ExperimentDocument, instanceId: string, lib
   const stillUsed = new Set(parts.flatMap((part) => Object.values(part.items)));
   const bench = document.bench.filter((item) => stillUsed.has(item.id) || !Object.values(removed.items).includes(item.id));
   const boundModels = new Set(parts.flatMap((part) => Object.values(part.models ?? {})));
-  const models = (document.chromatographyModels ?? []).filter((model) => boundModels.has(model.id) || !Object.values(removed.models ?? {}).includes(model.id));
+  const keeps = (model: { id: string }) => boundModels.has(model.id) || !Object.values(removed.models ?? {}).includes(model.id);
+  const models = (document.chromatographyModels ?? []).filter(keeps);
+  const titrationModels = (document.titrationModels ?? []).filter(keeps);
   const before = index > 0 ? document.parts[index - 1].instanceId : undefined;
   const steps = document.steps?.map((group): DocumentStepGroup => {
     if (group.after !== instanceId) return group;
@@ -289,10 +297,12 @@ export const removePart = (document: ExperimentDocument, instanceId: string, lib
     parts,
     ...(steps ? { steps } : {}),
     ...(document.chromatographyModels ? { chromatographyModels: models } : {}),
+    ...(document.titrationModels ? { titrationModels } : {}),
     ...(answers ? { modelAnswers: answers } : {}),
     ...(document.layout ? { layout } : {}),
   };
   if (next.chromatographyModels?.length === 0) delete next.chromatographyModels;
+  if (next.titrationModels?.length === 0) delete next.titrationModels;
   const settled = dropUnusedFields(next, candidates);
   return library ? settleStoppers(settled, library) : settled;
 };

@@ -57,7 +57,8 @@ import { stoppersHandedOn } from "./stoppers";
  *   connection. The summary lists each group among the parts, in run order, with its node ids.
  * - Chromatography models are the experiment's own, and a part binds its model slots to them through `models`. Each
  *   band's `expectedRf` is written as its distance over the front, and the 3D loader works it out again from the
- *   teacher's values (`prepared3d.ts`).
+ *   teacher's values (`prepared3d.ts`). Titration models (S19) are the experiment's own too, bound the same way and
+ *   written as they are.
  * - A value that comes from an earlier part's result (`{ from: { part, output } }`, stage S08, 2026-11-11), in a
  *   part's values or a calculation lab step's parameters, is written as the result's compiled name
  *   (`connections.ts`), after checking that the connection can work. With the parts library's declarations
@@ -181,7 +182,8 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       }),
     };
   });
-  const modelIds = new Set(chromatographyModels.map((model) => model.id));
+  const titrationModels = document.titrationModels ?? [];
+  const modelIds = new Set([...chromatographyModels, ...titrationModels].map((model) => model.id));
 
   const benchById = new Map(document.bench.map((entry) => [entry.id, entry]));
   const bench = document.bench.map((entry): EquipmentInstance => ({
@@ -437,6 +439,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     techniques: [],
     initialState: { equipment: bench },
     ...(chromatographyModels.length ? { chromatographyModels } : {}),
+    ...(titrationModels.length ? { titrationModels } : {}),
     actions: steps.map(({ action }) => action),
     process: {
       startNodeId: isNode(stops[0]) ? stops[0].nodeId : `${document.parts[0].instanceId}--start`,

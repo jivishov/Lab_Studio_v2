@@ -179,6 +179,22 @@ describe("Experiment mode's changes", () => {
     expect(removePart(removePart(document, "paper-chromatography-water"), "paper-chromatography-water-2")).not.toHaveProperty("chromatographyModels");
   });
 
+  it("copies a titration part's model into the experiment as it is, and takes it away with the part", async () => {
+    const { toAdd, check } = await library();
+    const sample = await toAdd("peroxide-sample-3d");
+    const document = addPart(addPart(described(), sample), sample);
+    expect(document.titrationModels?.map((model) => model.id)).toEqual(["sample-a-peroxide"]);
+    expect(document.titrationModels![0]).toMatchObject({ type: "redox", analyteMolarityM: 0.88, stoichiometricRatio: { analyte: 5, titrant: 2 } });
+    expect(document.parts.map((part) => part.models)).toEqual([{ "peroxide-sample": "sample-a-peroxide" }, { "peroxide-sample": "sample-a-peroxide" }]);
+    expect(document).not.toHaveProperty("chromatographyModels");
+    expect((await check(document)).diagnostics).toEqual([]);
+    expect(removePart(document, "peroxide-sample").titrationModels).toHaveLength(1);
+    expect(removePart(removePart(document, "peroxide-sample"), "peroxide-sample-2")).not.toHaveProperty("titrationModels");
+    // A document's titration model needs an id and a type.
+    expect(documentShapeProblems({ ...document, titrationModels: [{ id: "x" }] } as unknown as ExperimentDocument))
+      .toContain('The titration model "x" needs an id and a type, "redox" or "acidBase".');
+  });
+
   it("removes a part with only what it alone used, and moves the lab steps after it to the part before", async () => {
     const { check } = await library();
     const intro = frozen(await shipped("intro-filtration-demo"));
