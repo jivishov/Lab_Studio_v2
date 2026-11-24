@@ -94,6 +94,16 @@
       }
     },
     {
+      "id": "burette-50ml",
+      "file": "burette-50ml.glb",
+      "triangles": 28606,
+      "draws": 7,
+      "vertices": 27038,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 219068
+    },
+    {
       "id": "capillary-spotter",
       "file": "capillary-spotter.glb",
       "triangles": 408,

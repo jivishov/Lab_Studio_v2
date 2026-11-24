@@ -458,6 +458,85 @@
       }
     },
     {
+      "definitionId": "burette-50ml",
+      "model": "burette-50ml.glb",
+      "thumbnail": "thumbs/burette-50ml.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 62.0,
+        "depth": 750.0
+      },
+      "grip": {
+        "heightMm": 440.0
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            5.6419,
+            190.0
+          ],
+          [
+            5.6419,
+            749.0
+          ]
+        ],
+        "capacityMl": 50,
+        "meniscus": "concave"
+      },
+      "graduations": {
+        "unit": "mL",
+        "minor": 0.1,
+        "major": 1,
+        "maxMl": 50,
+        "direction": "delivered-from-top"
+      },
+      "pour": {
+        "lipMm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tiltDeg": 0.0,
+        "style": "pour"
+      },
+      "benchRest": {
+        "rollDeg": -90.0,
+        "liftMm": 13.0,
+        "shiftMm": [
+          0.0,
+          -375.0
+        ]
+      },
+      "anchors": {
+        "burette-funnel-seat": {
+          "positionMm": [
+            0.0,
+            0.0,
+            701.29
+          ]
+        }
+      },
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -27.0,
+          -13.0,
+          0.0
+        ],
+        "max": [
+          31.0,
+          13.0,
+          750.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/burette_50ml.py",
+        "sourceHash": "afecff8d36f2a7c64496d15666a445b7c414c8090933a282bc7b4ba064810796"
+      }
+    },
+    {
       "definitionId": "capillary-spotter",
       "model": "capillary-spotter.glb",
       "thumbnail": "thumbs/capillary-spotter.png",

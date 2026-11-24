@@ -23,6 +23,18 @@ describe("titration models fit together", () => {
     expect(meter?.benchRest?.liftMm).toBeCloseTo(drop, 2);
   });
 
+  it("clamps the burette so its tip drains 10 mm inside the neck of a 250 mL flask on the stand's base", () => {
+    const burette = equipment3dEntry("burette-50ml");
+    const flask = equipment3dEntry("erlenmeyer-flask-250ml");
+    // Titrant leaves through the tip, straight down: the burette's pour lip is its origin and it is never tipped.
+    expect(burette?.pour).toMatchObject({ lipMm: [0, 0, 0], tiltDeg: 0 });
+    const tipZ = anchorZ("ring-stand-clamp", "ring-stand-burette-clamp") + (burette?.pour?.lipMm[2] ?? NaN);
+    const rimZ = anchorZ("ring-stand-clamp", "ring-stand-burette-receiver") + (flask?.boundsMm?.max[2] ?? NaN);
+    expect(rimZ - tipZ).toBeCloseTo(10, 0);
+    // Lines every 0.1 mL, as real 50 mL burettes have; the catalogue's 0.05 mL is how finely they are read (C24).
+    expect(burette?.graduations).toMatchObject({ unit: "mL", minor: 0.1, major: 1, maxMl: 50, direction: "delivered-from-top" });
+  });
+
   it("adds indicator from the dropping bottle's spout tip, as the shipped titration's step asks", () => {
     const technique = JSON.parse(readFileSync(join(process.cwd(), "public", "techniques", "titration-endpoint.json"), "utf8"));
     const step = (technique.actions as ActionDefinition[]).find((action) => action.id === "add-indicator");

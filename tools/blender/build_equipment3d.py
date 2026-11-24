@@ -198,6 +198,7 @@ COMPOSITES = [
     ('ring-stand-with-crucible', 'ring-stand', 'ring-stand-crucible-seat', 'crucible-with-lid'),
     ('ring-stand-with-burner', 'ring-stand', 'ring-stand-burner-bay', 'bunsen-burner'),
     ('ring-stand-clamp-with-flask', 'ring-stand-clamp', 'ring-stand-burette-receiver', 'erlenmeyer-flask-250ml'),
+    ('ring-stand-clamp-with-burette', 'ring-stand-clamp', 'ring-stand-burette-clamp', 'burette-50ml'),
 ]
 # States a composite shows other than the defaults (a burner heating under the ring): composite name ->
 # the state variants to show; every other group shows its default, as in the thumbnails (2026-10-10).

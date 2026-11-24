@@ -51,6 +51,11 @@ TRANSIENT_FILL = {
     'funnel-stand': 'the seated paper cone holds what drains through it; the catalogue 150 mL is a 2D allowance',
     'capillary-spotter': 'a 1 mm bore, 75 mm capillary holds about 0.06 mL; the catalogue 1 mL is a 2D allowance (decided 2026-10-11)',
 }
+# Scales read finer than their lines (decided 2026-11-23, C24): the catalogue precision is how finely the scale is
+# read, between its lines, not how far apart the lines are. Each maps to the lines' real step in mL, and why.
+READ_BETWEEN_LINES = {
+    'burette-50ml': (0.1, 'the lines are 0.1 mL apart, as on real 50 mL burettes; the catalogue 0.05 mL is the reading resolution'),
+}
 FLOAT = 5126
 # Operations a model control may declare; the viewer maps each to a technique step (src/studio3d).
 CONTROL_OPERATIONS = {'zero', 'set-temperature', 'door'}
@@ -183,7 +188,12 @@ def main():
                 errors.append(f'{where} graduations must be in mL')
             if cap.get('unit') == 'mL' and grads.get('maxMl') != cap.get('amount'):
                 errors.append(f'{where} graduations top out at {grads.get("maxMl")}, capacity is {cap.get("amount")} mL')
-            if prec.get('unit') == 'mL' and prec.get('amount', 0) > 0 and grads.get('minor') != prec['amount']:
+            if def_id in READ_BETWEEN_LINES:
+                step, why = READ_BETWEEN_LINES[def_id]
+                notes.append(f'{where} read between lines: {why}')
+                if grads.get('minor') != step:
+                    errors.append(f'{where} minor graduation {grads.get("minor")} != its {step} mL lines')
+            elif prec.get('unit') == 'mL' and prec.get('amount', 0) > 0 and grads.get('minor') != prec['amount']:
                 errors.append(f'{where} minor graduation {grads.get("minor")} != catalogue precision {prec["amount"]} mL')
         calib = entry.get('calibration')
         if calib and cap.get('unit') == 'mL' and calib.get('ml') != cap.get('amount'):
