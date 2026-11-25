@@ -82,10 +82,12 @@ relayed by the session that started the pack (recorded in `864a725`):
 its steep rise. Answered the same day, "Recommended", relayed by the session that started the pack: the review now
 judges the steep part by its pH change per millilitre, in shared code (see "What else changed").
 
-**Still open:**
+**C28** (asked 2026-11-24): what measuring C27's change showed. It fixes more than C27 said for the strong acid,
+and less for the weak pairings. Answered the same day, "Recommended", relayed by the session that started the pack:
+C27's change stays and no code changes. The weak pairings' early finish and the rare stuck trial stay as known
+limits, open until someone has a sourced figure for how steep a real jump is.
 
-- **C28** (asked 2026-11-24): what measuring C27's change showed. It fixes more than C27 said for the strong acid,
-  and less for the weak pairings; the recommendation is to change nothing more for now. Nothing waits on it.
+No question to Emil from this pack is still open.
 
 ## The models
 
@@ -415,11 +417,13 @@ Titration Curve Analysis, with a note on what was built. What the report says no
   start passes for the steep part and the buffer region for the levelled-off part. In 20,000 runs of random additions
   between 0.1 and 5 mL, the weak pairings finished before equivalence in a little over half, under either rule. The
   strong acid, the shipped default, finished early in about a quarter of them under the old rule and in none under
-  the new one. The automatic player goes a millilitre past equivalence, so the tests record the full curve.
+  the new one. The automatic player goes a millilitre past equivalence, so the tests record the full curve. Emil
+  kept it so (C28): this stays open until someone has a sourced figure for how steep a real jump is.
 - **A weak-pairing trial can rarely get stuck (C28).** In under half a percent of those random weak-pairing runs,
   and in none of the strong acid's or of any regular way of adding, the review can no longer accept the curve: a
   tiny addition just past the jump is steeper per millilitre than the jump itself was, yet moves the pH 0.12 or less.
-  The student must choose "Dispose and restart trial". The old rule never did this.
+  The student must choose "Dispose and restart trial". The old rule never did this. Emil kept this too (C28), open
+  on the same sourced figure.
 - **The fruit juice shelf is nearly full.** Its two tiers hold 1,068 mm of 1,132 each, so a teacher who adds much
   more to that experiment will find it does not fit. A longer shelf or a third tier would be a change to the shelf
   model and every experiment's layout (C26's third option), left for later.
@@ -443,8 +447,9 @@ Titration Curve Analysis, with a note on what was built. What the report says no
 
 ## Follow-ups
 
-- **C28,** if Emil wants the weak pairings' early finish closed: the review would need to know how steep a real
-  jump is, a number no shipped file gives. Otherwise nothing.
+- **Closing the weak pairings' early finish and the stuck trial** (C28 kept both as known limits): the review would
+  need a sourced figure for how steep a real jump is, which no shipped file gives. Shared runtime code, so it needs
+  Emil's yes.
 - **A Studio control for a titration part's chemistry,** so a teacher can bind a trial to a sample's chemistry, or
   pick a curve's pairing with one choice. 3D Studio work.
 - **A stopcock control,** if Emil wants one (C23 left it for later).
@@ -484,5 +489,6 @@ Titration Curve Analysis, with a note on what was built. What the report says no
 - `59f7871` A full shelf placed longest first (C26).
 - `c9cbeaf` The fruit juice experiment and its test.
 - `c778d71` This note brought up to date, and the coverage script's note on the fruit juice experiment.
-- The last commit: Emil's answer to C27 recorded in `DECISIONS.md`, the runtime's stability review judging the steep
-  part per millilitre with its test, and this note.
+- `eb9cca4` Emil's answer to C27 recorded in `DECISIONS.md`, the runtime's stability review judging the steep part
+  per millilitre with its test, and this note.
+- The last commit: Emil's answer to C28 recorded in `DECISIONS.md`, and this note.
