@@ -1,6 +1,8 @@
+import { getInteractionZone } from "../../domain/interactionZones";
 import { resolveActionInteraction } from "../../domain/interactions";
 import type { ActionDefinition, ProcessNode, RuntimeState } from "../../domain/types";
 import { resolveActionInput, type ActionInputResolution } from "../../runtime/actionInputs";
+import { zoneOccupancy } from "../../runtime/attachments";
 import { createRuntimeState, getActions, getProcess, type RuntimeDefinition } from "../../runtime/createRuntime";
 import { resolveInteractionIntent, type RuntimeInteractionIntent } from "../../runtime/interactionIntents";
 import { performRuntimeAction } from "../../runtime/reducer";
@@ -82,7 +84,10 @@ export const dropsToTheLine = (action: ActionDefinition, state: RuntimeState): n
  * - a target that must stand on the bench (`requireTargetUnseated`): lifted off whatever holds it;
  * - the item a bench operation is done with (the adapter's `toolInstanceId`): brought from the shelf, or lifted off
  *   an instrument some step reads (an item stays on a balance's pan only to be weighed). Seated anywhere else, on
- *   a pad or a ring stand, it is where the operation wants it, and stays.
+ *   a pad or a ring stand, it is where the operation wants it, and stays;
+ * - whatever fills the seat a placement aims at (S19 pack 5, 2026-11-24): the last weighing's boat or watch glass
+ *   still on the balance's pan, lifted off before the next item goes on, as a student clears the pan. The runtime
+ *   refuses a full seat, so a run that played before never reaches this.
  */
 export const movesFor = (definition: RuntimeDefinition, state: RuntimeState, action: ActionDefinition): string[] => {
   const p = action.parameters;
@@ -103,6 +108,12 @@ export const movesFor = (definition: RuntimeDefinition, state: RuntimeState, act
   if (worked) {
     const holder = holderOf(worked.id);
     if (worked.location === "shelf" || (holder !== undefined && instruments.has(holder))) moves.push(worked.id);
+  }
+  const seat = p.location === "snapZone" ? getInteractionZone(typeof p.snapZoneId === "string" ? p.snapZoneId : undefined) : undefined;
+  const seatOwner = seat ? byId(p.targetInstanceId) : undefined;
+  if (seat && seatOwner) {
+    const others = zoneOccupancy(state, seatOwner.id, seat.id).filter((relation) => relation.childInstanceId !== p.equipmentInstanceId);
+    if (others.length >= seat.maxOccupancy) moves.push(...others.map((relation) => relation.childInstanceId));
   }
   return moves;
 };

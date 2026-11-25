@@ -34,6 +34,8 @@ const USAGE = "Usage: coverage.mts [--out <file>] [--entry <technique>.<setting>
  * violet calibration and kinetics to the spectrophotometer and timed-reading parts after C21, and Blue #1's
  * percent-transmittance measurement to the part "photometer-transmittance" after C22 (2026-11-23). "titration" lost
  * its four trials to the titration parts (2026-11-24) and keeps only Titration Curve Analysis, which C23 left out.
+ * "vacuum-gravimetry" lost the vacuum filtration and the two-stage drying to the parts "vacuum-filtration" and
+ * "constant-mass-drying" (2026-11-24).
  */
 const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly string[]; note?: string }> = [
   {
@@ -56,7 +58,15 @@ const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly str
   {
     id: "vacuum-gravimetry",
     title: "Vacuum filtration and drying to constant mass",
-    techniques: ["hard-water-gravimetry", "tablet-separation", "gravimetric-vacuum-filtration", "two-stage-precipitate-drying", "hard-water-two-sample-inquiry", "inquiry-plan-approval"],
+    techniques: ["hard-water-gravimetry", "tablet-separation", "hard-water-two-sample-inquiry", "inquiry-plan-approval"],
+    note:
+      "Gravimetric Vacuum Filtration and Two-Stage Precipitate Drying are Studio parts (Filter by Suction, Dry to Constant Mass), and the " +
+      "Büchner funnel, its side-arm flask and the pump are drawn. Saved experiment: `evidence/S19_hard_water_analysis.experiment.json`, " +
+      "What Makes Hard Water Hard? in 3D, with the plan, its approval and the two-sample questions as the experiment's own steps and the " +
+      "hardness worked out by Calculate Hardness; so the experiment plays in 3D though the inquiry and approval techniques are not parts. " +
+      "Left: Hard Water Gravimetry, an older single-sample technique no shipped experiment uses; Tablet Separation, held out of 3D " +
+      "because its balance and oven do not fit the side station together and its paper cannot be lifted off the funnel " +
+      "(`C3D_S19_VACUUM_EVIDENCE.md`); and the two step-card techniques.",
   },
   {
     id: "titration",
