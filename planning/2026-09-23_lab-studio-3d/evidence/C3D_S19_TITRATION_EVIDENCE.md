@@ -4,7 +4,8 @@ Built 2026-11-23 and 2026-11-24 on `claude/lab-studio-3d`, starting from `fe1b0c
 absorbance pack. A session on Emil's work account built it as far as `14d2c9a` and stopped at its five-hour limit on
 2026-11-24. A session on his personal account took it over at 14:17 the same day, finished the last part and the
 curves experiment, and wrote this note. Once Emil answered C26 that afternoon, a session on the same account
-finished the fruit juice experiment and closed the pack. Nothing was pushed, merged or deployed.
+finished the fruit juice experiment and closed the pack, then made C27's change to the shared runtime once Emil
+answered that too. Nothing was pushed, merged or deployed.
 
 The pack lists five techniques from four shipped experiments: Acid-Base Titration, Determining Hydrogen Peroxide
 Concentration by Redox Titration, How Much Acid Is in Fruit Juice and Soft Drinks?, and Exploring Acid-Base
@@ -77,11 +78,14 @@ relayed by the session that started the pack (recorded in `864a725`):
   on the tier with more room left, and each tier still runs left to right in the teacher's order. A shelf that fits
   in the teacher's order is placed exactly as before, and a test pins it.
 
+**C27** (asked 2026-11-24): the runtime's stability review can accept a weak acid's or weak base's pH curve before
+its steep rise. Answered the same day, "Recommended", relayed by the session that started the pack: the review now
+judges the steep part by its pH change per millilitre, in shared code (see "What else changed").
+
 **Still open:**
 
-- **C27** (asked 2026-11-24): the runtime's stability review can accept a weak acid's or weak base's pH curve
-  before its steep rise. The recommendation is to judge the steep part by pH change per millilitre in the runtime,
-  which is shared code. Nothing in the pack waits on it; see the known limits.
+- **C28** (asked 2026-11-24): what measuring C27's change showed. It fixes more than C27 said for the strong acid,
+  and less for the weak pairings; the recommendation is to change nothing more for now. Nothing waits on it.
 
 ## The models
 
@@ -137,7 +141,26 @@ compression (`benchCost.test.ts`), and `modelCosts.json` was regenerated each ti
   (`src/studio3d/check/checkPart.ts`; `3a0924e`): only text the student writes, as the pH-curve part's
   justification is. An experiment that leaves such an answer out still stops when the experiment itself is checked.
 - **A formal pH curve is finished one millilitre past equivalence** by the automatic player (`answers.ts`;
-  `532f145`), not as soon as the runtime allows. See C27 under the known limits.
+  `532f145`), not as soon as the runtime allows. See C27 and C28 under the known limits.
+- **The runtime's stability review judges the steep part per millilitre** (`src/runtime/titrationProcedure.ts`), as
+  C27 allowed. This is the pack's one change to shared runtime code. The review used to take the recorded change
+  that moved the pH most as the curve's steep part; it now takes the change with the largest pH change per millilitre
+  added. Everything else in the review is as it was: that change must still move the pH more than the configured
+  threshold (0.12 in the shipped lab), the last two changes must each be at or below it, and at least 6 mL must be
+  recorded after it. New cases in `src/runtime/__tests__/titrationProcedure.test.ts` pin it with the shipped lab's
+  settings:
+  - adding 5 mL portions to a millilitre short of equivalence, then 0.1 mL, the acetic acid curve now finishes at
+    26.10 mL instead of 19.20 (equivalence 20.00) and the ammonia curve at 24.85 instead of 17.95 (18.75);
+  - 5 mL first and then 0.5 mL at a time, the hydrochloric acid curve now finishes at 31 mL instead of 11 (25);
+  - the shipped strong acid run still finishes at 31.10 mL, and 1 mL at a time at 31.
+
+  What changes in 2D: the 2D player's route for the formal pH curve technique, and any 2D lab a teacher composes
+  with that technique, run through this code and change the same way. The shipped titration curves lab is played on
+  its own 2D page (`src/investigations/acidBaseTitrationCurves/`), which works the steep part out per addition and
+  checks it in its own route code, never reaching this review, so it does not change; it now judges the steep part
+  differently from the runtime. No 2D file was edited. The 3D automatic player's runs do not change either: it
+  already finished each weak pairing a millilitre past equivalence, where the jump is the steepest change by either
+  rule.
 - **The model tools:** the burette's named exception (C24); `build_equipment3d.py` lifts a model that rests
   lifted, the pH meter, for its thumbnail and review renders; `_fits.py` holds the burette's sizes, which the meter
   checks its clearances against.
@@ -343,6 +366,10 @@ Run on 2026-11-24 after the last change (the coverage script's pack list):
 
 Vitest, with `--pool=forks`, only the files this pack touched or added:
 
+- for C27's change: `npm run typecheck` exits 0; the runtime's `titrationProcedure` test (three new cases) and the 3D
+  `titrationCurves`, `titrationLoop`, `titrationFits`, `acidBaseTitration`, `fruitJuiceTitration` and
+  `peroxideTitration` tests pass (7 files, 30 tests); `practice3d:check` and `c3d:check` exit 0. The measurements in
+  C28 came from a one-off script outside the repository that uses the runtime's own pH model.
 - after `c9cbeaf`, closing the pack: `fruitJuiceTitration`, `shelfSpots`, `shelfRoutes`, `shelfCarry` and
   `shelfList` (41 tests). All pass. `typecheck`, `practice3d:check`, `c3d:check` and `registries:check` exit 0 again,
   and `c3d:check -- --parts` exits 1 with the same 11 failures, none about the shelf.
@@ -381,12 +408,18 @@ Titration Curve Analysis, with a note on what was built. What the report says no
 
 ## Known limits
 
-- **The pH curve can be finished too early with a weak acid or weak base (C27).** The runtime's stability review
-  takes the largest pH change per recorded addition as the steep part. With the weak pairings, the first 5 mL
-  addition moves the pH more than the small ones just before equivalence, so the review accepts a curve at 19.2 mL
-  (weak acid, equivalence 20 mL) or 17.95 mL (weak base, 18.75 mL), before its steep rise. The automatic player now
-  goes a millilitre past equivalence, so the tests record the full curve, but a student in either player can still
-  finish early. The shipped default pairing is not affected.
+- **The pH curve can still be finished too early with a weak acid or weak base (C28).** Judging the steep part per
+  millilitre (C27) stops a large first addition passing for the steep rise, but not steady small additions. Adding
+  1 mL or 0.5 mL at a time from the start, the review accepts the acetic acid and ammonia curves at 7 mL, as it did
+  before: the start of a weak acid's curve rises about 0.5 pH per mL, faster than its buffer region's 0.1, so the
+  start passes for the steep part and the buffer region for the levelled-off part. In 20,000 runs of random additions
+  between 0.1 and 5 mL, the weak pairings finished before equivalence in a little over half, under either rule. The
+  strong acid, the shipped default, finished early in about a quarter of them under the old rule and in none under
+  the new one. The automatic player goes a millilitre past equivalence, so the tests record the full curve.
+- **A weak-pairing trial can rarely get stuck (C28).** In under half a percent of those random weak-pairing runs,
+  and in none of the strong acid's or of any regular way of adding, the review can no longer accept the curve: a
+  tiny addition just past the jump is steeper per millilitre than the jump itself was, yet moves the pH 0.12 or less.
+  The student must choose "Dispose and restart trial". The old rule never did this.
 - **The fruit juice shelf is nearly full.** Its two tiers hold 1,068 mm of 1,132 each, so a teacher who adds much
   more to that experiment will find it does not fit. A longer shelf or a third tier would be a change to the shelf
   model and every experiment's layout (C26's third option), left for later.
@@ -410,8 +443,8 @@ Titration Curve Analysis, with a note on what was built. What the report says no
 
 ## Follow-ups
 
-- **C27,** if Emil wants the runtime's stability review changed: judge the steep part per millilitre, with a test,
-  in shared code. Otherwise a line in the curves lab's teacher notes.
+- **C28,** if Emil wants the weak pairings' early finish closed: the review would need to know how steep a real
+  jump is, a number no shipped file gives. Otherwise nothing.
 - **A Studio control for a titration part's chemistry,** so a teacher can bind a trial to a sample's chemistry, or
   pick a curve's pairing with one choice. 3D Studio work.
 - **A stopcock control,** if Emil wants one (C23 left it for later).
@@ -450,4 +483,6 @@ Titration Curve Analysis, with a note on what was built. What the report says no
 - `864a725` Emil's answer to C26 recorded in `DECISIONS.md`.
 - `59f7871` A full shelf placed longest first (C26).
 - `c9cbeaf` The fruit juice experiment and its test.
-- The last commit: this note brought up to date, and the coverage script's note on the fruit juice experiment.
+- `c778d71` This note brought up to date, and the coverage script's note on the fruit juice experiment.
+- The last commit: Emil's answer to C27 recorded in `DECISIONS.md`, the runtime's stability review judging the steep
+  part per millilitre with its test, and this note.

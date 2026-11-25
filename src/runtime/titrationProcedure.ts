@@ -225,11 +225,14 @@ export function executeTitrationStep(definition: RuntimeDefinition, state: Runti
       if (!Number.isFinite(stabilityDelta) || stabilityDelta <= 0 || !Number.isInteger(stabilityCount) || stabilityCount < 1 || !Number.isFinite(minimumPostSteep) || minimumPostSteep < 0 || points.length < stabilityCount + 2) {
         return reject("The configured stability review requires a valid threshold, consecutive-reading count, post-steep volume, and enough recorded pH points.");
       }
-      const changes = points.slice(1).map((point, index) => ({
-        index,
-        deltaPh: Math.abs(point.ph - points[index].ph),
-      }));
-      const steepest = changes.reduce((current, candidate) => candidate.deltaPh > current.deltaPh ? candidate : current);
+      // The steepest interval is the one with the largest pH change per millilitre added, not per addition, so a
+      // large first addition cannot pass for the steep rise of a weak acid's or weak base's curve (C27).
+      const changes = points.slice(1).map((point, index) => {
+        const deltaPh = Math.abs(point.ph - points[index].ph);
+        const deltaMl = point.volumeMl - points[index].volumeMl;
+        return { index, deltaPh, phPerMl: deltaMl > 0 ? deltaPh / deltaMl : 0 };
+      });
+      const steepest = changes.reduce((current, candidate) => candidate.phPerMl > current.phPerMl ? candidate : current);
       const stableTail = changes.slice(-stabilityCount);
       const postSteepVolume = points.at(-1)!.volumeMl - points[steepest.index + 1].volumeMl;
       if (steepest.deltaPh <= stabilityDelta || stableTail.some(change => change.deltaPh > stabilityDelta) || postSteepVolume + 1e-8 < minimumPostSteep) {

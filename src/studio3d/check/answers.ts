@@ -163,9 +163,9 @@ const titrantAddition = (definition: RuntimeDefinition, state: RuntimeState, act
  * refuses in its own words, so a run that overshoots stops and says why instead of starting again for ever.
  *
  * A formal pH-volume curve is finished only once it is a millilitre past its equivalence volume (`throughEquivalence`),
- * as a student finishes one. The runtime's stability review takes the largest single pH change recorded as the
- * steep part, so a weak acid's or weak base's curve, whose first large addition moves the pH most, passes it with the
- * small additions just short of equivalence and the steep rise never recorded (S19, 2026-11-24; C27).
+ * as a student finishes one. The runtime's stability review takes the recorded change with the largest pH change per
+ * millilitre as the steep part (C27), yet a weak acid's or weak base's curve can still pass it before equivalence, as
+ * the start of its curve rises faster than its buffer region (S19, 2026-11-24; C28).
  */
 const titrationDecision = (state: RuntimeState, action: ActionDefinition, options: string[], trial: Trial, throughEquivalence = true) => {
   const finish = throughEquivalence ? options.find((option) => FINISH.includes(option) && trial(option) !== undefined) : undefined;

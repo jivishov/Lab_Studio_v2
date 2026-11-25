@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import rawTechnique from "../../../public/techniques/titration-endpoint.json";
+import rawFormalTechnique from "../../../public/techniques/ph-volume-formal-titration-trial.json";
+import { calculateAcidBasePh, findTitrationModel } from "../../domain/titrationModels";
 import type { ActionDefinition, TechniqueDefinition } from "../../domain/types";
 import { createRuntimeState } from "../createRuntime";
 import { makeAttachmentRelation } from "../attachments";
@@ -78,5 +80,61 @@ describe("atomic titration evidence", () => {
     const approved = executeTitrationStep(definition,selected.state,approve,{verb:"observe",note:"Approve justified inference"},"review");
     expect(executeTitrationStep(definition,approved.state,calculate,{verb:"calculate",value:1},"calculation").ok).toBe(false);
     expect(executeTitrationStep(definition,approved.state,calculate,{verb:"calculate",value:0.0992},"calculation").ok).toBe(true);
+  });
+});
+
+describe("the formal pH curve's stability review (C27)", () => {
+  // The shipped titration curves lab's settings: 25 mL aliquot, 0.1-5 mL additions, two changes of 0.12 pH or less,
+  // 6 mL past the steepest interval.
+  const pairings = {
+    "strong-acid-strong-base": "formal-strong-acid-strong-base-model",
+    "weak-acid-strong-base": "formal-weak-acid-strong-base-model",
+    "weak-base-strong-acid": "formal-weak-base-strong-acid-model",
+  } as const;
+  type Pairing = keyof typeof pairings;
+
+  /** The first volume at which "Finish after stability review" is taken, adding by `next` and recording every pH. */
+  const finishesAt = (pairing: Pairing, next: (deliveredMl: number, equivalenceMl: number) => number) => {
+    const definition = rawFormalTechnique as unknown as TechniqueDefinition;
+    const decide = structuredClone(definition.actions.find(a => a.parameters.titrationOperation === "decide-curve")!);
+    Object.assign(decide.parameters, { formalContextId: pairing, formalContextModelId: pairings[pairing], indicatorPolicy: "indicator-free-formal",
+      maximumIncrementMl: 5, maximumDeliveryMl: 50, stabilityDeltaPh: 0.12, stabilityConsecutiveReadings: 2, minimumPostSteepRegionMl: 6 });
+    const model = findTitrationModel(definition, pairings[pairing]);
+    if (model?.type !== "acidBase") throw new Error(`No acid-base model for ${pairing}`);
+    const equivalence = model.analyteMolarityM * 25 / model.titrantMolarityM;
+    const phAt = (ml: number) => Number(calculateAcidBasePh({ ...model, analyteVolumeMl: 25 }, ml).ph.toFixed(model.phPrecision));
+    const points: { volumeMl: number; ph: number; color: string }[] = [{ volumeMl: 0, ph: phAt(0), color: "indicator-not-used" }];
+    while (points.at(-1)!.volumeMl < 50) {
+      const delivered = Number(Math.min(50, points.at(-1)!.volumeMl + next(points.at(-1)!.volumeMl, equivalence)).toFixed(2));
+      points.push({ volumeMl: delivered, ph: phAt(delivered), color: "indicator-not-used" });
+      const state = createRuntimeState(definition);
+      state.titrationTrials = { [String(decide.parameters.trialReferenceId)]: { initial: 0, delivered, aliquot: 25, revision: points.length,
+        mixedRevision: points.length, observedRevision: points.length, recordedRevision: points.length, color: "clear", accepted: false,
+        points: structuredClone(points), readingsRecorded: [String(decide.parameters.initialMeasurementId)], attempt: 1 } };
+      if (executeTitrationStep(definition, state, decide, { verb: "observe", note: "Finish after stability review" }, "decide").ok) return { delivered, equivalence };
+    }
+    return { delivered: undefined, equivalence };
+  };
+  /** 5 mL portions to a millilitre short of equivalence, then 0.1 mL, then 1 mL once a millilitre past it. */
+  const closeIn = (delivered: number, equivalence: number) => {
+    const short = equivalence - delivered;
+    return short > 1.1 ? Math.min(5, short - 1) : short < -1 ? 1 : 0.1;
+  };
+
+  it("no longer takes a large first addition for a weak pairing's steep rise", () => {
+    // Judged per addition, the first 5 mL (1.35 pH) was the steep part, and the curve finished short of equivalence:
+    // at 19.20 mL of 20.00 (acetic acid) and 17.95 of 18.75 (ammonia). Judged per mL, it runs through the jump.
+    expect(finishesAt("weak-acid-strong-base", closeIn)).toEqual({ delivered: 26.1, equivalence: 20 });
+    expect(finishesAt("weak-base-strong-acid", closeIn)).toEqual({ delivered: 24.85, equivalence: 18.75 });
+  });
+
+  it("no longer finishes a strong acid's curve on a large first addition followed by small ones", () => {
+    // Judged per addition, the first 5 mL (0.18 pH) was the steep part and the curve finished at 11 mL of 25.
+    expect(finishesAt("strong-acid-strong-base", (delivered) => delivered === 0 ? 5 : 0.5)).toEqual({ delivered: 31, equivalence: 25 });
+  });
+
+  it("finishes the shipped strong acid run where it did, 6 mL past the jump", () => {
+    expect(finishesAt("strong-acid-strong-base", closeIn)).toEqual({ delivered: 31.1, equivalence: 25 });
+    expect(finishesAt("strong-acid-strong-base", () => 1)).toEqual({ delivered: 31, equivalence: 25 });
   });
 });
