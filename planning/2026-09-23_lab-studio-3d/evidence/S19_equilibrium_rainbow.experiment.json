@@ -1,0 +1,1237 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "equilibrium-rainbow-display-3d",
+  "title": "Equilibrium Rainbow Display",
+  "description": "Make four equilibrium stocks, stress portions of each with concentration, removal, temperature and pressure changes, record the evidence, and set out a six-colour display from the tubes.",
+  "audience": "Advanced high-school chemistry learners studying dynamic equilibrium, equilibrium expressions, and Le Châtelier responses.",
+  "learningGoals": [
+    "Predict and explain qualitative equilibrium shifts caused by concentration, removal, temperature, and pressure-volume changes.",
+    "Prepare four of the source-stated stock systems with correct stated quantities, sequence, safety constraints, and approximation language.",
+    "Distinguish observation from explanation and use color only as qualitative evidence for relative species changes.",
+    "Design and defend a six-color display that uses red, orange, yellow, green, blue, and violet while maximizing distinct approved stress types."
+  ],
+  "safetyNotes": [
+    "Splash-proof goggles are mandatory; glove use is optional in the source procedure.",
+    "Some solutions can cause skin burns and eye damage. Wash skin contact with copious water.",
+    "Turn off all flames before handling 95% ethanol.",
+    "Direct the syringe away from people and toward a wall or floor before changing pressure.",
+    "Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
+  ],
+  "bench": [
+    {
+      "id": "cylinder-25ml",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "distilled-water",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    },
+    {
+      "id": "btb-dropper",
+      "definitionId": "dropper-bottle",
+      "label": "Bromothymol blue indicator",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Bromothymol blue indicator",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "equilibrium-green",
+        "volumeMl": 30
+      }
+    },
+    {
+      "id": "btb-hcl",
+      "definitionId": "dropper-bottle",
+      "label": "0.10 M HCl",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.10 M HCl",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 15
+      }
+    },
+    {
+      "id": "btb-naoh",
+      "definitionId": "dropper-bottle",
+      "label": "0.10 M NaOH",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.10 M NaOH",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 15
+      }
+    },
+    {
+      "id": "btb-nacl",
+      "definitionId": "dropper-bottle",
+      "label": "0.10 M NaCl",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.10 M NaCl",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 15
+      }
+    },
+    {
+      "id": "beaker-btb-stock",
+      "definitionId": "beaker-250ml",
+      "label": "Bromothymol blue stock beaker",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "kscn-solution",
+      "definitionId": "reagent-bottle",
+      "label": "0.10 M KSCN",
+      "location": "workbench",
+      "contents": {
+        "kind": "solution",
+        "label": "0.10 M KSCN",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "iron-nitrate",
+      "definitionId": "dropper-bottle",
+      "label": "0.20 M Fe(NO3)3",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.20 M Fe(NO3)3",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "equilibrium-pale-yellow",
+        "volumeMl": 15
+      }
+    },
+    {
+      "id": "iron-chloride-solid",
+      "definitionId": "small-vial",
+      "label": "Solid FeCl3",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Solid FeCl3",
+        "massG": 10,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "dry-solid"
+      }
+    },
+    {
+      "id": "sodium-phosphate",
+      "definitionId": "small-vial",
+      "label": "Teacher-selected sodium phosphate",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Teacher-selected sodium phosphate",
+        "massG": 10,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "dry-solid"
+      }
+    },
+    {
+      "id": "beaker-iron-stock",
+      "definitionId": "beaker-250ml",
+      "label": "Iron-thiocyanate stock beaker",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "ethanol-95",
+      "definitionId": "reagent-bottle",
+      "label": "95% ethanol",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "95% ethanol",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "cocl2-solid",
+      "definitionId": "small-vial",
+      "label": "Solid CoCl2·6H2O",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Solid CoCl2·6H2O",
+        "massG": 10,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "dry-solid"
+      }
+    },
+    {
+      "id": "water-dropper",
+      "definitionId": "dropper-bottle",
+      "label": "Distilled water dropper",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 15
+      }
+    },
+    {
+      "id": "cobalt-nacl",
+      "definitionId": "small-vial",
+      "label": "Solid NaCl",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Solid NaCl",
+        "massG": 10,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "dry-solid"
+      }
+    },
+    {
+      "id": "beaker-cobalt-stock",
+      "definitionId": "beaker-250ml",
+      "label": "Cobalt-chloride stock beaker",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "hot-water-bath",
+      "definitionId": "beaker-250ml",
+      "label": "Teacher-configured hot-water bath",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "hot-water bath; temperature recorded by student",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 180
+      }
+    },
+    {
+      "id": "thermometer",
+      "definitionId": "thermometer",
+      "label": "Bath thermometer",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "soda-water",
+      "definitionId": "reagent-bottle",
+      "label": "Cold fresh soda water",
+      "location": "workbench",
+      "contents": {
+        "kind": "solution",
+        "label": "cold fresh soda water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 120
+      }
+    },
+    {
+      "id": "methyl-red",
+      "definitionId": "dropper-bottle",
+      "label": "Methyl red indicator",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "methyl red indicator",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "equilibrium-red",
+        "volumeMl": 15
+      }
+    },
+    {
+      "id": "beaker-soda-stock",
+      "definitionId": "beaker-250ml",
+      "label": "Soda-water mixing beaker",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "soda-syringe",
+      "definitionId": "luer-lock-syringe",
+      "label": "Modified Luer Lock syringe",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "locking-nail",
+      "definitionId": "locking-nail",
+      "label": "Syringe locking nail",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "rack-display",
+      "definitionId": "sample-rack",
+      "label": "Final rainbow display rack",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-btb-acid",
+      "definitionId": "test-tube",
+      "label": "Bromothymol blue acid trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-btb-base",
+      "definitionId": "test-tube",
+      "label": "Bromothymol blue base trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-btb-control",
+      "definitionId": "test-tube",
+      "label": "Bromothymol blue sodium chloride comparison",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-iron-reactant",
+      "definitionId": "test-tube",
+      "label": "Iron-thiocyanate reactant-addition trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-iron-removal",
+      "definitionId": "test-tube",
+      "label": "Iron-thiocyanate phosphate-removal trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-cobalt-hot",
+      "definitionId": "test-tube",
+      "label": "Cobalt-chloride hot-bath trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-cobalt-water",
+      "definitionId": "test-tube",
+      "label": "Cobalt-chloride water trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-cobalt-chloride",
+      "definitionId": "test-tube",
+      "label": "Cobalt-chloride NaCl trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-soda-pressure",
+      "definitionId": "test-tube",
+      "label": "Soda-water pressure display candidate",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "btb-stock",
+      "title": "Make the bromothymol blue stock",
+      "part": "equilibrium-mixture-3d",
+      "items": {
+        "first-liquid-1": "distilled-water",
+        "second-liquid-1": "btb-dropper",
+        "graduated-cylinder-1": "cylinder-25ml",
+        "stock-beaker-1": "beaker-btb-stock"
+      },
+      "values": {
+        "firstVolumeMl": 25,
+        "secondVolumeMl": 1,
+        "mixtureLook": "equilibrium-green"
+      },
+      "words": {
+        "mixNote": "Stir until visually uniform; this stock is 1 mL bromothymol blue in 25 mL water."
+      }
+    },
+    {
+      "instanceId": "btb-acid",
+      "title": "Bromothymol blue with acid",
+      "part": "equilibrium-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-btb-stock",
+        "trial-tube-1": "tube-btb-acid",
+        "stress-reagent-1": "btb-hcl"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "bromothymol-blue",
+        "stressType": "concentration",
+        "resultLook": "equilibrium-yellow",
+        "resultColour": "yellow"
+      },
+      "words": {
+        "resultLabel": "acid-stressed bromothymol blue trial",
+        "stressNote": "The acid trial is recorded as a qualitative indicator-equilibrium shift; the simulator does not assign an endpoint volume or exact species concentration."
+      }
+    },
+    {
+      "instanceId": "btb-base",
+      "title": "Bromothymol blue with base",
+      "part": "equilibrium-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-btb-stock",
+        "trial-tube-1": "tube-btb-base",
+        "stress-reagent-1": "btb-naoh"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "bromothymol-blue",
+        "stressType": "concentration",
+        "resultLook": "equilibrium-blue",
+        "resultColour": "blue"
+      },
+      "words": {
+        "resultLabel": "base-stressed bromothymol blue trial",
+        "stressNote": "The base trial is a qualitative indicator-equilibrium shift; no endpoint volume or exact concentration is inferred."
+      }
+    },
+    {
+      "instanceId": "btb-control",
+      "title": "Bromothymol blue with sodium chloride",
+      "part": "equilibrium-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-btb-stock",
+        "trial-tube-1": "tube-btb-control",
+        "stress-reagent-1": "btb-nacl"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "bromothymol-blue",
+        "stressType": "control",
+        "resultLook": "equilibrium-green",
+        "resultColour": "green"
+      },
+      "words": {
+        "resultLabel": "bromothymol blue comparison trial",
+        "stressNote": "The sodium chloride comparison preserves the configured green stock appearance; it is evidence for comparison, not proof of an exact neutral pH."
+      }
+    },
+    {
+      "instanceId": "iron-stock",
+      "title": "Make the thiocyanate solution",
+      "part": "equilibrium-mixture-3d",
+      "items": {
+        "first-liquid-1": "kscn-solution",
+        "second-liquid-1": "distilled-water",
+        "graduated-cylinder-1": "cylinder-25ml",
+        "stock-beaker-1": "beaker-iron-stock"
+      },
+      "values": {
+        "firstVolumeMl": 20,
+        "secondVolumeMl": 20,
+        "mixtureLook": "clear-solution"
+      },
+      "words": {
+        "mixNote": "Stir the 20 mL of 0.10 M KSCN and 20 mL of water together before the iron(III) nitrate goes in."
+      }
+    },
+    {
+      "instanceId": "iron-addition",
+      "title": "Add five drops of iron(III) nitrate",
+      "part": "equilibrium-addition-3d",
+      "items": {
+        "stock-beaker-1": "beaker-iron-stock",
+        "stress-reagent-1": "iron-nitrate"
+      },
+      "values": {
+        "systemId": "iron-thiocyanate",
+        "stressType": "stock-preparation",
+        "resultLook": "equilibrium-orange",
+        "resultColour": "orange"
+      },
+      "words": {
+        "resultLabel": "prepared iron-thiocyanate stock",
+        "stressNote": "The stock contains about 20 mL 0.10 M KSCN, 20 mL water, and exactly five drops of 0.20 M Fe(NO3)3; no drop volume is invented."
+      }
+    },
+    {
+      "instanceId": "iron-reactant",
+      "title": "Iron-thiocyanate with more iron(III)",
+      "part": "equilibrium-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-iron-stock",
+        "trial-tube-1": "tube-iron-reactant",
+        "stress-reagent-1": "iron-chloride-solid"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "iron-thiocyanate",
+        "stressType": "concentration",
+        "resultLook": "equilibrium-red",
+        "resultColour": "red"
+      },
+      "words": {
+        "resultLabel": "reactant-stressed iron-thiocyanate trial",
+        "stressNote": "Adding an iron(III) source favors more red FeSCN2+ complex qualitatively; color depth is not converted to exact concentration."
+      }
+    },
+    {
+      "instanceId": "iron-removal",
+      "title": "Iron-thiocyanate with phosphate",
+      "part": "equilibrium-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-iron-stock",
+        "trial-tube-1": "tube-iron-removal",
+        "stress-reagent-1": "sodium-phosphate"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "iron-thiocyanate",
+        "stressType": "removal",
+        "resultLook": "equilibrium-pale-yellow",
+        "resultColour": "yellow"
+      },
+      "words": {
+        "resultLabel": "phosphate-stressed iron-thiocyanate trial",
+        "stressNote": "The teacher-selected phosphate removes iron(III) from the colored-complex equilibrium qualitatively; its identity and amount remain teacher-configured."
+      }
+    },
+    {
+      "instanceId": "cobalt-stock",
+      "title": "Make the cobalt-chloride stock",
+      "part": "solid-equilibrium-mixture-3d",
+      "items": {
+        "first-liquid-1": "ethanol-95",
+        "solid-reagent-1": "cocl2-solid",
+        "graduated-cylinder-1": "cylinder-25ml",
+        "stock-beaker-1": "beaker-cobalt-stock"
+      },
+      "values": {
+        "firstVolumeMl": 25,
+        "solidMassG": 2,
+        "mixtureLook": "equilibrium-violet"
+      },
+      "words": {
+        "mixtureLabel": "cobalt-chloride ethanol stock",
+        "mixNote": "Stir 2 g CoCl2·6H2O in 25 mL 95% ethanol with all flames off; the source notes a small amount of water in the ethanol."
+      }
+    },
+    {
+      "instanceId": "cobalt-hot",
+      "title": "Cobalt chloride in the hot bath",
+      "part": "heat-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-cobalt-stock",
+        "trial-tube-1": "tube-cobalt-hot",
+        "hot-bath-1": "hot-water-bath",
+        "thermometer-1": "thermometer"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "cobalt-chloride",
+        "stressType": "temperature",
+        "resultLook": "equilibrium-blue",
+        "resultColour": "blue"
+      },
+      "words": {
+        "resultLabel": "heated cobalt-chloride trial",
+        "stressNote": "Heating the stated endothermic equilibrium qualitatively favors the blue chloride complex; no temperature threshold or equilibrium constant is assigned."
+      }
+    },
+    {
+      "instanceId": "cobalt-water",
+      "title": "Cobalt chloride with water",
+      "part": "equilibrium-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-cobalt-stock",
+        "trial-tube-1": "tube-cobalt-water",
+        "stress-reagent-1": "water-dropper"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "cobalt-chloride",
+        "stressType": "concentration",
+        "resultLook": "equilibrium-pink",
+        "resultColour": "pink"
+      },
+      "words": {
+        "resultLabel": "water-stressed cobalt-chloride trial",
+        "stressNote": "Adding water qualitatively favors the pink hydrated cobalt complex; color remains qualitative."
+      }
+    },
+    {
+      "instanceId": "cobalt-chloride",
+      "title": "Cobalt chloride with sodium chloride",
+      "part": "equilibrium-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-cobalt-stock",
+        "trial-tube-1": "tube-cobalt-chloride",
+        "stress-reagent-1": "cobalt-nacl"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "cobalt-chloride",
+        "stressType": "concentration",
+        "resultLook": "equilibrium-violet",
+        "resultColour": "violet"
+      },
+      "words": {
+        "resultLabel": "teacher-approved intermediate cobalt trial",
+        "stressNote": "The configured violet appearance is an intermediate visual mixture between the source-stated pink and blue forms; it does not define an exact composition or endpoint."
+      }
+    },
+    {
+      "instanceId": "soda-stock",
+      "title": "Make the soda water and methyl red mixture",
+      "part": "equilibrium-mixture-3d",
+      "items": {
+        "first-liquid-1": "soda-water",
+        "second-liquid-1": "methyl-red",
+        "graduated-cylinder-1": "cylinder-25ml",
+        "stock-beaker-1": "beaker-soda-stock"
+      },
+      "values": {
+        "firstVolumeMl": 20,
+        "secondVolumeMl": 1,
+        "mixtureLook": "equilibrium-red"
+      },
+      "words": {
+        "mixNote": "Mix 20 mL cold soda water with 1 mL methyl red before drawing any liquid into the syringe."
+      }
+    },
+    {
+      "instanceId": "soda-pressure",
+      "title": "Lower the pressure in the syringe",
+      "part": "syringe-pressure-3d",
+      "items": {
+        "stock-beaker-1": "beaker-soda-stock",
+        "syringe-1": "soda-syringe",
+        "locking-nail-1": "locking-nail",
+        "trial-tube-1": "tube-soda-pressure"
+      },
+      "values": {
+        "drawVolumeMl": 10
+      }
+    },
+    {
+      "instanceId": "display",
+      "title": "Set out the rainbow display",
+      "part": "colour-display-3d",
+      "items": {
+        "display-rack-1": "rack-display",
+        "display-tube-1": "tube-iron-reactant",
+        "display-tube-2": "tube-soda-pressure",
+        "display-tube-3": "tube-iron-removal",
+        "display-tube-4": "tube-btb-control",
+        "display-tube-5": "tube-btb-base",
+        "display-tube-6": "tube-cobalt-chloride"
+      },
+      "values": {}
+    }
+  ],
+  "steps": [
+    {
+      "id": "safety",
+      "title": "Safety and the first predictions",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "confirm-safety",
+          "title": "Confirm required safety conditions",
+          "description": "Splash-proof goggles are on; burn and eye-damage hazards are recognized; all flames are off before 95% ethanol; the syringe will be directed away from people; small quantities and dropwise additions will be used; disposal remains instructor-configured.",
+          "tag": "required-safety",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "Confirm required safety conditions",
+            "inputOptions": [
+              "Required safety conditions reviewed"
+            ]
+          }
+        },
+        {
+          "kind": "record",
+          "id": "choose-gloves",
+          "title": "Record the optional glove choice",
+          "description": "Glove use is a student or instructor choice in the source procedure; goggles remain mandatory whether or not gloves are selected.",
+          "tag": "optional-gloves",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "Record the optional glove choice",
+            "inputOptions": [
+              "Gloves selected",
+              "Gloves not selected under the teacher-approved procedure"
+            ]
+          }
+        },
+        {
+          "kind": "record",
+          "id": "predict-btb-stresses",
+          "title": "Predict bromothymol blue responses",
+          "description": "Commit predictions for approved acid, base, and sodium chloride trials before any outcome is shown; identify the concentration change and expected equilibrium direction.",
+          "tag": "btb-prediction",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your predictions"
+          }
+        },
+        {
+          "kind": "approval",
+          "id": "approve-btb-stresses",
+          "title": "Obtain teacher approval for bromothymol blue stresses",
+          "description": "Teacher approval covers only the proposed small-quantity, dropwise acid, base, and sodium chloride trials.",
+          "option": "Teacher approved bromothymol blue stresses",
+          "tag": "btb-teacher-approval"
+        }
+      ]
+    },
+    {
+      "id": "btb-evidence",
+      "title": "Bromothymol blue evidence",
+      "after": "btb-control",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "btb-record-equation-species",
+          "title": "Record the bromothymol blue indicator system equation and species",
+          "description": "bromothymol blue indicator system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+          "tag": "btb-equation-species",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The equation and species"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "btb-record-stress-observation",
+          "title": "Record the bromothymol blue indicator system stress and observations",
+          "description": "bromothymol blue indicator system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+          "tag": "btb-stress-observation",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The stresses and what you saw"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "btb-record-explanation-order",
+          "title": "Explain the bromothymol blue indicator system shift and color evidence",
+          "description": "bromothymol blue indicator system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: acid and base indicator forms. Do not infer an exact concentration from color intensity.",
+          "tag": "btb-explanation-order",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your explanation and the species' order"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "btb-record-method-uncertainty",
+          "title": "Record the bromothymol blue indicator system method and uncertainty",
+          "description": "bromothymol blue indicator system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+          "tag": "btb-method-uncertainty",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your method and its uncertainty"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "predict-iron-stresses",
+          "title": "Predict iron-thiocyanate responses",
+          "description": "Commit predictions for adding a reactant and for removing iron(III) through a teacher-selected phosphate trial before outcomes are shown.",
+          "tag": "iron-prediction",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your predictions"
+          }
+        },
+        {
+          "kind": "approval",
+          "id": "approve-iron-stresses",
+          "title": "Obtain teacher approval for iron-thiocyanate stresses",
+          "description": "Teacher approval identifies which sodium phosphate is available and authorizes only the proposed small-quantity trials.",
+          "option": "Teacher approved iron-thiocyanate stresses",
+          "tag": "iron-teacher-approval"
+        }
+      ]
+    },
+    {
+      "id": "iron-evidence",
+      "title": "Iron-thiocyanate evidence",
+      "after": "iron-removal",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "iron-record-equation-species",
+          "title": "Record the iron-thiocyanate system equation and species",
+          "description": "iron-thiocyanate system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+          "tag": "iron-equation-species",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The equation and species"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "iron-record-stress-observation",
+          "title": "Record the iron-thiocyanate system stress and observations",
+          "description": "iron-thiocyanate system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+          "tag": "iron-stress-observation",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The stresses and what you saw"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "iron-record-explanation-order",
+          "title": "Explain the iron-thiocyanate system shift and color evidence",
+          "description": "iron-thiocyanate system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: Fe3+ and FeSCN2+. Do not infer an exact concentration from color intensity.",
+          "tag": "iron-explanation-order",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your explanation and the species' order"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "iron-record-method-uncertainty",
+          "title": "Record the iron-thiocyanate system method and uncertainty",
+          "description": "iron-thiocyanate system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+          "tag": "iron-method-uncertainty",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your method and its uncertainty"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "predict-cobalt-stresses",
+          "title": "Predict cobalt-chloride responses",
+          "description": "Predict approved water, chloride, and temperature stresses from the stated endothermic equilibrium before outcomes are shown.",
+          "tag": "cobalt-prediction",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your predictions"
+          }
+        },
+        {
+          "kind": "approval",
+          "id": "approve-cobalt-stresses",
+          "title": "Obtain teacher approval for cobalt-chloride work",
+          "description": "Teacher approval sets available bath conditions and qualitative endpoints; disposal remains instructor-configured.",
+          "option": "Teacher approved cobalt-chloride",
+          "tag": "cobalt-teacher-approval"
+        }
+      ]
+    },
+    {
+      "id": "bath-conditions",
+      "title": "The hot bath",
+      "after": "cobalt-hot",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "check-bath-conditions",
+          "title": "Record the teacher-configured bath conditions",
+          "description": "Record the observed bath temperatures and uncertainty; the simulator does not impose invented temperature thresholds.",
+          "tag": "cobalt-bath-conditions",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The bath temperature you read and its uncertainty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cobalt-evidence",
+      "title": "Cobalt-chloride evidence",
+      "after": "cobalt-chloride",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "cobalt-record-equation-species",
+          "title": "Record the cobalt-chloride system equation and species",
+          "description": "cobalt-chloride system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+          "tag": "cobalt-equation-species",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The equation and species"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "cobalt-record-stress-observation",
+          "title": "Record the cobalt-chloride system stress and observations",
+          "description": "cobalt-chloride system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+          "tag": "cobalt-stress-observation",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The stresses and what you saw"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "cobalt-record-explanation-order",
+          "title": "Explain the cobalt-chloride system shift and color evidence",
+          "description": "cobalt-chloride system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: pink hydrated cobalt complex and blue tetrachlorocobaltate(II) complex. Do not infer an exact concentration from color intensity.",
+          "tag": "cobalt-explanation-order",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your explanation and the species' order"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "cobalt-record-method-uncertainty",
+          "title": "Record the cobalt-chloride system method and uncertainty",
+          "description": "cobalt-chloride system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+          "tag": "cobalt-method-uncertainty",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your method and its uncertainty"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "predict-soda-pressure",
+          "title": "Predict the soda-water pressure response",
+          "description": "Predict how expanding the sealed syringe affects dissolved CO2, hydronium, and methyl red before manipulating the syringe.",
+          "tag": "soda-prediction",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your predictions"
+          }
+        },
+        {
+          "kind": "approval",
+          "id": "approve-soda-pressure",
+          "title": "Obtain teacher approval for the pressure trial",
+          "description": "Teacher approval confirms the syringe is intact and will be pointed away from people and toward the wall or floor.",
+          "option": "Teacher approved the pressure trial",
+          "tag": "soda-teacher-approval"
+        }
+      ]
+    },
+    {
+      "id": "choose-display",
+      "title": "Choose the display",
+      "after": "soda-pressure",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "soda-record-equation-species",
+          "title": "Record the soda-water and methyl-red system equation and species",
+          "description": "soda-water and methyl-red system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+          "tag": "soda-equation-species",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The equation and species"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "soda-record-stress-observation",
+          "title": "Record the soda-water and methyl-red system stress and observations",
+          "description": "soda-water and methyl-red system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+          "tag": "soda-stress-observation",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The stresses and what you saw"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "soda-record-explanation-order",
+          "title": "Explain the soda-water and methyl-red system shift and color evidence",
+          "description": "soda-water and methyl-red system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: acidic and basic methyl-red forms. Do not infer an exact concentration from color intensity.",
+          "tag": "soda-explanation-order",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your explanation and the species' order"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "soda-record-method-uncertainty",
+          "title": "Record the soda-water and methyl-red system method and uncertainty",
+          "description": "soda-water and methyl-red system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+          "tag": "soda-method-uncertainty",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your method and its uncertainty"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "review-all-evidence",
+          "title": "Review all investigated systems",
+          "description": "Review every prediction, approved stress, actual procedure, observation, equation, colored species ordering, explanation, and uncertainty before selecting display candidates.",
+          "tag": "all-systems-reviewed",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "What you reviewed"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "select-candidates",
+          "title": "Choose a tube for each colour",
+          "description": "For red, orange, yellow, green, blue and violet, choose a tube only from the evidence you collected; do not alter the observation table to force a colour.",
+          "tag": "display-candidates-selected",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The tube for each colour"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "check-stress-diversity",
+          "title": "Check display stress diversity",
+          "description": "Compare concentration, removal, temperature, pressure-volume, and control evidence; use as many different approved stress types as the collected candidate colors permit. The simulator does not enforce one unique mapping.",
+          "tag": "display-stress-diversity",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The stress types your display uses"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "record-display-rationale",
+          "title": "Record the final display rationale",
+          "description": "For each selected color, identify the system, applied stress, observed state, equilibrium reasoning, uncertainty, and why the set maximizes stress diversity without changing collected data.",
+          "tag": "display-rationale",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your rationale for each colour"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teacher-review",
+      "title": "Teacher review",
+      "after": "display",
+      "steps": [
+        {
+          "kind": "approval",
+          "id": "confirm-final-display",
+          "title": "Confirm teacher review of the final display",
+          "description": "Teacher confirmation follows review of the submitted six-color display and its supporting evidence.",
+          "option": "Display approved after teacher review",
+          "tag": "teacher-display-confirmation"
+        }
+      ]
+    }
+  ],
+  "setup": [],
+  "rules": [],
+  "modelAnswers": {
+    "confirm-safety": "Required safety conditions reviewed",
+    "choose-gloves": "Gloves selected",
+    "predict-btb-stresses": "Acid adds H+, so the indicator equilibrium shifts to the yellow acid form; base removes H+, so it shifts to the blue base form; sodium chloride adds no ion in the equilibrium, so the stock should stay green.",
+    "btb-record-equation-species": "HIn(aq) ⇌ H+(aq) + In−(aq). HIn, the acid form, is yellow; In−, the base form, is blue; green is a mix of both. Water is left out: K = [H+][In−]/[HIn].",
+    "btb-record-stress-observation": "Concentration stresses on 3 mL portions of the green stock: 0.10 M HCl dropwise turned it yellow; 0.10 M NaOH turned it blue; 0.10 M NaCl, the control, left it green.",
+    "btb-record-explanation-order": "Added H+ speeds the reverse reaction until a new equilibrium with more HIn: yellow. OH− removes H+, so the forward reaction runs ahead until there is more In−: blue. In the yellow tube [In−] is below [HIn]; in the blue tube [HIn] is below [In−].",
+    "btb-record-method-uncertainty": "Stock as the source gives it: 1 mL indicator in 25 mL water. The 3 mL portions and the drop counts are mine. Drop size, mixing and judging colour by eye are the main uncertainties.",
+    "predict-iron-stresses": "More Fe3+ raises a reactant, so the equilibrium shifts towards more red FeSCN2+; phosphate removes Fe3+, so it shifts back and the colour fades towards pale yellow.",
+    "iron-record-equation-species": "Fe3+(aq) + SCN−(aq) ⇌ FeSCN2+(aq). Fe3+ is pale yellow, SCN− colourless, FeSCN2+ red. K = [FeSCN2+]/([Fe3+][SCN−]).",
+    "iron-record-stress-observation": "Stock: 20 mL 0.10 M KSCN, 20 mL water and five drops of 0.20 M Fe(NO3)3, orange. Solid FeCl3 (concentration) turned a portion red; sodium phosphate (removal) turned a portion pale yellow.",
+    "iron-record-explanation-order": "Extra Fe3+ speeds the forward reaction until more FeSCN2+ forms: red. Phosphate takes Fe3+ out, so the reverse reaction runs ahead: pale yellow. In the red tube Fe3+ is below FeSCN2+; in the phosphate tube FeSCN2+ is below Fe3+.",
+    "iron-record-method-uncertainty": "Stock quantities from the source; the solids were small spatula portions, not measured. Uncertainty: the solid amounts, mixing, and depth of colour by eye.",
+    "predict-cobalt-stresses": "The forward reaction to the blue chloride complex is endothermic, so heating shifts it to blue; water is a product, so adding water shifts it back to pink; extra chloride shifts it towards blue.",
+    "check-bath-conditions": "I read the hot bath's temperature on the thermometer at eye level and recorded it; the reading is good to about one scale division.",
+    "cobalt-record-equation-species": "[Co(H2O)6]2+ + 4Cl− ⇌ [CoCl4]2− + 6H2O. The hydrated complex is pink, the tetrachlorocobaltate(II) complex blue. In ethanol water is not the solvent, so it stays in the expression.",
+    "cobalt-record-stress-observation": "Stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol, violet. Hot bath (temperature): blue. Water (concentration): pink. Solid NaCl (concentration): stayed violet, between pink and blue.",
+    "cobalt-record-explanation-order": "Heat favours the endothermic forward reaction: blue. Added water speeds the reverse reaction: pink. Extra Cl− pushes forward only part way: violet. In the pink tube the blue complex is below the pink; in the hot tube the pink is below the blue.",
+    "cobalt-record-method-uncertainty": "Stock as the source gives it, all flames off; 3 mL portions. Uncertainty: the bath temperature, how long each tube stood, the solid amounts and colour by eye.",
+    "predict-soda-pressure": "Pulling the plunger back lowers the pressure, so CO2 leaves the solution, there is less carbonic acid and fewer hydronium ions, and methyl red shifts from red towards orange or yellow.",
+    "soda-record-equation-species": "CO2(g) ⇌ CO2(aq); CO2(aq) + H2O(l) ⇌ H2CO3(aq) ⇌ H+(aq) + HCO3−(aq). Methyl red's acid form is red and its basic form yellow.",
+    "soda-record-stress-observation": "20 mL cold soda water with 1 mL methyl red: red. 10 mL drawn into the syringe, gas expelled, valve closed; plunger pulled back and locked (pressure-volume): orange, then yellow-orange after shaking.",
+    "soda-record-explanation-order": "Lower pressure favours the gas, so CO2 leaves the solution; H+ and HCO3− go back to CO2 and water, and the indicator shifts to its basic form. In the red stock the basic form is below the acidic; after the pressure drop it has risen.",
+    "soda-record-method-uncertainty": "Source quantities: 20 mL soda water, 1 mL methyl red, 10 mL in the syringe. Uncertainty: how far the plunger went, any leak at the valve, shaking time and colour by eye.",
+    "soda-pressure--observe-before-shake": "After the plunger was pulled back and locked, the mixture had gone from red to orange.",
+    "review-all-evidence": "Reviewed all four systems: predictions, approved stresses, procedures, observations, equations, species orders, explanations and uncertainties.",
+    "select-candidates": "Red: iron with more FeCl3. Orange: the soda syringe sample. Yellow: iron with phosphate. Green: bromothymol blue with NaCl. Blue: bromothymol blue with NaOH. Violet: cobalt chloride with NaCl.",
+    "check-stress-diversity": "Four stress types: concentration (red, blue, violet), pressure-volume (orange), removal (yellow) and a control (green). The hot cobalt tube is blue only while hot, so the base tube stands for blue.",
+    "record-display-rationale": "Red: Fe3+ added, shift to FeSCN2+. Orange: lower pressure, CO2 out, less acid. Yellow: Fe3+ removed, shift to Fe3+ and SCN−. Green: no ion in the equilibrium added. Blue: H+ removed, shift to In−. Violet: Cl− added, part way to the blue complex. Every colour as observed; colour depth is not a concentration."
+  }
+}

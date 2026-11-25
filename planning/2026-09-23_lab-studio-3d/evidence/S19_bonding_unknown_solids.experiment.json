@@ -1,0 +1,1015 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "bonding-unknown-solids-3d",
+  "title": "What's in That Bottle? Bonding in Unknown Solids",
+  "description": "Test four known solids, one for each bond type, in water, in hexanes and dry; build a classifier from them; then classify four blind unknowns and match their identities once the teacher releases them.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Design and obtain approval for a safe microscale panel of at least four qualitative and quantitative property tests.",
+    "Use 4-6 known solids to build and validate an evidence-based flowchart for ionic, metallic, polar covalent, and nonpolar covalent solids.",
+    "Classify 4-6 blind unknowns, quantify confidence and uncertainty, then match identities and SDS/MSDS only after instructor release."
+  ],
+  "safetyNotes": [
+    "Wear splash goggles at all times and review the relevant SDS/MSDS for every assigned known and unknown.",
+    "Treat 0.1 M hydrochloric acid and 0.1 M sodium hydroxide as skin and eye hazards; use only teacher-approved microscale quantities.",
+    "Use hexanes or iodine only under teacher control in the hood when selected; keep organic-solvent work and waste in the approved hood workflow.",
+    "Use the conductivity tester only for metals and aqueous solutions; do not imply valid conductivity measurements for arbitrary dry nonmetal powders.",
+    "Place every solid and liquid in the teacher-labeled SDS-defined waste stream and reset or rinse the test station between fresh microsamples."
+  ],
+  "bench": [
+    {
+      "id": "spatula-1",
+      "definitionId": "spatula",
+      "label": "Spatula",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "distilled-water-bottle-1",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "hexanes-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Hexanes test solvent - hood only",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Hexanes",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "water-tube-1",
+      "definitionId": "test-tube",
+      "label": "Water test tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "hexanes-tube-1",
+      "definitionId": "test-tube",
+      "label": "Hexanes test tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "conductivity-tester-1",
+      "definitionId": "conductivity-tester",
+      "label": "Conductivity tester",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "ph-paper-1",
+      "definitionId": "ph-paper",
+      "label": "pH paper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "magnet-1",
+      "definitionId": "magnet",
+      "label": "Magnet",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "melting-point-apparatus-1",
+      "definitionId": "melting-point-apparatus",
+      "label": "Melting point apparatus",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "waste-beaker-aqueous",
+      "definitionId": "waste-beaker",
+      "label": "Aqueous waste",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "waste-beaker-organic",
+      "definitionId": "waste-beaker",
+      "label": "Organic waste - hood",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vial-k1",
+      "definitionId": "small-vial",
+      "label": "Known K1: sodium chloride",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Sodium chloride",
+        "massG": 1,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid"
+      }
+    },
+    {
+      "id": "dry-tube-k1",
+      "definitionId": "test-tube",
+      "label": "Dry test tube K1",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vial-k2",
+      "definitionId": "small-vial",
+      "label": "Known K2: sucrose",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Sucrose",
+        "massG": 1,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid"
+      }
+    },
+    {
+      "id": "dry-tube-k2",
+      "definitionId": "test-tube",
+      "label": "Dry test tube K2",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vial-k3",
+      "definitionId": "small-vial",
+      "label": "Known K3: paraffin wax",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Paraffin wax",
+        "massG": 1,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid"
+      }
+    },
+    {
+      "id": "dry-tube-k3",
+      "definitionId": "test-tube",
+      "label": "Dry test tube K3",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vial-k4",
+      "definitionId": "small-vial",
+      "label": "Known K4: iron filings",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Iron filings",
+        "massG": 1,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid"
+      }
+    },
+    {
+      "id": "dry-tube-k4",
+      "definitionId": "test-tube",
+      "label": "Dry test tube K4",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vial-u1",
+      "definitionId": "small-vial",
+      "label": "Blind unknown U1",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Blind unknown U1",
+        "massG": 1,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid"
+      }
+    },
+    {
+      "id": "dry-tube-u1",
+      "definitionId": "test-tube",
+      "label": "Dry test tube U1",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vial-u2",
+      "definitionId": "small-vial",
+      "label": "Blind unknown U2",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Blind unknown U2",
+        "massG": 1,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid"
+      }
+    },
+    {
+      "id": "dry-tube-u2",
+      "definitionId": "test-tube",
+      "label": "Dry test tube U2",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vial-u3",
+      "definitionId": "small-vial",
+      "label": "Blind unknown U3",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Blind unknown U3",
+        "massG": 1,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid"
+      }
+    },
+    {
+      "id": "dry-tube-u3",
+      "definitionId": "test-tube",
+      "label": "Dry test tube U3",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vial-u4",
+      "definitionId": "small-vial",
+      "label": "Blind unknown U4",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Blind unknown U4",
+        "massG": 1,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid"
+      }
+    },
+    {
+      "id": "dry-tube-u4",
+      "definitionId": "test-tube",
+      "label": "Dry test tube U4",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "water-k1",
+      "title": "Known K1 in water",
+      "part": "water-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k1",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "water-tube-1",
+        "test-liquid-1": "distilled-water-bottle-1",
+        "conductivity-tester-1": "conductivity-tester-1",
+        "ph-paper-1": "ph-paper-1",
+        "waste-beaker-1": "waste-beaker-aqueous"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "clear-solution",
+        "conductivityReading": "Lamp lights",
+        "phReading": 7
+      }
+    },
+    {
+      "instanceId": "hexanes-k1",
+      "title": "Known K1 in hexanes",
+      "part": "solvent-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k1",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "hexanes-tube-1",
+        "test-liquid-1": "hexanes-bottle-1",
+        "waste-beaker-1": "waste-beaker-organic"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "dissolving-solid"
+      }
+    },
+    {
+      "instanceId": "dry-k1",
+      "title": "Known K1: magnet and melting",
+      "part": "dry-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k1",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "dry-tube-k1",
+        "magnet-1": "magnet-1",
+        "melting-point-apparatus-1": "melting-point-apparatus-1"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "magnetReading": "Not attracted",
+        "meltingReading": "Does not melt"
+      }
+    },
+    {
+      "instanceId": "water-k2",
+      "title": "Known K2 in water",
+      "part": "water-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k2",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "water-tube-1",
+        "test-liquid-1": "distilled-water-bottle-1",
+        "conductivity-tester-1": "conductivity-tester-1",
+        "ph-paper-1": "ph-paper-1",
+        "waste-beaker-1": "waste-beaker-aqueous"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "clear-solution",
+        "conductivityReading": "Lamp stays dark",
+        "phReading": 7
+      }
+    },
+    {
+      "instanceId": "hexanes-k2",
+      "title": "Known K2 in hexanes",
+      "part": "solvent-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k2",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "hexanes-tube-1",
+        "test-liquid-1": "hexanes-bottle-1",
+        "waste-beaker-1": "waste-beaker-organic"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "dissolving-solid"
+      }
+    },
+    {
+      "instanceId": "dry-k2",
+      "title": "Known K2: magnet and melting",
+      "part": "dry-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k2",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "dry-tube-k2",
+        "magnet-1": "magnet-1",
+        "melting-point-apparatus-1": "melting-point-apparatus-1"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "magnetReading": "Not attracted",
+        "meltingReading": "Melts"
+      }
+    },
+    {
+      "instanceId": "water-k3",
+      "title": "Known K3 in water",
+      "part": "water-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k3",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "water-tube-1",
+        "test-liquid-1": "distilled-water-bottle-1",
+        "conductivity-tester-1": "conductivity-tester-1",
+        "ph-paper-1": "ph-paper-1",
+        "waste-beaker-1": "waste-beaker-aqueous"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "dissolving-solid",
+        "conductivityReading": "Lamp stays dark",
+        "phReading": 7
+      }
+    },
+    {
+      "instanceId": "hexanes-k3",
+      "title": "Known K3 in hexanes",
+      "part": "solvent-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k3",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "hexanes-tube-1",
+        "test-liquid-1": "hexanes-bottle-1",
+        "waste-beaker-1": "waste-beaker-organic"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "clear-solution"
+      }
+    },
+    {
+      "instanceId": "dry-k3",
+      "title": "Known K3: magnet and melting",
+      "part": "dry-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k3",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "dry-tube-k3",
+        "magnet-1": "magnet-1",
+        "melting-point-apparatus-1": "melting-point-apparatus-1"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "magnetReading": "Not attracted",
+        "meltingReading": "Melts"
+      }
+    },
+    {
+      "instanceId": "water-k4",
+      "title": "Known K4 in water",
+      "part": "water-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k4",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "water-tube-1",
+        "test-liquid-1": "distilled-water-bottle-1",
+        "conductivity-tester-1": "conductivity-tester-1",
+        "ph-paper-1": "ph-paper-1",
+        "waste-beaker-1": "waste-beaker-aqueous"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "dissolving-solid",
+        "conductivityReading": "Lamp lights",
+        "phReading": 7
+      }
+    },
+    {
+      "instanceId": "hexanes-k4",
+      "title": "Known K4 in hexanes",
+      "part": "solvent-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k4",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "hexanes-tube-1",
+        "test-liquid-1": "hexanes-bottle-1",
+        "waste-beaker-1": "waste-beaker-organic"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "dissolving-solid"
+      }
+    },
+    {
+      "instanceId": "dry-k4",
+      "title": "Known K4: magnet and melting",
+      "part": "dry-test-3d",
+      "items": {
+        "sample-vial-1": "vial-k4",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "dry-tube-k4",
+        "magnet-1": "magnet-1",
+        "melting-point-apparatus-1": "melting-point-apparatus-1"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "magnetReading": "Attracted",
+        "meltingReading": "Does not melt"
+      }
+    },
+    {
+      "instanceId": "water-u1",
+      "title": "Blind unknown U1 in water",
+      "part": "water-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u1",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "water-tube-1",
+        "test-liquid-1": "distilled-water-bottle-1",
+        "conductivity-tester-1": "conductivity-tester-1",
+        "ph-paper-1": "ph-paper-1",
+        "waste-beaker-1": "waste-beaker-aqueous"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "clear-solution",
+        "conductivityReading": "Lamp lights",
+        "phReading": 7
+      }
+    },
+    {
+      "instanceId": "hexanes-u1",
+      "title": "Blind unknown U1 in hexanes",
+      "part": "solvent-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u1",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "hexanes-tube-1",
+        "test-liquid-1": "hexanes-bottle-1",
+        "waste-beaker-1": "waste-beaker-organic"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "dissolving-solid"
+      }
+    },
+    {
+      "instanceId": "dry-u1",
+      "title": "Blind unknown U1: magnet and melting",
+      "part": "dry-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u1",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "dry-tube-u1",
+        "magnet-1": "magnet-1",
+        "melting-point-apparatus-1": "melting-point-apparatus-1"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "magnetReading": "Not attracted",
+        "meltingReading": "Does not melt"
+      }
+    },
+    {
+      "instanceId": "water-u2",
+      "title": "Blind unknown U2 in water",
+      "part": "water-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u2",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "water-tube-1",
+        "test-liquid-1": "distilled-water-bottle-1",
+        "conductivity-tester-1": "conductivity-tester-1",
+        "ph-paper-1": "ph-paper-1",
+        "waste-beaker-1": "waste-beaker-aqueous"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "dissolving-solid",
+        "conductivityReading": "Lamp lights",
+        "phReading": 7
+      }
+    },
+    {
+      "instanceId": "hexanes-u2",
+      "title": "Blind unknown U2 in hexanes",
+      "part": "solvent-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u2",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "hexanes-tube-1",
+        "test-liquid-1": "hexanes-bottle-1",
+        "waste-beaker-1": "waste-beaker-organic"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "dissolving-solid"
+      }
+    },
+    {
+      "instanceId": "dry-u2",
+      "title": "Blind unknown U2: magnet and melting",
+      "part": "dry-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u2",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "dry-tube-u2",
+        "magnet-1": "magnet-1",
+        "melting-point-apparatus-1": "melting-point-apparatus-1"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "magnetReading": "Not attracted",
+        "meltingReading": "Does not melt"
+      }
+    },
+    {
+      "instanceId": "water-u3",
+      "title": "Blind unknown U3 in water",
+      "part": "water-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u3",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "water-tube-1",
+        "test-liquid-1": "distilled-water-bottle-1",
+        "conductivity-tester-1": "conductivity-tester-1",
+        "ph-paper-1": "ph-paper-1",
+        "waste-beaker-1": "waste-beaker-aqueous"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "clear-solution",
+        "conductivityReading": "Lamp stays dark",
+        "phReading": 7
+      }
+    },
+    {
+      "instanceId": "hexanes-u3",
+      "title": "Blind unknown U3 in hexanes",
+      "part": "solvent-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u3",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "hexanes-tube-1",
+        "test-liquid-1": "hexanes-bottle-1",
+        "waste-beaker-1": "waste-beaker-organic"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "dissolving-solid"
+      }
+    },
+    {
+      "instanceId": "dry-u3",
+      "title": "Blind unknown U3: magnet and melting",
+      "part": "dry-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u3",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "dry-tube-u3",
+        "magnet-1": "magnet-1",
+        "melting-point-apparatus-1": "melting-point-apparatus-1"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "magnetReading": "Not attracted",
+        "meltingReading": "Melts"
+      }
+    },
+    {
+      "instanceId": "water-u4",
+      "title": "Blind unknown U4 in water",
+      "part": "water-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u4",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "water-tube-1",
+        "test-liquid-1": "distilled-water-bottle-1",
+        "conductivity-tester-1": "conductivity-tester-1",
+        "ph-paper-1": "ph-paper-1",
+        "waste-beaker-1": "waste-beaker-aqueous"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "dissolving-solid",
+        "conductivityReading": "Lamp stays dark",
+        "phReading": 7
+      }
+    },
+    {
+      "instanceId": "hexanes-u4",
+      "title": "Blind unknown U4 in hexanes",
+      "part": "solvent-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u4",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "hexanes-tube-1",
+        "test-liquid-1": "hexanes-bottle-1",
+        "waste-beaker-1": "waste-beaker-organic"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "clear-solution"
+      }
+    },
+    {
+      "instanceId": "dry-u4",
+      "title": "Blind unknown U4: magnet and melting",
+      "part": "dry-test-3d",
+      "items": {
+        "sample-vial-1": "vial-u4",
+        "spatula-1": "spatula-1",
+        "test-tube-1": "dry-tube-u4",
+        "magnet-1": "magnet-1",
+        "melting-point-apparatus-1": "melting-point-apparatus-1"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "magnetReading": "Not attracted",
+        "meltingReading": "Melts"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "plan",
+      "title": "Plan the investigation",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "review-safety",
+          "title": "Review investigation safety and available SDS",
+          "description": "Confirm splash goggles, corrosive acid/base precautions, teacher control of hood solvents or iodine, microscale handling, labeled waste, and SDS access for every assigned material."
+        },
+        {
+          "kind": "record",
+          "id": "assigned-samples",
+          "title": "Note the samples and the test panel",
+          "description": "Your teacher assigned four known solids, K1 to K4, one for each bond type, and four blind unknowns, U1 to U4. The test panel: solubility in water, the solution's conductivity and pH, solubility in hexanes, a magnet, and whether the solid melts in the melting point apparatus. That is six tests, with qualitative evidence and a number (the pH)."
+        },
+        {
+          "kind": "record",
+          "id": "author-protocol",
+          "title": "Author the microscale protocol and data table",
+          "description": "For each selected test define fresh-sample amount, solvent or reagent volume and concentration, controls, units, observation threshold, time or temperature limit, order, labeled waste stream, reset/rinse steps, anomalies field, and a matrix for 4-6 knowns plus 4-6 unknowns.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your protocol and data table"
+          }
+        },
+        {
+          "kind": "approval",
+          "id": "approve-protocol",
+          "title": "Obtain teacher protocol approval",
+          "description": "Your teacher checks the protocol before any sample is tested.",
+          "option": "Teacher approved the protocol"
+        }
+      ]
+    },
+    {
+      "id": "known-criteria",
+      "title": "Build the classifier from the knowns",
+      "after": "dry-k4",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "derive-criteria",
+          "title": "Derive classification criteria from the known-sample matrix",
+          "description": "From the four knowns' results, write which results go with each bond type.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your criteria for each bond type"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "build-flowchart",
+          "title": "Build the evidence-based classification flowchart",
+          "description": "Turn the criteria into a flowchart of yes-or-no questions that ends at a bond type.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your flowchart, question by question"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "validate-classifier",
+          "title": "Validate the classifier against the known matrix and hypothetical blue crystalline solid",
+          "description": "Run each known through your flowchart and check it lands on its bond type; then say where a blue crystalline solid that dissolves in water would land.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "How the knowns and the blue crystalline solid come out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conclusions",
+      "title": "Classify the unknowns",
+      "after": "dry-u4",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "classify-unknowns",
+          "title": "Classify each unknown by bond type",
+          "description": "For each blind ID, assign ionic, metallic, polar covalent, or nonpolar covalent; cite multiple results; state confidence; identify conflicting or missing evidence; and request only teacher-approved retests or additional tests.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Each unknown's bond type, evidence and confidence"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "evaluate-reliability",
+          "title": "Evaluate classifier and identity reliability",
+          "description": "Explain which tests were most discriminating, how known-sample variation and thresholds affect confidence, whether the evidence supports only a bond type or a unique identity, and what additional evidence would reduce uncertainty.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Which tests decided it, and how sure you are"
+          }
+        },
+        {
+          "kind": "approval",
+          "id": "release-identities",
+          "title": "Obtain the instructor identity list and matching SDS",
+          "description": "Only after your bond-type claims are recorded, your teacher releases the unknowns' identities and their SDS.",
+          "option": "Identities and SDS released"
+        },
+        {
+          "kind": "record",
+          "id": "match-identities",
+          "title": "Match identities and summarize hazards and disposal",
+          "description": "For each blind ID, compare the released candidate list and SDS/MSDS with the full evidence matrix; state the best-supported identity or unresolved alternatives; summarize toxicity, handling, and the SDS-defined disposal route.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Each unknown's identity, hazards and disposal"
+          }
+        },
+        {
+          "kind": "approval",
+          "id": "instructor-check",
+          "title": "Check conclusions with the instructor and revise transparently",
+          "description": "Your teacher reviews your conclusions and any revisions with you.",
+          "option": "Conclusions reviewed"
+        },
+        {
+          "kind": "record",
+          "id": "postlab",
+          "title": "Complete postlab bonding reasoning",
+          "description": "Explain the structure-property reasoning behind the classifier, distinguish bond-type evidence from identity proof, discuss uncertainty and sources of error, and defend the reliability limits of every final claim.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your postlab reasoning"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [],
+  "rules": [],
+  "modelAnswers": {
+    "water-k1--observe-result": "Dissolves",
+    "hexanes-k1--observe-result": "Does not dissolve",
+    "water-k2--observe-result": "Dissolves",
+    "hexanes-k2--observe-result": "Does not dissolve",
+    "water-k3--observe-result": "Does not dissolve",
+    "hexanes-k3--observe-result": "Dissolves",
+    "water-k4--observe-result": "Does not dissolve",
+    "hexanes-k4--observe-result": "Does not dissolve",
+    "water-u1--observe-result": "Dissolves",
+    "hexanes-u1--observe-result": "Does not dissolve",
+    "water-u2--observe-result": "Does not dissolve",
+    "hexanes-u2--observe-result": "Does not dissolve",
+    "water-u3--observe-result": "Dissolves",
+    "hexanes-u3--observe-result": "Does not dissolve",
+    "water-u4--observe-result": "Does not dissolve",
+    "hexanes-u4--observe-result": "Dissolves",
+    "author-protocol": "For each sample: 0.1 g into a clean tube with 3 mL of distilled water, look, then the conductivity tester and pH paper, then into the aqueous waste and rinse; 0.1 g with 3 mL of hexanes in the hood, look, then into the organic waste; 0.1 g in a dry tube for the magnet and the melting point apparatus. A table with a row per sample and a column per test.",
+    "derive-criteria": "Ionic: dissolves in water, the solution conducts, does not dissolve in hexanes, does not melt. Polar covalent: dissolves in water, does not conduct, melts. Nonpolar covalent: does not dissolve in water, dissolves in hexanes, melts. Metallic: dissolves in neither, conducts as a solid, does not melt; the magnet picks out iron but not every metal.",
+    "build-flowchart": "Does it dissolve in water? If yes: does the solution light the lamp? Yes is ionic, no is polar covalent. If no: does it dissolve in hexanes? Yes is nonpolar covalent. If no: does the lamp light when the probes touch it? Yes is metallic.",
+    "validate-classifier": "K1 lands on ionic, K2 on polar covalent, K3 on nonpolar covalent, K4 on metallic. A blue crystalline solid that dissolves in water lands on ionic if its solution lights the lamp and polar covalent if not; the colour alone decides nothing.",
+    "classify-unknowns": "U1 ionic: dissolves, conducts, does not melt. U2 metallic: dissolves in neither, conducts, does not melt, not magnetic. U3 polar covalent: dissolves in water, does not conduct, melts. U4 nonpolar covalent: dissolves in hexanes only and melts. High confidence for each: several tests agree.",
+    "evaluate-reliability": "Water solubility and conductivity decided most. The magnet only told iron from other metals. The tests give a bond type, not an identity: many solids share each profile. A melting temperature would narrow the identities.",
+    "match-identities": "U1 potassium chloride, U2 copper, U3 glucose, U4 paraffin wax, each matching its bond type. Hazards and disposal as the released SDS gives them; hexanes waste to the organic stream.",
+    "postlab": "Ions are free to move only once dissolved, so ionic solids conduct in solution; metals conduct through their delocalised electrons. Polar molecules dissolve in water, nonpolar ones in hexanes, and molecular solids melt at low temperatures because only weak forces hold the molecules together. The evidence supports bond types; identities rest on the released list."
+  }
+}

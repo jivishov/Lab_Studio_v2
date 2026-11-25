@@ -35,7 +35,8 @@ const USAGE = "Usage: coverage.mts [--out <file>] [--entry <technique>.<setting>
  * percent-transmittance measurement to the part "photometer-transmittance" after C22 (2026-11-23). "titration" lost
  * its four trials to the titration parts (2026-11-24) and keeps only Titration Curve Analysis, which C23 left out.
  * "vacuum-gravimetry" lost the vacuum filtration and the two-stage drying to the parts "vacuum-filtration" and
- * "constant-mass-drying" (2026-11-24).
+ * "constant-mass-drying" (2026-11-24). "qualitative" left the list once its three techniques became the bonding tests'
+ * parts (water-test, solvent-test, dry-test), property-test and the equilibrium rainbow's seven parts (2026-11-25).
  */
 const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly string[]; note?: string }> = [
   {
@@ -80,12 +81,13 @@ const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly str
       "that no shipped experiment uses, left out by C23.",
   },
   { id: "temperature-time", title: "Temperature and time", techniques: ["hand-warmer-calorimetry", "marble-gas-syringe-kinetics"] },
-  { id: "qualitative", title: "Qualitative tests", techniques: ["bonding-solids-tests", "quick-ache-property-evidence", "equilibrium-rainbow-inquiry"] },
   { id: "extraction", title: "Extraction and recovery", techniques: ["quick-ache-extraction-recovery", "quick-ache-design-approval", "quick-ache-analysis-report"] },
 ];
 
 /** What the figures cannot show about an experiment, with where it was found. */
 const EXPERIMENT_NOTES: Readonly<Record<string, string>> = {
+  "bonding-unknown-solids": "Saved in 3D as `evidence/S19_bonding_unknown_solids.experiment.json`: four knowns and four blind unknowns, each tested in water, in hexanes and dry, with the lab's protocol, classifier and identity steps between them; the instruments show the readings the teacher prepared (C38, `C3D_S19_QUALITATIVE_EVIDENCE.md`).",
+  "equilibrium-rainbow-display": "Saved in 3D as `evidence/S19_equilibrium_rainbow.experiment.json`: four of its six systems (bromothymol blue, iron-thiocyanate, cobalt chloride and soda water) and the six-tube display; the two copper systems are left out (C39, `C3D_S19_QUALITATIVE_EVIDENCE.md`).",
   "green-chemistry-mixture-purification": "It plays in its own route (`customPlayerRoutes` in src/App.tsx), with its own model under src/investigations/purifyMixtureGreenChemistry/, so a 3D remake needs more than its part; `C3D_S19_HEATING_EVIDENCE.md` lists what.",
 };
 
