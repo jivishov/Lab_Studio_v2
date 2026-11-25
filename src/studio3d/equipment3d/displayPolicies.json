@@ -21,6 +21,11 @@
       "shows": ["simulator-generated-readout", "status"],
       "never": ["invented-reading"],
       "note": "For instruments whose readout carries provenance \"simulator-generated\" (the pH meter, in later packs)."
+    },
+    "teacher-prepared-reading": {
+      "shows": ["teacher-prepared-reading"],
+      "never": ["invented-reading", "learner-entry"],
+      "note": "Stage S19, the qualitative tests pack (2026-11-25): a reading the teacher prepared on the step that reads the instrument (teacherPreparedReading, a number or words, with teacherPreparedUnit), such as the conductivity tester's lamp, the melting point apparatus's temperature, the magnet's pull and the pH paper's colour. It shows once the step before that read is done, and nothing compares it with the learner's entry."
     }
   }
 }

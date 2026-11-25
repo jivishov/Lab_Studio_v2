@@ -1,0 +1,73 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "magnet",
+  "model": "magnet.glb",
+  "thumbnail": "thumbs/magnet.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 150.0,
+      "depth": 22.0
+    },
+    "grip": {
+      "heightMm": 5.0
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [
+      {
+        "id": "main",
+        "policy": "teacher-prepared-reading",
+        "centreMm": [
+          33.0,
+          0.0,
+          10.7
+        ],
+        "sizeMm": [
+          30.0,
+          12.0
+        ],
+        "normalMm": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -75.0,
+        -11.0,
+        0.0
+      ],
+      "max": [
+        75.0,
+        11.0,
+        10.7
+      ]
+    },
+    "triangles": 1094,
+    "materials": [
+      "Blue PVC hose",
+      "Display glass",
+      "Instrument housing dark grey",
+      "Pencil eraser",
+      "White enamel print"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/magnet.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "ca20ea309c61fdf86c3b3b9fd55402e0b11a33104cf2e528ff7f3dacaf2c2f4d",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

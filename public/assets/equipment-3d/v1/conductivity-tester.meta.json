@@ -1,0 +1,81 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "conductivity-tester",
+  "model": "conductivity-tester.glb",
+  "thumbnail": "thumbs/conductivity-tester.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 30.0,
+      "depth": 150.0
+    },
+    "grip": {
+      "heightMm": 100.0
+    },
+    "graduations": null,
+    "benchRest": {
+      "rollDeg": -90.0,
+      "liftMm": 10.3,
+      "shiftMm": [
+        0.0,
+        -75.0
+      ]
+    },
+    "anchors": {},
+    "displays": [
+      {
+        "id": "main",
+        "policy": "teacher-prepared-reading",
+        "centreMm": [
+          0.0,
+          -11.2,
+          122.0
+        ],
+        "sizeMm": [
+          18.0,
+          12.0
+        ],
+        "normalMm": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      }
+    ],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -15.3,
+        -11.4,
+        0.0
+      ],
+      "max": [
+        15.3,
+        10.3,
+        150.0
+      ]
+    },
+    "triangles": 1240,
+    "materials": [
+      "Brushed stainless",
+      "Display glass",
+      "Instrument housing dark grey",
+      "Instrument housing light grey",
+      "Keypad membrane"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/conductivity_tester.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "ffae1fa6dd5eae3c2995b1f85200b456505453244b58e69e81e9166a3f6f850f",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

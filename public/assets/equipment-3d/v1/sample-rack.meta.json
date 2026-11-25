@@ -1,0 +1,93 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "sample-rack",
+  "model": "sample-rack.glb",
+  "thumbnail": "thumbs/sample-rack.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 144.0,
+      "depth": 32.0
+    },
+    "grip": {
+      "heightMm": 62.0
+    },
+    "graduations": null,
+    "anchors": {
+      "sample-rack-slot-1": {
+        "positionMm": [
+          -55.0,
+          0.0,
+          6.0
+        ]
+      },
+      "sample-rack-slot-2": {
+        "positionMm": [
+          -33.0,
+          0.0,
+          6.0
+        ]
+      },
+      "sample-rack-slot-3": {
+        "positionMm": [
+          -11.0,
+          0.0,
+          6.0
+        ]
+      },
+      "sample-rack-slot-4": {
+        "positionMm": [
+          11.0,
+          0.0,
+          6.0
+        ]
+      },
+      "sample-rack-slot-5": {
+        "positionMm": [
+          33.0,
+          0.0,
+          6.0
+        ]
+      },
+      "sample-rack-slot-6": {
+        "positionMm": [
+          55.0,
+          0.0,
+          6.0
+        ]
+      }
+    },
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -72.0,
+        -16.0,
+        0.0
+      ],
+      "max": [
+        72.0,
+        16.0,
+        65.0
+      ]
+    },
+    "triangles": 2412,
+    "materials": [
+      "Polypropylene rack white"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/sample_rack.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "2c580562d39358e07e157537bdc055c28f251e62be5f5e220f3d989292ed3be3",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

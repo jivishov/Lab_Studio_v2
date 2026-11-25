@@ -1,0 +1,78 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "ph-paper",
+  "model": "ph-paper.glb",
+  "thumbnail": "thumbs/ph-paper.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 101.0,
+      "depth": 51.0
+    },
+    "grip": {
+      "heightMm": 11.0
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [
+      {
+        "id": "main",
+        "policy": "teacher-prepared-reading",
+        "centreMm": [
+          30.0,
+          0.0,
+          22.7
+        ],
+        "sizeMm": [
+          24.0,
+          14.0
+        ],
+        "normalMm": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -50.5,
+        -31.2,
+        0.0
+      ],
+      "max": [
+        50.5,
+        25.5,
+        22.7
+      ]
+    },
+    "triangles": 1881,
+    "materials": [
+      "Black print ink",
+      "Blue PVC hose",
+      "Blue print ink",
+      "Display glass",
+      "Instrument housing dark grey",
+      "Pencil cedar",
+      "Pencil eraser",
+      "Pencil lacquer yellow",
+      "Pipette pump green",
+      "Polypropylene rack white"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/ph_paper.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "6f43a0c90d0e67c6b70c883deb5940e54295d32d50ba65484a62dd5d219acd64",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

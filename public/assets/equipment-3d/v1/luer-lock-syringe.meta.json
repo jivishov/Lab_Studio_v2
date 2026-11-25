@@ -1,0 +1,100 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "luer-lock-syringe",
+  "model": "luer-lock-syringe.glb",
+  "thumbnail": "thumbs/luer-lock-syringe.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 56.0,
+      "depth": 273.07
+    },
+    "grip": {
+      "heightMm": 90.0
+    },
+    "fill": {
+      "innerProfileMm": [
+        [
+          0.0,
+          19.0
+        ],
+        [
+          1.0,
+          19.0
+        ],
+        [
+          13.3,
+          21.5
+        ],
+        [
+          13.3,
+          129.568
+        ]
+      ],
+      "capacityMl": 60,
+      "meniscus": "flat"
+    },
+    "graduations": {
+      "unit": "mL",
+      "minor": 1,
+      "major": 10,
+      "maxMl": 60
+    },
+    "carriedByTip": true,
+    "benchRest": {
+      "rollDeg": -90.0,
+      "liftMm": 17.0,
+      "shiftMm": [
+        0.0,
+        -136.53
+      ]
+    },
+    "anchors": {
+      "luer-lock-syringe-plunger-hole": {
+        "positionMm": [
+          -31.75,
+          0.0,
+          154.17
+        ],
+        "yawDeg": -90.0,
+        "leanDeg": 90.0
+      }
+    },
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -28.0,
+        -17.0,
+        0.0
+      ],
+      "max": [
+        28.0,
+        17.0,
+        273.07
+      ]
+    },
+    "triangles": 16181,
+    "materials": [
+      "Black print ink",
+      "Black rubber",
+      "PP cap",
+      "Polypropylene rack white",
+      "Polystyrene clear"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/luer_lock_syringe.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "2fe776482c2b749ded87f443feeba18c8d2b8d345104debe865ef9104b1a3aa7",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

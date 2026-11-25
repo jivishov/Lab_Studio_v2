@@ -1,0 +1,101 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "reagent-bottle-1l",
+  "model": "reagent-bottle-1l.glb",
+  "thumbnail": "thumbs/reagent-bottle-1l.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "circle",
+      "radius": 50.5
+    },
+    "grip": {
+      "heightMm": 75.9
+    },
+    "pour": {
+      "lipMm": [
+        -39.8,
+        0.0,
+        186.0
+      ],
+      "tiltDeg": 110.0,
+      "style": "pour"
+    },
+    "fill": {
+      "innerProfileMm": [
+        [
+          0.0,
+          3.5
+        ],
+        [
+          44.9,
+          3.5
+        ],
+        [
+          47.9,
+          5.5
+        ],
+        [
+          47.9,
+          139.2
+        ],
+        [
+          37.4,
+          164.8
+        ],
+        [
+          37.4,
+          186.0
+        ]
+      ],
+      "capacityMl": 1000,
+      "meniscus": "concave"
+    },
+    "graduations": null,
+    "solidRest": {
+      "centreMm": [
+        0.0,
+        0.0,
+        3.5
+      ],
+      "radiusMm": 38.3
+    },
+    "anchors": {},
+    "displays": [],
+    "states": {
+      "closure": "open"
+    }
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -50.5,
+        -50.6,
+        0.02
+      ],
+      "max": [
+        50.5,
+        50.5,
+        186.0
+      ]
+    },
+    "triangles": 17749,
+    "materials": [
+      "Borosilicate glass",
+      "Borosilicate glass thick",
+      "Frosted marking spot",
+      "White enamel print"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/reagent_bottle_1l.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "5f931f59606b0ea2d8be1e88b5033107ce0d371fe2a21ee96a89c61983c88a9c",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

@@ -74,8 +74,10 @@ def wrap_on_surface(me, radius_at_z, phi, offset_mm):
     me.update()
 
 
-def markings(name, pieces, radius_at_z, phi, offset_mm, coll, mat, parent):
-    """pieces: list of ('rect', x0, x1, z0, z1[, nx]) or ('text', body, size, x, z, align)."""
+def print_mesh(name, pieces):
+    """pieces laid out flat in the XZ plane (x right, z up, faces toward -Y), in metres: a print for a
+    flat face as it is, or for `markings` to wrap onto a curved one. pieces: list of
+    ('rect', x0, x1, z0, z1[, nx]) or ('text', body, size, x, z, align)."""
     bm = bmesh.new()
     for p in pieces:
         if p[0] == 'rect':
@@ -84,6 +86,11 @@ def markings(name, pieces, radius_at_z, phi, offset_mm, coll, mat, parent):
             tm = text_mesh(*p[1:])
             bm.from_mesh(tm)
             bpy.data.meshes.remove(tm)
-    me = bm_to_mesh(bm, name)
+    return bm_to_mesh(bm, name)
+
+
+def markings(name, pieces, radius_at_z, phi, offset_mm, coll, mat, parent):
+    """pieces: list of ('rect', x0, x1, z0, z1[, nx]) or ('text', body, size, x, z, align)."""
+    me = print_mesh(name, pieces)
     wrap_on_surface(me, radius_at_z, phi, offset_mm)
     return make_obj(name, me, coll, mat, parent, sharp_deg=0)

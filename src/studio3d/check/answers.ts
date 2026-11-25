@@ -52,11 +52,13 @@ const numberParameter = (action: ActionDefinition, key: string) => {
   return typeof value === "number" && Number.isFinite(value) ? value : undefined;
 };
 
-/** The number an instrument's display shows now, as the 3D player draws it on the instrument's face. */
-const displayed = (definition: RuntimeDefinition, state: RuntimeState, action: ActionDefinition) => {
-  const shown = readingShownFor(definition, state, action, (id) => equipment3dEntry(id)?.displays[0]?.policy);
-  return shown?.text.match(/^[A-Za-z]*\s*(-?\d+(?:\.\d+)?)/)?.[1];
-};
+/** What an instrument's display shows now, as the 3D player draws it on the instrument's face. */
+const shownText = (definition: RuntimeDefinition, state: RuntimeState, action: ActionDefinition) =>
+  readingShownFor(definition, state, action, (id) => equipment3dEntry(id)?.displays[0]?.policy)?.text;
+
+/** The number an instrument's display shows now. */
+const displayed = (definition: RuntimeDefinition, state: RuntimeState, action: ActionDefinition) =>
+  shownText(definition, state, action)?.match(/^[A-Za-z]*\s*(-?\d+(?:\.\d+)?)/)?.[1];
 
 /**
  * A distance read with a ruler off a developed strip: what the runtime itself compares the entry with, the strip's
@@ -228,6 +230,9 @@ export const answerFor = (
   if (!field) return BLANK;
   const titration = titrationAnswer(definition, state, action, field, trial);
   if (titration !== undefined) return workedOut(titration);
+  // A choice an instrument shows (the teacher's prepared reading, S19 qualitative pack) is the one read off it.
+  const shown = field.mode === "choice" ? shownText(definition, state, action) : undefined;
+  if (shown !== undefined && field.options.includes(shown)) return workedOut(shown);
   if (field.mode === "choice") return field.options[0] === undefined ? BLANK : workedOut(field.options[0]);
   if (field.mode !== "numeric") return BLANK;
   const text = field.role === "studentResponse" && action.verb === "calculate"

@@ -855,6 +855,67 @@
       }
     },
     {
+      "definitionId": "conductivity-tester",
+      "model": "conductivity-tester.glb",
+      "thumbnail": "thumbs/conductivity-tester.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 30.0,
+        "depth": 150.0
+      },
+      "grip": {
+        "heightMm": 100.0
+      },
+      "graduations": null,
+      "benchRest": {
+        "rollDeg": -90.0,
+        "liftMm": 10.3,
+        "shiftMm": [
+          0.0,
+          -75.0
+        ]
+      },
+      "anchors": {},
+      "displays": [
+        {
+          "id": "main",
+          "policy": "teacher-prepared-reading",
+          "centreMm": [
+            0.0,
+            -11.2,
+            122.0
+          ],
+          "sizeMm": [
+            18.0,
+            12.0
+          ],
+          "normalMm": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -15.3,
+          -11.4,
+          0.0
+        ],
+        "max": [
+          15.3,
+          10.3,
+          150.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/conductivity_tester.py",
+        "sourceHash": "ffae1fa6dd5eae3c2995b1f85200b456505453244b58e69e81e9166a3f6f850f"
+      }
+    },
+    {
       "definitionId": "crucible-tongs",
       "model": "crucible-tongs.glb",
       "thumbnail": "thumbs/crucible-tongs.png",
@@ -1095,6 +1156,78 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/distilled_water_bottle.py",
         "sourceHash": "70382511dd3e348dff206a84171662a2458c1416c7127625f64a0d5ceec16736"
+      }
+    },
+    {
+      "definitionId": "dropper-bottle",
+      "model": "dropper-bottle.glb",
+      "thumbnail": "thumbs/dropper-bottle.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 16.5
+      },
+      "grip": {
+        "heightMm": 35.0
+      },
+      "pour": {
+        "lipMm": [
+          0.0,
+          0.0,
+          102.0
+        ],
+        "tiltDeg": 135.0,
+        "style": "pour"
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            3.0
+          ],
+          [
+            11.7,
+            3.0
+          ],
+          [
+            14.7,
+            5.0
+          ],
+          [
+            14.7,
+            51.2
+          ],
+          [
+            7.7,
+            62.8
+          ],
+          [
+            7.7,
+            72.0
+          ]
+        ],
+        "capacityMl": 30,
+        "meniscus": "concave"
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -16.5,
+          -16.5,
+          0.07
+        ],
+        "max": [
+          16.5,
+          16.5,
+          102.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/dropper_bottle.py",
+        "sourceHash": "1b36a25d3e757341764e28f5a32b104fd216310b54d78bb02e887384732d4487"
       }
     },
     {
@@ -1950,6 +2083,234 @@
       }
     },
     {
+      "definitionId": "locking-nail",
+      "model": "locking-nail.glb",
+      "thumbnail": "thumbs/locking-nail.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 7.1,
+        "depth": 63.5
+      },
+      "grip": {
+        "heightMm": 44.449999999999996
+      },
+      "graduations": null,
+      "benchRest": {
+        "rollDeg": -90.0,
+        "liftMm": 3.55,
+        "shiftMm": [
+          0.0,
+          -31.75
+        ]
+      },
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -3.55,
+          -3.55,
+          0.0
+        ],
+        "max": [
+          3.55,
+          3.55,
+          63.5
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/locking_nail.py",
+        "sourceHash": "c1312d65e2f7e37fcbb821c643d8f40eaee82d81c65f05038fbc7a301a555a97"
+      }
+    },
+    {
+      "definitionId": "luer-lock-syringe",
+      "model": "luer-lock-syringe.glb",
+      "thumbnail": "thumbs/luer-lock-syringe.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 56.0,
+        "depth": 273.07
+      },
+      "grip": {
+        "heightMm": 90.0
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            19.0
+          ],
+          [
+            1.0,
+            19.0
+          ],
+          [
+            13.3,
+            21.5
+          ],
+          [
+            13.3,
+            129.568
+          ]
+        ],
+        "capacityMl": 60,
+        "meniscus": "flat"
+      },
+      "graduations": {
+        "unit": "mL",
+        "minor": 1,
+        "major": 10,
+        "maxMl": 60
+      },
+      "carriedByTip": true,
+      "benchRest": {
+        "rollDeg": -90.0,
+        "liftMm": 17.0,
+        "shiftMm": [
+          0.0,
+          -136.53
+        ]
+      },
+      "anchors": {
+        "luer-lock-syringe-plunger-hole": {
+          "positionMm": [
+            -31.75,
+            0.0,
+            154.17
+          ],
+          "yawDeg": -90.0,
+          "leanDeg": 90.0
+        }
+      },
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -28.0,
+          -17.0,
+          0.0
+        ],
+        "max": [
+          28.0,
+          17.0,
+          273.07
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/luer_lock_syringe.py",
+        "sourceHash": "2fe776482c2b749ded87f443feeba18c8d2b8d345104debe865ef9104b1a3aa7"
+      }
+    },
+    {
+      "definitionId": "magnet",
+      "model": "magnet.glb",
+      "thumbnail": "thumbs/magnet.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 150.0,
+        "depth": 22.0
+      },
+      "grip": {
+        "heightMm": 5.0
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [
+        {
+          "id": "main",
+          "policy": "teacher-prepared-reading",
+          "centreMm": [
+            33.0,
+            0.0,
+            10.7
+          ],
+          "sizeMm": [
+            30.0,
+            12.0
+          ],
+          "normalMm": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -75.0,
+          -11.0,
+          0.0
+        ],
+        "max": [
+          75.0,
+          11.0,
+          10.7
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/magnet.py",
+        "sourceHash": "ca20ea309c61fdf86c3b3b9fd55402e0b11a33104cf2e528ff7f3dacaf2c2f4d"
+      }
+    },
+    {
+      "definitionId": "melting-point-apparatus",
+      "model": "melting-point-apparatus.glb",
+      "thumbnail": "thumbs/melting-point-apparatus.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 170.0,
+        "depth": 230.0
+      },
+      "grip": {
+        "heightMm": 35.0
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [
+        {
+          "id": "main",
+          "policy": "teacher-prepared-reading",
+          "centreMm": [
+            -32.0,
+            -79.46,
+            58.82
+          ],
+          "sizeMm": [
+            56.0,
+            22.0
+          ],
+          "normalMm": [
+            0.0,
+            -0.328,
+            0.9447
+          ]
+        }
+      ],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -85.0,
+          -115.0,
+          0.0
+        ],
+        "max": [
+          85.0,
+          115.0,
+          212.6
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/melting_point_apparatus.py",
+        "sourceHash": "f7754705ed77960009496b9498c498da1f3a367f0c6f3acdb7c6057d114b0725"
+      }
+    },
+    {
       "definitionId": "metric-ruler",
       "model": "metric-ruler.glb",
       "thumbnail": "thumbs/metric-ruler.png",
@@ -1995,6 +2356,80 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/metric_ruler.py",
         "sourceHash": "f0bcb753903f5cc21f0ea44d64180df6e9828ae4cecc444f67602285d396c4f3"
+      }
+    },
+    {
+      "definitionId": "naoh-bottle",
+      "model": "naoh-bottle.glb",
+      "thumbnail": "thumbs/naoh-bottle.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 31.0
+      },
+      "grip": {
+        "heightMm": 49.5
+      },
+      "pour": {
+        "lipMm": [
+          -12.3,
+          0.0,
+          122.0
+        ],
+        "tiltDeg": 110.0,
+        "style": "pour"
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            1.5
+          ],
+          [
+            26.8,
+            1.5
+          ],
+          [
+            29.8,
+            3.5
+          ],
+          [
+            29.8,
+            91.2
+          ],
+          [
+            11.3,
+            108.8
+          ],
+          [
+            11.3,
+            122.0
+          ]
+        ],
+        "capacityMl": 250,
+        "meniscus": "concave"
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {
+        "closure": "open"
+      },
+      "boundsMm": {
+        "min": [
+          -31.0,
+          -31.1,
+          0.03
+        ],
+        "max": [
+          31.0,
+          31.0,
+          122.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/naoh_bottle.py",
+        "sourceHash": "6cd81c23e762855739aff62dfe48e6e24c1f216af6497dc020c7c962f6a9f51e"
       }
     },
     {
@@ -2103,6 +2538,59 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/ph_meter.py",
         "sourceHash": "86a92ad93d6f8b9ba99292fbab0bfabd3326a1b199339723f7150022d09fe27d"
+      }
+    },
+    {
+      "definitionId": "ph-paper",
+      "model": "ph-paper.glb",
+      "thumbnail": "thumbs/ph-paper.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 101.0,
+        "depth": 51.0
+      },
+      "grip": {
+        "heightMm": 11.0
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [
+        {
+          "id": "main",
+          "policy": "teacher-prepared-reading",
+          "centreMm": [
+            30.0,
+            0.0,
+            22.7
+          ],
+          "sizeMm": [
+            24.0,
+            14.0
+          ],
+          "normalMm": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -50.5,
+          -31.2,
+          0.0
+        ],
+        "max": [
+          50.5,
+          25.5,
+          22.7
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/ph_paper.py",
+        "sourceHash": "6f43a0c90d0e67c6b70c883deb5940e54295d32d50ba65484a62dd5d219acd64"
       }
     },
     {
@@ -2384,6 +2872,88 @@
       }
     },
     {
+      "definitionId": "reagent-bottle-1l",
+      "model": "reagent-bottle-1l.glb",
+      "thumbnail": "thumbs/reagent-bottle-1l.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 50.5
+      },
+      "grip": {
+        "heightMm": 75.9
+      },
+      "pour": {
+        "lipMm": [
+          -39.8,
+          0.0,
+          186.0
+        ],
+        "tiltDeg": 110.0,
+        "style": "pour"
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            3.5
+          ],
+          [
+            44.9,
+            3.5
+          ],
+          [
+            47.9,
+            5.5
+          ],
+          [
+            47.9,
+            139.2
+          ],
+          [
+            37.4,
+            164.8
+          ],
+          [
+            37.4,
+            186.0
+          ]
+        ],
+        "capacityMl": 1000,
+        "meniscus": "concave"
+      },
+      "graduations": null,
+      "solidRest": {
+        "centreMm": [
+          0.0,
+          0.0,
+          3.5
+        ],
+        "radiusMm": 38.3
+      },
+      "anchors": {},
+      "displays": [],
+      "states": {
+        "closure": "open"
+      },
+      "boundsMm": {
+        "min": [
+          -50.5,
+          -50.6,
+          0.02
+        ],
+        "max": [
+          50.5,
+          50.5,
+          186.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/reagent_bottle_1l.py",
+        "sourceHash": "5f931f59606b0ea2d8be1e88b5033107ce0d371fe2a21ee96a89c61983c88a9c"
+      }
+    },
+    {
       "definitionId": "reagent-shelf",
       "model": "reagent-shelf.glb",
       "thumbnail": "thumbs/reagent-shelf.png",
@@ -2417,6 +2987,40 @@
         "sourceHash": "74999bba4fa06b811724363e83e66ec40679ca188f4acd34ae129c3176cbc4db"
       },
       "scenery": true
+    },
+    {
+      "definitionId": "reagent-tray",
+      "model": "reagent-tray.glb",
+      "thumbnail": "thumbs/reagent-tray.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 240.0,
+        "depth": 155.0
+      },
+      "grip": {
+        "heightMm": 24.0
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -120.0,
+          -77.5,
+          0.0
+        ],
+        "max": [
+          120.0,
+          77.5,
+          40.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/reagent_tray.py",
+        "sourceHash": "9de55f15e7d33144648ecbb613947ac9cb7a963f44d2a4427c7a189a941c8080"
+      }
     },
     {
       "definitionId": "ring-stand",
@@ -2755,6 +3359,83 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/sample_bottle_1l.py",
         "sourceHash": "a6bdc2dd32ebdc8be88f3f131956158487705db93b3c4b243e56e2e01e5e032c"
+      }
+    },
+    {
+      "definitionId": "sample-rack",
+      "model": "sample-rack.glb",
+      "thumbnail": "thumbs/sample-rack.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 144.0,
+        "depth": 32.0
+      },
+      "grip": {
+        "heightMm": 62.0
+      },
+      "graduations": null,
+      "anchors": {
+        "sample-rack-slot-1": {
+          "positionMm": [
+            -55.0,
+            0.0,
+            6.0
+          ]
+        },
+        "sample-rack-slot-2": {
+          "positionMm": [
+            -33.0,
+            0.0,
+            6.0
+          ]
+        },
+        "sample-rack-slot-3": {
+          "positionMm": [
+            -11.0,
+            0.0,
+            6.0
+          ]
+        },
+        "sample-rack-slot-4": {
+          "positionMm": [
+            11.0,
+            0.0,
+            6.0
+          ]
+        },
+        "sample-rack-slot-5": {
+          "positionMm": [
+            33.0,
+            0.0,
+            6.0
+          ]
+        },
+        "sample-rack-slot-6": {
+          "positionMm": [
+            55.0,
+            0.0,
+            6.0
+          ]
+        }
+      },
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -72.0,
+          -16.0,
+          0.0
+        ],
+        "max": [
+          72.0,
+          16.0,
+          65.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/sample_rack.py",
+        "sourceHash": "2c580562d39358e07e157537bdc055c28f251e62be5f5e220f3d989292ed3be3"
       }
     },
     {
@@ -3308,6 +3989,48 @@
         "sourceHash": "ebd82816c7a1d077006ee57c5cd3e04aa796f3e10dc33ce47c510429a7cced7a"
       },
       "scenery": true
+    },
+    {
+      "definitionId": "thermometer",
+      "model": "thermometer.glb",
+      "thumbnail": "thumbs/thermometer.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 7.0,
+        "depth": 305.0
+      },
+      "grip": {
+        "heightMm": 213.5
+      },
+      "graduations": null,
+      "benchRest": {
+        "rollDeg": -90.0,
+        "liftMm": 3.5,
+        "shiftMm": [
+          0.0,
+          -152.5
+        ]
+      },
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -3.52,
+          -3.53,
+          0.0
+        ],
+        "max": [
+          3.52,
+          3.5,
+          305.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/thermometer.py",
+        "sourceHash": "b8c24a2b8e7f4bce67f6f211516aeb412840ec1d0e67073960e8056c6e7e3f72"
+      }
     },
     {
       "definitionId": "vacuum-source",

@@ -1,0 +1,91 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "naoh-bottle",
+  "model": "naoh-bottle.glb",
+  "thumbnail": "thumbs/naoh-bottle.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "circle",
+      "radius": 31.0
+    },
+    "grip": {
+      "heightMm": 49.5
+    },
+    "pour": {
+      "lipMm": [
+        -12.3,
+        0.0,
+        122.0
+      ],
+      "tiltDeg": 110.0,
+      "style": "pour"
+    },
+    "fill": {
+      "innerProfileMm": [
+        [
+          0.0,
+          1.5
+        ],
+        [
+          26.8,
+          1.5
+        ],
+        [
+          29.8,
+          3.5
+        ],
+        [
+          29.8,
+          91.2
+        ],
+        [
+          11.3,
+          108.8
+        ],
+        [
+          11.3,
+          122.0
+        ]
+      ],
+      "capacityMl": 250,
+      "meniscus": "concave"
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [],
+    "states": {
+      "closure": "open"
+    }
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -31.0,
+        -31.1,
+        0.03
+      ],
+      "max": [
+        31.0,
+        31.0,
+        122.0
+      ]
+    },
+    "triangles": 13273,
+    "materials": [
+      "Blue print ink",
+      "LDPE natural"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/naoh_bottle.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "6cd81c23e762855739aff62dfe48e6e24c1f216af6497dc020c7c962f6a9f51e",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

@@ -1,7 +1,9 @@
 """Parametric borosilicate laboratory bottle with a threaded GL neck, shown uncapped.
 
 Used by reagent-bottle (wide neck, 250 mL), sample-bottle (125 mL) and sample-bottle-1l (1000 mL):
-the same real object at three sizes (plan §6.1, "parametric where only sizes differ").
+the same real object at three sizes (plan §6.1, "parametric where only sizes differ"). Since S19
+(2026-11-25) also by reagent-bottle-1l (wide neck, 1000 mL), naoh-bottle (the shape in polyethylene)
+and dropper-bottle (a 30 mL glass bottle under a dropper cap).
 
 Bottles are shown open. The runtime has no closure state for these definitions, and their
 Pack 1 roles (a pour source, or the solid poured in dissolve) need an open mouth, so a cap would
@@ -15,7 +17,12 @@ from labeq.markings import markings
 
 def build_lab_bottle(coll, M, spec):
     """spec: name, R (body radius), H (body height to shoulder start), shoulder (height of the
-    shoulder), neck_r (outer), neck_h, wall, floor, capacity_ml, print."""
+    shoulder), neck_r (outer), neck_h, wall, floor, capacity_ml, print.
+
+    Optional, for the same shape in another material or dress (S19, 2026-11-25): `materials`, the body's
+    material names (glass and its thick rims by default; one name for a plastic bottle, whose rims are not
+    set apart), the last of which the thread takes; `body_suffix` (default '_glass'); `thread` (False where
+    a cap hides it); `print` None for no print, and `print_material`; `spot` False for no writing spot."""
     R, H, sh, nr, nh = spec['R'], spec['H'], spec['shoulder'], spec['neck_r'], spec['neck_h']
     t, fl = spec['wall'], spec['floor']
     top = H + sh + nh
@@ -27,20 +34,25 @@ def build_lab_bottle(coll, M, spec):
     rad = [0, 2.5, 3.0, spec.get('shoulder_fillet', 10.0), 4.0, 0.6, 0.5, 0.5, 0.6, 3.5,
            spec.get('shoulder_fillet', 10.0) - 1.5, 2.5, 2.0, 0]
     glass = lathe(rounded(pts, rad), segs=spec.get('segs', 160))
-    set_material_index(glass, lambda x, y, z: z > top - 1.5 or z < fl + 0.3)
-    make_obj(spec['name'] + '_glass', glass, coll, [M['Borosilicate glass'], M['Borosilicate glass thick']], root)
+    body_materials = spec.get('materials', ('Borosilicate glass', 'Borosilicate glass thick'))
+    if len(body_materials) > 1:
+        set_material_index(glass, lambda x, y, z: z > top - 1.5 or z < fl + 0.3)
+    make_obj(spec['name'] + spec.get('body_suffix', '_glass'), glass, coll, [M[m] for m in body_materials], root)
     # GL thread: one moulded helix of two turns, faded in and out at its ends, rising `thread_pitch` a
     # turn to 3 mm below the lip (the span the three stacked rings it replaced covered, clear of the shoulder)
-    turns = spec.get('thread_turns', 2)
-    pitch = spec.get('thread_pitch', 4.0)
-    thread = helix_thread_mesh(spec['name'] + '_thread', nr, 1.1, top - 3.0 - turns * pitch, pitch, turns, 2.0)
-    make_obj(spec['name'] + '_thread', thread, coll, M['Borosilicate glass thick'], root)
+    if spec.get('thread', True):
+        turns = spec.get('thread_turns', 2)
+        pitch = spec.get('thread_pitch', 4.0)
+        thread = helix_thread_mesh(spec['name'] + '_thread', nr, 1.1, top - 3.0 - turns * pitch, pitch, turns, 2.0)
+        make_obj(spec['name'] + '_thread', thread, coll, M[body_materials[-1]], root)
     # capacity print and a frosted writing spot, in white enamel as on real bottles
     body_r = lambda z: R
-    markings(spec['name'] + '_print', [('text', spec['print'], spec.get('print_size', 5.0), 0.0, H * 0.72, 'CENTER')],
-             body_r, FRONT, 0.1, coll, M['White enamel print'], root)
-    markings(spec['name'] + '_spot', [('rect', -R * 0.28, R * 0.28, H * 0.3, H * 0.52, 20)],
-             body_r, FRONT, 0.08, coll, M['Frosted marking spot'], root)
+    if spec['print']:
+        markings(spec['name'] + '_print', [('text', spec['print'], spec.get('print_size', 5.0), 0.0, H * 0.72, 'CENTER')],
+                 body_r, FRONT, 0.1, coll, M[spec.get('print_material', 'White enamel print')], root)
+    if spec.get('spot', True):
+        markings(spec['name'] + '_spot', [('rect', -R * 0.28, R * 0.28, H * 0.3, H * 0.52, 20)],
+                 body_r, FRONT, 0.08, coll, M['Frosted marking spot'], root)
 
     inner = [[0.0, fl], [R - t - 3.0, fl], [R - t, fl + 2.0], [R - t, H + 1.2], [nr - t, H + sh + 0.8], [nr - t, top]]
     lip = [-(nr - 0.2), 0.0, top]

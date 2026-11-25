@@ -1,0 +1,75 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "melting-point-apparatus",
+  "model": "melting-point-apparatus.glb",
+  "thumbnail": "thumbs/melting-point-apparatus.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 170.0,
+      "depth": 230.0
+    },
+    "grip": {
+      "heightMm": 35.0
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [
+      {
+        "id": "main",
+        "policy": "teacher-prepared-reading",
+        "centreMm": [
+          -32.0,
+          -79.46,
+          58.82
+        ],
+        "sizeMm": [
+          56.0,
+          22.0
+        ],
+        "normalMm": [
+          0.0,
+          -0.328,
+          0.9447
+        ]
+      }
+    ],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -85.0,
+        -115.0,
+        0.0
+      ],
+      "max": [
+        85.0,
+        115.0,
+        212.6
+      ]
+    },
+    "triangles": 4348,
+    "materials": [
+      "Black phenolic knob",
+      "Borosilicate glass thick",
+      "Cast clamp chrome",
+      "Display glass",
+      "Instrument housing dark grey",
+      "Instrument housing light grey",
+      "White enamel print"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/melting_point_apparatus.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "f7754705ed77960009496b9498c498da1f3a367f0c6f3acdb7c6057d114b0725",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

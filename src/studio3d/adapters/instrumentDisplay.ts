@@ -242,6 +242,29 @@ const definitionNodeCompleted = (definition: DefinitionWithActions, state: Runti
   return processNodes(definition).some((node) => node.actionId === actionId && state.completedNodes.includes(node.id));
 };
 
+/**
+ * A reading the teacher prepared for a step that reads this instrument (stage S19, the qualitative tests pack,
+ * 2026-11-25): the conductivity tester's lamp, the melting point apparatus's temperature, the magnet's pull and the
+ * pH paper's colour, each a teacher setting on the read step (`teacherPreparedReading`, a number or words, with
+ * `teacherPreparedUnit` where it has one). The read step is the instrument's next one not yet done, in the order the
+ * steps run, or its last once every one is done, as the photometer's (C22). It shows only once the step before that
+ * read is done, which is when the sample is with the instrument; before then the face is blank.
+ */
+const preparedReading = (definition: DefinitionWithActions, state: RuntimeState, instance: EquipmentInstance): DisplayLine | undefined => {
+  const reads = inStepOrder(definition, actionsFor(definition, instance.id)
+    .filter((action) => action.parameters.teacherPreparedReading !== undefined));
+  const read = reads.find((action) => !definitionNodeCompleted(definition, state, action.id)) ?? reads.at(-1);
+  if (!read) return undefined;
+  const nodes = processNodes(definition);
+  const index = nodes.findIndex((node) => node.actionId === read.id);
+  const before = index > 0 ? nodes[index - 1] : undefined;
+  const ready = definitionNodeCompleted(definition, state, read.id) || (before !== undefined && state.completedNodes.includes(before.id));
+  const value = num(read.parameters.teacherPreparedReading) ?? str(read.parameters.teacherPreparedReading);
+  if (!ready || value === undefined) return undefined;
+  const unit = str(read.parameters.teacherPreparedUnit);
+  return { key: READOUT_KEY, text: unit ? `${value}${THIN}${unit}` : String(value), source: "teacher" };
+};
+
 /** The display model for one instrument instance under its registry policy. */
 export const instrumentDisplay = (
   policy: string,
@@ -260,6 +283,9 @@ export const instrumentDisplay = (
     lines = typeof setpoint === "number" ? [{ key: READOUT_KEY, text: `${setpoint}${THIN}°C`, source: "bench" }] : [];
   } else if (policy === "photometer-settings-status-and-entry") {
     lines = photometerLines(definition, state, instance);
+  } else if (policy === "teacher-prepared-reading") {
+    const readout = preparedReading(definition, state, instance);
+    lines = readout ? [readout] : [];
   } else if (policy === "simulator-readout") {
     const readout = instance.contents.instrumentReadout;
     if (readout?.provenance === "simulator-generated") {

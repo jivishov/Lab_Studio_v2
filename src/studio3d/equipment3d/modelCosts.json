@@ -180,6 +180,16 @@
       "bytes": 40976
     },
     {
+      "id": "conductivity-tester",
+      "file": "conductivity-tester.glb",
+      "triangles": 1240,
+      "draws": 8,
+      "vertices": 1003,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 19608
+    },
+    {
       "id": "crucible-tongs",
       "file": "crucible-tongs.glb",
       "triangles": 3928,
@@ -236,6 +246,16 @@
       "materials": 5,
       "textures": 0,
       "bytes": 129112
+    },
+    {
+      "id": "dropper-bottle",
+      "file": "dropper-bottle.glb",
+      "triangles": 15152,
+      "draws": 5,
+      "vertices": 8719,
+      "materials": 4,
+      "textures": 0,
+      "bytes": 100728
     },
     {
       "id": "drying-oven",
@@ -376,6 +396,46 @@
       "bytes": 26432
     },
     {
+      "id": "locking-nail",
+      "file": "locking-nail.glb",
+      "triangles": 816,
+      "draws": 1,
+      "vertices": 558,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 9172
+    },
+    {
+      "id": "luer-lock-syringe",
+      "file": "luer-lock-syringe.glb",
+      "triangles": 16181,
+      "draws": 10,
+      "vertices": 11672,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 119492
+    },
+    {
+      "id": "magnet",
+      "file": "magnet.glb",
+      "triangles": 1094,
+      "draws": 6,
+      "vertices": 1022,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 14796
+    },
+    {
+      "id": "melting-point-apparatus",
+      "file": "melting-point-apparatus.glb",
+      "triangles": 4348,
+      "draws": 12,
+      "vertices": 3125,
+      "materials": 7,
+      "textures": 0,
+      "bytes": 46028
+    },
+    {
       "id": "metric-ruler",
       "file": "metric-ruler.glb",
       "triangles": 5357,
@@ -384,6 +444,16 @@
       "materials": 2,
       "textures": 0,
       "bytes": 31736
+    },
+    {
+      "id": "naoh-bottle",
+      "file": "naoh-bottle.glb",
+      "triangles": 13273,
+      "draws": 3,
+      "vertices": 8005,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 84736
     },
     {
       "id": "pencil",
@@ -404,6 +474,16 @@
       "materials": 11,
       "textures": 0,
       "bytes": 76184
+    },
+    {
+      "id": "ph-paper",
+      "file": "ph-paper.glb",
+      "triangles": 1881,
+      "draws": 14,
+      "vertices": 1874,
+      "materials": 10,
+      "textures": 0,
+      "bytes": 25728
     },
     {
       "id": "phenolphthalein-dropper",
@@ -446,6 +526,16 @@
       "bytes": 100660
     },
     {
+      "id": "reagent-bottle-1l",
+      "file": "reagent-bottle-1l.glb",
+      "triangles": 17749,
+      "draws": 5,
+      "vertices": 11165,
+      "materials": 4,
+      "textures": 0,
+      "bytes": 116828
+    },
+    {
       "id": "reagent-shelf",
       "file": "reagent-shelf.glb",
       "triangles": 5772,
@@ -454,6 +544,16 @@
       "materials": 8,
       "textures": 0,
       "bytes": 100464
+    },
+    {
+      "id": "reagent-tray",
+      "file": "reagent-tray.glb",
+      "triangles": 384,
+      "draws": 1,
+      "vertices": 308,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 6084
     },
     {
       "id": "ring-stand",
@@ -504,6 +604,16 @@
       "materials": 4,
       "textures": 0,
       "bytes": 114924
+    },
+    {
+      "id": "sample-rack",
+      "file": "sample-rack.glb",
+      "triangles": 2412,
+      "draws": 4,
+      "vertices": 2436,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 26544
     },
     {
       "id": "scoopula",
@@ -594,6 +704,16 @@
       "materials": 1,
       "textures": 0,
       "bytes": 20740
+    },
+    {
+      "id": "thermometer",
+      "file": "thermometer.glb",
+      "triangles": 9463,
+      "draws": 5,
+      "vertices": 8812,
+      "materials": 4,
+      "textures": 0,
+      "bytes": 77124
     },
     {
       "id": "vacuum-source",

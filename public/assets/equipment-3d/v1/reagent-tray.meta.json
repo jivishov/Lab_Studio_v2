@@ -1,0 +1,50 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "reagent-tray",
+  "model": "reagent-tray.glb",
+  "thumbnail": "thumbs/reagent-tray.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 240.0,
+      "depth": 155.0
+    },
+    "grip": {
+      "heightMm": 24.0
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -120.0,
+        -77.5,
+        0.0
+      ],
+      "max": [
+        120.0,
+        77.5,
+        40.0
+      ]
+    },
+    "triangles": 384,
+    "materials": [
+      "Polypropylene rack white"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/reagent_tray.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "9de55f15e7d33144648ecbb613947ac9cb7a963f44d2a4427c7a189a941c8080",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}
