@@ -111,6 +111,11 @@ export interface SceneItem {
   benchScenery?: { sceneryId: string; model: Equipment3DEntry; point: BenchPointMm };
   /** The height of the scenery top this item lies on, mm (a strip or the ruler beside it on the tile). */
   restOnMm?: number;
+  /**
+   * Drawn in its working pose though it stands on the bench, not at its `benchRest` (S19 pack 5, 2026-11-24): it holds
+   * a receiving child at one of its seats, as a Buchner funnel stands upright in the filter flask set beneath it.
+   */
+  inUse?: true;
 }
 
 /**
@@ -352,6 +357,10 @@ export const sceneryUnder = (
 export const runtimeToScene = (state: RuntimeState, definition: SceneDefinition): SceneDescription => {
   const byId = new Map(state.equipmentInstances.map((instance) => [instance.id, instance]));
   const relationByChild = new Map(heldRelations(state).map((relation) => [relation.childInstanceId, relation]));
+  // Items holding a receiving child at one of their model's seats (a Buchner funnel over its filter flask).
+  const receivingParents = new Set(heldRelations(state)
+    .filter((relation) => relation.relationType === "receiving" && equipment3dEntry(byId.get(relation.parentInstanceId)?.definitionId ?? "")?.anchors[relation.zoneId])
+    .map((relation) => relation.parentInstanceId));
   const benchPoints = runtimeBenchPointsMm(state);
   const bench: SceneItem[] = [];
   const tray: SceneTrayItem[] = [];
@@ -432,6 +441,7 @@ export const runtimeToScene = (state: RuntimeState, definition: SceneDefinition)
       if (placement.kind === "bench") item.restOnMm = under.model.sceneryFor?.seatsMm[0]?.[2] ?? 0;
     }
     if (aligned?.restOnMm) item.restOnMm = aligned.restOnMm;
+    if (model?.benchRest && placement.kind === "bench" && receivingParents.has(instance.id)) item.inUse = true;
     bench.push(item);
   }
   return { bench, tray, hidden, missingModels: [...missing].sort() };

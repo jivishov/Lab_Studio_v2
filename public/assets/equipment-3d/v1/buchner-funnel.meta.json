@@ -1,0 +1,91 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "buchner-funnel",
+  "model": "buchner-funnel.glb",
+  "thumbnail": "thumbs/buchner-funnel.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "circle",
+      "radius": 50.5
+    },
+    "grip": {
+      "heightMm": 186.9
+    },
+    "graduations": null,
+    "fill": {
+      "innerProfileMm": [
+        [
+          0.0,
+          184.43
+        ],
+        [
+          46.0,
+          184.43
+        ],
+        [
+          46.0,
+          221.43
+        ]
+      ],
+      "capacityMl": 100,
+      "meniscus": "flat"
+    },
+    "benchRest": {
+      "rollDeg": 180.0,
+      "liftMm": 223.43,
+      "shiftMm": [
+        0.0,
+        0.0
+      ]
+    },
+    "anchors": {
+      "buchner-funnel-paper-seat": {
+        "positionMm": [
+          0.0,
+          0.0,
+          184.43
+        ]
+      },
+      "buchner-funnel-receiver-neck": {
+        "positionMm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -50.5,
+        -50.5,
+        116.93
+      ],
+      "max": [
+        50.5,
+        50.5,
+        223.43
+      ]
+    },
+    "triangles": 25260,
+    "materials": [
+      "Black rubber",
+      "Glazed porcelain"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/buchner_funnel.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "ea1e6b4b0824cf88089f0d26dc2ca73f8f8ae24034d5383c3689fb330c6b1cbe",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

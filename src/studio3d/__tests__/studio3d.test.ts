@@ -61,6 +61,14 @@ describe("library statuses come from the core's checks (§4.3)", () => {
     expect(describeTechnique(readTechnique("making-solution")).status).toBe("setup");
   });
 
+  it("keeps Tablet Separation out of 3D while its oven has no room at the side station (S19 pack 5)", () => {
+    // Every model is drawn since the vacuum pack, but the balance and the oven, both started on the shelf, are deeper
+    // together than the side station; it also stops where the paper leaves the funnel (C3D_S19_VACUUM_EVIDENCE.md).
+    const info = describeTechnique(readTechnique("tablet-separation"));
+    expect([info.status, info.missingModels, info.crowded]).toEqual(["no3d", [], ["drying-oven-1"]]);
+    expect(describeTechnique(readTechnique("weighing")).crowded).toEqual([]);
+  });
+
   it("asks a teacher for weighing's amount, never for a derived record name", () => {
     const weighing = readTechnique("weighing");
     // The amount of solid has no default (decided 2026-09-25), so weighing needs setup.

@@ -92,6 +92,7 @@ export const ConfigureWorkflowDialog = ({ technique, pack, onAdd, onClose }: {
           <SetupSlotsForm technique={technique} values={values} approved={approved} idPrefix="append" onChange={(id, v) => setValues((s) => ({ ...s, [id]: v }))} onApprove={setApproved} />
           {!needsApproval ? <p className="s3d-small">This technique has no classroom values to set.</p> : null}
           {info.missingModels.length ? <div className="s3d-note"><b>Not yet in 3D.</b> Missing models: {info.missingModels.join(", ")}. The draft still plays in the 2D player.</div> : null}
+          {info.crowded.length ? <div className="s3d-note"><b>Not yet in 3D.</b> No room on the shelf or at the side station for: {info.crowded.join(", ")}. The draft still plays in the 2D player.</div> : null}
         </>
       )}
       {error ? <p className="s3d-field__error" role="alert">{error}</p> : null}

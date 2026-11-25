@@ -3,13 +3,15 @@ import { loadBundledTechnique, loadBundledTechniqueSummaries } from "../../data/
 import { configurationSlots } from "../../data/techniqueConfiguration";
 import type { TechniqueDefinition } from "../../domain/types";
 import { workflowConfigurationBlocker, workflowHostLabs, workflowNeedsConfiguration } from "../../studio/workflowConfiguration";
+import { shelfSpots } from "../adapters/shelfSpots";
 import { equipment3dEntry, equipment3dReadiness } from "../equipment3d/readiness";
 import { packNumber } from "../packs";
 
 /**
  * Published techniques as the library and the Open dialog show them (handoff §4.3, §4.8). A
  * status comes from the core's own checks, in this order: a composition blocker makes it
- * host-bound; a missing model makes it not yet in 3D; unresolved slots make it need setup.
+ * host-bound; a missing model, or start items the shelf and the side station cannot hold, makes it
+ * not yet in 3D; unresolved slots make it need setup.
  */
 export type TechniqueStatus = "ready" | "setup" | "host" | "no3d";
 
@@ -30,6 +32,8 @@ export interface CatalogueTechnique {
   blocker?: string;
   hosts: Array<{ id: string; title: string; href: string }>;
   missingModels: string[];
+  /** Start items with no room on the shelf or at the side station (S19 pack 5, 2026-11-24). */
+  crowded: string[];
   /** The first model in the technique, for small thumbnails. */
   thumbnailId?: string;
   /** Up to three modelled definitions, composed into the card image (§4.3 composite thumbnail). */
@@ -47,15 +51,28 @@ export const techniqueDefinitionIds = (technique: TechniqueDefinition): string[]
 export const needsTeacherSetup = (technique: TechniqueDefinition): boolean =>
   workflowNeedsConfiguration(technique) && configurationSlots(technique).some((slot) => slot.kind === "classroom-quantity");
 
-export const describeTechnique = (technique: TechniqueDefinition): Pick<CatalogueTechnique, "status" | "blocker" | "hosts" | "missingModels" | "thumbnailId" | "compositeIds"> => {
+/**
+ * The start items the 3D bench cannot lay out, for a technique whose models are all drawn: past a tier's end or the
+ * side station's front. Tablet Separation, once the vacuum pack drew its last models, starts the balance and the oven
+ * on the shelf, and the two are deeper together than the side station (S19 pack 5, 2026-11-24).
+ */
+export const crowdedStartItems = (technique: TechniqueDefinition): string[] => {
+  const start = technique.initialState.equipment.filter((item) => item.location === "shelf");
+  const spots = shelfSpots(start.map((item) => ({ instanceId: item.id, definitionId: item.definitionId })));
+  return start.filter((item) => spots.get(item.id)?.overflow).map((item) => item.id);
+};
+
+export const describeTechnique = (technique: TechniqueDefinition): Pick<CatalogueTechnique, "status" | "blocker" | "hosts" | "missingModels" | "crowded" | "thumbnailId" | "compositeIds"> => {
   const blocker = workflowConfigurationBlocker(technique);
   const readiness = equipment3dReadiness(techniqueDefinitionIds(technique));
-  const status: TechniqueStatus = blocker ? "host" : !readiness.ready ? "no3d" : needsTeacherSetup(technique) ? "setup" : "ready";
+  const crowded = readiness.ready ? crowdedStartItems(technique) : [];
+  const status: TechniqueStatus = blocker ? "host" : !readiness.ready || crowded.length ? "no3d" : needsTeacherSetup(technique) ? "setup" : "ready";
   return {
     status,
     ...(blocker ? { blocker } : {}),
     hosts: workflowHostLabs(technique).map((host) => ({ id: host.id, title: host.title, href: host.href })),
     missingModels: readiness.missing,
+    crowded,
     thumbnailId: technique.initialState.equipment[0]?.definitionId ?? technique.requiredEquipment[0],
     compositeIds: techniqueDefinitionIds(technique).filter((id) => equipment3dEntry(id)).slice(0, 3),
   };
@@ -67,7 +84,7 @@ const loadCatalogue = (): Promise<CatalogueTechnique[]> => {
   catalogue ??= loadBundledTechniqueSummaries().then(async (summaries) => {
     const ids = summaries.map((s) => s.id);
     return Promise.all(summaries.map(async (summary): Promise<CatalogueTechnique> => {
-      const base = { id: summary.id, title: summary.title, description: summary.description, pack: packNumber(ids, summary.id), hosts: [], missingModels: [], compositeIds: [] };
+      const base = { id: summary.id, title: summary.title, description: summary.description, pack: packNumber(ids, summary.id), hosts: [], missingModels: [], crowded: [], compositeIds: [] };
       try {
         const definition = await loadBundledTechnique(summary.id);
         return { ...base, definition, ...describeTechnique(definition) };

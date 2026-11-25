@@ -523,8 +523,9 @@ export class BenchEngine {
         view.root.rotation.set(0, yaw, 0);
         view.restYaw = yaw;
         // A model authored in its working pose rests as the real object does (a funnel mouth-down,
-        // a pipette lying flat): turned, lifted, and moved so its footprint centres on its point.
-        const rest = item.model?.benchRest;
+        // a pipette lying flat): turned, lifted, and moved so its footprint centres on its point. In use (a Buchner
+        // funnel over the filter flask seated beneath it), it stands in its working pose.
+        const rest = item.inUse ? undefined : item.model?.benchRest;
         if (rest) {
           view.root.rotation.set(rest.rollDeg * DEG, yaw, 0, "YXZ");
           const shift = new THREE.Vector3(rest.shiftMm[0] * MM, 0, -rest.shiftMm[1] * MM).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);

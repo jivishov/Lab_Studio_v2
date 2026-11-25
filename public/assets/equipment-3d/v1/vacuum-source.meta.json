@@ -1,0 +1,56 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "vacuum-source",
+  "model": "vacuum-source.glb",
+  "thumbnail": "thumbs/vacuum-source.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 244.0,
+      "depth": 144.0
+    },
+    "grip": {
+      "heightMm": 180.0
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -124.0,
+        -81.2,
+        0.0
+      ],
+      "max": [
+        121.49,
+        70.0,
+        189.64
+      ]
+    },
+    "triangles": 2384,
+    "materials": [
+      "Black phenolic knob",
+      "Black print ink",
+      "Black rubber",
+      "Brushed stainless",
+      "Instrument housing dark grey",
+      "Instrument housing light grey",
+      "Socket plate white"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/vacuum_source.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "24c90e6fb74a2ba3895aba5defd121c67ac5acecd86f7701de9be1bd5ee38271",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

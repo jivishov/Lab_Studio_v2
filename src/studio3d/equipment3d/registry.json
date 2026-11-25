@@ -381,6 +381,80 @@
       }
     },
     {
+      "definitionId": "buchner-funnel",
+      "model": "buchner-funnel.glb",
+      "thumbnail": "thumbs/buchner-funnel.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 50.5
+      },
+      "grip": {
+        "heightMm": 186.9
+      },
+      "graduations": null,
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            184.43
+          ],
+          [
+            46.0,
+            184.43
+          ],
+          [
+            46.0,
+            221.43
+          ]
+        ],
+        "capacityMl": 100,
+        "meniscus": "flat"
+      },
+      "benchRest": {
+        "rollDeg": 180.0,
+        "liftMm": 223.43,
+        "shiftMm": [
+          0.0,
+          0.0
+        ]
+      },
+      "anchors": {
+        "buchner-funnel-paper-seat": {
+          "positionMm": [
+            0.0,
+            0.0,
+            184.43
+          ]
+        },
+        "buchner-funnel-receiver-neck": {
+          "positionMm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -50.5,
+          -50.5,
+          116.93
+        ],
+        "max": [
+          50.5,
+          50.5,
+          223.43
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/buchner_funnel.py",
+        "sourceHash": "ea1e6b4b0824cf88089f0d26dc2ca73f8f8ae24034d5383c3689fb330c6b1cbe"
+      }
+    },
+    {
       "definitionId": "bunsen-burner",
       "model": "bunsen-burner.glb",
       "thumbnail": "thumbs/bunsen-burner.png",
@@ -2723,6 +2797,74 @@
       }
     },
     {
+      "definitionId": "side-arm-filter-flask",
+      "model": "side-arm-filter-flask.glb",
+      "thumbnail": "thumbs/side-arm-filter-flask.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 42.5
+      },
+      "grip": {
+        "heightMm": 115.0
+      },
+      "pour": {
+        "lipMm": [
+          -18.0,
+          0.0,
+          145.0
+        ],
+        "tiltDeg": 115.0,
+        "style": "pour"
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            3.5
+          ],
+          [
+            34.9,
+            3.5
+          ],
+          [
+            39.9,
+            4.5
+          ],
+          [
+            15.0,
+            121.0
+          ],
+          [
+            15.0,
+            145.0
+          ]
+        ],
+        "capacityMl": 250,
+        "meniscus": "concave"
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -41.97,
+          -41.97,
+          0.03
+        ],
+        "max": [
+          44.4,
+          41.97,
+          144.91
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/side_arm_filter_flask.py",
+        "sourceHash": "9b2ed0a841d784ff475f3f6c7afde700d1fe83ddc170f63db36e7c1761cf543f"
+      }
+    },
+    {
       "definitionId": "small-vial",
       "model": "small-vial.glb",
       "thumbnail": "thumbs/small-vial.png",
@@ -3166,6 +3308,40 @@
         "sourceHash": "ebd82816c7a1d077006ee57c5cd3e04aa796f3e10dc33ce47c510429a7cced7a"
       },
       "scenery": true
+    },
+    {
+      "definitionId": "vacuum-source",
+      "model": "vacuum-source.glb",
+      "thumbnail": "thumbs/vacuum-source.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 244.0,
+        "depth": 144.0
+      },
+      "grip": {
+        "heightMm": 180.0
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -124.0,
+          -81.2,
+          0.0
+        ],
+        "max": [
+          121.49,
+          70.0,
+          189.64
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/vacuum_source.py",
+        "sourceHash": "24c90e6fb74a2ba3895aba5defd121c67ac5acecd86f7701de9be1bd5ee38271"
+      }
     },
     {
       "definitionId": "volumetric-flask",

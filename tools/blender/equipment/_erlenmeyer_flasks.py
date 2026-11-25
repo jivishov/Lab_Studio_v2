@@ -44,14 +44,15 @@ def shoulder(capacity_ml):
     return size['height'] - size['neck_h']
 
 
-def build_erlenmeyer(coll, M, capacity_ml, anchors=None):
+def build_erlenmeyer(coll, M, capacity_ml, anchors=None, size=None, name=None):
     """Build the Erlenmeyer flask of `capacity_ml` from its row, with the zones its definition owns as `anchors`.
-    Returns the root object and the registry facts."""
-    size = ERLENMEYERS[capacity_ml]
+    A flask of the same shape with other glass (the side-arm filter flask's heavy wall) gives its own `size` row
+    and root `name`. Returns the root object and the registry facts."""
+    size = size or ERLENMEYERS[capacity_ml]
     R, H, T, FL = size['base_r'], size['height'], size['wall'], size['floor']
     NO, NI = size['neck_od'] / 2, size['neck_id'] / 2
-    SHOULDER = shoulder(capacity_ml)
-    root = new_root(f'Erlenmeyer_{capacity_ml}mL', coll)
+    SHOULDER = H - size['neck_h']
+    root = new_root(name or f'Erlenmeyer_{capacity_ml}mL', coll)
     pts = [(0, 0.4), (R - 5.0, 0), (R, 4.0), (NO, SHOULDER), (NO, H - 1.5), (NO + 1.0, H - 0.6), (NI + 0.3, H),
            (NI, H - 1.2), (NI, SHOULDER + 1.0), (R - T, 4.5), (R - T - 5.0, FL), (0, FL)]
     rad = [0, 3.0, 4.0, 8.0, 0.6, 0.8, 0.5, 0.5, 6.0, 3.5, 3.0, 0]

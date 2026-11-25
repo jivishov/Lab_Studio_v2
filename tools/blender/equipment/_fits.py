@@ -57,6 +57,28 @@ RING_STAND = dict(base_w=130.0, base_d=210.0, base_h=12.0, rod_d=12.7, rod_h=500
                   ring_y=0.0, ring_z=220.0, ring_id=48.0, ring_wire=6.0)
 # 250 mL narrow-neck Erlenmeyer flask; its origin is the centre of its base.
 ERLENMEYER_250 = dict(base_r=42.5, height=145.0, neck_od=34.0, neck_id=30.0, neck_h=25.0, wall=1.6, floor=2.2)
+# S19 pack 5 (2026-11-24). The 250 mL side-arm filter flask: the 250 mL Erlenmeyer's shape with the heavy wall a
+# filtering flask needs under vacuum, and a glass hose olive on its neck. Drawn, not from a catalogue: the 2.6 mm
+# wall, the 3.5 mm floor, and the olive's height, size and length.
+FILTER_FLASK_250 = dict(ERLENMEYER_250, wall=2.6, floor=3.5, arm_z=131.0, arm_od=10.0, arm_id=6.5, arm_len=30.0)
+# The porcelain Buchner funnel for 90 mm filter paper, standing in the filter flask's neck on a conical rubber filter
+# adapter. The adapter wedges where its outside equals the neck's 30 mm bore, so the funnel's height above the bench
+# follows from the flask (`buchner_heights`). Drawn, not from a catalogue: every size below, chosen so a 90 mm paper
+# lies flat on the plate inside the wall.
+BUCHNER = dict(inner_r=46.0, wall=4.5, bottom=5.0, gap=9.0, plate_t=3.5, depth=38.0, stem_od=15.0, stem_id=8.0,
+               stem_len=50.0, hole_r=0.75, hole_pitch=6.5, holes_r=39.0)
+FILTER_ADAPTER = dict(top_od=40.0, bottom_od=26.0, height=30.0)
+
+
+def buchner_heights(f=FILTER_FLASK_250, b=BUCHNER, a=FILTER_ADAPTER):
+    """Heights above the bench (mm) of the funnel standing in the flask: the adapter's bottom and top, the bowl's
+    underside, the plate's top (where the paper lies) and the rim."""
+    wedge = a['height'] * (a['top_od'] - f['neck_id']) / (a['top_od'] - a['bottom_od'])
+    adapter_top = f['height'] + wedge
+    adapter_bottom = adapter_top - a['height']
+    bowl = adapter_top + 0.5
+    plate = bowl + b['bottom'] + b['gap'] + b['plate_t']
+    return dict(adapter_bottom=adapter_bottom, adapter_top=adapter_top, bowl=bowl, plate=plate, rim=plate + b['depth'])
 # S19 (decided 2026-11-23, C23). The 50 mL burette, DURAN's class AS burette with straight stopcock: 750 mm tall
 # (Buch & Holm item 7022044), its scale about 500 mm long (Hirschmann's DURAN 50:0.1 mL class AS, part 9.270 163),
 # so its bore is 100 mm^2; the 1.3 mm wall is the 25 mL cylinder's, not in the catalogue. Its origin is the tip. The

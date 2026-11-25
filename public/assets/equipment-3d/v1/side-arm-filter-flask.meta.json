@@ -1,0 +1,86 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "side-arm-filter-flask",
+  "model": "side-arm-filter-flask.glb",
+  "thumbnail": "thumbs/side-arm-filter-flask.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "circle",
+      "radius": 42.5
+    },
+    "grip": {
+      "heightMm": 115.0
+    },
+    "pour": {
+      "lipMm": [
+        -18.0,
+        0.0,
+        145.0
+      ],
+      "tiltDeg": 115.0,
+      "style": "pour"
+    },
+    "fill": {
+      "innerProfileMm": [
+        [
+          0.0,
+          3.5
+        ],
+        [
+          34.9,
+          3.5
+        ],
+        [
+          39.9,
+          4.5
+        ],
+        [
+          15.0,
+          121.0
+        ],
+        [
+          15.0,
+          145.0
+        ]
+      ],
+      "capacityMl": 250,
+      "meniscus": "concave"
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -41.97,
+        -41.97,
+        0.03
+      ],
+      "max": [
+        44.4,
+        41.97,
+        144.91
+      ]
+    },
+    "triangles": 15779,
+    "materials": [
+      "Borosilicate glass",
+      "Borosilicate glass thick",
+      "White enamel print"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/side_arm_filter_flask.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "9b2ed0a841d784ff475f3f6c7afde700d1fe83ddc170f63db36e7c1761cf543f",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

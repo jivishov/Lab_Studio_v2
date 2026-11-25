@@ -54,6 +54,16 @@
       "bytes": 39920
     },
     {
+      "id": "buchner-funnel",
+      "file": "buchner-funnel.glb",
+      "triangles": 25260,
+      "draws": 3,
+      "vertices": 17401,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 168852
+    },
+    {
       "id": "bunsen-burner",
       "file": "bunsen-burner.glb",
       "triangles": 18984,
@@ -506,6 +516,16 @@
       "bytes": 11072
     },
     {
+      "id": "side-arm-filter-flask",
+      "file": "side-arm-filter-flask.glb",
+      "triangles": 15779,
+      "draws": 4,
+      "vertices": 10947,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 102892
+    },
+    {
       "id": "small-vial",
       "file": "small-vial.glb",
       "triangles": 5888,
@@ -574,6 +594,16 @@
       "materials": 1,
       "textures": 0,
       "bytes": 20740
+    },
+    {
+      "id": "vacuum-source",
+      "file": "vacuum-source.glb",
+      "triangles": 2384,
+      "draws": 13,
+      "vertices": 2254,
+      "materials": 7,
+      "textures": 0,
+      "bytes": 34288
     },
     {
       "id": "volumetric-flask",
