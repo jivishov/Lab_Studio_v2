@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-1c8a2f28",
+  "version": "catalogue-fnv1a-2b1b6174",
   "parts": [
     {
       "schemaVersion": 1,
@@ -1455,10 +1455,15 @@
             {
               "kind": "volumetric-flask",
               "reason": "it holds 100 mL, and the sample bottle starts with 120 mL"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the sample bottle starts with 120 mL"
             }
           ],
           "kind": "sample-bottle",
           "allowedKinds": [
+            "naoh-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -1876,10 +1881,15 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of stock starts with 100 mL"
             }
           ],
           "kind": "sample-bottle",
           "allowedKinds": [
+            "naoh-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -1932,6 +1942,14 @@
             {
               "kind": "volumetric-flask",
               "reason": "it holds 100 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "naoh-bottle",
+              "reason": "it holds 250 mL, and the wash bottle starts with 500 mL of water"
             }
           ],
           "kind": "wash-bottle",
@@ -2220,11 +2238,16 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the water bottle starts with 100 mL"
             }
           ],
           "kind": "distilled-water-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "naoh-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -2484,10 +2507,15 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of stock starts with 40 mL"
             }
           ],
           "kind": "sample-bottle",
           "allowedKinds": [
+            "naoh-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -2514,6 +2542,14 @@
             {
               "kind": "volumetric-flask",
               "reason": "it holds 100 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "naoh-bottle",
+              "reason": "it holds 250 mL, and the wash bottle starts with 500 mL of water"
             }
           ],
           "kind": "wash-bottle",
@@ -3523,10 +3559,15 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle starts with 40 mL"
             }
           ],
           "kind": "sample-bottle",
           "allowedKinds": [
+            "naoh-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -3545,10 +3586,15 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle starts with 40 mL"
             }
           ],
           "kind": "reagent-bottle",
           "allowedKinds": [
+            "naoh-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -4008,6 +4054,7 @@
           "label": "the bottle of titrant the burette is conditioned with",
           "kind": "reagent-bottle",
           "allowedKinds": [
+            "naoh-bottle",
             "reagent-bottle"
           ]
         },
@@ -4117,15 +4164,23 @@
           "label": "the bottle of titrant",
           "kind": "reagent-bottle",
           "allowedKinds": [
+            "naoh-bottle",
             "reagent-bottle"
           ]
         },
         {
           "itemId": "analyte-bottle-1",
           "label": "the bottle of iron(II) standard",
+          "excludes": [
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of iron(II) standard starts with 100 mL"
+            }
+          ],
           "kind": "reagent-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "naoh-bottle",
             "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
@@ -4137,9 +4192,16 @@
         {
           "itemId": "acid-bottle-1",
           "label": "the bottle of sulfuric acid",
+          "excludes": [
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of sulfuric acid starts with 100 mL"
+            }
+          ],
           "kind": "reagent-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "naoh-bottle",
             "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
@@ -4385,6 +4447,7 @@
           "label": "the bottle of titrant",
           "kind": "reagent-bottle",
           "allowedKinds": [
+            "naoh-bottle",
             "reagent-bottle"
           ]
         },
@@ -4394,6 +4457,8 @@
           "kind": "sample-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "dropper-bottle",
+            "naoh-bottle",
             "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
@@ -4405,9 +4470,16 @@
         {
           "itemId": "acid-bottle-1",
           "label": "the bottle of sulfuric acid",
+          "excludes": [
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of sulfuric acid starts with 100 mL"
+            }
+          ],
           "kind": "reagent-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "naoh-bottle",
             "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
@@ -4897,15 +4969,23 @@
           "label": "the bottle of titrant",
           "kind": "reagent-bottle",
           "allowedKinds": [
+            "naoh-bottle",
             "reagent-bottle"
           ]
         },
         {
           "itemId": "analyte-bottle-1",
           "label": "the bottle of acid",
+          "excludes": [
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of acid starts with 120 mL"
+            }
+          ],
           "kind": "sample-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "naoh-bottle",
             "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
@@ -4929,6 +5009,7 @@
           "label": "the indicator's dropper bottle",
           "kind": "phenolphthalein-dropper",
           "allowedKinds": [
+            "dropper-bottle",
             "phenolphthalein-dropper"
           ]
         },
@@ -5182,15 +5263,23 @@
           "label": "the bottle of titrant",
           "kind": "reagent-bottle",
           "allowedKinds": [
+            "naoh-bottle",
             "reagent-bottle"
           ]
         },
         {
           "itemId": "analyte-bottle-1",
           "label": "the bottle of acid",
+          "excludes": [
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of acid starts with 100 mL"
+            }
+          ],
           "kind": "sample-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "naoh-bottle",
             "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
@@ -5212,6 +5301,7 @@
           "label": "the indicator's dropper bottle",
           "kind": "phenolphthalein-dropper",
           "allowedKinds": [
+            "dropper-bottle",
             "phenolphthalein-dropper"
           ]
         },
@@ -5433,9 +5523,16 @@
         {
           "itemId": "analyte-bottle-1",
           "label": "the bottle of acid",
+          "excludes": [
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of acid starts with 50 mL"
+            }
+          ],
           "kind": "reagent-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "naoh-bottle",
             "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
@@ -5465,6 +5562,7 @@
           "label": "the indicator's dropper bottle",
           "kind": "phenolphthalein-dropper",
           "allowedKinds": [
+            "dropper-bottle",
             "phenolphthalein-dropper"
           ]
         },
@@ -5674,15 +5772,23 @@
           "label": "the bottle of titrant",
           "kind": "reagent-bottle",
           "allowedKinds": [
+            "naoh-bottle",
             "reagent-bottle"
           ]
         },
         {
           "itemId": "analyte-bottle-1",
           "label": "the bottle of sample",
+          "excludes": [
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of sample starts with 125 mL"
+            }
+          ],
           "kind": "sample-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "naoh-bottle",
             "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
@@ -6325,6 +6431,1708 @@
       "templates": {
         "process/nodes/#filtrate-to-sink-node/description": "Pour the filtrate from the {{noun.side-arm-filter-flask-1}} down the sink.",
         "process/nodes/#break-up-node/description": "Break the solid into small pieces with the {{item.scoopula-1}}."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "water-test",
+      "generic": true,
+      "title": "Test a Solid in Water: Solubility, Conductivity and pH",
+      "description": "Water test: dissolve a portion of a solid in water, then test the solution with the conductivity tester and pH paper.",
+      "family": "qualitative-analysis",
+      "basedOn": "bonding-solids-tests",
+      "techniqueId": "water-test-3d",
+      "file": "water-test-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "sample-vial-1",
+          "label": "the vial of solid sample",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            }
+          ],
+          "kind": "small-vial",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "small-vial"
+          ]
+        },
+        {
+          "itemId": "test-tube-1",
+          "label": "the test tube the test is done in",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "spatula-1",
+          "label": "the spatula",
+          "kind": "spatula",
+          "allowedKinds": [
+            "scoopula",
+            "spatula"
+          ]
+        },
+        {
+          "itemId": "test-liquid-1",
+          "label": "the bottle of test liquid",
+          "kind": "distilled-water-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "naoh-bottle",
+            "reagent-bottle",
+            "reagent-bottle-1l"
+          ]
+        },
+        {
+          "itemId": "conductivity-tester-1",
+          "label": "the conductivity tester",
+          "kind": "conductivity-tester",
+          "allowedKinds": [
+            "conductivity-tester"
+          ]
+        },
+        {
+          "itemId": "ph-paper-1",
+          "label": "the pH paper",
+          "kind": "ph-paper",
+          "allowedKinds": [
+            "ph-paper"
+          ]
+        },
+        {
+          "itemId": "waste-beaker-1",
+          "label": "the waste beaker",
+          "kind": "waste-beaker",
+          "allowedKinds": [
+            "waste-beaker"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "wasteNote",
+          "label": "where the spent test goes",
+          "defaultValue": "Use the aqueous waste beaker."
+        }
+      ],
+      "materials": [
+        {
+          "id": "sample",
+          "label": "the solid sample",
+          "type": "contents",
+          "accepts": [
+            "solid"
+          ],
+          "defaultValue": {
+            "kind": "solid",
+            "label": "Known sample K1",
+            "massG": 1,
+            "solutes": [],
+            "contamination": [],
+            "wetState": "dry",
+            "visualState": "granular-solid"
+          },
+          "items": [
+            "sample-vial-1"
+          ]
+        },
+        {
+          "id": "liquid",
+          "label": "the test liquid",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "liquid",
+            "label": "Distilled water",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-liquid",
+            "volumeMl": 250
+          },
+          "items": [
+            "test-liquid-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "portionMassG",
+          "label": "Sample in each test",
+          "unit": "g",
+          "min": 0,
+          "help": "A small portion on the spatula's tip. The shipped lab leaves the amount to the teacher; 0.1 g is the 3D default (C38).",
+          "valueType": "number",
+          "defaultValue": 0.1
+        },
+        {
+          "slot": "liquidVolumeMl",
+          "label": "Test liquid on each portion",
+          "unit": "mL",
+          "min": 0,
+          "help": "The shipped lab leaves the amount to the teacher; 3 mL is the 3D default (C38).",
+          "valueType": "number",
+          "defaultValue": 3
+        },
+        {
+          "slot": "resultLook",
+          "label": "How the tube looks once the liquid is on",
+          "help": "clear-solution if the sample dissolves, dissolving-solid if solid is left (C38).",
+          "valueType": "string",
+          "defaultValue": "clear-solution"
+        },
+        {
+          "slot": "conductivityReading",
+          "label": "What the conductivity tester shows for this sample",
+          "help": "The instrument shows this once the sample is with it; the learner records it (C38).",
+          "valueType": "string",
+          "defaultValue": "Lamp lights"
+        },
+        {
+          "slot": "phReading",
+          "label": "The pH the paper shows for this sample",
+          "unit": "pH",
+          "min": 0,
+          "max": 14,
+          "help": "The instrument shows this once the sample is with it; the learner records it (C38).",
+          "valueType": "number",
+          "defaultValue": 7
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "test-tube-1",
+          "slots": [
+            "liquidVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#sample-vial-1/label": "{{material.sample}}",
+        "initialState/equipment/#test-liquid-1/label": "{{material.liquid}}",
+        "actions/#dispose/parameters/wasteDestination": "{{word.wasteNote}}",
+        "process/nodes/#take-portion-node/description": "With the {{item.spatula-1}}, tip about {{config.portionMassG}} g of the {{item.sample-vial-1}} into a clean, dry {{item.test-tube-1}}. Each test gets its own fresh portion.",
+        "process/nodes/#add-liquid-node/description": "Pour {{config.liquidVolumeMl}} mL of the {{item.test-liquid-1}} onto the portion in the {{item.test-tube-1}}, then flick the tube gently to mix.",
+        "process/nodes/#read-conductivity-node/description": "Dip the electrodes of the {{item.conductivity-tester-1}} into the liquid in the {{item.test-tube-1}}. Record whether its lamp lights, then rinse the electrodes.",
+        "process/nodes/#read-ph-node/description": "Touch a strip of the {{item.ph-paper-1}} to the liquid in the {{item.test-tube-1}}, match its colour on the chart, and record the pH.",
+        "process/nodes/#dispose-node/description": "Pour the contents of the {{item.test-tube-1}} into the {{item.waste-beaker-1}}. {{word.wasteNote}}"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "solvent-test",
+      "generic": true,
+      "title": "Test a Solid in a Liquid",
+      "description": "Liquid test: add a test liquid to a portion of a solid and record whether it dissolves.",
+      "family": "qualitative-analysis",
+      "basedOn": "bonding-solids-tests",
+      "techniqueId": "solvent-test-3d",
+      "file": "solvent-test-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "sample-vial-1",
+          "label": "the vial of solid sample",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            }
+          ],
+          "kind": "small-vial",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "small-vial"
+          ]
+        },
+        {
+          "itemId": "test-tube-1",
+          "label": "the test tube the test is done in",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "spatula-1",
+          "label": "the spatula",
+          "kind": "spatula",
+          "allowedKinds": [
+            "scoopula",
+            "spatula"
+          ]
+        },
+        {
+          "itemId": "test-liquid-1",
+          "label": "the bottle of test liquid",
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "naoh-bottle",
+            "reagent-bottle",
+            "reagent-bottle-1l"
+          ]
+        },
+        {
+          "itemId": "waste-beaker-1",
+          "label": "the waste beaker",
+          "kind": "waste-beaker",
+          "allowedKinds": [
+            "waste-beaker"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "wasteNote",
+          "label": "where the spent test goes",
+          "defaultValue": "Use the organic waste beaker."
+        }
+      ],
+      "materials": [
+        {
+          "id": "sample",
+          "label": "the solid sample",
+          "type": "contents",
+          "accepts": [
+            "solid"
+          ],
+          "defaultValue": {
+            "kind": "solid",
+            "label": "Known sample K1",
+            "massG": 1,
+            "solutes": [],
+            "contamination": [],
+            "wetState": "dry",
+            "visualState": "granular-solid"
+          },
+          "items": [
+            "sample-vial-1"
+          ]
+        },
+        {
+          "id": "liquid",
+          "label": "the test liquid",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "liquid",
+            "label": "Hexanes",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-liquid",
+            "volumeMl": 250
+          },
+          "items": [
+            "test-liquid-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "portionMassG",
+          "label": "Sample in each test",
+          "unit": "g",
+          "min": 0,
+          "help": "A small portion on the spatula's tip. The shipped lab leaves the amount to the teacher; 0.1 g is the 3D default (C38).",
+          "valueType": "number",
+          "defaultValue": 0.1
+        },
+        {
+          "slot": "liquidVolumeMl",
+          "label": "Test liquid on each portion",
+          "unit": "mL",
+          "min": 0,
+          "help": "The shipped lab leaves the amount to the teacher; 3 mL is the 3D default (C38).",
+          "valueType": "number",
+          "defaultValue": 3
+        },
+        {
+          "slot": "resultLook",
+          "label": "How the tube looks once the liquid is on",
+          "help": "clear-solution if the sample dissolves, dissolving-solid if solid is left (C38).",
+          "valueType": "string",
+          "defaultValue": "dissolving-solid"
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "test-tube-1",
+          "slots": [
+            "liquidVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#sample-vial-1/label": "{{material.sample}}",
+        "initialState/equipment/#test-liquid-1/label": "{{material.liquid}}",
+        "actions/#dispose/parameters/wasteDestination": "{{word.wasteNote}}",
+        "process/nodes/#take-portion-node/description": "With the {{item.spatula-1}}, tip about {{config.portionMassG}} g of the {{item.sample-vial-1}} into a clean, dry {{item.test-tube-1}}. Each test gets its own fresh portion.",
+        "process/nodes/#add-liquid-node/description": "Pour {{config.liquidVolumeMl}} mL of the {{item.test-liquid-1}} onto the portion in the {{item.test-tube-1}}, then flick the tube gently to mix.",
+        "process/nodes/#dispose-node/description": "Pour the contents of the {{item.test-tube-1}} into the {{item.waste-beaker-1}}. {{word.wasteNote}}"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "dry-test",
+      "generic": true,
+      "title": "Test a Dry Solid: Magnetism and Melting",
+      "description": "Dry test: test a portion of a solid with a magnet and the melting point apparatus.",
+      "family": "qualitative-analysis",
+      "basedOn": "bonding-solids-tests",
+      "techniqueId": "dry-test-3d",
+      "file": "dry-test-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "sample-vial-1",
+          "label": "the vial of solid sample",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            }
+          ],
+          "kind": "small-vial",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "small-vial"
+          ]
+        },
+        {
+          "itemId": "test-tube-1",
+          "label": "the test tube the test is done in",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "spatula-1",
+          "label": "the spatula",
+          "kind": "spatula",
+          "allowedKinds": [
+            "scoopula",
+            "spatula"
+          ]
+        },
+        {
+          "itemId": "magnet-1",
+          "label": "the magnet",
+          "kind": "magnet",
+          "allowedKinds": [
+            "magnet"
+          ]
+        },
+        {
+          "itemId": "melting-point-apparatus-1",
+          "label": "the melting point apparatus",
+          "kind": "melting-point-apparatus",
+          "allowedKinds": [
+            "melting-point-apparatus"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "sample",
+          "label": "the solid sample",
+          "type": "contents",
+          "accepts": [
+            "solid"
+          ],
+          "defaultValue": {
+            "kind": "solid",
+            "label": "Known sample K1",
+            "massG": 1,
+            "solutes": [],
+            "contamination": [],
+            "wetState": "dry",
+            "visualState": "granular-solid"
+          },
+          "items": [
+            "sample-vial-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "portionMassG",
+          "label": "Sample in each test",
+          "unit": "g",
+          "min": 0,
+          "help": "A small portion on the spatula's tip. The shipped lab leaves the amount to the teacher; 0.1 g is the 3D default (C38).",
+          "valueType": "number",
+          "defaultValue": 0.1
+        },
+        {
+          "slot": "magnetReading",
+          "label": "What the magnet shows for this sample",
+          "help": "The instrument shows this once the sample is with it; the learner records it (C38).",
+          "valueType": "string",
+          "defaultValue": "Not attracted"
+        },
+        {
+          "slot": "meltingReading",
+          "label": "What the melting point apparatus shows for this sample",
+          "help": "The instrument shows this once the sample is with it; the learner records it (C38).",
+          "valueType": "string",
+          "defaultValue": "Does not melt"
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#sample-vial-1/label": "{{material.sample}}",
+        "process/nodes/#take-portion-node/description": "With the {{item.spatula-1}}, tip about {{config.portionMassG}} g of the {{item.sample-vial-1}} into a clean, dry {{item.test-tube-1}}. Each test gets its own fresh portion.",
+        "process/nodes/#test-magnet-node/description": "Hold the {{item.magnet-1}} against the outside of the {{item.test-tube-1}}, next to the solid. Record whether the solid is pulled toward it.",
+        "process/nodes/#read-melting-node/description": "Put a little of the solid in the {{item.melting-point-apparatus-1}} and heat it as your teacher set the apparatus up. Record whether it melts."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "property-test",
+      "generic": true,
+      "title": "Test a Solid with a Reagent",
+      "description": "Property test: add the teacher's test reagent to a portion of a pure component and describe what you see.",
+      "family": "qualitative-analysis",
+      "basedOn": "quick-ache-property-evidence",
+      "techniqueId": "property-test-3d",
+      "file": "property-test-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "sample-vial-1",
+          "label": "the vial of solid sample",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            }
+          ],
+          "kind": "small-vial",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "small-vial"
+          ]
+        },
+        {
+          "itemId": "test-tube-1",
+          "label": "the test tube the test is done in",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "spatula-1",
+          "label": "the spatula",
+          "kind": "spatula",
+          "allowedKinds": [
+            "scoopula",
+            "spatula"
+          ]
+        },
+        {
+          "itemId": "test-liquid-1",
+          "label": "the bottle of test liquid",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "it holds 500 mL, and the bottle starts with 1000 mL of reagent"
+            },
+            {
+              "kind": "naoh-bottle",
+              "reason": "it holds 250 mL, and the bottle starts with 1000 mL of reagent"
+            },
+            {
+              "kind": "reagent-bottle",
+              "reason": "it holds 250 mL, and the bottle starts with 1000 mL of reagent"
+            }
+          ],
+          "kind": "reagent-bottle-1l",
+          "allowedKinds": [
+            "reagent-bottle-1l"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "sample",
+          "label": "the solid sample",
+          "type": "contents",
+          "accepts": [
+            "solid"
+          ],
+          "defaultValue": {
+            "kind": "solid",
+            "label": "Known sample K1",
+            "massG": 1,
+            "solutes": [],
+            "contamination": [],
+            "wetState": "dry",
+            "visualState": "granular-solid"
+          },
+          "items": [
+            "sample-vial-1"
+          ]
+        },
+        {
+          "id": "liquid",
+          "label": "the test liquid",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "liquid",
+            "label": "Teacher-approved test reagent",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-liquid",
+            "volumeMl": 1000
+          },
+          "items": [
+            "test-liquid-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "portionMassG",
+          "label": "Sample in each test",
+          "unit": "g",
+          "min": 0,
+          "help": "A small portion on the spatula's tip. The shipped lab leaves the amount to the teacher; 0.1 g is the 3D default (C38).",
+          "valueType": "number",
+          "defaultValue": 0.1
+        },
+        {
+          "slot": "liquidVolumeMl",
+          "label": "Test liquid on each portion",
+          "unit": "mL",
+          "min": 0,
+          "help": "The shipped lab leaves the amount to the teacher; 3 mL is the 3D default (C38).",
+          "valueType": "number",
+          "defaultValue": 3
+        },
+        {
+          "slot": "resultLook",
+          "label": "How the tube looks once the liquid is on",
+          "help": "clear-solution if the sample dissolves, dissolving-solid if solid is left (C38).",
+          "valueType": "string",
+          "defaultValue": "clear-solution"
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "test-tube-1",
+          "slots": [
+            "liquidVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#sample-vial-1/label": "{{material.sample}}",
+        "initialState/equipment/#test-liquid-1/label": "{{material.liquid}}",
+        "process/nodes/#take-portion-node/description": "With the {{item.spatula-1}}, tip about {{config.portionMassG}} g of the {{item.sample-vial-1}} into a clean, dry {{item.test-tube-1}}. Each test gets its own fresh portion.",
+        "process/nodes/#add-liquid-node/description": "Pour {{config.liquidVolumeMl}} mL of the {{item.test-liquid-1}} onto the portion in the {{item.test-tube-1}}, then flick the tube gently to mix."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "equilibrium-mixture",
+      "generic": true,
+      "title": "Make an Equilibrium Mixture",
+      "description": "Two liquids measured in a 25 mL cylinder, poured into a beaker and stirred.",
+      "family": "equilibrium",
+      "basedOn": "equilibrium-rainbow-inquiry",
+      "techniqueId": "equilibrium-mixture-3d",
+      "file": "equilibrium-mixture-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "first-liquid-1",
+          "label": "the bottle of the first liquid",
+          "excludes": [
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle starts with 100 mL"
+            }
+          ],
+          "kind": "distilled-water-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "naoh-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "second-liquid-1",
+          "label": "the bottle of the second liquid",
+          "excludes": [
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            }
+          ],
+          "kind": "dropper-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "dropper-bottle",
+            "naoh-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the 25 mL graduated cylinder",
+          "excludes": [
+            {
+              "kind": "graduated-cylinder-10ml",
+              "reason": "it holds 10 mL, and the student measures up to 25 mL in one go"
+            }
+          ],
+          "kind": "graduated-cylinder-25ml",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "stock-beaker-1",
+          "label": "the beaker the stock is made in",
+          "excludes": [
+            {
+              "kind": "funnel-stand",
+              "reason": "a funnel holds no stock"
+            }
+          ],
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-100ml",
+            "beaker-150ml",
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml",
+            "side-arm-filter-flask",
+            "volumetric-flask"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "mixNote",
+          "label": "how to mix the stock",
+          "defaultValue": "Stir until visually uniform; this stock is 1 mL bromothymol blue in 25 mL water."
+        }
+      ],
+      "materials": [
+        {
+          "id": "first",
+          "label": "the first liquid",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "liquid",
+            "label": "Distilled water",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-liquid",
+            "volumeMl": 100
+          },
+          "items": [
+            "first-liquid-1"
+          ]
+        },
+        {
+          "id": "second",
+          "label": "the second liquid",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "Bromothymol blue indicator",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "equilibrium-green",
+            "volumeMl": 30
+          },
+          "items": [
+            "second-liquid-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "firstVolumeMl",
+          "label": "First liquid to measure",
+          "unit": "mL",
+          "min": 0,
+          "max": 25,
+          "help": "The shipped lab's 25 mL of water for bromothymol blue, 20 mL of 0.10 M KSCN for iron-thiocyanate, or 20 mL of soda water.",
+          "valueType": "number",
+          "defaultValue": 25
+        },
+        {
+          "slot": "secondVolumeMl",
+          "label": "Second liquid to measure",
+          "unit": "mL",
+          "min": 0,
+          "max": 25,
+          "help": "The shipped lab's 1 mL of indicator, or 20 mL of water for iron-thiocyanate.",
+          "valueType": "number",
+          "defaultValue": 1
+        },
+        {
+          "slot": "mixtureLook",
+          "label": "How the stock looks once mixed",
+          "help": "The shipped lab's colour state, such as equilibrium-green.",
+          "valueType": "string",
+          "defaultValue": "equilibrium-green"
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "firstVolumeMl"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "secondVolumeMl"
+          ]
+        },
+        {
+          "itemId": "stock-beaker-1",
+          "slots": [
+            "firstVolumeMl",
+            "secondVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#first-liquid-1/label": "{{material.first}}",
+        "initialState/equipment/#second-liquid-1/label": "{{material.second}}",
+        "actions/#mix-stock/parameters/note": "{{word.mixNote}}",
+        "process/nodes/#measure-first-node/description": "Measure {{config.firstVolumeMl}} mL of the {{item.first-liquid-1}} in the {{item.graduated-cylinder-1}}; read the bottom of the meniscus at eye level.",
+        "process/nodes/#pour-first-node/description": "Pour the measured liquid into the {{item.stock-beaker-1}}.",
+        "process/nodes/#measure-second-node/description": "Measure {{config.secondVolumeMl}} mL of the {{item.second-liquid-1}} in the {{item.graduated-cylinder-1}}.",
+        "process/nodes/#pour-second-node/description": "Pour it into the liquid in the {{item.stock-beaker-1}}.",
+        "process/nodes/#mix-stock-node/description": "Stir the mixture in the {{item.stock-beaker-1}}. {{word.mixNote}}"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "solid-equilibrium-mixture",
+      "generic": true,
+      "title": "Dissolve a Solid for an Equilibrium Mixture",
+      "description": "A liquid measured in a 25 mL cylinder and poured into a beaker, a solid added, and the two stirred.",
+      "family": "equilibrium",
+      "basedOn": "equilibrium-rainbow-inquiry",
+      "techniqueId": "solid-equilibrium-mixture-3d",
+      "file": "solid-equilibrium-mixture-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "first-liquid-1",
+          "label": "the bottle of the liquid",
+          "excludes": [
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle starts with 100 mL"
+            }
+          ],
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "naoh-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "solid-reagent-1",
+          "label": "the vial of the solid",
+          "kind": "small-vial",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "small-vial"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the 25 mL graduated cylinder",
+          "excludes": [
+            {
+              "kind": "graduated-cylinder-10ml",
+              "reason": "it holds 10 mL, and the student measures up to 25 mL in one go"
+            }
+          ],
+          "kind": "graduated-cylinder-25ml",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "stock-beaker-1",
+          "label": "the beaker the stock is made in",
+          "excludes": [
+            {
+              "kind": "funnel-stand",
+              "reason": "a funnel holds no stock"
+            }
+          ],
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-100ml",
+            "beaker-150ml",
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml",
+            "side-arm-filter-flask",
+            "volumetric-flask"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "mixtureLabel",
+          "label": "what the stock is called",
+          "defaultValue": "cobalt-chloride ethanol stock"
+        },
+        {
+          "id": "mixNote",
+          "label": "how to mix the stock",
+          "defaultValue": "Stir 2 g CoCl2·6H2O in 25 mL 95% ethanol with all flames off; the source notes a small amount of water in the ethanol."
+        }
+      ],
+      "materials": [
+        {
+          "id": "first",
+          "label": "the liquid",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "liquid",
+            "label": "95% ethanol",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-liquid",
+            "volumeMl": 100
+          },
+          "items": [
+            "first-liquid-1"
+          ]
+        },
+        {
+          "id": "solid",
+          "label": "the solid",
+          "type": "contents",
+          "accepts": [
+            "solid"
+          ],
+          "defaultValue": {
+            "kind": "solid",
+            "label": "Cobalt(II) chloride hexahydrate",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "dry",
+            "visualState": "dry-solid",
+            "massG": 10
+          },
+          "items": [
+            "solid-reagent-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "firstVolumeMl",
+          "label": "Liquid to measure",
+          "unit": "mL",
+          "min": 0,
+          "max": 25,
+          "help": "The shipped lab's 25 mL of 95% ethanol (cobalt) or water (copper chloride).",
+          "valueType": "number",
+          "defaultValue": 25
+        },
+        {
+          "slot": "solidMassG",
+          "label": "Solid to add",
+          "unit": "g",
+          "min": 0,
+          "help": "The shipped lab's 2 g of CoCl2·6H2O or CuCl2·2H2O.",
+          "valueType": "number",
+          "defaultValue": 2
+        },
+        {
+          "slot": "mixtureLook",
+          "label": "How the stock looks once mixed",
+          "help": "The shipped lab's colour state, such as equilibrium-violet.",
+          "valueType": "string",
+          "defaultValue": "equilibrium-violet"
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "firstVolumeMl"
+          ]
+        },
+        {
+          "itemId": "stock-beaker-1",
+          "slots": [
+            "firstVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#first-liquid-1/label": "{{material.first}}",
+        "initialState/equipment/#solid-reagent-1/label": "{{material.solid}}",
+        "actions/#add-solid/parameters/targetLabel": "{{word.mixtureLabel}}",
+        "actions/#mix-stock/parameters/note": "{{word.mixNote}}",
+        "process/nodes/#measure-first-node/description": "Measure {{config.firstVolumeMl}} mL of the {{item.first-liquid-1}} in the {{item.graduated-cylinder-1}}; read the bottom of the meniscus at eye level.",
+        "process/nodes/#pour-first-node/description": "Pour the measured liquid into the {{item.stock-beaker-1}}.",
+        "process/nodes/#add-solid-node/description": "Tip {{config.solidMassG}} g of the {{item.solid-reagent-1}} into the liquid in the {{item.stock-beaker-1}}.",
+        "process/nodes/#mix-stock-node/description": "Stir the mixture in the {{item.stock-beaker-1}}. {{word.mixNote}}"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "equilibrium-addition",
+      "generic": true,
+      "title": "Add a Reagent to an Equilibrium Mixture",
+      "description": "A reagent added to a stock in its beaker.",
+      "family": "equilibrium",
+      "basedOn": "equilibrium-rainbow-inquiry",
+      "techniqueId": "equilibrium-addition-3d",
+      "file": "equilibrium-addition-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "stock-beaker-1",
+          "label": "the beaker of stock",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "stress-reagent-1",
+          "label": "the reagent added",
+          "kind": "dropper-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "dropper-bottle",
+            "naoh-bottle",
+            "reagent-bottle",
+            "small-vial"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "resultLabel",
+          "label": "what the mixture is called after the stress",
+          "defaultValue": "prepared iron-thiocyanate stock"
+        },
+        {
+          "id": "stressNote",
+          "label": "what the stress does, in the notebook",
+          "defaultValue": "The stock contains about 20 mL 0.10 M KSCN, 20 mL water, and exactly five drops of 0.20 M Fe(NO3)3; no drop volume is invented."
+        }
+      ],
+      "materials": [
+        {
+          "id": "mixture",
+          "label": "the stock",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "KSCN and water",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-solution",
+            "volumeMl": 40
+          },
+          "items": [
+            "stock-beaker-1"
+          ]
+        },
+        {
+          "id": "reagent",
+          "label": "the reagent",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution",
+            "solid"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "0.20 M Fe(NO3)3",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "equilibrium-pale-yellow",
+            "volumeMl": 15
+          },
+          "items": [
+            "stress-reagent-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "systemId",
+          "label": "Which equilibrium system this is",
+          "help": "As the shipped lab names it, such as bromothymol-blue or iron-thiocyanate.",
+          "valueType": "string",
+          "defaultValue": "iron-thiocyanate"
+        },
+        {
+          "slot": "stressType",
+          "label": "The kind of stress",
+          "help": "concentration, temperature or stock-preparation, as the shipped lab names it.",
+          "valueType": "string",
+          "defaultValue": "stock-preparation"
+        },
+        {
+          "slot": "resultLook",
+          "label": "How the mixture looks after the stress",
+          "help": "The shipped lab's colour state, such as equilibrium-yellow.",
+          "valueType": "string",
+          "defaultValue": "equilibrium-orange"
+        },
+        {
+          "slot": "resultColour",
+          "label": "The colour's name",
+          "help": "The plain colour the display counts, such as yellow.",
+          "valueType": "string",
+          "defaultValue": "orange"
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#stock-beaker-1/label": "{{material.mixture}}",
+        "initialState/equipment/#stress-reagent-1/label": "{{material.reagent}}",
+        "actions/#add-reagent/parameters/resultLabel": "{{word.resultLabel}}",
+        "actions/#add-reagent/parameters/note": "{{word.stressNote}}",
+        "process/nodes/#add-reagent-node/description": "Add the {{item.stress-reagent-1}} to the {{item.stock-beaker-1}} as your teacher set it, and stir. {{word.stressNote}}"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "equilibrium-trial",
+      "generic": true,
+      "title": "Stress an Equilibrium Mixture",
+      "description": "A small portion of a stock in a test tube, with a reagent added as a stress.",
+      "family": "equilibrium",
+      "basedOn": "equilibrium-rainbow-inquiry",
+      "techniqueId": "equilibrium-trial-3d",
+      "file": "equilibrium-trial-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "stock-beaker-1",
+          "label": "the beaker of stock",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "trial-tube-1",
+          "label": "the trial's test tube",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "stress-reagent-1",
+          "label": "the reagent added as the stress",
+          "kind": "dropper-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "dropper-bottle",
+            "naoh-bottle",
+            "reagent-bottle",
+            "small-vial"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "resultLabel",
+          "label": "what the mixture is called after the stress",
+          "defaultValue": "acid-stressed bromothymol blue trial"
+        },
+        {
+          "id": "stressNote",
+          "label": "what the stress does, in the notebook",
+          "defaultValue": "The acid trial is recorded as a qualitative indicator-equilibrium shift; the simulator does not assign an endpoint volume or exact species concentration."
+        }
+      ],
+      "materials": [
+        {
+          "id": "mixture",
+          "label": "the stock",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "Bromothymol blue stock",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "equilibrium-green",
+            "volumeMl": 26
+          },
+          "items": [
+            "stock-beaker-1"
+          ]
+        },
+        {
+          "id": "reagent",
+          "label": "the reagent",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution",
+            "solid"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "0.10 M HCl",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-solution",
+            "volumeMl": 15
+          },
+          "items": [
+            "stress-reagent-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "portionVolumeMl",
+          "label": "Stock in each trial tube",
+          "unit": "mL",
+          "min": 0,
+          "help": "The shipped lab says a small portion and names no volume; 3 mL is the 3D default (C39).",
+          "valueType": "number",
+          "defaultValue": 3
+        },
+        {
+          "slot": "systemId",
+          "label": "Which equilibrium system this is",
+          "help": "As the shipped lab names it, such as bromothymol-blue or iron-thiocyanate.",
+          "valueType": "string",
+          "defaultValue": "bromothymol-blue"
+        },
+        {
+          "slot": "stressType",
+          "label": "The kind of stress",
+          "help": "concentration, temperature or stock-preparation, as the shipped lab names it.",
+          "valueType": "string",
+          "defaultValue": "concentration"
+        },
+        {
+          "slot": "resultLook",
+          "label": "How the mixture looks after the stress",
+          "help": "The shipped lab's colour state, such as equilibrium-yellow.",
+          "valueType": "string",
+          "defaultValue": "equilibrium-yellow"
+        },
+        {
+          "slot": "resultColour",
+          "label": "The colour's name",
+          "help": "The plain colour the display counts, such as yellow.",
+          "valueType": "string",
+          "defaultValue": "yellow"
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "trial-tube-1",
+          "slots": [
+            "portionVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#stock-beaker-1/label": "{{material.mixture}}",
+        "initialState/equipment/#stress-reagent-1/label": "{{material.reagent}}",
+        "actions/#add-reagent/parameters/resultLabel": "{{word.resultLabel}}",
+        "actions/#add-reagent/parameters/note": "{{word.stressNote}}",
+        "process/nodes/#take-portion-node/description": "Pour about {{config.portionVolumeMl}} mL of the {{item.stock-beaker-1}} into the clean {{item.trial-tube-1}}. Keep the rest of the stock for the other trials.",
+        "process/nodes/#add-reagent-node/description": "Add the {{item.stress-reagent-1}} to the {{item.trial-tube-1}} a little at a time while stirring, and watch the colour. {{word.stressNote}}"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "heat-trial",
+      "generic": true,
+      "title": "Heat an Equilibrium Mixture",
+      "description": "A small portion of a stock in a test tube, stood in a hot water bath as a stress.",
+      "family": "equilibrium",
+      "basedOn": "equilibrium-rainbow-inquiry",
+      "techniqueId": "heat-trial-3d",
+      "file": "heat-trial-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "stock-beaker-1",
+          "label": "the beaker of stock",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "trial-tube-1",
+          "label": "the trial's test tube",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "hot-bath-1",
+          "label": "the hot water bath",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "thermometer-1",
+          "label": "the thermometer",
+          "kind": "thermometer",
+          "allowedKinds": [
+            "thermometer"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "resultLabel",
+          "label": "what the mixture is called after the stress",
+          "defaultValue": "heated cobalt-chloride trial"
+        },
+        {
+          "id": "stressNote",
+          "label": "what the stress does, in the notebook",
+          "defaultValue": "Heating the stated endothermic equilibrium qualitatively favors the blue chloride complex; no temperature threshold or equilibrium constant is assigned."
+        }
+      ],
+      "materials": [
+        {
+          "id": "mixture",
+          "label": "the stock",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "Cobalt chloride in ethanol",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "equilibrium-violet",
+            "volumeMl": 25
+          },
+          "items": [
+            "stock-beaker-1"
+          ]
+        },
+        {
+          "id": "bath",
+          "label": "the hot water",
+          "type": "contents",
+          "accepts": [
+            "liquid"
+          ],
+          "defaultValue": {
+            "kind": "liquid",
+            "label": "Hot water bath",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-liquid",
+            "volumeMl": 180
+          },
+          "items": [
+            "hot-bath-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "portionVolumeMl",
+          "label": "Stock in the trial tube",
+          "unit": "mL",
+          "min": 0,
+          "help": "The shipped lab says a small portion and names no volume; 3 mL is the 3D default (C39).",
+          "valueType": "number",
+          "defaultValue": 3
+        },
+        {
+          "slot": "systemId",
+          "label": "Which equilibrium system this is",
+          "help": "As the shipped lab names it, such as bromothymol-blue or iron-thiocyanate.",
+          "valueType": "string",
+          "defaultValue": "cobalt-chloride"
+        },
+        {
+          "slot": "stressType",
+          "label": "The kind of stress",
+          "help": "concentration, temperature or stock-preparation, as the shipped lab names it.",
+          "valueType": "string",
+          "defaultValue": "temperature"
+        },
+        {
+          "slot": "resultLook",
+          "label": "How the mixture looks after the stress",
+          "help": "The shipped lab's colour state, such as equilibrium-yellow.",
+          "valueType": "string",
+          "defaultValue": "equilibrium-blue"
+        },
+        {
+          "slot": "resultColour",
+          "label": "The colour's name",
+          "help": "The plain colour the display counts, such as yellow.",
+          "valueType": "string",
+          "defaultValue": "blue"
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "trial-tube-1",
+          "slots": [
+            "portionVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#stock-beaker-1/label": "{{material.mixture}}",
+        "initialState/equipment/#hot-bath-1/label": "{{material.bath}}",
+        "actions/#heat-in-bath/parameters/resultLabel": "{{word.resultLabel}}",
+        "actions/#heat-in-bath/parameters/note": "{{word.stressNote}}",
+        "process/nodes/#place-thermometer-node/description": "Set the {{item.thermometer-1}} on the bench by the {{item.hot-bath-1}} so you can check the bath's temperature.",
+        "process/nodes/#take-portion-node/description": "Pour about {{config.portionVolumeMl}} mL of the {{item.stock-beaker-1}} into the clean {{item.trial-tube-1}}. Keep the rest of the stock for the other trials.",
+        "process/nodes/#heat-in-bath-node/description": "Stand the {{item.trial-tube-1}} in the {{item.hot-bath-1}} and watch its colour. {{word.stressNote}}"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "syringe-pressure",
+      "generic": true,
+      "title": "Lower the Pressure on a Gas Equilibrium",
+      "description": "Soda water with methyl red in a sealed syringe, its plunger pulled back and locked, then moved into a test tube.",
+      "family": "equilibrium",
+      "basedOn": "equilibrium-rainbow-inquiry",
+      "techniqueId": "syringe-pressure-3d",
+      "file": "syringe-pressure-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "stock-beaker-1",
+          "label": "the beaker of soda water and methyl red",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "syringe-1",
+          "label": "the modified Luer Lock syringe",
+          "kind": "luer-lock-syringe",
+          "allowedKinds": [
+            "luer-lock-syringe"
+          ]
+        },
+        {
+          "itemId": "locking-nail-1",
+          "label": "the locking nail",
+          "kind": "locking-nail",
+          "allowedKinds": [
+            "locking-nail"
+          ]
+        },
+        {
+          "itemId": "trial-tube-1",
+          "label": "the test tube for the display",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "mixture",
+          "label": "the soda water and methyl red",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "Soda water and methyl red",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "equilibrium-red",
+            "volumeMl": 21
+          },
+          "items": [
+            "stock-beaker-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "drawVolumeMl",
+          "label": "Mixture drawn into the syringe",
+          "unit": "mL",
+          "min": 0,
+          "help": "The shipped lab's 10 mL.",
+          "valueType": "number",
+          "defaultValue": 10
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "syringe-1",
+          "slots": [
+            "drawVolumeMl"
+          ]
+        },
+        {
+          "itemId": "trial-tube-1",
+          "slots": [
+            "drawVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#stock-beaker-1/label": "{{material.mixture}}",
+        "process/nodes/#draw-mixture-node/description": "Draw {{config.drawVolumeMl}} mL of the mixture from the {{item.stock-beaker-1}} into the {{item.syringe-1}}.",
+        "process/nodes/#insert-nail-node/description": "With the plunger held back, push the {{item.locking-nail-1}} through the hole in the plunger so it stays out.",
+        "process/nodes/#empty-into-tube-node/description": "Take the nail out, open the valve and push the mixture into the {{item.trial-tube-1}} for the display."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "colour-display",
+      "generic": true,
+      "title": "Set Out an Equilibrium Colour Display",
+      "description": "Six coloured trial tubes stood in a rack in rainbow order and shown to the teacher.",
+      "family": "equilibrium",
+      "basedOn": "equilibrium-rainbow-inquiry",
+      "techniqueId": "colour-display-3d",
+      "file": "colour-display-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "display-rack-1",
+          "label": "the display rack",
+          "kind": "sample-rack",
+          "allowedKinds": [
+            "sample-rack"
+          ]
+        },
+        {
+          "itemId": "display-tube-1",
+          "label": "the red trial's test tube",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "display-tube-2",
+          "label": "the orange trial's test tube",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "display-tube-3",
+          "label": "the yellow trial's test tube",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "display-tube-4",
+          "label": "the green trial's test tube",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "display-tube-5",
+          "label": "the blue trial's test tube",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "display-tube-6",
+          "label": "the violet trial's test tube",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [],
+      "settings": [],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "process/nodes/#display-red-node/description": "Stand the {{item.display-tube-1}} in slot 1 of the {{item.display-rack-1}}.",
+        "process/nodes/#display-orange-node/description": "Stand the {{item.display-tube-2}} in slot 2 of the {{item.display-rack-1}}.",
+        "process/nodes/#display-yellow-node/description": "Stand the {{item.display-tube-3}} in slot 3 of the {{item.display-rack-1}}.",
+        "process/nodes/#display-green-node/description": "Stand the {{item.display-tube-4}} in slot 4 of the {{item.display-rack-1}}.",
+        "process/nodes/#display-blue-node/description": "Stand the {{item.display-tube-5}} in slot 5 of the {{item.display-rack-1}}.",
+        "process/nodes/#display-violet-node/description": "Stand the {{item.display-tube-6}} in slot 6 of the {{item.display-rack-1}}."
       }
     }
   ]

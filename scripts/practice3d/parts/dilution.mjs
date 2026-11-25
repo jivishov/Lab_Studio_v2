@@ -1,5 +1,5 @@
 import { applyPreset, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, item, node, technique } from "../common.mjs";
+import { action, emptyContents, item, node, printedLabel, technique, tooSmall } from "../common.mjs";
 
 /**
  * Dilute a Stock Solution, a generic part (stage S19, the weighing and solutions pack, 2026-11-22). The steps are Pack
@@ -304,6 +304,8 @@ const template = technique({
   })),
 });
 
+const WASH_STARTS = "the wash bottle starts with 500 mL of water";
+
 const built = partFrom(template, {
   schemaVersion: 1,
   id: "dilution",
@@ -316,8 +318,10 @@ const built = partFrom(template, {
       itemId: STOCK,
       label: "the bottle of stock solution",
       excludes: [
-        { kind: "distilled-water-bottle", reason: "its model has “Distilled water” written on it, which is not what it holds here" },
-        { kind: "propanol-bottle", reason: "its model has “2-Propanol” written on it, which is not what it holds here" },
+        printedLabel("distilled-water-bottle", "Distilled water"),
+        printedLabel("propanol-bottle", "2-Propanol"),
+        // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
+        tooSmall("dropper-bottle", 30, "the bottle of stock starts with 100 mL"),
       ],
     },
     { itemId: PORTION, label: "the beaker the working portion is poured into" },
@@ -327,11 +331,14 @@ const built = partFrom(template, {
       itemId: WASH,
       label: "the wash bottle of water for filling",
       excludes: [
-        { kind: "propanol-bottle", reason: "its model has “2-Propanol” written on it, which is not what it holds here" },
-        { kind: "reagent-bottle", reason: "it holds 250 mL, and the wash bottle starts with 500 mL of water" },
-        { kind: "sample-bottle", reason: "it holds 125 mL, and the wash bottle starts with 500 mL of water" },
+        printedLabel("propanol-bottle", "2-Propanol"),
+        tooSmall("reagent-bottle", 250, WASH_STARTS),
+        tooSmall("sample-bottle", 125, WASH_STARTS),
         // A liquid source since C19 (2026-11-22), for a solution made up in it.
-        { kind: "volumetric-flask", reason: "it holds 100 mL, and the wash bottle starts with 500 mL of water" },
+        tooSmall("volumetric-flask", 100, WASH_STARTS),
+        // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
+        tooSmall("dropper-bottle", 30, WASH_STARTS),
+        tooSmall("naoh-bottle", 250, WASH_STARTS),
       ],
     },
     { itemId: WATER, label: "the beaker of water the dropping pipette draws from" },

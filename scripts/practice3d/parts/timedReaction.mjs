@@ -1,5 +1,5 @@
 import { applyPreset, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, evidenceEffect, item, node, technique } from "../common.mjs";
+import { action, emptyContents, evidenceEffect, item, node, printedLabel, technique, tooSmall } from "../common.mjs";
 import { blankingSteps, insertCuvette, PHOTOMETER } from "./photometerSteps.mjs";
 
 /**
@@ -211,8 +211,6 @@ const template = technique({
   legacyActionEffects: [evidenceEffect("note-mixing")],
 });
 
-const sameLabel = (kind, words) => ({ kind, reason: `its model has “${words}” written on it, which is not what it holds here` });
-
 const built = partFrom(template, {
   schemaVersion: 1,
   id: "timed-reaction",
@@ -222,10 +220,13 @@ const built = partFrom(template, {
   jobs: [
     { itemId: PHOTOMETER, label: "the spectrophotometer, zeroed before" },
     { itemId: TUBE, label: "the test tube the reaction runs in" },
+    // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
     { itemId: FIRST_BOTTLE, label: "the bottle of the first solution",
-      excludes: [sameLabel("distilled-water-bottle", "Distilled water"), sameLabel("propanol-bottle", "2-Propanol")] },
+      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"),
+        tooSmall("dropper-bottle", 30, "the bottle starts with 40 mL")] },
     { itemId: SECOND_BOTTLE, label: "the bottle of the second solution",
-      excludes: [sameLabel("distilled-water-bottle", "Distilled water"), sameLabel("propanol-bottle", "2-Propanol")] },
+      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"),
+        tooSmall("dropper-bottle", 30, "the bottle starts with 40 mL")] },
     { itemId: FIRST_CYLINDER, label: "the cylinder the first solution is measured in" },
     { itemId: SECOND_CYLINDER, label: "the cylinder the second solution is measured in" },
     { itemId: PIPETTE, label: "the pipette the portion is drawn with" },

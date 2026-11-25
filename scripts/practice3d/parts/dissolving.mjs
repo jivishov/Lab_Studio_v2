@@ -1,5 +1,5 @@
 import { applyPreset, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, evidenceEffect, item, node, technique } from "../common.mjs";
+import { action, emptyContents, evidenceEffect, item, node, printedLabel, technique, tooSmall } from "../common.mjs";
 
 /**
  * Dissolve a Solid, a generic part (stage S19, the weighing and solutions pack, 2026-11-22). It is the step Hard-Water
@@ -232,7 +232,11 @@ const built = partFrom(template, {
     {
       itemId: WATER,
       label: "the bottle the water is measured from",
-      excludes: [{ kind: "propanol-bottle", reason: "its model has “2-Propanol” written on it, which is not what it holds here" }],
+      excludes: [
+        printedLabel("propanol-bottle", "2-Propanol"),
+        // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
+        tooSmall("dropper-bottle", 30, "the water bottle starts with 100 mL"),
+      ],
     },
     {
       itemId: CYLINDER,

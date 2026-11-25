@@ -1,0 +1,253 @@
+{
+  "id": "equilibrium-addition-3d",
+  "title": "Add a Reagent to an Equilibrium Mixture",
+  "learningGoal": "Add a reagent to an equilibrium mixture and see the colour it gives.",
+  "requiredEquipment": [
+    "beaker-250ml",
+    "dropper-bottle"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "stock-beaker-1",
+        "definitionId": "beaker-250ml",
+        "label": "KSCN and water",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "KSCN and water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 40
+        }
+      },
+      {
+        "id": "stress-reagent-1",
+        "definitionId": "dropper-bottle",
+        "label": "0.20 M Fe(NO3)3",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.20 M Fe(NO3)3",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-pale-yellow",
+          "volumeMl": 15
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "add-reagent",
+      "verb": "stressEquilibrium",
+      "label": "Add the reagent to the stock",
+      "parameters": {
+        "sourceDefinitionId": "dropper-bottle",
+        "sourceInstanceId": "stress-reagent-1",
+        "targetDefinitionId": "beaker-250ml",
+        "targetInstanceId": "stock-beaker-1",
+        "resultTargetInstanceId": "stock-beaker-1",
+        "resultTargetDefinitionId": "beaker-250ml",
+        "systemId": "{{config.systemId}}",
+        "stressType": "{{config.stressType}}",
+        "resultVisualState": "{{config.resultLook}}",
+        "resultColorName": "{{config.resultColour}}",
+        "resultLabel": "prepared iron-thiocyanate stock",
+        "note": "The stock contains about 20 mL 0.10 M KSCN, 20 mL water, and exactly five drops of 0.20 M Fe(NO3)3; no drop volume is invented.",
+        "preserveSource": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Add the reagent to the stock: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The reagent is in and the colour is seen.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Add the reagent to the stock",
+        "type": "pourInto",
+        "sourceDefinitionId": "dropper-bottle",
+        "targetDefinitionId": "beaker-250ml"
+      },
+      "atomId": "atom.stressEquilibrium.reagent-stress",
+      "equipmentRoleBindings": {
+        "stress-reagent-source": "dropper-bottle",
+        "equilibrium-vessel": "beaker-250ml"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "add-reagent-node",
+    "nodes": [
+      {
+        "id": "add-reagent-node",
+        "type": "action",
+        "title": "Add the reagent to the stock",
+        "description": "Add the 0.20 M Fe(NO3)3 to the kSCN and water as your teacher set it, and stir. The stock contains about 20 mL 0.10 M KSCN, 20 mL water, and exactly five drops of 0.20 M Fe(NO3)3; no drop volume is invented.",
+        "actionId": "add-reagent",
+        "config": {},
+        "validation": [
+          {
+            "id": "add-reagent-node-done",
+            "type": "actionEvidence",
+            "label": "Action add-reagent was completed.",
+            "actionId": "add-reagent"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Add the reagent to the stock complete.",
+          "retry": "Review Add the reagent to the stock and try again."
+        }
+      }
+    ],
+    "edges": []
+  },
+  "successCriteria": [
+    {
+      "id": "equilibrium-addition-3d-success",
+      "type": "actionEvidence",
+      "label": "Action add-reagent was completed.",
+      "actionId": "add-reagent"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "equilibrium"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "add-reagent-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "add-reagent-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "stress-reagent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "dropper-bottle"
+        ],
+        "sourceInstanceIds": [
+          "stress-reagent-1"
+        ]
+      },
+      {
+        "roleId": "equilibrium-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-250ml"
+        ],
+        "sourceInstanceIds": [
+          "stock-beaker-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "systemId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "iron-thiocyanate"
+      },
+      {
+        "id": "stressType",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "stock-preparation"
+      },
+      {
+        "id": "resultLook",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "equilibrium-orange"
+      },
+      {
+        "id": "resultColour",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "orange"
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [],
+      "requiredValidationRuleIds": [
+        "equilibrium-addition-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": []
+  }
+}

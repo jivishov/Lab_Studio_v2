@@ -348,6 +348,10 @@ describe("The parts library in experiment mode", () => {
         "peroxide-sample-standardized-3d", "standardization-mean-3d", "standardization-mean-of-trials-3d", "sample-mean-3d",
         "sample-mean-of-trials-3d", "indicator-titration-3d", "ph-curve-titration-3d", "drop-count-practice-3d",
         "formal-ph-curve-3d"]],
+      // The qualitative tests pack (S19, 2026-11-25).
+      ["Qualitative analysis", ["water-test-3d", "solvent-test-3d", "dry-test-3d", "property-test-3d"]],
+      ["Equilibrium", ["equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
+        "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
     // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part
@@ -881,8 +885,12 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // flask has none, as Titrate an Acid to an Indicator Endpoint's. Filter by Suction (the vacuum pack, 2026-11-24)
     // added 8, 2 with a choice: the slurry's beaker and the wash bottle; the Büchner funnel, its flask and the pump are
     // each the only kind. Dry to Constant Mass added 10, 2 with a choice: the sink or a waste beaker, and the scoopula
-    // or a spatula, as Dry and Weigh a Precipitate.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 59, all: 180 });
+    // or a spatula, as Dry and Weigh a Precipitate. The qualitative tests pack (2026-11-25) added 49, 20 with a choice:
+    // each test's sample vial, spatula and test liquid, each stock's bottles, cylinder and beaker, and each stress
+    // reagent; the heat and pressure trials and the colour display have none. Its NaOH and dropper bottles also gave nine
+    // jobs of the parts above a choice they did not have: the titrant's bottle in six, and the indicator's dropper
+    // bottle in the three that have one.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 88, all: 229 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

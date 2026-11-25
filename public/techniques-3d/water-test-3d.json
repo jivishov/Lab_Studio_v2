@@ -1,0 +1,830 @@
+{
+  "id": "water-test-3d",
+  "title": "Test a Solid in Water: Solubility, Conductivity and pH",
+  "learningGoal": "Test whether a solid dissolves in water, and whether its solution conducts and is acidic, neutral or basic.",
+  "requiredEquipment": [
+    "small-vial",
+    "test-tube",
+    "spatula",
+    "distilled-water-bottle",
+    "conductivity-tester",
+    "ph-paper",
+    "waste-beaker"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "sample-vial-1",
+        "definitionId": "small-vial",
+        "label": "Known sample K1",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Known sample K1",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "test-tube-1",
+        "definitionId": "test-tube",
+        "label": "Test tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "spatula-1",
+        "definitionId": "spatula",
+        "label": "Spatula",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "test-liquid-1",
+        "definitionId": "distilled-water-bottle",
+        "label": "Distilled water",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 250
+        }
+      },
+      {
+        "id": "conductivity-tester-1",
+        "definitionId": "conductivity-tester",
+        "label": "Conductivity tester",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "ph-paper-1",
+        "definitionId": "ph-paper",
+        "label": "pH paper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "waste-beaker-1",
+        "definitionId": "waste-beaker",
+        "label": "Waste beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "take-portion",
+      "verb": "transfer",
+      "label": "Take a small portion of the sample",
+      "parameters": {
+        "sourceDefinitionId": "small-vial",
+        "sourceInstanceId": "sample-vial-1",
+        "targetDefinitionId": "test-tube",
+        "targetInstanceId": "test-tube-1",
+        "massG": "{{config.portionMassG}}",
+        "massIsPlanTargetNotMeasurement": true,
+        "targetLabel": "Test tube with the sample",
+        "visualState": "granular-solid"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take a small portion of the sample: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "A small portion of the sample is in the test tube.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Take a small portion of the sample",
+        "type": "pourInto",
+        "sourceDefinitionId": "small-vial",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.transfer.microsample-portion",
+      "equipmentRoleBindings": {
+        "sample-source": "small-vial",
+        "bonding-test-vessel": "test-tube",
+        "solid-transfer-tool": "spatula"
+      },
+      "solidTransfer": {
+        "mode": "measured-portion",
+        "destinationRepresentation": "physical"
+      }
+    },
+    {
+      "id": "add-liquid",
+      "verb": "transfer",
+      "label": "Add the test liquid",
+      "parameters": {
+        "sourceDefinitionId": "distilled-water-bottle",
+        "sourceInstanceId": "test-liquid-1",
+        "targetDefinitionId": "test-tube",
+        "targetInstanceId": "test-tube-1",
+        "volumeMl": "{{config.liquidVolumeMl}}",
+        "visualState": "{{config.resultLook}}"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Add the test liquid: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The test liquid is on the sample.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Add the test liquid",
+        "type": "pourInto",
+        "sourceDefinitionId": "distilled-water-bottle",
+        "targetDefinitionId": "test-tube",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.apply-test-solvent",
+      "equipmentRoleBindings": {
+        "bonding-test-solvent-source": "distilled-water-bottle",
+        "bonding-test-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "observe-result",
+      "verb": "observe",
+      "label": "Record whether the solid dissolves in water",
+      "parameters": {
+        "sourceDefinitionId": "test-tube",
+        "sourceInstanceId": "test-tube-1",
+        "tag": "property-test-result",
+        "inputMode": "choice",
+        "inputOptions": [
+          "Dissolves",
+          "Partly dissolves",
+          "Does not dissolve"
+        ],
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Record whether the solid dissolves in water"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record whether the solid dissolves in water: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Your observation is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record whether the solid dissolves in water",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.record-property-test-result",
+      "equipmentRoleBindings": {
+        "bonding-test-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "read-conductivity",
+      "verb": "observe",
+      "label": "Test the solution's conductivity",
+      "parameters": {
+        "sourceDefinitionId": "test-tube",
+        "sourceInstanceId": "test-tube-1",
+        "targetDefinitionId": "conductivity-tester",
+        "targetInstanceId": "conductivity-tester-1",
+        "instrumentInstanceId": "conductivity-tester-1",
+        "teacherPreparedReading": "{{config.conductivityReading}}",
+        "measurementId": "read-conductivity-reading",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Test the solution's conductivity",
+        "inputMode": "choice",
+        "inputOptions": [
+          "Lamp lights",
+          "Lamp stays dark"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Test the solution's conductivity: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The reading is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Test the solution's conductivity",
+        "type": "readInstrument",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "conductivity-tester",
+        "stationId": "conductivity-tester"
+      },
+      "atomId": "atom.observe.read-aqueous-conductivity",
+      "equipmentRoleBindings": {
+        "immersed-probe-instrument": "conductivity-tester",
+        "bonding-test-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "read-ph",
+      "verb": "observe",
+      "label": "Test the solution with pH paper",
+      "parameters": {
+        "sourceDefinitionId": "test-tube",
+        "sourceInstanceId": "test-tube-1",
+        "targetDefinitionId": "ph-paper",
+        "targetInstanceId": "ph-paper-1",
+        "instrumentInstanceId": "ph-paper-1",
+        "teacherPreparedReading": "{{config.phReading}}",
+        "measurementId": "read-ph-reading",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Test the solution with pH paper",
+        "inputMode": "numeric",
+        "inputMin": 0,
+        "inputMax": 14,
+        "inputStep": 1,
+        "unit": "pH"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Test the solution with pH paper: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The reading is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Test the solution with pH paper",
+        "type": "readInstrument",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "ph-paper",
+        "stationId": "ph-paper"
+      },
+      "atomId": "atom.observe.read-ph-indicator",
+      "equipmentRoleBindings": {
+        "ph-indicator-medium": "ph-paper",
+        "bonding-test-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "dispose",
+      "verb": "transfer",
+      "label": "Empty the test tube into the waste",
+      "parameters": {
+        "sourceDefinitionId": "test-tube",
+        "sourceInstanceId": "test-tube-1",
+        "targetDefinitionId": "waste-beaker",
+        "targetInstanceId": "waste-beaker-1",
+        "wasteDestination": "Use the aqueous waste beaker."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Empty the test tube into the waste: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The test tube is emptied into the waste.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Empty the test tube into the waste",
+        "type": "pourInto",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "waste-beaker"
+      },
+      "atomId": "atom.transfer.dispose-to-waste-stream",
+      "equipmentRoleBindings": {
+        "bonding-test-vessel": "test-tube",
+        "waste-receiver": "waste-beaker"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "take-portion-node",
+    "nodes": [
+      {
+        "id": "take-portion-node",
+        "type": "action",
+        "title": "Take a small portion of the sample",
+        "description": "With the spatula, tip about {{config.portionMassG}} g of the known sample K1 into a clean, dry test tube. Each test gets its own fresh portion.",
+        "actionId": "take-portion",
+        "config": {},
+        "validation": [
+          {
+            "id": "take-portion-node-done",
+            "type": "actionEvidence",
+            "label": "Action take-portion was completed.",
+            "actionId": "take-portion"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take a small portion of the sample complete.",
+          "retry": "Review Take a small portion of the sample and try again."
+        }
+      },
+      {
+        "id": "add-liquid-node",
+        "type": "action",
+        "title": "Add the test liquid",
+        "description": "Pour {{config.liquidVolumeMl}} mL of the distilled water onto the portion in the test tube, then flick the tube gently to mix.",
+        "actionId": "add-liquid",
+        "config": {},
+        "validation": [
+          {
+            "id": "add-liquid-node-done",
+            "type": "actionEvidence",
+            "label": "Action add-liquid was completed.",
+            "actionId": "add-liquid"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Add the test liquid complete.",
+          "retry": "Review Add the test liquid and try again."
+        }
+      },
+      {
+        "id": "observe-result-node",
+        "type": "action",
+        "title": "Record whether the solid dissolves in water",
+        "description": "Look at the test tube against a dark background. Record whether the solid dissolves, partly dissolves or does not dissolve.",
+        "actionId": "observe-result",
+        "config": {},
+        "validation": [
+          {
+            "id": "observe-result-node-done",
+            "type": "actionEvidence",
+            "label": "Action observe-result was completed.",
+            "actionId": "observe-result"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record whether the solid dissolves in water complete.",
+          "retry": "Review Record whether the solid dissolves in water and try again."
+        }
+      },
+      {
+        "id": "read-conductivity-node",
+        "type": "action",
+        "title": "Test the solution's conductivity",
+        "description": "Dip the electrodes of the conductivity tester into the liquid in the test tube. Record whether its lamp lights, then rinse the electrodes.",
+        "actionId": "read-conductivity",
+        "config": {},
+        "validation": [
+          {
+            "id": "read-conductivity-node-done",
+            "type": "actionEvidence",
+            "label": "Action read-conductivity was completed.",
+            "actionId": "read-conductivity"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Test the solution's conductivity complete.",
+          "retry": "Review Test the solution's conductivity and try again."
+        }
+      },
+      {
+        "id": "read-ph-node",
+        "type": "action",
+        "title": "Test the solution with pH paper",
+        "description": "Touch a strip of the pH paper to the liquid in the test tube, match its colour on the chart, and record the pH.",
+        "actionId": "read-ph",
+        "config": {},
+        "validation": [
+          {
+            "id": "read-ph-node-done",
+            "type": "actionEvidence",
+            "label": "Action read-ph was completed.",
+            "actionId": "read-ph"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Test the solution with pH paper complete.",
+          "retry": "Review Test the solution with pH paper and try again."
+        }
+      },
+      {
+        "id": "dispose-node",
+        "type": "action",
+        "title": "Empty the test tube into the waste",
+        "description": "Pour the contents of the test tube into the waste beaker. Use the aqueous waste beaker.",
+        "actionId": "dispose",
+        "config": {},
+        "validation": [
+          {
+            "id": "dispose-node-done",
+            "type": "actionEvidence",
+            "label": "Action dispose was completed.",
+            "actionId": "dispose"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Empty the test tube into the waste complete.",
+          "retry": "Review Empty the test tube into the waste and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "take-portion-node",
+        "to": "add-liquid-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "add-liquid-node",
+        "to": "observe-result-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "observe-result-node",
+        "to": "read-conductivity-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "read-conductivity-node",
+        "to": "read-ph-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "read-ph-node",
+        "to": "dispose-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "water-test-3d-success",
+      "type": "actionEvidence",
+      "label": "Action dispose was completed.",
+      "actionId": "dispose"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "qualitative-analysis",
+      "bonding",
+      "water-test"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "take-portion-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "dispose-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "sample-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "small-vial"
+        ],
+        "sourceInstanceIds": [
+          "sample-vial-1"
+        ]
+      },
+      {
+        "roleId": "bonding-test-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "test-tube-1"
+        ]
+      },
+      {
+        "roleId": "solid-transfer-tool",
+        "required": true,
+        "allowedDefinitionIds": [
+          "spatula"
+        ],
+        "sourceInstanceIds": [
+          "spatula-1"
+        ]
+      },
+      {
+        "roleId": "bonding-test-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "distilled-water-bottle"
+        ],
+        "sourceInstanceIds": [
+          "test-liquid-1"
+        ]
+      },
+      {
+        "roleId": "immersed-probe-instrument",
+        "required": true,
+        "allowedDefinitionIds": [
+          "conductivity-tester"
+        ],
+        "sourceInstanceIds": [
+          "conductivity-tester-1"
+        ]
+      },
+      {
+        "roleId": "ph-indicator-medium",
+        "required": true,
+        "allowedDefinitionIds": [
+          "ph-paper"
+        ],
+        "sourceInstanceIds": [
+          "ph-paper-1"
+        ]
+      },
+      {
+        "roleId": "waste-receiver",
+        "required": true,
+        "allowedDefinitionIds": [
+          "waste-beaker"
+        ],
+        "sourceInstanceIds": [
+          "waste-beaker-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "portionMassG",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.1
+      },
+      {
+        "id": "liquidVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 3
+      },
+      {
+        "id": "resultLook",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "clear-solution"
+      },
+      {
+        "id": "conductivityReading",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "Lamp lights"
+      },
+      {
+        "id": "phReading",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 7
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [],
+      "requiredValidationRuleIds": [
+        "water-test-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": []
+  }
+}

@@ -1,0 +1,825 @@
+{
+  "id": "colour-display-3d",
+  "title": "Set Out an Equilibrium Colour Display",
+  "learningGoal": "Arrange six stressed equilibrium mixtures in rainbow order as evidence for the shifts that made them.",
+  "requiredEquipment": [
+    "sample-rack",
+    "test-tube"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "display-rack-1",
+        "definitionId": "sample-rack",
+        "label": "Display rack",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "display-tube-1",
+        "definitionId": "test-tube",
+        "label": "Red trial tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "red equilibrium trial",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-red",
+          "volumeMl": 3
+        }
+      },
+      {
+        "id": "display-tube-2",
+        "definitionId": "test-tube",
+        "label": "Orange trial tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "orange equilibrium trial",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-yellow-orange",
+          "volumeMl": 3
+        }
+      },
+      {
+        "id": "display-tube-3",
+        "definitionId": "test-tube",
+        "label": "Yellow trial tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "yellow equilibrium trial",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-yellow",
+          "volumeMl": 3
+        }
+      },
+      {
+        "id": "display-tube-4",
+        "definitionId": "test-tube",
+        "label": "Green trial tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "green equilibrium trial",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-green",
+          "volumeMl": 3
+        }
+      },
+      {
+        "id": "display-tube-5",
+        "definitionId": "test-tube",
+        "label": "Blue trial tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "blue equilibrium trial",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-blue",
+          "volumeMl": 3
+        }
+      },
+      {
+        "id": "display-tube-6",
+        "definitionId": "test-tube",
+        "label": "Violet trial tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "violet equilibrium trial",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-violet",
+          "volumeMl": 3
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "display-red",
+      "verb": "place",
+      "label": "Put the red tube in slot 1",
+      "parameters": {
+        "equipmentInstanceId": "display-tube-1",
+        "equipmentDefinitionId": "test-tube",
+        "targetInstanceId": "display-rack-1",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the red tube in slot 1: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The tube is in its slot.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "placement"
+      ],
+      "interaction": {
+        "accessibleLabel": "Put the red tube in slot 1",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-1"
+      },
+      "atomId": "atom.place.equilibrium-display-tube",
+      "equipmentRoleBindings": {
+        "equilibrium-vessel": "test-tube",
+        "equilibrium-rack": "sample-rack"
+      }
+    },
+    {
+      "id": "display-orange",
+      "verb": "place",
+      "label": "Put the orange tube in slot 2",
+      "parameters": {
+        "equipmentInstanceId": "display-tube-2",
+        "equipmentDefinitionId": "test-tube",
+        "targetInstanceId": "display-rack-1",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-2"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the orange tube in slot 2: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The tube is in its slot.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "placement"
+      ],
+      "interaction": {
+        "accessibleLabel": "Put the orange tube in slot 2",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-2"
+      },
+      "atomId": "atom.place.equilibrium-display-tube",
+      "equipmentRoleBindings": {
+        "equilibrium-vessel": "test-tube",
+        "equilibrium-rack": "sample-rack"
+      }
+    },
+    {
+      "id": "display-yellow",
+      "verb": "place",
+      "label": "Put the yellow tube in slot 3",
+      "parameters": {
+        "equipmentInstanceId": "display-tube-3",
+        "equipmentDefinitionId": "test-tube",
+        "targetInstanceId": "display-rack-1",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-3"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the yellow tube in slot 3: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The tube is in its slot.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "placement"
+      ],
+      "interaction": {
+        "accessibleLabel": "Put the yellow tube in slot 3",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-3"
+      },
+      "atomId": "atom.place.equilibrium-display-tube",
+      "equipmentRoleBindings": {
+        "equilibrium-vessel": "test-tube",
+        "equilibrium-rack": "sample-rack"
+      }
+    },
+    {
+      "id": "display-green",
+      "verb": "place",
+      "label": "Put the green tube in slot 4",
+      "parameters": {
+        "equipmentInstanceId": "display-tube-4",
+        "equipmentDefinitionId": "test-tube",
+        "targetInstanceId": "display-rack-1",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-4"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the green tube in slot 4: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The tube is in its slot.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "placement"
+      ],
+      "interaction": {
+        "accessibleLabel": "Put the green tube in slot 4",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-4"
+      },
+      "atomId": "atom.place.equilibrium-display-tube",
+      "equipmentRoleBindings": {
+        "equilibrium-vessel": "test-tube",
+        "equilibrium-rack": "sample-rack"
+      }
+    },
+    {
+      "id": "display-blue",
+      "verb": "place",
+      "label": "Put the blue tube in slot 5",
+      "parameters": {
+        "equipmentInstanceId": "display-tube-5",
+        "equipmentDefinitionId": "test-tube",
+        "targetInstanceId": "display-rack-1",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-5"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the blue tube in slot 5: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The tube is in its slot.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "placement"
+      ],
+      "interaction": {
+        "accessibleLabel": "Put the blue tube in slot 5",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-5"
+      },
+      "atomId": "atom.place.equilibrium-display-tube",
+      "equipmentRoleBindings": {
+        "equilibrium-vessel": "test-tube",
+        "equilibrium-rack": "sample-rack"
+      }
+    },
+    {
+      "id": "display-violet",
+      "verb": "place",
+      "label": "Put the violet tube in slot 6",
+      "parameters": {
+        "equipmentInstanceId": "display-tube-6",
+        "equipmentDefinitionId": "test-tube",
+        "targetInstanceId": "display-rack-1",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-6"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the violet tube in slot 6: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The tube is in its slot.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "placement"
+      ],
+      "interaction": {
+        "accessibleLabel": "Put the violet tube in slot 6",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "sample-rack",
+        "snapZoneId": "sample-rack-slot-6"
+      },
+      "atomId": "atom.place.equilibrium-display-tube",
+      "equipmentRoleBindings": {
+        "equilibrium-vessel": "test-tube",
+        "equilibrium-rack": "sample-rack"
+      }
+    },
+    {
+      "id": "submit-display",
+      "verb": "observe",
+      "label": "Show the display to your teacher",
+      "parameters": {
+        "displayRackInstanceId": "display-rack-1",
+        "displaySlotIds": [
+          "sample-rack-slot-1",
+          "sample-rack-slot-2",
+          "sample-rack-slot-3",
+          "sample-rack-slot-4",
+          "sample-rack-slot-5",
+          "sample-rack-slot-6"
+        ],
+        "displayColorNames": [
+          "red",
+          "orange",
+          "yellow",
+          "green",
+          "blue",
+          "violet"
+        ],
+        "note": "Teacher review requested for a six-color display supported by predictions, approved stresses, observations, equations, chemical explanations, uncertainty, and a stress-diversity rationale."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Show the display to your teacher: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The display is complete.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Show the display to your teacher",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "display-red-node",
+    "nodes": [
+      {
+        "id": "display-red-node",
+        "type": "action",
+        "title": "Put the red tube in slot 1",
+        "description": "Stand the red trial tube in slot 1 of the display rack.",
+        "actionId": "display-red",
+        "config": {},
+        "validation": [
+          {
+            "id": "display-red-node-done",
+            "type": "actionEvidence",
+            "label": "Action display-red was completed.",
+            "actionId": "display-red"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put the red tube in slot 1 complete.",
+          "retry": "Review Put the red tube in slot 1 and try again."
+        }
+      },
+      {
+        "id": "display-orange-node",
+        "type": "action",
+        "title": "Put the orange tube in slot 2",
+        "description": "Stand the orange trial tube in slot 2 of the display rack.",
+        "actionId": "display-orange",
+        "config": {},
+        "validation": [
+          {
+            "id": "display-orange-node-done",
+            "type": "actionEvidence",
+            "label": "Action display-orange was completed.",
+            "actionId": "display-orange"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put the orange tube in slot 2 complete.",
+          "retry": "Review Put the orange tube in slot 2 and try again."
+        }
+      },
+      {
+        "id": "display-yellow-node",
+        "type": "action",
+        "title": "Put the yellow tube in slot 3",
+        "description": "Stand the yellow trial tube in slot 3 of the display rack.",
+        "actionId": "display-yellow",
+        "config": {},
+        "validation": [
+          {
+            "id": "display-yellow-node-done",
+            "type": "actionEvidence",
+            "label": "Action display-yellow was completed.",
+            "actionId": "display-yellow"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put the yellow tube in slot 3 complete.",
+          "retry": "Review Put the yellow tube in slot 3 and try again."
+        }
+      },
+      {
+        "id": "display-green-node",
+        "type": "action",
+        "title": "Put the green tube in slot 4",
+        "description": "Stand the green trial tube in slot 4 of the display rack.",
+        "actionId": "display-green",
+        "config": {},
+        "validation": [
+          {
+            "id": "display-green-node-done",
+            "type": "actionEvidence",
+            "label": "Action display-green was completed.",
+            "actionId": "display-green"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put the green tube in slot 4 complete.",
+          "retry": "Review Put the green tube in slot 4 and try again."
+        }
+      },
+      {
+        "id": "display-blue-node",
+        "type": "action",
+        "title": "Put the blue tube in slot 5",
+        "description": "Stand the blue trial tube in slot 5 of the display rack.",
+        "actionId": "display-blue",
+        "config": {},
+        "validation": [
+          {
+            "id": "display-blue-node-done",
+            "type": "actionEvidence",
+            "label": "Action display-blue was completed.",
+            "actionId": "display-blue"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put the blue tube in slot 5 complete.",
+          "retry": "Review Put the blue tube in slot 5 and try again."
+        }
+      },
+      {
+        "id": "display-violet-node",
+        "type": "action",
+        "title": "Put the violet tube in slot 6",
+        "description": "Stand the violet trial tube in slot 6 of the display rack.",
+        "actionId": "display-violet",
+        "config": {},
+        "validation": [
+          {
+            "id": "display-violet-node-done",
+            "type": "actionEvidence",
+            "label": "Action display-violet was completed.",
+            "actionId": "display-violet"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put the violet tube in slot 6 complete.",
+          "retry": "Review Put the violet tube in slot 6 and try again."
+        }
+      },
+      {
+        "id": "submit-display-node",
+        "type": "action",
+        "title": "Show the display to your teacher",
+        "description": "Check the six tubes run red, orange, yellow, green, blue and violet, then show the display to your teacher.",
+        "actionId": "submit-display",
+        "config": {},
+        "validation": [
+          {
+            "id": "submit-display-node-done",
+            "type": "actionEvidence",
+            "label": "Action submit-display was completed.",
+            "actionId": "submit-display"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Show the display to your teacher complete.",
+          "retry": "Review Show the display to your teacher and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "display-red-node",
+        "to": "display-orange-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "display-orange-node",
+        "to": "display-yellow-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "display-yellow-node",
+        "to": "display-green-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "display-green-node",
+        "to": "display-blue-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "display-blue-node",
+        "to": "display-violet-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "display-violet-node",
+        "to": "submit-display-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "colour-display-3d-success",
+      "type": "actionEvidence",
+      "label": "Action submit-display was completed.",
+      "actionId": "submit-display"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "equilibrium"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "display-red-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "submit-display-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "equilibrium-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "display-tube-1",
+          "display-tube-2",
+          "display-tube-3",
+          "display-tube-4",
+          "display-tube-5",
+          "display-tube-6"
+        ]
+      },
+      {
+        "roleId": "equilibrium-rack",
+        "required": true,
+        "allowedDefinitionIds": [
+          "sample-rack"
+        ],
+        "sourceInstanceIds": [
+          "display-rack-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [],
+      "requiredValidationRuleIds": [
+        "colour-display-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "submit-display",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -80,6 +80,17 @@ const TWINS = [
   { module: "./parts/formalPhCurve.mjs", basedOn: "ph-volume-formal-titration-trial" },
   { module: "./parts/vacuumFiltration.mjs", basedOn: "gravimetric-vacuum-filtration" },
   { module: "./parts/constantMassDrying.mjs", basedOn: "two-stage-precipitate-drying" },
+  { module: "./parts/waterTest.mjs", basedOn: "bonding-solids-tests" },
+  { module: "./parts/solventTest.mjs", basedOn: "bonding-solids-tests" },
+  { module: "./parts/dryTest.mjs", basedOn: "bonding-solids-tests" },
+  { module: "./parts/propertyTest.mjs", basedOn: "quick-ache-property-evidence" },
+  { module: "./parts/equilibriumMixture.mjs", basedOn: "equilibrium-rainbow-inquiry" },
+  { module: "./parts/solidMixture.mjs", basedOn: "equilibrium-rainbow-inquiry" },
+  { module: "./parts/equilibriumAddition.mjs", basedOn: "equilibrium-rainbow-inquiry" },
+  { module: "./parts/equilibriumTrial.mjs", basedOn: "equilibrium-rainbow-inquiry" },
+  { module: "./parts/heatTrial.mjs", basedOn: "equilibrium-rainbow-inquiry" },
+  { module: "./parts/syringePressure.mjs", basedOn: "equilibrium-rainbow-inquiry" },
+  { module: "./parts/colourDisplay.mjs", basedOn: "equilibrium-rainbow-inquiry" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */

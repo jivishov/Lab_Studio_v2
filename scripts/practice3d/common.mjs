@@ -129,6 +129,16 @@ export const zeroEmptyBalance = (id, balanceInstanceId, decimals = 3) => [
     { notebookTag: `${id}-done` }),
 ];
 
+/** A kind a job sheet leaves out because its model has a contents name written on it that its item does not hold. */
+export const printedLabel = (kind, words) =>
+  ({ kind, reason: `its model has “${words}” written on it, which is not what it holds here` });
+
+/**
+ * A kind a job sheet leaves out because it holds less than the job's item starts with, in the words the sheets use
+ * (S19, the qualitative pack, 2026-11-25): "it holds 30 mL, and the bottle of acid starts with 120 mL".
+ */
+export const tooSmall = (kind, holdsMl, startsWith) => ({ kind, reason: `it holds ${holdsMl} mL, and ${startsWith}` });
+
 /** The legacy effect of a record or observation that writes only evidence (the policy allows these for records). */
 export const evidenceEffect = (actionId) => ({
   actionId,

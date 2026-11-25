@@ -1,0 +1,467 @@
+{
+  "id": "property-test-3d",
+  "title": "Test a Solid with a Reagent",
+  "learningGoal": "Observe how a pure component responds to a teacher-approved test reagent, as evidence for identifying it in a mixture.",
+  "requiredEquipment": [
+    "small-vial",
+    "test-tube",
+    "spatula",
+    "reagent-bottle-1l"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "sample-vial-1",
+        "definitionId": "small-vial",
+        "label": "Known sample K1",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Known sample K1",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "test-tube-1",
+        "definitionId": "test-tube",
+        "label": "Test tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "spatula-1",
+        "definitionId": "spatula",
+        "label": "Spatula",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "test-liquid-1",
+        "definitionId": "reagent-bottle-1l",
+        "label": "Teacher-approved test reagent",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Teacher-approved test reagent",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 1000
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "take-portion",
+      "verb": "transfer",
+      "label": "Take a small portion of the sample",
+      "parameters": {
+        "sourceDefinitionId": "small-vial",
+        "sourceInstanceId": "sample-vial-1",
+        "targetDefinitionId": "test-tube",
+        "targetInstanceId": "test-tube-1",
+        "massG": "{{config.portionMassG}}",
+        "massIsPlanTargetNotMeasurement": true,
+        "targetLabel": "Test tube with the sample",
+        "visualState": "granular-solid"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take a small portion of the sample: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "A small portion of the sample is in the test tube.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Take a small portion of the sample",
+        "type": "pourInto",
+        "sourceDefinitionId": "small-vial",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.transfer.microsample-portion",
+      "equipmentRoleBindings": {
+        "sample-source": "small-vial",
+        "bonding-test-vessel": "test-tube",
+        "solid-transfer-tool": "spatula"
+      },
+      "solidTransfer": {
+        "mode": "measured-portion",
+        "destinationRepresentation": "physical"
+      }
+    },
+    {
+      "id": "add-liquid",
+      "verb": "transfer",
+      "label": "Add the test liquid",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle-1l",
+        "sourceInstanceId": "test-liquid-1",
+        "targetDefinitionId": "test-tube",
+        "targetInstanceId": "test-tube-1",
+        "volumeMl": "{{config.liquidVolumeMl}}",
+        "visualState": "{{config.resultLook}}"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Add the test liquid: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The test liquid is on the sample.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Add the test liquid",
+        "type": "pourInto",
+        "sourceDefinitionId": "reagent-bottle-1l",
+        "targetDefinitionId": "test-tube",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.apply-test-solvent",
+      "equipmentRoleBindings": {
+        "bonding-test-solvent-source": "reagent-bottle-1l",
+        "bonding-test-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "observe-result",
+      "verb": "observe",
+      "label": "Directly observed property-test result",
+      "parameters": {
+        "sourceDefinitionId": "test-tube",
+        "sourceInstanceId": "test-tube-1",
+        "tag": "property-test-result",
+        "inputMode": "text",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Directly observed property-test result"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Directly observed property-test result: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Your observation is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Directly observed property-test result",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.observe.record-property-test-result",
+      "equipmentRoleBindings": {
+        "bonding-test-vessel": "test-tube"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "take-portion-node",
+    "nodes": [
+      {
+        "id": "take-portion-node",
+        "type": "action",
+        "title": "Take a small portion of the sample",
+        "description": "With the spatula, tip about {{config.portionMassG}} g of the known sample K1 into a clean, dry test tube. Each test gets its own fresh portion.",
+        "actionId": "take-portion",
+        "config": {},
+        "validation": [
+          {
+            "id": "take-portion-node-done",
+            "type": "actionEvidence",
+            "label": "Action take-portion was completed.",
+            "actionId": "take-portion"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take a small portion of the sample complete.",
+          "retry": "Review Take a small portion of the sample and try again."
+        }
+      },
+      {
+        "id": "add-liquid-node",
+        "type": "action",
+        "title": "Add the test liquid",
+        "description": "Pour {{config.liquidVolumeMl}} mL of the teacher-approved test reagent onto the portion in the test tube, then flick the tube gently to mix.",
+        "actionId": "add-liquid",
+        "config": {},
+        "validation": [
+          {
+            "id": "add-liquid-node-done",
+            "type": "actionEvidence",
+            "label": "Action add-liquid was completed.",
+            "actionId": "add-liquid"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Add the test liquid complete.",
+          "retry": "Review Add the test liquid and try again."
+        }
+      },
+      {
+        "id": "observe-result-node",
+        "type": "action",
+        "title": "Directly observed property-test result",
+        "description": "Look closely at the test tube and describe what you see in your own words: whether the solid dissolves, any colour, bubbles or solid left.",
+        "actionId": "observe-result",
+        "config": {},
+        "validation": [
+          {
+            "id": "observe-result-node-done",
+            "type": "actionEvidence",
+            "label": "Action observe-result was completed.",
+            "actionId": "observe-result"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Directly observed property-test result complete.",
+          "retry": "Review Directly observed property-test result and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "take-portion-node",
+        "to": "add-liquid-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "add-liquid-node",
+        "to": "observe-result-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "property-test-3d-success",
+      "type": "actionEvidence",
+      "label": "Action observe-result was completed.",
+      "actionId": "observe-result"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "qualitative-analysis",
+      "quick-ache",
+      "property-test"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "take-portion-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "observe-result-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "sample-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "small-vial"
+        ],
+        "sourceInstanceIds": [
+          "sample-vial-1"
+        ]
+      },
+      {
+        "roleId": "bonding-test-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "test-tube-1"
+        ]
+      },
+      {
+        "roleId": "solid-transfer-tool",
+        "required": true,
+        "allowedDefinitionIds": [
+          "spatula"
+        ],
+        "sourceInstanceIds": [
+          "spatula-1"
+        ]
+      },
+      {
+        "roleId": "bonding-test-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "reagent-bottle-1l"
+        ],
+        "sourceInstanceIds": [
+          "test-liquid-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "portionMassG",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.1
+      },
+      {
+        "id": "liquidVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 3
+      },
+      {
+        "id": "resultLook",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "clear-solution"
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [],
+      "requiredValidationRuleIds": [
+        "property-test-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": []
+  }
+}

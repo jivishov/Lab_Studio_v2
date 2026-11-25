@@ -1,0 +1,512 @@
+{
+  "id": "dry-test-3d",
+  "title": "Test a Dry Solid: Magnetism and Melting",
+  "learningGoal": "Test whether a solid is attracted to a magnet and whether it melts on gentle heating.",
+  "requiredEquipment": [
+    "small-vial",
+    "test-tube",
+    "spatula",
+    "magnet",
+    "melting-point-apparatus"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "sample-vial-1",
+        "definitionId": "small-vial",
+        "label": "Known sample K1",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Known sample K1",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "test-tube-1",
+        "definitionId": "test-tube",
+        "label": "Test tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "spatula-1",
+        "definitionId": "spatula",
+        "label": "Spatula",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "magnet-1",
+        "definitionId": "magnet",
+        "label": "Magnet",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "melting-point-apparatus-1",
+        "definitionId": "melting-point-apparatus",
+        "label": "Melting point apparatus",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "take-portion",
+      "verb": "transfer",
+      "label": "Take a small portion of the sample",
+      "parameters": {
+        "sourceDefinitionId": "small-vial",
+        "sourceInstanceId": "sample-vial-1",
+        "targetDefinitionId": "test-tube",
+        "targetInstanceId": "test-tube-1",
+        "massG": "{{config.portionMassG}}",
+        "massIsPlanTargetNotMeasurement": true,
+        "targetLabel": "Test tube with the sample",
+        "visualState": "granular-solid"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take a small portion of the sample: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "A small portion of the sample is in the test tube.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Take a small portion of the sample",
+        "type": "pourInto",
+        "sourceDefinitionId": "small-vial",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.transfer.microsample-portion",
+      "equipmentRoleBindings": {
+        "sample-source": "small-vial",
+        "bonding-test-vessel": "test-tube",
+        "solid-transfer-tool": "spatula"
+      },
+      "solidTransfer": {
+        "mode": "measured-portion",
+        "destinationRepresentation": "physical"
+      }
+    },
+    {
+      "id": "test-magnet",
+      "verb": "observe",
+      "label": "Test the solid with the magnet",
+      "parameters": {
+        "sourceDefinitionId": "test-tube",
+        "sourceInstanceId": "test-tube-1",
+        "targetDefinitionId": "magnet",
+        "targetInstanceId": "magnet-1",
+        "instrumentInstanceId": "magnet-1",
+        "teacherPreparedReading": "{{config.magnetReading}}",
+        "measurementId": "test-magnet-reading",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Test the solid with the magnet",
+        "inputMode": "choice",
+        "inputOptions": [
+          "Attracted",
+          "Not attracted"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Test the solid with the magnet: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The reading is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Test the solid with the magnet",
+        "type": "readInstrument",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "magnet",
+        "stationId": "magnet"
+      },
+      "atomId": "atom.observe.test-magnetic-response",
+      "equipmentRoleBindings": {
+        "magnetic-response-tool": "magnet",
+        "bonding-test-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "read-melting",
+      "verb": "observe",
+      "label": "Heat the solid in the melting point apparatus",
+      "parameters": {
+        "sourceDefinitionId": "test-tube",
+        "sourceInstanceId": "test-tube-1",
+        "targetDefinitionId": "melting-point-apparatus",
+        "targetInstanceId": "melting-point-apparatus-1",
+        "instrumentInstanceId": "melting-point-apparatus-1",
+        "teacherPreparedReading": "{{config.meltingReading}}",
+        "measurementId": "read-melting-reading",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Heat the solid in the melting point apparatus",
+        "inputMode": "choice",
+        "inputOptions": [
+          "Melts",
+          "Does not melt"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Heat the solid in the melting point apparatus: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The reading is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Heat the solid in the melting point apparatus",
+        "type": "readInstrument",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "melting-point-apparatus",
+        "stationId": "melting-point-apparatus"
+      },
+      "atomId": "atom.observe.read-melting-behavior",
+      "equipmentRoleBindings": {
+        "melting-point-instrument": "melting-point-apparatus",
+        "bonding-test-vessel": "test-tube"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "take-portion-node",
+    "nodes": [
+      {
+        "id": "take-portion-node",
+        "type": "action",
+        "title": "Take a small portion of the sample",
+        "description": "With the spatula, tip about {{config.portionMassG}} g of the known sample K1 into a clean, dry test tube. Each test gets its own fresh portion.",
+        "actionId": "take-portion",
+        "config": {},
+        "validation": [
+          {
+            "id": "take-portion-node-done",
+            "type": "actionEvidence",
+            "label": "Action take-portion was completed.",
+            "actionId": "take-portion"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take a small portion of the sample complete.",
+          "retry": "Review Take a small portion of the sample and try again."
+        }
+      },
+      {
+        "id": "test-magnet-node",
+        "type": "action",
+        "title": "Test the solid with the magnet",
+        "description": "Hold the magnet against the outside of the test tube, next to the solid. Record whether the solid is pulled toward it.",
+        "actionId": "test-magnet",
+        "config": {},
+        "validation": [
+          {
+            "id": "test-magnet-node-done",
+            "type": "actionEvidence",
+            "label": "Action test-magnet was completed.",
+            "actionId": "test-magnet"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Test the solid with the magnet complete.",
+          "retry": "Review Test the solid with the magnet and try again."
+        }
+      },
+      {
+        "id": "read-melting-node",
+        "type": "action",
+        "title": "Heat the solid in the melting point apparatus",
+        "description": "Put a little of the solid in the melting point apparatus and heat it as your teacher set the apparatus up. Record whether it melts.",
+        "actionId": "read-melting",
+        "config": {},
+        "validation": [
+          {
+            "id": "read-melting-node-done",
+            "type": "actionEvidence",
+            "label": "Action read-melting was completed.",
+            "actionId": "read-melting"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Heat the solid in the melting point apparatus complete.",
+          "retry": "Review Heat the solid in the melting point apparatus and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "take-portion-node",
+        "to": "test-magnet-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "test-magnet-node",
+        "to": "read-melting-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "dry-test-3d-success",
+      "type": "actionEvidence",
+      "label": "Action read-melting was completed.",
+      "actionId": "read-melting"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "qualitative-analysis",
+      "bonding",
+      "dry-test"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "take-portion-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "read-melting-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "sample-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "small-vial"
+        ],
+        "sourceInstanceIds": [
+          "sample-vial-1"
+        ]
+      },
+      {
+        "roleId": "bonding-test-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "test-tube-1"
+        ]
+      },
+      {
+        "roleId": "solid-transfer-tool",
+        "required": true,
+        "allowedDefinitionIds": [
+          "spatula"
+        ],
+        "sourceInstanceIds": [
+          "spatula-1"
+        ]
+      },
+      {
+        "roleId": "magnetic-response-tool",
+        "required": true,
+        "allowedDefinitionIds": [
+          "magnet"
+        ],
+        "sourceInstanceIds": [
+          "magnet-1"
+        ]
+      },
+      {
+        "roleId": "melting-point-instrument",
+        "required": true,
+        "allowedDefinitionIds": [
+          "melting-point-apparatus"
+        ],
+        "sourceInstanceIds": [
+          "melting-point-apparatus-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "portionMassG",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.1
+      },
+      {
+        "id": "magnetReading",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "Not attracted"
+      },
+      {
+        "id": "meltingReading",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "Does not melt"
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [],
+      "requiredValidationRuleIds": [
+        "dry-test-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": []
+  }
+}

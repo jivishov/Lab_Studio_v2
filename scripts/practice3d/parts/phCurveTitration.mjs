@@ -1,5 +1,5 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { emptyContents, item, technique } from "../common.mjs";
+import { emptyContents, item, technique, tooSmall } from "../common.mjs";
 import {
   ANALYTE_BOTTLE, BEVERAGE_A, BEVERAGE_NAOH, BURETTE, ENDPOINT_SETTINGS, ENDPOINT_SLOTS, FLASK, FUNNEL, INDICATOR, INDICATOR_PH_SETTINGS,
   INDICATOR_PH_SLOTS, PH_METER, PIPETTE, STAND, TITRANT_BOTTLE, WASH, WASTE, curveTrialBench, materialOf, titrationTrial,
@@ -103,7 +103,9 @@ const built = partFrom(template, {
     { itemId: BURETTE, label: "the burette" },
     { itemId: FLASK, label: "the flask the titration is done in" },
     { itemId: TITRANT_BOTTLE, label: "the bottle of titrant" },
-    { itemId: ANALYTE_BOTTLE, label: "the bottle of acid" },
+    // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
+    { itemId: ANALYTE_BOTTLE, label: "the bottle of acid",
+      excludes: [tooSmall("dropper-bottle", 30, "the bottle of acid starts with 100 mL")] },
     { itemId: PIPETTE, label: "the pipette the acid is measured with" },
     { itemId: INDICATOR, label: "the indicator's dropper bottle" },
     { itemId: PH_METER, label: "the pH meter" },

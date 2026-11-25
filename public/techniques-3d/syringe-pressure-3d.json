@@ -1,0 +1,1074 @@
+{
+  "id": "syringe-pressure-3d",
+  "title": "Lower the Pressure on a Gas Equilibrium",
+  "learningGoal": "Lower the pressure over soda water in a sealed syringe and see the indicator show carbon dioxide leaving the solution.",
+  "requiredEquipment": [
+    "beaker-250ml",
+    "luer-lock-syringe",
+    "locking-nail",
+    "test-tube"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "stock-beaker-1",
+        "definitionId": "beaker-250ml",
+        "label": "Soda water and methyl red",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Soda water and methyl red",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-red",
+          "volumeMl": 21
+        }
+      },
+      {
+        "id": "syringe-1",
+        "definitionId": "luer-lock-syringe",
+        "label": "Modified Luer Lock syringe",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "locking-nail-1",
+        "definitionId": "locking-nail",
+        "label": "Locking nail",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "trial-tube-1",
+        "definitionId": "test-tube",
+        "label": "Test tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "draw-mixture",
+      "verb": "transfer",
+      "label": "Draw the mixture into the syringe",
+      "parameters": {
+        "sourceDefinitionId": "beaker-250ml",
+        "sourceInstanceId": "stock-beaker-1",
+        "targetDefinitionId": "luer-lock-syringe",
+        "targetInstanceId": "syringe-1",
+        "volumeMl": "{{config.drawVolumeMl}}",
+        "visualState": "equilibrium-red"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Draw the mixture into the syringe: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The mixture is moved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Draw the mixture into the syringe",
+        "type": "pourInto",
+        "sourceDefinitionId": "beaker-250ml",
+        "targetDefinitionId": "luer-lock-syringe",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.equilibrium-mixture-portion",
+      "equipmentRoleBindings": {
+        "equilibrium-mixture-source": "beaker-250ml",
+        "equilibrium-mixture-receiver": "luer-lock-syringe"
+      }
+    },
+    {
+      "id": "invert-syringe",
+      "verb": "stressEquilibrium",
+      "label": "Turn the syringe outlet up",
+      "parameters": {
+        "targetDefinitionId": "luer-lock-syringe",
+        "targetInstanceId": "syringe-1",
+        "resultTargetInstanceId": "syringe-1",
+        "resultTargetDefinitionId": "luer-lock-syringe",
+        "systemId": "soda-water",
+        "stressType": "apparatus-state",
+        "resultVisualState": "equilibrium-red",
+        "resultColorName": "red",
+        "resultLabel": "inverted soda and methyl red syringe",
+        "note": "The syringe is inverted before gas expulsion; the equilibrium stress has not yet been applied.",
+        "preserveSource": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Turn the syringe outlet up: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Done.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Turn the syringe outlet up",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      },
+      "atomId": "atom.stressEquilibrium.syringe-manipulation",
+      "equipmentRoleBindings": {
+        "equilibrium-vessel": "luer-lock-syringe"
+      }
+    },
+    {
+      "id": "expel-gas",
+      "verb": "stressEquilibrium",
+      "label": "Push the plunger to expel the gas",
+      "parameters": {
+        "targetDefinitionId": "luer-lock-syringe",
+        "targetInstanceId": "syringe-1",
+        "resultTargetInstanceId": "syringe-1",
+        "resultTargetDefinitionId": "luer-lock-syringe",
+        "systemId": "soda-water",
+        "stressType": "apparatus-state",
+        "resultVisualState": "equilibrium-red",
+        "resultColorName": "red",
+        "resultLabel": "gas-expelled soda and methyl red syringe",
+        "note": "Gas is expelled while the outlet is upward and before the valve is closed.",
+        "preserveSource": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Push the plunger to expel the gas: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Done.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Push the plunger to expel the gas",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      },
+      "atomId": "atom.stressEquilibrium.syringe-manipulation",
+      "equipmentRoleBindings": {
+        "equilibrium-vessel": "luer-lock-syringe"
+      }
+    },
+    {
+      "id": "close-valve",
+      "verb": "stressEquilibrium",
+      "label": "Close the Luer Lock valve",
+      "parameters": {
+        "targetDefinitionId": "luer-lock-syringe",
+        "targetInstanceId": "syringe-1",
+        "resultTargetInstanceId": "syringe-1",
+        "resultTargetDefinitionId": "luer-lock-syringe",
+        "systemId": "soda-water",
+        "stressType": "apparatus-state",
+        "resultVisualState": "equilibrium-red",
+        "resultColorName": "red",
+        "resultLabel": "sealed soda and methyl red syringe",
+        "note": "The valve is closed only after gas expulsion; pulling against an open valve would not create the intended pressure change.",
+        "preserveSource": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Close the Luer Lock valve: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Done.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Close the Luer Lock valve",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      },
+      "atomId": "atom.stressEquilibrium.syringe-manipulation",
+      "equipmentRoleBindings": {
+        "equilibrium-vessel": "luer-lock-syringe"
+      }
+    },
+    {
+      "id": "point-away",
+      "verb": "observe",
+      "label": "Point the syringe away from people",
+      "parameters": {
+        "note": "The sealed syringe is directed toward the wall or floor before the plunger is pulled.",
+        "tag": "point-away",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputMode": "choice",
+        "inputOptions": [
+          "Syringe pointed away from people"
+        ],
+        "inputLabel": "Point the syringe away from people"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Point the syringe away from people: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "It is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Point the syringe away from people",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      }
+    },
+    {
+      "id": "pull-plunger",
+      "verb": "stressEquilibrium",
+      "label": "Pull the plunger back and hold it",
+      "parameters": {
+        "targetDefinitionId": "luer-lock-syringe",
+        "targetInstanceId": "syringe-1",
+        "resultTargetInstanceId": "syringe-1",
+        "resultTargetDefinitionId": "luer-lock-syringe",
+        "systemId": "soda-water",
+        "stressType": "pressure-volume",
+        "resultVisualState": "equilibrium-orange",
+        "resultColorName": "orange",
+        "resultLabel": "expanded lower-pressure soda and methyl red syringe",
+        "note": "Increasing gas volume lowers pressure and favors transfer of CO2 from solution to the gas phase; the color change is qualitative.",
+        "preserveSource": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pull the plunger back and hold it: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Done.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pull the plunger back and hold it",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      },
+      "atomId": "atom.stressEquilibrium.syringe-manipulation",
+      "equipmentRoleBindings": {
+        "equilibrium-vessel": "luer-lock-syringe"
+      }
+    },
+    {
+      "id": "insert-nail",
+      "verb": "place",
+      "label": "Lock the plunger with the nail",
+      "parameters": {
+        "equipmentInstanceId": "locking-nail-1",
+        "equipmentDefinitionId": "locking-nail",
+        "targetInstanceId": "syringe-1",
+        "targetDefinitionId": "luer-lock-syringe",
+        "snapZoneId": "luer-lock-syringe-plunger-hole"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Lock the plunger with the nail: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The plunger is locked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "placement"
+      ],
+      "interaction": {
+        "accessibleLabel": "Lock the plunger with the nail",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "locking-nail",
+        "targetDefinitionId": "luer-lock-syringe",
+        "snapZoneId": "luer-lock-syringe-plunger-hole"
+      },
+      "atomId": "atom.place.lock-syringe-plunger",
+      "equipmentRoleBindings": {
+        "locking-pin": "locking-nail",
+        "equilibrium-vessel": "luer-lock-syringe"
+      }
+    },
+    {
+      "id": "observe-before-shake",
+      "verb": "observe",
+      "label": "Look at the syringe's colour before shaking",
+      "parameters": {
+        "note": "Record the visible red-to-orange or yellow progression after expansion without treating color as an exact pH or dissolved-CO2 measurement.",
+        "tag": "observe-before-shake",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputMode": "text",
+        "inputLabel": "Look at the syringe's colour before shaking"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Look at the syringe's colour before shaking: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "It is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Look at the syringe's colour before shaking",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      }
+    },
+    {
+      "id": "shake-syringe",
+      "verb": "stressEquilibrium",
+      "label": "Shake the locked syringe if needed",
+      "parameters": {
+        "targetDefinitionId": "luer-lock-syringe",
+        "targetInstanceId": "syringe-1",
+        "resultTargetInstanceId": "syringe-1",
+        "resultTargetDefinitionId": "luer-lock-syringe",
+        "systemId": "soda-water",
+        "stressType": "pressure-volume",
+        "resultVisualState": "equilibrium-yellow-orange",
+        "resultColorName": "orange",
+        "resultLabel": "pressure-shifted soda and methyl red mixture",
+        "note": "Shaking, if needed, improves gas-liquid equilibration after expansion; the observed state may be yellow or orange and is not a fixed numeric endpoint.",
+        "preserveSource": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Shake the locked syringe if needed: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Done.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Shake the locked syringe if needed",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      },
+      "atomId": "atom.stressEquilibrium.syringe-manipulation",
+      "equipmentRoleBindings": {
+        "equilibrium-vessel": "luer-lock-syringe"
+      }
+    },
+    {
+      "id": "empty-into-tube",
+      "verb": "transfer",
+      "label": "Empty the syringe into the test tube",
+      "parameters": {
+        "sourceDefinitionId": "luer-lock-syringe",
+        "sourceInstanceId": "syringe-1",
+        "targetDefinitionId": "test-tube",
+        "targetInstanceId": "trial-tube-1",
+        "volumeMl": "{{config.drawVolumeMl}}",
+        "visualState": "equilibrium-yellow-orange"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Empty the syringe into the test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The mixture is moved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Empty the syringe into the test tube",
+        "type": "pourInto",
+        "sourceDefinitionId": "luer-lock-syringe",
+        "targetDefinitionId": "test-tube",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.equilibrium-mixture-portion",
+      "equipmentRoleBindings": {
+        "equilibrium-mixture-source": "luer-lock-syringe",
+        "equilibrium-mixture-receiver": "test-tube"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "draw-mixture-node",
+    "nodes": [
+      {
+        "id": "draw-mixture-node",
+        "type": "action",
+        "title": "Draw the mixture into the syringe",
+        "description": "Draw {{config.drawVolumeMl}} mL of the mixture from the soda water and methyl red into the modified Luer Lock syringe.",
+        "actionId": "draw-mixture",
+        "config": {},
+        "validation": [
+          {
+            "id": "draw-mixture-node-done",
+            "type": "actionEvidence",
+            "label": "Action draw-mixture was completed.",
+            "actionId": "draw-mixture"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Draw the mixture into the syringe complete.",
+          "retry": "Review Draw the mixture into the syringe and try again."
+        }
+      },
+      {
+        "id": "invert-syringe-node",
+        "type": "action",
+        "title": "Turn the syringe outlet up",
+        "description": "The syringe is inverted before gas expulsion; the equilibrium stress has not yet been applied.",
+        "actionId": "invert-syringe",
+        "config": {},
+        "validation": [
+          {
+            "id": "invert-syringe-node-done",
+            "type": "actionEvidence",
+            "label": "Action invert-syringe was completed.",
+            "actionId": "invert-syringe"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Turn the syringe outlet up complete.",
+          "retry": "Review Turn the syringe outlet up and try again."
+        }
+      },
+      {
+        "id": "expel-gas-node",
+        "type": "action",
+        "title": "Push the plunger to expel the gas",
+        "description": "Gas is expelled while the outlet is upward and before the valve is closed.",
+        "actionId": "expel-gas",
+        "config": {},
+        "validation": [
+          {
+            "id": "expel-gas-node-done",
+            "type": "actionEvidence",
+            "label": "Action expel-gas was completed.",
+            "actionId": "expel-gas"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Push the plunger to expel the gas complete.",
+          "retry": "Review Push the plunger to expel the gas and try again."
+        }
+      },
+      {
+        "id": "close-valve-node",
+        "type": "action",
+        "title": "Close the Luer Lock valve",
+        "description": "The valve is closed only after gas expulsion; pulling against an open valve would not create the intended pressure change.",
+        "actionId": "close-valve",
+        "config": {},
+        "validation": [
+          {
+            "id": "close-valve-node-done",
+            "type": "actionEvidence",
+            "label": "Action close-valve was completed.",
+            "actionId": "close-valve"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Close the Luer Lock valve complete.",
+          "retry": "Review Close the Luer Lock valve and try again."
+        }
+      },
+      {
+        "id": "point-away-node",
+        "type": "action",
+        "title": "Point the syringe away from people",
+        "description": "The sealed syringe is directed toward the wall or floor before the plunger is pulled.",
+        "actionId": "point-away",
+        "config": {},
+        "validation": [
+          {
+            "id": "point-away-node-done",
+            "type": "notebookEntry",
+            "label": "Point the syringe away from people was completed.",
+            "notebookTag": "point-away"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Point the syringe away from people complete.",
+          "retry": "Review Point the syringe away from people and try again."
+        }
+      },
+      {
+        "id": "pull-plunger-node",
+        "type": "action",
+        "title": "Pull the plunger back and hold it",
+        "description": "Increasing gas volume lowers pressure and favors transfer of CO2 from solution to the gas phase; the color change is qualitative.",
+        "actionId": "pull-plunger",
+        "config": {},
+        "validation": [
+          {
+            "id": "pull-plunger-node-done",
+            "type": "actionEvidence",
+            "label": "Action pull-plunger was completed.",
+            "actionId": "pull-plunger"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pull the plunger back and hold it complete.",
+          "retry": "Review Pull the plunger back and hold it and try again."
+        }
+      },
+      {
+        "id": "insert-nail-node",
+        "type": "action",
+        "title": "Lock the plunger with the nail",
+        "description": "With the plunger held back, push the locking nail through the hole in the plunger so it stays out.",
+        "actionId": "insert-nail",
+        "config": {},
+        "validation": [
+          {
+            "id": "insert-nail-node-done",
+            "type": "actionEvidence",
+            "label": "Action insert-nail was completed.",
+            "actionId": "insert-nail"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Lock the plunger with the nail complete.",
+          "retry": "Review Lock the plunger with the nail and try again."
+        }
+      },
+      {
+        "id": "observe-before-shake-node",
+        "type": "action",
+        "title": "Look at the syringe's colour before shaking",
+        "description": "Record the visible red-to-orange or yellow progression after expansion without treating color as an exact pH or dissolved-CO2 measurement.",
+        "actionId": "observe-before-shake",
+        "config": {},
+        "validation": [
+          {
+            "id": "observe-before-shake-node-done",
+            "type": "notebookEntry",
+            "label": "Look at the syringe's colour before shaking was completed.",
+            "notebookTag": "observe-before-shake"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Look at the syringe's colour before shaking complete.",
+          "retry": "Review Look at the syringe's colour before shaking and try again."
+        }
+      },
+      {
+        "id": "shake-syringe-node",
+        "type": "action",
+        "title": "Shake the locked syringe if needed",
+        "description": "Shaking, if needed, improves gas-liquid equilibration after expansion; the observed state may be yellow or orange and is not a fixed numeric endpoint.",
+        "actionId": "shake-syringe",
+        "config": {},
+        "validation": [
+          {
+            "id": "shake-syringe-node-done",
+            "type": "actionEvidence",
+            "label": "Action shake-syringe was completed.",
+            "actionId": "shake-syringe"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Shake the locked syringe if needed complete.",
+          "retry": "Review Shake the locked syringe if needed and try again."
+        }
+      },
+      {
+        "id": "empty-into-tube-node",
+        "type": "action",
+        "title": "Empty the syringe into the test tube",
+        "description": "Take the nail out, open the valve and push the mixture into the test tube for the display.",
+        "actionId": "empty-into-tube",
+        "config": {},
+        "validation": [
+          {
+            "id": "empty-into-tube-node-done",
+            "type": "actionEvidence",
+            "label": "Action empty-into-tube was completed.",
+            "actionId": "empty-into-tube"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Empty the syringe into the test tube complete.",
+          "retry": "Review Empty the syringe into the test tube and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "draw-mixture-node",
+        "to": "invert-syringe-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "invert-syringe-node",
+        "to": "expel-gas-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "expel-gas-node",
+        "to": "close-valve-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "close-valve-node",
+        "to": "point-away-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "point-away-node",
+        "to": "pull-plunger-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "pull-plunger-node",
+        "to": "insert-nail-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "insert-nail-node",
+        "to": "observe-before-shake-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "observe-before-shake-node",
+        "to": "shake-syringe-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "shake-syringe-node",
+        "to": "empty-into-tube-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "syringe-pressure-3d-success",
+      "type": "actionEvidence",
+      "label": "Action empty-into-tube was completed.",
+      "actionId": "empty-into-tube"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "equilibrium",
+      "gas-pressure"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "draw-mixture-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "empty-into-tube-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "equilibrium-mixture-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-250ml",
+          "luer-lock-syringe"
+        ],
+        "sourceInstanceIds": [
+          "stock-beaker-1",
+          "syringe-1"
+        ]
+      },
+      {
+        "roleId": "equilibrium-mixture-receiver",
+        "required": true,
+        "allowedDefinitionIds": [
+          "luer-lock-syringe",
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "syringe-1",
+          "trial-tube-1"
+        ]
+      },
+      {
+        "roleId": "equilibrium-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "luer-lock-syringe"
+        ],
+        "sourceInstanceIds": [
+          "syringe-1"
+        ]
+      },
+      {
+        "roleId": "locking-pin",
+        "required": true,
+        "allowedDefinitionIds": [
+          "locking-nail"
+        ],
+        "sourceInstanceIds": [
+          "locking-nail-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "drawVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 10
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [],
+      "requiredValidationRuleIds": [
+        "syringe-pressure-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "point-away",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "observe-before-shake",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

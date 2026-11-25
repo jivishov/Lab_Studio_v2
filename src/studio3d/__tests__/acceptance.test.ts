@@ -170,6 +170,7 @@ const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Measure Liquid Volume", "measuring-volume-3d", [
     { choice: TEN_ML_CYLINDER, status: "FAIL", result: "stops after 1 steps; 2 errors",
       findings: ["error stops part--pour-below-line-node", "error overfull -"] },
+    "sample-bottle-1 as naoh-bottle",
     "sample-bottle-1 as reagent-bottle",
     "sample-bottle-1 as sample-bottle-1l",
     "sample-bottle-1 as wash-bottle",
@@ -190,6 +191,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "water-beaker-1 as beaker-250ml",
   ], "completes in 14 steps", []),
   ...eachKind("ok", "Dilute a Stock Solution", "dilution-practice", [
+    "stock-bottle-1 as naoh-bottle",
     "stock-bottle-1 as reagent-bottle",
     "stock-bottle-1 as sample-bottle-1l",
     "stock-bottle-1 as volumetric-flask",
@@ -202,6 +204,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "water-beaker-1 as beaker-250ml",
   ], "completes in 12 steps", []),
   ...eachKind("ok", "Dissolve a Solid", "dissolving-practice", [
+    "water-bottle-1 as naoh-bottle",
     "water-bottle-1 as reagent-bottle",
     "water-bottle-1 as sample-bottle",
     "water-bottle-1 as sample-bottle-1l",
@@ -215,6 +218,7 @@ const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Mix a Dilution from Measured Volumes", "measured-dilution-practice", [
     "graduated-cylinder-1 as graduated-cylinder",
     "graduated-cylinder-1 as graduated-cylinder-25ml",
+    "stock-bottle-1 as naoh-bottle",
     "stock-bottle-1 as reagent-bottle",
     "stock-bottle-1 as sample-bottle-1l",
     "stock-bottle-1 as volumetric-flask",
@@ -231,10 +235,12 @@ const PARTS: Record<string, ExpectedPart> = {
   // The crystal violet fading started, and one reading at a set time (the absorbance pack, 2026-11-22). The two
   // solutions may come in any liquid source but the two labelled bottles, and each cylinder may be any of the three.
   ...eachKind("ok", "Start a Timed Reaction", "timed-reaction-practice", [
+    "first-solution-bottle-1 as naoh-bottle",
     "first-solution-bottle-1 as reagent-bottle",
     "first-solution-bottle-1 as sample-bottle-1l",
     "first-solution-bottle-1 as volumetric-flask",
     "first-solution-bottle-1 as wash-bottle",
+    "second-solution-bottle-1 as naoh-bottle",
     "second-solution-bottle-1 as sample-bottle",
     "second-solution-bottle-1 as sample-bottle-1l",
     "second-solution-bottle-1 as volumetric-flask",
@@ -246,16 +252,22 @@ const PARTS: Record<string, ExpectedPart> = {
   ], "completes in 12 steps", []),
   ...eachKind("ok", "Read Absorbance at a Set Time", "timed-reading-practice", [], "completes in 9 steps", []),
   // The titration pack (S19, 2026-11-23): Prepare a Burette has no practice version, so it is judged as its composable part.
-  ...eachKind("ok", "Prepare a Burette", "burette-preparation-3d", ["titration-flask-1 as erlenmeyer-flask-125ml"], "completes in 5 steps", []),
+  ...eachKind("ok", "Prepare a Burette", "burette-preparation-3d", [
+    "titration-flask-1 as erlenmeyer-flask-125ml",
+    "titrant-bottle-1 as naoh-bottle",
+  ], "completes in 5 steps", []),
   // Standardize the Permanganate (2026-11-24): the automatic player adds titrant in large portions, then small ones, so
   // one trial takes 136 steps. It never sees bubbles in the tip and never rejects a trial, so the tip check's and the
   // decision's other ways and the rejected trial's four steps go unchecked here; the hydrogen peroxide experiment's
   // test plays them.
   ...eachKind("ok", "Standardize the Permanganate", "permanganate-standardization-3d", [
     "titration-flask-1 as erlenmeyer-flask-125ml",
-    ...["distilled-water-bottle", "propanol-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    "titrant-bottle-1 as naoh-bottle",
+    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle", "sample-bottle",
+      "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
-    ...["distilled-water-bottle", "propanol-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle", "sample-bottle",
+      "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `acid-bottle-1 as ${kind}`),
     "graduated-cylinder-1 as graduated-cylinder-10ml",
     "graduated-cylinder-1 as graduated-cylinder-25ml",
@@ -272,9 +284,12 @@ const PARTS: Record<string, ExpectedPart> = {
   // permanganate, after the two steps that stand in for the standardization; the same ways go unchecked.
   ...eachKind("ok", "Titrate a Hydrogen Peroxide Sample", "peroxide-sample-3d", [
     "titration-flask-1 as erlenmeyer-flask-125ml",
-    ...["distilled-water-bottle", "propanol-bottle", "reagent-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    "titrant-bottle-1 as naoh-bottle",
+    ...["distilled-water-bottle", "dropper-bottle", "naoh-bottle", "propanol-bottle",
+      "reagent-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
-    ...["distilled-water-bottle", "propanol-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle", "sample-bottle",
+      "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `acid-bottle-1 as ${kind}`),
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 170 steps; 6 warnings", [
@@ -294,7 +309,10 @@ const PARTS: Record<string, ExpectedPart> = {
   // acid-base titration's own amounts: the 100 mL volumetric flask cannot hold the 120 mL of acid the lab starts with,
   // and the 10 mL cylinder cannot measure the 25 mL of acid (the Studio warns of that one).
   ...eachKind("ok", "Titrate an Acid to an Indicator Endpoint", "indicator-titration-3d", [
-    ...["distilled-water-bottle", "propanol-bottle", "reagent-bottle", "sample-bottle-1l"].map((kind) => `analyte-bottle-1 as ${kind}`),
+    "titrant-bottle-1 as naoh-bottle",
+    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle",
+      "reagent-bottle", "sample-bottle-1l"]
+      .map((kind) => `analyte-bottle-1 as ${kind}`),
     { choice: "analyte-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 203 steps; 1 error, 6 warnings", findings: [
       "warning unchecked-path part--check-tip-node",
       "warning unchecked-path part--deliver-decide-node",
@@ -312,6 +330,7 @@ const PARTS: Record<string, ExpectedPart> = {
       "error overfull -",
     ] },
     "graduated-cylinder-1 as graduated-cylinder-25ml",
+    "indicator-dropper-1 as dropper-bottle",
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 203 steps; 6 warnings", [
     "warning unchecked-path part--check-tip-node",
@@ -326,8 +345,11 @@ const PARTS: Record<string, ExpectedPart> = {
   // concentration; the same ways go unchecked, and so does "continue the curve". Its two written answers are the
   // check's stand-ins. Every bottle the acid can come from holds the lab's 100 mL.
   ...eachKind("ok", "Titrate an Acid and Record its pH Curve", "ph-curve-titration-3d", [
-    ...["distilled-water-bottle", "propanol-bottle", "reagent-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    "titrant-bottle-1 as naoh-bottle",
+    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle", "reagent-bottle",
+      "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
+    "indicator-dropper-1 as dropper-bottle",
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 178 steps; 7 warnings", [
     "warning unchecked-path part--check-tip-node",
@@ -343,8 +365,10 @@ const PARTS: Record<string, ExpectedPart> = {
   // the way that throws a practice out and starts again goes unchecked. Every bottle the acid can come from holds the
   // lab's 50 mL.
   ...eachKind("ok", "Count Drops to an Indicator Endpoint", "drop-count-practice-3d", [
-    ...["distilled-water-bottle", "propanol-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle", "sample-bottle",
+      "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
+    "indicator-dropper-1 as dropper-bottle",
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 413 steps; 5 warnings", [
     "warning unchecked-path part--deliver-decide-node",
@@ -359,7 +383,10 @@ const PARTS: Record<string, ExpectedPart> = {
   // acid-base titration's: the 100 mL volumetric flask cannot hold the 125 mL of sample the lab starts with, and the
   // 10 mL cylinder cannot measure the 25 mL aliquot.
   ...eachKind("ok", "Record an Indicator-Free pH Curve", "formal-ph-curve-3d", [
-    ...["distilled-water-bottle", "propanol-bottle", "reagent-bottle", "sample-bottle-1l"].map((kind) => `analyte-bottle-1 as ${kind}`),
+    "titrant-bottle-1 as naoh-bottle",
+    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle",
+      "reagent-bottle", "sample-bottle-1l"]
+      .map((kind) => `analyte-bottle-1 as ${kind}`),
     { choice: "analyte-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 176 steps; 1 error, 6 warnings", findings: [
       "warning unchecked-path part--check-tip-node",
       "warning unchecked-path part--deliver-decide-node",
@@ -402,6 +429,93 @@ const PARTS: Record<string, ExpectedPart> = {
     "lab-sink-1 as waste-beaker",
     "scoopula-1 as spatula",
   ], "completes in 36 steps; 1 error", [DRYING_OVENS], false),
+  // The qualitative tests pack (S19, 2026-11-25): a solid's tests in water, in a liquid, dry and with a reagent,
+  // then the equilibrium rainbow's stocks, stresses, heat and pressure trials and colour display. A sample vial may be
+  // any bottle but the one labelled water; a bottle too small for what its item starts with is left out.
+  ...eachKind("ok", "Test a Solid in Water: Solubility, Conductivity and pH", "water-test-3d", [
+    "sample-vial-1 as reagent-bottle",
+    "sample-vial-1 as sample-bottle",
+    "sample-vial-1 as sample-bottle-1l",
+    "spatula-1 as scoopula",
+    "test-liquid-1 as naoh-bottle",
+    "test-liquid-1 as reagent-bottle",
+    "test-liquid-1 as reagent-bottle-1l",
+  ], "completes in 6 steps", []),
+  ...eachKind("ok", "Test a Solid in a Liquid", "solvent-test-3d", [
+    "sample-vial-1 as reagent-bottle",
+    "sample-vial-1 as sample-bottle",
+    "sample-vial-1 as sample-bottle-1l",
+    "spatula-1 as scoopula",
+    "test-liquid-1 as distilled-water-bottle",
+    "test-liquid-1 as naoh-bottle",
+    "test-liquid-1 as reagent-bottle-1l",
+  ], "completes in 4 steps", []),
+  ...eachKind("ok", "Test a Dry Solid: Magnetism and Melting", "dry-test-3d", [
+    "sample-vial-1 as reagent-bottle",
+    "sample-vial-1 as sample-bottle",
+    "sample-vial-1 as sample-bottle-1l",
+    "spatula-1 as scoopula",
+  ], "completes in 3 steps", []),
+  ...eachKind("ok", "Test a Solid with a Reagent", "property-test-3d", [
+    "sample-vial-1 as reagent-bottle",
+    "sample-vial-1 as sample-bottle",
+    "sample-vial-1 as sample-bottle-1l",
+    "spatula-1 as scoopula",
+  ], "completes in 3 steps", []),
+  ...eachKind("ok", "Make an Equilibrium Mixture", "equilibrium-mixture-3d", [
+    "first-liquid-1 as naoh-bottle",
+    "first-liquid-1 as reagent-bottle",
+    "first-liquid-1 as sample-bottle",
+    "first-liquid-1 as sample-bottle-1l",
+    "first-liquid-1 as volumetric-flask",
+    "first-liquid-1 as wash-bottle",
+    "second-liquid-1 as distilled-water-bottle",
+    "second-liquid-1 as naoh-bottle",
+    "second-liquid-1 as reagent-bottle",
+    "second-liquid-1 as sample-bottle",
+    "second-liquid-1 as sample-bottle-1l",
+    "second-liquid-1 as volumetric-flask",
+    "second-liquid-1 as wash-bottle",
+    "graduated-cylinder-1 as graduated-cylinder",
+    "stock-beaker-1 as beaker-100ml",
+    "stock-beaker-1 as beaker-150ml",
+    "stock-beaker-1 as erlenmeyer-flask-125ml",
+    "stock-beaker-1 as erlenmeyer-flask-250ml",
+    "stock-beaker-1 as side-arm-filter-flask",
+    "stock-beaker-1 as volumetric-flask",
+  ], "completes in 5 steps", []),
+  ...eachKind("ok", "Dissolve a Solid for an Equilibrium Mixture", "solid-equilibrium-mixture-3d", [
+    "first-liquid-1 as distilled-water-bottle",
+    "first-liquid-1 as naoh-bottle",
+    "first-liquid-1 as sample-bottle",
+    "first-liquid-1 as sample-bottle-1l",
+    "first-liquid-1 as volumetric-flask",
+    "first-liquid-1 as wash-bottle",
+    "solid-reagent-1 as reagent-bottle",
+    "solid-reagent-1 as sample-bottle",
+    "graduated-cylinder-1 as graduated-cylinder",
+    "stock-beaker-1 as beaker-100ml",
+    "stock-beaker-1 as beaker-150ml",
+    "stock-beaker-1 as erlenmeyer-flask-125ml",
+    "stock-beaker-1 as erlenmeyer-flask-250ml",
+    "stock-beaker-1 as side-arm-filter-flask",
+    "stock-beaker-1 as volumetric-flask",
+  ], "completes in 4 steps", []),
+  ...eachKind("ok", "Add a Reagent to an Equilibrium Mixture", "equilibrium-addition-3d", [
+    "stress-reagent-1 as distilled-water-bottle",
+    "stress-reagent-1 as naoh-bottle",
+    "stress-reagent-1 as reagent-bottle",
+    "stress-reagent-1 as small-vial",
+  ], "completes in 1 steps", []),
+  ...eachKind("ok", "Stress an Equilibrium Mixture", "equilibrium-trial-3d", [
+    "stress-reagent-1 as distilled-water-bottle",
+    "stress-reagent-1 as naoh-bottle",
+    "stress-reagent-1 as reagent-bottle",
+    "stress-reagent-1 as small-vial",
+  ], "completes in 2 steps", []),
+  ...eachKind("ok", "Heat an Equilibrium Mixture", "heat-trial-3d", [], "completes in 3 steps", []),
+  ...eachKind("ok", "Lower the Pressure on a Gas Equilibrium", "syringe-pressure-3d", [], "completes in 10 steps", []),
+  ...eachKind("ok", "Set Out an Equilibrium Colour Display", "colour-display-3d", [], "completes in 7 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

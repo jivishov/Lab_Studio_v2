@@ -27,7 +27,7 @@ const library = (): Promise<Catalogue> => loadCatalogue(read);
 const rawLibrary = async (): Promise<CatalogueFile> => (await read("techniques-3d", "catalogue.json")) as CatalogueFile;
 
 describe("the parts library", () => {
-  it("lists the six generic parts of the hard-water chain, the heating part, the weighing and solutions pack, the absorbance pack, the titration pack and the part not yet generic", async () => {
+  it("lists the six generic parts of the hard-water chain, the heating part, the weighing and solutions pack, the absorbance pack, the titration pack, the vacuum and qualitative packs and the part not yet generic", async () => {
     const catalogue = await library();
     expect(catalogue.parts.map((part) => `${part.id} ${part.generic ? "generic" : "not yet generic"}`)).toEqual([
       "transfer generic",
@@ -67,6 +67,19 @@ describe("the parts library", () => {
       // The vacuum filtration and drying pack (S19, 2026-11-24): filtering by suction, and drying to constant mass.
       "vacuum-filtration generic",
       "constant-mass-drying generic",
+      // The qualitative tests pack (S19, 2026-11-25): a solid's tests in water, in a solvent and dry, and one property
+      // reading; then the equilibrium rainbow's stocks, stresses, heat and pressure trials and the colour display.
+      "water-test generic",
+      "solvent-test generic",
+      "dry-test generic",
+      "property-test generic",
+      "equilibrium-mixture generic",
+      "solid-equilibrium-mixture generic",
+      "equilibrium-addition generic",
+      "equilibrium-trial generic",
+      "heat-trial generic",
+      "syringe-pressure generic",
+      "colour-display generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -132,8 +145,8 @@ describe("the parts library", () => {
     // its preset; the two averages two each; Titrate an Acid to an Indicator Endpoint one: its default; Titrate an Acid
     // and Record its pH Curve one: its default; Count Drops to an Indicator Endpoint one: its default; Record an
     // Indicator-Free pH Curve one: its default. Filter by Suction and Dry to Constant Mass (the vacuum pack, 2026-11-24)
-    // two each: their defaults and presets.
-    expect(techniques).toHaveLength(52);
+    // two each: their defaults and presets. The qualitative tests pack (2026-11-25) eleven more: one default each.
+    expect(techniques).toHaveLength(63);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

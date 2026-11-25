@@ -1,5 +1,5 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, evidenceEffect, item, next, node, technique } from "../common.mjs";
+import { action, emptyContents, evidenceEffect, item, next, node, technique, tooSmall } from "../common.mjs";
 import {
   ACID_BASE_WASTE_NOTE, ALIQUOT, ANALYTE_BOTTLE, BEVERAGE_INDICATOR, DEIONIZED_WATER, ENDPOINT_SETTINGS, ENDPOINT_SLOTS, INDICATOR,
   INDICATOR_COLOURS, INDICATOR_PH_SETTINGS, INDICATOR_PH_SLOTS, INITIAL, PIPETTE, TITRANT_BOTTLE, WASH, WASTE, emptyVessel,
@@ -220,7 +220,9 @@ const built = partFrom(template, {
   family: "titration",
   jobs: [
     { itemId: TUBE, label: "the test tube the practice is done in" },
-    { itemId: ANALYTE_BOTTLE, label: "the bottle of acid" },
+    // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
+    { itemId: ANALYTE_BOTTLE, label: "the bottle of acid",
+      excludes: [tooSmall("dropper-bottle", 30, "the bottle of acid starts with 50 mL")] },
     { itemId: TITRANT_BOTTLE, label: "the bottle of base" },
     { itemId: PIPETTE, label: "the pipette the acid is measured with" },
     { itemId: INDICATOR, label: "the indicator's dropper bottle" },
