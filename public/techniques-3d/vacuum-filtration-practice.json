@@ -1,0 +1,1518 @@
+{
+  "id": "vacuum-filtration-practice",
+  "title": "Filter by Suction",
+  "learningGoal": "Collect a precipitate by vacuum filtration: weigh the paper, assemble the Buchner funnel, flask and pump, pour onto the wet paper, rinse every grain across, and release the vacuum safely.",
+  "requiredEquipment": [
+    "beaker-250ml",
+    "stirring-rod",
+    "analytical-balance",
+    "buchner-funnel",
+    "side-arm-filter-flask",
+    "filter-paper",
+    "vacuum-source",
+    "wash-bottle"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "beaker-250ml-1",
+        "definitionId": "beaker-250ml",
+        "label": "Sample beaker",
+        "location": "workbench",
+        "contents": {
+          "kind": "mixture",
+          "label": "Calcium carbonate precipitate mixture",
+          "volumeMl": "{{config.mixtureVolumeMl}}",
+          "solutes": [
+            {
+              "id": "calcium-carbonate",
+              "label": "Calcium carbonate",
+              "amount": "{{config.precipitateMassG}}",
+              "unit": "g"
+            }
+          ],
+          "precipitate": {
+            "substance": "Calcium carbonate",
+            "massG": "{{config.precipitateMassG}}",
+            "rinsed": false,
+            "dryness": "wet"
+          },
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "settled-precipitate"
+        }
+      },
+      {
+        "id": "stirring-rod-1",
+        "definitionId": "stirring-rod",
+        "label": "Stirring rod",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analytical-balance-1",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "buchner-funnel-1",
+        "definitionId": "buchner-funnel",
+        "label": "Buchner funnel",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "side-arm-filter-flask-1",
+        "definitionId": "side-arm-filter-flask",
+        "label": "Side-arm filter flask",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "filter-paper-1",
+        "definitionId": "filter-paper",
+        "label": "Filter paper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vacuum-source-1",
+        "definitionId": "vacuum-source",
+        "label": "Vacuum pump",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Deionized water",
+          "volumeMl": 500,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "place-buchner",
+      "verb": "place",
+      "label": "Set the Buchner funnel on the bench",
+      "parameters": {
+        "equipmentDefinitionId": "buchner-funnel",
+        "equipmentInstanceId": "buchner-funnel-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Set the Buchner funnel on the bench: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The funnel is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.filtration-funnel",
+      "equipmentRoleBindings": {
+        "filtration-funnel": "buchner-funnel"
+      }
+    },
+    {
+      "id": "seat-flask",
+      "verb": "place",
+      "label": "Stand the filter flask under the funnel",
+      "parameters": {
+        "equipmentDefinitionId": "side-arm-filter-flask",
+        "equipmentInstanceId": "side-arm-filter-flask-1",
+        "targetDefinitionId": "buchner-funnel",
+        "targetInstanceId": "buchner-funnel-1",
+        "location": "snapZone",
+        "snapZoneId": "buchner-funnel-receiver-neck"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Stand the filter flask under the funnel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The funnel stands upright in the flask's neck.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.filtration-receiver",
+      "equipmentRoleBindings": {
+        "filtration-receiver": "side-arm-filter-flask"
+      }
+    },
+    {
+      "id": "zero-balance",
+      "verb": "observe",
+      "label": "Zero the balance",
+      "parameters": {
+        "instrumentInstanceId": "analytical-balance-1",
+        "instrumentDefinitionId": "analytical-balance",
+        "balanceOperation": "zero",
+        "tag": "zero-balance-done",
+        "note": "The empty balance reads 0.0000 g."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Zero the balance: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The empty balance reads zero.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [],
+      "interaction": {
+        "accessibleLabel": "Zero the balance",
+        "type": "recordNotebook",
+        "valueParameter": "tag"
+      },
+      "atomId": "atom.observe.zero-empty-balance",
+      "equipmentRoleBindings": {
+        "balance-instrument": "analytical-balance"
+      }
+    },
+    {
+      "id": "place-paper-on-balance",
+      "verb": "place",
+      "label": "Lay the dry paper on the balance pan",
+      "parameters": {
+        "equipmentDefinitionId": "filter-paper",
+        "equipmentInstanceId": "filter-paper-1",
+        "targetDefinitionId": "analytical-balance",
+        "targetInstanceId": "analytical-balance-1",
+        "location": "snapZone",
+        "snapZoneId": "analytical-balance-pan",
+        "supportEmptyMassG": "{{config.paperMassG}}"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Lay the dry paper on the balance pan: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The paper lies flat on the pan.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.filter-medium-on-balance",
+      "equipmentRoleBindings": {
+        "filter-medium": "filter-paper",
+        "balance-instrument": "analytical-balance"
+      }
+    },
+    {
+      "id": "weigh-paper",
+      "verb": "weigh",
+      "label": "Read the paper's mass",
+      "parameters": {
+        "sourceDefinitionId": "filter-paper",
+        "sourceInstanceId": "filter-paper-1",
+        "targetDefinitionId": "analytical-balance",
+        "targetInstanceId": "analytical-balance-1",
+        "instrumentDefinitionId": "analytical-balance",
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Balance display for the dry filter paper (g)",
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "inputStep": 0.0001,
+        "inputRequired": true,
+        "unit": "g"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the paper's mass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Reading taken.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "weigh"
+      ],
+      "atomId": "atom.weigh.filter-medium-tare",
+      "equipmentRoleBindings": {
+        "balance-instrument": "analytical-balance",
+        "filter-medium": "filter-paper"
+      },
+      "mass": {
+        "source": "action-input",
+        "outputMeasurementId": "filter-paper-mass"
+      }
+    },
+    {
+      "id": "record-paper-mass",
+      "verb": "record",
+      "label": "Record the paper's mass",
+      "parameters": {
+        "measurementId": "filter-paper-mass",
+        "label": "Filter paper mass",
+        "unit": "g",
+        "copyExistingMeasurementOnly": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the paper's mass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Mass recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "record",
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record the paper's mass",
+        "type": "recordNotebook",
+        "valueParameter": "measurementId"
+      }
+    },
+    {
+      "id": "seat-paper",
+      "verb": "place",
+      "label": "Lay the paper on the funnel's plate",
+      "parameters": {
+        "equipmentDefinitionId": "filter-paper",
+        "equipmentInstanceId": "filter-paper-1",
+        "targetDefinitionId": "buchner-funnel",
+        "targetInstanceId": "buchner-funnel-1",
+        "location": "snapZone",
+        "snapZoneId": "buchner-funnel-paper-seat",
+        "moveFromHolder": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Lay the paper on the funnel's plate: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The paper lies flat over the holes.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.filter-medium",
+      "equipmentRoleBindings": {
+        "filtration-funnel": "buchner-funnel",
+        "filter-medium": "filter-paper"
+      }
+    },
+    {
+      "id": "place-pump",
+      "verb": "place",
+      "label": "Set the vacuum pump beside the flask",
+      "parameters": {
+        "equipmentDefinitionId": "vacuum-source",
+        "equipmentInstanceId": "vacuum-source-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Set the vacuum pump beside the flask: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The pump is beside the flask.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.filtration-vacuum-source",
+      "equipmentRoleBindings": {
+        "filtration-vacuum-source": "vacuum-source",
+        "filtration-receiver": "side-arm-filter-flask"
+      }
+    },
+    {
+      "id": "connect-vacuum",
+      "verb": "observe",
+      "label": "Connect the hose and switch on",
+      "parameters": {
+        "note": "The pump's hose is pushed firmly onto the filter flask's side arm, and the pump is on.",
+        "tag": "vacuum-filtration-assembly"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Connect the hose and switch on: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The pump is drawing.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "Connect the hose and switch on",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      }
+    },
+    {
+      "id": "wet-paper",
+      "verb": "rinse",
+      "label": "Wet the paper",
+      "parameters": {
+        "sourceDefinitionId": "wash-bottle",
+        "sourceInstanceId": "wash-bottle-1",
+        "targetDefinitionId": "filter-paper",
+        "targetInstanceId": "filter-paper-1",
+        "rinseType": "pre-wet"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Wet the paper: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The suction holds the wet paper flat on the plate.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "rinse"
+      ],
+      "interaction": {
+        "accessibleLabel": "Wet the paper",
+        "type": "rinseTarget",
+        "sourceDefinitionId": "wash-bottle",
+        "targetDefinitionId": "filter-paper"
+      },
+      "atomId": "atom.rinse.wet-filter-medium",
+      "equipmentRoleBindings": {
+        "rinse-water-source": "wash-bottle",
+        "filter-medium": "filter-paper"
+      }
+    },
+    {
+      "id": "pour-through-filter",
+      "verb": "filter",
+      "label": "Pour the mixture onto the paper",
+      "parameters": {
+        "sourceDefinitionId": "beaker-250ml",
+        "sourceInstanceId": "beaker-250ml-1",
+        "targetDefinitionId": "buchner-funnel",
+        "targetInstanceId": "buchner-funnel-1",
+        "receiverInstanceId": "side-arm-filter-flask-1",
+        "filtrationMode": "vacuum",
+        "pourPortionMl": 20,
+        "residueFraction": 0.05,
+        "tag": "mixture-filtered"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the mixture onto the paper: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "All the solid is on the paper.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "filter"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the mixture onto the paper",
+        "type": "pourInto",
+        "sourceDefinitionId": "beaker-250ml",
+        "targetDefinitionId": "buchner-funnel"
+      },
+      "atomId": "atom.filter.pour-through-medium",
+      "equipmentRoleBindings": {
+        "mixture-source": "beaker-250ml",
+        "filtration-funnel": "buchner-funnel",
+        "filtration-receiver": "side-arm-filter-flask",
+        "stirring-device": "stirring-rod"
+      }
+    },
+    {
+      "id": "rinse-beaker-into-funnel",
+      "verb": "rinse",
+      "label": "Rinse the beaker and rod into the funnel",
+      "parameters": {
+        "sourceDefinitionId": "wash-bottle",
+        "sourceInstanceId": "wash-bottle-1",
+        "targetDefinitionId": "beaker-250ml",
+        "targetInstanceId": "beaker-250ml-1",
+        "washingsReceiverInstanceId": "buchner-funnel-1",
+        "washingsReceiverDefinitionId": "buchner-funnel",
+        "rinseType": "quantitative-transfer",
+        "rinsePortions": 3,
+        "tag": "beaker-rinsed-into-funnel"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Rinse the beaker and rod into the funnel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The last of the solid is in the funnel.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "rinse"
+      ],
+      "interaction": {
+        "accessibleLabel": "Rinse the beaker and rod into the funnel",
+        "type": "rinseTarget",
+        "sourceDefinitionId": "wash-bottle",
+        "targetDefinitionId": "beaker-250ml"
+      },
+      "atomId": "atom.rinse.quantitative-transfer",
+      "equipmentRoleBindings": {
+        "rinse-water-source": "wash-bottle",
+        "rinsed-vessel": "beaker-250ml"
+      }
+    },
+    {
+      "id": "wash-precipitate",
+      "verb": "rinse",
+      "label": "Wash the solid on the paper",
+      "parameters": {
+        "sourceDefinitionId": "wash-bottle",
+        "sourceInstanceId": "wash-bottle-1",
+        "targetDefinitionId": "buchner-funnel",
+        "targetInstanceId": "buchner-funnel-1",
+        "washingsReceiverInstanceId": "side-arm-filter-flask-1",
+        "washingsReceiverDefinitionId": "side-arm-filter-flask",
+        "rinseType": "precipitate",
+        "rinsePortions": 3,
+        "tag": "precipitate-washed"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Wash the solid on the paper: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The solid is washed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "rinse"
+      ],
+      "interaction": {
+        "accessibleLabel": "Wash the solid on the paper",
+        "type": "rinseTarget",
+        "sourceDefinitionId": "wash-bottle",
+        "targetDefinitionId": "buchner-funnel"
+      },
+      "atomId": "atom.rinse.wash-precipitate",
+      "equipmentRoleBindings": {
+        "rinse-water-source": "wash-bottle",
+        "filter-medium": "filter-paper"
+      }
+    },
+    {
+      "id": "release-vacuum",
+      "verb": "observe",
+      "label": "Drain the solid, then release the vacuum",
+      "parameters": {
+        "note": "Air was drawn through the solid for a minute; the hose was pulled off the side arm before the pump was switched off.",
+        "tag": "vacuum-released"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Drain the solid, then release the vacuum: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The solid is drained and the flask is open to the air.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "Drain the solid, then release the vacuum",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "place-buchner-node",
+    "nodes": [
+      {
+        "id": "place-buchner-node",
+        "type": "action",
+        "title": "Set out the funnel",
+        "description": "Put the Buchner funnel, on its rubber adapter, on the bench.",
+        "actionId": "place-buchner",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-buchner-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-buchner was completed.",
+            "actionId": "place-buchner"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Set out the funnel complete.",
+          "retry": "Review Set out the funnel and try again."
+        }
+      },
+      {
+        "id": "seat-flask-node",
+        "type": "action",
+        "title": "Stand the flask under it",
+        "description": "Stand the side-arm filter flask under the funnel, the rubber adapter pressed snugly into its neck and the side arm free.",
+        "actionId": "seat-flask",
+        "config": {},
+        "validation": [
+          {
+            "id": "seat-flask-node-done",
+            "type": "actionEvidence",
+            "label": "Action seat-flask was completed.",
+            "actionId": "seat-flask"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Stand the flask under it complete.",
+          "retry": "Review Stand the flask under it and try again."
+        }
+      },
+      {
+        "id": "zero-balance-node",
+        "type": "action",
+        "title": "Zero the balance",
+        "description": "With the pan empty and the draft-shield doors closed, check that the balance reads 0.0000 g, and press TARE if it does not.",
+        "actionId": "zero-balance",
+        "config": {},
+        "validation": [
+          {
+            "id": "zero-balance-node-done",
+            "type": "notebookEntry",
+            "label": "Zero the balance was completed.",
+            "notebookTag": "zero-balance-done"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Zero the balance complete.",
+          "retry": "Review Zero the balance and try again."
+        }
+      },
+      {
+        "id": "place-paper-on-balance-node",
+        "type": "action",
+        "title": "Put the paper on the balance",
+        "description": "Lay a dry filter paper flat on the balance pan.",
+        "actionId": "place-paper-on-balance",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-paper-on-balance-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-paper-on-balance was completed.",
+            "actionId": "place-paper-on-balance"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put the paper on the balance complete.",
+          "retry": "Review Put the paper on the balance and try again."
+        }
+      },
+      {
+        "id": "weigh-paper-node",
+        "type": "action",
+        "title": "Read the paper's mass",
+        "description": "Read the balance and enter the dry paper's mass.",
+        "actionId": "weigh-paper",
+        "config": {},
+        "validation": [
+          {
+            "id": "weigh-paper-node-done",
+            "type": "measurementRecorded",
+            "label": "Read the paper's mass was recorded.",
+            "measurementId": "filter-paper-mass"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the paper's mass complete.",
+          "retry": "Review Read the paper's mass and try again."
+        }
+      },
+      {
+        "id": "record-paper-mass-node",
+        "type": "action",
+        "title": "Record the mass",
+        "description": "Record the dry filter paper's mass in your notebook.",
+        "actionId": "record-paper-mass",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-paper-mass-node-done",
+            "type": "measurementRecorded",
+            "label": "Record the mass was recorded.",
+            "measurementId": "filter-paper-mass"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the mass complete.",
+          "retry": "Review Record the mass and try again."
+        }
+      },
+      {
+        "id": "seat-paper-node",
+        "type": "action",
+        "title": "Lay the paper in the funnel",
+        "description": "Lift the paper off the pan and lay it flat on the funnel's plate, covering every hole.",
+        "actionId": "seat-paper",
+        "config": {},
+        "validation": [
+          {
+            "id": "seat-paper-node-done",
+            "type": "actionEvidence",
+            "label": "Action seat-paper was completed.",
+            "actionId": "seat-paper"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Lay the paper in the funnel complete.",
+          "retry": "Review Lay the paper in the funnel and try again."
+        }
+      },
+      {
+        "id": "place-pump-node",
+        "type": "action",
+        "title": "Set out the pump",
+        "description": "Stand the vacuum pump on the bench beside the filter flask.",
+        "actionId": "place-pump",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-pump-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-pump was completed.",
+            "actionId": "place-pump"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Set out the pump complete.",
+          "retry": "Review Set out the pump and try again."
+        }
+      },
+      {
+        "id": "connect-vacuum-node",
+        "type": "action",
+        "title": "Connect the hose",
+        "description": "Push the pump's hose firmly onto the flask's side arm, then switch the pump on.",
+        "actionId": "connect-vacuum",
+        "config": {},
+        "validation": [
+          {
+            "id": "connect-vacuum-node-done",
+            "type": "notebookEntry",
+            "label": "Connect the hose was completed.",
+            "notebookTag": "vacuum-filtration-assembly"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Connect the hose complete.",
+          "retry": "Review Connect the hose and try again."
+        }
+      },
+      {
+        "id": "wet-paper-node",
+        "type": "action",
+        "title": "Wet the paper",
+        "description": "Wet the paper with a little water from the wash bottle so the suction pulls it flat over the holes.",
+        "actionId": "wet-paper",
+        "config": {},
+        "validation": [
+          {
+            "id": "wet-paper-node-done",
+            "type": "actionEvidence",
+            "label": "Action wet-paper was completed.",
+            "actionId": "wet-paper"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Wet the paper complete.",
+          "retry": "Review Wet the paper and try again."
+        }
+      },
+      {
+        "id": "pour-through-filter-node",
+        "type": "action",
+        "title": "Pour the mixture through",
+        "description": "Hold the stirring rod to the beaker's lip and pour down it onto the middle of the paper, a little at a time, keeping the paper covered so no solid creeps under its edge.",
+        "actionId": "pour-through-filter",
+        "config": {},
+        "validation": [
+          {
+            "id": "pour-through-filter-node-done",
+            "type": "notebookEntry",
+            "label": "Pour the mixture through was completed.",
+            "notebookTag": "mixture-filtered"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour the mixture through complete.",
+          "retry": "Review Pour the mixture through and try again."
+        }
+      },
+      {
+        "id": "rinse-beaker-into-funnel-node",
+        "type": "action",
+        "title": "Rinse the beaker and rod",
+        "description": "Rinse the beaker into the funnel with three small squirts, washing the stirring rod down over it too, so the last of the solid comes across.",
+        "actionId": "rinse-beaker-into-funnel",
+        "config": {},
+        "validation": [
+          {
+            "id": "rinse-beaker-into-funnel-node-done",
+            "type": "notebookEntry",
+            "label": "Rinse the beaker and rod was completed.",
+            "notebookTag": "beaker-rinsed-into-funnel"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Rinse the beaker and rod complete.",
+          "retry": "Review Rinse the beaker and rod and try again."
+        }
+      },
+      {
+        "id": "wash-precipitate-node",
+        "type": "action",
+        "title": "Wash the solid",
+        "description": "Wash the solid on the paper with three small squirts of water.",
+        "actionId": "wash-precipitate",
+        "config": {},
+        "validation": [
+          {
+            "id": "wash-precipitate-node-done",
+            "type": "notebookEntry",
+            "label": "Wash the solid was completed.",
+            "notebookTag": "precipitate-washed"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Wash the solid complete.",
+          "retry": "Review Wash the solid and try again."
+        }
+      },
+      {
+        "id": "release-vacuum-node",
+        "type": "action",
+        "title": "Release the vacuum",
+        "description": "Let the pump draw air through the solid for a minute to drain it. Then pull the hose off the side arm before you switch the pump off, so no water is drawn back.",
+        "actionId": "release-vacuum",
+        "config": {},
+        "validation": [
+          {
+            "id": "release-vacuum-node-done",
+            "type": "notebookEntry",
+            "label": "Release the vacuum was completed.",
+            "notebookTag": "vacuum-released"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Release the vacuum complete.",
+          "retry": "Review Release the vacuum and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "place-buchner-node",
+        "to": "seat-flask-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "seat-flask-node",
+        "to": "zero-balance-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "zero-balance-node",
+        "to": "place-paper-on-balance-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "place-paper-on-balance-node",
+        "to": "weigh-paper-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "weigh-paper-node",
+        "to": "record-paper-mass-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "record-paper-mass-node",
+        "to": "seat-paper-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "seat-paper-node",
+        "to": "place-pump-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "place-pump-node",
+        "to": "connect-vacuum-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "connect-vacuum-node",
+        "to": "wet-paper-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "wet-paper-node",
+        "to": "pour-through-filter-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "pour-through-filter-node",
+        "to": "rinse-beaker-into-funnel-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "rinse-beaker-into-funnel-node",
+        "to": "wash-precipitate-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "wash-precipitate-node",
+        "to": "release-vacuum-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "vacuum-filtration-practice-success",
+      "type": "actionEvidence",
+      "label": "Action pour-through-filter was completed.",
+      "actionId": "pour-through-filter"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "practice-3d",
+      "filtration",
+      "vacuum-filtration",
+      "gravimetry"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "place-buchner-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "release-vacuum-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "filtration-funnel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "buchner-funnel"
+        ],
+        "sourceInstanceIds": [
+          "buchner-funnel-1"
+        ]
+      },
+      {
+        "roleId": "filtration-receiver",
+        "required": true,
+        "allowedDefinitionIds": [
+          "side-arm-filter-flask"
+        ],
+        "sourceInstanceIds": [
+          "side-arm-filter-flask-1"
+        ]
+      },
+      {
+        "roleId": "balance-instrument",
+        "required": true,
+        "allowedDefinitionIds": [
+          "analytical-balance"
+        ],
+        "sourceInstanceIds": [
+          "analytical-balance-1"
+        ]
+      },
+      {
+        "roleId": "filter-medium",
+        "required": true,
+        "allowedDefinitionIds": [
+          "filter-paper"
+        ],
+        "sourceInstanceIds": [
+          "filter-paper-1"
+        ]
+      },
+      {
+        "roleId": "filtration-vacuum-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "vacuum-source"
+        ],
+        "sourceInstanceIds": [
+          "vacuum-source-1"
+        ]
+      },
+      {
+        "roleId": "rinse-water-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "wash-bottle"
+        ],
+        "sourceInstanceIds": [
+          "wash-bottle-1"
+        ]
+      },
+      {
+        "roleId": "mixture-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-250ml"
+        ],
+        "sourceInstanceIds": [
+          "beaker-250ml-1"
+        ]
+      },
+      {
+        "roleId": "stirring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "stirring-rod"
+        ],
+        "sourceInstanceIds": [
+          "stirring-rod-1"
+        ]
+      },
+      {
+        "roleId": "rinsed-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-250ml"
+        ],
+        "sourceInstanceIds": [
+          "beaker-250ml-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "mixtureVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 30
+      },
+      {
+        "id": "precipitateMassG",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "paperMassG",
+        "valueType": "number",
+        "required": true
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "filter-paper-reading",
+        "kind": "measurement",
+        "actionId": "weigh-paper",
+        "referenceId": "filter-paper-mass"
+      },
+      {
+        "id": "filter-paper-mass",
+        "kind": "notebook",
+        "actionId": "record-paper-mass",
+        "referenceId": "filter-paper-mass"
+      },
+      {
+        "id": "mixture-filtered",
+        "kind": "notebook",
+        "actionId": "pour-through-filter",
+        "referenceId": "mixture-filtered"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "filter-paper-reading",
+        "filter-paper-mass",
+        "mixture-filtered"
+      ],
+      "requiredValidationRuleIds": [
+        "vacuum-filtration-practice-success"
+      ]
+    },
+    "catalogDisposition": "standalone-practice",
+    "legacyActionEffects": [
+      {
+        "actionId": "record-paper-mass",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "connect-vacuum",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "release-vacuum",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

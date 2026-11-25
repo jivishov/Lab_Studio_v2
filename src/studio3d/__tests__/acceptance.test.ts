@@ -386,6 +386,22 @@ const PARTS: Record<string, ExpectedPart> = {
     "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
     "warning unchecked-path part--deliver-retry-reset-node",
   ]),
+  // Filter by Suction (S19 pack 5, 2026-11-24): the Büchner funnel on its side-arm flask, the pump switched on before
+  // the slurry goes in and the vacuum released before the pump stops. Wetting the paper loses its water as the gravity
+  // filter does; the Büchner itself has no stand-ins, so only the beakers and the wash bottle vary.
+  ...eachKind("ok", "Filter by Suction", "vacuum-filtration-practice", [
+    "beaker-250ml-1 as beaker-100ml",
+    "beaker-250ml-1 as beaker-150ml",
+    "beaker-250ml-1 as erlenmeyer-flask-125ml",
+    "beaker-250ml-1 as erlenmeyer-flask-250ml",
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 14 steps; 1 warning", ["warning vanishes part--wet-paper-node"]),
+  // Dry to Constant Mass (S19 pack 5): Dry and Weigh a Precipitate with a second heating and weighing, judged against
+  // the first. Its second copy meets the same closed oven door (C1).
+  ...eachKind("FAIL", "Dry to Constant Mass", "constant-mass-drying-practice", [
+    "lab-sink-1 as waste-beaker",
+    "scoopula-1 as spatula",
+  ], "completes in 36 steps; 1 error", [DRYING_OVENS], false),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

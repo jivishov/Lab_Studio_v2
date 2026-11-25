@@ -64,6 +64,9 @@ describe("the parts library", () => {
       "ph-curve-titration generic",
       "drop-count-practice generic",
       "formal-ph-curve generic",
+      // The vacuum filtration and drying pack (S19, 2026-11-24): filtering by suction, and drying to constant mass.
+      "vacuum-filtration generic",
+      "constant-mass-drying generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -128,8 +131,9 @@ describe("the parts library", () => {
     // Standardize the Permanganate one more (2026-11-24), and Titrate a Hydrogen Peroxide Sample two: its default and
     // its preset; the two averages two each; Titrate an Acid to an Indicator Endpoint one: its default; Titrate an Acid
     // and Record its pH Curve one: its default; Count Drops to an Indicator Endpoint one: its default; Record an
-    // Indicator-Free pH Curve one: its default.
-    expect(techniques).toHaveLength(48);
+    // Indicator-Free pH Curve one: its default. Filter by Suction and Dry to Constant Mass (the vacuum pack, 2026-11-24)
+    // two each: their defaults and presets.
+    expect(techniques).toHaveLength(52);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

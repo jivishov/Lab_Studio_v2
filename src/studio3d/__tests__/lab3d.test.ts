@@ -60,10 +60,10 @@ function contents(state: RuntimeState, id: string) { return state.equipmentInsta
 const OUT_OF_PRACTICE_LIST = ["weighing", "making-solution", "dilution", "dissolving", "measured-dilution", "photometer-blank", "photometer-reading",
   "photometer-transmittance", "timed-reaction", "timed-reading", "burette-preparation", "permanganate-standardization",
   "peroxide-sample", "standardization-mean", "sample-mean", "indicator-titration", "ph-curve-titration", "drop-count-practice",
-  "formal-ph-curve"];
+  "formal-ph-curve", "vacuum-filtration", "constant-mass-drying"];
 
 describe("D8 twins", () => {
-  it("lists the thirty-one twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
+  it("lists the thirty-three twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
     // Pack 3a adds Dry and Weigh's and Calculate Hardness's, in the practice list's order (2026-10-10), and Paper
     // Chromatography's two trials, water then 2-propanol, both from its one module (2026-10-11). Stage S19 adds Heat and
     // Reweigh's, in the practice list's order, and the weighing and solutions pack's four after Measure Liquid Volume;
@@ -73,15 +73,15 @@ describe("D8 twins", () => {
     // and Standardize the Permanganate's last, then Titrate a Hydrogen Peroxide Sample's
     // default and its preset, then each average's, then Titrate an Acid to an Indicator Endpoint's, then Titrate an
     // Acid and Record its pH Curve's, then Count Drops to an Indicator Endpoint's, then Record an Indicator-Free pH
-    // Curve's.
-    expect(twins.map((twin) => twin.id)).toEqual(["transfer-3d", "hard-water-precipitation-3d", "filtration-3d", "drying-3d",
+    // Curve's. The vacuum pack (2026-11-24) adds Filter by Suction's and Dry to Constant Mass's last.
+    expect(twins.map((twin) => twin.id)).toEqual(["transfer-3d","hard-water-precipitation-3d", "filtration-3d", "drying-3d",
       "thermal-decomposition-mass-loss-3d", "paper-chromatography-water-3d", "paper-chromatography-propanol-3d", "hard-water-calculation-3d",
       "measuring-volume-3d", "weighing-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d",
       "photometer-blank-3d", "photometer-reading-3d", "photometer-transmittance-3d", "timed-reaction-3d", "timed-reading-3d",
       "burette-preparation-3d", "permanganate-standardization-3d", "peroxide-sample-3d",
       "peroxide-sample-standardized-3d", "standardization-mean-3d", "standardization-mean-of-trials-3d", "sample-mean-3d",
       "sample-mean-of-trials-3d", "indicator-titration-3d", "ph-curve-titration-3d", "drop-count-practice-3d",
-      "formal-ph-curve-3d"]);
+      "formal-ph-curve-3d", "vacuum-filtration-3d", "constant-mass-drying-3d"]);
     for (const twin of twins) {
       const raw = read(`public/techniques-3d/${twin.file}`) as TechniqueDefinition;
       expect(validateTechniqueDefinition(raw).errors ?? []).toEqual([]);

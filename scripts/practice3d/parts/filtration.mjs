@@ -16,7 +16,7 @@ import { action, evidenceEffect, item, node, technique, zeroEmptyBalance } from 
  * with the sheet's defaults it is the text that shipped. The flask keeps its name: the steps have the stem touch the
  * inside of its neck, so the sheet does not offer a beaker for it.
  */
-const settledMixture = {
+export const settledMixture = {
   kind: "mixture",
   label: "Calcium carbonate precipitate mixture",
   volumeMl: "{{config.mixtureVolumeMl}}",
@@ -26,8 +26,8 @@ const settledMixture = {
   wetState: "wet",
   visualState: "settled-precipitate",
 };
-const rinseWater = { label: "Deionized water", kind: "liquid", visualState: "clear-liquid", solutes: [] };
-const water = { kind: rinseWater.kind, label: rinseWater.label, volumeMl: 500, solutes: [], contamination: [], wetState: "wet", visualState: rinseWater.visualState };
+export const rinseWater = { label: "Deionized water", kind: "liquid", visualState: "clear-liquid", solutes: [] };
+export const water = { kind: rinseWater.kind, label: rinseWater.label, volumeMl: 500, solutes: [], contamination: [], wetState: "wet", visualState: rinseWater.visualState };
 
 const BEAKER = "beaker-250ml-1";
 const ROD = "stirring-rod-1";
@@ -48,7 +48,127 @@ const equipment = [
   item(BOTTLE, "wash-bottle", "Wash bottle", water),
 ];
 
-const [zeroAction, zeroNode] = zeroEmptyBalance("zero-balance", BALANCE, 4);
+/**
+ * Check the empty balance reads zero, weigh the dry paper flat on the pan, and record its mass: the steps and their cards
+ * (shared with Filter by Suction, S19 pack 5, 2026-11-24).
+ */
+export const paperWeighing = (paper, balance) => {
+  const [zeroAction, zeroNode] = zeroEmptyBalance("zero-balance", balance, 4);
+  const actions = [
+    zeroAction,
+    action("place-paper-on-balance", "place", "Lay the dry paper on the balance pan", {
+      equipmentDefinitionId: "filter-paper",
+      equipmentInstanceId: paper,
+      targetDefinitionId: "analytical-balance",
+      targetInstanceId: balance,
+      location: "snapZone",
+      snapZoneId: "analytical-balance-pan",
+      supportEmptyMassG: "{{config.paperMassG}}",
+    }, { atomId: "atom.place.filter-medium-on-balance", roles: { "filter-medium": "filter-paper", "balance-instrument": "analytical-balance" },
+      success: "The paper lies flat on the pan." }),
+    {
+      ...action("weigh-paper", "weigh", "Read the paper's mass", {
+        sourceDefinitionId: "filter-paper",
+        sourceInstanceId: paper,
+        targetDefinitionId: "analytical-balance",
+        targetInstanceId: balance,
+        instrumentDefinitionId: "analytical-balance",
+        inputMode: "numeric",
+        inputRole: "studentResponse",
+        inputLabel: "Balance display for the dry filter paper (g)",
+        inputMin: 0,
+        inputMinExclusive: true,
+        // 0.0001 g (Pack 3 decision 9): the first weighing on the balance sets its display's places.
+        inputStep: 0.0001,
+        inputRequired: true,
+        unit: "g",
+      }, { atomId: "atom.weigh.filter-medium-tare", roles: { "balance-instrument": "analytical-balance", "filter-medium": "filter-paper" },
+        success: "Reading taken." }),
+      mass: { source: "action-input", outputMeasurementId: "filter-paper-mass" },
+    },
+    action("record-paper-mass", "record", "Record the paper's mass", {
+      measurementId: "filter-paper-mass",
+      label: "Filter paper mass",
+      unit: "g",
+      copyExistingMeasurementOnly: true,
+    }, { evidence: ["record", "notebook"], success: "Mass recorded.", interaction: { type: "recordNotebook", valueParameter: "measurementId" } }),
+  ];
+  const nodes = [
+    zeroNode,
+    node("place-paper-on-balance", "Put the paper on the balance", "Lay a dry filter paper flat on the balance pan."),
+    node("weigh-paper", "Read the paper's mass", "Read the balance and enter the dry paper's mass.", { measurementId: "filter-paper-mass" }),
+    node("record-paper-mass", "Record the mass", "Record the dry filter paper's mass in your notebook.", { measurementId: "filter-paper-mass" }),
+  ];
+  return { actions, nodes };
+};
+
+/** Wet the paper from the wash bottle so it seals: the step and its card (shared with Filter by Suction). */
+export const paperWetting = (paper, bottle, why, success) => ({
+  action: action("wet-paper", "rinse", "Wet the paper", {
+    sourceDefinitionId: "wash-bottle",
+    sourceInstanceId: bottle,
+    targetDefinitionId: "filter-paper",
+    targetInstanceId: paper,
+    rinseType: "pre-wet",
+  }, { atomId: "atom.rinse.wet-filter-medium", roles: { "rinse-water-source": "wash-bottle", "filter-medium": "filter-paper" },
+    interaction: { type: "rinseTarget", sourceDefinitionId: "wash-bottle", targetDefinitionId: "filter-paper" },
+    success }),
+  node: node("wet-paper", "Wet the paper", `Wet the paper with a little water from the {{item.${bottle}}} ${why}.`),
+});
+
+/**
+ * Rinse the beaker and rod into the funnel, then wash the solid on the paper, three squirts each: the steps and their
+ * cards (shared with Filter by Suction). `funnel` and `receiver` are `{ id, kind }`: the washings run from the funnel
+ * into the receiver.
+ */
+export const rinseAndWash = ({ beaker, bottle, funnel, receiver }) => ({
+  actions: [
+    action("rinse-beaker-into-funnel", "rinse", `Rinse the {{noun.${beaker}}} and rod into the funnel`, {
+      sourceDefinitionId: "wash-bottle",
+      sourceInstanceId: bottle,
+      targetDefinitionId: "beaker-250ml",
+      targetInstanceId: beaker,
+      washingsReceiverInstanceId: funnel.id,
+      washingsReceiverDefinitionId: funnel.kind,
+      rinseType: "quantitative-transfer",
+      rinsePortions: 3,
+      tag: "beaker-rinsed-into-funnel",
+    }, {
+      atomId: "atom.rinse.quantitative-transfer",
+      interaction: { type: "rinseTarget", sourceDefinitionId: "wash-bottle", targetDefinitionId: "beaker-250ml" },
+      // The registry's receiving vessels include no Buchner funnel, and the 2D vacuum technique binds none for it.
+      roles: { "rinse-water-source": "wash-bottle", "rinsed-vessel": "beaker-250ml", ...(funnel.kind === "buchner-funnel" ? {} : { "receiving-vessel": funnel.kind }) },
+      success: "The last of the solid is in the funnel.",
+    }),
+    action("wash-precipitate", "rinse", "Wash the solid on the paper", {
+      sourceDefinitionId: "wash-bottle",
+      sourceInstanceId: bottle,
+      targetDefinitionId: funnel.kind,
+      targetInstanceId: funnel.id,
+      washingsReceiverInstanceId: receiver.id,
+      washingsReceiverDefinitionId: receiver.kind,
+      rinseType: "precipitate",
+      rinsePortions: 3,
+      tag: "precipitate-washed",
+    }, {
+      atomId: "atom.rinse.wash-precipitate",
+      interaction: { type: "rinseTarget", sourceDefinitionId: "wash-bottle", targetDefinitionId: funnel.kind },
+      roles: { "rinse-water-source": "wash-bottle", "filter-medium": "filter-paper" },
+      success: "The solid is washed.",
+    }),
+  ],
+  nodes: [
+    node("rinse-beaker-into-funnel", `Rinse the {{noun.${beaker}}} and rod`,
+      `Rinse the {{noun.${beaker}}} into the funnel with three small squirts, washing the stirring rod down over it too, so the last of the solid comes across.`,
+      { notebookTag: "beaker-rinsed-into-funnel" }),
+    node("wash-precipitate", "Wash the solid", "Wash the solid on the paper with three small squirts of water.", { notebookTag: "precipitate-washed" }),
+  ],
+});
+
+const weighing = paperWeighing(PAPER, BALANCE);
+const wetting = paperWetting(PAPER, BOTTLE, "so it seals against the glass", "The wet paper seals against the glass.");
+const washing = rinseAndWash({ beaker: BEAKER, bottle: BOTTLE, funnel: { id: "funnel-stand-1", kind: "funnel-stand" },
+  receiver: { id: FLASK, kind: "erlenmeyer-flask-250ml" } });
 
 const actions = [
   action("place-ring-stand", "place", "Stand the ring stand on the bench", {
@@ -66,43 +186,7 @@ const actions = [
     compositeDefinitionId: "funnel-stand",
   }, { atomId: "atom.place.filtration-funnel", roles: { "filtration-funnel": "funnel", "filtration-support": "ring-stand" },
     success: "The funnel rests in the ring." }),
-  zeroAction,
-  action("place-paper-on-balance", "place", "Lay the dry paper on the balance pan", {
-    equipmentDefinitionId: "filter-paper",
-    equipmentInstanceId: PAPER,
-    targetDefinitionId: "analytical-balance",
-    targetInstanceId: BALANCE,
-    location: "snapZone",
-    snapZoneId: "analytical-balance-pan",
-    supportEmptyMassG: "{{config.paperMassG}}",
-  }, { atomId: "atom.place.filter-medium-on-balance", roles: { "filter-medium": "filter-paper", "balance-instrument": "analytical-balance" },
-    success: "The paper lies flat on the pan." }),
-  {
-    ...action("weigh-paper", "weigh", "Read the paper's mass", {
-      sourceDefinitionId: "filter-paper",
-      sourceInstanceId: PAPER,
-      targetDefinitionId: "analytical-balance",
-      targetInstanceId: BALANCE,
-      instrumentDefinitionId: "analytical-balance",
-      inputMode: "numeric",
-      inputRole: "studentResponse",
-      inputLabel: "Balance display for the dry filter paper (g)",
-      inputMin: 0,
-      inputMinExclusive: true,
-      // 0.0001 g (Pack 3 decision 9): the first weighing on the balance sets its display's places.
-      inputStep: 0.0001,
-      inputRequired: true,
-      unit: "g",
-    }, { atomId: "atom.weigh.filter-medium-tare", roles: { "balance-instrument": "analytical-balance", "filter-medium": "filter-paper" },
-      success: "Reading taken." }),
-    mass: { source: "action-input", outputMeasurementId: "filter-paper-mass" },
-  },
-  action("record-paper-mass", "record", "Record the paper's mass", {
-    measurementId: "filter-paper-mass",
-    label: "Filter paper mass",
-    unit: "g",
-    copyExistingMeasurementOnly: true,
-  }, { evidence: ["record", "notebook"], success: "Mass recorded.", interaction: { type: "recordNotebook", valueParameter: "measurementId" } }),
+  ...weighing.actions,
   action("fold-paper", "observe", "Fold the paper", {
     benchOperation: "fold-filter-paper",
     sourceDefinitionId: "filter-paper",
@@ -126,15 +210,7 @@ const actions = [
     requiredFormRecovery: "Fold the paper in half and in half again first, then open it into a cone in the funnel.",
   }, { atomId: "atom.place.filter-medium", roles: { "filtration-funnel": "funnel-stand", "filter-medium": "filter-paper" },
     success: "The paper cone sits in the funnel." }),
-  action("wet-paper", "rinse", "Wet the paper", {
-    sourceDefinitionId: "wash-bottle",
-    sourceInstanceId: BOTTLE,
-    targetDefinitionId: "filter-paper",
-    targetInstanceId: PAPER,
-    rinseType: "pre-wet",
-  }, { atomId: "atom.rinse.wet-filter-medium", roles: { "rinse-water-source": "wash-bottle", "filter-medium": "filter-paper" },
-    interaction: { type: "rinseTarget", sourceDefinitionId: "wash-bottle", targetDefinitionId: "filter-paper" },
-    success: "The wet paper seals against the glass." }),
+  wetting.action,
   action("place-flask", "place", "Put the flask under the funnel", {
     equipmentDefinitionId: "erlenmeyer-flask-250ml",
     equipmentInstanceId: FLASK,
@@ -160,59 +236,22 @@ const actions = [
     roles: { "mixture-source": "beaker-250ml", "filtration-funnel": "funnel-stand", "filtration-receiver": "erlenmeyer-flask-250ml", "stirring-device": "stirring-rod" },
     success: "All the solid is on the paper.",
   }),
-  action("rinse-beaker-into-funnel", "rinse", `Rinse the {{noun.${BEAKER}}} and rod into the funnel`, {
-    sourceDefinitionId: "wash-bottle",
-    sourceInstanceId: BOTTLE,
-    targetDefinitionId: "beaker-250ml",
-    targetInstanceId: BEAKER,
-    washingsReceiverInstanceId: "funnel-stand-1",
-    washingsReceiverDefinitionId: "funnel-stand",
-    rinseType: "quantitative-transfer",
-    rinsePortions: 3,
-    tag: "beaker-rinsed-into-funnel",
-  }, {
-    atomId: "atom.rinse.quantitative-transfer",
-    interaction: { type: "rinseTarget", sourceDefinitionId: "wash-bottle", targetDefinitionId: "beaker-250ml" },
-    roles: { "rinse-water-source": "wash-bottle", "rinsed-vessel": "beaker-250ml", "receiving-vessel": "funnel-stand" },
-    success: "The last of the solid is in the funnel.",
-  }),
-  action("wash-precipitate", "rinse", "Wash the solid on the paper", {
-    sourceDefinitionId: "wash-bottle",
-    sourceInstanceId: BOTTLE,
-    targetDefinitionId: "funnel-stand",
-    targetInstanceId: "funnel-stand-1",
-    washingsReceiverInstanceId: FLASK,
-    washingsReceiverDefinitionId: "erlenmeyer-flask-250ml",
-    rinseType: "precipitate",
-    rinsePortions: 3,
-    tag: "precipitate-washed",
-  }, {
-    atomId: "atom.rinse.wash-precipitate",
-    interaction: { type: "rinseTarget", sourceDefinitionId: "wash-bottle", targetDefinitionId: "funnel-stand" },
-    roles: { "rinse-water-source": "wash-bottle", "filter-medium": "filter-paper" },
-    success: "The solid is washed.",
-  }),
+  ...washing.actions,
 ];
 
 const nodes = [
   node("place-ring-stand", "Set up the stand", "Stand the ring stand on the bench, its iron ring over the base."),
   node("seat-funnel", "Seat the funnel", "Rest the glass funnel in the iron ring."),
-  zeroNode,
-  node("place-paper-on-balance", "Put the paper on the balance", "Lay a dry filter paper flat on the balance pan."),
-  node("weigh-paper", "Read the paper's mass", "Read the balance and enter the dry paper's mass.", { measurementId: "filter-paper-mass" }),
-  node("record-paper-mass", "Record the mass", "Record the dry filter paper's mass in your notebook.", { measurementId: "filter-paper-mass" }),
+  ...weighing.nodes,
   node("fold-paper", "Fold the paper", "Lift the paper off the pan onto the bench, then fold it in half and in half again.",
     { notebookTag: "filter-paper-folded" }),
   node("seat-paper", "Open it into the funnel", "Open the folded paper into a cone, three layers on one side, and seat it in the funnel."),
-  node("wet-paper", "Wet the paper", `Wet the paper with a little water from the {{item.${BOTTLE}}} so it seals against the glass.`),
+  wetting.node,
   node("place-flask", "Put the flask under the stem", "Stand the flask under the funnel, the stem touching the inside of its neck."),
   node("pour-through-filter", "Pour the mixture through",
     `Hold the stirring rod to the {{noun.${BEAKER}}}'s lip and pour down it: the clear liquid first, then the solid, a little at a time so the liquid stays about 1 cm below the paper's rim. Let the funnel drain between pours.`,
     { notebookTag: "mixture-filtered" }),
-  node("rinse-beaker-into-funnel", `Rinse the {{noun.${BEAKER}}} and rod`,
-    `Rinse the {{noun.${BEAKER}}} into the funnel with three small squirts, washing the stirring rod down over it too, so the last of the solid comes across.`,
-    { notebookTag: "beaker-rinsed-into-funnel" }),
-  node("wash-precipitate", "Wash the solid", "Wash the solid on the paper with three small squirts of water.", { notebookTag: "precipitate-washed" }),
+  ...washing.nodes,
 ];
 
 const template = technique({

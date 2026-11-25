@@ -319,6 +319,8 @@ const template = technique({
 
 // The unheated mixture and the product are kept for reuse (EX-08, S-07), so neither goes into a container for waste.
 const NOT_WASTE = { kind: "waste-beaker", reason: "A waste beaker holds what is thrown away; this container keeps material for reuse." };
+// S19 pack 5 (2026-11-24): the filter flask's model made it a choice; its open side arm leaves it no container to keep a solid in.
+const NOT_FILTER_FLASK = { kind: "side-arm-filter-flask", reason: "A filter flask's side arm stays open; it is not a container to keep a solid in." };
 
 const built = partFrom(template, {
   schemaVersion: 1,
@@ -336,8 +338,8 @@ const built = partFrom(template, {
     { itemId: "clay-triangle-1", label: "the clay triangle the crucible stands in" },
     { itemId: "bunsen-burner-1", label: "the burner" },
     { itemId: "crucible-tongs-1", label: "the tongs for the hot crucible" },
-    { itemId: UNUSED, label: "the labelled container for the unheated mixture left over", excludes: [NOT_WASTE] },
-    { itemId: PRODUCT, label: "the labelled container for the heated product", excludes: [NOT_WASTE] },
+    { itemId: UNUSED, label: "the labelled container for the unheated mixture left over", excludes: [NOT_WASTE, NOT_FILTER_FLASK] },
+    { itemId: PRODUCT, label: "the labelled container for the heated product", excludes: [NOT_WASTE, NOT_FILTER_FLASK] },
   ],
   words: [],
   // The mixture is a solid; a sheet's materials offer liquids and solutions only.

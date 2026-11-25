@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-c43066e5",
+  "version": "catalogue-fnv1a-1c8a2f28",
   "parts": [
     {
       "schemaVersion": 1,
@@ -1028,6 +1028,10 @@
             {
               "kind": "waste-beaker",
               "reason": "A waste beaker holds what is thrown away; this container keeps material for reuse."
+            },
+            {
+              "kind": "side-arm-filter-flask",
+              "reason": "A filter flask's side arm stays open; it is not a container to keep a solid in."
             }
           ],
           "kind": "beaker-250ml",
@@ -1044,6 +1048,10 @@
             {
               "kind": "waste-beaker",
               "reason": "A waste beaker holds what is thrown away; this container keeps material for reuse."
+            },
+            {
+              "kind": "side-arm-filter-flask",
+              "reason": "A filter flask's side arm stays open; it is not a container to keep a solid in."
             }
           ],
           "kind": "beaker-250ml",
@@ -5884,6 +5892,439 @@
         "process/nodes/#deliver-retry-dispose-node/description": "Pour the rejected mixture into the {{item.waste-beaker-1}}. Route the spent mixture only through the instructor-designated acid-base waste container.",
         "process/nodes/#deliver-retry-dispose-rinse-node/description": "Squirt {{config.rinseVolumeMl}} mL of water from the {{item.wash-bottle-1}} round the inside of the flask.",
         "process/nodes/#deliver-retry-dispose-discard-rinse-node/description": "Pour the rinsings into the {{item.waste-beaker-1}}."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "vacuum-filtration",
+      "generic": true,
+      "title": "Filter by Suction",
+      "description": "Weigh the paper, then filter by suction through a Buchner funnel: pour, rinse, wash, and release the vacuum.",
+      "family": "filtration",
+      "basedOn": "gravimetric-vacuum-filtration",
+      "techniqueId": "vacuum-filtration-practice",
+      "file": "vacuum-filtration-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "beaker-250ml-1",
+          "label": "the vessel the settled mixture is poured from",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-100ml",
+            "beaker-150ml",
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        },
+        {
+          "itemId": "stirring-rod-1",
+          "label": "the rod the mixture is poured down",
+          "kind": "stirring-rod",
+          "allowedKinds": [
+            "stirring-rod"
+          ]
+        },
+        {
+          "itemId": "analytical-balance-1",
+          "label": "the balance the dry paper is weighed on",
+          "kind": "analytical-balance",
+          "allowedKinds": [
+            "analytical-balance"
+          ]
+        },
+        {
+          "itemId": "buchner-funnel-1",
+          "label": "the Buchner funnel",
+          "kind": "buchner-funnel",
+          "allowedKinds": [
+            "buchner-funnel"
+          ]
+        },
+        {
+          "itemId": "side-arm-filter-flask-1",
+          "label": "the side-arm flask the filtrate is drawn into",
+          "kind": "side-arm-filter-flask",
+          "allowedKinds": [
+            "side-arm-filter-flask"
+          ]
+        },
+        {
+          "itemId": "filter-paper-1",
+          "label": "the filter paper",
+          "kind": "filter-paper",
+          "allowedKinds": [
+            "filter-paper"
+          ]
+        },
+        {
+          "itemId": "vacuum-source-1",
+          "label": "the vacuum pump",
+          "kind": "vacuum-source",
+          "allowedKinds": [
+            "vacuum-source"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the bottle of rinse water",
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "wash-bottle"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "rinseWater",
+          "label": "the rinse water",
+          "type": "contents",
+          "accepts": [
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "wash-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "mixtureVolumeMl",
+          "label": "The settled mixture in the beaker",
+          "unit": "mL",
+          "help": "Only when the part is played alone; in an experiment the beaker holds what the precipitation made.",
+          "valueType": "number",
+          "defaultValue": 30
+        },
+        {
+          "slot": "precipitateMassG",
+          "label": "Precipitate mass (the model's value)",
+          "unit": "g",
+          "help": "Only when the part is played alone: the solid in the mixture. It is never shown to the student as a measurement.",
+          "valueType": "number",
+          "defaultValue": 1.71
+        },
+        {
+          "slot": "paperMassG",
+          "label": "Dry filter paper's mass",
+          "unit": "g",
+          "min": 0.1,
+          "max": 2,
+          "help": "What the balance shows for the dry 9 cm paper.",
+          "valueType": "number",
+          "defaultValue": 0.553
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "filter-paper-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the dry filter paper's mass, as the balance shows it",
+          "actionId": "weigh-paper"
+        },
+        {
+          "name": "mixture-filtered",
+          "kind": "notebook",
+          "label": "that the mixture was filtered",
+          "actionId": "pour-through-filter"
+        }
+      ],
+      "handsOn": {
+        "receives": "beaker-250ml-1",
+        "passes": "filter-paper-1"
+      },
+      "capacity": [],
+      "values": {
+        "precipitateMassG": 1.71,
+        "paperMassG": 0.553
+      },
+      "presets": [
+        {
+          "id": "vacuum-filtration-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "mixtureVolumeMl",
+              "precipitateMassG"
+            ]
+          },
+          "file": "vacuum-filtration-3d.json",
+          "settings": [
+            "paperMassG"
+          ],
+          "needs": [],
+          "results": [
+            "filter-paper-mass",
+            "mixture-filtered"
+          ]
+        }
+      ],
+      "templates": {
+        "actions/#rinse-beaker-into-funnel/label": "Rinse the {{noun.beaker-250ml-1}} and rod into the funnel",
+        "actions/#rinse-beaker-into-funnel/stateChanges/0": "Rinse the {{noun.beaker-250ml-1}} and rod into the funnel: changes the named equipment and contents only.",
+        "actions/#rinse-beaker-into-funnel/interaction/accessibleLabel": "Rinse the {{noun.beaker-250ml-1}} and rod into the funnel",
+        "process/nodes/#wet-paper-node/description": "Wet the paper with a little water from the {{item.wash-bottle-1}} so the suction pulls it flat over the holes.",
+        "process/nodes/#pour-through-filter-node/description": "Hold the stirring rod to the {{noun.beaker-250ml-1}}'s lip and pour down it onto the middle of the paper, a little at a time, keeping the paper covered so no solid creeps under its edge.",
+        "process/nodes/#rinse-beaker-into-funnel-node/title": "Rinse the {{noun.beaker-250ml-1}} and rod",
+        "process/nodes/#rinse-beaker-into-funnel-node/description": "Rinse the {{noun.beaker-250ml-1}} into the funnel with three small squirts, washing the stirring rod down over it too, so the last of the solid comes across.",
+        "process/nodes/#rinse-beaker-into-funnel-node/validation/#rinse-beaker-into-funnel-node-done/label": "Rinse the {{noun.beaker-250ml-1}} and rod was completed.",
+        "process/nodes/#rinse-beaker-into-funnel-node/feedback/success": "Rinse the {{noun.beaker-250ml-1}} and rod complete.",
+        "process/nodes/#rinse-beaker-into-funnel-node/feedback/retry": "Review Rinse the {{noun.beaker-250ml-1}} and rod and try again."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "constant-mass-drying",
+      "generic": true,
+      "title": "Dry to Constant Mass",
+      "description": "Dry the precipitate in two oven stages, check its mass is constant with a third, and weigh it by difference.",
+      "family": "gravimetry",
+      "basedOn": "two-stage-precipitate-drying",
+      "techniqueId": "constant-mass-drying-practice",
+      "file": "constant-mass-drying-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "drying-oven-1",
+          "label": "the drying oven",
+          "kind": "drying-oven",
+          "allowedKinds": [
+            "drying-oven"
+          ]
+        },
+        {
+          "itemId": "buchner-funnel-1",
+          "label": "the Buchner funnel, holding the paper",
+          "kind": "buchner-funnel",
+          "allowedKinds": [
+            "buchner-funnel"
+          ]
+        },
+        {
+          "itemId": "filter-paper-1",
+          "label": "the filter paper with the washed solid",
+          "kind": "filter-paper",
+          "allowedKinds": [
+            "filter-paper"
+          ]
+        },
+        {
+          "itemId": "side-arm-filter-flask-1",
+          "label": "the filter flask holding the filtrate",
+          "kind": "side-arm-filter-flask",
+          "allowedKinds": [
+            "side-arm-filter-flask"
+          ]
+        },
+        {
+          "itemId": "analytical-balance-1",
+          "label": "the balance",
+          "kind": "analytical-balance",
+          "allowedKinds": [
+            "analytical-balance"
+          ]
+        },
+        {
+          "itemId": "heat-safe-pad-1",
+          "label": "the pad the hot glass cools on",
+          "kind": "heat-safe-pad",
+          "allowedKinds": [
+            "heat-safe-pad"
+          ]
+        },
+        {
+          "itemId": "lab-sink-1",
+          "label": "where the filtrate goes: the sink, or a waste container",
+          "alternatives": [
+            {
+              "role": "waste-receiver",
+              "replaces": "waste-drain",
+              "drop": [
+                "actions/#filtrate-to-sink/parameters/toDrain",
+                "actions/#filtrate-to-sink/parameters/tag"
+              ],
+              "set": {
+                "actions/#filtrate-to-sink/atomId": "atom.transfer.filtrate-to-waste-container",
+                "actions/#filtrate-to-sink/label": "Pour the filtrate into the {{item.lab-sink-1}}",
+                "actions/#filtrate-to-sink/stateChanges/0": "Pour the filtrate into the {{item.lab-sink-1}}: changes the named equipment and contents only.",
+                "actions/#filtrate-to-sink/feedback/success": "The filtrate is in the {{item.lab-sink-1}}.",
+                "actions/#filtrate-to-sink/interaction/accessibleLabel": "Pour the filtrate into the {{item.lab-sink-1}}",
+                "process/nodes/#filtrate-to-sink-node/description": "Pour the filtrate from the {{noun.side-arm-filter-flask-1}} into the {{item.lab-sink-1}}.",
+                "process/nodes/#filtrate-to-sink-node/validation/#filtrate-to-sink-node-done": {
+                  "id": "filtrate-to-sink-node-done",
+                  "type": "actionEvidence",
+                  "label": "Action filtrate-to-sink was completed.",
+                  "actionId": "filtrate-to-sink"
+                }
+              }
+            }
+          ],
+          "kind": "lab-sink",
+          "allowedKinds": [
+            "lab-sink",
+            "waste-beaker"
+          ]
+        },
+        {
+          "itemId": "watch-glass-1",
+          "label": "the watch glass the solid dries on",
+          "kind": "watch-glass",
+          "allowedKinds": [
+            "watch-glass"
+          ]
+        },
+        {
+          "itemId": "crucible-tongs-1",
+          "label": "the tongs for the hot glass",
+          "kind": "crucible-tongs",
+          "allowedKinds": [
+            "crucible-tongs"
+          ]
+        },
+        {
+          "itemId": "scoopula-1",
+          "label": "the tool that breaks up the solid",
+          "kind": "scoopula",
+          "allowedKinds": [
+            "scoopula",
+            "spatula"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "precipitateMassG",
+          "label": "Precipitate mass (the model's value)",
+          "unit": "g",
+          "help": "Only when the part is played alone: the solid on the paper. It is never shown to the student as a measurement.",
+          "valueType": "number",
+          "defaultValue": 1.71
+        },
+        {
+          "slot": "paperMassG",
+          "label": "Dry filter paper's mass",
+          "unit": "g",
+          "min": 0.1,
+          "max": 2,
+          "help": "What the balance shows for the dry 9 cm paper.",
+          "valueType": "number",
+          "defaultValue": 0.553
+        },
+        {
+          "slot": "watchGlassMassG",
+          "label": "Empty watch glass's mass",
+          "unit": "g",
+          "min": 1,
+          "max": 100,
+          "help": "What the balance shows for the clean, dry, labelled watch glass.",
+          "valueType": "number",
+          "defaultValue": 30
+        },
+        {
+          "slot": "firstDryingMinutes",
+          "label": "First drying stage",
+          "unit": "min",
+          "min": 10,
+          "max": 15,
+          "help": "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes.",
+          "valueType": "number",
+          "defaultValue": 12
+        }
+      ],
+      "needs": [
+        {
+          "slot": "filterPaperMassMeasurementId",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the dry filter paper's mass, weighed before filtering",
+          "standIn": "note-paper-mass",
+          "defaultValue": "filter-paper-mass"
+        }
+      ],
+      "results": [
+        {
+          "name": "watch-glass-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the empty watch glass's mass",
+          "actionId": "weigh-glass"
+        },
+        {
+          "name": "combined-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the watch glass, paper and dry solid's mass",
+          "actionId": "weigh-combined"
+        },
+        {
+          "name": "final-combined-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the watch glass, paper and dry solid's mass at constant mass",
+          "actionId": "weigh-final"
+        },
+        {
+          "name": "precipitate-mass",
+          "kind": "calculation",
+          "unit": "g",
+          "label": "the dry solid's mass, by difference from the constant mass",
+          "actionId": "precipitate-by-difference"
+        }
+      ],
+      "handsOn": {
+        "receives": "filter-paper-1",
+        "passes": "filter-paper-1"
+      },
+      "capacity": [],
+      "values": {
+        "precipitateMassG": 1.71,
+        "paperMassG": 0.553
+      },
+      "presets": [
+        {
+          "id": "constant-mass-drying-3d",
+          "composable": true,
+          "choices": {
+            "dropSteps": [
+              "note-paper-mass"
+            ],
+            "dropSlots": [
+              "precipitateMassG"
+            ]
+          },
+          "file": "constant-mass-drying-3d.json",
+          "settings": [
+            "paperMassG",
+            "watchGlassMassG",
+            "firstDryingMinutes"
+          ],
+          "needs": [
+            "filterPaperMassMeasurementId"
+          ],
+          "results": [
+            "watch-glass-mass",
+            "combined-mass",
+            "final-combined-mass",
+            "precipitate-mass"
+          ]
+        }
+      ],
+      "templates": {
+        "process/nodes/#filtrate-to-sink-node/description": "Pour the filtrate from the {{noun.side-arm-filter-flask-1}} down the sink.",
+        "process/nodes/#break-up-node/description": "Break the solid into small pieces with the {{item.scoopula-1}}."
       }
     }
   ]

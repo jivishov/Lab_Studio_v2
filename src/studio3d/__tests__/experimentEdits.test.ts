@@ -337,8 +337,8 @@ describe("The parts library in experiment mode", () => {
     const families = partFamilies(catalogue, made);
     expect(families.map((family) => [family.label, family.cards.map((card) => card.id)])).toEqual([
       ["Measurement", ["transfer-3d", "measuring-volume-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d"]],
-      ["Gravimetry", ["hard-water-precipitation-3d", "drying-3d", "hard-water-calculation-3d"]],
-      ["Filtration", ["filtration-3d"]],
+      ["Gravimetry", ["hard-water-precipitation-3d", "drying-3d", "hard-water-calculation-3d", "constant-mass-drying-3d"]],
+      ["Filtration", ["filtration-3d", "vacuum-filtration-3d"]],
       ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d"]],
       ["Chromatography", ["paper-chromatography-water-3d", "paper-chromatography-propanol-3d"]],
       ["Weighing", ["weighing-3d"]],
@@ -878,8 +878,11 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // Indicator Endpoint added 7, 2 with a choice: the acid's bottle and the wash bottle; the base's bottle has none,
     // and neither has the test tube, the pipette, the indicator's dropper bottle or the waste beaker. Record an
     // Indicator-Free pH Curve added 10, 3 with a choice: the sample's bottle, the 25 mL cylinder and the wash bottle; its
-    // flask has none, as Titrate an Acid to an Indicator Endpoint's.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 55, all: 162 });
+    // flask has none, as Titrate an Acid to an Indicator Endpoint's. Filter by Suction (the vacuum pack, 2026-11-24)
+    // added 8, 2 with a choice: the slurry's beaker and the wash bottle; the Büchner funnel, its flask and the pump are
+    // each the only kind. Dry to Constant Mass added 10, 2 with a choice: the sink or a waste beaker, and the scoopula
+    // or a spatula, as Dry and Weigh a Precipitate.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 59, all: 180 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

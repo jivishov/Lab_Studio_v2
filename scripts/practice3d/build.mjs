@@ -78,6 +78,8 @@ const TWINS = [
   { module: "./parts/phCurveTitration.mjs", basedOn: "beverage-ph-volume-titration" },
   { module: "./parts/dropCountPractice.mjs", basedOn: "beverage-ph-volume-titration" },
   { module: "./parts/formalPhCurve.mjs", basedOn: "ph-volume-formal-titration-trial" },
+  { module: "./parts/vacuumFiltration.mjs", basedOn: "gravimetric-vacuum-filtration" },
+  { module: "./parts/constantMassDrying.mjs", basedOn: "two-stage-precipitate-drying" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */
