@@ -582,6 +582,8 @@
         "sourceInstanceId": "wash-bottle-1",
         "targetDefinitionId": "filter-paper",
         "targetInstanceId": "filter-paper-1",
+        "washingsReceiverInstanceId": "side-arm-filter-flask-1",
+        "washingsReceiverDefinitionId": "side-arm-filter-flask",
         "rinseType": "pre-wet"
       },
       "prerequisites": [],

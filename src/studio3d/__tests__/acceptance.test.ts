@@ -20,11 +20,6 @@ import { readPublic } from "./support/publicFiles";
 const listed = (subject: JudgedSubject): string[] =>
   subject.verdict.findings.map((finding) => `${finding.severity} ${finding.kind} ${finding.nodeId ?? "-"}`);
 
-// The filtration part's "Wet the paper" rinse names nothing to catch the water, so the runtime drops it (its rinse
-// branch keeps washings only where a receiver is named). Removed when the filtration part says where the wetting
-// water goes. S05 made filtration generic but left this: naming a receiver changes the shipped filtration files.
-// Emil said yes on 2026-11-10 to a later stage naming the flask under the funnel as the receiver.
-const WET_PAPER = "warning vanishes filtration--wet-paper-node";
 // The chromatography parts' "Fill the capillary": the dye vial is written as a "mixture", which the runtime's
 // transfer copies whole instead of sharing out, so the vial's 1 mg of dye appears again in the capillary. Its
 // "Spot 1 to 3": the runtime's spot takes 0.005 mL from the capillary and records no amount on the paper. No stage
@@ -38,12 +33,12 @@ const chromatographyMaterial = (instanceId: string) => [
 
 const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   "intro-filtration-demo": {
-    line: "ok   Precipitate and Filter Calcium Carbonate (intro-filtration-demo): completes in 33 steps; 1 warning",
-    findings: [WET_PAPER],
+    line: "ok   Precipitate and Filter Calcium Carbonate (intro-filtration-demo): completes in 33 steps",
+    findings: [],
   },
   "hard-water-demo": {
-    line: "ok   Determine Water Hardness (hard-water-demo): completes in 59 steps; 1 warning",
-    findings: [WET_PAPER],
+    line: "ok   Determine Water Hardness (hard-water-demo): completes in 59 steps",
+    findings: [],
   },
   "paper-chromatography": {
     line: "ok   Paper Chromatography (paper-chromatography): completes in 81 steps; 8 warnings",
@@ -51,8 +46,8 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   },
   // Built in the Studio at stage S12 and shipped on Emil's yes (decision C5); its filtration part is hard water's.
   "determine-sulfate-in-water": {
-    line: "ok   Determine Sulfate in Water (determine-sulfate-in-water): completes in 59 steps; 1 warning",
-    findings: [WET_PAPER],
+    line: "ok   Determine Sulfate in Water (determine-sulfate-in-water): completes in 59 steps",
+    findings: [],
   },
 };
 
@@ -118,7 +113,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "beaker-250ml-1 as erlenmeyer-flask-250ml",
     "erlenmeyer-flask-250ml-1 as erlenmeyer-flask-125ml",
     "wash-bottle-1 as distilled-water-bottle",
-  ], "completes in 13 steps; 1 warning", ["warning vanishes part--wet-paper-node"]),
+  ], "completes in 13 steps", []),
   // Alone, its stand-in step notes the filter paper's mass, which the filtration part records in an experiment.
   ...eachKind("ok", "Dry and Weigh a Precipitate", "drying-practice", [
     "erlenmeyer-flask-250ml-1 as beaker-250ml",
@@ -449,15 +444,16 @@ const PARTS: Record<string, ExpectedPart> = {
     "warning unchecked-path part--deliver-retry-reset-node",
   ]),
   // Filter by Suction (S19 pack 5, 2026-11-24): the Büchner funnel on its side-arm flask, the pump switched on before
-  // the slurry goes in and the vacuum released before the pump stops. Wetting the paper loses its water as the gravity
-  // filter does; the Büchner itself has no stand-ins, so only the beakers and the wash bottle vary.
+  // the slurry goes in and the vacuum released before the pump stops. Wetting the paper drains into the side-arm
+  // flask, as the gravity filter's drains into its flask (C2); the Büchner itself has no stand-ins, so only the
+  // beakers and the wash bottle vary.
   ...eachKind("ok", "Filter by Suction", "vacuum-filtration-practice", [
     "beaker-250ml-1 as beaker-100ml",
     "beaker-250ml-1 as beaker-150ml",
     "beaker-250ml-1 as erlenmeyer-flask-125ml",
     "beaker-250ml-1 as erlenmeyer-flask-250ml",
     "wash-bottle-1 as distilled-water-bottle",
-  ], "completes in 14 steps; 1 warning", ["warning vanishes part--wet-paper-node"]),
+  ], "completes in 14 steps", []),
   // Dry to Constant Mass (S19 pack 5): Dry and Weigh a Precipitate with a second heating and weighing, judged against
   // the first. Two copies, each with its own oven, complete since C62 (each step uses its own oven).
   ...eachKind("ok", "Dry to Constant Mass", "constant-mass-drying-practice", [

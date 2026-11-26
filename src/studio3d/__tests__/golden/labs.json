@@ -1,17 +1,17 @@
 {
   "intro-filtration-demo": {
-    "sha256": "6440968f7db015238b2eba13e9b1e8b6b25893eff5f97d217c8fb499add2292a",
+    "sha256": "a4f4bca8b2b2774f91705d264a397786f8ec0cf621659b60e70d4b1ea63e975b",
     "steps": 33,
     "benchItems": 15,
     "completedSteps": 33,
-    "endState": "0102d9fa22d5575e1657f0d6d496a1ec5a9101831bfefe552c6ff687c661567d"
+    "endState": "d1e31dc6d19058db462396339d057377d969ed06042a6e1ec6389069fd3091c6"
   },
   "hard-water-demo": {
-    "sha256": "0db2ffc5111295c0daa7a1ac72b0fe4ddabc68697e6cdbf1eaf450c29e4d9000",
+    "sha256": "350932f12fa528529ed226b4b8a6d8a7a920583bf10b841d132226e206a0d201",
     "steps": 59,
     "benchItems": 21,
     "completedSteps": 59,
-    "endState": "cde4064b240c2eeb0ed6433c5600828857ee0da92a203e89bc78c9717a0a1552"
+    "endState": "cc9c5eed1e3eade43ec6a0374af20770139b27b6a77e02294af2966ad58db8b0"
   },
   "paper-chromatography": {
     "sha256": "9f55b8925dac061ddb3a50f24781de257f564a557b2a5198df1b4bf93e5c24bd",
@@ -21,10 +21,10 @@
     "endState": "89c9f1c2a63ff65bdbd5bdf6b42d32170992376bf39d8ab1daac84a5c41a63a9"
   },
   "determine-sulfate-in-water": {
-    "sha256": "94c3ebfd79fc085dc030360556971b21c9c21bb21be5091c24698113c08a6322",
+    "sha256": "bf13c9fe344a18ae4386fd2be70ad6abe1ee6586cfc7e4d4ab0060b2d337b75e",
     "steps": 59,
     "benchItems": 21,
     "completedSteps": 59,
-    "endState": "44981cca8347b60cb1759a150c61cabd46c1714e31f2f3698bbac2dc65a216ee"
+    "endState": "605227feae4710f0221ab19b0cf6c993dbc2755b93616a3f969c584c0e29182c"
   }
 }

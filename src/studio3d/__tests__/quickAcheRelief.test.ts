@@ -24,10 +24,9 @@ describe("Quick Ache Relief, from the extraction pack's parts", () => {
     const answers = saved.modelAnswers ?? {};
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers });
     expect([verdict.completes, verdict.steps]).toEqual([true, 122]);
-    // Two known warnings: wetting the paper loses its 5 mL of water, as in every suction filter, and the bench is past
-    // S18's provisional line for triangles drawn (four reagent bottles and two wash bottles).
+    // One known warning: the bench is past S18's provisional line for triangles drawn (four reagent bottles and two
+    // wash bottles). (Wetting the paper drains into the side-arm flask since C2.)
     expect(verdict.findings.map((finding) => `${finding.severity} ${finding.kind} ${finding.nodeId ?? "-"}`)).toEqual([
-      "warning vanishes filter-acidic--wet-paper-node",
       "warning heavy-bench -",
     ]);
 

@@ -102,13 +102,18 @@ export const paperWeighing = (paper, balance) => {
   return { actions, nodes };
 };
 
-/** Wet the paper from the wash bottle so it seals: the step and its card (shared with Filter by Suction). */
-export const paperWetting = (paper, bottle, why, success) => ({
+/**
+ * Wet the paper from the wash bottle so it seals: the step and its card (shared with Filter by Suction). `receiver` is
+ * `{ id, kind }`, the flask under the funnel: the wetting water drains through the paper into it (C2).
+ */
+export const paperWetting = (paper, bottle, receiver, why, success) => ({
   action: action("wet-paper", "rinse", "Wet the paper", {
     sourceDefinitionId: "wash-bottle",
     sourceInstanceId: bottle,
     targetDefinitionId: "filter-paper",
     targetInstanceId: paper,
+    washingsReceiverInstanceId: receiver.id,
+    washingsReceiverDefinitionId: receiver.kind,
     rinseType: "pre-wet",
   }, { atomId: "atom.rinse.wet-filter-medium", roles: { "rinse-water-source": "wash-bottle", "filter-medium": "filter-paper" },
     interaction: { type: "rinseTarget", sourceDefinitionId: "wash-bottle", targetDefinitionId: "filter-paper" },
@@ -166,7 +171,7 @@ export const rinseAndWash = ({ beaker, bottle, funnel, receiver }) => ({
 });
 
 const weighing = paperWeighing(PAPER, BALANCE);
-const wetting = paperWetting(PAPER, BOTTLE, "so it seals against the glass", "The wet paper seals against the glass.");
+const wetting = paperWetting(PAPER, BOTTLE, { id: FLASK, kind: "erlenmeyer-flask-250ml" }, "so it seals against the glass", "The wet paper seals against the glass.");
 const washing = rinseAndWash({ beaker: BEAKER, bottle: BOTTLE, funnel: { id: "funnel-stand-1", kind: "funnel-stand" },
   receiver: { id: FLASK, kind: "erlenmeyer-flask-250ml" } });
 
