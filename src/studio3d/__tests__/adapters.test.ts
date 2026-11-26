@@ -1,9 +1,7 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
 import { solutionTechnique } from "../../domain/fixtures";
-import type { ActionDefinition, EquipmentInstance, RuntimeState, TechniqueDefinition } from "../../domain/types";
+import type { ActionDefinition, EquipmentInstance, RuntimeState } from "../../domain/types";
 import { equipmentById } from "../../equipment/catalog";
 import { resolveLiquidStyle } from "../../equipment/liquidRendering";
 import { createRuntimeState, performRuntimeAction } from "../../runtime";
@@ -14,9 +12,7 @@ import { instrumentDisplay } from "../adapters/instrumentDisplay";
 import { fillLevelMm, runtimeToScene } from "../adapters/runtimeToScene";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import { fallbackWorkbenchSize } from "../../player/workbenchViewTransform";
-
-const readTechnique = (id: string): TechniqueDefinition =>
-  JSON.parse(readFileSync(join(process.cwd(), "public", "techniques", `${id}.json`), "utf8")) as TechniqueDefinition;
+import { readTechnique } from "./support/publicFiles";
 
 const PACK_1 = ["weighing", "measuring-volume", "making-solution", "dilution", "transmittance-dilution"];
 

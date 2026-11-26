@@ -1,12 +1,8 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
-import type { ActionDefinition, NotebookEntry, TechniqueDefinition } from "../../domain/types";
+import type { ActionDefinition, NotebookEntry } from "../../domain/types";
 import { isConfigurationBinding, measurementProvenance, notebookProvenance } from "../player/provenance";
-
-const readTechnique = (id: string): TechniqueDefinition =>
-  JSON.parse(readFileSync(join(process.cwd(), "public", "techniques", `${id}.json`), "utf8")) as TechniqueDefinition;
+import { readTechnique } from "./support/publicFiles";
 
 const entry = (nodeId: string, type: NotebookEntry["type"] = "observation"): NotebookEntry =>
   ({ id: "e-1", timestamp: "", nodeId, type, label: "", value: "", tags: [] });

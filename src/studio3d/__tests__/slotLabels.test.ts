@@ -1,12 +1,7 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { configurationSlots } from "../../data/techniqueConfiguration";
-import type { TechniqueDefinition } from "../../domain/types";
 import { fallbackSlotLabel, hasExplicitSlotLabel } from "../copy/slotLabels";
-
-const readTechnique = (id: string): TechniqueDefinition =>
-  JSON.parse(readFileSync(join(process.cwd(), "public", "techniques", `${id}.json`), "utf8")) as TechniqueDefinition;
+import { readTechnique } from "./support/publicFiles";
 
 describe("teacher-facing slot labels (decision U10)", () => {
   it.each(["weighing", "measuring-volume", "making-solution", "dilution", "transmittance-dilution"])(

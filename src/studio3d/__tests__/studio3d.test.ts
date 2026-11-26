@@ -1,7 +1,5 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { EquipmentInstance, LabDefinition, TechniqueDefinition } from "../../domain/types";
+import type { EquipmentInstance, LabDefinition } from "../../domain/types";
 import { createRuntimeState } from "../../runtime";
 import { labDraftFromTechnique } from "../../studio/studioArtifact";
 import { assessStudioReadiness } from "../../studio/studioReadiness";
@@ -13,9 +11,7 @@ import { initialSetupValues, setupComplete, setupSlots } from "../studio/SetupSl
 import { readStudioUi, STUDIO_UI_KEY } from "../studio/studioUi";
 import { describeTechnique, needsTeacherSetup } from "../studio/techniqueCatalog";
 import { configurationSlots } from "../../data/techniqueConfiguration";
-
-const readTechnique = (id: string): TechniqueDefinition =>
-  JSON.parse(readFileSync(join(process.cwd(), "public", "techniques", `${id}.json`), "utf8")) as TechniqueDefinition;
+import { readTechnique } from "./support/publicFiles";
 
 const apply = (draft: LabDefinition, operations: StudioOperation[]) => {
   const revision = createInitialStudioRevision();

@@ -2,9 +2,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
-import type { ActionDefinition, AttachmentRelation, EquipmentInstance, RuntimeState, TechniqueDefinition } from "../../domain/types";
+import type { ActionDefinition, AttachmentRelation, EquipmentInstance, RuntimeState } from "../../domain/types";
 import { createRuntimeState } from "../../runtime";
 import { DEFAULT_EMPTY_MASS_G, displayedReading, instrumentDisplay, READOUT_KEY, readingShownFor } from "../adapters/instrumentDisplay";
+import { readTechnique } from "./support/publicFiles";
 
 /**
  * Teacher-prepared readings (decided 2026-09-25): the balance shows the mass on its pan from the
@@ -12,8 +13,6 @@ import { DEFAULT_EMPTY_MASS_G, displayedReading, instrumentDisplay, READOUT_KEY,
  * the learner's entry is never checked against the reading.
  */
 
-const readTechnique = (id: string): TechniqueDefinition =>
-  JSON.parse(readFileSync(join(process.cwd(), "public", "techniques", `${id}.json`), "utf8")) as TechniqueDefinition;
 const T = " ";
 
 const seat = (parent: string, child: string, zoneId: string): AttachmentRelation => ({
