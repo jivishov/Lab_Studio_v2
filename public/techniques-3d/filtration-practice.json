@@ -574,6 +574,8 @@
         "sourceInstanceId": "wash-bottle-1",
         "targetDefinitionId": "filter-paper",
         "targetInstanceId": "filter-paper-1",
+        "washingsReceiverInstanceId": "erlenmeyer-flask-250ml-1",
+        "washingsReceiverDefinitionId": "erlenmeyer-flask-250ml",
         "rinseType": "pre-wet"
       },
       "prerequisites": [],

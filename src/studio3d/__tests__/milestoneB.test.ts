@@ -91,12 +91,11 @@ describe("Milestone B: the sulfate experiment the Studio saved", () => {
     });
   });
 
-  it("can be completed, with only the wet-paper warning the shipped hard-water experiment has too", async () => {
-    // The warning is decision C2, left for later: the filtration part's "Wet the paper" step names no receiver for
-    // the 5 mL it rinses through. It is the part's, not this experiment's, so the shipped experiment has it as well.
+  it("can be completed with no warning, as the shipped hard-water experiment is", async () => {
+    // The filtration part's "Wet the paper" step used to lose its 5 mL; since C2 it drains into the flask.
     const verdict = checkExperiment(sulfate);
     expect(verdict.completes).toBe(true);
-    expect(findings(verdict)).toEqual(["warning vanishes filtration--wet-paper-node"]);
+    expect(findings(verdict)).toEqual([]);
     const shipped = await build(await readPublic("labs-3d/documents", "hard-water-demo.json") as ExperimentDocument);
     expect(findings(checkExperiment(shipped))).toEqual(findings(verdict));
   });

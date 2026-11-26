@@ -39,7 +39,7 @@ const equipment = [
 ];
 
 const weighing = paperWeighing(PAPER, BALANCE);
-const wetting = paperWetting(PAPER, BOTTLE, "so the suction pulls it flat over the holes", "The suction holds the wet paper flat on the plate.");
+const wetting = paperWetting(PAPER, BOTTLE, FLASK, "so the suction pulls it flat over the holes", "The suction holds the wet paper flat on the plate.");
 const washing = rinseAndWash({ beaker: BEAKER, bottle: BOTTLE, funnel: FUNNEL, receiver: FLASK });
 // The hose is not drawn: connecting it and taking it off are cards the student confirms (the 2D technique's own step).
 const pumpCard = (id, label, note, tag, success) => action(id, "observe", label, { note, tag }, {

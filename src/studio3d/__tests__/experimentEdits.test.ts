@@ -275,19 +275,22 @@ describe("The experiment canvas's cards", () => {
     expect(unchecked.map((card) => card.position.y)).toEqual([0, 0, 0, 0]);
     expect(new Set(unchecked.map((card) => card.position.x)).size).toBe(4);
 
-    // Built as a teacher's experiment, the shipped example plays through. Its one warning (the wash water that wets
-    // the filter paper goes nowhere) sits on the part whose step it names, with the check's own sentence.
+    // Built as a teacher's experiment, the shipped example plays through with no warning (since C2 the water that
+    // wets the filter paper drains into the flask).
     const check = await studioCheck(intro);
     expect(check.verdict?.completes).toBe(true);
-    const warnings = check.verdict!.findings.filter((finding) => finding.severity === "warning");
-    expect(warnings.map((finding) => finding.kind)).toEqual(["vanishes"]);
+    expect(check.verdict!.findings.filter((finding) => finding.severity === "warning")).toEqual([]);
     const cards = runCards(intro, catalogue, check);
-    expect(cards.map((card) => card.status)).toEqual([
-      { tone: "ok", label: "Plays through" },
-      { tone: "ok", label: "Plays through" },
-      { tone: "ok", label: "Plays through" },
-      { tone: "warn", label: "1 warning", reason: warnings[0].message },
-    ]);
+    expect(cards.map((card) => card.status)).toEqual(Array(4).fill({ tone: "ok", label: "Plays through" }));
+    // A part with warnings says how many on its card, with the first one's sentence: each Paper Chromatography trial
+    // has four (the dye written as a mixture, and the spots).
+    const chroma = await shipped("paper-chromatography");
+    const chromaCheck = await studioCheck(chroma);
+    const chromaWarnings = chromaCheck.verdict!.findings.filter((finding) => finding.severity === "warning");
+    const warned = runCards(chroma, catalogue, chromaCheck).filter((card) => card.status.tone === "warn");
+    expect(warned.map((card) => [card.id, card.status])).toEqual(["trial-water", "trial-propanol"].map((id) => [id, {
+      tone: "warn", label: "4 warnings", reason: chromaWarnings.find((finding) => finding.nodeId?.startsWith(`${id}--`))!.message,
+    }]));
     expect(cards.reduce((sum, card) => sum + card.steps!, 0)).toBe(check.built!.lab.process.nodes.length);
     expect(cards[3].equipment).toContain("filter-paper");
   });
@@ -440,11 +443,14 @@ describe("The experiment inspector's values and checks", () => {
 
   it("lists what the last check said once each, with the part or group it belongs to", async () => {
     const { toAdd, studioCheck } = await library();
-    const intro = await shipped("intro-filtration-demo");
-    const introCheck = await studioCheck(intro);
-    const vanishes = introCheck.verdict!.findings.find((finding) => finding.kind === "vanishes")!;
-    expect(checkItems(intro, introCheck)).toEqual([{ severity: "warning", message: vanishes.message, owner: "filtration" }]);
-    expect(checkItems(intro, undefined)).toEqual([]);
+    // Paper Chromatography's warnings are each listed once, under the trial they belong to.
+    const chroma = await shipped("paper-chromatography");
+    const chromaCheck = await studioCheck(chroma);
+    const chromaItems = checkItems(chroma, chromaCheck);
+    expect(chromaItems.length).toBeGreaterThan(0);
+    expect(chromaItems.every((item) => item.severity === "warning" && ["trial-water", "trial-propanol"].includes(item.owner!))).toBe(true);
+    expect(new Set(chromaItems.map((item) => `${item.owner}|${item.message}`)).size).toBe(chromaItems.length);
+    expect(checkItems(chroma, undefined)).toEqual([]);
 
     let document = described();
     for (const id of INTRO) document = addPart(document, await toAdd(id));

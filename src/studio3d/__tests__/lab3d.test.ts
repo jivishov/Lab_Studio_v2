@@ -202,8 +202,9 @@ describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
     expect(readingVesselId(action("measuring-volume--read-volume"), state.measurements)).toBe("graduated-cylinder-1");
     expect(readingVesselId(action("filtration--record-paper-mass"), state.measurements)).toBeUndefined();
     expect(contents(state, "filter-paper-1")?.precipitate?.massG).toBeCloseTo(0.0075, 6);
-    // 20 mL sample + 20 mL reagent + the cylinder's 9 mL and 5 mL rinses + the 18 mL of rod and beaker washes, less nothing.
-    expect(contents(state, "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(72.05, 6);
+    // 20 mL sample + 20 mL reagent + the cylinder's 9 mL and 5 mL rinses + the 18 mL of rod and beaker washes + the 5 mL
+    // that wets the paper (C2), less nothing.
+    expect(contents(state, "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(77.05, 6);
     expect(contents(state, "reagent-beaker-1")?.volumeMl).toBeCloseTo(29, 6);
   });
 
@@ -217,7 +218,7 @@ describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
     const state = completes(lab);
     expect(state.completedNodes).toHaveLength(33);
     expect(contents(state, "reagent-beaker-1")?.volumeMl).toBeCloseTo(9, 6);
-    expect(contents(state, "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(86.05, 6);
+    expect(contents(state, "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(91.05, 6);
   });
 
   it("draws a level past the line back up into the pipette, then judges it at the line", async () => {
@@ -226,11 +227,11 @@ describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
     expect(stopReason(lab, { extraDrops: 10 })).toMatch(/past the line/);
     const back = completes(lab, {}, { extraDrops: 10, drawnBackDrops: 10 });
     expect(back.completedNodes).toHaveLength(33);
-    expect(contents(back, "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(72.05, 6);
+    expect(contents(back, "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(77.05, 6);
     const plain = completes(lab);
     expect(contents(back, "sample-pipette-1")?.volumeMl).toBeCloseTo(contents(plain, "sample-pipette-1")?.volumeMl ?? NaN, 6);
     // Drawn back to 0.2 mL under the line is on it; 0.25 over, or 0.3 under, is not.
-    expect(contents(completes(lab, {}, { extraDrops: 10, drawnBackDrops: 14 }), "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(71.85, 6);
+    expect(contents(completes(lab, {}, { extraDrops: 10, drawnBackDrops: 14 }), "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(76.85, 6);
     expect(stopReason(lab, { extraDrops: 10, drawnBackDrops: 5 })).toMatch(/past the line/);
     expect(stopReason(lab, { extraDrops: 10, drawnBackDrops: 16 })).toMatch(/not reached the line/);
   });
@@ -240,7 +241,7 @@ describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
     // Three drops over (0.15 mL) is still on the line; the flask takes what the cylinder held. The reading is typed.
     const over = completes(lab, { "measuring-volume--read-volume": "20.1" }, { extraDrops: 3 });
     expect(over.completedNodes).toHaveLength(33);
-    expect(contents(over, "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(72.2, 6);
+    expect(contents(over, "erlenmeyer-flask-250ml-1")?.volumeMl).toBeCloseTo(77.2, 6);
     // The reading is the student's: 20.1 mL is recorded although the line is 20 mL.
     expect(over.measurements.find((m) => m.id === "measuring-volume--sample-volume")).toMatchObject({ value: 20.1, unit: "mL" });
     expect(over.notebook.find((e) => e.tags.includes("measuring-volume--sample-volume"))?.value).toBe("20.1 mL");

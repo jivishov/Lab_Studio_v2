@@ -28,11 +28,10 @@ describe("The hard water analysis, from the vacuum pack's parts", () => {
     const answers = saved.modelAnswers ?? {};
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers });
     expect([verdict.completes, verdict.steps]).toEqual([true, 240]);
-    // The ledger's four known warnings: the precipitation step moves the carbonate solution's volume but not its
-    // dissolved salt, and wetting each paper loses its 5 mL of water, as in the gravity filter.
+    // The ledger's one known warning: the precipitation step moves the carbonate solution's volume but not its
+    // dissolved salt. (Wetting each paper drains into the side-arm flask since C2.)
     expect(verdict.findings.map((finding) => `${finding.severity} ${finding.kind} ${finding.nodeId}`)).toEqual([
       "warning appears precipitate-practice--fill-dropping-pipette-node",
-      ...["practice", "c", "d"].map((run) => `warning vanishes filter-${run}--wet-paper-node`),
     ]);
 
     const played = autoPlay(built.lab, { answers: { ...answers } });

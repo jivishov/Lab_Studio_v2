@@ -117,7 +117,7 @@ describe("Pack 2 3D practice versions", () => {
     expect(state.completedNodes).toHaveLength(technique.process.nodes.length);
     const byId = (id: string) => state.equipmentInstances.find((instance) => instance.id === id)!;
     expect(byId("filter-paper-1").contents.precipitate?.massG).toBeCloseTo(0.0075, 6);
-    expect(byId("erlenmeyer-flask-250ml-1").contents.volumeMl).toBeCloseTo(54.05 + 18, 6);
+    expect(byId("erlenmeyer-flask-250ml-1").contents.volumeMl).toBeCloseTo(54.05 + 18 + 5, 6);
   });
 
   it("Precipitation rinses the rod back into the beaker, losing none of the precipitate", () => {
