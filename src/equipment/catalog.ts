@@ -450,7 +450,10 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     "draggable",
     "measurable",
     "recordable",
-  ], 100, 1, ["empty"]),
+  ], 100, 1, ["empty"], [
+    // 3D only (S19 pack 9, 2026-11-26, C51): the reaction flask's place beside the syringe's stand.
+    spot("gas-syringe-flask-seat", "Reaction flask position beside the gas syringe", 30, 120),
+  ]),
   equipment("stopwatch", "Stopwatch", "measurement", [
     "draggable",
     "recordable",

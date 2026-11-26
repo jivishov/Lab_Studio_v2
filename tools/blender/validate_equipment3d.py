@@ -56,6 +56,11 @@ TRANSIENT_FILL = {
 READ_BETWEEN_LINES = {
     'burette-50ml': (0.1, 'the lines are 0.1 mL apart, as on real 50 mL burettes; the catalogue 0.05 mL is the reading resolution'),
 }
+# Measuring vessels that hold gas, not liquid (S19 pack 9, decided 2026-11-26, C51): their catalogue capacity is the
+# gas their scale reads, so they declare no fill profile.
+GAS_ONLY = {
+    'gas-syringe': 'the 100 mL scale reads the gas pushed into the barrel; no liquid is ever drawn in',
+}
 FLOAT = 5126
 # Operations a model control may declare; the viewer maps each to a technique step (src/studio3d).
 CONTROL_OPERATIONS = {'zero', 'set-temperature', 'door'}
@@ -164,7 +169,9 @@ def main():
         cap = cat.get('capacitySpec') or {}
         fill = entry.get('fill')
         if cap.get('unit') == 'mL' and cap.get('amount', 0) > 0:
-            if not fill:
+            if def_id in GAS_ONLY and not fill:
+                notes.append(f'{where} gas only: {GAS_ONLY[def_id]}')
+            elif not fill:
                 errors.append(f'{where} catalogue capacity {cap["amount"]} mL but no fill profile')
             else:
                 vol = fill_volume_ml(fill)

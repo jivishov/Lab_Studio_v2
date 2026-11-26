@@ -1,0 +1,60 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "rubber-stopper-delivery-tube",
+  "model": "rubber-stopper-delivery-tube.glb",
+  "thumbnail": "thumbs/rubber-stopper-delivery-tube.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 105.0,
+      "depth": 32.0
+    },
+    "grip": {
+      "heightMm": 17.5
+    },
+    "graduations": null,
+    "anchors": {
+      "delivery-tube-gas-syringe-port": {
+        "positionMm": [
+          40.0,
+          0.0,
+          82.0
+        ]
+      }
+    },
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -15.85,
+        -15.85,
+        0.0
+      ],
+      "max": [
+        48.0,
+        15.85,
+        86.5
+      ]
+    },
+    "triangles": 3204,
+    "materials": [
+      "Black rubber",
+      "Borosilicate glass thick",
+      "LDPE delivery tube"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/rubber_stopper_delivery_tube.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "8ba2976b105ef523892b1f249e7fb4bee1ce538e77c7f42095d2e5feb2f6c067",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

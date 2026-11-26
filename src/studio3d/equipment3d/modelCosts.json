@@ -336,6 +336,16 @@
       "bytes": 67076
     },
     {
+      "id": "gas-syringe",
+      "file": "gas-syringe.glb",
+      "triangles": 18764,
+      "draws": 14,
+      "vertices": 13952,
+      "materials": 6,
+      "textures": 0,
+      "bytes": 136332
+    },
+    {
       "id": "graduated-cylinder",
       "file": "graduated-cylinder.glb",
       "triangles": 10292,
@@ -574,6 +584,16 @@
       "materials": 3,
       "textures": 0,
       "bytes": 31656
+    },
+    {
+      "id": "rubber-stopper-delivery-tube",
+      "file": "rubber-stopper-delivery-tube.glb",
+      "triangles": 3204,
+      "draws": 3,
+      "vertices": 1891,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 25788
     },
     {
       "id": "rubber-stopper-set",

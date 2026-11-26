@@ -1,0 +1,72 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "gas-syringe",
+  "model": "gas-syringe.glb",
+  "thumbnail": "thumbs/gas-syringe.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 325.0,
+      "depth": 210.0
+    },
+    "grip": {
+      "heightMm": 162.0
+    },
+    "graduations": {
+      "unit": "mL",
+      "minor": 1,
+      "major": 10,
+      "maxMl": 100
+    },
+    "abilities": [
+      "side-station",
+      "back-of-bench"
+    ],
+    "anchors": {
+      "gas-syringe-flask-seat": {
+        "positionMm": [
+          -120.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -80.0,
+        -105.0,
+        0.0
+      ],
+      "max": [
+        148.0,
+        111.0,
+        312.0
+      ]
+    },
+    "triangles": 18764,
+    "materials": [
+      "Black powder coat",
+      "Black print ink",
+      "Black rubber",
+      "Borosilicate glass",
+      "Borosilicate glass thick",
+      "Cast clamp chrome"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/gas_syringe.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "61ca25530244bdc1261052ed7fe80957c1e52e02f2925ced8df8ef94d079590a",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

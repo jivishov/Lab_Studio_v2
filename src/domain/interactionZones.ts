@@ -142,6 +142,9 @@ export const v1InteractionZones: InteractionZone[] = [
   zone("erlenmeyer-stopper-neck", "erlenmeyer-flask-250ml", ["rubber-stopper-delivery-tube"], "inserted"),
   zone("erlenmeyer-ph-probe-zone", "erlenmeyer-flask-250ml", ["ph-meter"], "inserted"),
   zone("delivery-tube-gas-syringe-port", "rubber-stopper-delivery-tube", ["gas-syringe"], "mounted"),
+  // The reaction flask stands on the bench beside the gas syringe's stand, its stopper's tube on the nozzle (3D only,
+  // S19 pack 9, 2026-11-26, C51).
+  zone("gas-syringe-flask-seat", "gas-syringe", ["erlenmeyer-flask-250ml"], "receiving"),
   zone("luer-lock-syringe-plunger-hole", "luer-lock-syringe", ["locking-nail"], "inserted"),
   zone("sample-rack-slot-1", "sample-rack", ["test-tube"], "placedOn"),
   zone("sample-rack-slot-2", "sample-rack", ["test-tube"], "placedOn"),

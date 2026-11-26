@@ -1707,6 +1707,57 @@
       }
     },
     {
+      "definitionId": "gas-syringe",
+      "model": "gas-syringe.glb",
+      "thumbnail": "thumbs/gas-syringe.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 325.0,
+        "depth": 210.0
+      },
+      "grip": {
+        "heightMm": 162.0
+      },
+      "graduations": {
+        "unit": "mL",
+        "minor": 1,
+        "major": 10,
+        "maxMl": 100
+      },
+      "abilities": [
+        "side-station",
+        "back-of-bench"
+      ],
+      "anchors": {
+        "gas-syringe-flask-seat": {
+          "positionMm": [
+            -120.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -80.0,
+          -105.0,
+          0.0
+        ],
+        "max": [
+          148.0,
+          111.0,
+          312.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/gas_syringe.py",
+        "sourceHash": "61ca25530244bdc1261052ed7fe80957c1e52e02f2925ced8df8ef94d079590a"
+      }
+    },
+    {
       "definitionId": "graduated-cylinder",
       "model": "graduated-cylinder.glb",
       "thumbnail": "thumbs/graduated-cylinder.png",
@@ -3154,6 +3205,48 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/ring_stand_clamp.py",
         "sourceHash": "db0768fc2c20b5497389c58fc391424bdcc455729eff85afd378b21b530556dc"
+      }
+    },
+    {
+      "definitionId": "rubber-stopper-delivery-tube",
+      "model": "rubber-stopper-delivery-tube.glb",
+      "thumbnail": "thumbs/rubber-stopper-delivery-tube.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 105.0,
+        "depth": 32.0
+      },
+      "grip": {
+        "heightMm": 17.5
+      },
+      "graduations": null,
+      "anchors": {
+        "delivery-tube-gas-syringe-port": {
+          "positionMm": [
+            40.0,
+            0.0,
+            82.0
+          ]
+        }
+      },
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -15.85,
+          -15.85,
+          0.0
+        ],
+        "max": [
+          48.0,
+          15.85,
+          86.5
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/rubber_stopper_delivery_tube.py",
+        "sourceHash": "8ba2976b105ef523892b1f249e7fb4bee1ce538e77c7f42095d2e5feb2f6c067"
       }
     },
     {
