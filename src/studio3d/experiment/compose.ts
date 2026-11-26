@@ -183,7 +183,8 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     };
   });
   const titrationModels = document.titrationModels ?? [];
-  const modelIds = new Set([...chromatographyModels, ...titrationModels].map((model) => model.id));
+  const kineticsModels = document.kineticsModels ?? [];
+  const modelIds = new Set([...chromatographyModels, ...titrationModels, ...kineticsModels].map((model) => model.id));
 
   const benchById = new Map(document.bench.map((entry) => [entry.id, entry]));
   const bench = document.bench.map((entry): EquipmentInstance => ({
@@ -440,6 +441,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     initialState: { equipment: bench },
     ...(chromatographyModels.length ? { chromatographyModels } : {}),
     ...(titrationModels.length ? { titrationModels } : {}),
+    ...(kineticsModels.length ? { kineticsModels } : {}),
     actions: steps.map(({ action }) => action),
     process: {
       startNodeId: isNode(stops[0]) ? stops[0].nodeId : `${document.parts[0].instanceId}--start`,

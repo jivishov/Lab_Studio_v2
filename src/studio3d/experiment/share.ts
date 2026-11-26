@@ -97,7 +97,7 @@ const isObj = (value: unknown): value is Record<string, unknown> => typeof value
 /** The document fields this version knows, in the order `document.ts` declares them. */
 const DOCUMENT_FIELDS = [
   "format", "formatVersion", "id", "title", "description", "audience", "learningGoals", "safetyNotes", "bench", "parts", "steps",
-  "setup", "rules", "chromatographyModels", "titrationModels", "modelAnswers", "layout",
+  "setup", "rules", "chromatographyModels", "titrationModels", "kineticsModels", "modelAnswers", "layout",
 ] as const satisfies ReadonlyArray<keyof ExperimentDocument>;
 
 /**

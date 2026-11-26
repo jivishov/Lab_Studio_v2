@@ -1,5 +1,6 @@
 import type {
-  ActionParameterValue, ChromatographyBandModel, ContentState, EquipmentInstance, TechniqueInstanceIdBindings, TitrationModelDefinition,
+  ActionParameterValue, ChromatographyBandModel, ContentState, EquipmentInstance, KineticsModelDefinition, TechniqueInstanceIdBindings,
+  TitrationModelDefinition,
 } from "../../domain/types";
 import type { ActionInputMode } from "../../runtime/actionInputs";
 import { AMOUNT_IDS, isAmountId } from "../chemistry/workedOut";
@@ -172,6 +173,12 @@ export interface ExperimentDocument {
    * samples. Fixed numbers: no setup field reaches them yet.
    */
   titrationModels?: TitrationModelDefinition[];
+  /**
+   * The experiment's reaction-rate models (S19, the temperature-and-time pack, 2026-11-26), each as a lab's
+   * `kineticsModels` hold it: a part that records a timed series binds its model slot to one through `models`, so
+   * one part can run each condition of an experiment. Fixed numbers, as the titration models' are.
+   */
+  kineticsModels?: KineticsModelDefinition[];
   /** What a student writes in the free-text steps, by compiled action id: the automatic player's answers. */
   modelAnswers?: Record<string, string>;
   /** Where the Studio draws each part; the build never reads it. */
@@ -210,7 +217,7 @@ export const documentShapeProblems = (raw: unknown): string[] => {
   for (const key of ["id", "title", "description", "audience"] as const) if (typeof raw[key] !== "string") problems.push(`The experiment's ${key} must be text.`);
   for (const key of ["learningGoals", "safetyNotes"] as const) if (!isTextList(raw[key])) problems.push(`The experiment's ${key} must be a list of sentences.`);
   for (const key of ["bench", "parts", "setup", "rules"] as const) if (!Array.isArray(raw[key])) problems.push(`The experiment has no list of ${key}.`);
-  for (const key of ["steps", "chromatographyModels", "titrationModels"] as const) if (raw[key] !== undefined && !Array.isArray(raw[key])) problems.push(`The experiment's ${key} must be a list.`);
+  for (const key of ["steps", "chromatographyModels", "titrationModels", "kineticsModels"] as const) if (raw[key] !== undefined && !Array.isArray(raw[key])) problems.push(`The experiment's ${key} must be a list.`);
   if (raw.modelAnswers !== undefined && !isTextRecord(raw.modelAnswers)) problems.push("The experiment's model answers must each be text.");
   if (problems.length) return problems;
 
@@ -277,6 +284,12 @@ export const documentShapeProblems = (raw: unknown): string[] => {
     }
   });
   twice("titration models", ((raw.titrationModels as unknown[] | undefined) ?? []).map((entry) => (isObj(entry) ? entry.id : undefined)));
+  (raw.kineticsModels as unknown[] | undefined)?.forEach((entry, index) => {
+    if (!isObj(entry) || !isText(entry.id) || entry.type !== "gasSyringe" || !Array.isArray(entry.conditions)) {
+      problems.push(`${named("kinetics model", entry, index)} needs an id, the type "gasSyringe" and a list of conditions.`);
+    }
+  });
+  twice("kinetics models", ((raw.kineticsModels as unknown[] | undefined) ?? []).map((entry) => (isObj(entry) ? entry.id : undefined)));
   return problems;
 };
 

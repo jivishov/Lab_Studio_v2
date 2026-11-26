@@ -1,0 +1,570 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "marble-statue-3d",
+  "title": "How Long Will That Marble Statue Last?",
+  "description": "Weigh marble chips, drop them into 2 M, 4 M and 6 M hydrochloric acid, collect the carbon dioxide in a gas syringe, record the volume every 5 s, and compare the initial rates.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Weigh the marble and measure the acid the same way for every run, so the acid is the only thing that changes.",
+    "Start a reaction at a known time zero and collect its gas safely in a gas syringe.",
+    "Work out an initial rate from timed gas volumes, and compare it across acid concentrations.",
+    "Tell the simulator's readings apart from your own measurements."
+  ],
+  "safetyNotes": [
+    "Wear splash goggles and a protective apron.",
+    "Hydrochloric acid is corrosive: use only the concentrations and volumes your teacher has set.",
+    "Never stopper a flask of reacting acid without a way out for the gas: the stopper's tube must lead to the gas syringe, whose plunger is free to move out.",
+    "Afterwards, separate the leftover marble for solid waste and dilute the remaining solution with plenty of water, as your teacher directs."
+  ],
+  "bench": [
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "gas-syringe-1",
+      "definitionId": "gas-syringe",
+      "label": "Gas syringe",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "marble-jar-1",
+      "definitionId": "reagent-bottle",
+      "label": "Marble chips",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Calcium carbonate marble chips",
+        "solutes": [
+          {
+            "id": "calcium-carbonate",
+            "label": "Calcium carbonate",
+            "amount": 10,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "solid",
+        "massG": 10
+      }
+    },
+    {
+      "id": "weigh-boat-1",
+      "definitionId": "weigh-boat",
+      "label": "Weighing boat",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "spatula-1",
+      "definitionId": "spatula",
+      "label": "Spatula",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder",
+      "label": "Graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "delivery-stopper-1",
+      "definitionId": "rubber-stopper-delivery-tube",
+      "label": "Stopper with delivery tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "acid-2m-bottle",
+      "definitionId": "reagent-bottle",
+      "label": "2 M hydrochloric acid",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "2 M hydrochloric acid",
+        "solutes": [
+          {
+            "id": "hydrochloric-acid",
+            "label": "Hydrochloric acid",
+            "amount": 0.5,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "acid-4m-bottle",
+      "definitionId": "reagent-bottle",
+      "label": "4 M hydrochloric acid",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "4 M hydrochloric acid",
+        "solutes": [
+          {
+            "id": "hydrochloric-acid",
+            "label": "Hydrochloric acid",
+            "amount": 1.0,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "acid-6m-bottle",
+      "definitionId": "reagent-bottle",
+      "label": "6 M hydrochloric acid",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "6 M hydrochloric acid",
+        "solutes": [
+          {
+            "id": "hydrochloric-acid",
+            "label": "Hydrochloric acid",
+            "amount": 1.5,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "flask-2m",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Flask for the 2 M run",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "flask-4m",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Flask for the 4 M run",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "flask-6m",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Flask for the 6 M run",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "weigh-2m",
+      "title": "Weigh the marble for the 2 M run",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "marble-jar-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "marbleMassG"
+        }
+      },
+      "words": {
+        "solid": "marble chips"
+      }
+    },
+    {
+      "instanceId": "run-2m",
+      "title": "Collect the gas in 2 M acid",
+      "part": "gas-collection-3d",
+      "items": {
+        "gas-syringe-1": "gas-syringe-1",
+        "reaction-flask-1": "flask-2m",
+        "delivery-stopper-1": "delivery-stopper-1",
+        "acid-bottle-1": "acid-2m-bottle",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "weigh-boat-1": "weigh-boat-1"
+      },
+      "values": {
+        "acidVolumeMl": {
+          "setup": "acidVolumeMl"
+        },
+        "rateIntervalS": {
+          "setup": "rateIntervalS"
+        },
+        "seriesLabel": "Gas volume, 2 M acid"
+      },
+      "models": {
+        "marble-gas-syringe-model": "marble-model-acid-2m"
+      },
+      "words": {
+        "solid": "marble chips"
+      }
+    },
+    {
+      "instanceId": "weigh-4m",
+      "title": "Weigh the marble for the 4 M run",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "marble-jar-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "marbleMassG"
+        }
+      },
+      "words": {
+        "solid": "marble chips"
+      }
+    },
+    {
+      "instanceId": "run-4m",
+      "title": "Collect the gas in 4 M acid",
+      "part": "gas-collection-3d",
+      "items": {
+        "gas-syringe-1": "gas-syringe-1",
+        "reaction-flask-1": "flask-4m",
+        "delivery-stopper-1": "delivery-stopper-1",
+        "acid-bottle-1": "acid-4m-bottle",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "weigh-boat-1": "weigh-boat-1"
+      },
+      "values": {
+        "acidVolumeMl": {
+          "setup": "acidVolumeMl"
+        },
+        "rateIntervalS": {
+          "setup": "rateIntervalS"
+        },
+        "seriesLabel": "Gas volume, 4 M acid"
+      },
+      "models": {
+        "marble-gas-syringe-model": "marble-model-acid-4m"
+      },
+      "words": {
+        "solid": "marble chips"
+      }
+    },
+    {
+      "instanceId": "weigh-6m",
+      "title": "Weigh the marble for the 6 M run",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "marble-jar-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "marbleMassG"
+        }
+      },
+      "words": {
+        "solid": "marble chips"
+      }
+    },
+    {
+      "instanceId": "run-6m",
+      "title": "Collect the gas in 6 M acid",
+      "part": "gas-collection-3d",
+      "items": {
+        "gas-syringe-1": "gas-syringe-1",
+        "reaction-flask-1": "flask-6m",
+        "delivery-stopper-1": "delivery-stopper-1",
+        "acid-bottle-1": "acid-6m-bottle",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "weigh-boat-1": "weigh-boat-1"
+      },
+      "values": {
+        "acidVolumeMl": {
+          "setup": "acidVolumeMl"
+        },
+        "rateIntervalS": {
+          "setup": "rateIntervalS"
+        },
+        "seriesLabel": "Gas volume, 6 M acid"
+      },
+      "models": {
+        "marble-gas-syringe-model": "marble-model-acid-6m"
+      },
+      "words": {
+        "solid": "marble chips"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "safety",
+      "title": "Safety first",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "safety-ppe",
+          "title": "Put on goggles and an apron",
+          "description": "Splash goggles and a protective apron go on before any acid is poured."
+        },
+        {
+          "kind": "record",
+          "id": "safety-gas-path",
+          "title": "Check the gas has a way out",
+          "description": "A flask of reacting acid must never be closed tight: the carbon dioxide would build up pressure. Here the stopper's tube leads to the gas syringe, whose plunger moves out as the gas comes.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Where the gas goes, and why that is safe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare the runs",
+      "after": "run-6m",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "compare-rates",
+          "title": "Compare the initial rates",
+          "description": "Put the three initial rates side by side. How does the rate change as the acid gets more concentrated, and what does that say about acid rain and a marble statue?",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "How the rate changes with the acid, and what it means for the statue"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "marbleMassG",
+      "label": "Marble to weigh (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 1.3,
+      "min": 0.5,
+      "max": 2,
+      "help": "About this much is tapped onto the boat for each run. The shipped lab and its rate models use 1.3 g."
+    },
+    {
+      "id": "acidVolumeMl",
+      "label": "Acid measured for each run",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 50,
+      "min": 20,
+      "max": 100,
+      "help": "The shipped lab and its rate models use 50 mL. The readings come from those models, so they do not change with this."
+    },
+    {
+      "id": "rateIntervalS",
+      "label": "Initial-rate interval",
+      "unit": "s",
+      "kind": "number",
+      "defaultValue": 15,
+      "min": 5,
+      "max": 45,
+      "help": "The rate is the gas collected from time zero to this time, divided by it; it must be a reading time, every 5 s."
+    }
+  ],
+  "rules": [],
+  "kineticsModels": [
+    {
+      "id": "marble-model-acid-2m",
+      "type": "gasSyringe",
+      "timepointsS": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "baseMaxVolumeMl": 70,
+      "baseRateConstant": 0.055,
+      "defaultVariable": "acidConcentration",
+      "controlled": {
+        "acidVolumeMl": 50,
+        "marbleMassG": 1.3,
+        "acidConcentrationM": 2,
+        "chipSize": "medium",
+        "temperatureC": 25
+      },
+      "conditions": [
+        {
+          "id": "guided-configuration",
+          "label": "2.0 M HCl",
+          "variable": "acidConcentration",
+          "acidConcentrationM": 2,
+          "chipSize": "medium",
+          "temperatureC": 25,
+          "rateFactor": 0.55
+        }
+      ]
+    },
+    {
+      "id": "marble-model-acid-4m",
+      "type": "gasSyringe",
+      "timepointsS": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "baseMaxVolumeMl": 70,
+      "baseRateConstant": 0.055,
+      "defaultVariable": "acidConcentration",
+      "controlled": {
+        "acidVolumeMl": 50,
+        "marbleMassG": 1.3,
+        "acidConcentrationM": 4,
+        "chipSize": "medium",
+        "temperatureC": 25
+      },
+      "conditions": [
+        {
+          "id": "guided-configuration",
+          "label": "4.0 M HCl",
+          "variable": "acidConcentration",
+          "acidConcentrationM": 4,
+          "chipSize": "medium",
+          "temperatureC": 25,
+          "rateFactor": 1
+        }
+      ]
+    },
+    {
+      "id": "marble-model-acid-6m",
+      "type": "gasSyringe",
+      "timepointsS": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "baseMaxVolumeMl": 70,
+      "baseRateConstant": 0.055,
+      "defaultVariable": "acidConcentration",
+      "controlled": {
+        "acidVolumeMl": 50,
+        "marbleMassG": 1.3,
+        "acidConcentrationM": 6,
+        "chipSize": "medium",
+        "temperatureC": 25
+      },
+      "conditions": [
+        {
+          "id": "guided-configuration",
+          "label": "6.0 M HCl",
+          "variable": "acidConcentration",
+          "acidConcentrationM": 6,
+          "chipSize": "medium",
+          "temperatureC": 25,
+          "rateFactor": 1.45
+        }
+      ]
+    }
+  ],
+  "modelAnswers": {
+    "safety-gas-path": "The gas goes along the tube into the syringe, and the plunger moves out to make room, so no pressure builds up in the flask.",
+    "compare-rates": "About 1.7 mL/s in 2 M acid, 2.6 mL/s in 4 M and 3.3 mL/s in 6 M: the more concentrated the acid, the faster the marble reacts. Acid rain is far weaker than any of these, so a statue wears away slowly, but it keeps wearing away for as long as the rain falls on it."
+  }
+}
