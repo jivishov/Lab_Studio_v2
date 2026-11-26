@@ -6,16 +6,13 @@ import { declaredIn } from "../../experiment/connections";
 import type { DocumentPart, ExperimentDocument } from "../../experiment/document";
 import type { PartChoices } from "../../experiment/partChoices";
 import { addPart, assignJob, connectResult, renamePart } from "../../studio/experiment/experimentEdits";
+import { readPublic } from "./publicFiles";
 
 /**
  * What the tests of the experiments S19 composed share (2026-11-24): the parts library as the Studio loads it, the
  * experiments saved in the evidence folder, and a teacher's session in the Studio that puts one together a control
  * at a time. Each experiment's test was carrying its own copy of these until the titration pack.
  */
-
-/** A file the app serves from `public/`, read as the app reads it. */
-export const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 /** The plan's evidence folder, where each composed experiment is saved. */
 export const EVIDENCE = join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence");

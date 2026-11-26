@@ -9,6 +9,7 @@ import { loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalo
 import type { ExperimentDocument } from "../experiment/document";
 import { lab3DDefaults } from "../labs3dSetup";
 import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * Milestone B of the composable 3D plan (stage S12, 2026-11-15): "Determine Sulfate in Water", an experiment nobody
@@ -35,9 +36,6 @@ const SHIPPED = "determine-sulfate-in-water";
 /** The calculating part's result and its answer step, as the build names them. */
 const RESULT = "hard-water-calculation--hardness-mg-l";
 const ANSWER_STEP = "hard-water-calculation--calculate-hardness";
-
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 let catalogue: Catalogue;
 let saved: ExperimentDocument;

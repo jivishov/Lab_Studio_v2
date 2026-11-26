@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
@@ -62,13 +60,12 @@ import { amountText, contentsFill, lookName, materialRows, wordRows } from "../s
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
 import { changeValue, fieldUses, FORMULA_TOLERANCE_LABEL, limitsText, parseValue, partValueRows, rowText, settingText } from "../studio/experiment/partValues";
 import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * The experiment mode's changes (stage S09 of the composable 3D plan, 2026-11-10), against the parts library and the
  * shipped experiment documents as they are on disk.
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 const library = async () => {
   const catalogue = await loadCatalogue(readPublic);
@@ -353,12 +350,12 @@ describe("The parts library in experiment mode", () => {
       // The qualitative tests pack (S19, 2026-11-25).
       ["Qualitative analysis", ["water-test-3d", "solvent-test-3d", "dry-test-3d", "property-test-3d"]],
       // The extraction and recovery pack (S19 pack 7, 2026-11-26).
-      // The temperature and time pack (S19 pack 9, 2026-11-26).
-      ["Kinetics", ["gas-collection-3d"]],
-      ["Calorimetry", ["calorimeter-calibration-3d", "temperature-change-practice", "temperature-change-3d"]],
       ["Separation", ["liquid-extraction-3d", "solvent-recovery-3d"]],
       ["Equilibrium", ["equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
         "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d"]],
+      // The temperature and time pack (S19 pack 9, 2026-11-26).
+      ["Kinetics", ["gas-collection-3d"]],
+      ["Calorimetry", ["calorimeter-calibration-3d", "temperature-change-practice", "temperature-change-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
     // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part

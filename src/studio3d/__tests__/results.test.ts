@@ -1,6 +1,4 @@
 // @vitest-environment node
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { ProcessNode, RuntimeState } from "../../domain/types";
 import { autoPlay } from "../check/autoPlay";
@@ -19,14 +17,12 @@ import {
   type StudentResults,
 } from "../experiment/results";
 import { openShared, packShared } from "../experiment/share";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * A student's results file (stage S13): what the results sheet shows, collected from the runtime state, written as a
  * file, and read back by the teacher's Studio as untrusted input.
  */
-
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 let catalogue: Catalogue;
 let document: ExperimentDocument;

@@ -8,7 +8,8 @@ import type { PartContentsMaterial } from "../experiment/partSheet";
 import {
   addStepGroup, blankExperiment, setContentsMaterial, setExperimentInfo, setWord, writeBenchItem,
 } from "../studio/experiment/experimentEdits";
-import { builtOf, errors, evidence as saved, library, readPublic, studioSession } from "./support/experimentLibrary";
+import { builtOf, errors, evidence as saved, library, studioSession } from "./support/experimentLibrary";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * How Much Acid Is in Fruit Juice and Soft Drinks? (stage S19, the titration pack, 2026-11-24): the pack's parts on

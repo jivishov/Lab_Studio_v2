@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { buildFromDocument, type BuiltExperiment, type BuildResult } from "../experiment/build";
@@ -9,6 +7,7 @@ import { documentShapeProblems, type ExperimentDocument } from "../experiment/do
 import { lab3DDefaults } from "../labs3dSetup";
 import { exposeValue, removePart, setAmount, startWorkingOut, stopWorkingOut, unexposeValue, workOutFrom } from "../studio/experiment/experimentEdits";
 import { changeValue, workedOutView } from "../studio/experiment/partValues";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * A precipitate's mass worked out from amounts (composable 3D plan, stage S17, step 6, 2026-11-20; Emil's yes to all
@@ -27,9 +26,6 @@ const PART = "hard-water-precipitation";
 const MASS = "precipitateMassG";
 /** The calculating part's result, as the build names it. */
 const RESULT = "hard-water-calculation--hardness-mg-l";
-
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 let catalogue: Catalogue;
 let hardWater: ExperimentDocument;

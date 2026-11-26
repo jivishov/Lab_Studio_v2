@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -15,16 +14,15 @@ import { equipment3dEntry, equipment3dRegistry } from "../equipment3d/readiness"
 import { hiddenParts } from "../equipment3d/switchedParts";
 import { checkItems, runCards, runVerdict } from "../studio/experiment/experimentFlowModel";
 import { modelAnswers } from "./support/modelAnswers";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * Stage S18 of the composable 3D plan (2026-11-21): what each model costs to draw, what a starting bench adds up to,
  * the provisional lines, and the "heavy-bench" warning. Counts are arithmetic on files; nothing here measures time.
  */
-const read = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 const built = async (id: string): Promise<BuiltExperiment> => {
-  const result = await buildShippedExperiment(read, id);
+  const result = await buildShippedExperiment(readPublic, id);
   if (!result.ok) throw new Error(`${id} did not build`);
   return result.built;
 };
@@ -254,7 +252,7 @@ describe("The heavy-bench warning", () => {
     expect(verdict.findings.filter((finding) => finding.kind !== "heavy-bench")).toEqual(plain.findings);
 
     // The Studio's checks list (handoff §4.2) shows it as a warning; it never stops students completing the experiment.
-    const document = (await read("labs-3d/documents", "determine-sulfate-in-water.json")) as ExperimentDocument;
+    const document = (await readPublic("labs-3d/documents", "determine-sulfate-in-water.json")) as ExperimentDocument;
     const check = { revision: 0, techniques: new Map(), refusals: new Map(), diagnostics: [], built: heavy, verdict };
     expect(checkItems(document, check)).toContainEqual({ severity: "warning", message: found[0].message });
     expect(runVerdict(document, check, runCards(document, undefined, check))).toMatchObject({ tone: "ok", text: expect.stringMatching(/^Students can complete this/) });

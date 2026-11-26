@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { TechniqueDefinition } from "../../domain/types";
 import { buildFromDocument, type BuildDiagnostic } from "../experiment/build";
@@ -16,6 +14,7 @@ import {
   type Producer,
 } from "../experiment/connections";
 import { isResultReference, type DocumentPart, type ExperimentDocument, type ResultReference } from "../experiment/document";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * Result connections (composable 3D plan, stage S08, 2026-11-11). A part's value that comes from an earlier part's
@@ -24,8 +23,6 @@ import { isResultReference, type DocumentPart, type ExperimentDocument, type Res
  * experiments; a connection that cannot work is refused with one sentence naming both parts; the Studio's default
  * connections are the nearest fitting earlier result.
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 let catalogue: Promise<Catalogue> | undefined;
 const library = () => (catalogue ??= loadCatalogue(readPublic));

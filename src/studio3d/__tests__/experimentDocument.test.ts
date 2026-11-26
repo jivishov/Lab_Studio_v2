@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { TechniqueDefinition } from "../../domain/types";
 import { buildFromDocument, type BuildDiagnostic, type BuildResult, type ExperimentAuthority } from "../experiment/build";
@@ -10,6 +8,7 @@ import { EXPERIMENT_DRAFT_KEY, loadExperimentDraft, saveExperimentDraft } from "
 import type { ResolvePart } from "../experiment/partChoices";
 import { STUDIO3D_DRAFT_KEY } from "../studio/useStudio3DDraft";
 import { fingerprint, recorded } from "./support/fingerprint";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * An experiment as a document (composable 3D plan, stage S07, 2026-11-10). Each shipped experiment's document
@@ -19,8 +18,6 @@ import { fingerprint, recorded } from "./support/fingerprint";
  * in a document that is come back as plain sentences, all at once, never as an exception. The draft a teacher is
  * building is kept in the browser under its own key, and reads back unfinished (`draftStore.ts`).
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 const shippedDocument = async (id: string) => await readPublic("labs-3d/documents", `${id}.json`) as ExperimentDocument;
 

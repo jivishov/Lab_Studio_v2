@@ -1,6 +1,4 @@
 // @vitest-environment node
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { checkExperiment } from "../check/checkExperiment";
 import { buildFromDocument } from "../experiment/build";
@@ -20,15 +18,13 @@ import {
   type SharedExperiment,
 } from "../experiment/share";
 import { parseStudio3DRoute } from "../routes3d";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * Sharing an experiment with students (stage S13): the share file, the link that carries it, and opening one, which
  * rebuilds and checks the experiment on the student's side. Every way a share can be broken is refused with one
  * plain sentence.
  */
-
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 /** The shipped experiments, by id, as the Studio opens them as examples. */
 const SHIPPED = ["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"] as const;

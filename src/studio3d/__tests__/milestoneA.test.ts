@@ -24,6 +24,7 @@ import {
 } from "../studio/experiment/experimentEdits";
 import { partValueRows } from "../studio/experiment/partValues";
 import { endStateFingerprint } from "./support/fingerprint";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * Milestone A of the composable 3D plan (stage S11, 2026-11-11): the shipped "Determine Water Hardness" rebuilt from
@@ -36,8 +37,6 @@ import { endStateFingerprint } from "./support/fingerprint";
  * (`sameExperiment`), and both are played to the end by the automatic player, whose end states must match once
  * the same renaming is applied.
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 const freeze = <T>(value: T): T => {
   if (value && typeof value === "object" && !Object.isFrozen(value)) {

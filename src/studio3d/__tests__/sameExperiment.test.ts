@@ -1,17 +1,14 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { sameExperiment, type ComparedExperiment } from "../check/sameExperiment";
 import { buildFromDocument } from "../experiment/build";
 import { loadCatalogue, resolvePart } from "../experiment/catalogue";
 import type { ExperimentDocument } from "../experiment/document";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * The comparison stage S11 uses to say whether a teacher's rebuild of an experiment is the shipped one (2026-11-11).
  * Every case starts from the shipped "Determine Water Hardness", built from its document, and changes one thing.
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 let shipped: ComparedExperiment;
 const copy = (): ComparedExperiment => structuredClone(shipped);

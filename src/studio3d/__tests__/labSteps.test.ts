@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { compileLabComposition } from "../../data/compileLabComposition";
 import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../../domain/types";
@@ -9,6 +7,7 @@ import { loadCatalogue, resolvePart } from "../experiment/catalogue";
 import { composeExperiment, resolveDocumentParts } from "../experiment/compose";
 import type { DocumentCalculationStep, ExperimentDocument } from "../experiment/document";
 import { inRunOrder, labPartLabels } from "../labs3d";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * Lab steps in 3D labs (Pack 3a step 2, decided 2026-10-10; `proposals/PACK3_ATOMIZATION.md`, "Lab steps in 3D
@@ -17,8 +16,6 @@ import { inRunOrder, labPartLabels } from "../labs3d";
  * from the parts library as it ships (`public/techniques-3d/catalogue.json`) and are composed by
  * `src/studio3d/experiment/compose.ts`, as the build does (stage S07).
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 const fixture = async () => {
   const base = await readPublic("labs-3d/documents", "intro-filtration-demo.json") as ExperimentDocument;

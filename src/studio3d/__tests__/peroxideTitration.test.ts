@@ -5,7 +5,8 @@ import { checkExperiment } from "../check/checkExperiment";
 import type { ExperimentDocument } from "../experiment/document";
 import type { PartContentsMaterial } from "../experiment/partSheet";
 import { blankExperiment, setContentsMaterial, setExperimentInfo, writeBenchItem } from "../studio/experiment/experimentEdits";
-import { builtOf, errors, evidence as saved, library, readPublic, studioSession } from "./support/experimentLibrary";
+import { builtOf, errors, evidence as saved, library, studioSession } from "./support/experimentLibrary";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * Determine Hydrogen Peroxide by Redox Titration (stage S19, the titration pack, 2026-11-24): the pack's parts on one

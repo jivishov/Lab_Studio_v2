@@ -6,7 +6,8 @@ import type { DocumentLabStep } from "../experiment/document";
 import type { PartContentsMaterial } from "../experiment/partSheet";
 import { addStepGroup, blankExperiment, setContentsMaterial, setExperimentInfo, writeBenchItem } from "../studio/experiment/experimentEdits";
 import { changeValue, partValueRows } from "../studio/experiment/partValues";
-import { builtOf, errors, evidence as saved, library, readPublic, studioSession } from "./support/experimentLibrary";
+import { builtOf, errors, evidence as saved, library, studioSession } from "./support/experimentLibrary";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * Exploring Acid-Base Titration Curves (stage S19, the titration pack, 2026-11-24): the pack's parts on one bench, as

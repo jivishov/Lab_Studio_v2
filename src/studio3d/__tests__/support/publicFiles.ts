@@ -1,0 +1,11 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+/**
+ * Reading the files the app serves, for the 3D tests (S20, 2026-11-26: each of these was copied into the test files
+ * that used it). Paths are from the repository's root, where the tests run.
+ */
+
+/** A file the app serves from `public/`, read as the app reads it. */
+export const readPublic = async (folder: string, file: string): Promise<unknown> =>
+  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));

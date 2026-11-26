@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { resolveActionInteraction } from "../../domain/interactions";
 import type { ContentState, RuntimeState } from "../../domain/types";
@@ -9,6 +7,7 @@ import { isDeclaredChange, ledgerChanges, ledgerOf } from "../check/conservation
 import { buildShippedExperiment, judgeExperiments, judgeParts, report, type JudgedSubject } from "../check/shipped";
 import { hasAbility } from "../equipment3d/modelAbilities";
 import { modelAnswers } from "./support/modelAnswers";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * The acceptance checks of stage S03 (composable 3D plan, 2026-11-10) on the shipped content: what
@@ -17,8 +16,6 @@ import { modelAnswers } from "./support/modelAnswers";
  * going away, fails the test: change this list only with the change that causes it. Since S05 the parts are the
  * parts library's, each judged from its own defaults and with every kind each job allows.
  */
-const read = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
 
 const listed = (subject: JudgedSubject): string[] =>
   subject.verdict.findings.map((finding) => `${finding.severity} ${finding.kind} ${finding.nodeId ?? "-"}`);
@@ -553,11 +550,11 @@ const PARTS: Record<string, ExpectedPart> = {
     "second-liquid-1 as wash-bottle",
     "graduated-cylinder-1 as graduated-cylinder",
     "stock-beaker-1 as beaker-100ml",
-    // The foam cup calorimeter can be a receiving vessel since the temperature and time pack (S19, 2026-11-26).
-    "stock-beaker-1 as foam-cup-calorimeter",
     "stock-beaker-1 as beaker-150ml",
     "stock-beaker-1 as erlenmeyer-flask-125ml",
     "stock-beaker-1 as erlenmeyer-flask-250ml",
+    // The foam cup calorimeter can be a receiving vessel since the temperature and time pack (S19, 2026-11-26).
+    "stock-beaker-1 as foam-cup-calorimeter",
     "stock-beaker-1 as side-arm-filter-flask",
     "stock-beaker-1 as volumetric-flask",
   ], "completes in 5 steps", []),
@@ -572,11 +569,11 @@ const PARTS: Record<string, ExpectedPart> = {
     "solid-reagent-1 as sample-bottle",
     "graduated-cylinder-1 as graduated-cylinder",
     "stock-beaker-1 as beaker-100ml",
-    // The foam cup calorimeter can be a receiving vessel since the temperature and time pack (S19, 2026-11-26).
-    "stock-beaker-1 as foam-cup-calorimeter",
     "stock-beaker-1 as beaker-150ml",
     "stock-beaker-1 as erlenmeyer-flask-125ml",
     "stock-beaker-1 as erlenmeyer-flask-250ml",
+    // The foam cup calorimeter can be a receiving vessel since the temperature and time pack (S19, 2026-11-26).
+    "stock-beaker-1 as foam-cup-calorimeter",
     "stock-beaker-1 as side-arm-filter-flask",
     "stock-beaker-1 as volumetric-flask",
   ], "completes in 4 steps", []),
@@ -592,6 +589,9 @@ const PARTS: Record<string, ExpectedPart> = {
     "stress-reagent-1 as reagent-bottle",
     "stress-reagent-1 as small-vial",
   ], "completes in 2 steps", []),
+  ...eachKind("ok", "Heat an Equilibrium Mixture", "heat-trial-3d", [], "completes in 3 steps", []),
+  ...eachKind("ok", "Lower the Pressure on a Gas Equilibrium", "syringe-pressure-3d", [], "completes in 10 steps", []),
+  ...eachKind("ok", "Set Out an Equilibrium Colour Display", "colour-display-3d", [], "completes in 7 steps", []),
   // The temperature and time pack (S19 pack 9, 2026-11-26): a gas collected in a syringe, a calorimeter's heat
   // capacity, and a temperature change on dissolving. The parts measure 100 mL of water, so the 10 and 25 mL cylinders
   // and the bottles under 100 mL are too small (C57, C58); like the 10 mL cylinder above, they are not offered.
@@ -642,16 +642,13 @@ const PARTS: Record<string, ExpectedPart> = {
     "weigh-boat-1 as sample-bottle",
     "weigh-boat-1 as small-vial",
   ], "completes in 17 steps", []),
-  ...eachKind("ok", "Heat an Equilibrium Mixture", "heat-trial-3d", [], "completes in 3 steps", []),
-  ...eachKind("ok", "Lower the Pressure on a Gas Equilibrium", "syringe-pressure-3d", [], "completes in 10 steps", []),
-  ...eachKind("ok", "Set Out an Equilibrium Colour Display", "colour-display-3d", [], "completes in 7 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
 
 describe("S03 acceptance checks on the shipped 3D content", () => {
   it("judges each shipped experiment as the command prints it, with only the known findings", async () => {
-    const subjects = await judgeExperiments(read, modelAnswers);
+    const subjects = await judgeExperiments(readPublic, modelAnswers);
     expect(subjects.map(idOf)).toEqual(Object.keys(EXPERIMENTS));
     for (const subject of subjects) {
       const expected = EXPERIMENTS[idOf(subject)];
@@ -664,7 +661,7 @@ describe("S03 acceptance checks on the shipped 3D content", () => {
   }, 120_000);
 
   it("judges each part in the library as the command prints it, with every kind each job allows", async () => {
-    const subjects = await judgeParts(read, modelAnswers);
+    const subjects = await judgeParts(readPublic, modelAnswers);
     expect(subjects.map(idOf)).toEqual(Object.keys(PARTS));
     for (const subject of subjects) {
       const expected = PARTS[idOf(subject)];
@@ -720,7 +717,7 @@ describe("S03 checks on made-up cases", () => {
   });
 
   it("reports a placeholder left in a step's text and a branch the player did not take", async () => {
-    const result = await buildShippedExperiment(read, "intro-filtration-demo");
+    const result = await buildShippedExperiment(readPublic, "intro-filtration-demo");
     if (!result.ok) throw new Error(result.diagnostics[0]?.message);
     const lab = structuredClone(result.built.lab);
     const [first, second, , fourth] = lab.process.nodes;
@@ -732,7 +729,7 @@ describe("S03 checks on made-up cases", () => {
   }, 60_000);
 
   it("says which step a model cannot show, naming the item and what its model lacks (S14)", async () => {
-    const result = await buildShippedExperiment(read, "intro-filtration-demo");
+    const result = await buildShippedExperiment(readPublic, "intro-filtration-demo");
     if (!result.ok) throw new Error(result.diagnostics[0]?.message);
     const lab = structuredClone(result.built.lab);
     const rinse = lab.actions.find((action) => resolveActionInteraction(action)?.type === "rinseTarget")!;
@@ -747,17 +744,17 @@ describe("S03 checks on made-up cases", () => {
 
   it("refuses a part that is not a technique, and one with a slot that has no default", async () => {
     expect((await checkPart({ id: "nothing" })).findings.map((finding) => finding.kind)).toEqual(["invalid"]);
-    const transfer = await read("techniques-3d", "transfer-3d.json");
+    const transfer = await readPublic("techniques-3d", "transfer-3d.json");
     const verdict = await checkPart(transfer);
     expect(verdict.completes).toBe(false);
     expect(verdict.findings.map((finding) => `${finding.severity} ${finding.kind}`)).toEqual(["error no-defaults"]);
   });
 
   it("types a stand-in only where the student writes in their own words, and a given answer wins (S19)", async () => {
-    const curve = await read("techniques-3d", "ph-curve-titration-3d.json");
+    const curve = await readPublic("techniques-3d", "ph-curve-titration-3d.json");
     // The two written answers; not the teacher's readiness choice, the approval, the equivalence volume or the calculation.
     expect(standInAnswers(curve as never)).toEqual({ "justify-equivalence": STAND_IN_ANSWER, "equivalence-analysis": STAND_IN_ANSWER });
-    expect(standInAnswers((await read("techniques-3d", "indicator-titration-3d.json")) as never)).toEqual({});
+    expect(standInAnswers((await readPublic("techniques-3d", "indicator-titration-3d.json")) as never)).toEqual({});
     // An answer given for the step is the one played: a blank one is not sent, so the part stops there.
     const verdict = await checkPart(curve, { answers: { "justify-equivalence": " " } });
     expect(verdict.completes).toBe(false);
