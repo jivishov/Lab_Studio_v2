@@ -9,6 +9,7 @@ import { loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalo
 import { parseFormula } from "../experiment/formulaText";
 import type { FormulaChoice } from "../experiment/partChoices";
 import type * as Labs3D from "../labs3d";
+import { lab3DDefaults } from "../labs3dSetup";
 import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
 import { readRepoJson } from "./support/publicFiles";
 
@@ -213,7 +214,7 @@ describe("a formula reading another part's results", () => {
     const result = await buildExperiment({
       source: await labs3d.loadLab3DSource(summary),
       summary,
-      values: Object.fromEntries(summary.setup.map((field) => [field.id, String(field.defaultValue)])),
+      values: lab3DDefaults(summary),
       resolveTechnique: async (id) => {
         const technique = await labs3d.resolve3DTechnique(id);
         return id === "hard-water-calculation-3d" ? calculatingPart(technique) : technique;

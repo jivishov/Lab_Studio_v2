@@ -5,6 +5,7 @@ import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition
 import { buildExperiment, type BuildResult, type ExperimentAuthority } from "../experiment/build";
 import type * as Labs3D from "../labs3d";
 import type { Lab3DSummary } from "../labs3d";
+import { lab3DDefaults as defaults } from "../labs3dSetup";
 import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
 import { builtOf } from "./support/experimentLibrary";
 
@@ -15,9 +16,6 @@ import { builtOf } from "./support/experimentLibrary";
  * thrower's own words, never as an exception.
  */
 const SHIPPED = ["intro-filtration-demo", "hard-water-demo", "paper-chromatography"];
-
-const defaults = (summary: Lab3DSummary) =>
-  Object.fromEntries(summary.setup.map((field) => [field.id, String(field.defaultValue)]));
 
 let labs3d: typeof Labs3D;
 beforeEach(async () => { ({ labs3d } = await useBundledFiles()); });
