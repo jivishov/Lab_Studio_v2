@@ -94,14 +94,6 @@ const eachKind = (
 // amount does not fit its cylinder; Transfer Liquid's cylinder has no such warning yet (it lists only its beaker).
 const TEN_ML_CYLINDER = "graduated-cylinder-1 as graduated-cylinder-10ml";
 
-// Two copies of the drying part, each with its own oven: copy 2's "Put the watch glass in the oven" is refused,
-// "The oven door is closed", with its own oven's door open. The runtime's door check for a step that puts something
-// in an oven (or takes it out) looks at the first oven of that kind on the bench, not the one the step names
-// (`src/runtime/reducer.ts`, `ovenOf`), and copy 1 closed its oven at the end. Shared runtime: Emil said yes on
-// 2026-11-10 to a later stage fixing it; then this line goes. One drying part, or two sharing one oven, is not
-// affected. Found in S05.
-const DRYING_OVENS = "error stops copy-2--glass-into-oven-node";
-
 const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Transfer Liquid", "transfer-practice", [
     { choice: TEN_ML_CYLINDER, status: "FAIL", result: "completes in 4 steps; 1 error", findings: ["error overfull -"] },
@@ -128,14 +120,14 @@ const PARTS: Record<string, ExpectedPart> = {
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 13 steps; 1 warning", ["warning vanishes part--wet-paper-node"]),
   // Alone, its stand-in step notes the filter paper's mass, which the filtration part records in an experiment.
-  ...eachKind("FAIL", "Dry and Weigh a Precipitate", "drying-practice", [
+  ...eachKind("ok", "Dry and Weigh a Precipitate", "drying-practice", [
     "erlenmeyer-flask-250ml-1 as beaker-250ml",
     "erlenmeyer-flask-250ml-1 as erlenmeyer-flask-125ml",
     // The waste container the filtrate may go into instead of the sink (S12, 2026-11-15, DECISIONS_FOR_EMIL C4).
     "lab-sink-1 as waste-beaker",
     // Breaks up the solid by its blade's end, which its model marks (S14, Emil 2026-11-16: "Mark its blade end").
     "scoopula-1 as spatula",
-  ], "completes in 26 steps; 1 error", [DRYING_OVENS], false),
+  ], "completes in 26 steps", []),
   // Generic since S19 (2026-11-22). "Heat the mixture" gives off water and carbon dioxide as gas, which the ledger
   // reads as solid vanishing, and names the residue, which it reads as sodium carbonate appearing: a heat step does
   // not declare its change yet (C3D_S19_HEATING_EVIDENCE.md, a follow-up there).
@@ -467,11 +459,11 @@ const PARTS: Record<string, ExpectedPart> = {
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 14 steps; 1 warning", ["warning vanishes part--wet-paper-node"]),
   // Dry to Constant Mass (S19 pack 5): Dry and Weigh a Precipitate with a second heating and weighing, judged against
-  // the first. Its second copy meets the same closed oven door (C1).
-  ...eachKind("FAIL", "Dry to Constant Mass", "constant-mass-drying-practice", [
+  // the first. Two copies, each with its own oven, complete since C62 (each step uses its own oven).
+  ...eachKind("ok", "Dry to Constant Mass", "constant-mass-drying-practice", [
     "lab-sink-1 as waste-beaker",
     "scoopula-1 as spatula",
-  ], "completes in 36 steps; 1 error", [DRYING_OVENS], false),
+  ], "completes in 36 steps", []),
   // The qualitative tests pack (S19, 2026-11-25): a solid's tests in water, in a liquid, dry and with a reagent,
   // then the equilibrium rainbow's stocks, stresses, heat and pressure trials and colour display. A sample vial may be
   // any bottle but the one labelled water; a bottle too small for what its item starts with is left out.

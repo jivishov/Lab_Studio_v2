@@ -377,8 +377,10 @@ export const runtimeToScene = (state: RuntimeState, definition: SceneDefinition)
     }
     // Inside an instrument (Pack 2: a watch glass on the drying oven's shelf): drawn at the instrument's
     // anchor for that zone, as a seated item is; with no such instrument on the bench, not drawn.
+    // The oven the runtime recorded as holding it; an older saved run has none, so the first that fits.
     const oven = instance.location === "oven" && instance.snapZoneId
       ? state.equipmentInstances.find((candidate) => candidate.location === "workbench"
+        && (!instance.instrumentInstanceId || candidate.id === instance.instrumentInstanceId)
         && equipment3dEntry(candidate.definitionId)?.anchors[instance.snapZoneId!] !== undefined)
       : undefined;
     if (instance.location === "storage" || (instance.location === "oven" && !oven)) {

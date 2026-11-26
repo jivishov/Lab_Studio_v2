@@ -334,6 +334,8 @@ export interface EquipmentInstance {
   label: string;
   location: EquipmentLocation;
   snapZoneId?: string;
+  /** Runtime only: the instrument holding the item while its location is "oven" (one oven of several). */
+  instrumentInstanceId?: string;
   x?: number;
   y?: number;
   rotation?: number;
