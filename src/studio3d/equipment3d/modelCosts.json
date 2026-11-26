@@ -316,6 +316,16 @@
       }
     },
     {
+      "id": "foam-cup-calorimeter",
+      "file": "foam-cup-calorimeter.glb",
+      "triangles": 14964,
+      "draws": 3,
+      "vertices": 8536,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 92992
+    },
+    {
       "id": "funnel",
       "file": "funnel.glb",
       "triangles": 3600,
@@ -394,6 +404,16 @@
       "materials": 1,
       "textures": 0,
       "bytes": 3432
+    },
+    {
+      "id": "hot-plate-stirrer",
+      "file": "hot-plate-stirrer.glb",
+      "triangles": 5260,
+      "draws": 8,
+      "vertices": 3129,
+      "materials": 6,
+      "textures": 0,
+      "bytes": 41960
     },
     {
       "id": "lab-sink",

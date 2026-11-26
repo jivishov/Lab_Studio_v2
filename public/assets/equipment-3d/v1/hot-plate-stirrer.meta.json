@@ -1,0 +1,63 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "hot-plate-stirrer",
+  "model": "hot-plate-stirrer.glb",
+  "thumbnail": "thumbs/hot-plate-stirrer.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 180.0,
+      "depth": 270.0
+    },
+    "grip": {
+      "heightMm": 60.0
+    },
+    "graduations": null,
+    "anchors": {
+      "hot-plate-stirrer-deck": {
+        "positionMm": [
+          0.0,
+          45.0,
+          104.0
+        ]
+      }
+    },
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -90.0,
+        -151.5,
+        0.0
+      ],
+      "max": [
+        90.0,
+        135.0,
+        104.0
+      ]
+    },
+    "triangles": 5260,
+    "materials": [
+      "Black phenolic knob",
+      "Glazed tile white",
+      "Instrument housing dark grey",
+      "Instrument housing light grey",
+      "Pencil eraser",
+      "White enamel print"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/hot_plate_stirrer.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "643fa04a6ada4bdb71a5369f9215c67b356388d3c255c269486ee299200507ac",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

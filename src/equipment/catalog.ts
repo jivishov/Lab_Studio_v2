@@ -673,11 +673,16 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     ],
     { shelfPlaceable: false },
   ),
+  // Two nested 8 oz foam cups under a cover, as the 3D model draws them (S19 pack 9, 2026-11-26, C56): 237 mL, emptied
+  // by tipping, with the cover's hole the thermometer goes through. No shipped 2D lab places it.
   equipment("foam-cup-calorimeter", "Foam cup calorimeter", "container", [
     "draggable",
     "fillable",
+    "pourable",
     "recordable",
-  ], 120, 1, ["empty", "liquid", "solution", "mixture"]),
+  ], 237, 1, ["empty", "liquid", "solution", "mixture"], [
+    spot("foam-cup-calorimeter-probe-hole", "Thermometer hole in the cover", 60, 20),
+  ]),
   equipment(
     "buchner-funnel",
     "Buchner funnel",

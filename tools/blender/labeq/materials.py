@@ -177,6 +177,12 @@ _FACTORIES = {
     # a white glazed tile (decided 2026-10-11): a cool, glossy white, so the warm, matte paper lying on it reads
     'Glazed tile white': lambda n: principled(n, **{'Base Color': (0.82, 0.85, 0.89, 1), 'Roughness': 0.1,
                                                     'Coat Weight': 0.8, 'Coat Roughness': 0.05}),
+    # S19 pack 9 (2026-11-26, C56): the foam cup calorimeter's expanded polystyrene, matte and faintly translucent,
+    # and its brown hardboard cover
+    'Expanded polystyrene foam': lambda n: principled(n, **{'Base Color': (0.86, 0.86, 0.84, 1), 'Roughness': 0.88,
+                                                            'Subsurface Weight': 0.08, 'Subsurface Radius': (1.0, 0.95, 0.9),
+                                                            'Subsurface Scale': 0.001}),
+    'Hardboard cover': lambda n: principled(n, **{'Base Color': (0.42, 0.29, 0.18, 1), 'Roughness': 0.78}),
     # the reagent shelf's boards (decided 2026-10-11): a mid-light grey phenolic resin, so glass, white plastic and
     # dark items on it all read against it
     'Phenolic shelf board': lambda n: principled(n, **{'Base Color': (0.4, 0.41, 0.4, 1), 'Roughness': 0.35}),

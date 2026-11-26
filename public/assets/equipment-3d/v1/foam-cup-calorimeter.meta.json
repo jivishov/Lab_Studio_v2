@@ -1,0 +1,85 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "foam-cup-calorimeter",
+  "model": "foam-cup-calorimeter.glb",
+  "thumbnail": "thumbs/foam-cup-calorimeter.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "circle",
+      "radius": 41.2
+    },
+    "grip": {
+      "heightMm": 61.8
+    },
+    "pour": {
+      "lipMm": [
+        -41.2,
+        0.0,
+        94.62
+      ],
+      "tiltDeg": 110.0,
+      "style": "pour"
+    },
+    "graduations": null,
+    "fill": {
+      "innerProfileMm": [
+        [
+          0.0,
+          15.12
+        ],
+        [
+          25.4,
+          15.12
+        ],
+        [
+          37.84,
+          93.62
+        ]
+      ],
+      "capacityMl": 237,
+      "meniscus": "concave"
+    },
+    "anchors": {
+      "foam-cup-calorimeter-probe-hole": {
+        "positionMm": [
+          16.0,
+          0.0,
+          23.12
+        ]
+      }
+    },
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -44.0,
+        -44.0,
+        0.0
+      ],
+      "max": [
+        44.0,
+        44.0,
+        99.62
+      ]
+    },
+    "triangles": 14964,
+    "materials": [
+      "Expanded polystyrene foam",
+      "Hardboard cover"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/foam_cup_calorimeter.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "4cf883ba7b13156ebc0703ecfdbdbc9f33f96b265f30e1442af482fe5a3472bf",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}
