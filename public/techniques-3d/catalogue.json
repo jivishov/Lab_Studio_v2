@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-c334fbbb",
+  "version": "catalogue-fnv1a-889d4624",
   "parts": [
     {
       "schemaVersion": 1,
@@ -9736,6 +9736,212 @@
         "process/nodes/#display-green-node/description": "Stand the {{item.display-tube-4}} in slot 4 of the {{item.display-rack-1}}.",
         "process/nodes/#display-blue-node/description": "Stand the {{item.display-tube-5}} in slot 5 of the {{item.display-rack-1}}.",
         "process/nodes/#display-violet-node/description": "Stand the {{item.display-tube-6}} in slot 6 of the {{item.display-rack-1}}."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "gas-collection",
+      "generic": true,
+      "title": "Collect a Gas in a Syringe",
+      "description": "Pour a measured acid into the flask at the gas syringe, tip a weighed solid in and stopper it at once, record the gas volumes every 5 s, and work out the initial rate.",
+      "family": "kinetics",
+      "basedOn": "marble-gas-syringe-kinetics",
+      "techniqueId": "gas-collection-3d",
+      "file": "gas-collection-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "gas-syringe-1",
+          "label": "the gas syringe on its stand",
+          "kind": "gas-syringe",
+          "allowedKinds": [
+            "gas-syringe"
+          ]
+        },
+        {
+          "itemId": "reaction-flask-1",
+          "label": "the flask the reaction runs in",
+          "kind": "erlenmeyer-flask-250ml",
+          "allowedKinds": [
+            "erlenmeyer-flask-250ml"
+          ]
+        },
+        {
+          "itemId": "delivery-stopper-1",
+          "label": "the stopper with its delivery tube",
+          "kind": "rubber-stopper-delivery-tube",
+          "allowedKinds": [
+            "rubber-stopper-delivery-tube"
+          ]
+        },
+        {
+          "itemId": "acid-bottle-1",
+          "label": "the bottle of acid",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of acid starts with 100 mL"
+            }
+          ],
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "naoh-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the cylinder the acid is measured in",
+          "excludes": [
+            {
+              "kind": "graduated-cylinder-10ml",
+              "reason": "it holds 10 mL, and the run measures 50 mL of acid"
+            },
+            {
+              "kind": "graduated-cylinder-25ml",
+              "reason": "it holds 25 mL, and the run measures 50 mL of acid"
+            }
+          ],
+          "kind": "graduated-cylinder",
+          "allowedKinds": [
+            "graduated-cylinder"
+          ]
+        },
+        {
+          "itemId": "weigh-boat-1",
+          "label": "the weighing boat holding the weighed solid",
+          "kind": "weigh-boat",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "small-vial",
+            "weigh-boat"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "solid",
+          "label": "the solid, as the steps name it",
+          "defaultValue": "marble chips"
+        }
+      ],
+      "materials": [
+        {
+          "id": "acid",
+          "label": "the acid",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "4 M hydrochloric acid",
+            "kind": "solution",
+            "visualState": "clear-liquid",
+            "solutes": [
+              {
+                "id": "hydrochloric-acid",
+                "label": "Hydrochloric acid",
+                "amount": 0.4,
+                "unit": "mol"
+              }
+            ]
+          },
+          "items": [
+            "acid-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "acidVolumeMl",
+          "label": "Acid measured",
+          "unit": "mL",
+          "min": 0,
+          "help": "The line the acid is poured to in the cylinder; it must fit in the cylinder and the flask. The marble statue experiment uses 50 mL.",
+          "valueType": "number",
+          "defaultValue": 50
+        },
+        {
+          "slot": "rateIntervalS",
+          "label": "Initial-rate interval",
+          "unit": "s",
+          "min": 5,
+          "help": "The rate is the gas collected from time zero to this time, divided by it; it must be one of the readings' times (every 5 s to 45 s). The marble statue experiment uses 15 s.",
+          "valueType": "number",
+          "defaultValue": 15
+        },
+        {
+          "slot": "seriesLabel",
+          "label": "Name of the readings",
+          "help": "How the notebook names this run's gas volumes.",
+          "valueType": "string",
+          "defaultValue": "Gas volume, 4 M acid"
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "acid-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the acid's volume",
+          "actionId": "measure-acid"
+        },
+        {
+          "name": "initial-rate",
+          "kind": "calculation",
+          "unit": "mL/s",
+          "label": "the initial rate",
+          "actionId": "calculate-rate"
+        }
+      ],
+      "handsOn": {
+        "receives": "weigh-boat-1"
+      },
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "acidVolumeMl"
+          ]
+        },
+        {
+          "itemId": "reaction-flask-1",
+          "slots": [
+            "acidVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "acidVolumeMl": 50,
+        "rateIntervalS": 15,
+        "seriesLabel": "Gas volume, 4 M acid"
+      },
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#acid-bottle-1/label": "{{material.acid}}",
+        "process/nodes/#seat-flask-node/description": "Stand the clean, dry {{noun.reaction-flask-1}} on the bench at the {{noun.gas-syringe-1}}'s flask seat, under the end of its tube.",
+        "process/nodes/#place-cylinder-node/description": "Place the {{item.graduated-cylinder-1}} on the bench.",
+        "process/nodes/#measure-acid-node/description": "Pour the {{material.acid}} into the {{noun.graduated-cylinder-1}} up to the {{config.acidVolumeMl}} mL line.",
+        "process/nodes/#pour-acid-node/description": "Pour all of the measured acid into the {{noun.reaction-flask-1}}.",
+        "process/nodes/#check-path-node/description": "Before the reactants meet: check the {{noun.gas-syringe-1}} reads 0 mL and its plunger slides freely, and the stopper's tube is not kinked and reaches the nozzle.",
+        "process/nodes/#start-reaction-node/description": "Tip all of the {{word.solid}} from the {{noun.weigh-boat-1}} into the acid. The moment it touches the acid is time zero.",
+        "process/nodes/#seat-stopper-node/description": "At once, push the {{noun.delivery-stopper-1}} firmly into the flask's neck, so the gas goes along the tube into the syringe.",
+        "process/nodes/#remove-stopper-node/description": "Take the {{noun.delivery-stopper-1}} out of the flask and set it on the bench.",
+        "process/nodes/#clear-flask-node/description": "Lift the {{noun.reaction-flask-1}} off the seat and set it aside, and push the syringe's plunger back to 0 mL for the next run."
       }
     }
   ]

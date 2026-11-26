@@ -97,6 +97,7 @@ const TWINS = [
   { module: "./parts/heatTrial.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   { module: "./parts/syringePressure.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   { module: "./parts/colourDisplay.mjs", basedOn: "equilibrium-rainbow-inquiry" },
+  { module: "./parts/gasCollection.mjs", basedOn: "marble-gas-syringe-kinetics" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */

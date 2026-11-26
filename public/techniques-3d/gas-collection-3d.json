@@ -1,0 +1,1307 @@
+{
+  "id": "gas-collection-3d",
+  "title": "Collect a Gas in a Syringe",
+  "learningGoal": "Start a reaction at a known time zero, collect the gas it gives in a gas syringe, and work out the initial rate from the timed volumes.",
+  "requiredEquipment": [
+    "gas-syringe",
+    "erlenmeyer-flask-250ml",
+    "rubber-stopper-delivery-tube",
+    "reagent-bottle",
+    "graduated-cylinder",
+    "weigh-boat"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "gas-syringe-1",
+        "definitionId": "gas-syringe",
+        "label": "Gas syringe",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "reaction-flask-1",
+        "definitionId": "erlenmeyer-flask-250ml",
+        "label": "Reaction flask",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "delivery-stopper-1",
+        "definitionId": "rubber-stopper-delivery-tube",
+        "label": "Stopper with delivery tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "acid-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "4 M hydrochloric acid",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "4 M hydrochloric acid",
+          "solutes": [
+            {
+              "id": "hydrochloric-acid",
+              "label": "Hydrochloric acid",
+              "amount": 0.4,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 100
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder",
+        "label": "Graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "weigh-boat-1",
+        "definitionId": "weigh-boat",
+        "label": "Weighing boat",
+        "location": "workbench",
+        "contents": {
+          "kind": "solid",
+          "label": "Marble chips",
+          "solutes": [
+            {
+              "id": "marble",
+              "label": "Marble chips",
+              "amount": 1.3,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "solid",
+          "massG": 1.3
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "seat-flask",
+      "verb": "place",
+      "label": "Stand the flask at the gas syringe",
+      "parameters": {
+        "equipmentDefinitionId": "erlenmeyer-flask-250ml",
+        "equipmentInstanceId": "reaction-flask-1",
+        "targetDefinitionId": "gas-syringe",
+        "targetInstanceId": "gas-syringe-1",
+        "location": "snapZone",
+        "snapZoneId": "gas-syringe-flask-seat"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Stand the flask at the gas syringe: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The flask stands beside the syringe, under the end of its tube.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.select-clean-dry-receiving-vessel",
+      "equipmentRoleBindings": {
+        "receiving-vessel": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
+      "id": "place-cylinder",
+      "verb": "place",
+      "label": "Place the graduated cylinder",
+      "parameters": {
+        "equipmentDefinitionId": "graduated-cylinder",
+        "equipmentInstanceId": "graduated-cylinder-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Place the graduated cylinder: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The cylinder is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Place the graduated cylinder",
+        "type": "dragToZone",
+        "sourceDefinitionId": "graduated-cylinder",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.variable-volume-device",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder"
+      }
+    },
+    {
+      "id": "measure-acid",
+      "verb": "measureVolume",
+      "label": "Measure the acid",
+      "parameters": {
+        "sourceInstanceId": "acid-bottle-1",
+        "targetInstanceId": "graduated-cylinder-1",
+        "measurementId": "acid-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the acid: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The acid is measured.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the acid",
+        "type": "pourInto",
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "graduated-cylinder"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder",
+        "liquid-source": "reagent-bottle"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.acidVolumeMl}}"
+      }
+    },
+    {
+      "id": "pour-acid",
+      "verb": "transfer",
+      "label": "Pour the acid into the flask",
+      "parameters": {
+        "sourceInstanceId": "graduated-cylinder-1",
+        "targetInstanceId": "reaction-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the acid into the flask: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The acid is in the flask.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the acid into the flask",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder",
+        "targetDefinitionId": "erlenmeyer-flask-250ml"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder",
+        "receiving-vessel": "erlenmeyer-flask-250ml"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "acid-volume"
+      }
+    },
+    {
+      "id": "check-path",
+      "verb": "observe",
+      "label": "Check the gas path",
+      "parameters": {
+        "note": "The syringe reads 0 mL and its plunger slides freely; the tube is not kinked and reaches the nozzle.",
+        "tag": "gas-path-checked"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Check the gas path: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The gas path is clear and the syringe reads zero.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "Check the gas path",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      }
+    },
+    {
+      "id": "start-reaction",
+      "verb": "transfer",
+      "label": "Tip the solid into the acid: time zero",
+      "parameters": {
+        "sourceDefinitionId": "weigh-boat",
+        "sourceInstanceId": "weigh-boat-1",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "targetInstanceId": "reaction-flask-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Tip the solid into the acid: time zero: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The solid is in the acid; the time starts now.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Tip the solid into the acid: time zero",
+        "type": "pourInto",
+        "sourceDefinitionId": "weigh-boat",
+        "targetDefinitionId": "erlenmeyer-flask-250ml"
+      },
+      "atomId": "atom.transfer.weighed-sample-to-vessel",
+      "equipmentRoleBindings": {
+        "weighed-sample-source": "weigh-boat",
+        "receiving-vessel": "erlenmeyer-flask-250ml"
+      },
+      "solidTransfer": {
+        "mode": "whole-remaining",
+        "destinationRepresentation": "physical",
+        "requireNonEmptySource": true
+      }
+    },
+    {
+      "id": "seat-stopper",
+      "verb": "place",
+      "label": "Push the stopper in",
+      "parameters": {
+        "equipmentDefinitionId": "rubber-stopper-delivery-tube",
+        "equipmentInstanceId": "delivery-stopper-1",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "targetInstanceId": "reaction-flask-1",
+        "location": "snapZone",
+        "snapZoneId": "erlenmeyer-stopper-neck"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Push the stopper in: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The flask is closed; the gas goes to the syringe.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.gas-collection-apparatus",
+      "equipmentRoleBindings": {
+        "reaction-vessel": "erlenmeyer-flask-250ml",
+        "gas-delivery-connector": "rubber-stopper-delivery-tube",
+        "gas-collection-instrument": "gas-syringe"
+      }
+    },
+    {
+      "id": "record-series",
+      "verb": "record",
+      "label": "Record the gas volumes",
+      "parameters": {
+        "kineticsModelId": "marble-gas-syringe-model",
+        "conditionId": "guided-configuration",
+        "dataSeriesId": "gas-series",
+        "label": "{{config.seriesLabel}}",
+        "xUnit": "s",
+        "yUnit": "mL CO2",
+        "valueProvenance": "simulator-generated",
+        "firstRecordedTimeS": 0,
+        "timeZeroProvenance": "first-reactant-contact"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the gas volumes: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The gas volumes are recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "time-series",
+        "simulator-generated"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record the gas volumes",
+        "type": "recordTimeSeries",
+        "sourceDefinitionId": "gas-syringe",
+        "stationId": "gas-syringe",
+        "valueParameter": "dataSeriesId"
+      }
+    },
+    {
+      "id": "calculate-rate",
+      "verb": "calculate",
+      "label": "Work out the initial rate",
+      "parameters": {
+        "calculationId": "initial-rate",
+        "template": "initialRateMlPerS",
+        "dataSeriesId": "gas-series",
+        "tolerance": 0.01,
+        "unit": "mL/s",
+        "intervalS": "{{config.rateIntervalS}}"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Work out the initial rate: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The initial rate is worked out from the readings.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculation",
+        "initial-rate"
+      ],
+      "interaction": {
+        "accessibleLabel": "Work out the initial rate",
+        "type": "submitCalculation",
+        "valueParameter": "calculationId"
+      }
+    },
+    {
+      "id": "remove-stopper",
+      "verb": "place",
+      "label": "Take the stopper out",
+      "parameters": {
+        "equipmentDefinitionId": "rubber-stopper-delivery-tube",
+        "equipmentInstanceId": "delivery-stopper-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take the stopper out: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The stopper is out and the flask is open.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Take the stopper out",
+        "type": "dragToZone",
+        "sourceDefinitionId": "rubber-stopper-delivery-tube",
+        "stationId": "workbench"
+      }
+    },
+    {
+      "id": "clear-flask",
+      "verb": "place",
+      "label": "Take the flask off the seat",
+      "parameters": {
+        "equipmentDefinitionId": "erlenmeyer-flask-250ml",
+        "equipmentInstanceId": "reaction-flask-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take the flask off the seat: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The flask is off the seat; the syringe is ready for the next run.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Take the flask off the seat",
+        "type": "dragToZone",
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "stationId": "workbench"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "seat-flask-node",
+    "nodes": [
+      {
+        "id": "seat-flask-node",
+        "type": "action",
+        "title": "Stand the flask at the syringe",
+        "description": "Stand the clean, dry flask on the bench at the syringe's flask seat, under the end of its tube.",
+        "actionId": "seat-flask",
+        "config": {},
+        "validation": [
+          {
+            "id": "seat-flask-node-done",
+            "type": "actionEvidence",
+            "label": "Action seat-flask was completed.",
+            "actionId": "seat-flask"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Stand the flask at the syringe complete.",
+          "retry": "Review Stand the flask at the syringe and try again."
+        }
+      },
+      {
+        "id": "place-cylinder-node",
+        "type": "action",
+        "title": "Place the cylinder",
+        "description": "Place the graduated cylinder on the bench.",
+        "actionId": "place-cylinder",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-cylinder-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-cylinder was completed.",
+            "actionId": "place-cylinder"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Place the cylinder complete.",
+          "retry": "Review Place the cylinder and try again."
+        }
+      },
+      {
+        "id": "measure-acid-node",
+        "type": "action",
+        "title": "Measure the acid",
+        "description": "Pour the 4 M hydrochloric acid into the cylinder up to the {{config.acidVolumeMl}} mL line.",
+        "actionId": "measure-acid",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-acid-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the acid was recorded.",
+            "measurementId": "acid-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the acid complete.",
+          "retry": "Review Measure the acid and try again."
+        }
+      },
+      {
+        "id": "pour-acid-node",
+        "type": "action",
+        "title": "Pour in the acid",
+        "description": "Pour all of the measured acid into the flask.",
+        "actionId": "pour-acid",
+        "config": {},
+        "validation": [
+          {
+            "id": "pour-acid-node-done",
+            "type": "actionEvidence",
+            "label": "Action pour-acid was completed.",
+            "actionId": "pour-acid"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour in the acid complete.",
+          "retry": "Review Pour in the acid and try again."
+        }
+      },
+      {
+        "id": "check-path-node",
+        "type": "observation",
+        "title": "Check the gas path",
+        "description": "Before the reactants meet: check the syringe reads 0 mL and its plunger slides freely, and the stopper's tube is not kinked and reaches the nozzle.",
+        "actionId": "check-path",
+        "config": {},
+        "validation": [
+          {
+            "id": "check-path-node-done",
+            "type": "notebookEntry",
+            "label": "Check the gas path was completed.",
+            "notebookTag": "gas-path-checked"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Check the gas path complete.",
+          "retry": "Review Check the gas path and try again."
+        }
+      },
+      {
+        "id": "start-reaction-node",
+        "type": "action",
+        "title": "Start the reaction",
+        "description": "Tip all of the marble chips from the boat into the acid. The moment it touches the acid is time zero.",
+        "actionId": "start-reaction",
+        "config": {},
+        "validation": [
+          {
+            "id": "start-reaction-node-done",
+            "type": "actionEvidence",
+            "label": "Action start-reaction was completed.",
+            "actionId": "start-reaction"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Start the reaction complete.",
+          "retry": "Review Start the reaction and try again."
+        }
+      },
+      {
+        "id": "seat-stopper-node",
+        "type": "action",
+        "title": "Push the stopper in",
+        "description": "At once, push the tube firmly into the flask's neck, so the gas goes along the tube into the syringe.",
+        "actionId": "seat-stopper",
+        "config": {},
+        "validation": [
+          {
+            "id": "seat-stopper-node-done",
+            "type": "actionEvidence",
+            "label": "Action seat-stopper was completed.",
+            "actionId": "seat-stopper"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Push the stopper in complete.",
+          "retry": "Review Push the stopper in and try again."
+        }
+      },
+      {
+        "id": "record-series-node",
+        "type": "action",
+        "title": "Record the gas volumes",
+        "description": "Read the syringe every 5 s from time zero and record the gas volumes. On this bench the readings come from the run's rate model, not a real syringe.",
+        "actionId": "record-series",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-series-node-done",
+            "type": "actionEvidence",
+            "label": "Action record-series was completed.",
+            "actionId": "record-series"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the gas volumes complete.",
+          "retry": "Review Record the gas volumes and try again."
+        }
+      },
+      {
+        "id": "calculate-rate-node",
+        "type": "calculation",
+        "title": "Work out the initial rate",
+        "description": "Work out the initial rate: the gas collected from time zero to {{config.rateIntervalS}} s, divided by that time, in mL per second.",
+        "actionId": "calculate-rate",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-rate-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Work out the initial rate was submitted.",
+            "calculationId": "initial-rate"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Work out the initial rate complete.",
+          "retry": "Review Work out the initial rate and try again."
+        }
+      },
+      {
+        "id": "remove-stopper-node",
+        "type": "action",
+        "title": "Take the stopper out",
+        "description": "Take the tube out of the flask and set it on the bench.",
+        "actionId": "remove-stopper",
+        "config": {},
+        "validation": [
+          {
+            "id": "remove-stopper-node-done",
+            "type": "actionEvidence",
+            "label": "Action remove-stopper was completed.",
+            "actionId": "remove-stopper"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take the stopper out complete.",
+          "retry": "Review Take the stopper out and try again."
+        }
+      },
+      {
+        "id": "clear-flask-node",
+        "type": "action",
+        "title": "Clear the seat",
+        "description": "Lift the flask off the seat and set it aside, and push the syringe's plunger back to 0 mL for the next run.",
+        "actionId": "clear-flask",
+        "config": {},
+        "validation": [
+          {
+            "id": "clear-flask-node-done",
+            "type": "actionEvidence",
+            "label": "Action clear-flask was completed.",
+            "actionId": "clear-flask"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Clear the seat complete.",
+          "retry": "Review Clear the seat and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "seat-flask-node",
+        "to": "place-cylinder-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "place-cylinder-node",
+        "to": "measure-acid-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "measure-acid-node",
+        "to": "pour-acid-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "pour-acid-node",
+        "to": "check-path-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "check-path-node",
+        "to": "start-reaction-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "start-reaction-node",
+        "to": "seat-stopper-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "seat-stopper-node",
+        "to": "record-series-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "record-series-node",
+        "to": "calculate-rate-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "calculate-rate-node",
+        "to": "remove-stopper-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "remove-stopper-node",
+        "to": "clear-flask-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "gas-collection-3d-success",
+      "type": "actionEvidence",
+      "label": "Action calculate-rate was completed.",
+      "actionId": "calculate-rate"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "technique",
+      "kinetics",
+      "gas-collection"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "seat-flask-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "clear-flask-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "receiving-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "erlenmeyer-flask-250ml"
+        ],
+        "sourceInstanceIds": [
+          "reaction-flask-1"
+        ]
+      },
+      {
+        "roleId": "variable-volume-measuring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "liquid-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "reagent-bottle"
+        ],
+        "sourceInstanceIds": [
+          "acid-bottle-1"
+        ]
+      },
+      {
+        "roleId": "measured-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "weighed-sample-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "weigh-boat"
+        ],
+        "sourceInstanceIds": [
+          "weigh-boat-1"
+        ]
+      },
+      {
+        "roleId": "reaction-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "erlenmeyer-flask-250ml"
+        ],
+        "sourceInstanceIds": [
+          "reaction-flask-1"
+        ]
+      },
+      {
+        "roleId": "gas-delivery-connector",
+        "required": true,
+        "allowedDefinitionIds": [
+          "rubber-stopper-delivery-tube"
+        ],
+        "sourceInstanceIds": [
+          "delivery-stopper-1"
+        ]
+      },
+      {
+        "roleId": "gas-collection-instrument",
+        "required": true,
+        "allowedDefinitionIds": [
+          "gas-syringe"
+        ],
+        "sourceInstanceIds": [
+          "gas-syringe-1"
+        ]
+      }
+    ],
+    "modelSlots": [
+      {
+        "id": "marble-gas-syringe-model",
+        "kind": "kinetics",
+        "sourceModelId": "marble-gas-syringe-model",
+        "required": true
+      }
+    ],
+    "configurationSlots": [
+      {
+        "id": "acidVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "rateIntervalS",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "seriesLabel",
+        "valueType": "string",
+        "required": true
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "acid-volume",
+        "kind": "measurement",
+        "actionId": "measure-acid",
+        "referenceId": "acid-volume"
+      },
+      {
+        "id": "initial-rate",
+        "kind": "calculation",
+        "actionId": "calculate-rate",
+        "referenceId": "initial-rate"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "acid-volume",
+        "initial-rate"
+      ],
+      "requiredValidationRuleIds": [
+        "gas-collection-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "check-path",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "record-series",
+        "effect": {
+          "classes": [
+            "measurement-direct-observation-acquisition",
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "measurement-observation"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "calculate-rate",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "remove-stopper",
+        "effect": {
+          "classes": [
+            "apparatus-material-instrument-state"
+          ],
+          "targets": [
+            {
+              "domain": "equipment"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "clear-flask",
+        "effect": {
+          "classes": [
+            "apparatus-material-instrument-state"
+          ],
+          "targets": [
+            {
+              "domain": "equipment"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "kineticsModels": [
+    {
+      "id": "marble-gas-syringe-model",
+      "type": "gasSyringe",
+      "timepointsS": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "baseMaxVolumeMl": 70,
+      "baseRateConstant": 0.055,
+      "defaultVariable": "acidConcentration",
+      "controlled": {
+        "acidVolumeMl": 50,
+        "marbleMassG": 1.3,
+        "acidConcentrationM": 4,
+        "chipSize": "medium",
+        "temperatureC": 25
+      },
+      "conditions": [
+        {
+          "id": "guided-configuration",
+          "label": "Guided simulator configuration",
+          "variable": "acidConcentration",
+          "acidConcentrationM": 4,
+          "chipSize": "medium",
+          "temperatureC": 25,
+          "rateFactor": 1
+        }
+      ]
+    }
+  ]
+}

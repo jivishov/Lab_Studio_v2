@@ -1,0 +1,277 @@
+import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
+import { action, emptyContents, evidenceEffect, item, node, printedLabel, technique, tooSmall } from "../common.mjs";
+
+/**
+ * Collect a Gas in a Syringe, a generic part (S19 pack 9, temperature and time, 2026-11-26, C53). One timed run of a
+ * solid reacting with an acid, the gas it gives collected in a gas syringe: the marble statue experiment's run.
+ *
+ * The steps are the shipped Marble Gas-Syringe Kinetics' (`public/techniques/marble-gas-syringe-kinetics.json`): the
+ * acid measured in a graduated cylinder and poured into the 250 mL reaction flask, the gas path checked with the
+ * syringe at zero, the weighed solid tipped into the acid (time zero), the stopper with its delivery tube pushed in at
+ * once, the gas volumes recorded every 5 s, and the initial rate worked out from them. On the 3D bench the syringe
+ * stands clamped on its stand and the flask stands at its seat beside it (gas_syringe.py), so seating the stopper is
+ * connecting the syringe: the 2D technique's separate connect step is not a step here. The solid comes weighed on a
+ * weighing boat from Weigh a Solid before it, not on a watch glass, as every 3D weighing is. No stopwatch is on the
+ * bench (C21).
+ *
+ * The readings are the part's kinetics model's, as the 2D technique's are: the step card's Record the readings writes
+ * the whole series at once (the plunger is not animated), and the step says it is simulator output. The series is not
+ * scaled to the weighed mass (no mass contract): the model's conditions already hold the mass. The part carries its
+ * own copy of the 2D technique's model (4 M acid); an experiment binds the slot to each run's own condition. At the
+ * end the stopper comes out and the flask comes off the seat, so the next run can stand its own flask there.
+ */
+const SYRINGE = "gas-syringe-1";
+const FLASK = "reaction-flask-1";
+const STOPPER = "delivery-stopper-1";
+const ACID_BOTTLE = "acid-bottle-1";
+const CYLINDER = "graduated-cylinder-1";
+const BOAT = "weigh-boat-1";
+const MODEL = "marble-gas-syringe-model";
+const FLASK_KIND = "erlenmeyer-flask-250ml";
+
+// 4 M hydrochloric acid, 100 mL in a reagent bottle (0.400 mol), the 2D technique's guided concentration; and the
+// guided 1.3 g of marble chips on the boat, as Weigh a Solid leaves them, when the part is played alone.
+const ACID = { label: "4 M hydrochloric acid", kind: "solution", visualState: "clear-liquid",
+  solutes: [{ id: "hydrochloric-acid", label: "Hydrochloric acid", amount: 0.4, unit: "mol" }] };
+const MARBLE = { ...emptyContents(), kind: "solid", label: "Marble chips", massG: 1.3,
+  solutes: [{ id: "marble", label: "Marble chips", amount: 1.3, unit: "g" }], visualState: "solid" };
+
+const equipment = [
+  item(SYRINGE, "gas-syringe", "Gas syringe", undefined, "workbench"),
+  item(FLASK, FLASK_KIND, "Reaction flask"),
+  item(STOPPER, "rubber-stopper-delivery-tube", "Stopper with delivery tube"),
+  item(ACID_BOTTLE, "reagent-bottle", "{{material.acid}}", { ...emptyContents(), kind: ACID.kind, label: ACID.label, volumeMl: 100,
+    solutes: ACID.solutes, wetState: "wet", visualState: ACID.visualState }),
+  item(CYLINDER, "graduated-cylinder", "Graduated cylinder"),
+  item(BOAT, "weigh-boat", "Weighing boat", MARBLE, "workbench"),
+];
+
+const atBench = (id, kind, instance, label, atomId, roles, success) => action(id, "place", label, {
+  equipmentDefinitionId: kind,
+  equipmentInstanceId: instance,
+  location: "workbench",
+}, { ...(atomId ? { atomId } : {}), interaction: { type: "dragToZone", sourceDefinitionId: kind, stationId: "workbench" }, ...(roles ? { roles } : {}), success });
+const card = (id, label, note, tag, success) => action(id, "observe", label, { note, tag }, {
+  evidence: ["observe", "notebook"], interaction: { type: "recordNotebook", valueParameter: "note" }, success });
+
+const actions = [
+  action("seat-flask", "place", "Stand the flask at the gas syringe", {
+    equipmentDefinitionId: FLASK_KIND,
+    equipmentInstanceId: FLASK,
+    targetDefinitionId: "gas-syringe",
+    targetInstanceId: SYRINGE,
+    location: "snapZone",
+    snapZoneId: "gas-syringe-flask-seat",
+  }, { atomId: "atom.place.select-clean-dry-receiving-vessel", roles: { "receiving-vessel": FLASK_KIND },
+    success: "The flask stands beside the syringe, under the end of its tube." }),
+  atBench("place-cylinder", "graduated-cylinder", CYLINDER, "Place the graduated cylinder", "atom.place.variable-volume-device",
+    { "variable-volume-measuring-device": "graduated-cylinder" }, "The cylinder is on the bench."),
+  {
+    ...action("measure-acid", "measureVolume", "Measure the acid", {
+      sourceInstanceId: ACID_BOTTLE,
+      targetInstanceId: CYLINDER,
+      measurementId: "acid-volume",
+    }, {
+      atomId: "atom.measure.variable-volume",
+      interaction: { type: "pourInto", sourceDefinitionId: "reagent-bottle", targetDefinitionId: "graduated-cylinder" },
+      roles: { "variable-volume-measuring-device": "graduated-cylinder", "liquid-source": "reagent-bottle" },
+      success: "The acid is measured.",
+    }),
+    volume: { source: "literal", valueMl: "{{config.acidVolumeMl}}" },
+  },
+  {
+    ...action("pour-acid", "transfer", "Pour the acid into the flask", {
+      sourceInstanceId: CYLINDER,
+      targetInstanceId: FLASK,
+    }, {
+      atomId: "atom.transfer.measured-liquid",
+      interaction: { type: "pourInto", sourceDefinitionId: "graduated-cylinder", targetDefinitionId: FLASK_KIND },
+      roles: { "measured-solvent-source": "graduated-cylinder", "receiving-vessel": FLASK_KIND },
+      success: "The acid is in the flask.",
+    }),
+    volume: { source: "measurement", referenceId: "acid-volume" },
+  },
+  card("check-path", "Check the gas path",
+    "The syringe reads 0 mL and its plunger slides freely; the tube is not kinked and reaches the nozzle.", "gas-path-checked",
+    "The gas path is clear and the syringe reads zero."),
+  {
+    ...action("start-reaction", "transfer", "Tip the solid into the acid: time zero", {
+      sourceDefinitionId: "weigh-boat",
+      sourceInstanceId: BOAT,
+      targetDefinitionId: FLASK_KIND,
+      targetInstanceId: FLASK,
+    }, {
+      // The weighed sample's tip into a vessel, as Dissolve a Solid's; the shipped "initiate solid-reactant contact"
+      // takes its solid only from the marble-chip stock, not from a weighing boat.
+      atomId: "atom.transfer.weighed-sample-to-vessel",
+      interaction: { type: "pourInto", sourceDefinitionId: "weigh-boat", targetDefinitionId: FLASK_KIND },
+      roles: { "weighed-sample-source": "weigh-boat", "receiving-vessel": FLASK_KIND },
+      success: "The solid is in the acid; the time starts now.",
+    }),
+    solidTransfer: { mode: "whole-remaining", destinationRepresentation: "physical", requireNonEmptySource: true },
+  },
+  action("seat-stopper", "place", "Push the stopper in", {
+    equipmentDefinitionId: "rubber-stopper-delivery-tube",
+    equipmentInstanceId: STOPPER,
+    targetDefinitionId: FLASK_KIND,
+    targetInstanceId: FLASK,
+    location: "snapZone",
+    snapZoneId: "erlenmeyer-stopper-neck",
+  }, { atomId: "atom.place.gas-collection-apparatus",
+    roles: { "reaction-vessel": FLASK_KIND, "gas-delivery-connector": "rubber-stopper-delivery-tube", "gas-collection-instrument": "gas-syringe" },
+    success: "The flask is closed; the gas goes to the syringe." }),
+  action("record-series", "record", "Record the gas volumes", {
+    kineticsModelId: MODEL,
+    conditionId: "guided-configuration",
+    dataSeriesId: "gas-series",
+    label: "{{config.seriesLabel}}",
+    xUnit: "s",
+    yUnit: "mL CO2",
+    valueProvenance: "simulator-generated",
+    firstRecordedTimeS: 0,
+    timeZeroProvenance: "first-reactant-contact",
+  }, {
+    evidence: ["time-series", "simulator-generated"],
+    interaction: { type: "recordTimeSeries", sourceDefinitionId: "gas-syringe", stationId: "gas-syringe", valueParameter: "dataSeriesId" },
+    success: "The gas volumes are recorded.",
+  }),
+  action("calculate-rate", "calculate", "Work out the initial rate", {
+    calculationId: "initial-rate",
+    template: "initialRateMlPerS",
+    dataSeriesId: "gas-series",
+    tolerance: 0.01,
+    unit: "mL/s",
+    intervalS: "{{config.rateIntervalS}}",
+  }, {
+    evidence: ["calculation", "initial-rate"],
+    interaction: { type: "submitCalculation", valueParameter: "calculationId" },
+    success: "The initial rate is worked out from the readings.",
+  }),
+  atBench("remove-stopper", "rubber-stopper-delivery-tube", STOPPER, "Take the stopper out", undefined, undefined,
+    "The stopper is out and the flask is open."),
+  atBench("clear-flask", FLASK_KIND, FLASK, "Take the flask off the seat", undefined, undefined,
+    "The flask is off the seat; the syringe is ready for the next run."),
+];
+
+const nodes = [
+  node("seat-flask", "Stand the flask at the syringe",
+    `Stand the clean, dry {{noun.${FLASK}}} on the bench at the {{noun.${SYRINGE}}}'s flask seat, under the end of its tube.`),
+  node("place-cylinder", "Place the cylinder", `Place the {{item.${CYLINDER}}} on the bench.`),
+  node("measure-acid", "Measure the acid",
+    `Pour the {{material.acid}} into the {{noun.${CYLINDER}}} up to the {{config.acidVolumeMl}} mL line.`, { measurementId: "acid-volume" }),
+  node("pour-acid", "Pour in the acid", `Pour all of the measured acid into the {{noun.${FLASK}}}.`),
+  node("check-path", "Check the gas path",
+    `Before the reactants meet: check the {{noun.${SYRINGE}}} reads 0 mL and its plunger slides freely, and the stopper's tube is not kinked and reaches the nozzle.`,
+    { notebookTag: "gas-path-checked" }, "observation"),
+  node("start-reaction", "Start the reaction",
+    `Tip all of the {{word.solid}} from the {{noun.${BOAT}}} into the acid. The moment it touches the acid is time zero.`),
+  node("seat-stopper", "Push the stopper in",
+    `At once, push the {{noun.${STOPPER}}} firmly into the flask's neck, so the gas goes along the tube into the syringe.`),
+  node("record-series", "Record the gas volumes",
+    "Read the syringe every 5 s from time zero and record the gas volumes. On this bench the readings come from the run's rate model, not a real syringe.",
+    { action: "record-series" }),
+  node("calculate-rate", "Work out the initial rate",
+    "Work out the initial rate: the gas collected from time zero to {{config.rateIntervalS}} s, divided by that time, in mL per second.",
+    { calculationId: "initial-rate" }, "calculation"),
+  node("remove-stopper", "Take the stopper out", `Take the {{noun.${STOPPER}}} out of the flask and set it on the bench.`),
+  node("clear-flask", "Clear the seat",
+    `Lift the {{noun.${FLASK}}} off the seat and set it aside, and push the syringe's plunger back to 0 mL for the next run.`),
+];
+
+const definition = technique({
+  id: "gas-collection-3d",
+  title: "Collect a Gas in a Syringe",
+  learningGoal: "Start a reaction at a known time zero, collect the gas it gives in a gas syringe, and work out the initial rate from the timed volumes.",
+  equipment,
+  actions,
+  nodes,
+  slots: [
+    { id: "acidVolumeMl", valueType: "number", required: true },
+    { id: "rateIntervalS", valueType: "number", required: true },
+    { id: "seriesLabel", valueType: "string", required: true },
+  ],
+  evidenceOutputs: [
+    { id: "acid-volume", kind: "measurement", actionId: "measure-acid", referenceId: "acid-volume" },
+    { id: "initial-rate", kind: "calculation", actionId: "calculate-rate", referenceId: "initial-rate" },
+  ],
+  successActionId: "calculate-rate",
+  tags: ["technique", "kinetics", "gas-collection"],
+  // The atomless steps' effects, as the runtime derives them: the notebook card, the timed series (a reading and its
+  // record), the rate, and the two steps that clear the seat.
+  legacyActionEffects: [
+    evidenceEffect("check-path"),
+    { actionId: "record-series", effect: { classes: ["measurement-direct-observation-acquisition", "evidence-recording"],
+      targets: [{ domain: "measurement-observation" }, { domain: "evidence" }] } },
+    { actionId: "calculate-rate", effect: { classes: ["calculation-analysis"], targets: [{ domain: "analysis" }, { domain: "evidence" }] } },
+    ...["remove-stopper", "clear-flask"].map((actionId) => ({ actionId,
+      effect: { classes: ["apparatus-material-instrument-state"], targets: [{ domain: "equipment" }] } })),
+  ],
+});
+// The part binds the reaction's rate model through its slot, as the shipped technique does, and carries its own copy:
+// the 2D technique's guided 4 M model.
+definition.composition.modelSlots = [{ id: MODEL, kind: "kinetics", sourceModelId: MODEL, required: true }];
+definition.kineticsModels = [{
+  id: MODEL,
+  type: "gasSyringe",
+  timepointsS: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45],
+  baseMaxVolumeMl: 70,
+  baseRateConstant: 0.055,
+  defaultVariable: "acidConcentration",
+  controlled: { acidVolumeMl: 50, marbleMassG: 1.3, acidConcentrationM: 4, chipSize: "medium", temperatureC: 25 },
+  conditions: [{ id: "guided-configuration", label: "Guided simulator configuration", variable: "acidConcentration",
+    acidConcentrationM: 4, chipSize: "medium", temperatureC: 25, rateFactor: 1 }],
+}];
+const template = asComposable(definition);
+
+const built = partFrom(template, {
+  schemaVersion: 1,
+  id: "gas-collection",
+  techniqueId: "gas-collection-3d",
+  description: "Pour a measured acid into the flask at the gas syringe, tip a weighed solid in and stopper it at once, record the gas volumes every 5 s, and work out the initial rate.",
+  family: "kinetics",
+  jobs: [
+    { itemId: SYRINGE, label: "the gas syringe on its stand" },
+    { itemId: FLASK, label: "the flask the reaction runs in" },
+    { itemId: STOPPER, label: "the stopper with its delivery tube" },
+    { itemId: ACID_BOTTLE, label: "the bottle of acid",
+      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"),
+        tooSmall("dropper-bottle", 30, "the bottle of acid starts with 100 mL")] },
+    { itemId: CYLINDER, label: "the cylinder the acid is measured in",
+      excludes: [tooSmall("graduated-cylinder-10ml", 10, "the run measures 50 mL of acid"),
+        tooSmall("graduated-cylinder-25ml", 25, "the run measures 50 mL of acid")] },
+    { itemId: BOAT, label: "the weighing boat holding the weighed solid" },
+  ],
+  words: [{ id: "solid", label: "the solid, as the steps name it", defaultValue: "marble chips" }],
+  materials: [
+    { id: "acid", label: "the acid", type: "contents", accepts: ["solution"], defaultValue: ACID, items: [ACID_BOTTLE] },
+  ],
+  capacity: [
+    { itemId: CYLINDER, slots: ["acidVolumeMl"] },
+    { itemId: FLASK, slots: ["acidVolumeMl"] },
+  ],
+  values: {
+    // The 2D technique's guided configuration (marble-statue-kinetics.json): 50 mL of acid, the rate over 0 to 15 s.
+    acidVolumeMl: 50,
+    rateIntervalS: 15,
+    seriesLabel: "Gas volume, 4 M acid",
+  },
+  settings: [
+    { slot: "acidVolumeMl", label: "Acid measured", unit: "mL", min: 0,
+      help: "The line the acid is poured to in the cylinder; it must fit in the cylinder and the flask. The marble statue experiment uses 50 mL." },
+    { slot: "rateIntervalS", label: "Initial-rate interval", unit: "s", min: 5,
+      help: "The rate is the gas collected from time zero to this time, divided by it; it must be one of the readings' times (every 5 s to 45 s). The marble statue experiment uses 15 s." },
+    { slot: "seriesLabel", label: "Name of the readings", help: "How the notebook names this run's gas volumes." },
+  ],
+  needs: [],
+  results: [
+    { name: "acid-volume", kind: "measurement", unit: "mL", label: "the acid's volume", actionId: "measure-acid" },
+    { name: "initial-rate", kind: "calculation", unit: "mL/s", label: "the initial rate", actionId: "calculate-rate" },
+  ],
+  handsOn: { receives: BOAT },
+  presets: [],
+});
+
+/** The part with the sheet's defaults: the composable part an experiment composes, `gas-collection-3d`. */
+export default built.part;
+export const sheet = built.sheet;
+export const twins = [];
