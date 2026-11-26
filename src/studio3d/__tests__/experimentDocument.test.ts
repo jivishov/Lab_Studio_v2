@@ -79,7 +79,7 @@ describe("buildFromDocument", () => {
   });
 
   const funnelRefused = "The part \"Measure the sample\" could not be made from \"measuring-volume-3d\": measuring-volume: a funnel cannot do the job of "
-    + "\"sample-bottle-1\" here; it can be reagent-bottle, sample-bottle, sample-bottle-1l, wash-bottle.";
+    + "\"sample-bottle-1\" here; it can be naoh-bottle, reagent-bottle, sample-bottle, sample-bottle-1l, wash-bottle.";
 
   it("names the part when the library refuses a choice it does not allow", async () => {
     const document = structuredClone(await shippedDocument("intro-filtration-demo"));

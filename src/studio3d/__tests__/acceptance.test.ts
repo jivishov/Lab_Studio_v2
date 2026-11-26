@@ -357,7 +357,8 @@ const PARTS: Record<string, ExpectedPart> = {
     ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle",
       "reagent-bottle", "sample-bottle-1l"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
-    { choice: "analyte-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 203 steps; 1 error, 6 warnings", findings: [
+    { choice: "analyte-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 203 steps; 1 error, 6 warnings",
+      findings: [
       "warning unchecked-path part--check-tip-node",
       "warning unchecked-path part--deliver-decide-node",
       "warning unchecked-path part--deliver-retry-dispose-node",
@@ -431,7 +432,8 @@ const PARTS: Record<string, ExpectedPart> = {
     ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle",
       "reagent-bottle", "sample-bottle-1l"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
-    { choice: "analyte-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 176 steps; 1 error, 6 warnings", findings: [
+    { choice: "analyte-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 176 steps; 1 error, 6 warnings",
+      findings: [
       "warning unchecked-path part--check-tip-node",
       "warning unchecked-path part--deliver-decide-node",
       "warning unchecked-path part--deliver-retry-dispose-node",
@@ -551,6 +553,8 @@ const PARTS: Record<string, ExpectedPart> = {
     "second-liquid-1 as wash-bottle",
     "graduated-cylinder-1 as graduated-cylinder",
     "stock-beaker-1 as beaker-100ml",
+    // The foam cup calorimeter can be a receiving vessel since the temperature and time pack (S19, 2026-11-26).
+    "stock-beaker-1 as foam-cup-calorimeter",
     "stock-beaker-1 as beaker-150ml",
     "stock-beaker-1 as erlenmeyer-flask-125ml",
     "stock-beaker-1 as erlenmeyer-flask-250ml",
@@ -568,6 +572,8 @@ const PARTS: Record<string, ExpectedPart> = {
     "solid-reagent-1 as sample-bottle",
     "graduated-cylinder-1 as graduated-cylinder",
     "stock-beaker-1 as beaker-100ml",
+    // The foam cup calorimeter can be a receiving vessel since the temperature and time pack (S19, 2026-11-26).
+    "stock-beaker-1 as foam-cup-calorimeter",
     "stock-beaker-1 as beaker-150ml",
     "stock-beaker-1 as erlenmeyer-flask-125ml",
     "stock-beaker-1 as erlenmeyer-flask-250ml",
@@ -586,6 +592,56 @@ const PARTS: Record<string, ExpectedPart> = {
     "stress-reagent-1 as reagent-bottle",
     "stress-reagent-1 as small-vial",
   ], "completes in 2 steps", []),
+  // The temperature and time pack (S19 pack 9, 2026-11-26): a gas collected in a syringe, a calorimeter's heat
+  // capacity, and a temperature change on dissolving. The parts measure 100 mL of water, so the 10 and 25 mL cylinders
+  // and the bottles under 100 mL are too small (C57, C58); like the 10 mL cylinder above, they are not offered.
+  ...eachKind("ok", "Collect a Gas in a Syringe", "gas-collection-3d", [
+    "acid-bottle-1 as naoh-bottle",
+    "acid-bottle-1 as sample-bottle",
+    "acid-bottle-1 as sample-bottle-1l",
+    "acid-bottle-1 as volumetric-flask",
+    "acid-bottle-1 as wash-bottle",
+    "weigh-boat-1 as reagent-bottle",
+    "weigh-boat-1 as sample-bottle",
+    "weigh-boat-1 as small-vial",
+  ], "completes in 11 steps", []),
+  ...eachKind("ok", "Find a Calorimeter's Heat Capacity", "calorimeter-calibration-3d", [
+    { choice: "graduated-cylinder-1 as graduated-cylinder-10ml", status: "FAIL", result: "stops after 0 steps; 2 errors",
+      findings: ["error stops part--measure-cool-water-node", "error overfull -"] },
+    { choice: "graduated-cylinder-1 as graduated-cylinder-25ml", status: "FAIL", result: "stops after 0 steps; 2 errors",
+      findings: ["error stops part--measure-cool-water-node", "error overfull -"] },
+    { choice: "water-bottle-1 as dropper-bottle", status: "FAIL", result: "completes in 20 steps; 1 error",
+      findings: ["error overfull -"] },
+    "water-bottle-1 as naoh-bottle",
+    "water-bottle-1 as propanol-bottle",
+    "water-bottle-1 as reagent-bottle",
+    { choice: "water-bottle-1 as sample-bottle", status: "FAIL", result: "completes in 20 steps; 1 error",
+      findings: ["error overfull -"] },
+    "water-bottle-1 as sample-bottle-1l",
+    { choice: "water-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 20 steps; 1 error",
+      findings: ["error overfull -"] },
+    "water-bottle-1 as wash-bottle",
+  ], "completes in 20 steps", []),
+  ...eachKind("ok", "Measure a Temperature Change on Dissolving", "temperature-change-practice", [
+    { choice: "graduated-cylinder-1 as graduated-cylinder-10ml", status: "FAIL", result: "stops after 3 steps; 2 errors",
+      findings: ["error stops part--measure-water-node", "error overfull -"] },
+    { choice: "graduated-cylinder-1 as graduated-cylinder-25ml", status: "FAIL", result: "stops after 3 steps; 2 errors",
+      findings: ["error stops part--measure-water-node", "error overfull -"] },
+    { choice: "water-bottle-1 as dropper-bottle", status: "FAIL", result: "completes in 17 steps; 1 error",
+      findings: ["error overfull -"] },
+    "water-bottle-1 as naoh-bottle",
+    "water-bottle-1 as propanol-bottle",
+    "water-bottle-1 as reagent-bottle",
+    { choice: "water-bottle-1 as sample-bottle", status: "FAIL", result: "completes in 17 steps; 1 error",
+      findings: ["error overfull -"] },
+    "water-bottle-1 as sample-bottle-1l",
+    { choice: "water-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 17 steps; 1 error",
+      findings: ["error overfull -"] },
+    "water-bottle-1 as wash-bottle",
+    "weigh-boat-1 as reagent-bottle",
+    "weigh-boat-1 as sample-bottle",
+    "weigh-boat-1 as small-vial",
+  ], "completes in 17 steps", []),
   ...eachKind("ok", "Heat an Equilibrium Mixture", "heat-trial-3d", [], "completes in 3 steps", []),
   ...eachKind("ok", "Lower the Pressure on a Gas Equilibrium", "syringe-pressure-3d", [], "completes in 10 steps", []),
   ...eachKind("ok", "Set Out an Equilibrium Colour Display", "colour-display-3d", [], "completes in 7 steps", []),

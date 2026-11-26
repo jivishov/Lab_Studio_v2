@@ -353,6 +353,9 @@ describe("The parts library in experiment mode", () => {
       // The qualitative tests pack (S19, 2026-11-25).
       ["Qualitative analysis", ["water-test-3d", "solvent-test-3d", "dry-test-3d", "property-test-3d"]],
       // The extraction and recovery pack (S19 pack 7, 2026-11-26).
+      // The temperature and time pack (S19 pack 9, 2026-11-26).
+      ["Kinetics", ["gas-collection-3d"]],
+      ["Calorimetry", ["calorimeter-calibration-3d", "temperature-change-practice", "temperature-change-3d"]],
       ["Separation", ["liquid-extraction-3d", "solvent-recovery-3d"]],
       ["Equilibrium", ["equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
         "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d"]],
@@ -899,8 +902,10 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // pack (2026-11-26) added 21, 11 with a choice: the cylinder and the stock's bottle of the two test-tube parts, the
     // dilution's water bottle, the rinse's beaker, wash bottle and water beaker, and the acid's bottle, its cylinder
     // and the wash bottle of the metal dissolved in acid. The tubes, stoppers, flask, funnel, pipette, beaker, boat
-    // and rod are each the only kind.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 107, all: 261 });
+    // and rod are each the only kind. The temperature and time pack (2026-11-26) added 20, 7 with a choice: the acid's
+    // bottle and the weighing boat of the gas collection, the cylinder and water bottle of the calibration, and the
+    // cylinder, water bottle and weighing boat of the temperature change. The others are each the only kind.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 114, all: 281 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {
