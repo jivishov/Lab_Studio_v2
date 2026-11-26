@@ -7,6 +7,7 @@ import { documentShapeProblems, type ExperimentDocument } from "../experiment/do
 import { EXPERIMENT_DRAFT_KEY, loadExperimentDraft, saveExperimentDraft } from "../experiment/draftStore";
 import type { ResolvePart } from "../experiment/partChoices";
 import { STUDIO3D_DRAFT_KEY } from "../studio/useStudio3DDraft";
+import { shippedDocument } from "./support/experimentLibrary";
 import { fingerprint, recorded } from "./support/fingerprint";
 import { readPublic } from "./support/publicFiles";
 
@@ -18,8 +19,6 @@ import { readPublic } from "./support/publicFiles";
  * in a document that is come back as plain sentences, all at once, never as an exception. The draft a teacher is
  * building is kept in the browser under its own key, and reads back unfinished (`draftStore.ts`).
  */
-
-const shippedDocument = async (id: string) => await readPublic("labs-3d/documents", `${id}.json`) as ExperimentDocument;
 
 const library = async (): Promise<ResolvePart> => {
   const catalogue = await loadCatalogue(readPublic);

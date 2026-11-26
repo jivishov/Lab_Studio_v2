@@ -14,6 +14,7 @@ import {
   type Producer,
 } from "../experiment/connections";
 import { isResultReference, type DocumentPart, type ExperimentDocument, type ResultReference } from "../experiment/document";
+import { shippedDocument } from "./support/experimentLibrary";
 import { readPublic } from "./support/publicFiles";
 
 /**
@@ -26,8 +27,6 @@ import { readPublic } from "./support/publicFiles";
 
 let catalogue: Promise<Catalogue> | undefined;
 const library = () => (catalogue ??= loadCatalogue(readPublic));
-
-const shippedDocument = async (id: string) => await readPublic("labs-3d/documents", `${id}.json`) as ExperimentDocument;
 
 const from = (part: string, output: string): ResultReference => ({ from: { part, output } });
 

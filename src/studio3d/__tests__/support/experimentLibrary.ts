@@ -77,3 +77,7 @@ export const studioSession = ({ catalogue, toAdd }: Pick<Library, "catalogue" | 
   };
   return session;
 };
+
+/** A shipped experiment document, from `public/labs-3d/documents/`. */
+export const shippedDocument = async (id: string) =>
+  await readPublic("labs-3d/documents", `${id}.json`) as ExperimentDocument;
