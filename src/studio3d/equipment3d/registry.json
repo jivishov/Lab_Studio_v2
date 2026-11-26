@@ -3478,6 +3478,83 @@
       }
     },
     {
+      "definitionId": "separatory-funnel",
+      "model": "separatory-funnel.glb",
+      "thumbnail": "thumbs/separatory-funnel.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 130.0,
+        "depth": 210.0
+      },
+      "grip": {
+        "heightMm": 260.0
+      },
+      "graduations": null,
+      "displays": [],
+      "states": {},
+      "fill": {
+        "innerProfileMm": [
+          [
+            1.5,
+            262.0
+          ],
+          [
+            3.0,
+            266.0
+          ],
+          [
+            39.2,
+            355.0
+          ],
+          [
+            35.8,
+            378.5
+          ],
+          [
+            25.6,
+            396.0
+          ],
+          [
+            15.4,
+            408.0
+          ],
+          [
+            15.4,
+            412.0
+          ]
+        ],
+        "capacityMl": 250,
+        "meniscus": "concave"
+      },
+      "pour": {
+        "lipMm": [
+          0.0,
+          0.0,
+          165.0
+        ],
+        "tiltDeg": 0.0,
+        "style": "stopcock"
+      },
+      "anchors": {},
+      "boundsMm": {
+        "min": [
+          -65.0,
+          -105.0,
+          0.0
+        ],
+        "max": [
+          65.0,
+          111.0,
+          512.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/separatory_funnel.py",
+        "sourceHash": "0b487a1cfad55c3373b92ac327e7b4a0930270eabd6711b96cd5006c58304e29"
+      }
+    },
+    {
       "definitionId": "side-arm-filter-flask",
       "model": "side-arm-filter-flask.glb",
       "thumbnail": "thumbs/side-arm-filter-flask.png",

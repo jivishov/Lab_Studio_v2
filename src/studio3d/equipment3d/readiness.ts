@@ -36,7 +36,7 @@ export const parseEquipment3DRegistry = (json: unknown): Equipment3DRegistry => 
     else numbers([footprint.width, footprint.depth], `${at}.footprintMm`, 2);
     if (isRecord(entry.pour)) {
       numbers(entry.pour.lipMm, `${at}.pour.lipMm`, 3);
-      if (entry.pour.style !== undefined) oneOf(entry.pour.style, ["pour", "squeeze-jet"] as const, `${at}.pour.style`);
+      if (entry.pour.style !== undefined) oneOf(entry.pour.style, ["pour", "squeeze-jet", "stopcock"] as const, `${at}.pour.style`);
     }
     if (isRecord(entry.fill)) {
       oneOf(entry.fill.meniscus, ["concave", "convex", "flat"] as const, `${at}.fill.meniscus`);

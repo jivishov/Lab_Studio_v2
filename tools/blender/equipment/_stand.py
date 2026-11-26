@@ -38,10 +38,11 @@ def build_boss(coll, M, root, z, boss_name, screw_name):
     make_obj(screw_name, screw, coll, M['Cast clamp chrome'], root)
 
 
-def build_stand(coll, M, root):
+def build_stand(coll, M, root, ring_z=S['ring_z']):
+    """The stand with its ring clamped `ring_z` mm above the bench (the separatory funnel's ring is set higher)."""
     build_base_and_rod(coll, M, root)
     # The ring's boss on the rod, its thumbscrew at the back, and the arm out to the ring.
-    boss_z = S['ring_z']
+    boss_z = ring_z
     build_boss(coll, M, root, boss_z, 'Stand_ring_boss', 'Stand_thumbscrew')
     ring_r = S['ring_id'] / 2 + S['ring_wire'] / 2
     arm = curve_tube_mesh('Stand_ring_arm', [Vector((0, S['rod_y'] - 11.0, boss_z)), Vector((0, S['ring_y'] + ring_r, boss_z))],
@@ -49,7 +50,7 @@ def build_stand(coll, M, root):
     make_obj('Stand_ring_arm', arm, coll, M['Black powder coat'], root, uv='box')
     w = S['ring_wire'] / 2
     torus = lathe([(ring_r + w * math.cos(a), w * math.sin(a)) for a in [i * math.tau / 16 for i in range(17)]], segs=72)
-    transform_mesh(torus, Matrix.Translation((0, S['ring_y'] * MM, S['ring_z'] * MM)))
+    transform_mesh(torus, Matrix.Translation((0, S['ring_y'] * MM, ring_z * MM)))
     make_obj('Stand_ring', torus, coll, M['Black powder coat'], root, uv='box')
 
 

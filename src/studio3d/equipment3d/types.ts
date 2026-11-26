@@ -18,8 +18,11 @@ export interface Equipment3DPour {
   lipMm: Vec3Mm;
   /** Tilt used when the committed pour animates (handoff §5.7). */
   tiltDeg: number;
-  /** "pour" tips from a lip; "squeeze-jet" is a wash bottle's delivery tube. */
-  style?: "pour" | "squeeze-jet";
+  /**
+   * "pour" tips from a lip; "squeeze-jet" is a wash bottle's delivery tube; "stopcock" drains through a stopcock at
+   * the lip while the source stands where it is, the receiver carried under it (a separatory funnel, S19 pack 7).
+   */
+  style?: "pour" | "squeeze-jet" | "stopcock";
   tipDirection?: Vec3Mm;
 }
 

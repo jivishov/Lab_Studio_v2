@@ -626,6 +626,16 @@
       "bytes": 11072
     },
     {
+      "id": "separatory-funnel",
+      "file": "separatory-funnel.glb",
+      "triangles": 23800,
+      "draws": 13,
+      "vertices": 13587,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 155352
+    },
+    {
       "id": "side-arm-filter-flask",
       "file": "side-arm-filter-flask.glb",
       "triangles": 15779,

@@ -1,0 +1,97 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "separatory-funnel",
+  "model": "separatory-funnel.glb",
+  "thumbnail": "thumbs/separatory-funnel.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 130.0,
+      "depth": 210.0
+    },
+    "grip": {
+      "heightMm": 260.0
+    },
+    "graduations": null,
+    "displays": [],
+    "states": {},
+    "fill": {
+      "innerProfileMm": [
+        [
+          1.5,
+          262.0
+        ],
+        [
+          3.0,
+          266.0
+        ],
+        [
+          39.2,
+          355.0
+        ],
+        [
+          35.8,
+          378.5
+        ],
+        [
+          25.6,
+          396.0
+        ],
+        [
+          15.4,
+          408.0
+        ],
+        [
+          15.4,
+          412.0
+        ]
+      ],
+      "capacityMl": 250,
+      "meniscus": "concave"
+    },
+    "pour": {
+      "lipMm": [
+        0.0,
+        0.0,
+        165.0
+      ],
+      "tiltDeg": 0.0,
+      "style": "stopcock"
+    },
+    "anchors": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -65.0,
+        -105.0,
+        0.0
+      ],
+      "max": [
+        65.0,
+        111.0,
+        512.0
+      ]
+    },
+    "triangles": 23800,
+    "materials": [
+      "Black powder coat",
+      "Borosilicate glass",
+      "Borosilicate glass thick",
+      "Cast clamp chrome",
+      "PP cap"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/separatory_funnel.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "0b487a1cfad55c3373b92ac327e7b4a0930270eabd6711b96cd5006c58304e29",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

@@ -18,7 +18,7 @@ export const localPoint = (mm: number[]): THREE.Vector3 => new THREE.Vector3(mm[
 
 /** Where liquid leaves the source, and which way it is aimed (a wash bottle's tube). */
 export interface PourGeometry {
-  style: "pour" | "squeeze-jet";
+  style: "pour" | "squeeze-jet" | "stopcock";
   lip: THREE.Vector3;
   /** Horizontal unit vector, local, from the vessel axis toward the lip. */
   lipDir: THREE.Vector3;

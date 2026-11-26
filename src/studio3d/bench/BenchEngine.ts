@@ -1602,6 +1602,87 @@ export class BenchEngine {
 
   private drainRun?: SetOnRun;
 
+  /**
+   * A layer drained through a separatory funnel's stopcock (`pour.style` "stopcock", S19 pack 7, 2026-11-26): the
+   * funnel stands where it is in its ring. The receiver is lifted just clear of where it stands, carried under the
+   * stem's tip with its mouth 8 mm below it, held there while the funnel's level falls and its own rises, and carried
+   * back. Its path stays low, so its neck passes under the tip. Presentation only: the runtime has already moved the
+   * volume, and the next sync draws the committed scene.
+   */
+  private animateStopcockDrain(source: ItemView, target: ItemView, args: Parameters<BenchEngine["animatePour"]>[0]): Promise<void> {
+    this.stopDrainRun();
+    const sourceEntry = source.entry!;
+    const targetEntry = target.entry!;
+    this.itemLayer.updateMatrixWorld(true);
+    const tip = source.root.localToWorld(pourGeometry(sourceEntry).lip.clone());
+    const mouthMm = targetEntry.fill?.innerBoxMm?.topZ ?? targetEntry.fill?.innerProfileMm?.at(-1)?.[1] ?? 0;
+    const start = target.root.position.clone();
+    const end = new THREE.Vector3(tip.x, Math.max(start.y, tip.y - (mouthMm + 8) * MM), tip.z);
+    const low = Math.max(start.y, end.y) + 0.004;
+    const liquidOf = (c: SceneContents) => (c.kind === "liquid" ? c.volumeMl : 0);
+    const [sFrom, sTo, tFrom, tTo] = [liquidOf(args.sourceBefore), liquidOf(args.sourceAfter), liquidOf(args.targetBefore), liquidOf(args.targetAfter)];
+    const carry = 1.0;
+    const flow = Math.min(4, Math.max(1.5, 1.2 + Math.abs(tTo - tFrom) / 25));
+    const ease = (u: number): number => (u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u));
+    // Up (a fifth of the carry), across (three fifths), down (a fifth); `u` runs from 0 where it stood to 1 under the tip.
+    const placeAt = (u: number) => {
+      const up = Math.min(1, u / 0.2);
+      const across = ease(Math.min(1, Math.max(0, (u - 0.2) / 0.6)));
+      const down = Math.min(1, Math.max(0, (u - 0.8) / 0.2));
+      target.root.position.set(start.x + (end.x - start.x) * across,
+        down > 0 ? low + (end.y - low) * down : start.y + (low - start.y) * up, start.z + (end.z - start.z) * across);
+      this.shadowsDirty = true;
+    };
+    const levels = (u: number) => {
+      const inSource = Math.round((sFrom + (sTo - sFrom) * u) * 10) / 10;
+      const inTarget = Math.round((tFrom + (tTo - tFrom) * u) * 10) / 10;
+      if (args.sourceBefore.kind === "liquid" && sourceEntry.fill) {
+        this.replaceContents(source, inSource > 0.05
+          ? buildContents(sourceEntry, { ...args.sourceBefore, volumeMl: inSource, ...fillLevelMm(sourceEntry.fill, inSource) }) : undefined);
+      }
+      if (args.targetAfter.kind === "liquid" && targetEntry.fill) {
+        this.replaceContents(target, inTarget > 0.05
+          ? buildContents(targetEntry, { ...args.targetAfter, volumeMl: inTarget, ...fillLevelMm(targetEntry.fill, inTarget) })
+          : buildContents(targetEntry, args.targetBefore));
+      }
+      this.shadowsDirty = true;
+    };
+    let elapsed = 0;
+    let lastKey = "";
+    return new Promise((resolve) => {
+      const finish = () => {
+        target.root.position.copy(start);
+        source.contentsKey = "animating";
+        target.contentsKey = "animating";
+        if (this.lastScene) void this.sync(this.lastScene);
+        resolve();
+      };
+      const tick = (dt: number): boolean => {
+        if (this.items.get(target.instanceId) !== target || this.items.get(source.instanceId) !== source) return false;
+        elapsed += dt;
+        if (elapsed < carry) placeAt(elapsed / carry);
+        else if (elapsed < carry + flow) {
+          placeAt(1);
+          const u = (elapsed - carry) / flow;
+          const key = `${Math.round(u * 40)}`;
+          if (key !== lastKey) {
+            lastKey = key;
+            levels(u);
+          }
+        } else {
+          if (lastKey !== "done") {
+            lastKey = "done";
+            levels(1);
+          }
+          placeAt(Math.max(0, 1 - (elapsed - carry - flow) / carry));
+        }
+        return elapsed < carry * 2 + flow;
+      };
+      this.drainRun = { tick, finish };
+      this.requestRender();
+    });
+  }
+
   private stopDrainRun(): void {
     const run = this.drainRun;
     if (!run) return;
@@ -2006,6 +2087,7 @@ export class BenchEngine {
     const source = this.items.get(args.sourceId);
     const target = this.items.get(args.targetId);
     if (this.options.reducedMotion || !source?.entry || !target?.entry || source === target) return Promise.resolve();
+    if (source.entry.pour?.style === "stopcock") return this.animateStopcockDrain(source, target, args);
     const run = this.planPour(source, source.entry, target, target.entry, args, released);
     return new Promise((resolve) => {
       this.pour = { ...run, resolve };
