@@ -6,6 +6,7 @@ import { buildExperiment, type BuildResult, type ExperimentAuthority } from "../
 import type * as Labs3D from "../labs3d";
 import type { Lab3DSummary } from "../labs3d";
 import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
+import { builtOf } from "./support/experimentLibrary";
 
 /**
  * The one build function (composable 3D plan, stage S01, 2026-11-09). A teacher's experiment is compiled by the
@@ -30,18 +31,13 @@ const build = async (summary: Lab3DSummary, authority: ExperimentAuthority): Pro
   authority,
 });
 
-const built = (result: BuildResult) => {
-  if (!result.ok) throw new Error(result.diagnostics.map((diagnostic) => diagnostic.message).join("\n"));
-  return result.built;
-};
-
 describe("buildExperiment", () => {
   it("builds each shipped experiment into the same lab for a teacher as for the bundled file", async () => {
     const summaries = await labs3d.loadLab3DSummaries();
     expect(summaries.map((summary) => summary.id)).toEqual(expect.arrayContaining(SHIPPED));
     for (const summary of summaries) {
-      const bundled = built(await build(summary, "bundled"));
-      const teacher = built(await build(summary, "teacher"));
+      const bundled = builtOf(await build(summary, "bundled"));
+      const teacher = builtOf(await build(summary, "teacher"));
       expect(teacher.lab, summary.id).toEqual(bundled.lab);
       expect(teacher.authored, summary.id).toEqual(bundled.authored);
       expect(teacher.parts, summary.id).toEqual(bundled.parts);
@@ -102,7 +98,7 @@ describe("buildExperiment", () => {
 describe("a part's measurementPrefix", () => {
   const chromatography = async () => {
     const summary = (await labs3d.loadLab3DSummaries()).find((entry) => entry.id === "paper-chromatography")!;
-    return built(await build(summary, "teacher")).configured;
+    return builtOf(await build(summary, "teacher")).configured;
   };
   const withoutKeptNames = (source: LabCompositionSourceDefinition): LabCompositionSourceDefinition => {
     const copy = structuredClone(source);

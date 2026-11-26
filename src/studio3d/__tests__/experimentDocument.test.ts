@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { TechniqueDefinition } from "../../domain/types";
-import { buildFromDocument, type BuildDiagnostic, type BuildResult, type ExperimentAuthority } from "../experiment/build";
+import { buildFromDocument, type BuildDiagnostic, type ExperimentAuthority } from "../experiment/build";
 import { loadCatalogue, resolvePart } from "../experiment/catalogue";
 import { resolveDocumentParts, validateExperimentDocument } from "../experiment/compose";
 import { documentShapeProblems, type ExperimentDocument } from "../experiment/document";
 import { EXPERIMENT_DRAFT_KEY, loadExperimentDraft, saveExperimentDraft } from "../experiment/draftStore";
 import type { ResolvePart } from "../experiment/partChoices";
 import { STUDIO3D_DRAFT_KEY } from "../studio/useStudio3DDraft";
-import { shippedDocument } from "./support/experimentLibrary";
+import { builtOf, shippedDocument } from "./support/experimentLibrary";
 import { fingerprint, recorded } from "./support/fingerprint";
 import { readPublic } from "./support/publicFiles";
 
@@ -27,11 +27,6 @@ const library = async (): Promise<ResolvePart> => {
 
 const build = async (document: ExperimentDocument, authority: ExperimentAuthority = "teacher") =>
   buildFromDocument({ document, resolvePart: await library(), authority });
-
-const built = (result: BuildResult) => {
-  if (!result.ok) throw new Error(result.diagnostics.map((diagnostic) => diagnostic.message).join("\n"));
-  return result.built;
-};
 
 const messages = (diagnostics: BuildDiagnostic[]) => diagnostics.map((diagnostic) => diagnostic.message);
 
@@ -53,7 +48,7 @@ describe("the shipped experiment documents", () => {
       expect(document.id).toBe(id);
       expect(validateExperimentDocument(document, await shippedTechniques(document)), id).toEqual([]);
       for (const authority of ["bundled", "teacher"] as const) {
-        const result = built(await build(document, authority));
+        const result = builtOf(await build(document, authority));
         const actual = { sha256: fingerprint(result), steps: result.lab.process.nodes.length, benchItems: result.lab.initialState?.equipment.length ?? 0 };
         const { sha256, steps, benchItems } = golden[id];
         expect(actual, `${id}, ${authority}`).toEqual({ sha256, steps, benchItems });
@@ -66,7 +61,7 @@ describe("buildFromDocument", () => {
   it("makes a choice the part allows in the part: a 1 L sample bottle for the sample", async () => {
     const document = structuredClone(await shippedDocument("intro-filtration-demo"));
     document.bench.find((item) => item.id === "sample-bottle-1")!.definitionId = "sample-bottle-1l";
-    const result = built(await build(document));
+    const result = builtOf(await build(document));
     const measuring = result.source.techniqueInstances.find((instance) => instance.instanceId === "measuring-volume")!;
     const technique = result.techniques.get(measuring.techniqueId)!;
     expect(technique.id).not.toBe("measuring-volume-3d");
