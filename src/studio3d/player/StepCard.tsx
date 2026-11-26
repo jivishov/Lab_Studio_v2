@@ -150,6 +150,11 @@ export const StepCard = ({ player, controls, onShowMe, onHoldOver, holdOverReady
             <button type="button" className="s3d-button s3d-button--primary" data-hand-press="submit-calculation" disabled={!flow.canSubmitCalculation || waiting} onClick={player.submitCalculation}>
               {submitCalculationLabel(runtime.expectedAction?.label ?? "calculation")}
             </button>
+          ) : flow.interaction?.type === "recordTimeSeries" ? (
+            <button type="button" className="s3d-button s3d-button--primary" data-hand-press="record-time-series"
+              disabled={!flow.canRecordTimeSeries || waiting} onClick={player.recordTimeSeries}>
+              Record the readings
+            </button>
           ) : flow.interaction?.type === "recordNotebook" ? (
             <button type="button" className="s3d-button s3d-button--primary" data-hand-press="record-evidence"
               disabled={!(flow.canRecord || flow.canRecordObservation) || waiting || Boolean(player.benchOpRun)} onClick={player.recordEvidence}>

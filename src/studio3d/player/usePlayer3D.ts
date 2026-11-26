@@ -629,6 +629,11 @@ export const usePlayer3D = (definition: RuntimeDefinition, initialMode: RuntimeS
     if (!flow.nodeCompleted) runIntent({ type: "calculationSubmitIntent", origin: "programmatic" });
   }, [flow.nodeCompleted, runIntent]);
 
+  /** A timed series, recorded whole from the step card (stepRules' canRecordTimeSeries). */
+  const recordTimeSeries = useCallback(() => {
+    if (!flow.nodeCompleted) runIntent({ type: "timeSeriesRecordIntent", origin: "programmatic" });
+  }, [flow.nodeCompleted, runIntent]);
+
   const setInput = useCallback((value: string) => {
     if (!inputKey) return;
     // The correction stays until the next successful action or until it is dismissed (§5.13).
@@ -729,6 +734,7 @@ export const usePlayer3D = (definition: RuntimeDefinition, initialMode: RuntimeS
     confirm,
     recordEvidence,
     submitCalculation,
+    recordTimeSeries,
     restart,
     nextZIndex,
     benchSize: getBenchSize,

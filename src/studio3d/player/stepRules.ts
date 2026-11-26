@@ -208,6 +208,12 @@ export interface StepFlow {
   canRecord: boolean;
   canRecordObservation: boolean;
   canSubmitCalculation: boolean;
+  /**
+   * A timed series (S19, the temperature-and-time pack, 2026-11-26): the step card's "Record the readings" sends
+   * the runtime's time-series intent, which writes the whole series from the part's kinetics model at once, as the
+   * 2D sidebar's "Record timed gas data" does.
+   */
+  canRecordTimeSeries: boolean;
 }
 
 export const stepFlow = (args: {
@@ -257,6 +263,7 @@ export const stepFlow = (args: {
   const calculationSettled = calculationId ? state.calculations.some((c) => c.id === calculationId && c.passed !== false) : false;
   const canSubmitCalculation = action?.verb === "calculate" && interaction?.type === "submitCalculation" && base && !calculationSettled
     && rulesPass(prerequisites, state, "measurementRecorded") && rulesPass(prerequisites, state, "notebookEntry") && rulesPass(prerequisites, state, "dataSeriesRecorded");
+  const canRecordTimeSeries = interaction?.type === "recordTimeSeries" && base;
   const canConfirm = usesAccessibleConfirmation(interaction);
   const sourceRequired = interactionRequiresSource(interaction);
   const targetRequired = interactionRequiresTarget(interaction);
@@ -267,5 +274,5 @@ export const stepFlow = (args: {
   const missingRequired = canConfirm && ((sourceRequired && source.missing) || (targetRequired && target.missing));
   const confirmEnabled = canConfirm && !configurationLock && inputReady && prerequisitesReady && !nodeCompleted && !missingRequired;
   return { node, action, interaction, nodeCompleted, inputField: inputField ?? undefined, inputResolution, inputReady, configurationLock,
-    prerequisitesReady, source, target, canConfirm, confirmEnabled, canRecord, canRecordObservation, canSubmitCalculation };
+    prerequisitesReady, source, target, canConfirm, confirmEnabled, canRecord, canRecordObservation, canSubmitCalculation, canRecordTimeSeries };
 };

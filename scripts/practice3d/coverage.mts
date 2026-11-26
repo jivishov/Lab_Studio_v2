@@ -127,7 +127,8 @@ const playerControl = (type: ActionInteractionType): string | undefined => {
   const spec = { type } as ActionInteractionSpec;
   if (usesAccessibleConfirmation(spec)) return "Confirm, or the move on the bench";
   if (interactionRequiresSource(spec)) return "the move on the bench";
-  return ({ recordNotebook: "the step card's Record button", submitCalculation: "the step card's Submit button" } as Partial<Record<ActionInteractionType, string>>)[type];
+  return ({ recordNotebook: "the step card's Record button", submitCalculation: "the step card's Submit button",
+    recordTimeSeries: "the step card's Record the readings button" } as Partial<Record<ActionInteractionType, string>>)[type];
 };
 
 /** Keys every step has; any other key on a step (`volume`, `solidTransfer`, `fractionHandling`...) marks a variant. */
