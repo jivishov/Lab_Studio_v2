@@ -9,7 +9,6 @@ import { getInitialEquipment, type RuntimeDefinition } from "../../runtime/creat
 import { equipment3dEntry, equipment3dRegistry } from "../equipment3d/readiness";
 import type { Equipment3DEntry, Equipment3DFill } from "../equipment3d/types";
 import { runtimeBenchPointsMm, toBench, type BenchPointMm } from "./benchCoordinates";
-import { heldRelations } from "./heldRelations";
 import { instrumentDisplay, type InstrumentDisplayModel } from "./instrumentDisplay";
 import { shelfSpots, stableShelfOrder, type ShelfSpot } from "./shelfSpots";
 import { stableRestPoint } from "./stableBench";
@@ -291,7 +290,7 @@ const tapeLabelFor = (instance: EquipmentInstance, state: RuntimeState, definiti
 const chamberApparatus = (instance: EquipmentInstance, state: RuntimeState): Record<string, string> | undefined => {
   const closed = instance.contents.developingChamberClosed;
   if (closed === undefined) return undefined;
-  const hung = heldRelations(state).some((relation) => relation.parentInstanceId === instance.id && relation.zoneId === "chromatography-chamber-paper-slot");
+  const hung = state.attachments.some((relation) => relation.parentInstanceId === instance.id && relation.zoneId === "chromatography-chamber-paper-slot");
   return { lid: closed ? "closed" : "open", strip: hung ? "hung" : "" };
 };
 
@@ -356,9 +355,9 @@ export const sceneryUnder = (
 
 export const runtimeToScene = (state: RuntimeState, definition: SceneDefinition): SceneDescription => {
   const byId = new Map(state.equipmentInstances.map((instance) => [instance.id, instance]));
-  const relationByChild = new Map(heldRelations(state).map((relation) => [relation.childInstanceId, relation]));
+  const relationByChild = new Map(state.attachments.map((relation) => [relation.childInstanceId, relation]));
   // Items holding a receiving child at one of their model's seats (a Buchner funnel over its filter flask).
-  const receivingParents = new Set(heldRelations(state)
+  const receivingParents = new Set(state.attachments
     .filter((relation) => relation.relationType === "receiving" && equipment3dEntry(byId.get(relation.parentInstanceId)?.definitionId ?? "")?.anchors[relation.zoneId])
     .map((relation) => relation.parentInstanceId));
   const benchPoints = runtimeBenchPointsMm(state);

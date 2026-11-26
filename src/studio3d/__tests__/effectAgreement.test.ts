@@ -64,9 +64,6 @@ const KNOWN: Record<string, string> = {
   // A real change the checker misses: the syringe's contents change (look, label, temperature), and neither the
   // checker's order nor the atom allows material.
   "atom.stressEquilibrium.syringe-manipulation -> material": "the soda in the syringe changes",
-  // The runtime's bug: an item in a fitting that two items on the bench share is attached to the first of them too.
-  "atom.weigh.vessel-supported-balance-display -> equipment": "the second crucible also sits on the first balance",
-  "atom.record.modelled-gas-volume-series -> equipment": "the stopper also sits in the first run's flask",
 };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);

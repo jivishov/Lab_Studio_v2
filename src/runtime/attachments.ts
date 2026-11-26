@@ -296,15 +296,20 @@ export const deriveLegacyAttachments = (
   return attachments;
 };
 
+/**
+ * The run's attachments, one per child: its own relation, or else the one derived from its snap zone. The derived
+ * relation names the first item of the zone's parent kind, so with two of that kind on the bench it could name the
+ * wrong one, and it used to be added beside the child's own (a stopper in two flasks, a crucible on two balances;
+ * found by the 3D agreement test, fixed 2026-11-26 as C61). The child's own relation is listed first, so it wins.
+ */
 export const resolveAttachments = (
   state: Pick<RuntimeState, "attachments" | "equipmentInstances">,
 ): AttachmentRelation[] => {
-  const byId = new Map<string, AttachmentRelation>();
-  for (const attachment of state.attachments) byId.set(attachment.id, cloneAttachment(attachment));
-  for (const attachment of deriveLegacyAttachments(state.equipmentInstances)) {
-    if (!byId.has(attachment.id)) byId.set(attachment.id, attachment);
+  const byChild = new Map<string, AttachmentRelation>();
+  for (const attachment of [...state.attachments, ...deriveLegacyAttachments(state.equipmentInstances)]) {
+    if (!byChild.has(attachment.childInstanceId)) byChild.set(attachment.childInstanceId, cloneAttachment(attachment));
   }
-  return [...byId.values()];
+  return [...byChild.values()];
 };
 
 export const withResolvedAttachments = (state: RuntimeState): RuntimeState => ({

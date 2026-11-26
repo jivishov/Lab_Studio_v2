@@ -102,9 +102,10 @@ describe("runtimeToScene: contents and scenery", () => {
     expect(scene.bench.map((item) => item.definitionId)).not.toContain("test-tube-rack");
   });
 
-  it("keeps a strip in its own chamber when the runtime also lists it in the first chamber (2026-10-11)", () => {
+  it("keeps a strip in its own chamber with two chambers on the bench (2026-10-11)", () => {
     // Each action merges in a relation derived from the strip's zone, naming the first chamber; with two, the
-    // 2-propanol strip was drawn in the water chamber while its own was closed and opened.
+    // 2-propanol strip was drawn in the water chamber while its own was closed and opened. Since C61 (2026-11-26)
+    // the runtime keeps the strip's own relation only.
     const closed = { ...instance({}).contents, developingChamberClosed: true };
     const state = withResolvedAttachments({
       ...stateWith([
@@ -114,7 +115,7 @@ describe("runtimeToScene: contents and scenery", () => {
       ]),
       attachments: [makeAttachmentRelation("chamber-2", "strip-2", "chromatography-chamber-paper-slot")!],
     });
-    expect(state.attachments.map((relation) => relation.parentInstanceId)).toEqual(["chamber-2", "chamber-1"]);
+    expect(state.attachments.map((relation) => relation.parentInstanceId)).toEqual(["chamber-2"]);
     const scene = runtimeToScene(state, { actions: [] });
     const at = (id: string) => scene.bench.find((item) => item.instanceId === id)!;
     expect(at("strip-2").placement).toMatchObject({ kind: "seated", parentInstanceId: "chamber-2" });
