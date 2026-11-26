@@ -5188,9 +5188,9 @@ const executeAction = (
       | TemperatureEvidenceKind
       | undefined;
     if (evidenceKind) {
-      const allowedKinds: TemperatureEvidenceKind[] = ["live", "stable", "peak", "timed"];
+      const allowedKinds: TemperatureEvidenceKind[] = ["live", "stable", "peak", "lowest", "timed"];
       if (!allowedKinds.includes(evidenceKind)) {
-        return fail(state, "Unsupported temperature evidence type.", "Use live, stable, peak, or timed evidence.", nodeId);
+        return fail(state, "Unsupported temperature evidence type.", "Use live, stable, peak, lowest, or timed evidence.", nodeId);
       }
       const source = findInstance(
         state,
@@ -5220,23 +5220,29 @@ const executeAction = (
           );
         }
       }
-      const priorPeak = state.temperatureEvidence
-        .filter((item) => item.scopeId === state.evidenceScopeId && item.equipmentInstanceId === source.id)
-        .reduce((peak, item) => Math.max(peak, item.valueC), Number.NEGATIVE_INFINITY);
-      const peakSeriesId = stringSetting(params, "dataSeriesId");
-      const seriesPeak = peakSeriesId
-        ? state.dataSeries
-            .find((series) => series.id === peakSeriesId)
-            ?.points.reduce((peak, point) => Math.max(peak, point.y), Number.NEGATIVE_INFINITY)
+      // A peak or lowest reading is the extreme of what this sample showed. When the step names the
+      // temperature curve it belongs to and that curve exists, the curve alone bounds it: earlier
+      // readings of the same vessel in this scope may come from another trial (a calibration
+      // mixture, a previous solid) and must not leak in (S19 pack 9, C57). Without a curve, the
+      // earlier readings of the vessel are the record, as before.
+      const extremeSeriesId = stringSetting(params, "dataSeriesId");
+      const extremeSeries = extremeSeriesId
+        ? state.dataSeries.find((series) => series.id === extremeSeriesId)
         : undefined;
+      const extremeCandidates = [
+        observed,
+        ...(extremeSeries
+          ? extremeSeries.points.map((point) => point.y)
+          : state.temperatureEvidence
+              .filter((item) => item.scopeId === state.evidenceScopeId && item.equipmentInstanceId === source.id)
+              .map((item) => item.valueC)),
+      ];
       const valueC =
         evidenceKind === "peak"
-          ? Math.max(
-              observed,
-              priorPeak,
-              typeof seriesPeak === "number" ? seriesPeak : Number.NEGATIVE_INFINITY,
-            )
-          : observed;
+          ? Math.max(...extremeCandidates)
+          : evidenceKind === "lowest"
+            ? Math.min(...extremeCandidates)
+            : observed;
       return {
         ok: true,
         state: {

@@ -89,6 +89,11 @@ describe("the parts library", () => {
       "heat-trial generic",
       "syringe-pressure generic",
       "colour-display generic",
+      // The temperature and time pack (S19 pack 9, 2026-11-26): a gas collected in a syringe for the marble statue;
+      // the calorimeter's heat capacity and a temperature change on dissolving for the hand warmer.
+      "gas-collection generic",
+      "calorimeter-calibration generic",
+      "temperature-change generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -157,8 +162,10 @@ describe("the parts library", () => {
     // two each: their defaults and presets. The qualitative tests pack (2026-11-25) eleven more: one default each.
     // The extraction and recovery pack (2026-11-26) two each: Separate Two Layers and Recover a Solid by Evaporating.
     // The brass pack (2026-11-26) two each: the dilution in mol/L, the measured portion, the rinse into a flask and the
-    // metal dissolved in acid.
-    expect(techniques).toHaveLength(75);
+    // metal dissolved in acid. The temperature and time pack (2026-11-26) four: Collect a Gas in a Syringe and Find a
+    // Calorimeter's Heat Capacity one each, their defaults; Measure a Temperature Change on Dissolving two: its default
+    // and its preset.
+    expect(techniques).toHaveLength(79);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

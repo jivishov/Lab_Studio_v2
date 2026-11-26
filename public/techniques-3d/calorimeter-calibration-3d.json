@@ -1,0 +1,2261 @@
+{
+  "id": "calorimeter-calibration-3d",
+  "title": "Find a Calorimeter's Heat Capacity",
+  "learningGoal": "Mix a measured portion of hot water into cool water in a calorimeter, and work out how much heat the calorimeter itself takes up per degree.",
+  "requiredEquipment": [
+    "foam-cup-calorimeter",
+    "hot-plate-stirrer",
+    "probe-thermometer",
+    "graduated-cylinder",
+    "distilled-water-bottle",
+    "lab-sink",
+    "beaker-150ml"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "calorimeter-1",
+        "definitionId": "foam-cup-calorimeter",
+        "label": "Foam cup calorimeter",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "hot-plate-stirrer-1",
+        "definitionId": "hot-plate-stirrer",
+        "label": "Hot plate stirrer",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "probe-thermometer-1",
+        "definitionId": "probe-thermometer",
+        "label": "Probe thermometer",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder",
+        "label": "Graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "water-bottle-1",
+        "definitionId": "distilled-water-bottle",
+        "label": "Distilled water",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 250,
+          "temperatureC": "{{config.waterTemperatureC}}"
+        }
+      },
+      {
+        "id": "lab-sink-1",
+        "definitionId": "lab-sink",
+        "label": "Sink",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        },
+        "x": 604,
+        "y": 0
+      },
+      {
+        "id": "beaker-150ml-1",
+        "definitionId": "beaker-150ml",
+        "label": "150 mL beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "measure-cool-water",
+      "verb": "measureVolume",
+      "label": "Measure the cool water",
+      "parameters": {
+        "sourceInstanceId": "water-bottle-1",
+        "targetInstanceId": "graduated-cylinder-1",
+        "measurementId": "cool-water-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the cool water: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The water is measured.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the cool water",
+        "type": "pourInto",
+        "sourceDefinitionId": "distilled-water-bottle",
+        "targetDefinitionId": "graduated-cylinder"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder",
+        "liquid-source": "distilled-water-bottle"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.waterVolumeMl}}"
+      }
+    },
+    {
+      "id": "pour-cool-water",
+      "verb": "transfer",
+      "label": "Pour the cool water into the calorimeter",
+      "parameters": {
+        "sourceInstanceId": "graduated-cylinder-1",
+        "targetInstanceId": "calorimeter-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the cool water into the calorimeter: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The cool water is in the calorimeter.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the cool water into the calorimeter",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder",
+        "targetDefinitionId": "foam-cup-calorimeter"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder",
+        "receiving-vessel": "foam-cup-calorimeter"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "cool-water-volume"
+      }
+    },
+    {
+      "id": "thermometer-in",
+      "verb": "place",
+      "label": "Put the probe in through the cover",
+      "parameters": {
+        "equipmentDefinitionId": "probe-thermometer",
+        "equipmentInstanceId": "probe-thermometer-1",
+        "targetDefinitionId": "foam-cup-calorimeter",
+        "targetInstanceId": "calorimeter-1",
+        "location": "snapZone",
+        "snapZoneId": "foam-cup-calorimeter-probe-hole"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the probe in through the cover: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The probe's tip is in the water, clear of the cup's wall and floor.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Put the probe in through the cover",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "probe-thermometer",
+        "targetDefinitionId": "foam-cup-calorimeter",
+        "snapZoneId": "foam-cup-calorimeter-probe-hole"
+      },
+      "atomId": "atom.place.assemble-calorimeter",
+      "equipmentRoleBindings": {
+        "calorimeter-vessel": "foam-cup-calorimeter",
+        "immersed-probe-instrument": "probe-thermometer"
+      }
+    },
+    {
+      "id": "read-cool-water",
+      "verb": "observe",
+      "label": "Read the cool water's temperature",
+      "parameters": {
+        "sourceInstanceId": "calorimeter-1",
+        "sourceDefinitionId": "foam-cup-calorimeter",
+        "targetInstanceId": "probe-thermometer-1",
+        "targetDefinitionId": "probe-thermometer",
+        "temperatureEvidenceKind": "stable",
+        "evidenceId": "cool-water-temperature"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the cool water's temperature: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The probe is read.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "temperature"
+      ],
+      "interaction": {
+        "accessibleLabel": "Read the cool water's temperature",
+        "type": "readInstrument",
+        "sourceDefinitionId": "foam-cup-calorimeter",
+        "stationId": "probe-thermometer"
+      },
+      "atomId": "atom.observe.read-immersed-probe",
+      "equipmentRoleBindings": {
+        "immersed-probe-instrument": "probe-thermometer",
+        "immersed-probe-vessel": "foam-cup-calorimeter"
+      }
+    },
+    {
+      "id": "record-cool-water",
+      "verb": "observe",
+      "label": "The cool water's temperature",
+      "parameters": {
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "The cool water's temperature (°C)",
+        "inputRequired": true,
+        "inputStep": 0.1,
+        "unit": "°C",
+        "measurementId": "cool-water-temperature",
+        "temperatureEvidenceId": "cool-water-temperature",
+        "instrumentInstanceId": "probe-thermometer-1",
+        "measurementTolerance": 0.05
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "The cool water's temperature: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The temperature is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "The cool water's temperature",
+        "type": "recordNotebook",
+        "valueParameter": "measurementId"
+      }
+    },
+    {
+      "id": "measure-hot-water",
+      "verb": "measureVolume",
+      "label": "Measure the water to heat",
+      "parameters": {
+        "sourceInstanceId": "water-bottle-1",
+        "targetInstanceId": "graduated-cylinder-1",
+        "measurementId": "hot-water-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the water to heat: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The water is measured.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the water to heat",
+        "type": "pourInto",
+        "sourceDefinitionId": "distilled-water-bottle",
+        "targetDefinitionId": "graduated-cylinder"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder",
+        "liquid-source": "distilled-water-bottle"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.waterVolumeMl}}"
+      }
+    },
+    {
+      "id": "pour-hot-water",
+      "verb": "transfer",
+      "label": "Pour it into the beaker",
+      "parameters": {
+        "sourceInstanceId": "graduated-cylinder-1",
+        "targetInstanceId": "beaker-150ml-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour it into the beaker: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The water is in the beaker.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour it into the beaker",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder",
+        "targetDefinitionId": "beaker-150ml"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder",
+        "receiving-vessel": "beaker-150ml"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "hot-water-volume"
+      }
+    },
+    {
+      "id": "beaker-on-plate",
+      "verb": "place",
+      "label": "Stand the beaker on the hot plate",
+      "parameters": {
+        "equipmentDefinitionId": "beaker-150ml",
+        "equipmentInstanceId": "beaker-150ml-1",
+        "targetDefinitionId": "hot-plate-stirrer",
+        "targetInstanceId": "hot-plate-stirrer-1",
+        "location": "snapZone",
+        "snapZoneId": "hot-plate-stirrer-deck"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Stand the beaker on the hot plate: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The beaker stands on the hot plate, the heat still off.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Stand the beaker on the hot plate",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "beaker-150ml",
+        "targetDefinitionId": "hot-plate-stirrer",
+        "snapZoneId": "hot-plate-stirrer-deck"
+      },
+      "atomId": "atom.place.calorimetry-heating-vessel",
+      "equipmentRoleBindings": {
+        "heated-liquid-vessel": "beaker-150ml",
+        "heating-instrument": "hot-plate-stirrer"
+      }
+    },
+    {
+      "id": "heat-water",
+      "verb": "heat",
+      "label": "Heat the water",
+      "parameters": {
+        "thermalMode": "targetTemperature",
+        "sourceInstanceId": "beaker-150ml-1",
+        "sourceDefinitionId": "beaker-150ml",
+        "targetInstanceId": "hot-plate-stirrer-1",
+        "targetDefinitionId": "hot-plate-stirrer",
+        "targetTemperatureC": 50,
+        "toleranceC": 3
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Heat the water: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The water is hot and the heat is off.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "heat"
+      ],
+      "interaction": {
+        "accessibleLabel": "Heat the water",
+        "type": "placeInInstrument",
+        "sourceDefinitionId": "beaker-150ml",
+        "targetDefinitionId": "hot-plate-stirrer",
+        "stationId": "heating"
+      },
+      "atomId": "atom.heat.calorimetry-liquid-to-target",
+      "equipmentRoleBindings": {
+        "heated-liquid-vessel": "beaker-150ml",
+        "heating-instrument": "hot-plate-stirrer"
+      }
+    },
+    {
+      "id": "beaker-off-plate",
+      "verb": "place",
+      "label": "Take the beaker off the hot plate",
+      "parameters": {
+        "equipmentDefinitionId": "beaker-150ml",
+        "equipmentInstanceId": "beaker-150ml-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take the beaker off the hot plate: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The hot beaker is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Take the beaker off the hot plate",
+        "type": "dragToZone",
+        "sourceDefinitionId": "beaker-150ml",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.remove-calorimetry-heating-vessel",
+      "equipmentRoleBindings": {
+        "heated-liquid-vessel": "beaker-150ml"
+      }
+    },
+    {
+      "id": "read-hot-water",
+      "verb": "observe",
+      "label": "Read the hot water's temperature",
+      "parameters": {
+        "sourceInstanceId": "beaker-150ml-1",
+        "sourceDefinitionId": "beaker-150ml",
+        "targetInstanceId": "probe-thermometer-1",
+        "targetDefinitionId": "probe-thermometer",
+        "temperatureEvidenceKind": "stable",
+        "evidenceId": "hot-water-temperature"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the hot water's temperature: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The probe is read.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "temperature"
+      ],
+      "interaction": {
+        "accessibleLabel": "Read the hot water's temperature",
+        "type": "readInstrument",
+        "sourceDefinitionId": "beaker-150ml",
+        "stationId": "probe-thermometer"
+      },
+      "atomId": "atom.observe.read-immersed-probe",
+      "equipmentRoleBindings": {
+        "immersed-probe-instrument": "probe-thermometer",
+        "immersed-probe-vessel": "beaker-150ml"
+      }
+    },
+    {
+      "id": "record-hot-water",
+      "verb": "observe",
+      "label": "The hot water's temperature",
+      "parameters": {
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "The hot water's temperature (°C)",
+        "inputRequired": true,
+        "inputStep": 0.1,
+        "unit": "°C",
+        "measurementId": "hot-water-temperature",
+        "temperatureEvidenceId": "hot-water-temperature",
+        "instrumentInstanceId": "probe-thermometer-1",
+        "measurementTolerance": 0.05
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "The hot water's temperature: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The temperature is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "The hot water's temperature",
+        "type": "recordNotebook",
+        "valueParameter": "measurementId"
+      }
+    },
+    {
+      "id": "mix",
+      "verb": "transfer",
+      "label": "Pour the hot water into the calorimeter",
+      "parameters": {
+        "sourceInstanceId": "beaker-150ml-1",
+        "targetInstanceId": "calorimeter-1",
+        "calorimeterConstantJPerC": "{{config.calorimeterConstantJPerC}}"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the hot water into the calorimeter: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The hot and cool water are mixing in the calorimeter.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the hot water into the calorimeter",
+        "type": "pourInto",
+        "sourceDefinitionId": "beaker-150ml",
+        "targetDefinitionId": "foam-cup-calorimeter"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "beaker-150ml",
+        "receiving-vessel": "foam-cup-calorimeter"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "hot-water-volume"
+      }
+    },
+    {
+      "id": "read-mixture",
+      "verb": "observe",
+      "label": "Read the mixture's temperature",
+      "parameters": {
+        "sourceInstanceId": "calorimeter-1",
+        "sourceDefinitionId": "foam-cup-calorimeter",
+        "targetInstanceId": "probe-thermometer-1",
+        "targetDefinitionId": "probe-thermometer",
+        "temperatureEvidenceKind": "stable",
+        "evidenceId": "mixture-temperature"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the mixture's temperature: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The probe is read.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "temperature"
+      ],
+      "interaction": {
+        "accessibleLabel": "Read the mixture's temperature",
+        "type": "readInstrument",
+        "sourceDefinitionId": "foam-cup-calorimeter",
+        "stationId": "probe-thermometer"
+      },
+      "atomId": "atom.observe.read-immersed-probe",
+      "equipmentRoleBindings": {
+        "immersed-probe-instrument": "probe-thermometer",
+        "immersed-probe-vessel": "foam-cup-calorimeter"
+      }
+    },
+    {
+      "id": "record-mixture",
+      "verb": "observe",
+      "label": "The mixture's temperature",
+      "parameters": {
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "The mixture's temperature (°C)",
+        "inputRequired": true,
+        "inputStep": 0.1,
+        "unit": "°C",
+        "measurementId": "mixture-temperature",
+        "temperatureEvidenceId": "mixture-temperature",
+        "instrumentInstanceId": "probe-thermometer-1",
+        "measurementTolerance": 0.05
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "The mixture's temperature: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The temperature is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "The mixture's temperature",
+        "type": "recordNotebook",
+        "valueParameter": "measurementId"
+      }
+    },
+    {
+      "id": "calculate-heat-gained",
+      "verb": "calculate",
+      "label": "Heat the cool water gained",
+      "parameters": {
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Heat the cool water gained (J)",
+        "requireStudentValue": true,
+        "calculationId": "cool-water-heat",
+        "template": "formula",
+        "unit": "J",
+        "tolerance": 5
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Heat the cool water gained: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The calculation is within tolerance.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "interaction": {
+        "accessibleLabel": "Heat the cool water gained",
+        "type": "submitCalculation",
+        "valueParameter": "calculationId"
+      },
+      "formula": {
+        "tree": {
+          "op": "mul",
+          "args": [
+            {
+              "input": "volume"
+            },
+            {
+              "constant": "density"
+            },
+            {
+              "constant": "c"
+            },
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "input": "mixture"
+                },
+                {
+                  "input": "cool"
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": {
+          "volume": {
+            "sourceMeasurementId": "cool-water-volume",
+            "label": "the water's volume"
+          },
+          "mixture": {
+            "sourceMeasurementId": "mixture-temperature",
+            "label": "the mixture's temperature"
+          },
+          "cool": {
+            "sourceMeasurementId": "cool-water-temperature",
+            "label": "the cool water's temperature"
+          }
+        },
+        "constants": {
+          "c": {
+            "value": 4.184,
+            "label": "water's specific heat, J/(g·°C)",
+            "source": "The value chemistry textbooks give for liquid water near room temperature; the simulator's mixing uses the same number."
+          },
+          "density": {
+            "value": 1,
+            "label": "water's density, g/mL",
+            "source": "0.998 g/mL at 20 °C (CRC Handbook of Chemistry and Physics), taken as 1.00 g/mL, as the simulator's mixing does."
+          }
+        }
+      }
+    },
+    {
+      "id": "calculate-heat-lost",
+      "verb": "calculate",
+      "label": "Heat the hot water lost",
+      "parameters": {
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Heat the hot water lost (J)",
+        "requireStudentValue": true,
+        "calculationId": "hot-water-heat",
+        "template": "formula",
+        "unit": "J",
+        "tolerance": 5
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Heat the hot water lost: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The calculation is within tolerance.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "interaction": {
+        "accessibleLabel": "Heat the hot water lost",
+        "type": "submitCalculation",
+        "valueParameter": "calculationId"
+      },
+      "formula": {
+        "tree": {
+          "op": "mul",
+          "args": [
+            {
+              "input": "volume"
+            },
+            {
+              "constant": "density"
+            },
+            {
+              "constant": "c"
+            },
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "input": "hot"
+                },
+                {
+                  "input": "mixture"
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": {
+          "volume": {
+            "sourceMeasurementId": "hot-water-volume",
+            "label": "the water's volume"
+          },
+          "hot": {
+            "sourceMeasurementId": "hot-water-temperature",
+            "label": "the hot water's temperature"
+          },
+          "mixture": {
+            "sourceMeasurementId": "mixture-temperature",
+            "label": "the mixture's temperature"
+          }
+        },
+        "constants": {
+          "c": {
+            "value": 4.184,
+            "label": "water's specific heat, J/(g·°C)",
+            "source": "The value chemistry textbooks give for liquid water near room temperature; the simulator's mixing uses the same number."
+          },
+          "density": {
+            "value": 1,
+            "label": "water's density, g/mL",
+            "source": "0.998 g/mL at 20 °C (CRC Handbook of Chemistry and Physics), taken as 1.00 g/mL, as the simulator's mixing does."
+          }
+        }
+      }
+    },
+    {
+      "id": "calculate-constant",
+      "verb": "calculate",
+      "label": "The calorimeter's heat capacity",
+      "parameters": {
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "The calorimeter's heat capacity (J/°C)",
+        "requireStudentValue": true,
+        "calculationId": "calorimeter-constant",
+        "template": "formula",
+        "unit": "J/°C",
+        "tolerance": 0.5
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "The calorimeter's heat capacity: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The calculation is within tolerance.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "interaction": {
+        "accessibleLabel": "The calorimeter's heat capacity",
+        "type": "submitCalculation",
+        "valueParameter": "calculationId"
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "input": "lost"
+                },
+                {
+                  "input": "gained"
+                }
+              ]
+            },
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "input": "mixture"
+                },
+                {
+                  "input": "cool"
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": {
+          "lost": {
+            "sourceCalculationId": "hot-water-heat",
+            "label": "the heat the hot water lost"
+          },
+          "gained": {
+            "sourceCalculationId": "cool-water-heat",
+            "label": "the heat the cool water gained"
+          },
+          "mixture": {
+            "sourceMeasurementId": "mixture-temperature",
+            "label": "the mixture's temperature"
+          },
+          "cool": {
+            "sourceMeasurementId": "cool-water-temperature",
+            "label": "the cool water's temperature"
+          }
+        }
+      }
+    },
+    {
+      "id": "thermometer-out",
+      "verb": "place",
+      "label": "Take the probe out",
+      "parameters": {
+        "equipmentDefinitionId": "probe-thermometer",
+        "equipmentInstanceId": "probe-thermometer-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take the probe out: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The probe is out and on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Take the probe out",
+        "type": "dragToZone",
+        "sourceDefinitionId": "probe-thermometer",
+        "stationId": "workbench"
+      }
+    },
+    {
+      "id": "empty-calorimeter",
+      "verb": "transfer",
+      "label": "Pour the water down the sink",
+      "parameters": {
+        "sourceDefinitionId": "foam-cup-calorimeter",
+        "sourceInstanceId": "calorimeter-1",
+        "targetDefinitionId": "lab-sink",
+        "targetInstanceId": "lab-sink-1",
+        "toDrain": true,
+        "tag": "calibration-water-disposed"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the water down the sink: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "It is down the sink.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "disposal"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the water down the sink",
+        "type": "pourInto",
+        "sourceDefinitionId": "foam-cup-calorimeter",
+        "targetDefinitionId": "lab-sink"
+      },
+      "equipmentRoleBindings": {
+        "calorimeter-vessel": "foam-cup-calorimeter",
+        "waste-drain": "lab-sink"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "measure-cool-water-node",
+    "nodes": [
+      {
+        "id": "measure-cool-water-node",
+        "type": "action",
+        "title": "Measure the cool water",
+        "description": "Pour distilled water into the cylinder up to the {{config.waterVolumeMl}} mL line.",
+        "actionId": "measure-cool-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-cool-water-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the cool water was recorded.",
+            "measurementId": "cool-water-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the cool water complete.",
+          "retry": "Review Measure the cool water and try again."
+        }
+      },
+      {
+        "id": "pour-cool-water-node",
+        "type": "action",
+        "title": "Pour in the cool water",
+        "description": "Pour all of it into the calorimeter and put its cover on.",
+        "actionId": "pour-cool-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "pour-cool-water-node-done",
+            "type": "actionEvidence",
+            "label": "Action pour-cool-water was completed.",
+            "actionId": "pour-cool-water"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour in the cool water complete.",
+          "retry": "Review Pour in the cool water and try again."
+        }
+      },
+      {
+        "id": "thermometer-in-node",
+        "type": "action",
+        "title": "Put the probe in",
+        "description": "Push the thermometer through the hole in the cover until its tip is in the water, clear of the cup's wall and floor.",
+        "actionId": "thermometer-in",
+        "config": {},
+        "validation": [
+          {
+            "id": "thermometer-in-node-done",
+            "type": "actionEvidence",
+            "label": "Action thermometer-in was completed.",
+            "actionId": "thermometer-in"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put the probe in complete.",
+          "retry": "Review Put the probe in and try again."
+        }
+      },
+      {
+        "id": "read-cool-water-node",
+        "type": "observation",
+        "title": "Read the cool water",
+        "description": "Read the probe once its reading stops changing.",
+        "actionId": "read-cool-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "read-cool-water-node-done",
+            "type": "actionEvidence",
+            "label": "Action read-cool-water was completed.",
+            "actionId": "read-cool-water"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the cool water complete.",
+          "retry": "Review Read the cool water and try again."
+        }
+      },
+      {
+        "id": "record-cool-water-node",
+        "type": "observation",
+        "title": "Record the cool water's temperature",
+        "description": "Write down the temperature the probe shows, to 0.1 °C.",
+        "actionId": "record-cool-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-cool-water-node-done",
+            "type": "measurementRecorded",
+            "label": "Record the cool water's temperature was recorded.",
+            "measurementId": "cool-water-temperature"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the cool water's temperature complete.",
+          "retry": "Review Record the cool water's temperature and try again."
+        }
+      },
+      {
+        "id": "measure-hot-water-node",
+        "type": "action",
+        "title": "Measure the water to heat",
+        "description": "Measure another {{config.waterVolumeMl}} mL of distilled water in the cylinder.",
+        "actionId": "measure-hot-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-hot-water-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the water to heat was recorded.",
+            "measurementId": "hot-water-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the water to heat complete.",
+          "retry": "Review Measure the water to heat and try again."
+        }
+      },
+      {
+        "id": "pour-hot-water-node",
+        "type": "action",
+        "title": "Pour it into the beaker",
+        "description": "Pour it into the beaker.",
+        "actionId": "pour-hot-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "pour-hot-water-node-done",
+            "type": "actionEvidence",
+            "label": "Action pour-hot-water was completed.",
+            "actionId": "pour-hot-water"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour it into the beaker complete.",
+          "retry": "Review Pour it into the beaker and try again."
+        }
+      },
+      {
+        "id": "beaker-on-plate-node",
+        "type": "action",
+        "title": "Stand the beaker on the hot plate",
+        "description": "With the heat off, stand the beaker on the stirrer's top.",
+        "actionId": "beaker-on-plate",
+        "config": {},
+        "validation": [
+          {
+            "id": "beaker-on-plate-node-done",
+            "type": "actionEvidence",
+            "label": "Action beaker-on-plate was completed.",
+            "actionId": "beaker-on-plate"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Stand the beaker on the hot plate complete.",
+          "retry": "Review Stand the beaker on the hot plate and try again."
+        }
+      },
+      {
+        "id": "heat-water-node",
+        "type": "action",
+        "title": "Heat the water",
+        "description": "Turn the heat on and warm the water to about 50 °C (within 3 °C), then turn the heat off. Hot surface: touch only the knobs.",
+        "actionId": "heat-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "heat-water-node-done",
+            "type": "actionEvidence",
+            "label": "Action heat-water was completed.",
+            "actionId": "heat-water"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Heat the water complete.",
+          "retry": "Review Heat the water and try again."
+        }
+      },
+      {
+        "id": "beaker-off-plate-node",
+        "type": "action",
+        "title": "Take the beaker off",
+        "description": "Lift the hot beaker off the hot plate with a beaker holder and stand it on the bench.",
+        "actionId": "beaker-off-plate",
+        "config": {},
+        "validation": [
+          {
+            "id": "beaker-off-plate-node-done",
+            "type": "actionEvidence",
+            "label": "Action beaker-off-plate was completed.",
+            "actionId": "beaker-off-plate"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take the beaker off complete.",
+          "retry": "Review Take the beaker off and try again."
+        }
+      },
+      {
+        "id": "read-hot-water-node",
+        "type": "observation",
+        "title": "Read the hot water",
+        "description": "Lift the cover off the calorimeter, dip the probe in the hot water, and read it once it stops changing. Then put the cover and probe back on the cup.",
+        "actionId": "read-hot-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "read-hot-water-node-done",
+            "type": "actionEvidence",
+            "label": "Action read-hot-water was completed.",
+            "actionId": "read-hot-water"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the hot water complete.",
+          "retry": "Review Read the hot water and try again."
+        }
+      },
+      {
+        "id": "record-hot-water-node",
+        "type": "observation",
+        "title": "Record the hot water's temperature",
+        "description": "Write down the hot water's temperature, to 0.1 °C.",
+        "actionId": "record-hot-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-hot-water-node-done",
+            "type": "measurementRecorded",
+            "label": "Record the hot water's temperature was recorded.",
+            "measurementId": "hot-water-temperature"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the hot water's temperature complete.",
+          "retry": "Review Record the hot water's temperature and try again."
+        }
+      },
+      {
+        "id": "mix-node",
+        "type": "action",
+        "title": "Pour the hot water in",
+        "description": "At once, lift the cover a little and pour all of the hot water into the calorimeter. Put the cover back and swirl gently.",
+        "actionId": "mix",
+        "config": {},
+        "validation": [
+          {
+            "id": "mix-node-done",
+            "type": "actionEvidence",
+            "label": "Action mix was completed.",
+            "actionId": "mix"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour the hot water in complete.",
+          "retry": "Review Pour the hot water in and try again."
+        }
+      },
+      {
+        "id": "read-mixture-node",
+        "type": "observation",
+        "title": "Read the mixture",
+        "description": "Read the probe once the temperature stops rising.",
+        "actionId": "read-mixture",
+        "config": {},
+        "validation": [
+          {
+            "id": "read-mixture-node-done",
+            "type": "actionEvidence",
+            "label": "Action read-mixture was completed.",
+            "actionId": "read-mixture"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the mixture complete.",
+          "retry": "Review Read the mixture and try again."
+        }
+      },
+      {
+        "id": "record-mixture-node",
+        "type": "observation",
+        "title": "Record the mixture's temperature",
+        "description": "Write down the mixture's temperature, to 0.1 °C.",
+        "actionId": "record-mixture",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-mixture-node-done",
+            "type": "measurementRecorded",
+            "label": "Record the mixture's temperature was recorded.",
+            "measurementId": "mixture-temperature"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the mixture's temperature complete.",
+          "retry": "Review Record the mixture's temperature and try again."
+        }
+      },
+      {
+        "id": "calculate-heat-gained-node",
+        "type": "calculation",
+        "title": "Heat the cool water gained",
+        "description": "Work out the heat the cool water gained: its mass (1.00 g per mL) × 4.184 J/(g·°C) × its temperature rise, the mixture's temperature minus the cool water's, in J.",
+        "actionId": "calculate-heat-gained",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-heat-gained-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Heat the cool water gained was submitted.",
+            "calculationId": "cool-water-heat"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Heat the cool water gained complete.",
+          "retry": "Review Heat the cool water gained and try again."
+        }
+      },
+      {
+        "id": "calculate-heat-lost-node",
+        "type": "calculation",
+        "title": "Heat the hot water lost",
+        "description": "Work out the heat the hot water lost: its mass × 4.184 J/(g·°C) × its temperature fall, the hot water's temperature minus the mixture's, in J.",
+        "actionId": "calculate-heat-lost",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-heat-lost-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Heat the hot water lost was submitted.",
+            "calculationId": "hot-water-heat"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Heat the hot water lost complete.",
+          "retry": "Review Heat the hot water lost and try again."
+        }
+      },
+      {
+        "id": "calculate-constant-node",
+        "type": "calculation",
+        "title": "The calorimeter's heat capacity",
+        "description": "The heat the hot water lost that the cool water did not gain went into the cup. Divide it by the cup's temperature rise (it started at the cool water's temperature) to get the calorimeter's heat capacity, in J/°C.",
+        "actionId": "calculate-constant",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-constant-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "The calorimeter's heat capacity was submitted.",
+            "calculationId": "calorimeter-constant"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "The calorimeter's heat capacity complete.",
+          "retry": "Review The calorimeter's heat capacity and try again."
+        }
+      },
+      {
+        "id": "thermometer-out-node",
+        "type": "action",
+        "title": "Take the probe out",
+        "description": "Pull the thermometer out of the cover, rinse its tip, and lay it on the bench.",
+        "actionId": "thermometer-out",
+        "config": {},
+        "validation": [
+          {
+            "id": "thermometer-out-node-done",
+            "type": "actionEvidence",
+            "label": "Action thermometer-out was completed.",
+            "actionId": "thermometer-out"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take the probe out complete.",
+          "retry": "Review Take the probe out and try again."
+        }
+      },
+      {
+        "id": "empty-calorimeter-node",
+        "type": "action",
+        "title": "Empty the calorimeter",
+        "description": "Pour the water in the calorimeter down the sink, and dry the inner cup for the next run.",
+        "actionId": "empty-calorimeter",
+        "config": {},
+        "validation": [
+          {
+            "id": "empty-calorimeter-node-done",
+            "type": "actionEvidence",
+            "label": "Action empty-calorimeter was completed.",
+            "actionId": "empty-calorimeter"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Empty the calorimeter complete.",
+          "retry": "Review Empty the calorimeter and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "measure-cool-water-node",
+        "to": "pour-cool-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "pour-cool-water-node",
+        "to": "thermometer-in-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "thermometer-in-node",
+        "to": "read-cool-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "read-cool-water-node",
+        "to": "record-cool-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "record-cool-water-node",
+        "to": "measure-hot-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "measure-hot-water-node",
+        "to": "pour-hot-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "pour-hot-water-node",
+        "to": "beaker-on-plate-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "beaker-on-plate-node",
+        "to": "heat-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "heat-water-node",
+        "to": "beaker-off-plate-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "beaker-off-plate-node",
+        "to": "read-hot-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "read-hot-water-node",
+        "to": "record-hot-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "record-hot-water-node",
+        "to": "mix-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "mix-node",
+        "to": "read-mixture-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "read-mixture-node",
+        "to": "record-mixture-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "record-mixture-node",
+        "to": "calculate-heat-gained-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "calculate-heat-gained-node",
+        "to": "calculate-heat-lost-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "calculate-heat-lost-node",
+        "to": "calculate-constant-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "calculate-constant-node",
+        "to": "thermometer-out-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "thermometer-out-node",
+        "to": "empty-calorimeter-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "calorimeter-calibration-3d-success",
+      "type": "actionEvidence",
+      "label": "Action calculate-constant was completed.",
+      "actionId": "calculate-constant"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "technique",
+      "calorimetry",
+      "temperature"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "measure-cool-water-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "empty-calorimeter-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "variable-volume-measuring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "liquid-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "distilled-water-bottle"
+        ],
+        "sourceInstanceIds": [
+          "water-bottle-1"
+        ]
+      },
+      {
+        "roleId": "measured-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder",
+          "beaker-150ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1",
+          "beaker-150ml-1"
+        ]
+      },
+      {
+        "roleId": "receiving-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "foam-cup-calorimeter",
+          "beaker-150ml"
+        ],
+        "sourceInstanceIds": [
+          "calorimeter-1",
+          "beaker-150ml-1"
+        ]
+      },
+      {
+        "roleId": "calorimeter-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "foam-cup-calorimeter"
+        ],
+        "sourceInstanceIds": [
+          "calorimeter-1"
+        ]
+      },
+      {
+        "roleId": "immersed-probe-instrument",
+        "required": true,
+        "allowedDefinitionIds": [
+          "probe-thermometer"
+        ],
+        "sourceInstanceIds": [
+          "probe-thermometer-1"
+        ]
+      },
+      {
+        "roleId": "immersed-probe-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "foam-cup-calorimeter",
+          "beaker-150ml"
+        ],
+        "sourceInstanceIds": [
+          "calorimeter-1",
+          "beaker-150ml-1"
+        ]
+      },
+      {
+        "roleId": "heated-liquid-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-150ml"
+        ],
+        "sourceInstanceIds": [
+          "beaker-150ml-1"
+        ]
+      },
+      {
+        "roleId": "heating-instrument",
+        "required": true,
+        "allowedDefinitionIds": [
+          "hot-plate-stirrer"
+        ],
+        "sourceInstanceIds": [
+          "hot-plate-stirrer-1"
+        ]
+      },
+      {
+        "roleId": "waste-drain",
+        "required": true,
+        "allowedDefinitionIds": [
+          "lab-sink"
+        ],
+        "sourceInstanceIds": [
+          "lab-sink-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "waterVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "waterTemperatureC",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "calorimeterConstantJPerC",
+        "valueType": "number",
+        "required": true
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "calorimeter-constant",
+        "kind": "calculation",
+        "actionId": "calculate-constant",
+        "referenceId": "calorimeter-constant"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "calorimeter-constant"
+      ],
+      "requiredValidationRuleIds": [
+        "calorimeter-calibration-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "record-cool-water",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "record-hot-water",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "record-mixture",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "calculate-heat-gained",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "calculate-heat-lost",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "calculate-constant",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "thermometer-out",
+        "effect": {
+          "classes": [
+            "apparatus-material-instrument-state"
+          ],
+          "targets": [
+            {
+              "domain": "equipment"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "empty-calorimeter",
+        "effect": {
+          "classes": [
+            "apparatus-material-instrument-state"
+          ],
+          "targets": [
+            {
+              "domain": "equipment"
+            },
+            {
+              "domain": "material"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

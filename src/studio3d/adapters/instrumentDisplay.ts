@@ -265,6 +265,21 @@ const preparedReading = (definition: DefinitionWithActions, state: RuntimeState,
   return { key: READOUT_KEY, text: unit ? `${value}${THIN}${unit}` : String(value), source: "teacher" };
 };
 
+/**
+ * The temperature a probe thermometer shows (stage S19, the temperature and time pack, 2026-11-26, C58): what the
+ * runtime recorded at the last read step done with this probe, to 0.1 °C. The record is the runtime's own (a stable,
+ * highest or lowest reading of the water the probe stands in), so the face and the record step agree; before the
+ * first read the face is blank.
+ */
+const probeTemperature = (definition: DefinitionWithActions, state: RuntimeState, instance: EquipmentInstance): DisplayLine | undefined => {
+  const reads = new Set(actionsFor(definition, instance.id)
+    .filter((action) => action.parameters.temperatureEvidenceKind !== undefined)
+    .map((action) => action.id));
+  const readNodes = new Set(processNodes(definition).filter((node) => node.actionId && reads.has(node.actionId)).map((node) => node.id));
+  const last = (state.temperatureEvidence ?? []).filter((record) => readNodes.has(record.nodeId)).at(-1);
+  return last ? { key: READOUT_KEY, text: `${last.valueC.toFixed(1)}${THIN}°C`, source: "simulated" } : undefined;
+};
+
 /** The display model for one instrument instance under its registry policy. */
 export const instrumentDisplay = (
   policy: string,
@@ -285,6 +300,9 @@ export const instrumentDisplay = (
     lines = photometerLines(definition, state, instance);
   } else if (policy === "teacher-prepared-reading") {
     const readout = preparedReading(definition, state, instance);
+    lines = readout ? [readout] : [];
+  } else if (policy === "probe-temperature") {
+    const readout = probeTemperature(definition, state, instance);
     lines = readout ? [readout] : [];
   } else if (policy === "simulator-readout") {
     const readout = instance.contents.instrumentReadout;

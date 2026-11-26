@@ -98,6 +98,8 @@ const TWINS = [
   { module: "./parts/syringePressure.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   { module: "./parts/colourDisplay.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   { module: "./parts/gasCollection.mjs", basedOn: "marble-gas-syringe-kinetics" },
+  { module: "./parts/calorimeterCalibration.mjs", basedOn: "hand-warmer-calorimetry" },
+  { module: "./parts/temperatureChange.mjs", basedOn: "hand-warmer-calorimetry" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */

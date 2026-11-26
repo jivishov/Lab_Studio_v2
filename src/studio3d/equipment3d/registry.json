@@ -2869,6 +2869,67 @@
       }
     },
     {
+      "definitionId": "probe-thermometer",
+      "model": "probe-thermometer.glb",
+      "thumbnail": "thumbs/probe-thermometer.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 32.0,
+        "depth": 202.0
+      },
+      "grip": {
+        "heightMm": 166.0
+      },
+      "graduations": null,
+      "benchRest": {
+        "rollDeg": -90.0,
+        "liftMm": 8.0,
+        "shiftMm": [
+          0.0,
+          -101.0
+        ]
+      },
+      "anchors": {},
+      "displays": [
+        {
+          "id": "main",
+          "policy": "probe-temperature",
+          "centreMm": [
+            0.0,
+            -9.5,
+            182.0
+          ],
+          "sizeMm": [
+            24.0,
+            12.0
+          ],
+          "normalMm": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        }
+      ],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -16.0,
+          -9.6,
+          0.0
+        ],
+        "max": [
+          16.0,
+          8.0,
+          202.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/probe_thermometer.py",
+        "sourceHash": "819109f973e90fa32d06625c83687ff184a3f81577f5262aebeac91c743a42bf"
+      }
+    },
+    {
       "definitionId": "propanol-bottle",
       "model": "propanol-bottle.glb",
       "thumbnail": "thumbs/propanol-bottle.png",

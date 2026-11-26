@@ -118,8 +118,9 @@ export const v1InteractionZones: InteractionZone[] = [
     ["beaker-100ml", "beaker-150ml", "foam-cup-calorimeter"],
     "placedOn",
   ),
-  // The thermometer through the foam cup calorimeter's cover (3D only, S19 pack 9, C56).
-  zone("foam-cup-calorimeter-probe-hole", "foam-cup-calorimeter", ["thermometer"], "inserted"),
+  // The thermometer, or the probe thermometer the hand warmer reads, through the foam cup calorimeter's cover
+  // (3D only, S19 pack 9, C56 and C58).
+  zone("foam-cup-calorimeter-probe-hole", "foam-cup-calorimeter", ["thermometer", "probe-thermometer"], "inserted"),
   zone("funnel-stand-paper-seat", "funnel-stand", ["filter-paper"], "inserted"),
   zone("funnel-receiving-vessel-zone", "funnel-stand", ["beaker-250ml", "erlenmeyer-flask-125ml", "erlenmeyer-flask-250ml"], "receiving"),
   zone("buchner-funnel-paper-seat", "buchner-funnel", ["filter-paper"], "inserted"),

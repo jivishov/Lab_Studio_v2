@@ -3337,7 +3337,7 @@
         "A reading taken before the value stabilises is a different measurement from a stable or peak reading; keep the evidence kinds distinct.",
         "The probe must be immersed for the reading to be valid."
       ],
-      "evidence": "temperature reading tagged live, stable, peak, or timed",
+      "evidence": "temperature reading tagged live, stable, peak, lowest, or timed",
       "sourceExamples": [
         {
           "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",
@@ -10064,7 +10064,7 @@
         "Peak evidence must be selected from the named probe series, not replaced with a configured expected value or the first reading.",
         "The probe must remain immersed in the named calorimetry vessel for the series."
       ],
-      "evidence": "highest observed temperature in the named calorimetry series",
+      "evidence": "highest observed temperature in the named calorimetry series, or the lowest when the dissolving cools the water",
       "sourceExamples": [
         {
           "sourceFile": "hand-warmer-design-challenge_2026-07-27.md",

@@ -536,6 +536,16 @@
       "bytes": 51276
     },
     {
+      "id": "probe-thermometer",
+      "file": "probe-thermometer.glb",
+      "triangles": 1200,
+      "draws": 5,
+      "vertices": 866,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 15972
+    },
+    {
       "id": "propanol-bottle",
       "file": "propanol-bottle.glb",
       "triangles": 17270,

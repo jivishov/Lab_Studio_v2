@@ -26,6 +26,11 @@
       "shows": ["teacher-prepared-reading"],
       "never": ["invented-reading", "learner-entry"],
       "note": "Stage S19, the qualitative tests pack (2026-11-25): a reading the teacher prepared on the step that reads the instrument (teacherPreparedReading, a number or words, with teacherPreparedUnit), such as the conductivity tester's lamp, the melting point apparatus's temperature, the magnet's pull and the pH paper's colour. It shows once the step before that read is done, and nothing compares it with the learner's entry."
+    },
+    "probe-temperature": {
+      "shows": ["simulator-generated-temperature-reading"],
+      "never": ["invented-reading", "learner-entry"],
+      "note": "Stage S19, the temperature and time pack (2026-11-26, C58): the probe thermometer shows the temperature the runtime recorded at the last read step done with it (a stable, highest or lowest reading of the water it stands in, which the runtime works out from the teacher's settings), to 0.1 °C. It is blank before the first read, and nothing compares it with the learner's entry except the record step itself."
     }
   }
 }

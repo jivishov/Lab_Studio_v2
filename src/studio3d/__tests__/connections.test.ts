@@ -310,11 +310,12 @@ describe("which inputs can take another part's result", () => {
     // spectrophotometer was zeroed at: absorbance, percent transmittance (2026-11-23) and absorbance at a set time. The
     // titration pack (2026-11-24) adds the hydrogen peroxide sample, reading the permanganate's standardized molarity,
     // and the two averages, reading their trials' results. The vacuum pack (2026-11-24) adds drying to constant mass,
-    // reading the filter paper's mass as Dry and Weigh does.
+    // reading the filter paper's mass as Dry and Weigh does. The temperature and time pack (2026-11-26) adds the
+    // temperature change on dissolving, in both forms, reading the calorimeter's heat capacity.
     expect(offered.map((entry) => entry.id)).toEqual(["drying-3d", "hard-water-calculation-3d", "photometer-reading-3d",
       "photometer-transmittance-3d", "timed-reading-3d", "peroxide-sample-3d", "peroxide-sample-standardized-3d",
       "standardization-mean-3d", "standardization-mean-of-trials-3d", "sample-mean-3d", "sample-mean-of-trials-3d",
-      "constant-mass-drying-3d"]);
+      "constant-mass-drying-3d", "temperature-change-practice", "temperature-change-3d"]);
     for (const { id, needs } of offered) {
       const technique = await resolvePart(lib, id, {});
       for (const need of needs) {

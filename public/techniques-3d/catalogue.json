@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-889d4624",
+  "version": "catalogue-fnv1a-ad44f964",
   "parts": [
     {
       "schemaVersion": 1,
@@ -8773,6 +8773,7 @@
             "beaker-250ml",
             "erlenmeyer-flask-125ml",
             "erlenmeyer-flask-250ml",
+            "foam-cup-calorimeter",
             "side-arm-filter-flask",
             "volumetric-flask"
           ]
@@ -8972,6 +8973,7 @@
             "beaker-250ml",
             "erlenmeyer-flask-125ml",
             "erlenmeyer-flask-250ml",
+            "foam-cup-calorimeter",
             "side-arm-filter-flask",
             "volumetric-flask"
           ]
@@ -9942,6 +9944,432 @@
         "process/nodes/#seat-stopper-node/description": "At once, push the {{noun.delivery-stopper-1}} firmly into the flask's neck, so the gas goes along the tube into the syringe.",
         "process/nodes/#remove-stopper-node/description": "Take the {{noun.delivery-stopper-1}} out of the flask and set it on the bench.",
         "process/nodes/#clear-flask-node/description": "Lift the {{noun.reaction-flask-1}} off the seat and set it aside, and push the syringe's plunger back to 0 mL for the next run."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "calorimeter-calibration",
+      "generic": true,
+      "title": "Find a Calorimeter's Heat Capacity",
+      "description": "Mix hot water into cool water in a foam cup calorimeter, read the three temperatures, and work out the calorimeter's heat capacity.",
+      "family": "calorimetry",
+      "basedOn": "hand-warmer-calorimetry",
+      "techniqueId": "calorimeter-calibration-3d",
+      "file": "calorimeter-calibration-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "calorimeter-1",
+          "label": "the foam cup calorimeter",
+          "kind": "foam-cup-calorimeter",
+          "allowedKinds": [
+            "foam-cup-calorimeter"
+          ]
+        },
+        {
+          "itemId": "hot-plate-stirrer-1",
+          "label": "the hot plate stirrer",
+          "kind": "hot-plate-stirrer",
+          "allowedKinds": [
+            "hot-plate-stirrer"
+          ]
+        },
+        {
+          "itemId": "probe-thermometer-1",
+          "label": "the probe thermometer",
+          "kind": "probe-thermometer",
+          "allowedKinds": [
+            "probe-thermometer"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the cylinder the water is measured in",
+          "kind": "graduated-cylinder",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-10ml",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "water-bottle-1",
+          "label": "the bottle of distilled water",
+          "kind": "distilled-water-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "dropper-bottle",
+            "naoh-bottle",
+            "propanol-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "lab-sink-1",
+          "label": "the sink the used water goes down",
+          "kind": "lab-sink",
+          "allowedKinds": [
+            "lab-sink"
+          ]
+        },
+        {
+          "itemId": "beaker-150ml-1",
+          "label": "the beaker the water is heated in",
+          "kind": "beaker-150ml",
+          "allowedKinds": [
+            "beaker-150ml"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "waterVolumeMl",
+          "label": "Water for each portion",
+          "unit": "mL",
+          "min": 0,
+          "help": "The shipped Hand Warmer uses 100 mL for each portion; it must fit in the 100 mL cylinder.",
+          "valueType": "number",
+          "defaultValue": 100
+        },
+        {
+          "slot": "waterTemperatureC",
+          "label": "Starting water temperature",
+          "unit": "°C",
+          "help": "The bottle's water on this bench, a simulator setting, not a reading. 20 °C is drawn, not from a source.",
+          "valueType": "number",
+          "defaultValue": 20
+        },
+        {
+          "slot": "calorimeterConstantJPerC",
+          "label": "The cup's true heat capacity",
+          "unit": "J/°C",
+          "min": 0,
+          "help": "How much heat the simulator's calorimeter takes up per °C, which the student works out. 25 J/°C is drawn, not from a source; the shipped lab leaves it to the teacher too.",
+          "valueType": "number",
+          "defaultValue": 25
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "calorimeter-constant",
+          "kind": "calculation",
+          "unit": "J/°C",
+          "label": "the calorimeter's heat capacity",
+          "actionId": "calculate-constant"
+        }
+      ],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "waterVolumeMl"
+          ]
+        },
+        {
+          "itemId": "beaker-150ml-1",
+          "slots": [
+            "waterVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "waterVolumeMl": 100,
+        "waterTemperatureC": 20,
+        "calorimeterConstantJPerC": 25
+      },
+      "presets": [],
+      "templates": {
+        "process/nodes/#measure-cool-water-node/description": "Pour distilled water into the {{noun.graduated-cylinder-1}} up to the {{config.waterVolumeMl}} mL line.",
+        "process/nodes/#pour-cool-water-node/description": "Pour all of it into the {{noun.calorimeter-1}} and put its cover on.",
+        "process/nodes/#thermometer-in-node/description": "Push the {{noun.probe-thermometer-1}} through the hole in the cover until its tip is in the water, clear of the cup's wall and floor.",
+        "process/nodes/#measure-hot-water-node/description": "Measure another {{config.waterVolumeMl}} mL of distilled water in the {{noun.graduated-cylinder-1}}.",
+        "process/nodes/#pour-hot-water-node/description": "Pour it into the {{noun.beaker-150ml-1}}.",
+        "process/nodes/#beaker-on-plate-node/description": "With the heat off, stand the {{noun.beaker-150ml-1}} on the {{noun.hot-plate-stirrer-1}}'s top.",
+        "process/nodes/#beaker-off-plate-node/description": "Lift the hot {{noun.beaker-150ml-1}} off the hot plate with a beaker holder and stand it on the bench.",
+        "process/nodes/#mix-node/description": "At once, lift the cover a little and pour all of the hot water into the {{noun.calorimeter-1}}. Put the cover back and swirl gently.",
+        "process/nodes/#thermometer-out-node/description": "Pull the {{noun.probe-thermometer-1}} out of the cover, rinse its tip, and lay it on the bench.",
+        "process/nodes/#empty-calorimeter-node/description": "Pour the water in the {{noun.calorimeter-1}} down the sink, and dry the inner cup for the next run."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "temperature-change",
+      "generic": true,
+      "title": "Measure a Temperature Change on Dissolving",
+      "description": "Dissolve a weighed solid in measured water in a stirred foam cup calorimeter, record the starting and the highest (or lowest) temperatures, and work out the heat.",
+      "family": "calorimetry",
+      "basedOn": "hand-warmer-calorimetry",
+      "techniqueId": "temperature-change-practice",
+      "file": "temperature-change-practice.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "calorimeter-1",
+          "label": "the foam cup calorimeter",
+          "kind": "foam-cup-calorimeter",
+          "allowedKinds": [
+            "foam-cup-calorimeter"
+          ]
+        },
+        {
+          "itemId": "hot-plate-stirrer-1",
+          "label": "the hot plate stirrer",
+          "kind": "hot-plate-stirrer",
+          "allowedKinds": [
+            "hot-plate-stirrer"
+          ]
+        },
+        {
+          "itemId": "probe-thermometer-1",
+          "label": "the probe thermometer",
+          "kind": "probe-thermometer",
+          "allowedKinds": [
+            "probe-thermometer"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the cylinder the water is measured in",
+          "kind": "graduated-cylinder",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-10ml",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "water-bottle-1",
+          "label": "the bottle of distilled water",
+          "kind": "distilled-water-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "dropper-bottle",
+            "naoh-bottle",
+            "propanol-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "lab-sink-1",
+          "label": "the sink the used water goes down",
+          "kind": "lab-sink",
+          "allowedKinds": [
+            "lab-sink"
+          ]
+        },
+        {
+          "itemId": "weigh-boat-1",
+          "label": "the weighing boat holding the weighed solid",
+          "kind": "weigh-boat",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "small-vial",
+            "weigh-boat"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "solid",
+          "label": "the solid, as the steps name it",
+          "defaultValue": "magnesium sulfate"
+        },
+        {
+          "id": "extreme",
+          "label": "which temperature is read: highest, or lowest for a solid that cools the water",
+          "defaultValue": "highest"
+        }
+      ],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "waterVolumeMl",
+          "label": "Water for each portion",
+          "unit": "mL",
+          "min": 0,
+          "help": "The shipped Hand Warmer uses 100 mL for each portion; it must fit in the 100 mL cylinder.",
+          "valueType": "number",
+          "defaultValue": 100
+        },
+        {
+          "slot": "waterTemperatureC",
+          "label": "Starting water temperature",
+          "unit": "°C",
+          "help": "The bottle's water on this bench, a simulator setting, not a reading. 20 °C is drawn, not from a source.",
+          "valueType": "number",
+          "defaultValue": 20
+        },
+        {
+          "slot": "idealExtremeC",
+          "label": "Where the temperature heads",
+          "unit": "°C",
+          "help": "The temperature the simulator's curve heads for; the reading stops a little short of it as the cup cools. For 5.00 g in 100 mL from 20 °C in a 25 J/°C cup, the CRC Handbook's enthalpies of solution give: magnesium sulfate 28.2, calcium chloride 27.9, sodium acetate 22.3, ammonium nitrate 16.5 °C.",
+          "valueType": "number",
+          "defaultValue": 28.2
+        },
+        {
+          "slot": "extremeKind",
+          "label": "Which reading",
+          "help": "\"peak\" for a solid that warms the water, \"lowest\" for one that cools it (ammonium nitrate); match the word \"extreme\" to it.",
+          "valueType": "string",
+          "defaultValue": "peak"
+        },
+        {
+          "slot": "responseSeed",
+          "label": "Curve's noise pattern",
+          "help": "Any whole number; two trials of the same solid read slightly differently with different numbers.",
+          "valueType": "number",
+          "defaultValue": 12
+        },
+        {
+          "slot": "seriesLabel",
+          "label": "Name of the readings",
+          "help": "How the notebook names this trial's temperatures.",
+          "valueType": "string",
+          "defaultValue": "Temperature, magnesium sulfate"
+        },
+        {
+          "slot": "solutionLabel",
+          "label": "Name of the solution",
+          "help": "What the calorimeter holds once the solid is in.",
+          "valueType": "string",
+          "defaultValue": "Magnesium sulfate solution"
+        },
+        {
+          "slot": "givenCalorimeterConstantJPerC",
+          "label": "Calorimeter's heat capacity (played alone)",
+          "unit": "J/°C",
+          "min": 0,
+          "help": "Only when the part is played alone; in an experiment Find a Calorimeter's Heat Capacity works it out.",
+          "valueType": "number",
+          "defaultValue": 25
+        }
+      ],
+      "needs": [
+        {
+          "slot": "calorimeterConstantCalculationId",
+          "kind": "calculation",
+          "unit": "J/°C",
+          "label": "the calorimeter's heat capacity",
+          "standIn": "take-constant",
+          "defaultValue": "calorimeter-constant"
+        }
+      ],
+      "results": [
+        {
+          "name": "start-temperature",
+          "kind": "measurement",
+          "unit": "°C",
+          "label": "the starting temperature",
+          "actionId": "record-start"
+        },
+        {
+          "name": "extreme-temperature",
+          "kind": "measurement",
+          "unit": "°C",
+          "label": "the highest or lowest temperature",
+          "actionId": "record-extreme"
+        },
+        {
+          "name": "temperature-change",
+          "kind": "calculation",
+          "unit": "°C",
+          "label": "the temperature change",
+          "actionId": "calculate-change"
+        },
+        {
+          "name": "dissolving-heat",
+          "kind": "calculation",
+          "unit": "J",
+          "label": "the heat the water and cup took in",
+          "actionId": "calculate-heat"
+        }
+      ],
+      "handsOn": {
+        "receives": "weigh-boat-1"
+      },
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "waterVolumeMl"
+          ]
+        },
+        {
+          "itemId": "calorimeter-1",
+          "slots": [
+            "waterVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "waterVolumeMl": 100,
+        "waterTemperatureC": 20,
+        "idealExtremeC": 28.2,
+        "extremeKind": "peak",
+        "responseSeed": 12,
+        "seriesLabel": "Temperature, magnesium sulfate",
+        "solutionLabel": "Magnesium sulfate solution",
+        "givenCalorimeterConstantJPerC": 25
+      },
+      "presets": [
+        {
+          "id": "temperature-change-3d",
+          "composable": true,
+          "choices": {
+            "dropSteps": [
+              "note-constant",
+              "take-constant"
+            ],
+            "dropSlots": [
+              "givenCalorimeterConstantJPerC"
+            ]
+          },
+          "file": "temperature-change-3d.json",
+          "settings": [
+            "waterVolumeMl",
+            "waterTemperatureC",
+            "idealExtremeC",
+            "extremeKind",
+            "responseSeed",
+            "seriesLabel",
+            "solutionLabel"
+          ],
+          "needs": [
+            "calorimeterConstantCalculationId"
+          ],
+          "results": [
+            "start-temperature",
+            "extreme-temperature",
+            "temperature-change",
+            "dissolving-heat"
+          ]
+        }
+      ],
+      "templates": {
+        "process/nodes/#calorimeter-on-stirrer-node/description": "With the heat off, stand the {{noun.calorimeter-1}} on the {{noun.hot-plate-stirrer-1}}'s top.",
+        "process/nodes/#measure-water-node/description": "Pour distilled water into the {{noun.graduated-cylinder-1}} up to the {{config.waterVolumeMl}} mL line.",
+        "process/nodes/#pour-water-node/description": "Pour all of it into the {{noun.calorimeter-1}}'s inner cup.",
+        "process/nodes/#thermometer-in-node/description": "Push the {{noun.probe-thermometer-1}} through the hole in the cover until its tip is in the water, clear of the cup's wall and floor.",
+        "process/nodes/#add-solid-node/description": "Lift the cover a little and tip all of the {{word.solid}} from the weighing boat into the water at once, then put the cover back. Keep stirring.",
+        "process/nodes/#read-extreme-node/description": "Watch the probe's window: the temperature changes, turns, and drifts back. Find the {{word.extreme}} temperature it reached.",
+        "process/nodes/#record-extreme-node/description": "Write down the {{word.extreme}} temperature, to 0.1 °C.",
+        "process/nodes/#calculate-change-node/description": "Work out the temperature change: the {{word.extreme}} temperature minus the starting temperature, in °C. It is negative when the water cooled.",
+        "process/nodes/#thermometer-out-node/description": "Pull the {{noun.probe-thermometer-1}} out of the cover, rinse its tip, and lay it on the bench.",
+        "process/nodes/#empty-calorimeter-node/description": "Lift the {{noun.calorimeter-1}} off the stirrer, take out the stir bar, and pour the solution down the sink with plenty of water, as your teacher directs. Rinse and dry the inner cup."
       }
     }
   ]

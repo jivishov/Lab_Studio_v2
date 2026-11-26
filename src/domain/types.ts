@@ -1274,7 +1274,9 @@ export interface DataSeriesRecord {
   metadata?: Record<string, string | number | boolean>;
 }
 
-export type TemperatureEvidenceKind = "live" | "stable" | "peak" | "timed";
+// "lowest" is the endothermic twin of "peak" (S19 pack 9, C57): an ammonium nitrate trial falls, so its
+// extreme reading is the lowest temperature on its curve, not the highest.
+export type TemperatureEvidenceKind = "live" | "stable" | "peak" | "lowest" | "timed";
 
 export interface TemperatureEvidenceRecord {
   id: string;

@@ -275,6 +275,7 @@
         "crucible-with-lid",
         "erlenmeyer-flask-125ml",
         "erlenmeyer-flask-250ml",
+        "foam-cup-calorimeter",
         "hand-warmer-calorimeter",
         "polystyrene-cup-8oz",
         "side-arm-filter-flask",
@@ -283,7 +284,7 @@
         "watch-glass",
         "funnel-stand"
       ],
-      "rationale": "General destination for a transfer where the source does not constrain the vessel further. Investigation 12 PR-08 and CA-07 receive weighed solid or measured hot water in the inner nested cup; the hand-warmer-calorimeter definition is the runtime identity of that assembled vessel so its visible state, contents, and hit target remain one object. The 3D practice of Filter a Precipitate rinses the beaker into the funnel, whose washings run through the paper into the flask under it (FD-07; decided by the teacher on 2026-10-05)."
+      "rationale": "General destination for a transfer where the source does not constrain the vessel further. Investigation 12 PR-08 and CA-07 receive weighed solid or measured hot water in the inner nested cup; the hand-warmer-calorimeter definition is the runtime identity of that assembled vessel so its visible state, contents, and hit target remain one object. The 3D practice of Filter a Precipitate rinses the beaker into the funnel, whose washings run through the paper into the flask under it (FD-07; decided by the teacher on 2026-10-05). The 3D hand warmer's foam-cup-calorimeter (two nested cups under a cover, one item) receives the measured water and the weighed solid the same way (S19 pack 9, C57)."
     },
     {
       "id": "analyte-receiver",
