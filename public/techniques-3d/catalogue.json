@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-98794795",
+  "version": "catalogue-fnv1a-c334fbbb",
   "parts": [
     {
       "schemaVersion": 1,
@@ -2835,6 +2835,1077 @@
         "process/nodes/#add-water-node/description": "Pour the water into the {{noun.standard-tube-1}}, to a total of {{config.finalVolumeMl}} mL.",
         "process/nodes/#stopper-tube-node/description": "Twist the rubber stopper gently into the mouth of the {{noun.standard-tube-1}}.",
         "process/nodes/#invert-to-mix-node/description": "Holding the stopper in place, turn the {{noun.standard-tube-1}} upside down and back about ten times, so the dilution is uniform."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "measured-dilution-molar",
+      "generic": true,
+      "title": "Mix a Dilution from Measured Volumes (mol/L)",
+      "description": "Measure stock and water with a graduated cylinder into a test tube, stopper and invert it to mix, and work out the dilution's concentration in mol/L.",
+      "family": "measurement",
+      "basedOn": "brass-spectrophotometry",
+      "techniqueId": "measured-dilution-molar-practice",
+      "file": "measured-dilution-molar-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "standard-tube-1",
+          "label": "the test tube the standard is mixed in",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the graduated cylinder the stock and water are measured in",
+          "kind": "graduated-cylinder-10ml",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-10ml",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "stock-bottle-1",
+          "label": "the bottle of stock solution",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of stock starts with 40 mL"
+            }
+          ],
+          "kind": "sample-bottle",
+          "allowedKinds": [
+            "naoh-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the wash bottle of water",
+          "excludes": [
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "reagent-bottle",
+              "reason": "it holds 250 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "sample-bottle",
+              "reason": "it holds 125 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "volumetric-flask",
+              "reason": "it holds 100 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the wash bottle starts with 500 mL of water"
+            },
+            {
+              "kind": "naoh-bottle",
+              "reason": "it holds 250 mL, and the wash bottle starts with 500 mL of water"
+            }
+          ],
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "sample-bottle-1l",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "tube-stopper-1",
+          "label": "the test tube's stopper",
+          "kind": "rubber-stopper-set",
+          "allowedKinds": [
+            "rubber-stopper-set"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "stock",
+          "label": "the stock, as the steps name it",
+          "defaultValue": "copper(II) standard"
+        }
+      ],
+      "materials": [
+        {
+          "id": "stock",
+          "label": "the stock solution",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "0.400 M copper(II) standard",
+            "kind": "solution",
+            "visualState": "copper-blue-solution",
+            "solutes": [
+              {
+                "id": "copper-ii",
+                "label": "Copper(II)",
+                "amount": 0.016,
+                "unit": "mol"
+              }
+            ]
+          },
+          "items": [
+            "stock-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "stockVolumeMl",
+          "label": "Stock measured",
+          "unit": "mL",
+          "min": 0,
+          "help": "The line the stock is poured to in the graduated cylinder; it must fit in the cylinder.",
+          "valueType": "number",
+          "defaultValue": 5
+        },
+        {
+          "slot": "waterVolumeMl",
+          "label": "Water measured",
+          "unit": "mL",
+          "min": 0,
+          "help": "The line the water is poured to in the same cylinder; it must fit in the cylinder.",
+          "valueType": "number",
+          "defaultValue": 5
+        },
+        {
+          "slot": "finalVolumeMl",
+          "label": "Final volume in the tube",
+          "unit": "mL",
+          "help": "The stock and the water together, which the step names and the calculation divides by. More than 0.",
+          "valueType": "number",
+          "defaultValue": 10
+        },
+        {
+          "slot": "stockConcentrationM",
+          "label": "The stock's concentration",
+          "unit": "M",
+          "help": "Named in the measuring step and used in the calculation, in mol/L. More than 0.",
+          "valueType": "number",
+          "defaultValue": 0.4
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "stock-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the stock measured in the cylinder",
+          "actionId": "measure-stock"
+        },
+        {
+          "name": "water-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the water measured in the cylinder",
+          "actionId": "measure-water"
+        },
+        {
+          "name": "diluted-concentration",
+          "kind": "calculation",
+          "unit": "M",
+          "label": "the dilution's concentration, in mol/L",
+          "actionId": "calculate-diluted-concentration"
+        }
+      ],
+      "handsOn": {
+        "receives": "stock-bottle-1",
+        "passes": "standard-tube-1",
+        "passesStoppered": "tube-stopper-1",
+        "unstopper": {
+          "label": "the stopper in the stock's flask",
+          "stopper": {
+            "id": "stock-stopper-1",
+            "definitionId": "rubber-stopper-set",
+            "label": "Stock flask stopper",
+            "location": "snapZone",
+            "contents": {
+              "kind": "empty",
+              "label": "empty",
+              "solutes": [],
+              "contamination": [],
+              "wetState": "dry",
+              "visualState": "empty"
+            },
+            "snapZoneId": "volumetric-flask-stopper-seat"
+          },
+          "action": {
+            "id": "unstopper-stock",
+            "verb": "place",
+            "label": "Take the stopper out of the {{noun.stock-bottle-1}}",
+            "parameters": {
+              "equipmentDefinitionId": "rubber-stopper-set",
+              "sourceDefinitionId": "rubber-stopper-set",
+              "location": "workbench",
+              "requiredAttachmentState": "attached",
+              "attachmentParentDefinitionId": "volumetric-flask",
+              "attachmentChildDefinitionId": "rubber-stopper-set",
+              "attachmentSnapZoneId": "volumetric-flask-stopper-seat",
+              "attachmentParentInstanceId": "stock-bottle-1",
+              "attachmentChildInstanceId": "stock-stopper-1",
+              "enforceInstanceIdentity": true,
+              "sourceInstanceId": "stock-stopper-1"
+            },
+            "prerequisites": [],
+            "stateChanges": [
+              "Take the stopper out of the {{noun.stock-bottle-1}}: changes the named equipment and contents only."
+            ],
+            "invalidCases": [
+              {
+                "id": "wrong-order",
+                "when": "current node expects a different action",
+                "message": "That action is out of sequence for the current technique step.",
+                "recovery": "Check the process map and perform the highlighted step first."
+              },
+              {
+                "id": "missing-source",
+                "when": "source equipment or contents are missing",
+                "message": "The selected source does not contain the material required for this action.",
+                "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+              },
+              {
+                "id": "overflow",
+                "when": "target capacity would be exceeded",
+                "message": "The target equipment cannot hold the requested volume.",
+                "recovery": "Use a larger container or transfer a smaller measured amount."
+              }
+            ],
+            "feedback": {
+              "success": "The stopper is out and on the bench.",
+              "invalid": "The simulator could not complete that action. Review the step requirements."
+            },
+            "evidence": [
+              "place"
+            ],
+            "interaction": {
+              "accessibleLabel": "Take the stopper out of the {{noun.stock-bottle-1}}",
+              "type": "dragToZone",
+              "sourceDefinitionId": "rubber-stopper-set",
+              "stationId": "workbench"
+            },
+            "atomId": "atom.place.remove-stopper",
+            "equipmentRoleBindings": {
+              "final-volume-vessel": "volumetric-flask",
+              "vessel-stopper": "rubber-stopper-set"
+            }
+          },
+          "node": {
+            "id": "unstopper-stock-node",
+            "type": "action",
+            "title": "Take the stopper out",
+            "description": "The {{word.stock}} is in the {{item.stock-bottle-1}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.",
+            "actionId": "unstopper-stock",
+            "config": {},
+            "validation": [
+              {
+                "id": "unstopper-stock-node-done",
+                "type": "actionEvidence",
+                "label": "Action unstopper-stock was completed.",
+                "actionId": "unstopper-stock"
+              }
+            ],
+            "hints": [],
+            "feedback": {
+              "success": "Take the stopper out complete.",
+              "retry": "Review Take the stopper out and try again."
+            }
+          }
+        }
+      },
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "stockVolumeMl"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "waterVolumeMl"
+          ]
+        },
+        {
+          "itemId": "standard-tube-1",
+          "slots": [
+            "finalVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "stockVolumeMl": 5,
+        "waterVolumeMl": 5,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.4
+      },
+      "presets": [
+        {
+          "id": "measured-dilution-molar-3d",
+          "composable": true,
+          "choices": {},
+          "file": "measured-dilution-molar-3d.json",
+          "settings": [
+            "stockVolumeMl",
+            "waterVolumeMl",
+            "finalVolumeMl",
+            "stockConcentrationM"
+          ],
+          "needs": [],
+          "results": [
+            "stock-volume",
+            "water-volume",
+            "diluted-concentration"
+          ]
+        }
+      ],
+      "templates": {
+        "initialState/equipment/#stock-bottle-1/label": "{{material.stock}}",
+        "process/nodes/#place-tube-node/description": "Place a clean, dry {{noun.standard-tube-1}} on the bench.",
+        "process/nodes/#place-cylinder-node/description": "Place the {{noun.graduated-cylinder-1}} on the bench.",
+        "process/nodes/#measure-stock-node/description": "Pour the {{config.stockConcentrationM}} M {{word.stock}} into the {{noun.graduated-cylinder-1}} up to the {{config.stockVolumeMl}} mL line.",
+        "process/nodes/#transfer-stock-node/description": "Pour all of the measured {{word.stock}} from the {{noun.graduated-cylinder-1}} into the {{noun.standard-tube-1}}.",
+        "process/nodes/#measure-water-node/description": "Measure {{config.waterVolumeMl}} mL of deionized water in the same {{noun.graduated-cylinder-1}}.",
+        "process/nodes/#add-water-node/description": "Pour the water into the {{noun.standard-tube-1}}, to a total of {{config.finalVolumeMl}} mL.",
+        "process/nodes/#stopper-tube-node/description": "Twist the rubber stopper gently into the mouth of the {{noun.standard-tube-1}}.",
+        "process/nodes/#invert-to-mix-node/description": "Holding the stopper in place, turn the {{noun.standard-tube-1}} upside down and back about ten times, so the dilution is uniform."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "measured-portion",
+      "generic": true,
+      "title": "Pour a Measured Portion into a Test Tube",
+      "description": "Measure a portion of a solution with a graduated cylinder and pour it into a test tube, ready to be read.",
+      "family": "measurement",
+      "basedOn": "brass-spectrophotometry",
+      "techniqueId": "measured-portion-practice",
+      "file": "measured-portion-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "standard-tube-1",
+          "label": "the test tube the portion is poured into",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the graduated cylinder the portion is measured in",
+          "kind": "graduated-cylinder-10ml",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-10ml",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "stock-bottle-1",
+          "label": "the bottle or flask the portion is measured from",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of stock starts with 40 mL"
+            }
+          ],
+          "kind": "sample-bottle",
+          "allowedKinds": [
+            "naoh-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "stock",
+          "label": "the solution, as the steps name it",
+          "defaultValue": "copper(II) standard"
+        }
+      ],
+      "materials": [
+        {
+          "id": "stock",
+          "label": "the stock solution",
+          "type": "contents",
+          "accepts": [
+            "solution"
+          ],
+          "defaultValue": {
+            "label": "0.400 M copper(II) standard",
+            "kind": "solution",
+            "visualState": "copper-blue-solution",
+            "solutes": [
+              {
+                "id": "copper-ii",
+                "label": "Copper(II)",
+                "amount": 0.016,
+                "unit": "mol"
+              }
+            ]
+          },
+          "items": [
+            "stock-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "stockVolumeMl",
+          "label": "Portion measured",
+          "unit": "mL",
+          "min": 0,
+          "help": "The line the solution is poured to in the graduated cylinder, all of which goes into the tube; it must fit in the cylinder and the tube.",
+          "valueType": "number",
+          "defaultValue": 10
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "stock-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the portion measured in the cylinder",
+          "actionId": "measure-stock"
+        }
+      ],
+      "handsOn": {
+        "receives": "stock-bottle-1",
+        "passes": "standard-tube-1",
+        "unstopper": {
+          "label": "the stopper in the stock's flask",
+          "stopper": {
+            "id": "stock-stopper-1",
+            "definitionId": "rubber-stopper-set",
+            "label": "Stock flask stopper",
+            "location": "snapZone",
+            "contents": {
+              "kind": "empty",
+              "label": "empty",
+              "solutes": [],
+              "contamination": [],
+              "wetState": "dry",
+              "visualState": "empty"
+            },
+            "snapZoneId": "volumetric-flask-stopper-seat"
+          },
+          "action": {
+            "id": "unstopper-stock",
+            "verb": "place",
+            "label": "Take the stopper out of the {{noun.stock-bottle-1}}",
+            "parameters": {
+              "equipmentDefinitionId": "rubber-stopper-set",
+              "sourceDefinitionId": "rubber-stopper-set",
+              "location": "workbench",
+              "requiredAttachmentState": "attached",
+              "attachmentParentDefinitionId": "volumetric-flask",
+              "attachmentChildDefinitionId": "rubber-stopper-set",
+              "attachmentSnapZoneId": "volumetric-flask-stopper-seat",
+              "attachmentParentInstanceId": "stock-bottle-1",
+              "attachmentChildInstanceId": "stock-stopper-1",
+              "enforceInstanceIdentity": true,
+              "sourceInstanceId": "stock-stopper-1"
+            },
+            "prerequisites": [],
+            "stateChanges": [
+              "Take the stopper out of the {{noun.stock-bottle-1}}: changes the named equipment and contents only."
+            ],
+            "invalidCases": [
+              {
+                "id": "wrong-order",
+                "when": "current node expects a different action",
+                "message": "That action is out of sequence for the current technique step.",
+                "recovery": "Check the process map and perform the highlighted step first."
+              },
+              {
+                "id": "missing-source",
+                "when": "source equipment or contents are missing",
+                "message": "The selected source does not contain the material required for this action.",
+                "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+              },
+              {
+                "id": "overflow",
+                "when": "target capacity would be exceeded",
+                "message": "The target equipment cannot hold the requested volume.",
+                "recovery": "Use a larger container or transfer a smaller measured amount."
+              }
+            ],
+            "feedback": {
+              "success": "The stopper is out and on the bench.",
+              "invalid": "The simulator could not complete that action. Review the step requirements."
+            },
+            "evidence": [
+              "place"
+            ],
+            "interaction": {
+              "accessibleLabel": "Take the stopper out of the {{noun.stock-bottle-1}}",
+              "type": "dragToZone",
+              "sourceDefinitionId": "rubber-stopper-set",
+              "stationId": "workbench"
+            },
+            "atomId": "atom.place.remove-stopper",
+            "equipmentRoleBindings": {
+              "final-volume-vessel": "volumetric-flask",
+              "vessel-stopper": "rubber-stopper-set"
+            }
+          },
+          "node": {
+            "id": "unstopper-stock-node",
+            "type": "action",
+            "title": "Take the stopper out",
+            "description": "The {{word.stock}} is in the {{item.stock-bottle-1}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.",
+            "actionId": "unstopper-stock",
+            "config": {},
+            "validation": [
+              {
+                "id": "unstopper-stock-node-done",
+                "type": "actionEvidence",
+                "label": "Action unstopper-stock was completed.",
+                "actionId": "unstopper-stock"
+              }
+            ],
+            "hints": [],
+            "feedback": {
+              "success": "Take the stopper out complete.",
+              "retry": "Review Take the stopper out and try again."
+            }
+          }
+        }
+      },
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "stockVolumeMl"
+          ]
+        },
+        {
+          "itemId": "standard-tube-1",
+          "slots": [
+            "stockVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "stockVolumeMl": 10
+      },
+      "presets": [
+        {
+          "id": "measured-portion-3d",
+          "composable": true,
+          "choices": {},
+          "file": "measured-portion-3d.json",
+          "settings": [
+            "stockVolumeMl"
+          ],
+          "needs": [],
+          "results": [
+            "stock-volume"
+          ]
+        }
+      ],
+      "templates": {
+        "initialState/equipment/#stock-bottle-1/label": "{{material.stock}}",
+        "actions/#measure-stock/label": "Measure the {{word.stock}} in the cylinder",
+        "actions/#measure-stock/stateChanges/0": "Measure the {{word.stock}} in the cylinder: changes the named equipment and contents only.",
+        "actions/#measure-stock/feedback/success": "The {{word.stock}} is measured in the cylinder.",
+        "actions/#measure-stock/interaction/accessibleLabel": "Measure the {{word.stock}} in the cylinder",
+        "actions/#transfer-stock/label": "Pour the measured {{word.stock}} into the test tube",
+        "actions/#transfer-stock/stateChanges/0": "Pour the measured {{word.stock}} into the test tube: changes the named equipment and contents only.",
+        "actions/#transfer-stock/feedback/success": "The measured {{word.stock}} is in the test tube.",
+        "actions/#transfer-stock/interaction/accessibleLabel": "Pour the measured {{word.stock}} into the test tube",
+        "process/nodes/#place-tube-node/description": "Place a clean, dry {{noun.standard-tube-1}} on the bench.",
+        "process/nodes/#place-cylinder-node/description": "Place the {{noun.graduated-cylinder-1}} on the bench.",
+        "process/nodes/#measure-stock-node/description": "Pour the {{word.stock}} into the {{noun.graduated-cylinder-1}} up to the {{config.stockVolumeMl}} mL line.",
+        "process/nodes/#transfer-stock-node/description": "Pour all of the measured {{word.stock}} from the {{noun.graduated-cylinder-1}} into the {{noun.standard-tube-1}}."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "quantitative-transfer",
+      "generic": true,
+      "title": "Rinse a Solution into a Volumetric Flask",
+      "description": "Pour a solution into a volumetric flask through a funnel, rinse the beaker and the funnel in, make up to the mark and mix.",
+      "family": "measurement",
+      "basedOn": "brass-spectrophotometry",
+      "techniqueId": "quantitative-transfer-practice",
+      "file": "quantitative-transfer-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "volumetric-flask-1",
+          "label": "the volumetric flask the solution is made up in",
+          "kind": "volumetric-flask",
+          "allowedKinds": [
+            "volumetric-flask"
+          ]
+        },
+        {
+          "itemId": "beaker-250ml-1",
+          "label": "the beaker holding the solution",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-100ml",
+            "beaker-150ml",
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        },
+        {
+          "itemId": "funnel-1",
+          "label": "the funnel the solution goes in through",
+          "kind": "funnel",
+          "allowedKinds": [
+            "funnel"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the wash bottle of water for rinsing and filling",
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "water-beaker-1",
+          "label": "the beaker of water the dropping pipette draws from",
+          "kind": "beaker-150ml",
+          "allowedKinds": [
+            "beaker-100ml",
+            "beaker-150ml",
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "water-pipette-1",
+          "label": "the dropping pipette",
+          "kind": "beral-pipette",
+          "allowedKinds": [
+            "beral-pipette"
+          ]
+        },
+        {
+          "itemId": "flask-stopper-1",
+          "label": "the flask's stopper",
+          "kind": "rubber-stopper-set",
+          "allowedKinds": [
+            "rubber-stopper-set"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "solution",
+          "label": "the solution, as the steps name it",
+          "defaultValue": "brass digest"
+        }
+      ],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "solutionVolumeMl",
+          "label": "Solution in the beaker",
+          "unit": "mL",
+          "max": 65,
+          "help": "Only when the part is played alone; in an experiment the beaker holds what was made. At most 65 mL, so the beaker's 20 mL of rinses and the funnel's 9 mL leave room below the mark.",
+          "valueType": "number",
+          "defaultValue": 56
+        },
+        {
+          "slot": "solutionObservation",
+          "label": "The solution's appearance",
+          "help": "What the student records once the flask is mixed.",
+          "valueType": "string",
+          "defaultValue": "Clear and blue"
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "final-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the solution's volume, at the flask's mark",
+          "actionId": "bring-to-mark-dropwise"
+        },
+        {
+          "name": "solution-observation",
+          "kind": "notebook",
+          "label": "the student's note on the solution",
+          "actionId": "observe-solution"
+        }
+      ],
+      "handsOn": {
+        "receives": "beaker-250ml-1",
+        "passes": "volumetric-flask-1",
+        "passesStoppered": "flask-stopper-1"
+      },
+      "capacity": [],
+      "values": {
+        "solutionVolumeMl": 56,
+        "solutionObservation": "Clear and blue"
+      },
+      "presets": [
+        {
+          "id": "quantitative-transfer-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "solutionVolumeMl"
+            ]
+          },
+          "file": "quantitative-transfer-3d.json",
+          "settings": [
+            "solutionObservation"
+          ],
+          "needs": [],
+          "results": [
+            "final-volume",
+            "solution-observation"
+          ]
+        }
+      ],
+      "templates": {
+        "actions/#pour-solution-into-funnel/label": "Pour the {{word.solution}} into the funnel",
+        "actions/#pour-solution-into-funnel/stateChanges/0": "Pour the {{word.solution}} into the funnel: changes the named equipment and contents only.",
+        "actions/#pour-solution-into-funnel/feedback/success": "The {{word.solution}} is in the flask.",
+        "actions/#pour-solution-into-funnel/interaction/accessibleLabel": "Pour the {{word.solution}} into the funnel",
+        "process/nodes/#pour-solution-into-funnel-node/description": "Pour all of the {{word.solution}} from the {{noun.beaker-250ml-1}} into the funnel, slowly, so it does not overflow.",
+        "process/nodes/#rinse-beaker-into-funnel-node/description": "Rinse the inside of the {{noun.beaker-250ml-1}} with four 5 mL squirts from the wash bottle, pouring each into the funnel, so none of the {{word.solution}} is left behind."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "dissolving-in-acid",
+      "generic": true,
+      "title": "Dissolve a Metal in Acid",
+      "description": "Tip a weighed metal into a beaker, add a measured portion of acid in the fume hood, and stir until it dissolves.",
+      "family": "measurement",
+      "basedOn": "brass-spectrophotometry",
+      "techniqueId": "dissolving-in-acid-practice",
+      "file": "dissolving-in-acid-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "beaker-250ml-1",
+          "label": "the beaker the solid is dissolved in",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "weigh-boat-1",
+          "label": "the weighing boat holding the weighed solid",
+          "kind": "weigh-boat",
+          "allowedKinds": [
+            "weigh-boat"
+          ]
+        },
+        {
+          "itemId": "water-bottle-1",
+          "label": "the bottle the acid is measured from",
+          "excludes": [
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the acid bottle starts with 100 mL"
+            }
+          ],
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "naoh-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "what measures the acid",
+          "excludes": [],
+          "kind": "graduated-cylinder-25ml",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-10ml",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "stirring-rod-1",
+          "label": "what stirs",
+          "kind": "stirring-rod",
+          "allowedKinds": [
+            "stirring-rod"
+          ]
+        },
+        {
+          "itemId": "wash-bottle-1",
+          "label": "the wash bottle for rinsing",
+          "kind": "wash-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "wash-bottle"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "solid",
+          "label": "the solid, as the steps name it",
+          "defaultValue": "brass"
+        },
+        {
+          "id": "solvent",
+          "label": "the liquid the solid is dissolved in, as the steps name it",
+          "defaultValue": "nitric acid"
+        }
+      ],
+      "materials": [
+        {
+          "id": "water",
+          "label": "the acid the solid is dissolved in",
+          "type": "contents",
+          "accepts": [
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Nitric acid, 15.8 M",
+            "kind": "liquid",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "water-bottle-1"
+          ]
+        },
+        {
+          "id": "rinseWater",
+          "label": "the rinse water",
+          "type": "contents",
+          "accepts": [
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "visualState": "clear-liquid",
+            "solutes": []
+          },
+          "items": [
+            "wash-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "soluteMassG",
+          "label": "Solid in the weighing boat",
+          "unit": "g",
+          "help": "Only when the part is played alone; in an experiment the boat holds what was weighed.",
+          "valueType": "number",
+          "defaultValue": 1.5
+        },
+        {
+          "slot": "soluteId",
+          "label": "The solid the stir dissolves",
+          "help": "The substance's name as the bench's contents give it: sodium-carbonate, calcium-chloride. The beaker must hold it, or the stir is refused.",
+          "valueType": "string",
+          "defaultValue": "brass"
+        },
+        {
+          "slot": "solventVolumeMl",
+          "label": "Acid to measure",
+          "unit": "mL",
+          "help": "Measured to within 1 mL in the cylinder, then poured onto the solid.",
+          "valueType": "number",
+          "defaultValue": 6
+        },
+        {
+          "slot": "solutionObservation",
+          "label": "The solution's appearance",
+          "help": "What the student records once the solid has dissolved.",
+          "valueType": "string",
+          "defaultValue": "It fizzes and gives off reddish-brown gas; no metal is left, and the solution is clear and blue."
+        },
+        {
+          "slot": "solutionLabel",
+          "label": "The solution's name",
+          "help": "What the beaker's contents are called once the solid dissolves.",
+          "valueType": "string",
+          "defaultValue": "Brass digest"
+        },
+        {
+          "slot": "solutionLook",
+          "label": "How the solution looks",
+          "help": "The registry's look for it, such as clear-solution or copper-blue-solution.",
+          "valueType": "string",
+          "defaultValue": "copper-blue-solution"
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "solution-observation",
+          "kind": "notebook",
+          "label": "the student's note on the solution",
+          "actionId": "observe-solution"
+        }
+      ],
+      "handsOn": {
+        "receives": "weigh-boat-1",
+        "passes": "beaker-250ml-1"
+      },
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "solventVolumeMl"
+          ]
+        },
+        {
+          "itemId": "beaker-250ml-1",
+          "slots": [
+            "solventVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "soluteMassG": 1.5,
+        "soluteId": "brass",
+        "solventVolumeMl": 6,
+        "solutionObservation": "It fizzes and gives off reddish-brown gas; no metal is left, and the solution is clear and blue.",
+        "solutionLabel": "Brass digest",
+        "solutionLook": "copper-blue-solution"
+      },
+      "presets": [
+        {
+          "id": "dissolving-in-acid-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "soluteMassG"
+            ]
+          },
+          "file": "dissolving-in-acid-3d.json",
+          "settings": [
+            "soluteId",
+            "solventVolumeMl",
+            "solutionObservation",
+            "solutionLabel",
+            "solutionLook"
+          ],
+          "needs": [],
+          "results": [
+            "solution-observation"
+          ]
+        }
+      ],
+      "templates": {
+        "initialState/equipment/#water-bottle-1/label": "{{material.water}}",
+        "actions/#tip-solid/label": "Tip the {{word.solid}} into the {{noun.beaker-250ml-1}}",
+        "actions/#tip-solid/stateChanges/0": "Tip the {{word.solid}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#tip-solid/feedback/success": "The {{word.solid}} is in the {{noun.beaker-250ml-1}}.",
+        "actions/#tip-solid/interaction/accessibleLabel": "Tip the {{word.solid}} into the {{noun.beaker-250ml-1}}",
+        "actions/#rinse-boat/label": "Rinse the {{noun.weigh-boat-1}} into the {{noun.beaker-250ml-1}}",
+        "actions/#rinse-boat/stateChanges/0": "Rinse the {{noun.weigh-boat-1}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#rinse-boat/feedback/success": "The {{noun.weigh-boat-1}} is rinsed into the {{noun.beaker-250ml-1}}.",
+        "actions/#rinse-boat/interaction/accessibleLabel": "Rinse the {{noun.weigh-boat-1}} into the {{noun.beaker-250ml-1}}",
+        "actions/#measure-water/label": "Measure the {{word.solvent}}",
+        "actions/#measure-water/stateChanges/0": "Measure the {{word.solvent}}: changes the named equipment and contents only.",
+        "actions/#measure-water/feedback/success": "The {{word.solvent}} is measured in the {{noun.graduated-cylinder-1}}.",
+        "actions/#measure-water/interaction/accessibleLabel": "Measure the {{word.solvent}}",
+        "actions/#add-water/label": "Pour the {{word.solvent}} into the {{noun.beaker-250ml-1}}",
+        "actions/#add-water/stateChanges/0": "Pour the {{word.solvent}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#add-water/feedback/success": "The {{word.solvent}} is in the {{noun.beaker-250ml-1}} with the {{word.solid}}.",
+        "actions/#add-water/interaction/accessibleLabel": "Pour the {{word.solvent}} into the {{noun.beaker-250ml-1}}",
+        "actions/#place-stirring-rod/label": "Stand the {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}}",
+        "actions/#place-stirring-rod/stateChanges/0": "Stand the {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#place-stirring-rod/feedback/success": "The {{noun.stirring-rod-1}} stands in the {{noun.beaker-250ml-1}}.",
+        "actions/#stir-to-dissolve/label": "Stir until the {{word.solid}} dissolves",
+        "actions/#stir-to-dissolve/stateChanges/0": "Stir until the {{word.solid}} dissolves: changes the named equipment and contents only.",
+        "actions/#stir-to-dissolve/feedback/success": "The {{word.solid}} has dissolved.",
+        "actions/#stir-to-dissolve/interaction/accessibleLabel": "Stir until the {{word.solid}} dissolves",
+        "actions/#rinse-stirring-rod/label": "Rinse the {{noun.stirring-rod-1}} into the {{noun.beaker-250ml-1}}",
+        "actions/#rinse-stirring-rod/stateChanges/0": "Rinse the {{noun.stirring-rod-1}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#rinse-stirring-rod/feedback/success": "The solution on the {{noun.stirring-rod-1}} is washed back into the {{noun.beaker-250ml-1}}.",
+        "actions/#rinse-stirring-rod/interaction/accessibleLabel": "Rinse the {{noun.stirring-rod-1}} into the {{noun.beaker-250ml-1}}",
+        "actions/#remove-stirring-rod/label": "Lift the {{item.stirring-rod-1}} out",
+        "actions/#remove-stirring-rod/stateChanges/0": "Lift the {{item.stirring-rod-1}} out: changes the named equipment and contents only.",
+        "actions/#remove-stirring-rod/feedback/success": "The {{noun.stirring-rod-1}} is on the bench.",
+        "process/nodes/#tip-solid-node/description": "Tip all of the weighed {{word.solid}} from the {{item.weigh-boat-1}} into the clean {{noun.beaker-250ml-1}}.",
+        "process/nodes/#rinse-boat-node/description": "Hold the {{noun.weigh-boat-1}} over the {{noun.beaker-250ml-1}} and rinse it with three small squirts from the {{item.wash-bottle-1}}, so the last grains wash in.",
+        "process/nodes/#measure-water-node/title": "Measure the {{word.solvent}}",
+        "process/nodes/#measure-water-node/description": "Pour about {{config.solventVolumeMl}} mL of {{word.solvent}} from the {{item.water-bottle-1}} into the {{item.graduated-cylinder-1}}.",
+        "process/nodes/#measure-water-node/feedback/success": "Measure the {{word.solvent}} complete.",
+        "process/nodes/#measure-water-node/feedback/retry": "Review Measure the {{word.solvent}} and try again.",
+        "process/nodes/#add-water-node/title": "Add the {{word.solvent}}",
+        "process/nodes/#add-water-node/description": "Pour the measured {{word.solvent}} from the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}.",
+        "process/nodes/#add-water-node/feedback/success": "Add the {{word.solvent}} complete.",
+        "process/nodes/#add-water-node/feedback/retry": "Review Add the {{word.solvent}} and try again.",
+        "process/nodes/#place-stirring-rod-node/title": "Stand the {{noun.stirring-rod-1}} in",
+        "process/nodes/#place-stirring-rod-node/description": "Stand the glass {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}}.",
+        "process/nodes/#place-stirring-rod-node/feedback/success": "Stand the {{noun.stirring-rod-1}} in complete.",
+        "process/nodes/#place-stirring-rod-node/feedback/retry": "Review Stand the {{noun.stirring-rod-1}} in and try again.",
+        "process/nodes/#stir-to-dissolve-node/description": "Stir with the {{noun.stirring-rod-1}} until no {{word.solid}} is left.",
+        "process/nodes/#rinse-stirring-rod-node/title": "Rinse the {{noun.stirring-rod-1}}",
+        "process/nodes/#rinse-stirring-rod-node/description": "Lift the {{noun.stirring-rod-1}} a little and rinse it down into the {{noun.beaker-250ml-1}} with a squirt from the {{item.wash-bottle-1}}, so none of the solution on it is lost.",
+        "process/nodes/#rinse-stirring-rod-node/validation/#rinse-stirring-rod-node-done/label": "Rinse the {{noun.stirring-rod-1}} was completed.",
+        "process/nodes/#rinse-stirring-rod-node/feedback/success": "Rinse the {{noun.stirring-rod-1}} complete.",
+        "process/nodes/#rinse-stirring-rod-node/feedback/retry": "Review Rinse the {{noun.stirring-rod-1}} and try again.",
+        "process/nodes/#remove-stirring-rod-node/title": "Lift the {{noun.stirring-rod-1}} out",
+        "process/nodes/#remove-stirring-rod-node/description": "Lift the rinsed {{noun.stirring-rod-1}} out and lay it on the bench.",
+        "process/nodes/#remove-stirring-rod-node/feedback/success": "Lift the {{noun.stirring-rod-1}} out complete.",
+        "process/nodes/#remove-stirring-rod-node/feedback/retry": "Review Lift the {{noun.stirring-rod-1}} out and try again."
       }
     },
     {

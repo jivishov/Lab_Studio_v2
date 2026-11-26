@@ -1,0 +1,525 @@
+{
+  "id": "measured-portion-practice",
+  "title": "Pour a Measured Portion into a Test Tube",
+  "learningGoal": "Measure a portion of a solution with a graduated cylinder and pour all of it into a test tube.",
+  "requiredEquipment": [
+    "test-tube",
+    "graduated-cylinder-10ml",
+    "sample-bottle"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "standard-tube-1",
+        "definitionId": "test-tube",
+        "label": "Sample tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-10ml",
+        "label": "10 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "stock-bottle-1",
+        "definitionId": "sample-bottle",
+        "label": "0.400 M copper(II) standard",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.400 M copper(II) standard",
+          "solutes": [
+            {
+              "id": "copper-ii",
+              "label": "Copper(II)",
+              "amount": 0.016,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "copper-blue-solution",
+          "volumeMl": 40
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "place-tube",
+      "verb": "place",
+      "label": "Place the test tube",
+      "parameters": {
+        "equipmentDefinitionId": "test-tube",
+        "equipmentInstanceId": "standard-tube-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Place the test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The test tube is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Place the test tube",
+        "type": "dragToZone",
+        "sourceDefinitionId": "test-tube",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.select-clean-dry-receiving-vessel",
+      "equipmentRoleBindings": {
+        "receiving-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "place-cylinder",
+      "verb": "place",
+      "label": "Place the graduated cylinder",
+      "parameters": {
+        "equipmentDefinitionId": "graduated-cylinder-10ml",
+        "equipmentInstanceId": "graduated-cylinder-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Place the graduated cylinder: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The graduated cylinder is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Place the graduated cylinder",
+        "type": "dragToZone",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.variable-volume-device",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-10ml"
+      }
+    },
+    {
+      "id": "measure-stock",
+      "verb": "measureVolume",
+      "label": "Measure the copper(II) standard in the cylinder",
+      "parameters": {
+        "sourceInstanceId": "stock-bottle-1",
+        "targetInstanceId": "graduated-cylinder-1",
+        "measurementId": "stock-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the copper(II) standard in the cylinder: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The copper(II) standard is measured in the cylinder.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the copper(II) standard in the cylinder",
+        "type": "pourInto",
+        "sourceDefinitionId": "sample-bottle",
+        "targetDefinitionId": "graduated-cylinder-10ml"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-10ml",
+        "liquid-source": "sample-bottle"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.stockVolumeMl}}"
+      }
+    },
+    {
+      "id": "transfer-stock",
+      "verb": "transfer",
+      "label": "Pour the measured copper(II) standard into the test tube",
+      "parameters": {
+        "sourceInstanceId": "graduated-cylinder-1",
+        "targetInstanceId": "standard-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the measured copper(II) standard into the test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The measured copper(II) standard is in the test tube.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the measured copper(II) standard into the test tube",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder-10ml",
+        "receiving-vessel": "test-tube"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "stock-volume"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "place-tube-node",
+    "nodes": [
+      {
+        "id": "place-tube-node",
+        "type": "action",
+        "title": "Place the test tube",
+        "description": "Place a clean, dry tube on the bench.",
+        "actionId": "place-tube",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-tube-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-tube was completed.",
+            "actionId": "place-tube"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Place the test tube complete.",
+          "retry": "Review Place the test tube and try again."
+        }
+      },
+      {
+        "id": "place-cylinder-node",
+        "type": "action",
+        "title": "Place the graduated cylinder",
+        "description": "Place the cylinder on the bench.",
+        "actionId": "place-cylinder",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-cylinder-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-cylinder was completed.",
+            "actionId": "place-cylinder"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Place the graduated cylinder complete.",
+          "retry": "Review Place the graduated cylinder and try again."
+        }
+      },
+      {
+        "id": "measure-stock-node",
+        "type": "action",
+        "title": "Measure the portion",
+        "description": "Pour the copper(II) standard into the cylinder up to the {{config.stockVolumeMl}} mL line.",
+        "actionId": "measure-stock",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-stock-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the portion was recorded.",
+            "measurementId": "stock-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the portion complete.",
+          "retry": "Review Measure the portion and try again."
+        }
+      },
+      {
+        "id": "transfer-stock-node",
+        "type": "action",
+        "title": "Pour in the portion",
+        "description": "Pour all of the measured copper(II) standard from the cylinder into the tube.",
+        "actionId": "transfer-stock",
+        "config": {},
+        "validation": [
+          {
+            "id": "transfer-stock-node-done",
+            "type": "actionEvidence",
+            "label": "Action transfer-stock was completed.",
+            "actionId": "transfer-stock"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour in the portion complete.",
+          "retry": "Review Pour in the portion and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "place-tube-node",
+        "to": "place-cylinder-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "place-cylinder-node",
+        "to": "measure-stock-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "measure-stock-node",
+        "to": "transfer-stock-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "measured-portion-practice-success",
+      "type": "actionEvidence",
+      "label": "Action transfer-stock was completed.",
+      "actionId": "transfer-stock"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "practice-3d",
+      "technique",
+      "transfer",
+      "absorbance"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "place-tube-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "transfer-stock-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "receiving-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "standard-tube-1"
+        ]
+      },
+      {
+        "roleId": "variable-volume-measuring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-10ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "liquid-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "sample-bottle"
+        ],
+        "sourceInstanceIds": [
+          "stock-bottle-1"
+        ]
+      },
+      {
+        "roleId": "measured-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-10ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "stockVolumeMl",
+        "valueType": "number",
+        "required": true
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "stock-volume",
+        "kind": "measurement",
+        "actionId": "measure-stock",
+        "referenceId": "stock-volume"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "stock-volume"
+      ],
+      "requiredValidationRuleIds": [
+        "measured-portion-practice-success"
+      ]
+    },
+    "catalogDisposition": "standalone-practice",
+    "legacyActionEffects": []
+  }
+}

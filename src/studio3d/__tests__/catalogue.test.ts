@@ -47,6 +47,12 @@ describe("the parts library", () => {
       // The colour and absorbance pack (S19, 2026-11-22): one standard of a dilution series, then the spectrophotometer
       // zeroed on its blank and one sample's absorbance read; then the crystal violet fading started and one timed reading.
       "measured-dilution generic",
+      // The brass pack (S19 pack 8, 2026-11-26): the dilution in mol/L, a measured portion, the rinse into a flask and
+      // the metal dissolved in acid.
+      "measured-dilution-molar generic",
+      "measured-portion generic",
+      "quantitative-transfer generic",
+      "dissolving-in-acid generic",
       "photometer-blank generic",
       "photometer-reading generic",
       // The same reading in percent transmittance, for Blue #1 (2026-11-23, C22).
@@ -150,7 +156,9 @@ describe("the parts library", () => {
     // Indicator-Free pH Curve one: its default. Filter by Suction and Dry to Constant Mass (the vacuum pack, 2026-11-24)
     // two each: their defaults and presets. The qualitative tests pack (2026-11-25) eleven more: one default each.
     // The extraction and recovery pack (2026-11-26) two each: Separate Two Layers and Recover a Solid by Evaporating.
-    expect(techniques).toHaveLength(67);
+    // The brass pack (2026-11-26) two each: the dilution in mol/L, the measured portion, the rinse into a flask and the
+    // metal dissolved in acid.
+    expect(techniques).toHaveLength(75);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

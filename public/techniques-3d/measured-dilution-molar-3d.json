@@ -1,0 +1,1053 @@
+{
+  "id": "measured-dilution-molar-3d",
+  "title": "Mix a Dilution from Measured Volumes (mol/L)",
+  "learningGoal": "Make one standard of a dilution series: measure stock and water with a graduated cylinder into a test tube, mix it, and work out its concentration in mol/L.",
+  "requiredEquipment": [
+    "test-tube",
+    "graduated-cylinder-10ml",
+    "sample-bottle",
+    "wash-bottle",
+    "rubber-stopper-set"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "standard-tube-1",
+        "definitionId": "test-tube",
+        "label": "Standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-10ml",
+        "label": "10 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "stock-bottle-1",
+        "definitionId": "sample-bottle",
+        "label": "0.400 M copper(II) standard",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.400 M copper(II) standard",
+          "solutes": [
+            {
+              "id": "copper-ii",
+              "label": "Copper(II)",
+              "amount": 0.016,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "copper-blue-solution",
+          "volumeMl": 40
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      },
+      {
+        "id": "tube-stopper-1",
+        "definitionId": "rubber-stopper-set",
+        "label": "Tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "place-tube",
+      "verb": "place",
+      "label": "Place the test tube",
+      "parameters": {
+        "equipmentDefinitionId": "test-tube",
+        "equipmentInstanceId": "standard-tube-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Place the test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The test tube is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Place the test tube",
+        "type": "dragToZone",
+        "sourceDefinitionId": "test-tube",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.select-clean-dry-receiving-vessel",
+      "equipmentRoleBindings": {
+        "receiving-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "place-cylinder",
+      "verb": "place",
+      "label": "Place the graduated cylinder",
+      "parameters": {
+        "equipmentDefinitionId": "graduated-cylinder-10ml",
+        "equipmentInstanceId": "graduated-cylinder-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Place the graduated cylinder: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The graduated cylinder is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Place the graduated cylinder",
+        "type": "dragToZone",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.variable-volume-device",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-10ml"
+      }
+    },
+    {
+      "id": "measure-stock",
+      "verb": "measureVolume",
+      "label": "Measure the stock in the cylinder",
+      "parameters": {
+        "sourceInstanceId": "stock-bottle-1",
+        "targetInstanceId": "graduated-cylinder-1",
+        "measurementId": "stock-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the stock in the cylinder: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The stock is measured in the cylinder.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the stock in the cylinder",
+        "type": "pourInto",
+        "sourceDefinitionId": "sample-bottle",
+        "targetDefinitionId": "graduated-cylinder-10ml"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-10ml",
+        "liquid-source": "sample-bottle"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.stockVolumeMl}}"
+      }
+    },
+    {
+      "id": "transfer-stock",
+      "verb": "transfer",
+      "label": "Pour the measured stock into the test tube",
+      "parameters": {
+        "sourceInstanceId": "graduated-cylinder-1",
+        "targetInstanceId": "standard-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the measured stock into the test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The measured stock is in the test tube.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the measured stock into the test tube",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder-10ml",
+        "receiving-vessel": "test-tube"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "stock-volume"
+      }
+    },
+    {
+      "id": "measure-water",
+      "verb": "measureVolume",
+      "label": "Measure the water in the cylinder",
+      "parameters": {
+        "sourceInstanceId": "wash-bottle-1",
+        "targetInstanceId": "graduated-cylinder-1",
+        "measurementId": "water-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the water in the cylinder: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The water is measured in the cylinder.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the water in the cylinder",
+        "type": "pourInto",
+        "sourceDefinitionId": "wash-bottle",
+        "targetDefinitionId": "graduated-cylinder-10ml"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-10ml",
+        "liquid-source": "wash-bottle"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.waterVolumeMl}}"
+      }
+    },
+    {
+      "id": "add-water",
+      "verb": "dilute",
+      "label": "Pour the water into the test tube",
+      "parameters": {
+        "sourceInstanceId": "graduated-cylinder-1",
+        "targetInstanceId": "standard-tube-1",
+        "sourceDefinitionId": "graduated-cylinder-10ml"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the water into the test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The dilution is at its final volume.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "dilute"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the water into the test tube",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.dilute.record-resulting-final-volume",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder-10ml",
+        "receiving-vessel": "test-tube"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.finalVolumeMl}}",
+        "outputMeasurementId": "final-volume"
+      }
+    },
+    {
+      "id": "stopper-tube",
+      "verb": "place",
+      "label": "Stopper the test tube",
+      "parameters": {
+        "equipmentDefinitionId": "rubber-stopper-set",
+        "sourceDefinitionId": "rubber-stopper-set",
+        "targetDefinitionId": "test-tube",
+        "snapZoneId": "test-tube-stopper-seat",
+        "enforceInstanceIdentity": true,
+        "sourceInstanceId": "tube-stopper-1",
+        "targetInstanceId": "standard-tube-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Stopper the test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The test tube is stoppered.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Stopper the test tube",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "rubber-stopper-set",
+        "targetDefinitionId": "test-tube",
+        "snapZoneId": "test-tube-stopper-seat"
+      },
+      "atomId": "atom.place.stopper-vessel",
+      "equipmentRoleBindings": {
+        "vessel-stopper": "rubber-stopper-set",
+        "final-volume-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "invert-to-mix",
+      "verb": "mix",
+      "label": "Invert the test tube to mix",
+      "parameters": {
+        "mixOperation": "invert",
+        "vesselInstanceId": "standard-tube-1",
+        "sourceInstanceId": "standard-tube-1",
+        "vesselDefinitionId": "test-tube",
+        "inversions": 10,
+        "tag": "dilution-mixed-by-inversion",
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "test-tube",
+        "attachmentChildDefinitionId": "rubber-stopper-set",
+        "attachmentSnapZoneId": "test-tube-stopper-seat",
+        "attachmentParentInstanceId": "standard-tube-1",
+        "attachmentChildInstanceId": "tube-stopper-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Invert the test tube to mix: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The dilution is mixed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "mix"
+      ],
+      "interaction": {
+        "accessibleLabel": "Invert the test tube to mix",
+        "type": "recordNotebook",
+        "valueParameter": "tag"
+      },
+      "atomId": "atom.mix.invert-stoppered-vessel",
+      "equipmentRoleBindings": {
+        "final-volume-vessel": "test-tube",
+        "vessel-stopper": "rubber-stopper-set"
+      }
+    },
+    {
+      "id": "calculate-diluted-concentration",
+      "verb": "calculate",
+      "label": "Calculate the diluted concentration",
+      "parameters": {
+        "calculationId": "diluted-concentration",
+        "template": "dilutedConcentration",
+        "unit": "M",
+        "stockConcentration": "{{config.stockConcentrationM}}",
+        "stockVolumeMeasurementId": "stock-volume",
+        "finalVolumeMeasurementId": "final-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Calculate the diluted concentration: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The diluted concentration is calculated.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [],
+      "interaction": {
+        "accessibleLabel": "Calculate the diluted concentration",
+        "type": "submitCalculation",
+        "valueParameter": "calculationId"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "place-tube-node",
+    "nodes": [
+      {
+        "id": "place-tube-node",
+        "type": "action",
+        "title": "Place the test tube",
+        "description": "Place a clean, dry tube on the bench.",
+        "actionId": "place-tube",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-tube-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-tube was completed.",
+            "actionId": "place-tube"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Place the test tube complete.",
+          "retry": "Review Place the test tube and try again."
+        }
+      },
+      {
+        "id": "place-cylinder-node",
+        "type": "action",
+        "title": "Place the graduated cylinder",
+        "description": "Place the cylinder on the bench.",
+        "actionId": "place-cylinder",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-cylinder-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-cylinder was completed.",
+            "actionId": "place-cylinder"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Place the graduated cylinder complete.",
+          "retry": "Review Place the graduated cylinder and try again."
+        }
+      },
+      {
+        "id": "measure-stock-node",
+        "type": "action",
+        "title": "Measure the stock",
+        "description": "Pour the {{config.stockConcentrationM}} M copper(II) standard into the cylinder up to the {{config.stockVolumeMl}} mL line.",
+        "actionId": "measure-stock",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-stock-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the stock was recorded.",
+            "measurementId": "stock-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the stock complete.",
+          "retry": "Review Measure the stock and try again."
+        }
+      },
+      {
+        "id": "transfer-stock-node",
+        "type": "action",
+        "title": "Pour in the stock",
+        "description": "Pour all of the measured copper(II) standard from the cylinder into the tube.",
+        "actionId": "transfer-stock",
+        "config": {},
+        "validation": [
+          {
+            "id": "transfer-stock-node-done",
+            "type": "actionEvidence",
+            "label": "Action transfer-stock was completed.",
+            "actionId": "transfer-stock"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour in the stock complete.",
+          "retry": "Review Pour in the stock and try again."
+        }
+      },
+      {
+        "id": "measure-water-node",
+        "type": "action",
+        "title": "Measure the water",
+        "description": "Measure {{config.waterVolumeMl}} mL of deionized water in the same cylinder.",
+        "actionId": "measure-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-water-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the water was recorded.",
+            "measurementId": "water-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the water complete.",
+          "retry": "Review Measure the water and try again."
+        }
+      },
+      {
+        "id": "add-water-node",
+        "type": "action",
+        "title": "Pour in the water",
+        "description": "Pour the water into the tube, to a total of {{config.finalVolumeMl}} mL.",
+        "actionId": "add-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "add-water-node-done",
+            "type": "measurementRecorded",
+            "label": "Pour in the water was recorded.",
+            "measurementId": "final-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour in the water complete.",
+          "retry": "Review Pour in the water and try again."
+        }
+      },
+      {
+        "id": "stopper-tube-node",
+        "type": "action",
+        "title": "Stopper the test tube",
+        "description": "Twist the rubber stopper gently into the mouth of the tube.",
+        "actionId": "stopper-tube",
+        "config": {},
+        "validation": [
+          {
+            "id": "stopper-tube-node-done",
+            "type": "actionEvidence",
+            "label": "Action stopper-tube was completed.",
+            "actionId": "stopper-tube"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Stopper the test tube complete.",
+          "retry": "Review Stopper the test tube and try again."
+        }
+      },
+      {
+        "id": "invert-to-mix-node",
+        "type": "action",
+        "title": "Invert to mix",
+        "description": "Holding the stopper in place, turn the tube upside down and back about ten times, so the dilution is uniform.",
+        "actionId": "invert-to-mix",
+        "config": {},
+        "validation": [
+          {
+            "id": "invert-to-mix-node-done",
+            "type": "notebookEntry",
+            "label": "Invert to mix was completed.",
+            "notebookTag": "dilution-mixed-by-inversion"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Invert to mix complete.",
+          "retry": "Review Invert to mix and try again."
+        }
+      },
+      {
+        "id": "calculate-diluted-concentration-node",
+        "type": "action",
+        "title": "Calculate the diluted concentration",
+        "description": "Calculate the concentration of the dilution in mol/L from the stock's concentration, the stock volume and the final volume.",
+        "actionId": "calculate-diluted-concentration",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-diluted-concentration-node-done",
+            "type": "actionEvidence",
+            "label": "Action calculate-diluted-concentration was completed.",
+            "actionId": "calculate-diluted-concentration"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Calculate the diluted concentration complete.",
+          "retry": "Review Calculate the diluted concentration and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "place-tube-node",
+        "to": "place-cylinder-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "place-cylinder-node",
+        "to": "measure-stock-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "measure-stock-node",
+        "to": "transfer-stock-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "transfer-stock-node",
+        "to": "measure-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "measure-water-node",
+        "to": "add-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "add-water-node",
+        "to": "stopper-tube-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "stopper-tube-node",
+        "to": "invert-to-mix-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "invert-to-mix-node",
+        "to": "calculate-diluted-concentration-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "measured-dilution-molar-practice-success",
+      "type": "actionEvidence",
+      "label": "Action calculate-diluted-concentration was completed.",
+      "actionId": "calculate-diluted-concentration"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "technique",
+      "dilution",
+      "absorbance"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "place-tube-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "calculate-diluted-concentration-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "receiving-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "standard-tube-1"
+        ]
+      },
+      {
+        "roleId": "variable-volume-measuring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-10ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "liquid-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "sample-bottle",
+          "wash-bottle"
+        ],
+        "sourceInstanceIds": [
+          "stock-bottle-1",
+          "wash-bottle-1"
+        ]
+      },
+      {
+        "roleId": "measured-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-10ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "vessel-stopper",
+        "required": true,
+        "allowedDefinitionIds": [
+          "rubber-stopper-set"
+        ],
+        "sourceInstanceIds": [
+          "tube-stopper-1"
+        ]
+      },
+      {
+        "roleId": "final-volume-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "standard-tube-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "stockVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "waterVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "finalVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "stockConcentrationM",
+        "valueType": "number",
+        "required": true
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "stock-volume",
+        "kind": "measurement",
+        "actionId": "measure-stock",
+        "referenceId": "stock-volume"
+      },
+      {
+        "id": "water-volume",
+        "kind": "measurement",
+        "actionId": "measure-water",
+        "referenceId": "water-volume"
+      },
+      {
+        "id": "final-volume",
+        "kind": "measurement",
+        "actionId": "add-water",
+        "referenceId": "final-volume"
+      },
+      {
+        "id": "diluted-concentration",
+        "kind": "calculation",
+        "actionId": "calculate-diluted-concentration",
+        "referenceId": "diluted-concentration"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "stock-volume",
+        "water-volume",
+        "final-volume",
+        "diluted-concentration"
+      ],
+      "requiredValidationRuleIds": [
+        "measured-dilution-molar-practice-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "calculate-diluted-concentration",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

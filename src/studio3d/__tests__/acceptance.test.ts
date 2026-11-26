@@ -226,6 +226,50 @@ const PARTS: Record<string, ExpectedPart> = {
     "wash-bottle-1 as distilled-water-bottle",
     "wash-bottle-1 as sample-bottle-1l",
   ], "completes in 9 steps", []),
+  // The brass pack (S19 pack 8, 2026-11-26): the same dilution worked out in mol/L, a measured portion poured into a
+  // tube without water, and a solution rinsed whole into a volumetric flask. The flask, funnel, pipette and stopper of
+  // the rinse have one kind each; the solution may come in any beaker or flask that pours.
+  ...eachKind("ok", "Mix a Dilution from Measured Volumes (mol/L)", "measured-dilution-molar-practice", [
+    "graduated-cylinder-1 as graduated-cylinder",
+    "graduated-cylinder-1 as graduated-cylinder-25ml",
+    "stock-bottle-1 as naoh-bottle",
+    "stock-bottle-1 as reagent-bottle",
+    "stock-bottle-1 as sample-bottle-1l",
+    "stock-bottle-1 as volumetric-flask",
+    "stock-bottle-1 as wash-bottle",
+    "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as sample-bottle-1l",
+  ], "completes in 9 steps", []),
+  ...eachKind("ok", "Pour a Measured Portion into a Test Tube", "measured-portion-practice", [
+    "graduated-cylinder-1 as graduated-cylinder",
+    "graduated-cylinder-1 as graduated-cylinder-25ml",
+    "stock-bottle-1 as naoh-bottle",
+    "stock-bottle-1 as reagent-bottle",
+    "stock-bottle-1 as sample-bottle-1l",
+    "stock-bottle-1 as volumetric-flask",
+    "stock-bottle-1 as wash-bottle",
+  ], "completes in 4 steps", []),
+  ...eachKind("ok", "Rinse a Solution into a Volumetric Flask", "quantitative-transfer-practice", [
+    "beaker-250ml-1 as beaker-100ml",
+    "beaker-250ml-1 as beaker-150ml",
+    "beaker-250ml-1 as erlenmeyer-flask-125ml",
+    "beaker-250ml-1 as erlenmeyer-flask-250ml",
+    "wash-bottle-1 as distilled-water-bottle",
+    "water-beaker-1 as beaker-100ml",
+    "water-beaker-1 as beaker-250ml",
+  ], "completes in 12 steps", []),
+  // Dissolve a Solid with brass and nitric acid: the acid's bottle may be any but the two printed with water or
+  // 2-propanol, and about 6 mL fits the 10 mL cylinder too.
+  ...eachKind("ok", "Dissolve a Metal in Acid", "dissolving-in-acid-practice", [
+    "water-bottle-1 as naoh-bottle",
+    "water-bottle-1 as sample-bottle",
+    "water-bottle-1 as sample-bottle-1l",
+    "water-bottle-1 as volumetric-flask",
+    "water-bottle-1 as wash-bottle",
+    "graduated-cylinder-1 as graduated-cylinder",
+    "graduated-cylinder-1 as graduated-cylinder-10ml",
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 9 steps", []),
   // The spectrophotometer zeroed on its blank, and one sample's absorbance read (the absorbance pack, 2026-11-22). Each
   // job has one kind: the reading pours from a test tube, which a bottle, standing on the bench, cannot stand in for.
   ...eachKind("ok", "Blank the Spectrophotometer", "photometer-blank-practice", [], "completes in 5 steps", []),

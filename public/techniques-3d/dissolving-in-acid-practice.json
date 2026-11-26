@@ -1,0 +1,1084 @@
+{
+  "id": "dissolving-in-acid-practice",
+  "title": "Dissolve a Metal in Acid",
+  "learningGoal": "Dissolve a weighed metal in a measured portion of acid in the fume hood: tip it into a beaker and rinse it in, add the acid, and stir until no metal is left.",
+  "requiredEquipment": [
+    "beaker-250ml",
+    "weigh-boat",
+    "reagent-bottle",
+    "graduated-cylinder-25ml",
+    "stirring-rod",
+    "wash-bottle"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "beaker-250ml-1",
+        "definitionId": "beaker-250ml",
+        "label": "Beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "weigh-boat-1",
+        "definitionId": "weigh-boat",
+        "label": "Weighing boat",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Brass",
+          "solutes": [
+            {
+              "id": "brass",
+              "label": "Brass",
+              "amount": "{{config.soluteMassG}}",
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "brass-sample",
+          "massG": "{{config.soluteMassG}}"
+        }
+      },
+      {
+        "id": "water-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Nitric acid, 15.8 M",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Nitric acid, 15.8 M",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 100
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-25ml",
+        "label": "25 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "stirring-rod-1",
+        "definitionId": "stirring-rod",
+        "label": "Stirring rod",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "tip-solid",
+      "verb": "transfer",
+      "label": "Tip the brass into the beaker",
+      "parameters": {
+        "sourceDefinitionId": "weigh-boat",
+        "sourceInstanceId": "weigh-boat-1",
+        "targetDefinitionId": "beaker-250ml",
+        "targetInstanceId": "beaker-250ml-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Tip the brass into the beaker: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The brass is in the beaker.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Tip the brass into the beaker",
+        "type": "pourInto",
+        "sourceDefinitionId": "weigh-boat",
+        "targetDefinitionId": "beaker-250ml"
+      },
+      "atomId": "atom.transfer.weighed-sample-to-vessel",
+      "equipmentRoleBindings": {
+        "weighed-sample-source": "weigh-boat",
+        "receiving-vessel": "beaker-250ml"
+      },
+      "solidTransfer": {
+        "mode": "whole-remaining",
+        "destinationRepresentation": "physical",
+        "requireNonEmptySource": true
+      }
+    },
+    {
+      "id": "rinse-boat",
+      "verb": "rinse",
+      "label": "Rinse the boat into the beaker",
+      "parameters": {
+        "sourceDefinitionId": "wash-bottle",
+        "sourceInstanceId": "wash-bottle-1",
+        "targetDefinitionId": "weigh-boat",
+        "targetInstanceId": "weigh-boat-1",
+        "washingsReceiverInstanceId": "beaker-250ml-1",
+        "washingsReceiverDefinitionId": "beaker-250ml",
+        "rinseType": "quantitative-transfer",
+        "rinsePortions": 3,
+        "tag": "boat-rinsed-into-beaker"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Rinse the boat into the beaker: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The boat is rinsed into the beaker.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "rinse"
+      ],
+      "interaction": {
+        "accessibleLabel": "Rinse the boat into the beaker",
+        "type": "rinseTarget",
+        "sourceDefinitionId": "wash-bottle",
+        "targetDefinitionId": "weigh-boat"
+      },
+      "atomId": "atom.rinse.quantitative-transfer",
+      "equipmentRoleBindings": {
+        "rinse-water-source": "wash-bottle",
+        "rinsed-vessel": "weigh-boat",
+        "receiving-vessel": "beaker-250ml"
+      }
+    },
+    {
+      "id": "measure-water",
+      "verb": "measureVolume",
+      "label": "Measure the nitric acid",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "sourceInstanceId": "water-bottle-1",
+        "targetDefinitionId": "graduated-cylinder-25ml",
+        "targetInstanceId": "graduated-cylinder-1",
+        "measurementId": "solvent-volume",
+        "volumeMl": "{{config.solventVolumeMl}}",
+        "tolerance": 1
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the nitric acid: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The nitric acid is measured in the cylinder.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the nitric acid",
+        "type": "pourInto",
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "graduated-cylinder-25ml",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-25ml",
+        "liquid-source": "reagent-bottle"
+      }
+    },
+    {
+      "id": "add-water",
+      "verb": "transfer",
+      "label": "Pour the nitric acid into the beaker",
+      "parameters": {
+        "sourceDefinitionId": "graduated-cylinder-25ml",
+        "sourceInstanceId": "graduated-cylinder-1",
+        "targetDefinitionId": "beaker-250ml",
+        "targetInstanceId": "beaker-250ml-1",
+        "volumeMl": "{{config.solventVolumeMl}}"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the nitric acid into the beaker: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The nitric acid is in the beaker with the brass.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the nitric acid into the beaker",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder-25ml",
+        "targetDefinitionId": "beaker-250ml",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder-25ml",
+        "receiving-vessel": "beaker-250ml"
+      }
+    },
+    {
+      "id": "place-stirring-rod",
+      "verb": "place",
+      "label": "Stand the stirring rod in the beaker",
+      "parameters": {
+        "equipmentDefinitionId": "stirring-rod",
+        "equipmentInstanceId": "stirring-rod-1",
+        "targetDefinitionId": "beaker-250ml",
+        "targetInstanceId": "beaker-250ml-1",
+        "location": "snapZone",
+        "snapZoneId": "beaker-250ml-stirring-rod-rest"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Stand the stirring rod in the beaker: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The rod stands in the beaker.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.stirring-rod-in-vessel",
+      "equipmentRoleBindings": {
+        "stirring-device": "stirring-rod",
+        "precipitation-vessel": "beaker-250ml"
+      }
+    },
+    {
+      "id": "stir-to-dissolve",
+      "verb": "dissolve",
+      "label": "Stir until the brass dissolves",
+      "parameters": {
+        "targetDefinitionId": "beaker-250ml",
+        "targetInstanceId": "beaker-250ml-1",
+        "mixOperation": "stir",
+        "dissolveSoluteId": "{{config.soluteId}}",
+        "solutionLabel": "{{config.solutionLabel}}",
+        "visualState": "{{config.solutionLook}}",
+        "tag": "dissolved-by-stirring",
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "beaker-250ml",
+        "attachmentChildDefinitionId": "stirring-rod",
+        "attachmentSnapZoneId": "beaker-250ml-stirring-rod-rest",
+        "attachmentParentInstanceId": "beaker-250ml-1",
+        "attachmentChildInstanceId": "stirring-rod-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Stir until the brass dissolves: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The brass has dissolved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "dissolve"
+      ],
+      "interaction": {
+        "accessibleLabel": "Stir until the brass dissolves",
+        "type": "recordNotebook",
+        "valueParameter": "tag"
+      },
+      "atomId": "atom.dissolve.solid-in-solvent",
+      "equipmentRoleBindings": {
+        "receiving-vessel": "beaker-250ml",
+        "stirring-device": "stirring-rod"
+      }
+    },
+    {
+      "id": "observe-solution",
+      "verb": "observe",
+      "label": "Record what the solution looks like",
+      "parameters": {
+        "note": "{{config.solutionObservation}}",
+        "tag": "solution-observation"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record what the solution looks like: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Observation recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ]
+    },
+    {
+      "id": "rinse-stirring-rod",
+      "verb": "rinse",
+      "label": "Rinse the rod into the beaker",
+      "parameters": {
+        "sourceDefinitionId": "wash-bottle",
+        "sourceInstanceId": "wash-bottle-1",
+        "targetDefinitionId": "stirring-rod",
+        "targetInstanceId": "stirring-rod-1",
+        "washingsReceiverInstanceId": "beaker-250ml-1",
+        "washingsReceiverDefinitionId": "beaker-250ml",
+        "rinseType": "quantitative-transfer",
+        "tag": "stirring-rod-rinsed"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Rinse the rod into the beaker: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The solution on the rod is washed back into the beaker.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "rinse"
+      ],
+      "interaction": {
+        "accessibleLabel": "Rinse the rod into the beaker",
+        "type": "rinseTarget",
+        "sourceDefinitionId": "wash-bottle",
+        "targetDefinitionId": "stirring-rod"
+      },
+      "atomId": "atom.rinse.stirring-rod-into-vessel",
+      "equipmentRoleBindings": {
+        "rinse-water-source": "wash-bottle",
+        "stirring-device": "stirring-rod",
+        "receiving-vessel": "beaker-250ml"
+      }
+    },
+    {
+      "id": "remove-stirring-rod",
+      "verb": "place",
+      "label": "Lift the stirring rod out",
+      "parameters": {
+        "equipmentDefinitionId": "stirring-rod",
+        "equipmentInstanceId": "stirring-rod-1",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Lift the stirring rod out: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The rod is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.remove-stirring-rod",
+      "equipmentRoleBindings": {
+        "stirring-device": "stirring-rod",
+        "precipitation-vessel": "beaker-250ml"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "tip-solid-node",
+    "nodes": [
+      {
+        "id": "tip-solid-node",
+        "type": "action",
+        "title": "Tip in the solid",
+        "description": "Tip all of the weighed brass from the weighing boat into the clean beaker.",
+        "actionId": "tip-solid",
+        "config": {},
+        "validation": [
+          {
+            "id": "tip-solid-node-done",
+            "type": "actionEvidence",
+            "label": "Action tip-solid was completed.",
+            "actionId": "tip-solid"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Tip in the solid complete.",
+          "retry": "Review Tip in the solid and try again."
+        }
+      },
+      {
+        "id": "rinse-boat-node",
+        "type": "action",
+        "title": "Rinse the boat",
+        "description": "Hold the boat over the beaker and rinse it with three small squirts from the wash bottle, so the last grains wash in.",
+        "actionId": "rinse-boat",
+        "config": {},
+        "validation": [
+          {
+            "id": "rinse-boat-node-done",
+            "type": "notebookEntry",
+            "label": "Rinse the boat was completed.",
+            "notebookTag": "boat-rinsed-into-beaker"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Rinse the boat complete.",
+          "retry": "Review Rinse the boat and try again."
+        }
+      },
+      {
+        "id": "measure-water-node",
+        "type": "action",
+        "title": "Measure the nitric acid",
+        "description": "Pour about {{config.solventVolumeMl}} mL of nitric acid from the nitric acid, 15.8 M into the 25 mL graduated cylinder.",
+        "actionId": "measure-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-water-node-done",
+            "type": "actionEvidence",
+            "label": "Action measure-water was completed.",
+            "actionId": "measure-water"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the nitric acid complete.",
+          "retry": "Review Measure the nitric acid and try again."
+        }
+      },
+      {
+        "id": "add-water-node",
+        "type": "action",
+        "title": "Add the nitric acid",
+        "description": "Pour the measured nitric acid from the cylinder into the beaker.",
+        "actionId": "add-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "add-water-node-done",
+            "type": "actionEvidence",
+            "label": "Action add-water was completed.",
+            "actionId": "add-water"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Add the nitric acid complete.",
+          "retry": "Review Add the nitric acid and try again."
+        }
+      },
+      {
+        "id": "place-stirring-rod-node",
+        "type": "action",
+        "title": "Stand the rod in",
+        "description": "Stand the glass stirring rod in the beaker.",
+        "actionId": "place-stirring-rod",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-stirring-rod-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-stirring-rod was completed.",
+            "actionId": "place-stirring-rod"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Stand the rod in complete.",
+          "retry": "Review Stand the rod in and try again."
+        }
+      },
+      {
+        "id": "stir-to-dissolve-node",
+        "type": "action",
+        "title": "Stir to dissolve",
+        "description": "Stir with the rod until no brass is left.",
+        "actionId": "stir-to-dissolve",
+        "config": {},
+        "validation": [
+          {
+            "id": "stir-to-dissolve-node-done",
+            "type": "notebookEntry",
+            "label": "Stir to dissolve was completed.",
+            "notebookTag": "dissolved-by-stirring"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Stir to dissolve complete.",
+          "retry": "Review Stir to dissolve and try again."
+        }
+      },
+      {
+        "id": "observe-solution-node",
+        "type": "observation",
+        "title": "Record what you see",
+        "description": "Look at the solution and record what you see in your notebook.",
+        "actionId": "observe-solution",
+        "config": {},
+        "validation": [
+          {
+            "id": "observe-solution-node-done",
+            "type": "actionEvidence",
+            "label": "Action observe-solution was completed.",
+            "actionId": "observe-solution"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record what you see complete.",
+          "retry": "Review Record what you see and try again."
+        }
+      },
+      {
+        "id": "rinse-stirring-rod-node",
+        "type": "action",
+        "title": "Rinse the rod",
+        "description": "Lift the rod a little and rinse it down into the beaker with a squirt from the wash bottle, so none of the solution on it is lost.",
+        "actionId": "rinse-stirring-rod",
+        "config": {},
+        "validation": [
+          {
+            "id": "rinse-stirring-rod-node-done",
+            "type": "notebookEntry",
+            "label": "Rinse the rod was completed.",
+            "notebookTag": "stirring-rod-rinsed"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Rinse the rod complete.",
+          "retry": "Review Rinse the rod and try again."
+        }
+      },
+      {
+        "id": "remove-stirring-rod-node",
+        "type": "action",
+        "title": "Lift the rod out",
+        "description": "Lift the rinsed rod out and lay it on the bench.",
+        "actionId": "remove-stirring-rod",
+        "config": {},
+        "validation": [
+          {
+            "id": "remove-stirring-rod-node-done",
+            "type": "actionEvidence",
+            "label": "Action remove-stirring-rod was completed.",
+            "actionId": "remove-stirring-rod"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Lift the rod out complete.",
+          "retry": "Review Lift the rod out and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "tip-solid-node",
+        "to": "rinse-boat-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "rinse-boat-node",
+        "to": "measure-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "measure-water-node",
+        "to": "add-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "add-water-node",
+        "to": "place-stirring-rod-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "place-stirring-rod-node",
+        "to": "stir-to-dissolve-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "stir-to-dissolve-node",
+        "to": "observe-solution-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "observe-solution-node",
+        "to": "rinse-stirring-rod-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "rinse-stirring-rod-node",
+        "to": "remove-stirring-rod-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "dissolving-in-acid-practice-success",
+      "type": "actionEvidence",
+      "label": "Action observe-solution was completed.",
+      "actionId": "observe-solution"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "practice-3d",
+      "solution",
+      "dissolving",
+      "acid"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "tip-solid-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "remove-stirring-rod-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "weighed-sample-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "weigh-boat"
+        ],
+        "sourceInstanceIds": [
+          "weigh-boat-1"
+        ]
+      },
+      {
+        "roleId": "receiving-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-250ml"
+        ],
+        "sourceInstanceIds": [
+          "beaker-250ml-1"
+        ]
+      },
+      {
+        "roleId": "rinse-water-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "wash-bottle"
+        ],
+        "sourceInstanceIds": [
+          "wash-bottle-1"
+        ]
+      },
+      {
+        "roleId": "rinsed-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "weigh-boat"
+        ],
+        "sourceInstanceIds": [
+          "weigh-boat-1"
+        ]
+      },
+      {
+        "roleId": "variable-volume-measuring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-25ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "liquid-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "reagent-bottle"
+        ],
+        "sourceInstanceIds": [
+          "water-bottle-1"
+        ]
+      },
+      {
+        "roleId": "measured-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-25ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "stirring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "stirring-rod"
+        ],
+        "sourceInstanceIds": [
+          "stirring-rod-1"
+        ]
+      },
+      {
+        "roleId": "precipitation-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-250ml"
+        ],
+        "sourceInstanceIds": [
+          "beaker-250ml-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "soluteMassG",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "soluteId",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "id": "solventVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "solutionObservation",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "id": "solutionLabel",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "id": "solutionLook",
+        "valueType": "string",
+        "required": true
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "dissolved-by-stirring",
+        "kind": "notebook",
+        "actionId": "stir-to-dissolve",
+        "referenceId": "dissolved-by-stirring"
+      },
+      {
+        "id": "solution-observation",
+        "kind": "notebook",
+        "actionId": "observe-solution",
+        "referenceId": "solution-observation"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "dissolved-by-stirring",
+        "solution-observation"
+      ],
+      "requiredValidationRuleIds": [
+        "dissolving-in-acid-practice-success"
+      ]
+    },
+    "catalogDisposition": "standalone-practice",
+    "legacyActionEffects": [
+      {
+        "actionId": "observe-solution",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 import { applyPreset, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
 import { action, emptyContents, evidenceEffect, item, node, technique } from "../common.mjs";
+import { volumetricSteps } from "./volumetricSteps.mjs";
 
 /**
  * Make a Solution, a generic part (stage S19, the weighing and solutions pack, 2026-11-22). The steps are Pack 1's
@@ -47,67 +48,14 @@ const equipment = [
   item(STOPPER, "rubber-stopper-set", "Flask stopper"),
 ];
 
-// The steps made while the funnel sits in the flask's neck.
-const FUNNEL_SEATED = {
-  requiredAttachmentState: "attached",
-  attachmentParentDefinitionId: "volumetric-flask",
-  attachmentChildDefinitionId: "funnel",
-  attachmentSnapZoneId: "volumetric-flask-funnel-seat",
-  attachmentParentInstanceId: FLASK,
-  attachmentChildInstanceId: FUNNEL,
-};
-const rinse = (id, label, targetInstanceId, targetDefinitionId, tag, success) => action(id, "rinse", label, {
-  sourceDefinitionId: "wash-bottle",
-  sourceInstanceId: WASH,
-  targetDefinitionId,
-  targetInstanceId,
-  washingsReceiverInstanceId: FLASK,
-  washingsReceiverDefinitionId: "volumetric-flask",
-  rinseType: "quantitative-transfer",
-  rinsePortions: 3,
-  tag,
-  ...FUNNEL_SEATED,
-}, {
-  atomId: "atom.rinse.quantitative-transfer",
-  interaction: { type: "rinseTarget", sourceDefinitionId: "wash-bottle", targetDefinitionId },
-  roles: { "rinse-water-source": "wash-bottle", "rinsed-vessel": targetDefinitionId, "receiving-vessel": "volumetric-flask" },
-  success,
-});
-const fill = (id, label, fraction, success) => ({
-  ...action(id, "transfer", label, { sourceInstanceId: WASH, targetInstanceId: FLASK, solventAddition: true }, {
-    atomId: "atom.transfer.unmeasured-solvent",
-    interaction: { type: "pourInto", sourceDefinitionId: "wash-bottle", targetDefinitionId: "volumetric-flask" },
-    roles: { "liquid-source": "wash-bottle", "receiving-vessel": "volumetric-flask" },
-    success,
-  }),
-  volume: { source: "target-fill-fraction", fraction },
-});
+// The flask, funnel, rinse, fill, mark, stopper and inversion steps, shared with Rinse a Solution into a Volumetric
+// Flask since the brass pack (volumetricSteps.mjs).
+const flaskSteps = volumetricSteps({ flask: FLASK, funnel: FUNNEL, wash: WASH, water: WATER, pipette: PIPETTE, stopper: STOPPER });
+const { FUNNEL_SEATED, rinse, fill } = flaskSteps;
 
 const actions = [
-  action("place-flask", "place", "Place the volumetric flask", {
-    equipmentDefinitionId: "volumetric-flask",
-    equipmentInstanceId: FLASK,
-    location: "workbench",
-  }, {
-    atomId: "atom.place.select-clean-dry-receiving-vessel",
-    interaction: { type: "dragToZone", sourceDefinitionId: "volumetric-flask", stationId: "workbench" },
-    roles: { "receiving-vessel": "volumetric-flask" },
-    success: "The volumetric flask is on the bench.",
-  }),
-  action("seat-funnel", "place", "Seat the filling funnel in the flask", {
-    equipmentDefinitionId: "funnel",
-    sourceDefinitionId: "funnel",
-    targetDefinitionId: "volumetric-flask",
-    snapZoneId: "volumetric-flask-funnel-seat",
-    enforceInstanceIdentity: true,
-    sourceInstanceId: FUNNEL,
-    targetInstanceId: FLASK,
-  }, {
-    atomId: "atom.place.filling-funnel",
-    interaction: { type: "snapIntoTarget", sourceDefinitionId: "funnel", targetDefinitionId: "volumetric-flask", snapZoneId: "volumetric-flask-funnel-seat" },
-    roles: { "narrow-necked-vessel": "volumetric-flask", "filling-funnel": "funnel" },
-    success: "The funnel is seated in the neck of the flask.",
-  }),
+  flaskSteps.placeFlask,
+  flaskSteps.seatFunnel,
   {
     ...action("tip-solid-into-funnel", "transfer", "Tip the sodium carbonate into the funnel", {
       sourceDefinitionId: "weigh-boat",
@@ -124,20 +72,8 @@ const actions = [
     solidTransfer: { mode: "whole-remaining", destinationRepresentation: "physical", requireNonEmptySource: true },
   },
   rinse("rinse-boat-into-funnel", "Rinse the weighing boat into the funnel", BOAT, "weigh-boat", "boat-rinsed-into-flask", "The boat is rinsed into the flask."),
-  rinse("rinse-funnel-into-flask", "Rinse the funnel into the flask", FUNNEL, "funnel", "funnel-rinsed-into-flask", "The funnel is rinsed into the flask."),
-  action("remove-funnel", "place", "Remove the filling funnel", {
-    equipmentDefinitionId: "funnel",
-    sourceDefinitionId: "funnel",
-    location: "workbench",
-    ...FUNNEL_SEATED,
-    enforceInstanceIdentity: true,
-    sourceInstanceId: FUNNEL,
-  }, {
-    atomId: "atom.place.remove-filling-funnel",
-    interaction: { type: "dragToZone", sourceDefinitionId: "funnel", stationId: "workbench" },
-    roles: { "narrow-necked-vessel": "volumetric-flask", "filling-funnel": "funnel" },
-    success: "The funnel is out of the flask and on the bench.",
-  }),
+  flaskSteps.rinseFunnel,
+  flaskSteps.removeFunnel,
   fill("fill-water-half", "Fill the flask about half full", 0.5, "The flask is about half full."),
   action("swirl-to-dissolve", "dissolve", "Swirl to dissolve the sodium carbonate", {
     targetDefinitionId: "volumetric-flask",
@@ -152,96 +88,33 @@ const actions = [
     roles: { "final-volume-vessel": "volumetric-flask" },
     success: "The sodium carbonate has dissolved.",
   }),
-  fill("fill-water-below-mark", "Fill with water to just below the mark", 0.99, "The flask is filled to just below the mark."),
-  {
-    ...action("draw-water-into-pipette", "transfer", "Draw deionized water into a dropping pipette", {
-      sourceInstanceId: WATER,
-      targetInstanceId: PIPETTE,
-    }, {
-      atomId: "atom.transfer.draw-into-transfer-pipette",
-      interaction: { type: "pourInto", sourceDefinitionId: "beaker-150ml", targetDefinitionId: "beral-pipette" },
-      roles: { "pipette-liquid-source": "beaker-150ml", "transfer-pipette": "beral-pipette" },
-      success: "The dropping pipette holds deionized water.",
-    }),
-    volume: { source: "target-fill-fraction", fraction: 1 },
-  },
-  action("bring-to-mark-dropwise", "transfer", "Bring the flask to the mark drop by drop", {
-    sourceInstanceId: PIPETTE,
-    targetInstanceId: FLASK,
-    sourceDefinitionId: "beral-pipette",
-    targetDefinitionId: "volumetric-flask",
-    markDispense: "target",
-    markVolumeMl: 100,
-    dropVolumeMl: 0.05,
-    solventAddition: true,
-    outputMeasurementId: "final-volume",
-    outputLabel: "Final volume",
-  }, {
-    atomId: "atom.dilute.dropwise-to-mark",
-    interaction: { type: "dispenseDrops", sourceDefinitionId: "beral-pipette", targetDefinitionId: "volumetric-flask" },
-    roles: { "transfer-pipette": "beral-pipette", "final-volume-vessel": "volumetric-flask" },
-    success: "The flask is at the mark.",
-  }),
-  action("stopper-flask", "place", "Stopper the flask", {
-    equipmentDefinitionId: "rubber-stopper-set",
-    sourceDefinitionId: "rubber-stopper-set",
-    targetDefinitionId: "volumetric-flask",
-    snapZoneId: "volumetric-flask-stopper-seat",
-    enforceInstanceIdentity: true,
-    sourceInstanceId: STOPPER,
-    targetInstanceId: FLASK,
-  }, {
-    atomId: "atom.place.stopper-vessel",
-    interaction: { type: "snapIntoTarget", sourceDefinitionId: "rubber-stopper-set", targetDefinitionId: "volumetric-flask", snapZoneId: "volumetric-flask-stopper-seat" },
-    roles: { "vessel-stopper": "rubber-stopper-set", "final-volume-vessel": "volumetric-flask" },
-    success: "The flask is stoppered.",
-  }),
-  action("invert-to-mix", "mix", "Invert the flask to mix", {
-    mixOperation: "invert",
-    vesselInstanceId: FLASK,
-    sourceInstanceId: FLASK,
-    vesselDefinitionId: "volumetric-flask",
-    inversions: 10,
-    tag: "mixed-by-inversion",
-    requiredAttachmentState: "attached",
-    attachmentParentDefinitionId: "volumetric-flask",
-    attachmentChildDefinitionId: "rubber-stopper-set",
-    attachmentSnapZoneId: "volumetric-flask-stopper-seat",
-    attachmentParentInstanceId: FLASK,
-    attachmentChildInstanceId: STOPPER,
-  }, {
-    atomId: "atom.mix.invert-stoppered-vessel",
-    interaction: { type: "recordNotebook", valueParameter: "tag" },
-    roles: { "final-volume-vessel": "volumetric-flask", "vessel-stopper": "rubber-stopper-set" },
-    success: "The solution is mixed.",
-  }),
-  action("observe-solution", "observe", "Record the solution's appearance", {
-    note: "{{config.solutionObservation}}",
-    tag: "solution-observation",
-  }, { evidence: ["observe", "notebook"], success: "Observation recorded." }),
+  flaskSteps.fillBelowMark,
+  flaskSteps.drawWater,
+  flaskSteps.toMark,
+  flaskSteps.stopperFlask,
+  flaskSteps.invertToMix,
+  flaskSteps.observe,
 ];
 
 const nodes = [
-  node("place-flask", "Place the volumetric flask", "Place the clean, dry 100 mL volumetric flask on the bench."),
-  node("seat-funnel", "Seat the funnel", "Seat the filling funnel in the neck of the volumetric flask."),
+  flaskSteps.nodes.placeFlask,
+  flaskSteps.nodes.seatFunnel,
   // The original names the boat's mass here; the composable twin drops that slot, so the text names none.
   node("tip-solid-into-funnel", "Tip in the solid", "Tip all of the weighed sodium carbonate from the weighing boat into the funnel."),
   node("rinse-boat-into-funnel", "Rinse the boat",
     "Hold the boat over the funnel and rinse it with three small squirts from the wash bottle, so the last grains wash into the flask.",
     { notebookTag: "boat-rinsed-into-flask" }),
-  node("rinse-funnel-into-flask", "Rinse the funnel", "Rinse the inside of the funnel with three small squirts from the wash bottle, so no solid is left on it.",
-    { notebookTag: "funnel-rinsed-into-flask" }),
-  node("remove-funnel", "Remove the funnel", "Lift the funnel out of the flask and set it on the bench."),
+  flaskSteps.nodes.rinseFunnel,
+  flaskSteps.nodes.removeFunnel,
   node("fill-water-half", "Fill about half full", "Add deionized water from the wash bottle until the flask is about half full."),
   node("swirl-to-dissolve", "Swirl to dissolve", "Swirl the flask gently until no solid is left. A stirring rod is never put into a volumetric flask.",
     { notebookTag: "dissolved-by-swirling" }),
-  node("fill-water-below-mark", "Fill to below the mark", "Add deionized water from the wash bottle until the level is just below the mark on the neck."),
-  node("draw-water-into-pipette", "Fill a dropping pipette", "Draw deionized water from the beaker into the dropping pipette."),
-  node("bring-to-mark-dropwise", "Bring to the mark", "Add water one drop at a time until the bottom of the meniscus touches the mark at eye level.",
-    { measurementId: "final-volume" }),
-  node("stopper-flask", "Stopper the flask", "Seat the stopper firmly in the neck of the flask."),
-  node("invert-to-mix", "Invert to mix", "Holding the stopper in place, turn the flask upside down and back about ten times.", { notebookTag: "mixed-by-inversion" }),
-  node("observe-solution", "Record the solution's appearance", "Record in the notebook what the finished solution looks like.", undefined, "observation"),
+  flaskSteps.nodes.fillBelowMark,
+  flaskSteps.nodes.drawWater,
+  flaskSteps.nodes.toMark,
+  flaskSteps.nodes.stopperFlask,
+  flaskSteps.nodes.invertToMix,
+  flaskSteps.nodes.observe,
 ];
 
 const template = technique({

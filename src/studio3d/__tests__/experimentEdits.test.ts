@@ -336,7 +336,9 @@ describe("The parts library in experiment mode", () => {
     for (const card of before.flatMap((family) => family.cards).filter((card) => !card.unavailable)) made.set(card.id, madePart((await toAdd(card.id)).technique));
     const families = partFamilies(catalogue, made);
     expect(families.map((family) => [family.label, family.cards.map((card) => card.id)])).toEqual([
-      ["Measurement", ["transfer-3d", "measuring-volume-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d"]],
+      ["Measurement", ["transfer-3d", "measuring-volume-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d",
+        // The brass pack (S19 pack 8, 2026-11-26).
+        "measured-dilution-molar-3d", "measured-portion-3d", "quantitative-transfer-3d", "dissolving-in-acid-3d"]],
       ["Gravimetry", ["hard-water-precipitation-3d", "drying-3d", "hard-water-calculation-3d", "constant-mass-drying-3d"]],
       ["Filtration", ["filtration-3d", "vacuum-filtration-3d"]],
       ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d"]],
@@ -893,8 +895,12 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // jobs of the parts above a choice they did not have: the titrant's bottle in six, and the indicator's dropper
     // bottle in the three that have one. The extraction and recovery pack (2026-11-26) added 11, 8 with a choice: the
     // sample's beaker, the wash's bottle and both layers' receivers; the flask, drying agent, spatula and evaporating
-    // beaker of the recovery. The separatory funnel, the watch glass and the balance are each the only kind.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 96, all: 240 });
+    // beaker of the recovery. The separatory funnel, the watch glass and the balance are each the only kind. The brass
+    // pack (2026-11-26) added 21, 11 with a choice: the cylinder and the stock's bottle of the two test-tube parts, the
+    // dilution's water bottle, the rinse's beaker, wash bottle and water beaker, and the acid's bottle, its cylinder
+    // and the wash bottle of the metal dissolved in acid. The tubes, stoppers, flask, funnel, pipette, beaker, boat
+    // and rod are each the only kind.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 107, all: 261 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {
