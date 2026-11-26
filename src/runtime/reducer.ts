@@ -1893,7 +1893,9 @@ const executeBenchOperation = (
     const setpoint = typeof ovenState.setpointC === "number" ? ovenState.setpointC : undefined;
     if (setpoint === undefined) return fail(state, "The oven has not been set.", "Set the oven's temperature first.", nodeId);
     const sample = findInstance(state, stringSetting(params, "sampleInstanceId"), "");
-    if (!sample || sample.location !== "oven") return fail(state, "The sample is not in the oven.", "Put the watch glass on the oven's shelf first.", nodeId);
+    if (!sample || sample.location !== "oven" || (sample.instrumentInstanceId && sample.instrumentInstanceId !== oven.id)) {
+      return fail(state, "The sample is not in the oven.", "Put the watch glass on the oven's shelf first.", nodeId);
+    }
     const carrier = findInstance(state, stringSetting(params, "precipitateCarrierInstanceId"), "") ?? sample;
     const precipitate = carrier.contents.precipitate;
     if (!precipitate) return fail(state, "There is no precipitate to dry.", "Put the paper with the solid on the watch glass first.", nodeId);
@@ -2791,9 +2793,13 @@ const executeAction = (
     const zoneRelation = params.snapZoneId ? v1InteractionZones.find((zone) => zone.id === String(params.snapZoneId))?.relationType : undefined;
     // A snap into an instrument's chamber arrives as "oven" (its station) or "snapZone".
     const intoOven = (nextLocation === "snapZone" || nextLocation === "oven") && zoneRelation === "insideInstrument";
-    const ovenOf = (zoneId?: string) => zoneId ? state.equipmentInstances.find((instance) =>
+    // The oven the step names going in, and the oven that holds the item coming out; with none named or
+    // recorded (an older saved run), the first oven on the bench, as before (C1).
+    const ovenOf = (zoneId?: string, ovenId?: string) => zoneId ? state.equipmentInstances.find((instance) =>
+      (!ovenId || instance.id === ovenId) &&
       v1InteractionZones.some((zone) => zone.id === zoneId && zone.ownerDefinitionId === instance.definitionId) && instance.location === "workbench") : undefined;
-    const ovenHere = intoOven ? ovenOf(String(params.snapZoneId)) : equipment.location === "oven" ? ovenOf(equipment.snapZoneId) : undefined;
+    const ovenHere = intoOven ? ovenOf(String(params.snapZoneId), target?.id ?? action.targetInstanceId ?? stringSetting(params, "targetInstanceId"))
+      : equipment.location === "oven" ? ovenOf(equipment.snapZoneId, equipment.instrumentInstanceId) : undefined;
     if ((intoOven || equipment.location === "oven") && ovenHere && state.apparatusStates?.[ovenHere.id]?.door !== "open") {
       return fail(state, "The oven door is closed.", "Open the oven door first.", nodeId);
     }
@@ -2823,7 +2829,7 @@ const executeAction = (
     if (intoOven) {
       if (!ovenHere) return fail(state, "The oven is not on the bench.", "Use the drying oven on the bench.", nodeId);
       const inOven = updateInstance(detachChild(state, equipment.id), equipment.id, (instance) => ({
-        ...instance, location: "oven", snapZoneId: String(params.snapZoneId), interactionStatus: "inInstrument",
+        ...instance, location: "oven", snapZoneId: String(params.snapZoneId), instrumentInstanceId: ovenHere.id, interactionStatus: "inInstrument",
       }));
       return { ok: true, state: inOven, message: actionDefinition.feedback.success };
     }
@@ -2922,7 +2928,7 @@ const executeAction = (
       );
       return { ok: true, state: assembled, message: actionDefinition.feedback.success };
     }
-    const withPlacedChild = updateInstance(state, equipment.id, (instance) => ({
+    const withPlacedChild = updateInstance(state, equipment.id, ({ instrumentInstanceId: _leftOven, ...instance }) => ({
       ...instance,
       location: nextLocation,
       snapZoneId,
