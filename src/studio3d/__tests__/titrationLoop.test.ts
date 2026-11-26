@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { compileBundledLabCompositionWithPolicy } from "../../data/bundledCatalogPolicyBoundary";
 import type { ActionDefinition, RuntimeState } from "../../domain/types";
@@ -7,6 +5,7 @@ import { actionInputField } from "../../runtime/actionInputs";
 import { getActions, getProcess, type RuntimeDefinition } from "../../runtime/createRuntime";
 import { autoPlay, type AutoPlayResult } from "../check/autoPlay";
 import { waitBeforeMs } from "../check/answers";
+import { readRepoJson } from "./support/publicFiles";
 
 /**
  * The automatic player plays a titration (S19, the titration pack, 2026-11-23; C23 in the plan's decisions). It
@@ -20,12 +19,10 @@ import { waitBeforeMs } from "../check/answers";
  * it (src/runtime/interactionIntents.ts, src/runtime/reducer.ts). The last test pins that refusal.
  */
 
-const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
-
 const compileShipped = (labId: string): Promise<RuntimeDefinition> =>
   compileBundledLabCompositionWithPolicy({
-    authority: "public-bundle", artifact: `public/labs/${labId}.json`, catalogSource: read(`public/labs/${labId}.json`),
-    resolveTechnique: async (id: string) => read(`public/techniques/${id}.json`),
+    authority: "public-bundle", artifact: `public/labs/${labId}.json`, catalogSource: readRepoJson(`public/labs/${labId}.json`),
+    resolveTechnique: async (id: string) => readRepoJson(`public/techniques/${id}.json`),
   } as Parameters<typeof compileBundledLabCompositionWithPolicy>[0]) as unknown as Promise<RuntimeDefinition>;
 
 /** The definition with one step taken out: the steps that led to it lead to the one after it. */

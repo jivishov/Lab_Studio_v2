@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { createRuntimeState, type RuntimeDefinition } from "../../runtime";
@@ -9,11 +7,11 @@ import {
   LOWER_TIER_CLEAR_MM, SHELF, SIDE_STATION, shelfDealtLongestFirst, shelfSpots, stableShelfOrder, type ShelfSpot,
 } from "../adapters/shelfSpots";
 import { equipment3dRegistry } from "../equipment3d/readiness";
+import { readRepoJson } from "./support/publicFiles";
 
-const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
 const technique3d = (id: string): RuntimeDefinition => {
-  const entry = (read("public/techniques-3d/index.json") as Array<{ id: string; file: string }>).find((t) => t.id === id);
-  return read(entry ? `public/techniques-3d/${entry.file}` : `public/techniques/${id}.json`);
+  const entry = (readRepoJson("public/techniques-3d/index.json") as Array<{ id: string; file: string }>).find((t) => t.id === id);
+  return readRepoJson(entry ? `public/techniques-3d/${entry.file}` : `public/techniques/${id}.json`);
 };
 const startSpots = (definition: RuntimeDefinition) => {
   const state = createRuntimeState(definition);

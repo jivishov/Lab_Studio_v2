@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { assessBundledTechniqueCatalogPolicy } from "../../data/bundledCatalogPolicyBoundary";
 import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
@@ -13,16 +11,16 @@ import { attemptStep, autoPlay } from "../check/autoPlay";
 import { stepFlow } from "../player/stepRules";
 import { solventDepthAboveStripMm, withDerived3D } from "../prepared3d";
 import { shelfObserver } from "./shelfLayout";
+import { readRepoJson } from "./support/publicFiles";
 
 /**
  * Pack 3's 3D practice versions (decided 2026-10-10, PACK3_ATOMIZATION.md), on `pack2Practice.test.ts`'s pattern: each
  * is listed only in the 3D practice list with `pack: 3`, validates and passes the catalogue policy, and plays to
  * completion through the process control.
  */
-const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
-const listed = read("public/techniques-3d/index.json") as Array<{ id: string; file: string; basedOn: string; pack: number }>;
+const listed = readRepoJson("public/techniques-3d/index.json") as Array<{ id: string; file: string; basedOn: string; pack: number }>;
 const practiceIndex = listed.filter((entry) => entry.pack === 3);
-const catalogue = read("public/techniques/index.json") as Array<{ id: string }>;
+const catalogue = readRepoJson("public/techniques/index.json") as Array<{ id: string }>;
 
 /**
  * Each practice version's setup, and the student's written answers. The automatic player reads the ruler off the
@@ -43,7 +41,7 @@ type Play = (typeof PLAYS)[string];
 
 /** A practice version, or a twin by its id (Paper Chromatography's 2-propanol trial has no practice version). */
 const load = (id: string, play: Play = PLAYS[id]): TechniqueDefinition =>
-  applyTechniqueConfiguration(read(`public/techniques-3d/${practiceIndex.find((entry) => entry.id === id)?.file ?? `${id}.json`}`) as TechniqueDefinition,
+  applyTechniqueConfiguration(readRepoJson(`public/techniques-3d/${practiceIndex.find((entry) => entry.id === id)?.file ?? `${id}.json`}`) as TechniqueDefinition,
     play.config);
 
 /** Plays the technique up to (not including) the step of `stopBefore`, or to its end, checking the 3D shelf at every step. */
@@ -65,7 +63,7 @@ describe("Pack 3 3D practice versions", () => {
   });
 
   it.each(Object.keys(PLAYS))("%s validates and passes the catalogue policy", async (id) => {
-    const raw = read(`public/techniques-3d/${id}.json`);
+    const raw = readRepoJson(`public/techniques-3d/${id}.json`);
     expect(validateTechniqueDefinition(raw).errors ?? []).toEqual([]);
     await expect(assessBundledTechniqueCatalogPolicy("public-bundle", `public/techniques-3d/${id}.json`, raw)).resolves.toBeDefined();
     expect(validateTechniqueDefinition(load(id)).ok).toBe(true);
@@ -91,7 +89,7 @@ describe("Calculate Hardness", () => {
   });
 
   it("asks the teacher only for the classroom values, never the record names", () => {
-    const raw = read(`public/techniques-3d/${id}.json`) as TechniqueDefinition;
+    const raw = readRepoJson(`public/techniques-3d/${id}.json`) as TechniqueDefinition;
     const technique = applyTechniqueConfiguration(raw, {});
     expect(technique.actions.find((action) => action.id === "calculate-hardness")!.parameters.precipitateMassCalculationId).toBe("precipitate-mass");
   });
@@ -143,7 +141,7 @@ describe("Paper Chromatography", () => {
       expect(technique.actions.find((action) => action.id === "label-chamber")!.atomId).toBe("atom.observe.label-developing-chamber");
     }
     for (const entry of catalogue) {
-      expect(JSON.stringify(read(`public/techniques/${entry.id}.json`))).not.toContain("atom.observe.label-developing-chamber");
+      expect(JSON.stringify(readRepoJson(`public/techniques/${entry.id}.json`))).not.toContain("atom.observe.label-developing-chamber");
     }
   });
 
@@ -246,7 +244,7 @@ describe("Paper Chromatography", () => {
   });
 
   it("works the solvent's depth out from its volume, and refuses values the strip or the capillary cannot take", () => {
-    const technique = read("public/techniques-3d/paper-chromatography-practice.json") as TechniqueDefinition;
+    const technique = readRepoJson("public/techniques-3d/paper-chromatography-practice.json") as TechniqueDefinition;
     const values = { solventVolumeMl: "4", baselineHeightMm: "15", spotterLoadVolumeMl: "0.03", spotVolumeMl: "0.005" };
     const depth = Number(withDerived3D(technique, values).solventDepthMm);
     expect(depth).toBe(solventDepthAboveStripMm(4, "chromatography-chamber"));

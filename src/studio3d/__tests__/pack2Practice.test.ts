@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { assessBundledTechniqueCatalogPolicy } from "../../data/bundledCatalogPolicyBoundary";
 import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
@@ -13,6 +11,7 @@ import { benchMoveRequest, intentTypeForInteraction, mergeActionInput } from "..
 import { attemptStep, autoPlay } from "../check/autoPlay";
 import { stepFlow } from "../player/stepRules";
 import { shelfObserver } from "./shelfLayout";
+import { readRepoJson } from "./support/publicFiles";
 
 /**
  * Pack 2's 3D practice versions (decided 2026-10-05, PACK2_ATOMIZATION.md): each is listed only in the
@@ -20,11 +19,10 @@ import { shelfObserver } from "./shelfLayout";
  * process control with the free moves a student makes; the Heat and Reweigh burner refuses what a lab
  * refuses. Written; run with the suite.
  */
-const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
-const listed = read("public/techniques-3d/index.json") as Array<{ id: string; file: string; basedOn: string; pack: number }>;
+const listed = readRepoJson("public/techniques-3d/index.json") as Array<{ id: string; file: string; basedOn: string; pack: number }>;
 /** Pack 2's entries; Pack 3's practice versions are tested in `pack3Practice.test.ts`. */
 const practiceIndex = listed.filter((entry) => entry.pack === 2);
-const catalogue = read("public/techniques/index.json") as Array<{ id: string }>;
+const catalogue = readRepoJson("public/techniques/index.json") as Array<{ id: string }>;
 
 /**
  * Each practice version's setup. The automatic player reads the balance, sets the oven within its range, works out
@@ -44,7 +42,7 @@ const PLAYS: Record<string, { config: Record<string, string> }> = {
 type Play = (typeof PLAYS)[string];
 
 const load = (id: string, play: Play = PLAYS[id]): TechniqueDefinition =>
-  applyTechniqueConfiguration(read(`public/techniques-3d/${practiceIndex.find((entry) => entry.id === id)!.file}`) as TechniqueDefinition, play.config);
+  applyTechniqueConfiguration(readRepoJson(`public/techniques-3d/${practiceIndex.find((entry) => entry.id === id)!.file}`) as TechniqueDefinition, play.config);
 
 const errorAdded = (before: RuntimeState, after: RuntimeState) =>
   after.feedbackQueue.slice(before.feedbackQueue.length).find((entry) => entry.severity === "error");
@@ -70,7 +68,7 @@ describe("Pack 2 3D practice versions", () => {
   });
 
   it.each(Object.keys(PLAYS))("%s validates and passes the catalogue policy", async (id) => {
-    const raw = read(`public/techniques-3d/${id}.json`);
+    const raw = readRepoJson(`public/techniques-3d/${id}.json`);
     expect(validateTechniqueDefinition(raw).errors ?? []).toEqual([]);
     await expect(assessBundledTechniqueCatalogPolicy("public-bundle", `public/techniques-3d/${id}.json`, raw)).resolves.toBeDefined();
     expect(validateTechniqueDefinition(load(id)).ok).toBe(true);

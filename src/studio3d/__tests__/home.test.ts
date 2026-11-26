@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { createRuntimeState, type RuntimeDefinition } from "../../runtime";
@@ -8,13 +6,13 @@ import { applyView, DEFAULT_VIEW, MANUAL, safeRects, type OrbitView, type Rect, 
 import { homeMarks, homeView } from "../bench/camera/home";
 import { DEFAULT_HAND_HOME, palmCursor } from "../hand/handTracker";
 import { HAND_DEFAULTS } from "../hand/handTuning";
+import { readRepoJson } from "./support/publicFiles";
 
 // Home fitted to the screen (you, 2026-10-12: "the equipment is small and difficult to notice").
 
-const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
 const technique3d = (id: string): RuntimeDefinition => {
-  const entry = (read("public/techniques-3d/index.json") as Array<{ id: string; file: string }>).find((t) => t.id === id);
-  return read(entry ? `public/techniques-3d/${entry.file}` : `public/techniques/${id}.json`);
+  const entry = (readRepoJson("public/techniques-3d/index.json") as Array<{ id: string; file: string }>).find((t) => t.id === id);
+  return readRepoJson(entry ? `public/techniques-3d/${entry.file}` : `public/techniques/${id}.json`);
 };
 /** The spots of what starts on the shelf and at the side station. */
 const startSpots = (id: string): ShelfSpot[] => {

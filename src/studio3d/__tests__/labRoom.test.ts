@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { createRuntimeState, type RuntimeDefinition } from "../../runtime";
@@ -12,14 +10,14 @@ import { CUT_BOXES, FRONT_ZONE, KEEP_CLEAR, SIGHT_TARGETS, type CutName } from "
 import { buildRoom } from "../bench/look/room";
 import { buildSpines } from "../bench/look/spines";
 import type { BenchTextures } from "../bench/look/textures";
+import { readRepoJson } from "./support/publicFiles";
 
 // The lab room, phase 1 (2026-10-16, LAB_ROOM_LAYOUT.md revision 2): the hall is scenery round the working area, which
 // does not move; scenery in the camera's way is cut away.
 
-const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
 const technique3d = (id: string): RuntimeDefinition => {
-  const entry = (read("public/techniques-3d/index.json") as Array<{ id: string; file: string }>).find((t) => t.id === id);
-  return read(entry ? `public/techniques-3d/${entry.file}` : `public/techniques/${id}.json`);
+  const entry = (readRepoJson("public/techniques-3d/index.json") as Array<{ id: string; file: string }>).find((t) => t.id === id);
+  return readRepoJson(entry ? `public/techniques-3d/${entry.file}` : `public/techniques/${id}.json`);
 };
 
 /** The room's textures stand in as plain textures: jsdom draws no canvas. */

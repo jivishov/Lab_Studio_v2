@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -9,3 +10,6 @@ import { join } from "node:path";
 /** A file the app serves from `public/`, read as the app reads it. */
 export const readPublic = async (folder: string, file: string): Promise<unknown> =>
   JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
+
+/** A JSON file by its path from the repository's root, such as "public/techniques/weighing.json". */
+export const readRepoJson = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));

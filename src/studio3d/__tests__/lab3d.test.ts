@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { assessBundledTechniqueCatalogPolicy } from "../../data/bundledCatalogPolicyBoundary";
 import { resolveActionInteraction } from "../../domain/interactions";
@@ -16,18 +14,18 @@ import { readingVesselId, stepFlow } from "../player/stepRules";
 import { shelfObserver } from "./shelfLayout";
 import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
 import { modelAnswers } from "./support/modelAnswers";
+import { readRepoJson } from "./support/publicFiles";
 
 /**
  * D8 E3 (decided 2026-10-10; `proposals/D8_EXPERIMENT_ASSEMBLY.md`, "E0 design"): the twins and the
  * generated 3D lab, loaded the way `#/3d/play/<labId>` loads them (the public files served by a stub fetch).
  * Part 1 is the 3D twin of Measure Liquid Volume and the parts carry short titles (you, 2026-10-10).
  */
-const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
 /** What the labs compose: the techniques the parts library marks composable (stage S05). */
-const twins = catalogueTechniques(read("public/techniques-3d/catalogue.json") as CatalogueFile).filter((entry) => entry.composable);
-const practiceIndex = read("public/techniques-3d/index.json") as Array<{ id: string }>;
-const catalogue = read("public/techniques/index.json") as Array<{ id: string }>;
-const labIndex = read("public/labs-3d/index.json") as Lab3DSummary[];
+const twins = catalogueTechniques(readRepoJson("public/techniques-3d/catalogue.json") as CatalogueFile).filter((entry) => entry.composable);
+const practiceIndex = readRepoJson("public/techniques-3d/index.json") as Array<{ id: string }>;
+const catalogue = readRepoJson("public/techniques/index.json") as Array<{ id: string }>;
+const labIndex = readRepoJson("public/labs-3d/index.json") as Lab3DSummary[];
 const demo = labIndex.find((entry) => entry.id === "intro-filtration-demo")!;
 const defaults = Object.fromEntries(demo.setup.map((field) => [field.id, String(field.defaultValue)]));
 
@@ -92,7 +90,7 @@ describe("D8 twins", () => {
       "property-test-3d", "liquid-extraction-3d", "solvent-recovery-3d", "equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
       "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d"]);
     for (const twin of twins) {
-      const raw = read(`public/techniques-3d/${twin.file}`) as TechniqueDefinition;
+      const raw = readRepoJson(`public/techniques-3d/${twin.file}`) as TechniqueDefinition;
       expect(validateTechniqueDefinition(raw).errors ?? []).toEqual([]);
       expect(raw.composition?.catalogDisposition).toBe("composable");
       await expect(assessBundledTechniqueCatalogPolicy("public-bundle", `public/techniques-3d/${twin.file}`, raw)).resolves.toBeDefined();
@@ -112,7 +110,7 @@ describe("D8 twins", () => {
   });
 
   it("atomizes Measure Liquid Volume: pour to below the line, fill a dropping pipette, drops to the line, read", () => {
-    const twin = read("public/techniques-3d/measuring-volume-3d.json") as TechniqueDefinition;
+    const twin = readRepoJson("public/techniques-3d/measuring-volume-3d.json") as TechniqueDefinition;
     const steps = twin.process.nodes.map((node) => twin.actions.find((action) => action.id === node.actionId)!);
     expect(steps.map((action) => action.atomId ?? action.verb)).toEqual([
       "atom.place.variable-volume-device", "atom.transfer.fill-below-graduation", "atom.transfer.draw-into-transfer-pipette",
@@ -128,7 +126,7 @@ describe("D8 twins", () => {
   });
 
   it("drops the values the lab's own bench carries, and keeps the balance reading", () => {
-    const slots = (id: string) => (read(`public/techniques-3d/${id}.json`) as TechniqueDefinition).composition!.configurationSlots.map((slot) => slot.id);
+    const slots = (id: string) => (readRepoJson(`public/techniques-3d/${id}.json`) as TechniqueDefinition).composition!.configurationSlots.map((slot) => slot.id);
     expect(slots("hard-water-precipitation-3d")).not.toContain("sampleVolumeMl");
     expect(slots("hard-water-precipitation-3d")).not.toContain("reagentStockVolumeMl");
     expect(slots("filtration-3d")).not.toContain("mixtureVolumeMl");
@@ -137,7 +135,7 @@ describe("D8 twins", () => {
     // Transfer pours all the cylinder holds, so the line's tolerance carries through to the flask; its twin pours
     // from the 25 mL cylinder the sample was measured in, and the practice version keeps the 100 mL one.
     expect(slots("transfer-3d")).not.toContain("transferVolumeMl");
-    const cylinders = (file: string) => (read(file) as TechniqueDefinition).initialState!.equipment
+    const cylinders = (file: string) => (readRepoJson(file) as TechniqueDefinition).initialState!.equipment
       .filter((item) => item.definitionId.startsWith("graduated-cylinder")).map((item) => item.definitionId);
     expect(cylinders("public/techniques-3d/transfer-3d.json")).toEqual(["graduated-cylinder-25ml"]);
     expect(cylinders("public/techniques-3d/transfer-practice.json")).toEqual(["graduated-cylinder"]);
@@ -162,7 +160,7 @@ describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
     expect(demo.parts.map((part) => part.techniqueId)).toEqual(["measuring-volume-3d", "transfer-3d", "hard-water-precipitation-3d", "filtration-3d"]);
     expect(demo.parts.map((part) => part.title)).toEqual(["Measure the sample", "Transfer the sample", "Precipitate the calcium", "Filter the precipitate"]);
     expect(demo.parts.map((part) => part.techniqueTitle)).toEqual(["Measure Liquid Volume", "Transfer Liquid", "Hard-Water Calcium Carbonate Precipitation", "Filter a Precipitate"]);
-    expect(read("public/labs/index.json").some((entry: { id: string }) => entry.id === demo.id)).toBe(true);
+    expect(readRepoJson("public/labs/index.json").some((entry: { id: string }) => entry.id === demo.id)).toBe(true);
   });
 
   it("compiles with the defaults through the policy seam, every step labelled with its part", async () => {
@@ -296,15 +294,15 @@ describe("Pack 3a 3D lab: Determine Water Hardness", () => {
     expect(hardWater.parts.map((part) => part.techniqueId)).toEqual(["measuring-volume-3d", "transfer-3d", "hard-water-precipitation-3d",
       "filtration-3d", "drying-3d", "hard-water-calculation-3d"]);
     expect(hardWaterDefaults).toMatchObject({ sampleVolumeMl: "20", precipitateMassG: "0.0075", paperMassG: "0.553", watchGlassMassG: "30" });
-    expect(read("public/labs/index.json").some((entry: { id: string }) => entry.id === hardWater.id)).toBe(true);
+    expect(readRepoJson("public/labs/index.json").some((entry: { id: string }) => entry.id === hardWater.id)).toBe(true);
   });
 
   it("drops Dry and Weigh's noted paper mass, and keeps the hardness step alone", () => {
-    const drying = read("public/techniques-3d/drying-3d.json") as TechniqueDefinition;
+    const drying = readRepoJson("public/techniques-3d/drying-3d.json") as TechniqueDefinition;
     expect(drying.actions.some((action) => action.id === "note-paper-mass")).toBe(false);
     expect(drying.composition!.configurationSlots.map((slot) => slot.id)).toEqual(["paperMassG", "watchGlassMassG", "firstDryingMinutes",
       "filterPaperMassMeasurementId"]);
-    const hardness = read("public/techniques-3d/hard-water-calculation-3d.json") as TechniqueDefinition;
+    const hardness = readRepoJson("public/techniques-3d/hard-water-calculation-3d.json") as TechniqueDefinition;
     expect(hardness.process.nodes.map((node) => node.actionId)).toEqual(["calculate-hardness"]);
     expect(hardness.composition!.configurationSlots.map((slot) => slot.id)).toEqual(["sampleVolumeMeasurementId", "precipitateMassCalculationId",
       "calculationTolerance"]);
@@ -380,9 +378,9 @@ describe("Pack 3a 3D lab: Paper Chromatography", () => {
       "paper-chromatography-propanol-3d", undefined, undefined]);
     expect(chrom.parts.flatMap((part) => part.nodeIds ?? [])).toHaveLength(17);
     // The 2D lab's fifteen steps keep their ids; Prelab Part I adds two (revision 3).
-    const twoD = (read("public/labs/paper-chromatography.json") as LabDefinition).actions.map((action) => `${action.id}-node`);
+    const twoD = (readRepoJson("public/labs/paper-chromatography.json") as LabDefinition).actions.map((action) => `${action.id}-node`);
     expect(twoD.filter((id) => !chrom.parts.some((part) => part.nodeIds?.includes(id)))).toEqual([]);
-    const source = read("public/labs-3d/paper-chromatography.json") as { initialState: { equipment: Array<{ id: string }> };
+    const source = readRepoJson("public/labs-3d/paper-chromatography.json") as { initialState: { equipment: Array<{ id: string }> };
       techniqueInstances: Array<{ instanceId: string; bindings: { equipment: Record<string, { sourceInstances: Array<{ instanceId: string }> }> } }> };
     const bound = (part: string, role: string) => source.techniqueInstances.find((entry) => entry.instanceId === part)!
       .bindings.equipment[role].sourceInstances.map((entry) => entry.instanceId);

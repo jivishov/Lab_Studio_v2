@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
 import type { ActionFormulaContract, FormulaNode, LabDefinition, RuntimeState, TechniqueDefinition } from "../../domain/types";
@@ -12,6 +10,7 @@ import { parseFormula } from "../experiment/formulaText";
 import type { FormulaChoice } from "../experiment/partChoices";
 import type * as Labs3D from "../labs3d";
 import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
+import { readRepoJson } from "./support/publicFiles";
 
 /**
  * Calculations whose arithmetic is declared as data (composable 3D plan, stage S06, 2026-11-10; B3 item 2): the
@@ -22,7 +21,6 @@ import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
 const n = (value: number): FormulaNode => ({ number: value });
 const input = (name: string): FormulaNode => ({ input: name });
 const constant = (name: string): FormulaNode => ({ constant: name });
-const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
 
 describe("evaluateFormula", () => {
   it("works out the four operations", () => {
@@ -102,7 +100,7 @@ const asFormula = (technique: TechniqueDefinition): TechniqueDefinition => {
 };
 
 describe("the formula template against hardnessMgLAsCaCO3", () => {
-  const raw = read("public/techniques-3d/hard-water-calculation-practice.json") as TechniqueDefinition;
+  const raw = readRepoJson("public/techniques-3d/hard-water-calculation-practice.json") as TechniqueDefinition;
   const base = { sampleVolumeMl: "20", watchGlassMassG: "30", paperMassG: "0.553", combinedMassG: "30.5605", calculationTolerance: "0.5" };
   /** Each setup, with the hardness worked out by hand: the mass by difference × 1,000,000 ÷ the volume. */
   const SETUPS: Array<{ setup: Partial<typeof base>; hardness: number }> = [
@@ -258,7 +256,7 @@ describe("a formula reading another part's results", () => {
  * the template (the catalogue tests hold every shipped file to its bytes).
  */
 describe("the calculating part's formula input", () => {
-  const library = (): Promise<Catalogue> => loadCatalogue(async (folder, file) => read(`public/${folder}/${file}`));
+  const library = (): Promise<Catalogue> => loadCatalogue(async (folder, file) => readRepoJson(`public/${folder}/${file}`));
   const parsed = parseFormula("mass × 1000000 ÷ volume", ["mass", "volume"], []);
   if (!parsed.ok) throw new Error(parsed.message);
   /** The hardness, as a teacher gives it: typed, read by the parser, and each name connected to one of the part's needs. */
@@ -283,7 +281,7 @@ describe("the calculating part's formula input", () => {
   ])("writes %s with the hardness formula exactly as the step proved above", async (_, partOrPreset, shipped) => {
     const technique = await resolvePart(await library(), partOrPreset, { formula: HARDNESS });
     expect(technique.id).toMatch(new RegExp(`^${shipped}_[0-9a-f]{8}$`));
-    expect({ ...technique, id: shipped }).toEqual(asFormula(read(`public/techniques-3d/${shipped}.json`) as TechniqueDefinition));
+    expect({ ...technique, id: shipped }).toEqual(asFormula(readRepoJson(`public/techniques-3d/${shipped}.json`) as TechniqueDefinition));
   });
 
   it("plays to 375 mg/L when played alone with the formula", async () => {

@@ -13,6 +13,7 @@ import { applyLab3DSetup, type Lab3DSummary } from "../labs3dSetup";
 import { describeTechnique } from "../studio/techniqueCatalog";
 import { shelfLaidOut, shelfObserver } from "./shelfLayout";
 import { builtOf, EVIDENCE, library as partsLibrary } from "./support/experimentLibrary";
+import { readRepoJson } from "./support/publicFiles";
 
 /**
  * Tray-to-shelf build, phase 4: every 3D technique and lab starts with its items on the shelf or at the side station,
@@ -20,28 +21,27 @@ import { builtOf, EVIDENCE, library as partsLibrary } from "./support/experiment
  * lab3d, which check the shelf at every step; the 2D techniques that open in 3D play here.
  */
 
-const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), ...path.split("/")), "utf8"));
-const practice = read("public/techniques-3d/index.json") as Array<{ id: string; file: string }>;
-const library = read("public/techniques-3d/catalogue.json") as CatalogueFile;
-const labs = read("public/labs-3d/index.json") as Array<Lab3DSummary & { file: string }>;
-const catalogue = (read("public/techniques/index.json") as Array<{ id: string }>)
-  .map(({ id }) => read(`public/techniques/${id}.json`) as TechniqueDefinition);
+const practice = readRepoJson("public/techniques-3d/index.json") as Array<{ id: string; file: string }>;
+const library = readRepoJson("public/techniques-3d/catalogue.json") as CatalogueFile;
+const labs = readRepoJson("public/labs-3d/index.json") as Array<Lab3DSummary & { file: string }>;
+const catalogue = (readRepoJson("public/techniques/index.json") as Array<{ id: string }>)
+  .map(({ id }) => readRepoJson(`public/techniques/${id}.json`) as TechniqueDefinition);
 /** The 2D catalogue's techniques that open in 3D: every model drawn, and no host lab needed (the 3D home's rule). */
 const opensIn3D = catalogue.filter((technique) => ["ready", "setup"].includes(describeTechnique(technique).status ?? ""));
 
 const compileLab = async (entry: (typeof labs)[number]): Promise<RuntimeDefinition> => {
-  const source = read(`public/labs-3d/${entry.file}`);
+  const source = readRepoJson(`public/labs-3d/${entry.file}`);
   const values = Object.fromEntries(entry.setup.map((field) => [field.id, String(field.defaultValue)]));
   // A part the experiment's document specialises with the teacher's choices has no file of its own: it is made from
   // the parts library with the document's choices, as the player makes it (`labs3d.ts`, stage S12).
-  const parts = await loadCatalogue(async (folder, file) => read(`public/${folder}/${file}`));
-  const specialised = await specialisedTechniques(read(`public/labs-3d/documents/${entry.id}.json`), parts);
+  const parts = await loadCatalogue(async (folder, file) => readRepoJson(`public/${folder}/${file}`));
+  const specialised = await specialisedTechniques(readRepoJson(`public/labs-3d/documents/${entry.id}.json`), parts);
   return compileBundledLabCompositionWithPolicy({
     authority: "public-bundle", artifact: `public/labs-3d/${entry.file}`, catalogSource: source,
     compilationSource: applyLab3DSetup(source, entry, values),
     resolveTechnique: async (id: string) => {
       const named = catalogueTechnique(library, id);
-      return named ? read(`public/techniques-3d/${named.file}`) : specialised.get(id) ?? read(`public/techniques/${id}.json`);
+      return named ? readRepoJson(`public/techniques-3d/${named.file}`) : specialised.get(id) ?? readRepoJson(`public/techniques/${id}.json`);
     },
   } as Parameters<typeof compileBundledLabCompositionWithPolicy>[0]) as unknown as Promise<RuntimeDefinition>;
 };
@@ -82,7 +82,7 @@ describe("every 3D technique and lab, with the shelf in place of the tray", () =
   });
 
   it.each(practice.map((entry) => entry.id))("%s starts with its items on the shelf or at the side station, each on its own spot", (id) => {
-    const definition = read(`public/techniques-3d/${practice.find((entry) => entry.id === id)!.file}`) as RuntimeDefinition;
+    const definition = readRepoJson(`public/techniques-3d/${practice.find((entry) => entry.id === id)!.file}`) as RuntimeDefinition;
     shelfLaidOut(createRuntimeState(definition), definition, id);
   });
 
@@ -102,7 +102,7 @@ describe("every 3D technique and lab, with the shelf in place of the tray", () =
     // start order is dealt exactly as before, so this list is every start shelf whose layout C26 changed.
     const shelves: Array<{ id: string; definition: RuntimeDefinition }> = [];
     for (const file of new Set([...practice, ...library.parts].map((entry) => entry.file))) {
-      shelves.push({ id: file, definition: read(`public/techniques-3d/${file}`) });
+      shelves.push({ id: file, definition: readRepoJson(`public/techniques-3d/${file}`) });
     }
     for (const id of Object.keys(PLAYS)) {
       shelves.push({ id, definition: applyTechniqueConfiguration(opensIn3D.find((t) => t.id === id)!, PLAYS[id].config) as never });
