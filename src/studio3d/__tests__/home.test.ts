@@ -6,6 +6,7 @@ import { applyView, DEFAULT_VIEW, MANUAL, safeRects, type OrbitView, type Rect, 
 import { homeMarks, homeView } from "../bench/camera/home";
 import { DEFAULT_HAND_HOME, palmCursor } from "../hand/handTracker";
 import { HAND_DEFAULTS } from "../hand/handTuning";
+import { projected, stage } from "./support/benchView";
 import { technique3d } from "./support/publicFiles";
 
 // Home fitted to the screen (you, 2026-10-12: "the equipment is small and difficult to notice").
@@ -17,21 +18,6 @@ const startSpots = (id: string): ShelfSpot[] => {
   return state.equipmentInstances.filter((i) => i.location === "shelf").map((i) => spots.get(i.id)!).filter(Boolean);
 };
 
-/** The lab's stage: the 52 px top bar, the step card at the top left (to 388 px across), the dock from `dockTop` down. */
-const stage = (size: Size, dockTop: number): Rect[] =>
-  safeRects(size, [{ left: 0, top: 0, right: size.w, bottom: 52 }, { left: 14, top: 64, right: 388, bottom: 480 }], dockTop);
-
-const projected = (view: OrbitView, size: Size, points: readonly THREE.Vector3[]) => {
-  const camera = new THREE.PerspectiveCamera();
-  applyView(camera, view, size.w / size.h);
-  const xs: number[] = [], ys: number[] = [];
-  for (const p of points) {
-    const q = p.clone().project(camera);
-    xs.push((q.x + 1) * 0.5 * size.w);
-    ys.push((1 - q.y) * 0.5 * size.h);
-  }
-  return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
-};
 /** Every mark lies in one free rectangle (fit converges to within a pixel and 1 %). */
 const inOneRect = (view: OrbitView, size: Size, marks: readonly THREE.Vector3[], rects: readonly Rect[]) => {
   const b = projected(view, size, marks), slack = 0.01 * size.w;

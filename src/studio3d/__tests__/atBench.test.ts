@@ -1,27 +1,13 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { applyView, eyeOf, MANUAL, orbitBy, safeRects, zoomBy, type OrbitView, type Rect, type Size } from "../bench/camera/benchCamera";
+import { eyeOf, MANUAL, orbitBy, zoomBy, type Rect } from "../bench/camera/benchCamera";
 import { AT_BENCH, atBenchView } from "../bench/camera/atBench";
 import { homeView } from "../bench/camera/home";
+import { projected, stage } from "./support/benchView";
 
 // "At the bench" (you, 2026-10-16: "eye about 0.5 m above the worktop at the front edge, framing the step's items. Keep
 // Home and Auto view unchanged.").
 
-/** The lab's stage: the 52 px top bar, the step card at the top left (to 388 px across), the dock from `dockTop` down. */
-const stage = (size: Size, dockTop: number): Rect[] =>
-  safeRects(size, [{ left: 0, top: 0, right: size.w, bottom: 52 }, { left: 14, top: 64, right: 388, bottom: 480 }], dockTop);
-
-const projected = (view: OrbitView, size: Size, points: readonly THREE.Vector3[]) => {
-  const camera = new THREE.PerspectiveCamera();
-  applyView(camera, view, size.w / size.h);
-  const xs: number[] = [], ys: number[] = [];
-  for (const p of points) {
-    const q = p.clone().project(camera);
-    xs.push((q.x + 1) * 0.5 * size.w);
-    ys.push((1 - q.y) * 0.5 * size.h);
-  }
-  return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
-};
 const inside = (box: ReturnType<typeof projected>, rects: readonly Rect[]) => rects.some((r) =>
   box.left >= r.left - 1 && box.right <= r.right + 1 && box.top >= r.top - 1 && box.bottom <= r.bottom + 1);
 
