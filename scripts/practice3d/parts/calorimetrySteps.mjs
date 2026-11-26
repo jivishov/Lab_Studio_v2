@@ -152,7 +152,8 @@ export const thermometerOut = (id = "thermometer-out") => action(id, "place", "T
   equipmentDefinitionId: PROBE_KIND,
   equipmentInstanceId: THERMOMETER,
   location: "workbench",
-}, { interaction: { type: "dragToZone", sourceDefinitionId: PROBE_KIND, stationId: "workbench" },
+}, { atomId: "atom.place.remove-calorimeter-probe", roles: { "immersed-probe-instrument": PROBE_KIND },
+  interaction: { type: "dragToZone", sourceDefinitionId: PROBE_KIND, stationId: "workbench" },
   success: "The probe is out and on the bench." });
 
 export const thermometerOutNode = (id = "thermometer-out") => node(id, "Take the probe out",
@@ -167,6 +168,7 @@ export const toSink = (id, label, vessel, vesselKind, tag) => action(id, "transf
   toDrain: true,
   tag,
 }, {
+  atomId: "atom.transfer.calorimetry-solution-to-drain",
   evidence: ["transfer", "disposal"],
   interaction: { type: "pourInto", sourceDefinitionId: vesselKind, targetDefinitionId: "lab-sink" },
   roles: { "calorimeter-vessel": vesselKind, "waste-drain": "lab-sink" },

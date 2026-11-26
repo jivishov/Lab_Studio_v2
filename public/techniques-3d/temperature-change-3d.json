@@ -969,6 +969,10 @@
         "type": "dragToZone",
         "sourceDefinitionId": "probe-thermometer",
         "stationId": "workbench"
+      },
+      "atomId": "atom.place.remove-calorimeter-probe",
+      "equipmentRoleBindings": {
+        "immersed-probe-instrument": "probe-thermometer"
       }
     },
     {
@@ -1021,6 +1025,7 @@
         "sourceDefinitionId": "foam-cup-calorimeter",
         "targetDefinitionId": "lab-sink"
       },
+      "atomId": "atom.transfer.calorimetry-solution-to-drain",
       "equipmentRoleBindings": {
         "calorimeter-vessel": "foam-cup-calorimeter",
         "waste-drain": "lab-sink"
@@ -1763,35 +1768,6 @@
             },
             {
               "domain": "evidence"
-            }
-          ]
-        }
-      },
-      {
-        "actionId": "thermometer-out",
-        "effect": {
-          "classes": [
-            "apparatus-material-instrument-state"
-          ],
-          "targets": [
-            {
-              "domain": "equipment"
-            }
-          ]
-        }
-      },
-      {
-        "actionId": "empty-calorimeter",
-        "effect": {
-          "classes": [
-            "apparatus-material-instrument-state"
-          ],
-          "targets": [
-            {
-              "domain": "equipment"
-            },
-            {
-              "domain": "material"
             }
           ]
         }

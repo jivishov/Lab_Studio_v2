@@ -372,5 +372,79 @@
         "actionId": "initiate-cv-naoh-reaction"
       }
     ]
+  },
+  {
+    "id": "atom.record.modelled-gas-volume-series",
+    "family": "kinetics",
+    "documentationLabel": "Record a gas-volume series from the run's rate model",
+    "verb": "record",
+    "allowedInteractionTypes": [
+      "recordTimeSeries"
+    ],
+    "effectContract": {
+      "classes": [
+        "measurement-direct-observation-acquisition",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "instrument"
+        },
+        {
+          "domain": "measurement-observation"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "gas-collection-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The whole series comes from the run's rate model, timed from the first contact of the reactants, and is marked simulator-generated; no timer is on the bench. A series the student reads point by point against a timer is atom.record.timed-gas-volume.",
+      "Decided on 2026-11-26 for Lab Studio 3D's Collect a Gas in a Syringe part, which leaves out the stopwatch (C55) (decision C60, under the teacher's instruction of 2026-11-24 to take the best recommendation); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "time-volume series with its condition identity, marked simulator-generated",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.place.take-down-gas-collection-apparatus",
+    "family": "kinetics",
+    "documentationLabel": "Take down the gas-collection apparatus after a run",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "reaction-vessel",
+      "gas-delivery-connector"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The delivery stopper comes out of the reaction flask first, then the flask leaves the gas syringe's seat, so the next run starts from a clear seat.",
+      "Decided on 2026-11-26 for Lab Studio 3D's Collect a Gas in a Syringe part (decision C60, under the teacher's instruction of 2026-11-24 to take the best recommendation); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "stopper and reaction flask back on the workbench, the syringe's seat clear",
+    "sourceExamples": [],
+    "contentExamples": []
   }
 ]

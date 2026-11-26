@@ -742,5 +742,78 @@
       }
     ],
     "contentExamples": []
+  },
+  {
+    "id": "atom.place.remove-calorimeter-probe",
+    "family": "calorimetry",
+    "documentationLabel": "Take the probe out of the calorimeter",
+    "verb": "place",
+    "allowedInteractionTypes": [
+      "dragToZone"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "immersed-probe-instrument"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The probe leaves the calorimeter's cover only after the run's last temperature is recorded, and is laid on the workbench.",
+      "Decided on 2026-11-26 for Lab Studio 3D's hand warmer parts (decision C60, under the teacher's instruction of 2026-11-24 to take the best recommendation); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "probe out of the calorimeter and on the workbench",
+    "sourceExamples": [],
+    "contentExamples": []
+  },
+  {
+    "id": "atom.transfer.calorimetry-solution-to-drain",
+    "family": "calorimetry",
+    "documentationLabel": "Pour a used calorimeter's solution down the sink where the teacher directs it there",
+    "verb": "transfer",
+    "allowedInteractionTypes": [
+      "pourInto"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "instrument"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "calorimeter-vessel",
+      "waste-drain"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "Only where the teacher directs this solution to the sink. Otherwise atom.transfer.dispose-calorimetry-waste routes it, diluted, to the designated waste receiver.",
+      "Decided on 2026-11-26 for Lab Studio 3D's hand warmer parts, where the 250 mL waste beaker cannot hold an experiment's six runs (C57) (decision C60, under the teacher's instruction of 2026-11-24 to take the best recommendation); no dated plan states this step, so no source example is cited."
+    ],
+    "evidence": "calorimeter emptied down the sink, ready for the next run",
+    "sourceExamples": [],
+    "contentExamples": []
   }
 ]

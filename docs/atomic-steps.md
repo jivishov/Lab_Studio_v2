@@ -29,7 +29,7 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
 
 ## Atoms
 
-246 atoms across 15 families.
+250 atoms across 15 families.
 
 | Atom | Family | Verb | Interactions | Required roles |
 |---|---|---|---|---|
@@ -279,6 +279,10 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
 | `atom.control.set-burner-flame` | thermal-decomposition | `observe` | `recordNotebook` | `thermal-heating-instrument` |
 | `atom.heat.crucible-over-burner` | thermal-decomposition | `heat` | `recordNotebook` | `thermal-heating-instrument`, `weighed-vessel` |
 | `atom.control.turn-off-burner` | thermal-decomposition | `observe` | `recordNotebook` | `thermal-heating-instrument` |
+| `atom.place.remove-calorimeter-probe` | calorimetry | `place` | `dragToZone` | `immersed-probe-instrument` |
+| `atom.transfer.calorimetry-solution-to-drain` | calorimetry | `transfer` | `pourInto` | `calorimeter-vessel`, `waste-drain` |
+| `atom.record.modelled-gas-volume-series` | kinetics | `record` | `recordTimeSeries` | `gas-collection-instrument` |
+| `atom.place.take-down-gas-collection-apparatus` | kinetics | `place` | `dragToZone` | `reaction-vessel`, `gas-delivery-connector` |
 
 ### Family: calorimetry
 
@@ -529,6 +533,32 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
   - The probe must be immersed in the named vessel when the reading is acquired.
 - Source examples:
   - `hand-warmer-design-challenge_2026-07-27.md` phase step `CA-10` (M)
+
+#### `atom.place.remove-calorimeter-probe`
+
+**Take the probe out of the calorimeter**
+
+- Verb: `place`
+- Allowed interaction types: `dragToZone`
+- Required roles: `immersed-probe-instrument`
+- Optional roles: none
+- Evidence: probe out of the calorimeter and on the workbench
+- Procedural constraints:
+  - The probe leaves the calorimeter's cover only after the run's last temperature is recorded, and is laid on the workbench.
+  - Decided on 2026-11-26 for Lab Studio 3D's hand warmer parts (decision C60, under the teacher's instruction of 2026-11-24 to take the best recommendation); no dated plan states this step, so no source example is cited.
+
+#### `atom.transfer.calorimetry-solution-to-drain`
+
+**Pour a used calorimeter's solution down the sink where the teacher directs it there**
+
+- Verb: `transfer`
+- Allowed interaction types: `pourInto`
+- Required roles: `calorimeter-vessel`, `waste-drain`
+- Optional roles: none
+- Evidence: calorimeter emptied down the sink, ready for the next run
+- Procedural constraints:
+  - Only where the teacher directs this solution to the sink. Otherwise atom.transfer.dispose-calorimetry-waste routes it, diluted, to the designated waste receiver.
+  - Decided on 2026-11-26 for Lab Studio 3D's hand warmer parts, where the 250 mL waste beaker cannot hold an experiment's six runs (C57) (decision C60, under the teacher's instruction of 2026-11-24 to take the best recommendation); no dated plan states this step, so no source example is cited.
 
 ### Family: chromatography
 
@@ -2060,6 +2090,32 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
   - `crystal-violet-rate-law_2026-07-27.md` phase step `K-03` (M)
 - Content examples:
   - `technique:crystal-violet-kinetics` action `initiate-cv-naoh-reaction`
+
+#### `atom.record.modelled-gas-volume-series`
+
+**Record a gas-volume series from the run's rate model**
+
+- Verb: `record`
+- Allowed interaction types: `recordTimeSeries`
+- Required roles: `gas-collection-instrument`
+- Optional roles: none
+- Evidence: time-volume series with its condition identity, marked simulator-generated
+- Procedural constraints:
+  - The whole series comes from the run's rate model, timed from the first contact of the reactants, and is marked simulator-generated; no timer is on the bench. A series the student reads point by point against a timer is atom.record.timed-gas-volume.
+  - Decided on 2026-11-26 for Lab Studio 3D's Collect a Gas in a Syringe part, which leaves out the stopwatch (C55) (decision C60, under the teacher's instruction of 2026-11-24 to take the best recommendation); no dated plan states this step, so no source example is cited.
+
+#### `atom.place.take-down-gas-collection-apparatus`
+
+**Take down the gas-collection apparatus after a run**
+
+- Verb: `place`
+- Allowed interaction types: `dragToZone`
+- Required roles: `reaction-vessel`, `gas-delivery-connector`
+- Optional roles: none
+- Evidence: stopper and reaction flask back on the workbench, the syringe's seat clear
+- Procedural constraints:
+  - The delivery stopper comes out of the reaction flask first, then the flask leaves the gas syringe's seat, so the next run starts from a clear seat.
+  - Decided on 2026-11-26 for Lab Studio 3D's Collect a Gas in a Syringe part (decision C60, under the teacher's instruction of 2026-11-24 to take the best recommendation); no dated plan states this step, so no source example is cited.
 
 ### Family: measurement
 

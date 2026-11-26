@@ -40,7 +40,7 @@ const KNOWN: Record<string, string> = {
   "atom.rinse.condition-burette -> evidence": "notebook line",
   "atom.filter.pour-through-medium -> evidence": "notebook line",
   "atom.transfer.filtrate-to-drain -> evidence": "notebook line",
-  "transfer as pourInto -> evidence": "notebook line (a pour down the sink with no atom)",
+  "atom.transfer.calorimetry-solution-to-drain -> evidence": "notebook line",
   "atom.stressEquilibrium.reagent-stress -> evidence": "notebook line",
   "atom.stressEquilibrium.thermal-stress -> evidence": "notebook line",
   "atom.place.immersed-ph-probe -> evidence": "notebook line",
@@ -66,7 +66,7 @@ const KNOWN: Record<string, string> = {
   "atom.stressEquilibrium.syringe-manipulation -> material": "the soda in the syringe changes",
   // The runtime's bug: an item in a fitting that two items on the bench share is attached to the first of them too.
   "atom.weigh.vessel-supported-balance-display -> equipment": "the second crucible also sits on the first balance",
-  "record as recordTimeSeries -> equipment": "the stopper also sits in the first run's flask",
+  "atom.record.modelled-gas-volume-series -> equipment": "the stopper also sits in the first run's flask",
 };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);

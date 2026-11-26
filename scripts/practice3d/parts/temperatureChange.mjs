@@ -1,7 +1,7 @@
 import { applyPreset, asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
 import { action, emptyContents, item, node, technique } from "../common.mjs";
 import {
-  CAL, CAL_KIND, CYLINDER, PLATE, WATER_CONSTANTS, calculationEffect, equipmentEffect, formulaStep, measureWater,
+  CAL, CAL_KIND, CYLINDER, PLATE, WATER_CONSTANTS, calculationEffect, formulaStep, measureWater,
   pourMeasured, readTemperature, recordTemperature, recordTemperatureNode, sharedEquipment, sharedJobs, thermometerIn,
   thermometerInNode, thermometerOut, thermometerOutNode, toSink, waterSettings, waterSlots,
 } from "./calorimetrySteps.mjs";
@@ -225,8 +225,6 @@ const definition = technique({
     ...["record-start", "record-extreme"].map((actionId) => ({ actionId,
       effect: { classes: ["evidence-recording"], targets: [{ domain: "evidence" }] } })),
     ...["calculate-change", "calculate-heat"].map(calculationEffect),
-    equipmentEffect("thermometer-out"),
-    { actionId: "empty-calorimeter", effect: { classes: ["apparatus-material-instrument-state"], targets: [{ domain: "equipment" }, { domain: "material" }] } },
   ],
 });
 const template = asComposable(definition);

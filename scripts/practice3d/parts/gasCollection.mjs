@@ -51,6 +51,9 @@ const atBench = (id, kind, instance, label, atomId, roles, success) => action(id
   equipmentInstanceId: instance,
   location: "workbench",
 }, { ...(atomId ? { atomId } : {}), interaction: { type: "dragToZone", sourceDefinitionId: kind, stationId: "workbench" }, ...(roles ? { roles } : {}), success });
+/** Taking the apparatus down after the run: the stopper out, then the flask off the seat (C60). */
+const TAKE_DOWN = "atom.place.take-down-gas-collection-apparatus";
+const TAKE_DOWN_ROLES = { "reaction-vessel": FLASK_KIND, "gas-delivery-connector": "rubber-stopper-delivery-tube" };
 const card = (id, label, note, tag, success) => action(id, "observe", label, { note, tag }, {
   evidence: ["observe", "notebook"], interaction: { type: "recordNotebook", valueParameter: "note" }, success });
 
@@ -131,6 +134,8 @@ const actions = [
     firstRecordedTimeS: 0,
     timeZeroProvenance: "first-reactant-contact",
   }, {
+    atomId: "atom.record.modelled-gas-volume-series",
+    roles: { "gas-collection-instrument": "gas-syringe" },
     evidence: ["time-series", "simulator-generated"],
     interaction: { type: "recordTimeSeries", sourceDefinitionId: "gas-syringe", stationId: "gas-syringe", valueParameter: "dataSeriesId" },
     success: "The gas volumes are recorded.",
@@ -147,9 +152,9 @@ const actions = [
     interaction: { type: "submitCalculation", valueParameter: "calculationId" },
     success: "The initial rate is worked out from the readings.",
   }),
-  atBench("remove-stopper", "rubber-stopper-delivery-tube", STOPPER, "Take the stopper out", undefined, undefined,
+  atBench("remove-stopper", "rubber-stopper-delivery-tube", STOPPER, "Take the stopper out", TAKE_DOWN, TAKE_DOWN_ROLES,
     "The stopper is out and the flask is open."),
-  atBench("clear-flask", FLASK_KIND, FLASK, "Take the flask off the seat", undefined, undefined,
+  atBench("clear-flask", FLASK_KIND, FLASK, "Take the flask off the seat", TAKE_DOWN, TAKE_DOWN_ROLES,
     "The flask is off the seat; the syringe is ready for the next run."),
 ];
 
@@ -196,15 +201,10 @@ const definition = technique({
   ],
   successActionId: "calculate-rate",
   tags: ["technique", "kinetics", "gas-collection"],
-  // The atomless steps' effects, as the runtime derives them: the notebook card, the timed series (a reading and its
-  // record), the rate, and the two steps that clear the seat.
+  // The atomless steps' effects, as the runtime derives them: the notebook card and the rate.
   legacyActionEffects: [
     evidenceEffect("check-path"),
-    { actionId: "record-series", effect: { classes: ["measurement-direct-observation-acquisition", "evidence-recording"],
-      targets: [{ domain: "measurement-observation" }, { domain: "evidence" }] } },
     { actionId: "calculate-rate", effect: { classes: ["calculation-analysis"], targets: [{ domain: "analysis" }, { domain: "evidence" }] } },
-    ...["remove-stopper", "clear-flask"].map((actionId) => ({ actionId,
-      effect: { classes: ["apparatus-material-instrument-state"], targets: [{ domain: "equipment" }] } })),
   ],
 });
 // The part binds the reaction's rate model through its slot, as the shipped technique does, and carries its own copy:

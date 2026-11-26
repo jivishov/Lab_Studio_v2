@@ -532,6 +532,10 @@
         "sourceDefinitionId": "gas-syringe",
         "stationId": "gas-syringe",
         "valueParameter": "dataSeriesId"
+      },
+      "atomId": "atom.record.modelled-gas-volume-series",
+      "equipmentRoleBindings": {
+        "gas-collection-instrument": "gas-syringe"
       }
     },
     {
@@ -629,6 +633,11 @@
         "type": "dragToZone",
         "sourceDefinitionId": "rubber-stopper-delivery-tube",
         "stationId": "workbench"
+      },
+      "atomId": "atom.place.take-down-gas-collection-apparatus",
+      "equipmentRoleBindings": {
+        "reaction-vessel": "erlenmeyer-flask-250ml",
+        "gas-delivery-connector": "rubber-stopper-delivery-tube"
       }
     },
     {
@@ -676,6 +685,11 @@
         "type": "dragToZone",
         "sourceDefinitionId": "erlenmeyer-flask-250ml",
         "stationId": "workbench"
+      },
+      "atomId": "atom.place.take-down-gas-collection-apparatus",
+      "equipmentRoleBindings": {
+        "reaction-vessel": "erlenmeyer-flask-250ml",
+        "gas-delivery-connector": "rubber-stopper-delivery-tube"
       }
     }
   ],
@@ -1205,23 +1219,6 @@
         }
       },
       {
-        "actionId": "record-series",
-        "effect": {
-          "classes": [
-            "measurement-direct-observation-acquisition",
-            "evidence-recording"
-          ],
-          "targets": [
-            {
-              "domain": "measurement-observation"
-            },
-            {
-              "domain": "evidence"
-            }
-          ]
-        }
-      },
-      {
         "actionId": "calculate-rate",
         "effect": {
           "classes": [
@@ -1233,32 +1230,6 @@
             },
             {
               "domain": "evidence"
-            }
-          ]
-        }
-      },
-      {
-        "actionId": "remove-stopper",
-        "effect": {
-          "classes": [
-            "apparatus-material-instrument-state"
-          ],
-          "targets": [
-            {
-              "domain": "equipment"
-            }
-          ]
-        }
-      },
-      {
-        "actionId": "clear-flask",
-        "effect": {
-          "classes": [
-            "apparatus-material-instrument-state"
-          ],
-          "targets": [
-            {
-              "domain": "equipment"
             }
           ]
         }
