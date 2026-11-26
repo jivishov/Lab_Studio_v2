@@ -15,3 +15,12 @@ export const roundedResults = (state: Calculated) =>
 /** Each measurement as [id, value]. */
 export const readings = (state: { measurements: Array<{ id: string; value?: unknown }> }) =>
   state.measurements.map((entry) => [entry.id, entry.value]);
+
+/** The volume left in each of `ids`, in mL to two decimals. */
+export const leftIn = (
+  state: { equipmentInstances: Array<{ id: string; contents: { volumeMl?: number } }> },
+  ids: readonly string[],
+) => Object.fromEntries(ids.map((id) => {
+  const volume = state.equipmentInstances.find((item) => item.id === id)!.contents.volumeMl ?? 0;
+  return [id, Math.round(volume * 100) / 100];
+}));

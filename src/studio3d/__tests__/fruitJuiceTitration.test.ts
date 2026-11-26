@@ -10,7 +10,7 @@ import {
 } from "../studio/experiment/experimentEdits";
 import { builtOf, errors, evidence as saved, library, studioSession } from "./support/experimentLibrary";
 import { readPublic } from "./support/publicFiles";
-import { readings, results } from "./support/runState";
+import { leftIn, readings, results } from "./support/runState";
 
 /**
  * How Much Acid Is in Fruit Juice and Soft Drinks? (stage S19, the titration pack, 2026-11-24): the pack's parts on
@@ -176,8 +176,6 @@ const inTheStudio = async () => {
 /** What a run leaves in each bottle, the test tube, the burette and the waste, to 0.01 mL. */
 const LEFT = ["titrant-bottle-1", "analyte-bottle-1", "analyte-bottle-2", "analyte-bottle-3", "analyte-bottle-4", "indicator-dropper-1",
   "wash-bottle-1", "test-tube-1", "burette-1", "waste-beaker-1"];
-const leftIn = (state: { equipmentInstances: Array<{ id: string; contents: { volumeMl?: number } }> }) =>
-  Object.fromEntries(LEFT.map((id) => [id, Math.round((state.equipmentInstances.find((item) => item.id === id)!.contents.volumeMl ?? 0) * 100) / 100]));
 const trials = (state: unknown) =>
   (state as { titrationTrials: Record<string, { attempt: number; initial: number; delivered: number; accepted: boolean }> }).titrationTrials;
 const tubeOf = (state: { equipmentInstances: Array<{ id: string; contents: unknown }> }) =>
@@ -282,7 +280,7 @@ describe("The fruit juice titration, from the titration pack's parts", () => {
     expect(PRACTICES.map((part) => [record[`${part}--practice`].delivered, record[`${part}--practice`].accepted])).toEqual([[5.05, true], [5, true]]);
     // The one bottle of base gave the practices 10.05 mL and the burette 81.51 (1 mL to condition it, 50 to fill it, and
     // its refills before the later trials); each beverage gave two 10 mL portions.
-    expect(leftIn(played.state)).toEqual({ "titrant-bottle-1": 158.44, "analyte-bottle-1": 45, "analyte-bottle-2": 45, "analyte-bottle-3": 80,
+    expect(leftIn(played.state, LEFT)).toEqual({ "titrant-bottle-1": 158.44, "analyte-bottle-1": 45, "analyte-bottle-2": 45, "analyte-bottle-3": 80,
       "analyte-bottle-4": 80, "indicator-dropper-1": 9.4, "wash-bottle-1": 488, "test-tube-1": 0, "burette-1": 39.83, "waste-beaker-1": 114.33 });
   });
 
@@ -334,7 +332,7 @@ describe("The fruit juice titration, from the titration pack's parts", () => {
     expect(results(played.state)).toEqual(RESULTS);
     // A second 5 mL of HCl and 10 mL of beverage A, more indicator and rinse water, the base the thrown-out trial, the
     // second purge and the extra drop took, and the two thrown-out mixtures and their rinses in the waste.
-    expect(leftIn(played.state)).toEqual({ "titrant-bottle-1": 156.94, "analyte-bottle-1": 40, "analyte-bottle-2": 45, "analyte-bottle-3": 70,
+    expect(leftIn(played.state, LEFT)).toEqual({ "titrant-bottle-1": 156.94, "analyte-bottle-1": 40, "analyte-bottle-2": 45, "analyte-bottle-3": 70,
       "analyte-bottle-4": 80, "indicator-dropper-1": 9.2, "wash-bottle-1": 484, "test-tube-1": 0, "burette-1": 39.83, "waste-beaker-1": 135.03 });
   });
 });

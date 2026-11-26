@@ -8,7 +8,7 @@ import { addStepGroup, blankExperiment, setContentsMaterial, setExperimentInfo, 
 import { changeValue, partValueRows } from "../studio/experiment/partValues";
 import { builtOf, errors, evidence as saved, library, studioSession } from "./support/experimentLibrary";
 import { readPublic } from "./support/publicFiles";
-import { readings } from "./support/runState";
+import { leftIn, readings } from "./support/runState";
 
 /**
  * Exploring Acid-Base Titration Curves (stage S19, the titration pack, 2026-11-24): the pack's parts on one bench, as
@@ -101,8 +101,6 @@ const inTheStudio = async () => {
 
 /** What a run leaves in each bottle, the burette and the waste, to 0.01 mL. */
 const LEFT = ["titrant-bottle-1", "analyte-bottle-1", "wash-bottle-1", "burette-1", "waste-beaker-1"];
-const leftIn = (state: { equipmentInstances: Array<{ id: string; contents: { volumeMl?: number } }> }) =>
-  Object.fromEntries(LEFT.map((id) => [id, Math.round((state.equipmentInstances.find((item) => item.id === id)!.contents.volumeMl ?? 0) * 100) / 100]));
 interface Point { volumeMl: number; ph: number }
 const TRIAL = "formal-ph-curve--deliver";
 const trialRecord = (state: unknown) =>
@@ -166,7 +164,7 @@ describe("The titration curves experiment, from the titration pack's parts", () 
     expect(steps(done).slice(-9)).toEqual(["deliver-decide", "deliver-read-final", "record-final-burette", "discard-mixture", "discard-mixture-rinse",
       "discard-mixture-discard-rinse", ...AFTER]);
     // 1 mL conditions the burette and 50 fill it; the waste takes the rinsate, the purge, the titrated mixture and its rinse.
-    expect(leftIn(played.state)).toEqual({ "titrant-bottle-1": 199, "analyte-bottle-1": 100, "wash-bottle-1": 498, "burette-1": 18.7, "waste-beaker-1": 59.3 });
+    expect(leftIn(played.state, LEFT)).toEqual({ "titrant-bottle-1": 199, "analyte-bottle-1": 100, "wash-bottle-1": 498, "burette-1": 18.7, "waste-beaker-1": 59.3 });
   });
 
   it("titrates the lab's other two pairings when the teacher picks both settings, and refuses a pairing given the wrong model", async () => {
@@ -228,6 +226,6 @@ describe("The titration curves experiment, from the titration pack's parts", () 
       ["formal-ph-curve--ph-reading", 12.04], ["formal-ph-curve--final-reading", 31.3]]);
     // A second 25 mL of sample, the extra purge, the 5 mL first addition refilled and purged again, and the rejected
     // trial's mixture and rinse.
-    expect(leftIn(played.state)).toEqual({ "titrant-bottle-1": 193.6, "analyte-bottle-1": 75, "wash-bottle-1": 496, "burette-1": 18.7, "waste-beaker-1": 91.7 });
+    expect(leftIn(played.state, LEFT)).toEqual({ "titrant-bottle-1": 193.6, "analyte-bottle-1": 75, "wash-bottle-1": 496, "burette-1": 18.7, "waste-beaker-1": 91.7 });
   }, 120_000);
 });

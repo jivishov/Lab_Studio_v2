@@ -6,7 +6,7 @@ import type { PartContentsMaterial } from "../experiment/partSheet";
 import { blankExperiment, setContentsMaterial, setExperimentInfo, writeBenchItem } from "../studio/experiment/experimentEdits";
 import { builtOf, errors, evidence as saved, library, studioSession } from "./support/experimentLibrary";
 import { readPublic } from "./support/publicFiles";
-import { readings, results } from "./support/runState";
+import { leftIn, readings, results } from "./support/runState";
 
 /**
  * Acid-Base Titration (stage S19, the titration pack, 2026-11-24): the pack's acid-base parts on one bench, as the
@@ -62,8 +62,6 @@ const inTheStudio = async () => {
 
 /** What a run leaves in each bottle, the burette and the waste, to 0.01 mL. */
 const LEFT = ["titrant-bottle-1", "analyte-bottle-1", "indicator-dropper-1", "wash-bottle-1", "burette-1", "waste-beaker-1"];
-const leftIn = (state: { equipmentInstances: Array<{ id: string; contents: { volumeMl?: number } }> }) =>
-  Object.fromEntries(LEFT.map((id) => [id, Math.round((state.equipmentInstances.find((item) => item.id === id)!.contents.volumeMl ?? 0) * 100) / 100]));
 /**
  * The trial's readings and result, as the lab's chemistry gives them: the burette read at 0.20 mL after the 0.2 mL
  * purge, 25 mL of the 0.0992 M acid, the first lasting pink at 24.80 mL of 0.100 M NaOH (25.00 on the burette), pH 8.73
@@ -125,7 +123,7 @@ describe("The acid-base titration, from the titration pack's parts", () => {
       "confirm-ph-meter-ready", "immerse-probe", "read-endpoint-ph", "record-endpoint-ph", "record-final-burette", "calculate", "discard-mixture",
       "discard-mixture-rinse", "discard-mixture-discard-rinse"]);
     // 1 mL conditions the burette and 50 fill it; the waste takes the rinsate, the purge, the titrated mixture and its rinse.
-    expect(leftIn(played.state)).toEqual({ "titrant-bottle-1": 69, "analyte-bottle-1": 95, "indicator-dropper-1": 29.9, "wash-bottle-1": 498,
+    expect(leftIn(played.state, LEFT)).toEqual({ "titrant-bottle-1": 69, "analyte-bottle-1": 95, "indicator-dropper-1": 29.9, "wash-bottle-1": 498,
       "burette-1": 25, "waste-beaker-1": 53.1 });
   });
 
@@ -157,7 +155,7 @@ describe("The acid-base titration, from the titration pack's parts", () => {
     expect(results(played.state)).toEqual(RESULT);
     // A second 25 mL of acid, 0.1 mL more indicator, the extra purge and the first 0.05 mL, and the rejected trial's
     // mixture and rinse.
-    expect(leftIn(played.state)).toEqual({ "titrant-bottle-1": 68.55, "analyte-bottle-1": 70, "indicator-dropper-1": 29.8, "wash-bottle-1": 496,
+    expect(leftIn(played.state, LEFT)).toEqual({ "titrant-bottle-1": 68.55, "analyte-bottle-1": 70, "indicator-dropper-1": 29.8, "wash-bottle-1": 496,
       "burette-1": 25, "waste-beaker-1": 80.65 });
   });
 });

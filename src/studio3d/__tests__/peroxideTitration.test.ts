@@ -7,7 +7,7 @@ import type { PartContentsMaterial } from "../experiment/partSheet";
 import { blankExperiment, setContentsMaterial, setExperimentInfo, writeBenchItem } from "../studio/experiment/experimentEdits";
 import { builtOf, errors, evidence as saved, library, studioSession } from "./support/experimentLibrary";
 import { readPublic } from "./support/publicFiles";
-import { results } from "./support/runState";
+import { leftIn, results } from "./support/runState";
 
 /**
  * Determine Hydrogen Peroxide by Redox Titration (stage S19, the titration pack, 2026-11-24): the pack's parts on one
@@ -107,8 +107,6 @@ const inTheStudio = async () => {
 
 /** What a run leaves in each bottle, the burette and the waste, to 0.01 mL. */
 const LEFT = ["titrant-bottle-1", "analyte-bottle-1", "acid-bottle-1", "analyte-bottle-2", "analyte-bottle-3", "wash-bottle-1", "burette-1", "waste-beaker-1"];
-const leftIn = (state: { equipmentInstances: Array<{ id: string; contents: { volumeMl?: number } }> }) =>
-  Object.fromEntries(LEFT.map((id) => [id, Math.round((state.equipmentInstances.find((item) => item.id === id)!.contents.volumeMl ?? 0) * 100) / 100]));
 /** Each result, as the lab's chemistry gives it: 0.020408 M permanganate; Sample A 0.88 M and Sample B 1.76 M H2O2. */
 const EXPECTED = [
   ["permanganate-standardization--titrant-molarity", 0.020408, true],
@@ -162,7 +160,7 @@ describe("The hydrogen peroxide titration, from the titration pack's parts", () 
     expect(results(played.state)).toEqual(EXPECTED);
     // Each standardization takes 9.8 mL; Sample A 17.25 mL, Sample B 34.5 mL. The 250 mL waste container ends 218.3 mL
     // full, so it holds at most one more restarted trial: worth knowing before a class restarts several.
-    expect(leftIn(played.state)).toEqual({ "titrant-bottle-1": 89.4, "analyte-bottle-1": 70, "acid-bottle-1": 65, "analyte-bottle-2": 28,
+    expect(leftIn(played.state, LEFT)).toEqual({ "titrant-bottle-1": 89.4, "analyte-bottle-1": 70, "acid-bottle-1": 65, "analyte-bottle-2": 28,
       "analyte-bottle-3": 28, "wash-bottle-1": 236, "burette-1": 15.3, "waste-beaker-1": 218.3 });
   });
 
@@ -196,7 +194,7 @@ describe("The hydrogen peroxide titration, from the titration pack's parts", () 
     expect(Object.keys((played.state as unknown as { titrationRejectedTrials?: object }).titrationRejectedTrials ?? {})).not.toHaveLength(0);
     expect(results(played.state)).toEqual(EXPECTED);
     // One more Sample B aliquot and its acid, one more 0.2 mL purge, and the rejected trial's mixture and rinse.
-    expect(leftIn(played.state)).toEqual({ "titrant-bottle-1": 88, "analyte-bottle-1": 70, "acid-bottle-1": 60, "analyte-bottle-2": 28,
+    expect(leftIn(played.state, LEFT)).toEqual({ "titrant-bottle-1": 88, "analyte-bottle-1": 70, "acid-bottle-1": 60, "analyte-bottle-2": 28,
       "analyte-bottle-3": 27, "wash-bottle-1": 234, "burette-1": 15.3, "waste-beaker-1": 227.7 });
   });
 });
