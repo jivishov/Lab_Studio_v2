@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
 import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
+import { roundedResults } from "./support/runState";
 
 /**
  * Designing an Effective Hand Warmer (stage S19, the temperature-and-time pack, 2026-11-26): the shipped
@@ -13,9 +14,6 @@ import { builtOf, errors, evidence, library } from "./support/experimentLibrary"
  * (C3D_S19_TEMPERATURE_EVIDENCE.md).
  */
 const SAVED = "S19_hand_warmer.experiment.json";
-
-const results = (state: { calculations: Array<{ id: string; value?: unknown; passed?: unknown }> }) =>
-  state.calculations.map((entry) => [entry.id, Number((entry.value as number).toPrecision(6)), entry.passed]);
 
 describe("The hand warmer, from the temperature-and-time pack's parts", () => {
   it("builds clean and plays to the end: two solids warm the water, one cools it", async () => {
@@ -34,7 +32,7 @@ describe("The hand warmer, from the temperature-and-time pack's parts", () => {
     // The cup takes up 25 J/°C, so the mixture settles at 34.565 °C and the probe shows 34.6; worked from what the
     // probe shows, the heat capacity comes out 22.9 J/°C. Each solid's highest (lowest) temperature is the one worked
     // out from the CRC enthalpy of solution for 5.00 g in 100 mL from 20 °C: 28.2, 27.9, 16.5 and 22.3 °C.
-    expect(results(played.state)).toEqual([
+    expect(roundedResults(played.state)).toEqual([
       ["calibrate--cool-water-heat", 6108.64, true],
       ["calibrate--hot-water-heat", 6443.36, true],
       ["calibrate--calorimeter-constant", 22.926, true],

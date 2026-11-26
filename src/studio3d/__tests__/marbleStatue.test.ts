@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
 import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
+import { roundedResults } from "./support/runState";
 
 /**
  * How Long Will That Marble Statue Last? (stage S19, the temperature-and-time pack, 2026-11-26): the shipped
@@ -11,9 +12,6 @@ import { builtOf, errors, evidence, library } from "./support/experimentLibrary"
  * acid, and the initial rate over 15 s worked out; then the three rates compared (C3D_S19_TEMPERATURE_EVIDENCE.md).
  */
 const SAVED = "S19_marble_statue.experiment.json";
-
-const results = (state: { calculations: Array<{ id: string; value?: unknown; passed?: unknown }> }) =>
-  state.calculations.map((entry) => [entry.id, Number((entry.value as number).toPrecision(6)), entry.passed]);
 
 describe("The marble statue, from the temperature-and-time pack's parts", () => {
   it("builds clean and plays to the end: the rate rises with the acid", async () => {
@@ -31,7 +29,7 @@ describe("The marble statue, from the temperature-and-time pack's parts", () => 
     expect([played.completes, (played as { stop?: unknown }).stop]).toEqual([true, undefined]);
     // The shipped lab's gas-syringe models: 70 mL at most, V = 70(1 - e^(-0.055 f t)) with f 0.55, 1 and 1.45 for
     // 2 M, 4 M and 6 M acid, so 25.5, 39.3 and 48.8 mL after 15 s.
-    expect(results(played.state)).toEqual([
+    expect(roundedResults(played.state)).toEqual([
       ["run-2m--initial-rate", 1.7, true],
       ["run-4m--initial-rate", 2.62, true],
       ["run-6m--initial-rate", 3.253, true],

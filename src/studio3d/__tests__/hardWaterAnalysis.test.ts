@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
 import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
+import { results } from "./support/runState";
 
 /**
  * What Makes Hard Water Hard? (stage S19, the vacuum filtration and drying pack, 2026-11-24): the shipped
@@ -15,9 +16,6 @@ import { builtOf, errors, evidence, library } from "./support/experimentLibrary"
  * on (`movesFor` in autoPlay.ts): the experiment weighs twice on one balance.
  */
 const SAVED = "S19_hard_water_analysis.experiment.json";
-
-const results = (state: { calculations: Array<{ id: string; value?: unknown; passed?: unknown }> }) =>
-  state.calculations.map((entry) => [entry.id, entry.value, entry.passed]);
 
 describe("The hard water analysis, from the vacuum pack's parts", () => {
   it("builds clean and plays to the end: both samples' hardness passes", async () => {

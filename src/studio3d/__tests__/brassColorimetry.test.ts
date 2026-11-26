@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
 import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
+import { roundedResults } from "./support/runState";
 
 /**
  * Copper in Brass by Colorimetry (stage S19, the brass pack, 2026-11-26): the shipped brass-colorimetry lab's
@@ -14,8 +15,6 @@ import { builtOf, errors, evidence, library } from "./support/experimentLibrary"
 const SAVED = "S19_brass_colorimetry.experiment.json";
 
 // Six significant figures: the regression's last digits differ with the order the sums are taken in.
-const results = (state: { calculations: Array<{ id: string; value?: unknown; passed?: unknown }> }) =>
-  state.calculations.map((entry) => [entry.id, Number((entry.value as number).toPrecision(6)), entry.passed]);
 
 describe("Copper in Brass, from the brass pack's parts", () => {
   it("builds clean and plays to the end: the calibration gives 70% copper", async () => {
@@ -33,7 +32,7 @@ describe("Copper in Brass, from the brass pack's parts", () => {
     expect([played.completes, (played as { stop?: unknown }).stop]).toEqual([true, undefined]);
     // Emil's copperinbrass app and the 2D lab: 1.500 g of 70% brass, 1.050 g of copper in 100 mL, 0.1652 M, which
     // reads 0.366 at 635 nm against standards reading 0.055 to 0.887.
-    expect(results(played.state)).toEqual([
+    expect(roundedResults(played.state)).toEqual([
       ["minimum-acid-volume", 3.98396, true],
       ["standard-0200--diluted-concentration", 0.2, true],
       ["standard-0100--diluted-concentration", 0.1, true],

@@ -6,6 +6,7 @@ import type { PartContentsMaterial } from "../experiment/partSheet";
 import { blankExperiment, setContentsMaterial, setExperimentInfo, writeBenchItem } from "../studio/experiment/experimentEdits";
 import { builtOf, errors, evidence as saved, library, studioSession } from "./support/experimentLibrary";
 import { readPublic } from "./support/publicFiles";
+import { results } from "./support/runState";
 
 /**
  * Acid-Base Titration (stage S19, the titration pack, 2026-11-24): the pack's acid-base parts on one bench, as the
@@ -76,8 +77,6 @@ const READINGS = [
   ["indicator-titration--endpoint-ph", 8.73],
 ];
 const RESULT = [["indicator-titration--acid-molarity", 0.0992, true]];
-const results = (state: { calculations: Array<{ id: string; value?: unknown; passed?: unknown }> }) =>
-  state.calculations.map((entry) => [entry.id, entry.value, entry.passed]);
 /** The steps of the titration part a run took, by their own names. */
 const trialSteps = (done: string[]) =>
   done.filter((id) => id.startsWith("indicator-titration--")).map((id) => id.slice("indicator-titration--".length).replace(/-node$/, ""));

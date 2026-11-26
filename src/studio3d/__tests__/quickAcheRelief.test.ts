@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
 import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
+import { results } from "./support/runState";
 
 /**
  * Separating the Components of Quick Ache Relief (stage S19, the extraction and recovery pack, 2026-11-26): the
@@ -12,9 +13,6 @@ import { builtOf, errors, evidence, library } from "./support/experimentLibrary"
  * masses give the composition (C3D_S19_EXTRACTION_EVIDENCE.md).
  */
 const SAVED = "S19_quick_ache_relief.experiment.json";
-
-const results = (state: { calculations: Array<{ id: string; value?: unknown; passed?: unknown }> }) =>
-  state.calculations.map((entry) => [entry.id, entry.value, entry.passed]);
 
 describe("Quick Ache Relief, from the extraction pack's parts", () => {
   it("builds clean and plays to the end: both components' percentages pass", async () => {
