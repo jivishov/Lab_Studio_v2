@@ -30,6 +30,8 @@ export interface AutoPlayOptions {
   mistakes?: { extraDrops?: number; drawnBackDrops?: number };
   /** Called at the start (with no step) and after each completed step. */
   observe?: (state: RuntimeState, node: ProcessNode | null) => void;
+  /** Called before each try at a step begins, once the items it needs are on the bench (S20). */
+  beforeStep?: (state: RuntimeState, node: ProcessNode) => void;
 }
 
 export interface AutoPlayStop {
@@ -238,6 +240,7 @@ export const autoPlay = (definition: RuntimeDefinition, options: AutoPlayOptions
       state = performRuntimeAction(definition, state, benchMoveRequest(moved, MOVE_POINT, MOVE_Z_INDEX));
       actionsPerformed += 1;
     }
+    options.beforeStep?.(state, node);
     // Again until the step is complete, as its own parameters require (a rinse in portions, a pour in parts);
     // a failed try that sends the run back along a retry edge leaves the step, and the loop follows the runtime.
     for (let tries = 0; !state.completedNodes.includes(node.id) && state.currentNodeId === node.id; tries += 1) {
