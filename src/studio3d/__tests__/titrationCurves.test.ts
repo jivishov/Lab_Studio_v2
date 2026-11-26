@@ -8,6 +8,7 @@ import { addStepGroup, blankExperiment, setContentsMaterial, setExperimentInfo, 
 import { changeValue, partValueRows } from "../studio/experiment/partValues";
 import { builtOf, errors, evidence as saved, library, studioSession } from "./support/experimentLibrary";
 import { readPublic } from "./support/publicFiles";
+import { readings } from "./support/runState";
 
 /**
  * Exploring Acid-Base Titration Curves (stage S19, the titration pack, 2026-11-24): the pack's parts on one bench, as
@@ -102,7 +103,6 @@ const inTheStudio = async () => {
 const LEFT = ["titrant-bottle-1", "analyte-bottle-1", "wash-bottle-1", "burette-1", "waste-beaker-1"];
 const leftIn = (state: { equipmentInstances: Array<{ id: string; contents: { volumeMl?: number } }> }) =>
   Object.fromEntries(LEFT.map((id) => [id, Math.round((state.equipmentInstances.find((item) => item.id === id)!.contents.volumeMl ?? 0) * 100) / 100]));
-const readings = (state: { measurements: Array<{ id: string; value?: unknown }> }) => state.measurements.map((entry) => [entry.id, entry.value]);
 interface Point { volumeMl: number; ph: number }
 const TRIAL = "formal-ph-curve--deliver";
 const trialRecord = (state: unknown) =>

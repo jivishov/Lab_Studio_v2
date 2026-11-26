@@ -11,3 +11,7 @@ export const results = (state: Calculated) => state.calculations.map((entry) => 
 /** Each calculation as [id, value, passed], the value to six significant figures. */
 export const roundedResults = (state: Calculated) =>
   state.calculations.map((entry) => [entry.id, Number((entry.value as number).toPrecision(6)), entry.passed]);
+
+/** Each measurement as [id, value]. */
+export const readings = (state: { measurements: Array<{ id: string; value?: unknown }> }) =>
+  state.measurements.map((entry) => [entry.id, entry.value]);

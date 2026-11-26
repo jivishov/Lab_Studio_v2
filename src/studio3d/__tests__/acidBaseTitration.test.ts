@@ -6,7 +6,7 @@ import type { PartContentsMaterial } from "../experiment/partSheet";
 import { blankExperiment, setContentsMaterial, setExperimentInfo, writeBenchItem } from "../studio/experiment/experimentEdits";
 import { builtOf, errors, evidence as saved, library, studioSession } from "./support/experimentLibrary";
 import { readPublic } from "./support/publicFiles";
-import { results } from "./support/runState";
+import { readings, results } from "./support/runState";
 
 /**
  * Acid-Base Titration (stage S19, the titration pack, 2026-11-24): the pack's acid-base parts on one bench, as the
@@ -64,7 +64,6 @@ const inTheStudio = async () => {
 const LEFT = ["titrant-bottle-1", "analyte-bottle-1", "indicator-dropper-1", "wash-bottle-1", "burette-1", "waste-beaker-1"];
 const leftIn = (state: { equipmentInstances: Array<{ id: string; contents: { volumeMl?: number } }> }) =>
   Object.fromEntries(LEFT.map((id) => [id, Math.round((state.equipmentInstances.find((item) => item.id === id)!.contents.volumeMl ?? 0) * 100) / 100]));
-const readings = (state: { measurements: Array<{ id: string; value?: unknown }> }) => state.measurements.map((entry) => [entry.id, entry.value]);
 /**
  * The trial's readings and result, as the lab's chemistry gives them: the burette read at 0.20 mL after the 0.2 mL
  * purge, 25 mL of the 0.0992 M acid, the first lasting pink at 24.80 mL of 0.100 M NaOH (25.00 on the burette), pH 8.73
