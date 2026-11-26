@@ -38,6 +38,8 @@ const USAGE = "Usage: coverage.mts [--out <file>] [--entry <technique>.<setting>
  * "constant-mass-drying" (2026-11-24). "qualitative" left the list once its three techniques became the bonding tests'
  * parts (water-test, solvent-test, dry-test), property-test and the equilibrium rainbow's seven parts (2026-11-25).
  * "extraction" lost Quick Ache's extraction to the parts "liquid-extraction" and "solvent-recovery" (2026-11-26).
+ * "metal-colorimetry" left the list once Brass Spectrophotometry became the part "dissolving-in-acid" and its three
+ * helpers, "quantitative-transfer", "measured-portion" and "measured-dilution-molar" (2026-11-26).
  */
 const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly string[]; note?: string }> = [
   {
@@ -56,7 +58,6 @@ const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly str
       "sports drink, which need a reading from a bottle and a dilution part without its concentration step; and the class " +
       "calibration's pooling, plots and confirmation, which the shipped technique leaves to the teacher.",
   },
-  { id: "metal-colorimetry", title: "Dissolving a metal for colorimetry", techniques: ["brass-spectrophotometry"] },
   {
     id: "vacuum-gravimetry",
     title: "Vacuum filtration and drying to constant mass",
@@ -102,6 +103,7 @@ const EXPERIMENT_NOTES: Readonly<Record<string, string>> = {
   "bonding-unknown-solids": "Saved in 3D as `evidence/S19_bonding_unknown_solids.experiment.json`: four knowns and four blind unknowns, each tested in water, in hexanes and dry, with the lab's protocol, classifier and identity steps between them; the instruments show the readings the teacher prepared (C38, `C3D_S19_QUALITATIVE_EVIDENCE.md`).",
   "equilibrium-rainbow-display": "Saved in 3D as `evidence/S19_equilibrium_rainbow.experiment.json`: four of its six systems (bromothymol blue, iron-thiocyanate, cobalt chloride and soda water) and the six-tube display; the two copper systems are left out (C39, `C3D_S19_QUALITATIVE_EVIDENCE.md`).",
   "quick-ache-relief-separation": "Saved in 3D as `evidence/S19_quick_ache_relief.experiment.json`: one bicarbonate wash, the acidic component recovered from the water layer and the acetaminophen from the ethyl acetate; the binder is not recovered (`C3D_S19_EXTRACTION_EVIDENCE.md`).",
+  "brass-colorimetry": "Saved in 3D as `evidence/S19_brass_colorimetry.experiment.json`: the brass dissolved in nitric acid and made up to 100 mL, the 0.400 M standard and four dilutions, and all six tubes read at 635 nm into a calibration line that gives 70% copper; the 10 mL cylinder stands in for the pipettes, and the wavelength scan and the visual colour comparison are left out (`C3D_S19_BRASS_EVIDENCE.md`).",
   "green-chemistry-mixture-purification": "It plays in its own route (`customPlayerRoutes` in src/App.tsx), with its own model under src/investigations/purifyMixtureGreenChemistry/, so a 3D remake needs more than its part; `C3D_S19_HEATING_EVIDENCE.md` lists what.",
 };
 
