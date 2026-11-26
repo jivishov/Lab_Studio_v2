@@ -84,6 +84,8 @@ const TWINS = [
   { module: "./parts/solventTest.mjs", basedOn: "bonding-solids-tests" },
   { module: "./parts/dryTest.mjs", basedOn: "bonding-solids-tests" },
   { module: "./parts/propertyTest.mjs", basedOn: "quick-ache-property-evidence" },
+  { module: "./parts/liquidExtraction.mjs", basedOn: "quick-ache-extraction-recovery" },
+  { module: "./parts/solventRecovery.mjs", basedOn: "quick-ache-extraction-recovery" },
   { module: "./parts/equilibriumMixture.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   { module: "./parts/solidMixture.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   { module: "./parts/equilibriumAddition.mjs", basedOn: "equilibrium-rainbow-inquiry" },

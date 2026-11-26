@@ -1,0 +1,1740 @@
+{
+  "id": "solvent-recovery-practice",
+  "title": "Recover a Solid by Evaporating its Solvent",
+  "learningGoal": "Recover the solid an organic layer holds: dry the solution with magnesium sulfate, pour it off the drying agent, evaporate the solvent without warming it, and weigh the residue by difference.",
+  "requiredEquipment": [
+    "erlenmeyer-flask-250ml",
+    "reagent-bottle",
+    "spatula",
+    "beaker-250ml",
+    "watch-glass",
+    "analytical-balance"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "erlenmeyer-flask-250ml-1",
+        "definitionId": "erlenmeyer-flask-250ml",
+        "label": "Upper-layer flask",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Ethyl acetate layer",
+          "solutes": [
+            {
+              "id": "qar-acetaminophen",
+              "label": "Acetaminophen",
+              "amount": 1.2,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "separated-fraction",
+          "volumeMl": "{{config.fractionVolumeMl}}"
+        }
+      },
+      {
+        "id": "reagent-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Anhydrous magnesium sulfate",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Anhydrous magnesium sulfate",
+          "solutes": [
+            {
+              "id": "magnesium-sulfate",
+              "label": "Magnesium sulfate",
+              "amount": 50,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder",
+          "massG": 50
+        }
+      },
+      {
+        "id": "spatula-1",
+        "definitionId": "spatula",
+        "label": "Spatula",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "beaker-250ml-1",
+        "definitionId": "beaker-250ml",
+        "label": "Evaporating beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "watch-glass-1",
+        "definitionId": "watch-glass",
+        "label": "Labelled watch glass",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analytical-balance-1",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "add-drying-agent",
+      "verb": "transfer",
+      "label": "Add the magnesium sulfate to the flask",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "sourceInstanceId": "reagent-bottle-1",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "targetInstanceId": "erlenmeyer-flask-250ml-1",
+        "massG": "{{config.dryingAgentMassG}}",
+        "massIsPlanTargetNotMeasurement": true,
+        "visualState": "cloudy-liquid"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Add the magnesium sulfate to the flask: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The ethyl acetate layer is over the magnesium sulfate.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Add the magnesium sulfate to the flask",
+        "type": "pourInto",
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "erlenmeyer-flask-250ml"
+      },
+      "atomId": "atom.transfer.add-drying-agent",
+      "equipmentRoleBindings": {
+        "drying-agent-source": "reagent-bottle",
+        "phase-receiver": "erlenmeyer-flask-250ml",
+        "solid-transfer-tool": "spatula"
+      },
+      "solidTransfer": {
+        "mode": "measured-portion",
+        "destinationRepresentation": "physical"
+      }
+    },
+    {
+      "id": "observe-drying",
+      "verb": "observe",
+      "label": "Record that the solution is dry",
+      "parameters": {
+        "note": "{{config.dryingObservation}}",
+        "tag": "drying-agent-observation"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record that the solution is dry: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Observation recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record that the solution is dry",
+        "type": "recordNotebook",
+        "valueParameter": "note"
+      }
+    },
+    {
+      "id": "separate-agent",
+      "verb": "transfer",
+      "label": "Pour the solution off the magnesium sulfate into the beaker",
+      "parameters": {
+        "sourceInstanceId": "erlenmeyer-flask-250ml-1",
+        "sourceDefinitionId": "erlenmeyer-flask-250ml",
+        "targetDefinitionId": "beaker-250ml",
+        "inputMode": "choice",
+        "inputRole": "studentResponse",
+        "inputKey": "agent-separated",
+        "inputLabel": "The solution is poured off, the drying agent left behind",
+        "inputOptions": [
+          "agent-separated"
+        ],
+        "inputRequired": true,
+        "recoveryMethod": "external-unheated-evaporation",
+        "drynessCriterion": "{{config.drynessCriterion}}",
+        "coolingLimitC": 40,
+        "recoverySetupApproved": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the solution off the magnesium sulfate into the beaker: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The dried solution is in the beaker.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "classroom-observation",
+        "fraction-provenance"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the solution off the magnesium sulfate into the beaker",
+        "type": "recordNotebook",
+        "valueParameter": "inputKey"
+      },
+      "atomId": "atom.transfer.fraction-remove-drying-agent",
+      "equipmentRoleBindings": {
+        "recovery-vessel": "erlenmeyer-flask-250ml"
+      },
+      "fractionHandling": {
+        "operation": "remove-drying-agent",
+        "sourceInstanceId": "erlenmeyer-flask-250ml-1",
+        "fractionId": "organic",
+        "targetInstanceId": "beaker-250ml-1"
+      }
+    },
+    {
+      "id": "evaporate",
+      "verb": "dry",
+      "label": "Leave the solvent to evaporate",
+      "parameters": {
+        "sourceInstanceId": "beaker-250ml-1",
+        "sourceDefinitionId": "beaker-250ml",
+        "inputMode": "choice",
+        "inputRole": "studentResponse",
+        "inputKey": "solvent-left",
+        "inputLabel": "Has all of the solvent gone?",
+        "inputOptions": [
+          "no-solvent-left",
+          "solvent-remains"
+        ],
+        "inputRequired": true,
+        "recoveryMethod": "external-unheated-evaporation",
+        "drynessCriterion": "{{config.drynessCriterion}}",
+        "coolingLimitC": 40,
+        "recoverySetupApproved": true,
+        "residueFromSolutes": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Leave the solvent to evaporate: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "No solvent is left.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "classroom-observation",
+        "fraction-provenance"
+      ],
+      "interaction": {
+        "accessibleLabel": "Leave the solvent to evaporate",
+        "type": "recordNotebook",
+        "valueParameter": "inputKey"
+      },
+      "atomId": "atom.dry.fraction-remove-solvent",
+      "equipmentRoleBindings": {
+        "recovery-vessel": "beaker-250ml"
+      },
+      "fractionHandling": {
+        "operation": "remove-solvent",
+        "sourceInstanceId": "beaker-250ml-1",
+        "fractionId": "organic"
+      }
+    },
+    {
+      "id": "observe-residue",
+      "verb": "observe",
+      "label": "Look for a residue",
+      "parameters": {
+        "sourceInstanceId": "beaker-250ml-1",
+        "sourceDefinitionId": "beaker-250ml",
+        "inputMode": "choice",
+        "inputRole": "studentResponse",
+        "inputKey": "residue",
+        "inputLabel": "What is left in the beaker",
+        "inputOptions": [
+          "residue-present",
+          "no-residue",
+          "incomplete"
+        ],
+        "inputRequired": true,
+        "recoveryMethod": "external-unheated-evaporation",
+        "drynessCriterion": "{{config.drynessCriterion}}",
+        "coolingLimitC": 40,
+        "recoverySetupApproved": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Look for a residue: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "A solid residue is left.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "classroom-observation",
+        "fraction-provenance"
+      ],
+      "interaction": {
+        "accessibleLabel": "Look for a residue",
+        "type": "recordNotebook",
+        "valueParameter": "inputKey"
+      },
+      "atomId": "atom.observe.fraction-observe-residue",
+      "equipmentRoleBindings": {
+        "recovery-vessel": "beaker-250ml"
+      },
+      "fractionHandling": {
+        "operation": "observe-residue",
+        "sourceInstanceId": "beaker-250ml-1",
+        "fractionId": "organic"
+      }
+    },
+    {
+      "id": "zero-balance",
+      "verb": "observe",
+      "label": "Zero the balance",
+      "parameters": {
+        "instrumentInstanceId": "analytical-balance-1",
+        "instrumentDefinitionId": "analytical-balance",
+        "balanceOperation": "zero",
+        "tag": "zero-balance-done",
+        "note": "The empty balance reads 0.0000 g."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Zero the balance: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The empty balance reads zero.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [],
+      "interaction": {
+        "accessibleLabel": "Zero the balance",
+        "type": "recordNotebook",
+        "valueParameter": "tag"
+      },
+      "atomId": "atom.observe.zero-empty-balance",
+      "equipmentRoleBindings": {
+        "balance-instrument": "analytical-balance"
+      }
+    },
+    {
+      "id": "glass-on-balance",
+      "verb": "place",
+      "label": "Put the watch glass on the balance pan",
+      "parameters": {
+        "equipmentDefinitionId": "watch-glass",
+        "equipmentInstanceId": "watch-glass-1",
+        "moveFromHolder": true,
+        "targetDefinitionId": "analytical-balance",
+        "targetInstanceId": "analytical-balance-1",
+        "location": "snapZone",
+        "snapZoneId": "analytical-balance-pan"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the watch glass on the balance pan: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The watch glass is on the pan.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.weighed-vessel",
+      "equipmentRoleBindings": {
+        "weighed-vessel": "watch-glass"
+      }
+    },
+    {
+      "id": "weigh-glass",
+      "verb": "weigh",
+      "label": "Read the watch glass's mass",
+      "parameters": {
+        "sourceDefinitionId": "watch-glass",
+        "sourceInstanceId": "watch-glass-1",
+        "targetDefinitionId": "analytical-balance",
+        "targetInstanceId": "analytical-balance-1",
+        "instrumentDefinitionId": "analytical-balance",
+        "maxSafeTemperatureC": 40,
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Balance display for the empty watch glass (g)",
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "inputStep": 0.0001,
+        "inputRequired": true,
+        "unit": "g"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the watch glass's mass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Reading taken.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "weigh"
+      ],
+      "atomId": "atom.weigh.dry-assembly",
+      "equipmentRoleBindings": {
+        "balance-instrument": "analytical-balance",
+        "dried-assembly": "watch-glass"
+      },
+      "mass": {
+        "source": "action-input",
+        "outputMeasurementId": "residue-glass-mass"
+      }
+    },
+    {
+      "id": "record-glass",
+      "verb": "record",
+      "label": "Record the watch glass's mass",
+      "parameters": {
+        "measurementId": "residue-glass-mass",
+        "label": "Watch glass mass",
+        "unit": "g",
+        "copyExistingMeasurementOnly": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the watch glass's mass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Mass recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "record",
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record the watch glass's mass",
+        "type": "recordNotebook",
+        "valueParameter": "measurementId"
+      }
+    },
+    {
+      "id": "glass-off-balance",
+      "verb": "place",
+      "label": "Take the watch glass off the balance",
+      "parameters": {
+        "equipmentDefinitionId": "watch-glass",
+        "equipmentInstanceId": "watch-glass-1",
+        "moveFromHolder": true,
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take the watch glass off the balance: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The watch glass is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.weighed-vessel",
+      "equipmentRoleBindings": {
+        "weighed-vessel": "watch-glass"
+      }
+    },
+    {
+      "id": "collect-residue",
+      "verb": "transfer",
+      "label": "Scrape the residue onto the watch glass",
+      "parameters": {
+        "sourceInstanceId": "beaker-250ml-1",
+        "sourceDefinitionId": "beaker-250ml",
+        "targetDefinitionId": "watch-glass",
+        "inputMode": "choice",
+        "inputRole": "studentResponse",
+        "inputKey": "residue-collected",
+        "inputLabel": "The residue is on the watch glass",
+        "inputOptions": [
+          "collected"
+        ],
+        "inputRequired": true,
+        "recoveryMethod": "external-unheated-evaporation",
+        "drynessCriterion": "{{config.drynessCriterion}}",
+        "coolingLimitC": 40,
+        "recoverySetupApproved": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Scrape the residue onto the watch glass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The residue is on the watch glass.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "classroom-observation",
+        "fraction-provenance"
+      ],
+      "interaction": {
+        "accessibleLabel": "Scrape the residue onto the watch glass",
+        "type": "recordNotebook",
+        "valueParameter": "inputKey"
+      },
+      "atomId": "atom.transfer.fraction-collect-residue",
+      "equipmentRoleBindings": {
+        "recovery-vessel": "beaker-250ml"
+      },
+      "fractionHandling": {
+        "operation": "collect-residue",
+        "sourceInstanceId": "beaker-250ml-1",
+        "fractionId": "organic",
+        "targetInstanceId": "watch-glass-1"
+      }
+    },
+    {
+      "id": "observe-dryness",
+      "verb": "dry",
+      "label": "Judge whether the solid is dry",
+      "parameters": {
+        "sourceInstanceId": "watch-glass-1",
+        "sourceDefinitionId": "watch-glass",
+        "inputMode": "choice",
+        "inputRole": "studentResponse",
+        "inputKey": "dryness",
+        "inputLabel": "Is the solid dry, by your teacher's test?",
+        "inputOptions": [
+          "dry",
+          "wet",
+          "uncertain"
+        ],
+        "inputRequired": true,
+        "recoveryMethod": "external-unheated-evaporation",
+        "drynessCriterion": "{{config.drynessCriterion}}",
+        "coolingLimitC": 40,
+        "recoverySetupApproved": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Judge whether the solid is dry: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The solid is dry.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "classroom-observation",
+        "fraction-provenance"
+      ],
+      "interaction": {
+        "accessibleLabel": "Judge whether the solid is dry",
+        "type": "recordNotebook",
+        "valueParameter": "inputKey"
+      },
+      "atomId": "atom.dry.fraction-observe-dryness",
+      "equipmentRoleBindings": {
+        "recovery-vessel": "watch-glass"
+      },
+      "fractionHandling": {
+        "operation": "observe-dryness",
+        "sourceInstanceId": "watch-glass-1",
+        "fractionId": "organic"
+      }
+    },
+    {
+      "id": "residue-on-balance",
+      "verb": "place",
+      "label": "Put the watch glass back on the balance pan",
+      "parameters": {
+        "equipmentDefinitionId": "watch-glass",
+        "equipmentInstanceId": "watch-glass-1",
+        "moveFromHolder": true,
+        "targetDefinitionId": "analytical-balance",
+        "targetInstanceId": "analytical-balance-1",
+        "location": "snapZone",
+        "snapZoneId": "analytical-balance-pan"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the watch glass back on the balance pan: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The watch glass and solid are on the pan.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.weighed-vessel",
+      "equipmentRoleBindings": {
+        "weighed-vessel": "watch-glass"
+      }
+    },
+    {
+      "id": "weigh-residue",
+      "verb": "weigh",
+      "label": "Read the watch glass and solid's mass",
+      "parameters": {
+        "sourceDefinitionId": "watch-glass",
+        "sourceInstanceId": "watch-glass-1",
+        "targetDefinitionId": "analytical-balance",
+        "targetInstanceId": "analytical-balance-1",
+        "instrumentDefinitionId": "analytical-balance",
+        "maxSafeTemperatureC": 40,
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Balance display for the watch glass and dry solid (g)",
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "inputStep": 0.0001,
+        "inputRequired": true,
+        "unit": "g"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the watch glass and solid's mass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Reading taken.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "weigh"
+      ],
+      "atomId": "atom.weigh.dry-assembly",
+      "equipmentRoleBindings": {
+        "balance-instrument": "analytical-balance",
+        "dried-assembly": "watch-glass"
+      },
+      "mass": {
+        "source": "action-input",
+        "outputMeasurementId": "residue-combined-mass"
+      }
+    },
+    {
+      "id": "record-residue",
+      "verb": "record",
+      "label": "Record the watch glass and solid's mass",
+      "parameters": {
+        "measurementId": "residue-combined-mass",
+        "label": "Watch glass and dry solid",
+        "unit": "g",
+        "copyExistingMeasurementOnly": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the watch glass and solid's mass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Mass recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "record",
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record the watch glass and solid's mass",
+        "type": "recordNotebook",
+        "valueParameter": "measurementId"
+      }
+    },
+    {
+      "id": "residue-by-difference",
+      "verb": "calculate",
+      "label": "Work out the solid's mass",
+      "parameters": {
+        "calculationId": "residue-mass",
+        "template": "gravimetricPrecipitateMass",
+        "combinedMassMeasurementId": "residue-combined-mass",
+        "watchGlassMassMeasurementId": "residue-glass-mass",
+        "tolerance": 0.001
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Work out the solid's mass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Mass worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ]
+    }
+  ],
+  "process": {
+    "startNodeId": "add-drying-agent-node",
+    "nodes": [
+      {
+        "id": "add-drying-agent-node",
+        "type": "action",
+        "title": "Dry the solution",
+        "description": "With the spatula, add about {{config.dryingAgentMassG}} g of magnesium sulfate from the anhydrous magnesium sulfate to the ethyl acetate layer and swirl.",
+        "actionId": "add-drying-agent",
+        "config": {},
+        "validation": [
+          {
+            "id": "add-drying-agent-node-done",
+            "type": "actionEvidence",
+            "label": "Action add-drying-agent was completed.",
+            "actionId": "add-drying-agent"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Dry the solution complete.",
+          "retry": "Review Dry the solution and try again."
+        }
+      },
+      {
+        "id": "observe-drying-node",
+        "type": "action",
+        "title": "Is it dry?",
+        "description": "Swirl again: once some of the powder moves freely, like snow, the solution is dry. Record what you see.",
+        "actionId": "observe-drying",
+        "config": {},
+        "validation": [
+          {
+            "id": "observe-drying-node-done",
+            "type": "notebookEntry",
+            "label": "Is it dry? was completed.",
+            "notebookTag": "drying-agent-observation"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Is it dry? complete.",
+          "retry": "Review Is it dry? and try again."
+        }
+      },
+      {
+        "id": "separate-agent-node",
+        "type": "action",
+        "title": "Pour off the solution",
+        "description": "Pour the clear solution carefully into the clean evaporating beaker, leaving the magnesium sulfate behind in the flask.",
+        "actionId": "separate-agent",
+        "config": {},
+        "validation": [
+          {
+            "id": "separate-agent-node-done",
+            "type": "actionEvidence",
+            "label": "Action separate-agent was completed.",
+            "actionId": "separate-agent"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour off the solution complete.",
+          "retry": "Review Pour off the solution and try again."
+        }
+      },
+      {
+        "id": "evaporate-node",
+        "type": "action",
+        "title": "Evaporate the solvent",
+        "description": "Leave the beaker in the fume hood, without warming it, until the ethyl acetate has gone. Say whether any is left.",
+        "actionId": "evaporate",
+        "config": {},
+        "validation": [
+          {
+            "id": "evaporate-node-done",
+            "type": "actionEvidence",
+            "label": "Action evaporate was completed.",
+            "actionId": "evaporate"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Evaporate the solvent complete.",
+          "retry": "Review Evaporate the solvent and try again."
+        }
+      },
+      {
+        "id": "observe-residue-node",
+        "type": "action",
+        "title": "Look for a residue",
+        "description": "Look into the beaker and record whether a solid is left.",
+        "actionId": "observe-residue",
+        "config": {},
+        "validation": [
+          {
+            "id": "observe-residue-node-done",
+            "type": "actionEvidence",
+            "label": "Action observe-residue was completed.",
+            "actionId": "observe-residue"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Look for a residue complete.",
+          "retry": "Review Look for a residue and try again."
+        }
+      },
+      {
+        "id": "zero-balance-node",
+        "type": "action",
+        "title": "Zero the balance",
+        "description": "With the pan empty and the draft-shield doors closed, check that the balance reads 0.0000 g, and press TARE if it does not.",
+        "actionId": "zero-balance",
+        "config": {},
+        "validation": [
+          {
+            "id": "zero-balance-node-done",
+            "type": "notebookEntry",
+            "label": "Zero the balance was completed.",
+            "notebookTag": "zero-balance-done"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Zero the balance complete.",
+          "retry": "Review Zero the balance and try again."
+        }
+      },
+      {
+        "id": "glass-on-balance-node",
+        "type": "action",
+        "title": "Put the watch glass on the balance",
+        "description": "Put the clean, dry, labelled watch glass on the balance pan.",
+        "actionId": "glass-on-balance",
+        "config": {},
+        "validation": [
+          {
+            "id": "glass-on-balance-node-done",
+            "type": "actionEvidence",
+            "label": "Action glass-on-balance was completed.",
+            "actionId": "glass-on-balance"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put the watch glass on the balance complete.",
+          "retry": "Review Put the watch glass on the balance and try again."
+        }
+      },
+      {
+        "id": "weigh-glass-node",
+        "type": "action",
+        "title": "Read its mass",
+        "description": "Read the balance and enter the empty watch glass's mass.",
+        "actionId": "weigh-glass",
+        "config": {},
+        "validation": [
+          {
+            "id": "weigh-glass-node-done",
+            "type": "measurementRecorded",
+            "label": "Read its mass was recorded.",
+            "measurementId": "residue-glass-mass"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read its mass complete.",
+          "retry": "Review Read its mass and try again."
+        }
+      },
+      {
+        "id": "record-glass-node",
+        "type": "action",
+        "title": "Record the mass",
+        "description": "Record the watch glass's mass in your notebook.",
+        "actionId": "record-glass",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-glass-node-done",
+            "type": "measurementRecorded",
+            "label": "Record the mass was recorded.",
+            "measurementId": "residue-glass-mass"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the mass complete.",
+          "retry": "Review Record the mass and try again."
+        }
+      },
+      {
+        "id": "glass-off-balance-node",
+        "type": "action",
+        "title": "Take the glass off",
+        "description": "Take the watch glass off the balance and set it on the bench.",
+        "actionId": "glass-off-balance",
+        "config": {},
+        "validation": [
+          {
+            "id": "glass-off-balance-node-done",
+            "type": "actionEvidence",
+            "label": "Action glass-off-balance was completed.",
+            "actionId": "glass-off-balance"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take the glass off complete.",
+          "retry": "Review Take the glass off and try again."
+        }
+      },
+      {
+        "id": "collect-residue-node",
+        "type": "action",
+        "title": "Collect the residue",
+        "description": "With the spatula, scrape all of the solid out of the beaker onto the watch glass.",
+        "actionId": "collect-residue",
+        "config": {},
+        "validation": [
+          {
+            "id": "collect-residue-node-done",
+            "type": "actionEvidence",
+            "label": "Action collect-residue was completed.",
+            "actionId": "collect-residue"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Collect the residue complete.",
+          "retry": "Review Collect the residue and try again."
+        }
+      },
+      {
+        "id": "observe-dryness-node",
+        "type": "action",
+        "title": "Is the solid dry?",
+        "description": "Look at the solid against your teacher's test for dryness and record what you find.",
+        "actionId": "observe-dryness",
+        "config": {},
+        "validation": [
+          {
+            "id": "observe-dryness-node-done",
+            "type": "actionEvidence",
+            "label": "Action observe-dryness was completed.",
+            "actionId": "observe-dryness"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Is the solid dry? complete.",
+          "retry": "Review Is the solid dry? and try again."
+        }
+      },
+      {
+        "id": "residue-on-balance-node",
+        "type": "action",
+        "title": "Back on the balance",
+        "description": "Put the watch glass with the solid back on the balance pan.",
+        "actionId": "residue-on-balance",
+        "config": {},
+        "validation": [
+          {
+            "id": "residue-on-balance-node-done",
+            "type": "actionEvidence",
+            "label": "Action residue-on-balance was completed.",
+            "actionId": "residue-on-balance"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Back on the balance complete.",
+          "retry": "Review Back on the balance and try again."
+        }
+      },
+      {
+        "id": "weigh-residue-node",
+        "type": "action",
+        "title": "Read the mass",
+        "description": "Read the balance and enter the watch glass and solid's mass.",
+        "actionId": "weigh-residue",
+        "config": {},
+        "validation": [
+          {
+            "id": "weigh-residue-node-done",
+            "type": "measurementRecorded",
+            "label": "Read the mass was recorded.",
+            "measurementId": "residue-combined-mass"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the mass complete.",
+          "retry": "Review Read the mass and try again."
+        }
+      },
+      {
+        "id": "record-residue-node",
+        "type": "action",
+        "title": "Record the mass",
+        "description": "Record the watch glass and solid's mass in your notebook.",
+        "actionId": "record-residue",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-residue-node-done",
+            "type": "measurementRecorded",
+            "label": "Record the mass was recorded.",
+            "measurementId": "residue-combined-mass"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the mass complete.",
+          "retry": "Review Record the mass and try again."
+        }
+      },
+      {
+        "id": "residue-by-difference-node",
+        "type": "calculation",
+        "title": "Work out the solid's mass",
+        "description": "Subtract the watch glass's mass from the mass of the watch glass and solid.",
+        "actionId": "residue-by-difference",
+        "config": {},
+        "validation": [
+          {
+            "id": "residue-by-difference-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Work out the solid's mass was submitted.",
+            "calculationId": "residue-mass"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Work out the solid's mass complete.",
+          "retry": "Review Work out the solid's mass and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "add-drying-agent-node",
+        "to": "observe-drying-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "observe-drying-node",
+        "to": "separate-agent-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "separate-agent-node",
+        "to": "evaporate-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "evaporate-node",
+        "to": "observe-residue-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "observe-residue-node",
+        "to": "zero-balance-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "zero-balance-node",
+        "to": "glass-on-balance-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "glass-on-balance-node",
+        "to": "weigh-glass-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "weigh-glass-node",
+        "to": "record-glass-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "record-glass-node",
+        "to": "glass-off-balance-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "glass-off-balance-node",
+        "to": "collect-residue-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "collect-residue-node",
+        "to": "observe-dryness-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "observe-dryness-node",
+        "to": "residue-on-balance-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "residue-on-balance-node",
+        "to": "weigh-residue-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "weigh-residue-node",
+        "to": "record-residue-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "record-residue-node",
+        "to": "residue-by-difference-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "solvent-recovery-practice-success",
+      "type": "actionEvidence",
+      "label": "Action weigh-residue was completed.",
+      "actionId": "weigh-residue"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "practice-3d",
+      "extraction",
+      "recovery",
+      "gravimetry",
+      "quick-ache"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "add-drying-agent-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "residue-by-difference-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "drying-agent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "reagent-bottle"
+        ],
+        "sourceInstanceIds": [
+          "reagent-bottle-1"
+        ]
+      },
+      {
+        "roleId": "phase-receiver",
+        "required": true,
+        "allowedDefinitionIds": [
+          "erlenmeyer-flask-250ml"
+        ],
+        "sourceInstanceIds": [
+          "erlenmeyer-flask-250ml-1"
+        ]
+      },
+      {
+        "roleId": "solid-transfer-tool",
+        "required": true,
+        "allowedDefinitionIds": [
+          "spatula"
+        ],
+        "sourceInstanceIds": [
+          "spatula-1"
+        ]
+      },
+      {
+        "roleId": "recovery-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "erlenmeyer-flask-250ml",
+          "beaker-250ml",
+          "watch-glass"
+        ],
+        "sourceInstanceIds": [
+          "erlenmeyer-flask-250ml-1",
+          "beaker-250ml-1",
+          "watch-glass-1"
+        ]
+      },
+      {
+        "roleId": "balance-instrument",
+        "required": true,
+        "allowedDefinitionIds": [
+          "analytical-balance"
+        ],
+        "sourceInstanceIds": [
+          "analytical-balance-1"
+        ]
+      },
+      {
+        "roleId": "weighed-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "watch-glass"
+        ],
+        "sourceInstanceIds": [
+          "watch-glass-1"
+        ]
+      },
+      {
+        "roleId": "dried-assembly",
+        "required": true,
+        "allowedDefinitionIds": [
+          "watch-glass"
+        ],
+        "sourceInstanceIds": [
+          "watch-glass-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "fractionVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "dryingAgentMassG",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "dryingObservation",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "id": "drynessCriterion",
+        "valueType": "string",
+        "required": true
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "residue-glass-mass",
+        "kind": "measurement",
+        "actionId": "weigh-glass",
+        "referenceId": "residue-glass-mass"
+      },
+      {
+        "id": "residue-combined-mass",
+        "kind": "measurement",
+        "actionId": "weigh-residue",
+        "referenceId": "residue-combined-mass"
+      },
+      {
+        "id": "residue-mass",
+        "kind": "calculation",
+        "actionId": "residue-by-difference",
+        "referenceId": "residue-mass"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "residue-glass-mass",
+        "residue-combined-mass",
+        "residue-mass"
+      ],
+      "requiredValidationRuleIds": [
+        "solvent-recovery-practice-success"
+      ]
+    },
+    "catalogDisposition": "standalone-practice",
+    "legacyActionEffects": [
+      {
+        "actionId": "observe-drying",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "record-glass",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "record-residue",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "residue-by-difference",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

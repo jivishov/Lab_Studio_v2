@@ -2184,9 +2184,15 @@ const executeAction = (
     let next = state;
     if (contract.operation === "remove-solvent") {
       if (method !== "external-unheated-evaporation") return fail(state, "This recovery mode supports instructor-supervised unheated solvent removal only.", "Configure the supported classroom method before starting.", nodeId);
-      if (typeof action.value !== "number" || !Number.isFinite(action.value) || action.value < 0 || action.value > (source.contents.volumeMl ?? 0)) return fail(state, "Enter the observed remaining solvent volume within this fraction's current volume.", "Measure the remaining liquid; do not infer a solid mass.", nodeId);
-      next = updateInstance(state, source.id, (entry) => ({ ...entry, contents: { ...entry.contents, volumeMl: action.value, recoveryEvidence: recovery } }));
-      if (action.value > 0) return fail(next, "Solvent remains; recovery is incomplete.", "Continue only the approved unheated removal, then report a fresh remaining-volume observation.", nodeId);
+      // With `residueFromSolutes` (the 3D Quick Ache route, S19 pack 7, 2026-11-26) the student's choice that no solvent
+      // is left reads as 0 mL, and the dissolved solids are left as the residue's mass.
+      const residueFromSolutes = controls.residueFromSolutes === true;
+      const remainingMl = residueFromSolutes && action.value === undefined && action.note === "no-solvent-left" ? 0 : action.value;
+      if (typeof remainingMl !== "number" || !Number.isFinite(remainingMl) || remainingMl < 0 || remainingMl > (source.contents.volumeMl ?? 0)) return fail(state, "Enter the observed remaining solvent volume within this fraction's current volume.", "Measure the remaining liquid; do not infer a solid mass.", nodeId);
+      const residueG = residueFromSolutes && remainingMl === 0
+        ? Math.round(source.contents.solutes.filter((solute) => solute.unit === "g").reduce((sum, solute) => sum + solute.amount, 0) * 1e6) / 1e6 : 0;
+      next = updateInstance(state, source.id, (entry) => ({ ...entry, contents: { ...entry.contents, volumeMl: remainingMl, ...(residueG > 0 ? { kind: "solid" as const, massG: residueG, visualState: "wet-residue" } : {}), recoveryEvidence: recovery } }));
+      if (remainingMl > 0) return fail(next, "Solvent remains; recovery is incomplete.", "Continue only the approved unheated removal, then report a fresh remaining-volume observation.", nodeId);
     } else if (contract.operation === "remove-drying-agent") {
       const agent = source.contents.solutes.filter((solute) => solute.id === "magnesium-sulfate" && solute.unit === "g");
       if (!target || target.contents.kind !== "empty" || !agent.length || action.note !== "agent-separated") return fail(state, "Separate the MgSO4 from the organic solution into its clean receiver.", "Observe complete drying-agent separation before proceeding; the drying agent is not a recovered component.", nodeId);
@@ -2241,11 +2247,24 @@ const executeAction = (
   if (actionDefinition.extractionDrain) {
     const source = extractionSource!;
     const target = state.equipmentInstances.find((entry) => entry.id === actionDefinition.parameters.targetInstanceId);
-    const volume = action.value;
+    // A drain that names its layer's components (`layerSoluteIds`, the 3D Quick Ache route, S19 pack 7, 2026-11-26)
+    // moves them with the layer; a full drain of that kind takes the whole remaining layer.
+    const rawLayer = actionDefinition.parameters.layerSoluteIds;
+    const layerSoluteIds = Array.isArray(rawLayer) ? rawLayer : typeof rawLayer === "string" ? rawLayer.split(",").map((id) => id.trim()).filter(Boolean) : undefined;
+    const volume = layerSoluteIds && actionDefinition.parameters.requireFullTransfer === true ? source.contents.volumeMl : action.value;
     if (!source.contents.extractionState?.layerIdentityConfirmed || !target || target.id === source.id || typeof volume !== "number" || !Number.isFinite(volume) || volume <= 0 || volume > (source.contents.volumeMl ?? 0)) return fail(state, "A confirmed layer identity and valid observed drain volume are required.", "Use the approved labeled phase receiver and measured volume.", nodeId);
     if (actionDefinition.parameters.requireFullTransfer === true && volume !== source.contents.volumeMl) return fail(state, "Drain the complete remaining upper phase.", "Preserve all of this phase before advancing to another wash or recovery.", nodeId);
     const capacity = equipmentById.get(target.definitionId)?.capacity.amount ?? 0;
     if ((target.contents.volumeMl ?? 0) + volume > capacity || (target.contents.kind !== "empty" && target.contents.allocationReferenceId !== source.contents.unallocatedInventory?.allocationId)) return fail(state, "The phase receiver is occupied or would overflow.", "Use the assigned clean receiver; unrelated fractions cannot be merged.", nodeId);
+    if (layerSoluteIds) {
+      if (target.contents.kind !== "empty") return fail(state, "The phase receiver is occupied.", "Drain each layer into its own clean, empty receiver.", nodeId);
+      const taken = source.contents.solutes.filter((solute) => layerSoluteIds.includes(solute.id));
+      const kept = source.contents.solutes.filter((solute) => !layerSoluteIds.includes(solute.id));
+      const left = (source.contents.volumeMl ?? 0) - volume;
+      let drained = updateInstance(state, target.id, (entry) => ({ ...entry, contents: { ...emptyContents(entry.label), kind: taken.length ? "solution" : "liquid", volumeMl: volume, solutes: structuredClone(taken), wetState: "wet", visualState: "separated-fraction", contamination: [...source.contents.contamination] } }));
+      drained = updateInstance(drained, source.id, (entry) => ({ ...entry, contents: left === 0 ? emptyContents() : { ...entry.contents, volumeMl: left, solutes: kept, massG: undefined, precipitate: undefined } }));
+      return { ok: true, state: drained, message: `Observed phase volume transferred with the components its layer holds${taken.length ? `: ${taken.map((solute) => solute.label).join(", ")}` : ""}.` };
+    }
     const allocation = source.contents.unallocatedInventory ? structuredClone(source.contents.unallocatedInventory) : { allocationId: `${nodeId}:${source.id}`, sourceLabel: source.contents.label, solutes: source.contents.solutes, massG: source.contents.massG, precipitate: source.contents.precipitate, contamination: source.contents.contamination };
     if (source.contents.unallocatedInventory) {
       allocation.solutes = [...allocation.solutes, ...source.contents.solutes];

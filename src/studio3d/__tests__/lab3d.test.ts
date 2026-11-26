@@ -60,10 +60,12 @@ function contents(state: RuntimeState, id: string) { return state.equipmentInsta
 const OUT_OF_PRACTICE_LIST = ["weighing", "making-solution", "dilution", "dissolving", "measured-dilution", "photometer-blank", "photometer-reading",
   "photometer-transmittance", "timed-reaction", "timed-reading", "burette-preparation", "permanganate-standardization",
   "peroxide-sample", "standardization-mean", "sample-mean", "indicator-titration", "ph-curve-titration", "drop-count-practice",
-  "formal-ph-curve", "vacuum-filtration", "constant-mass-drying"];
+  "formal-ph-curve", "vacuum-filtration", "constant-mass-drying",
+  // The extraction and recovery pack (S19 pack 7, 2026-11-26): built on Quick Ache's extraction, which plays in 2D.
+  "liquid-extraction", "solvent-recovery"];
 
 describe("D8 twins", () => {
-  it("lists the forty-four twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
+  it("lists the forty-six twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
     // Pack 3a adds Dry and Weigh's and Calculate Hardness's, in the practice list's order (2026-10-10), and Paper
     // Chromatography's two trials, water then 2-propanol, both from its one module (2026-10-11). Stage S19 adds Heat and
     // Reweigh's, in the practice list's order, and the weighing and solutions pack's four after Measure Liquid Volume;
@@ -83,7 +85,7 @@ describe("D8 twins", () => {
       "peroxide-sample-standardized-3d", "standardization-mean-3d", "standardization-mean-of-trials-3d", "sample-mean-3d",
       "sample-mean-of-trials-3d", "indicator-titration-3d", "ph-curve-titration-3d", "drop-count-practice-3d",
       "formal-ph-curve-3d", "vacuum-filtration-3d", "constant-mass-drying-3d", "water-test-3d", "solvent-test-3d", "dry-test-3d",
-      "property-test-3d", "equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
+      "property-test-3d", "liquid-extraction-3d", "solvent-recovery-3d", "equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
       "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d"]);
     for (const twin of twins) {
       const raw = read(`public/techniques-3d/${twin.file}`) as TechniqueDefinition;

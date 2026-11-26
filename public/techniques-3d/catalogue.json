@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-2b1b6174",
+  "version": "catalogue-fnv1a-98794795",
   "parts": [
     {
       "schemaVersion": 1,
@@ -2293,6 +2293,11 @@
           "id": "solid",
           "label": "the solid, as the steps name it",
           "defaultValue": "sodium carbonate"
+        },
+        {
+          "id": "solvent",
+          "label": "the liquid the solid is dissolved in, as the steps name it",
+          "defaultValue": "water"
         }
       ],
       "materials": [
@@ -2427,11 +2432,14 @@
         "actions/#rinse-boat/stateChanges/0": "Rinse the {{noun.weigh-boat-1}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
         "actions/#rinse-boat/feedback/success": "The {{noun.weigh-boat-1}} is rinsed into the {{noun.beaker-250ml-1}}.",
         "actions/#rinse-boat/interaction/accessibleLabel": "Rinse the {{noun.weigh-boat-1}} into the {{noun.beaker-250ml-1}}",
-        "actions/#measure-water/feedback/success": "The water is measured in the {{noun.graduated-cylinder-1}}.",
-        "actions/#add-water/label": "Pour the water into the {{noun.beaker-250ml-1}}",
-        "actions/#add-water/stateChanges/0": "Pour the water into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
-        "actions/#add-water/feedback/success": "The water is in the {{noun.beaker-250ml-1}} with the {{word.solid}}.",
-        "actions/#add-water/interaction/accessibleLabel": "Pour the water into the {{noun.beaker-250ml-1}}",
+        "actions/#measure-water/label": "Measure the {{word.solvent}}",
+        "actions/#measure-water/stateChanges/0": "Measure the {{word.solvent}}: changes the named equipment and contents only.",
+        "actions/#measure-water/feedback/success": "The {{word.solvent}} is measured in the {{noun.graduated-cylinder-1}}.",
+        "actions/#measure-water/interaction/accessibleLabel": "Measure the {{word.solvent}}",
+        "actions/#add-water/label": "Pour the {{word.solvent}} into the {{noun.beaker-250ml-1}}",
+        "actions/#add-water/stateChanges/0": "Pour the {{word.solvent}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#add-water/feedback/success": "The {{word.solvent}} is in the {{noun.beaker-250ml-1}} with the {{word.solid}}.",
+        "actions/#add-water/interaction/accessibleLabel": "Pour the {{word.solvent}} into the {{noun.beaker-250ml-1}}",
         "actions/#place-stirring-rod/label": "Stand the {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}}",
         "actions/#place-stirring-rod/stateChanges/0": "Stand the {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
         "actions/#place-stirring-rod/feedback/success": "The {{noun.stirring-rod-1}} stands in the {{noun.beaker-250ml-1}}.",
@@ -2448,8 +2456,14 @@
         "actions/#remove-stirring-rod/feedback/success": "The {{noun.stirring-rod-1}} is on the bench.",
         "process/nodes/#tip-solid-node/description": "Tip all of the weighed {{word.solid}} from the {{item.weigh-boat-1}} into the clean {{noun.beaker-250ml-1}}.",
         "process/nodes/#rinse-boat-node/description": "Hold the {{noun.weigh-boat-1}} over the {{noun.beaker-250ml-1}} and rinse it with three small squirts from the {{item.wash-bottle-1}}, so the last grains wash in.",
-        "process/nodes/#measure-water-node/description": "Pour about {{config.solventVolumeMl}} mL of water from the {{item.water-bottle-1}} into the {{item.graduated-cylinder-1}}.",
-        "process/nodes/#add-water-node/description": "Pour the measured water from the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}.",
+        "process/nodes/#measure-water-node/title": "Measure the {{word.solvent}}",
+        "process/nodes/#measure-water-node/description": "Pour about {{config.solventVolumeMl}} mL of {{word.solvent}} from the {{item.water-bottle-1}} into the {{item.graduated-cylinder-1}}.",
+        "process/nodes/#measure-water-node/feedback/success": "Measure the {{word.solvent}} complete.",
+        "process/nodes/#measure-water-node/feedback/retry": "Review Measure the {{word.solvent}} and try again.",
+        "process/nodes/#add-water-node/title": "Add the {{word.solvent}}",
+        "process/nodes/#add-water-node/description": "Pour the measured {{word.solvent}} from the {{noun.graduated-cylinder-1}} into the {{noun.beaker-250ml-1}}.",
+        "process/nodes/#add-water-node/feedback/success": "Add the {{word.solvent}} complete.",
+        "process/nodes/#add-water-node/feedback/retry": "Review Add the {{word.solvent}} and try again.",
         "process/nodes/#place-stirring-rod-node/title": "Stand the {{noun.stirring-rod-1}} in",
         "process/nodes/#place-stirring-rod-node/description": "Stand the glass {{item.stirring-rod-1}} in the {{noun.beaker-250ml-1}}.",
         "process/nodes/#place-stirring-rod-node/feedback/success": "Stand the {{noun.stirring-rod-1}} in complete.",
@@ -7080,6 +7094,524 @@
         "initialState/equipment/#test-liquid-1/label": "{{material.liquid}}",
         "process/nodes/#take-portion-node/description": "With the {{item.spatula-1}}, tip about {{config.portionMassG}} g of the {{item.sample-vial-1}} into a clean, dry {{item.test-tube-1}}. Each test gets its own fresh portion.",
         "process/nodes/#add-liquid-node/description": "Pour {{config.liquidVolumeMl}} mL of the {{item.test-liquid-1}} onto the portion in the {{item.test-tube-1}}, then flick the tube gently to mix."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "liquid-extraction",
+      "generic": true,
+      "title": "Separate Two Layers in a Separatory Funnel",
+      "description": "Wash a solution in a separatory funnel, let the layers settle, and drain each into its own container.",
+      "family": "separation",
+      "basedOn": "quick-ache-extraction-recovery",
+      "techniqueId": "liquid-extraction-practice",
+      "file": "liquid-extraction-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "beaker-250ml-1",
+          "label": "the beaker holding the solution to extract",
+          "excludes": [
+            {
+              "kind": "graduated-cylinder-10ml",
+              "reason": "it holds 10 mL, and the solution starts at 25 mL"
+            }
+          ],
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml",
+            "graduated-cylinder",
+            "graduated-cylinder-25ml",
+            "reagent-bottle"
+          ]
+        },
+        {
+          "itemId": "separatory-funnel-1",
+          "label": "the separatory funnel in its stand",
+          "kind": "separatory-funnel",
+          "allowedKinds": [
+            "separatory-funnel"
+          ]
+        },
+        {
+          "itemId": "reagent-bottle-1",
+          "label": "the bottle of aqueous wash",
+          "excludes": [
+            {
+              "kind": "erlenmeyer-flask-125ml",
+              "reason": "it holds 125 mL, and the wash bottle starts with 250 mL"
+            },
+            {
+              "kind": "graduated-cylinder",
+              "reason": "it holds 100 mL, and the wash bottle starts with 250 mL"
+            },
+            {
+              "kind": "graduated-cylinder-25ml",
+              "reason": "it holds 25 mL, and the wash bottle starts with 250 mL"
+            },
+            {
+              "kind": "graduated-cylinder-10ml",
+              "reason": "it holds 10 mL, and the wash bottle starts with 250 mL"
+            }
+          ],
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "beaker-250ml",
+            "erlenmeyer-flask-250ml",
+            "reagent-bottle"
+          ]
+        },
+        {
+          "itemId": "beaker-250ml-2",
+          "label": "the container the lower layer drains into",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml",
+            "side-arm-filter-flask"
+          ]
+        },
+        {
+          "itemId": "erlenmeyer-flask-250ml-1",
+          "label": "the container the upper layer runs into",
+          "kind": "erlenmeyer-flask-250ml",
+          "allowedKinds": [
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml",
+            "side-arm-filter-flask"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "organic",
+          "label": "the solution in the organic solvent, as the steps name it",
+          "defaultValue": "ethyl acetate solution"
+        },
+        {
+          "id": "wash",
+          "label": "the aqueous wash, as the steps name it",
+          "defaultValue": "sodium hydrogen carbonate solution"
+        }
+      ],
+      "materials": [
+        {
+          "id": "sampleSolution",
+          "label": "the solution extracted",
+          "type": "contents",
+          "accepts": [
+            "mixture",
+            "solution",
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "Quick Ache sample in ethyl acetate",
+            "kind": "mixture",
+            "visualState": "cloudy-liquid",
+            "solutes": [
+              {
+                "id": "qar-sucrose-binder",
+                "label": "Sucrose binder",
+                "amount": 0.225,
+                "unit": "g"
+              },
+              {
+                "id": "qar-acetaminophen",
+                "label": "Acetaminophen",
+                "amount": 1.2,
+                "unit": "g"
+              },
+              {
+                "id": "qar-unidentified-acidic-component",
+                "label": "Unidentified acidic component",
+                "amount": 0.075,
+                "unit": "g"
+              }
+            ]
+          },
+          "items": [
+            "beaker-250ml-1"
+          ]
+        },
+        {
+          "id": "washSolution",
+          "label": "the aqueous wash",
+          "type": "contents",
+          "accepts": [
+            "solution",
+            "liquid"
+          ],
+          "defaultValue": {
+            "label": "10% sodium hydrogen carbonate solution",
+            "kind": "solution",
+            "visualState": "clear-solution",
+            "solutes": []
+          },
+          "items": [
+            "reagent-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "sampleVolumeMl",
+          "label": "The solution in the beaker",
+          "unit": "mL",
+          "help": "Only when the part is played alone; in an experiment the beaker holds the dissolved sample.",
+          "valueType": "number",
+          "defaultValue": 25
+        },
+        {
+          "slot": "washVolumeMl",
+          "label": "Aqueous wash added",
+          "unit": "mL",
+          "min": 5,
+          "max": 100,
+          "help": "All of it drains as the lower layer.",
+          "valueType": "number",
+          "defaultValue": 20
+        },
+        {
+          "slot": "organicDensity",
+          "label": "Organic solvent's density",
+          "unit": "g/mL",
+          "min": 0.6,
+          "max": 0.99,
+          "valueType": "number",
+          "defaultValue": 0.902
+        },
+        {
+          "slot": "aqueousDensity",
+          "label": "Aqueous layer's density",
+          "unit": "g/mL",
+          "min": 1,
+          "max": 1.5,
+          "valueType": "number",
+          "defaultValue": 1.07
+        },
+        {
+          "slot": "lowerLayerSoluteIds",
+          "label": "Components the lower layer takes",
+          "help": "The components' names as the bench's contents give them, separated by commas.",
+          "valueType": "string",
+          "defaultValue": "qar-sucrose-binder, qar-unidentified-acidic-component"
+        },
+        {
+          "slot": "upperLayerSoluteIds",
+          "label": "Components the upper layer keeps",
+          "help": "The components' names as the bench's contents give them, separated by commas.",
+          "valueType": "string",
+          "defaultValue": "qar-acetaminophen"
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {
+        "receives": "beaker-250ml-1",
+        "passes": "erlenmeyer-flask-250ml-1"
+      },
+      "capacity": [
+        {
+          "itemId": "beaker-250ml-2",
+          "slots": [
+            "washVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "sampleVolumeMl": 25,
+        "washVolumeMl": 20,
+        "organicDensity": 0.902,
+        "aqueousDensity": 1.07,
+        "lowerLayerSoluteIds": "qar-sucrose-binder, qar-unidentified-acidic-component",
+        "upperLayerSoluteIds": "qar-acetaminophen"
+      },
+      "presets": [
+        {
+          "id": "liquid-extraction-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "sampleVolumeMl"
+            ]
+          },
+          "file": "liquid-extraction-3d.json",
+          "settings": [
+            "washVolumeMl",
+            "organicDensity",
+            "aqueousDensity",
+            "lowerLayerSoluteIds",
+            "upperLayerSoluteIds"
+          ],
+          "needs": [],
+          "results": []
+        }
+      ],
+      "templates": {
+        "initialState/equipment/#beaker-250ml-1/label": "{{material.sampleSolution}}",
+        "initialState/equipment/#reagent-bottle-1/label": "{{material.washSolution}}",
+        "actions/#charge-organic/label": "Pour the {{word.organic}} into the {{noun.separatory-funnel-1}}",
+        "actions/#charge-organic/stateChanges/0": "Pour the {{word.organic}} into the {{noun.separatory-funnel-1}}: changes the named equipment and contents only.",
+        "actions/#charge-organic/feedback/success": "The {{word.organic}} is in the {{noun.separatory-funnel-1}}.",
+        "actions/#charge-organic/interaction/accessibleLabel": "Pour the {{word.organic}} into the {{noun.separatory-funnel-1}}",
+        "actions/#charge-wash/label": "Add the {{word.wash}} to the {{noun.separatory-funnel-1}}",
+        "actions/#charge-wash/stateChanges/0": "Add the {{word.wash}} to the {{noun.separatory-funnel-1}}: changes the named equipment and contents only.",
+        "actions/#charge-wash/feedback/success": "The {{word.wash}} is in the {{noun.separatory-funnel-1}} with the {{word.organic}}.",
+        "actions/#charge-wash/interaction/accessibleLabel": "Add the {{word.wash}} to the {{noun.separatory-funnel-1}}",
+        "actions/#mix/label": "Stopper the {{noun.separatory-funnel-1}}, invert it and mix gently",
+        "actions/#mix/stateChanges/0": "Stopper the {{noun.separatory-funnel-1}}, invert it and mix gently: changes the named equipment and contents only.",
+        "actions/#mix/interaction/accessibleLabel": "Stopper the {{noun.separatory-funnel-1}}, invert it and mix gently",
+        "actions/#vent/label": "Vent the {{noun.separatory-funnel-1}}",
+        "actions/#vent/stateChanges/0": "Vent the {{noun.separatory-funnel-1}}: changes the named equipment and contents only.",
+        "actions/#vent/interaction/accessibleLabel": "Vent the {{noun.separatory-funnel-1}}",
+        "actions/#identify-layers/parameters/inputLabel": "The denser water layer is below the {{word.organic}}",
+        "actions/#drain-lower/label": "Drain the lower layer into the {{noun.beaker-250ml-2}}",
+        "actions/#drain-lower/stateChanges/0": "Drain the lower layer into the {{noun.beaker-250ml-2}}: changes the named equipment and contents only.",
+        "actions/#drain-lower/feedback/success": "The lower layer is in the {{noun.beaker-250ml-2}}; the upper layer stays in the funnel.",
+        "actions/#drain-lower/interaction/accessibleLabel": "Drain the lower layer into the {{noun.beaker-250ml-2}}",
+        "actions/#drain-upper/label": "Run the upper layer into the {{noun.erlenmeyer-flask-250ml-1}}",
+        "actions/#drain-upper/stateChanges/0": "Run the upper layer into the {{noun.erlenmeyer-flask-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#drain-upper/interaction/accessibleLabel": "Run the upper layer into the {{noun.erlenmeyer-flask-250ml-1}}",
+        "process/nodes/#charge-organic-node/description": "With the stopcock closed, pour all of the {{word.organic}} from the {{item.beaker-250ml-1}} into the {{item.separatory-funnel-1}}.",
+        "process/nodes/#charge-wash-node/description": "Pour {{config.washVolumeMl}} mL of the {{word.wash}} from the {{item.reagent-bottle-1}} into the {{noun.separatory-funnel-1}}.",
+        "process/nodes/#mix-node/description": "Put the stopper in, hold it with one hand and the stopcock with the other, and invert the {{noun.separatory-funnel-1}} gently a few times.",
+        "process/nodes/#settle-node/description": "Stand the {{noun.separatory-funnel-1}} back in its ring, take the stopper out and wait for two layers.",
+        "process/nodes/#identify-layers-node/description": "The {{word.organic}}'s density is {{config.organicDensity}} g/mL and the water layer's is {{config.aqueousDensity}} g/mL. Decide which layer is below.",
+        "process/nodes/#drain-lower-node/description": "Put the {{item.beaker-250ml-2}} under the stem, open the stopcock and let the lower layer run out, closing it as the boundary reaches the stopcock.",
+        "process/nodes/#drain-upper-node/description": "Put the {{item.erlenmeyer-flask-250ml-1}} under the stem and let all of the upper layer run into it."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "solvent-recovery",
+      "generic": true,
+      "title": "Recover a Solid by Evaporating its Solvent",
+      "description": "Dry an organic layer, evaporate its solvent without warming, and weigh the solid left by difference.",
+      "family": "separation",
+      "basedOn": "quick-ache-extraction-recovery",
+      "techniqueId": "solvent-recovery-practice",
+      "file": "solvent-recovery-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "erlenmeyer-flask-250ml-1",
+          "label": "the flask holding the layer to recover",
+          "kind": "erlenmeyer-flask-250ml",
+          "allowedKinds": [
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml",
+            "side-arm-filter-flask"
+          ]
+        },
+        {
+          "itemId": "reagent-bottle-1",
+          "label": "the bottle of drying agent",
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "reagent-bottle",
+            "small-vial"
+          ]
+        },
+        {
+          "itemId": "spatula-1",
+          "label": "what adds the drying agent and scrapes out the solid",
+          "kind": "spatula",
+          "allowedKinds": [
+            "scoopula",
+            "spatula"
+          ]
+        },
+        {
+          "itemId": "beaker-250ml-1",
+          "label": "the beaker the solvent evaporates from",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml",
+            "side-arm-filter-flask",
+            "waste-beaker"
+          ]
+        },
+        {
+          "itemId": "watch-glass-1",
+          "label": "the watch glass the solid is weighed on",
+          "kind": "watch-glass",
+          "allowedKinds": [
+            "watch-glass"
+          ]
+        },
+        {
+          "itemId": "analytical-balance-1",
+          "label": "the balance",
+          "kind": "analytical-balance",
+          "allowedKinds": [
+            "analytical-balance"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "fraction",
+          "label": "the layer, as the steps name it",
+          "defaultValue": "ethyl acetate layer"
+        },
+        {
+          "id": "fractionId",
+          "label": "the fraction's name in the notebook",
+          "defaultValue": "organic"
+        },
+        {
+          "id": "solvent",
+          "label": "the solvent, as the steps name it",
+          "defaultValue": "ethyl acetate"
+        },
+        {
+          "id": "agent",
+          "label": "the drying agent, as the steps name it",
+          "defaultValue": "magnesium sulfate"
+        }
+      ],
+      "materials": [
+        {
+          "id": "dryingAgent",
+          "label": "the drying agent",
+          "type": "contents",
+          "accepts": [
+            "solid"
+          ],
+          "defaultValue": {
+            "label": "Anhydrous magnesium sulfate",
+            "kind": "solid",
+            "visualState": "powder",
+            "solutes": [
+              {
+                "id": "magnesium-sulfate",
+                "label": "Magnesium sulfate",
+                "amount": 50,
+                "unit": "g"
+              }
+            ]
+          },
+          "items": [
+            "reagent-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "fractionVolumeMl",
+          "label": "The layer in the flask",
+          "unit": "mL",
+          "help": "Only when the part is played alone; in an experiment the flask holds the drained layer.",
+          "valueType": "number",
+          "defaultValue": 28
+        },
+        {
+          "slot": "dryingAgentMassG",
+          "label": "Drying agent added",
+          "unit": "g",
+          "min": 0.2,
+          "max": 10,
+          "valueType": "number",
+          "defaultValue": 1
+        },
+        {
+          "slot": "dryingObservation",
+          "label": "What the student sees when the solution is dry",
+          "valueType": "string",
+          "defaultValue": "Some of the powder moves freely when swirled, and the solution is clear."
+        },
+        {
+          "slot": "drynessCriterion",
+          "label": "The teacher's test for a dry solid",
+          "valueType": "string",
+          "defaultValue": "free-flowing crystals with no smell of solvent"
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "residue-glass-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the empty watch glass's mass",
+          "actionId": "weigh-glass"
+        },
+        {
+          "name": "residue-combined-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the watch glass and dry solid's mass",
+          "actionId": "weigh-residue"
+        },
+        {
+          "name": "residue-mass",
+          "kind": "calculation",
+          "unit": "g",
+          "label": "the recovered solid's mass, by difference",
+          "actionId": "residue-by-difference"
+        }
+      ],
+      "handsOn": {
+        "receives": "erlenmeyer-flask-250ml-1",
+        "passes": "watch-glass-1"
+      },
+      "capacity": [],
+      "values": {
+        "fractionVolumeMl": 28,
+        "dryingAgentMassG": 1,
+        "dryingObservation": "Some of the powder moves freely when swirled, and the solution is clear.",
+        "drynessCriterion": "free-flowing crystals with no smell of solvent"
+      },
+      "presets": [
+        {
+          "id": "solvent-recovery-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "fractionVolumeMl"
+            ]
+          },
+          "file": "solvent-recovery-3d.json",
+          "settings": [
+            "dryingAgentMassG",
+            "dryingObservation",
+            "drynessCriterion"
+          ],
+          "needs": [],
+          "results": [
+            "residue-glass-mass",
+            "residue-combined-mass",
+            "residue-mass"
+          ]
+        }
+      ],
+      "templates": {
+        "initialState/equipment/#reagent-bottle-1/label": "{{material.dryingAgent}}",
+        "actions/#add-drying-agent/label": "Add the {{word.agent}} to the {{noun.erlenmeyer-flask-250ml-1}}",
+        "actions/#add-drying-agent/stateChanges/0": "Add the {{word.agent}} to the {{noun.erlenmeyer-flask-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#add-drying-agent/feedback/success": "The {{word.fraction}} is over the {{word.agent}}.",
+        "actions/#add-drying-agent/interaction/accessibleLabel": "Add the {{word.agent}} to the {{noun.erlenmeyer-flask-250ml-1}}",
+        "actions/#separate-agent/label": "Pour the solution off the {{word.agent}} into the {{noun.beaker-250ml-1}}",
+        "actions/#separate-agent/stateChanges/0": "Pour the solution off the {{word.agent}} into the {{noun.beaker-250ml-1}}: changes the named equipment and contents only.",
+        "actions/#separate-agent/feedback/success": "The dried solution is in the {{noun.beaker-250ml-1}}.",
+        "actions/#separate-agent/interaction/accessibleLabel": "Pour the solution off the {{word.agent}} into the {{noun.beaker-250ml-1}}",
+        "actions/#separate-agent/fractionHandling/fractionId": "{{word.fractionId}}",
+        "actions/#evaporate/fractionHandling/fractionId": "{{word.fractionId}}",
+        "actions/#observe-residue/fractionHandling/fractionId": "{{word.fractionId}}",
+        "actions/#collect-residue/fractionHandling/fractionId": "{{word.fractionId}}",
+        "actions/#observe-dryness/fractionHandling/fractionId": "{{word.fractionId}}",
+        "process/nodes/#add-drying-agent-node/description": "With the {{item.spatula-1}}, add about {{config.dryingAgentMassG}} g of {{word.agent}} from the {{item.reagent-bottle-1}} to the {{word.fraction}} and swirl.",
+        "process/nodes/#separate-agent-node/description": "Pour the clear solution carefully into the clean {{item.beaker-250ml-1}}, leaving the {{word.agent}} behind in the flask.",
+        "process/nodes/#evaporate-node/description": "Leave the {{noun.beaker-250ml-1}} in the fume hood, without warming it, until the {{word.solvent}} has gone. Say whether any is left.",
+        "process/nodes/#observe-residue-node/description": "Look into the {{noun.beaker-250ml-1}} and record whether a solid is left.",
+        "process/nodes/#collect-residue-node/description": "With the {{item.spatula-1}}, scrape all of the solid out of the {{noun.beaker-250ml-1}} onto the watch glass."
       }
     },
     {

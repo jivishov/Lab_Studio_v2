@@ -73,6 +73,9 @@ describe("the parts library", () => {
       "solvent-test generic",
       "dry-test generic",
       "property-test generic",
+      // The extraction and recovery pack (S19 pack 7, 2026-11-26): the separatory funnel and the solvent evaporated off.
+      "liquid-extraction generic",
+      "solvent-recovery generic",
       "equilibrium-mixture generic",
       "solid-equilibrium-mixture generic",
       "equilibrium-addition generic",
@@ -146,7 +149,8 @@ describe("the parts library", () => {
     // and Record its pH Curve one: its default; Count Drops to an Indicator Endpoint one: its default; Record an
     // Indicator-Free pH Curve one: its default. Filter by Suction and Dry to Constant Mass (the vacuum pack, 2026-11-24)
     // two each: their defaults and presets. The qualitative tests pack (2026-11-25) eleven more: one default each.
-    expect(techniques).toHaveLength(63);
+    // The extraction and recovery pack (2026-11-26) two each: Separate Two Layers and Recover a Solid by Evaporating.
+    expect(techniques).toHaveLength(67);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

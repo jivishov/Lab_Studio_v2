@@ -122,7 +122,14 @@ export const isDeclaredChange = (action: ActionDefinition | undefined, change: L
     return (change.key.startsWith("precipitate:") && change.amount > 0) || (change.key.startsWith("dissolved:") && change.amount < 0);
   }
   if (action.verb === "transfer" && action.parameters.toDrain === true) return change.amount < 0;
-  if (action.verb === "dry") return change.key === "liquid" && change.amount < 0;
+  // A layer drained with the components it holds (`layerSoluteIds`, S19 pack 7, 2026-11-26): solid that stayed
+  // suspended in the organic solution dissolves into the wash as the funnel is shaken, so its solid line goes.
+  if (action.verb === "transfer" && action.parameters.layerSoluteIds !== undefined) return change.key === "solid" && change.amount < 0;
+  // A solvent evaporated to a residue (`residueFromSolutes`, S19 pack 7, 2026-11-26) leaves the dissolved solids as the
+  // residue's mass, so its solid line grows as a solid's does when it is made from a solution.
+  if (action.verb === "dry") {
+    return (change.key === "liquid" && change.amount < 0) || (action.parameters.residueFromSolutes === true && change.key === "solid" && change.amount > 0);
+  }
   if (action.verb === "dissolve") return change.key === "solid" && change.amount < 0;
   return false;
 };

@@ -350,6 +350,8 @@ describe("The parts library in experiment mode", () => {
         "formal-ph-curve-3d"]],
       // The qualitative tests pack (S19, 2026-11-25).
       ["Qualitative analysis", ["water-test-3d", "solvent-test-3d", "dry-test-3d", "property-test-3d"]],
+      // The extraction and recovery pack (S19 pack 7, 2026-11-26).
+      ["Separation", ["liquid-extraction-3d", "solvent-recovery-3d"]],
       ["Equilibrium", ["equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
         "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d"]],
     ]);
@@ -889,8 +891,10 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // each test's sample vial, spatula and test liquid, each stock's bottles, cylinder and beaker, and each stress
     // reagent; the heat and pressure trials and the colour display have none. Its NaOH and dropper bottles also gave nine
     // jobs of the parts above a choice they did not have: the titrant's bottle in six, and the indicator's dropper
-    // bottle in the three that have one.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 88, all: 229 });
+    // bottle in the three that have one. The extraction and recovery pack (2026-11-26) added 11, 8 with a choice: the
+    // sample's beaker, the wash's bottle and both layers' receivers; the flask, drying agent, spatula and evaporating
+    // beaker of the recovery. The separatory funnel, the watch glass and the balance are each the only kind.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 96, all: 240 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

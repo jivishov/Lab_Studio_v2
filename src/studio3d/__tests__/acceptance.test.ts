@@ -462,6 +462,35 @@ const PARTS: Record<string, ExpectedPart> = {
     "sample-vial-1 as sample-bottle-1l",
     "spatula-1 as scoopula",
   ], "completes in 3 steps", []),
+  // The extraction and recovery pack (S19 pack 7, 2026-11-26): the separatory funnel's wash and drains, and a solid
+  // recovered by drying the organic layer and evaporating its solvent. Each drained layer takes the components it
+  // holds; the evaporated solvent leaves the dissolved solid as the residue, a solid line the ledger is told of.
+  ...eachKind("ok", "Separate Two Layers in a Separatory Funnel", "liquid-extraction-practice", [
+    "beaker-250ml-1 as erlenmeyer-flask-125ml",
+    "beaker-250ml-1 as erlenmeyer-flask-250ml",
+    "beaker-250ml-1 as graduated-cylinder",
+    "beaker-250ml-1 as graduated-cylinder-25ml",
+    "beaker-250ml-1 as reagent-bottle",
+    "reagent-bottle-1 as beaker-250ml",
+    "reagent-bottle-1 as erlenmeyer-flask-250ml",
+    "beaker-250ml-2 as erlenmeyer-flask-125ml",
+    "beaker-250ml-2 as erlenmeyer-flask-250ml",
+    "beaker-250ml-2 as side-arm-filter-flask",
+    "erlenmeyer-flask-250ml-1 as beaker-250ml",
+    "erlenmeyer-flask-250ml-1 as erlenmeyer-flask-125ml",
+    "erlenmeyer-flask-250ml-1 as side-arm-filter-flask",
+  ], "completes in 10 steps", []),
+  ...eachKind("ok", "Recover a Solid by Evaporating its Solvent", "solvent-recovery-practice", [
+    "erlenmeyer-flask-250ml-1 as beaker-250ml",
+    "erlenmeyer-flask-250ml-1 as erlenmeyer-flask-125ml",
+    "erlenmeyer-flask-250ml-1 as side-arm-filter-flask",
+    "reagent-bottle-1 as small-vial",
+    "spatula-1 as scoopula",
+    "beaker-250ml-1 as erlenmeyer-flask-125ml",
+    "beaker-250ml-1 as erlenmeyer-flask-250ml",
+    "beaker-250ml-1 as side-arm-filter-flask",
+    "beaker-250ml-1 as waste-beaker",
+  ], "completes in 16 steps", []),
   ...eachKind("ok", "Make an Equilibrium Mixture", "equilibrium-mixture-3d", [
     "first-liquid-1 as naoh-bottle",
     "first-liquid-1 as reagent-bottle",

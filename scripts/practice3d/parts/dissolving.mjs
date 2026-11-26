@@ -105,7 +105,7 @@ const actions = [
     success: `The {{noun.${BOAT}}} is rinsed into the {{noun.${VESSEL}}}.`,
   }),
   // The original's measured pour, as it plays in 3D: about the volume, within 1 mL.
-  action("measure-water", "measureVolume", "Measure the water", {
+  action("measure-water", "measureVolume", "Measure the {{word.solvent}}", {
     sourceDefinitionId: "distilled-water-bottle",
     sourceInstanceId: WATER,
     targetDefinitionId: "graduated-cylinder-25ml",
@@ -117,9 +117,9 @@ const actions = [
     atomId: "atom.measure.variable-volume",
     interaction: { type: "pourInto", sourceDefinitionId: "distilled-water-bottle", targetDefinitionId: "graduated-cylinder-25ml", valueParameter: "volumeMl" },
     roles: { "variable-volume-measuring-device": "graduated-cylinder-25ml", "liquid-source": "distilled-water-bottle" },
-    success: `The water is measured in the {{noun.${CYLINDER}}}.`,
+    success: `The {{word.solvent}} is measured in the {{noun.${CYLINDER}}}.`,
   }),
-  action("add-water", "transfer", `Pour the water into the {{noun.${VESSEL}}}`, {
+  action("add-water", "transfer", `Pour the {{word.solvent}} into the {{noun.${VESSEL}}}`, {
     sourceDefinitionId: "graduated-cylinder-25ml",
     sourceInstanceId: CYLINDER,
     targetDefinitionId: "beaker-250ml",
@@ -129,7 +129,7 @@ const actions = [
     atomId: "atom.transfer.measured-liquid",
     interaction: { type: "pourInto", sourceDefinitionId: "graduated-cylinder-25ml", targetDefinitionId: "beaker-250ml", valueParameter: "volumeMl" },
     roles: { "measured-solvent-source": "graduated-cylinder-25ml", "receiving-vessel": "beaker-250ml" },
-    success: `The water is in the {{noun.${VESSEL}}} with the {{word.solid}}.`,
+    success: `The {{word.solvent}} is in the {{noun.${VESSEL}}} with the {{word.solid}}.`,
   }),
   action("place-stirring-rod", "place", `Stand the {{item.${ROD}}} in the {{noun.${VESSEL}}}`, {
     equipmentDefinitionId: "stirring-rod",
@@ -185,9 +185,9 @@ const nodes = [
   node("rinse-boat", "Rinse the boat",
     `Hold the {{noun.${BOAT}}} over the {{noun.${VESSEL}}} and rinse it with three small squirts from the {{item.${WASH}}}, so the last grains wash in.`,
     { notebookTag: "boat-rinsed-into-beaker" }),
-  node("measure-water", "Measure the water",
-    `Pour about {{config.solventVolumeMl}} mL of water from the {{item.${WATER}}} into the {{item.${CYLINDER}}}.`),
-  node("add-water", "Add the water", `Pour the measured water from the {{noun.${CYLINDER}}} into the {{noun.${VESSEL}}}.`),
+  node("measure-water", "Measure the {{word.solvent}}",
+    `Pour about {{config.solventVolumeMl}} mL of {{word.solvent}} from the {{item.${WATER}}} into the {{item.${CYLINDER}}}.`),
+  node("add-water", "Add the {{word.solvent}}", `Pour the measured {{word.solvent}} from the {{noun.${CYLINDER}}} into the {{noun.${VESSEL}}}.`),
   node("place-stirring-rod", `Stand the {{noun.${ROD}}} in`, `Stand the glass {{item.${ROD}}} in the {{noun.${VESSEL}}}.`),
   node("stir-to-dissolve", "Stir to dissolve", `Stir with the {{noun.${ROD}}} until no {{word.solid}} is left.`,
     { notebookTag: "dissolved-by-stirring" }),
@@ -246,7 +246,11 @@ const built = partFrom(template, {
     { itemId: ROD, label: "what stirs" },
     { itemId: WASH, label: "the wash bottle for rinsing" },
   ],
-  words: [{ id: "solid", label: "the solid, as the steps name it", defaultValue: "sodium carbonate" }],
+  words: [
+    { id: "solid", label: "the solid, as the steps name it", defaultValue: "sodium carbonate" },
+    // S19 pack 7 (2026-11-26): Quick Ache Relief dissolves its sample in ethyl acetate.
+    { id: "solvent", label: "the liquid the solid is dissolved in, as the steps name it", defaultValue: "water" },
+  ],
   materials: [
     { id: "water", label: "the water the solid is dissolved in", type: "contents", accepts: ["liquid"], defaultValue: water, items: [WATER] },
     { id: "rinseWater", label: "the rinse water", type: "contents", accepts: ["liquid"], defaultValue: rinseWater, items: [WASH] },

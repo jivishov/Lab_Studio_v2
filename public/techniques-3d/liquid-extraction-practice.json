@@ -1,0 +1,1164 @@
+{
+  "id": "liquid-extraction-practice",
+  "title": "Separate Two Layers in a Separatory Funnel",
+  "learningGoal": "Extract a solution with an aqueous wash in a separatory funnel: mix and vent it safely, let the layers settle, identify them from their densities, and drain each into its own labelled container.",
+  "requiredEquipment": [
+    "beaker-250ml",
+    "separatory-funnel",
+    "reagent-bottle",
+    "erlenmeyer-flask-250ml"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "beaker-250ml-1",
+        "definitionId": "beaker-250ml",
+        "label": "Quick Ache sample in ethyl acetate",
+        "location": "shelf",
+        "contents": {
+          "kind": "mixture",
+          "label": "Quick Ache sample in ethyl acetate",
+          "solutes": [
+            {
+              "id": "qar-sucrose-binder",
+              "label": "Sucrose binder",
+              "amount": 0.225,
+              "unit": "g"
+            },
+            {
+              "id": "qar-acetaminophen",
+              "label": "Acetaminophen",
+              "amount": 1.2,
+              "unit": "g"
+            },
+            {
+              "id": "qar-unidentified-acidic-component",
+              "label": "Unidentified acidic component",
+              "amount": 0.075,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "cloudy-liquid",
+          "volumeMl": "{{config.sampleVolumeMl}}"
+        }
+      },
+      {
+        "id": "separatory-funnel-1",
+        "definitionId": "separatory-funnel",
+        "label": "Separatory funnel",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "reagent-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "10% sodium hydrogen carbonate solution",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "10% sodium hydrogen carbonate solution",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 250
+        }
+      },
+      {
+        "id": "beaker-250ml-2",
+        "definitionId": "beaker-250ml",
+        "label": "Lower-layer beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "erlenmeyer-flask-250ml-1",
+        "definitionId": "erlenmeyer-flask-250ml",
+        "label": "Upper-layer flask",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "charge-organic",
+      "verb": "transfer",
+      "label": "Pour the ethyl acetate solution into the funnel",
+      "parameters": {
+        "sourceDefinitionId": "beaker-250ml",
+        "sourceInstanceId": "beaker-250ml-1",
+        "targetDefinitionId": "separatory-funnel",
+        "targetInstanceId": "separatory-funnel-1",
+        "requireFullTransfer": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour the ethyl acetate solution into the funnel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The ethyl acetate solution is in the funnel.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "fraction-provenance"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour the ethyl acetate solution into the funnel",
+        "type": "pourInto",
+        "sourceDefinitionId": "beaker-250ml",
+        "targetDefinitionId": "separatory-funnel"
+      },
+      "atomId": "atom.transfer.charge-extraction-funnel",
+      "equipmentRoleBindings": {
+        "extraction-phase-source": "beaker-250ml",
+        "extraction-funnel": "separatory-funnel"
+      }
+    },
+    {
+      "id": "charge-wash",
+      "verb": "transfer",
+      "label": "Add the sodium hydrogen carbonate solution to the funnel",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "sourceInstanceId": "reagent-bottle-1",
+        "targetDefinitionId": "separatory-funnel",
+        "targetInstanceId": "separatory-funnel-1",
+        "volumeMl": "{{config.washVolumeMl}}"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Add the sodium hydrogen carbonate solution to the funnel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The sodium hydrogen carbonate solution is in the funnel with the ethyl acetate solution.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "fraction-provenance"
+      ],
+      "interaction": {
+        "accessibleLabel": "Add the sodium hydrogen carbonate solution to the funnel",
+        "type": "pourInto",
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "separatory-funnel",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.charge-extraction-funnel",
+      "equipmentRoleBindings": {
+        "extraction-phase-source": "reagent-bottle",
+        "extraction-funnel": "separatory-funnel"
+      }
+    },
+    {
+      "id": "read-controls",
+      "verb": "observe",
+      "label": "Read your teacher's mixing and venting instructions",
+      "parameters": {
+        "inputMode": "choice",
+        "inputRole": "teacherConfiguration",
+        "inputKey": "extraction-controls",
+        "inputLabel": "Your teacher's mixing, venting and settling instructions",
+        "inputOptions": [
+          "instructions-read"
+        ],
+        "inputRequired": true,
+        "tag": "extraction-controls-read"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read your teacher's mixing and venting instructions: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Instructions read.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "configuration"
+      ],
+      "interaction": {
+        "accessibleLabel": "Read your teacher's mixing and venting instructions",
+        "type": "recordNotebook",
+        "valueParameter": "inputKey"
+      }
+    },
+    {
+      "id": "mix",
+      "verb": "mix",
+      "label": "Stopper the funnel, invert it and mix gently",
+      "parameters": {
+        "sourceInstanceId": "separatory-funnel-1",
+        "sourceDefinitionId": "separatory-funnel"
+      },
+      "prerequisites": [
+        {
+          "id": "mix--charge-wash",
+          "type": "actionEvidence",
+          "label": "The step before is done.",
+          "actionId": "charge-wash"
+        },
+        {
+          "id": "mix--read-controls",
+          "type": "actionEvidence",
+          "label": "The teacher's instructions were read.",
+          "actionId": "read-controls"
+        }
+      ],
+      "stateChanges": [
+        "Stopper the funnel, invert it and mix gently: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The two liquids have been mixed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "Stopper the funnel, invert it and mix gently",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.mix.extraction-funnel",
+      "equipmentRoleBindings": {
+        "extraction-funnel": "separatory-funnel"
+      },
+      "extractionOperation": {
+        "operation": "mix",
+        "vesselInstanceId": "separatory-funnel-1",
+        "requiredControlActionIds": [
+          "read-controls"
+        ]
+      }
+    },
+    {
+      "id": "vent",
+      "verb": "vent",
+      "label": "Vent the funnel",
+      "parameters": {
+        "sourceInstanceId": "separatory-funnel-1",
+        "sourceDefinitionId": "separatory-funnel"
+      },
+      "prerequisites": [
+        {
+          "id": "vent--mix",
+          "type": "actionEvidence",
+          "label": "The step before is done.",
+          "actionId": "mix"
+        },
+        {
+          "id": "vent--read-controls",
+          "type": "actionEvidence",
+          "label": "The teacher's instructions were read.",
+          "actionId": "read-controls"
+        }
+      ],
+      "stateChanges": [
+        "Vent the funnel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The pressure is released.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "Vent the funnel",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.vent.extraction-funnel",
+      "equipmentRoleBindings": {
+        "extraction-funnel": "separatory-funnel"
+      },
+      "extractionOperation": {
+        "operation": "vent",
+        "vesselInstanceId": "separatory-funnel-1",
+        "requiredControlActionIds": [
+          "read-controls"
+        ]
+      }
+    },
+    {
+      "id": "settle",
+      "verb": "settle",
+      "label": "Let the layers settle",
+      "parameters": {
+        "sourceInstanceId": "separatory-funnel-1",
+        "sourceDefinitionId": "separatory-funnel"
+      },
+      "prerequisites": [
+        {
+          "id": "settle--vent",
+          "type": "actionEvidence",
+          "label": "The step before is done.",
+          "actionId": "vent"
+        },
+        {
+          "id": "settle--read-controls",
+          "type": "actionEvidence",
+          "label": "The teacher's instructions were read.",
+          "actionId": "read-controls"
+        }
+      ],
+      "stateChanges": [
+        "Let the layers settle: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The layers have settled.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "Let the layers settle",
+        "type": "recordNotebook"
+      },
+      "atomId": "atom.settle.extraction-funnel",
+      "equipmentRoleBindings": {
+        "extraction-funnel": "separatory-funnel"
+      },
+      "extractionOperation": {
+        "operation": "settle",
+        "vesselInstanceId": "separatory-funnel-1",
+        "requiredControlActionIds": [
+          "read-controls"
+        ]
+      }
+    },
+    {
+      "id": "inspect-layers",
+      "verb": "observe",
+      "label": "Look at the settled layers",
+      "parameters": {
+        "sourceInstanceId": "separatory-funnel-1",
+        "sourceDefinitionId": "separatory-funnel",
+        "inputMode": "choice",
+        "inputRole": "studentResponse",
+        "inputKey": "layer-observation",
+        "inputLabel": "What you see in the funnel",
+        "inputOptions": [
+          "layers-observed",
+          "emulsion",
+          "incomplete"
+        ],
+        "inputRequired": true,
+        "requireSeparatedLayers": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Look at the settled layers: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Two clear layers.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "settled-layer-observation"
+      ],
+      "interaction": {
+        "accessibleLabel": "Look at the settled layers",
+        "type": "recordNotebook",
+        "valueParameter": "inputKey"
+      },
+      "atomId": "atom.observe.extraction-layer-state",
+      "equipmentRoleBindings": {
+        "extraction-funnel": "separatory-funnel"
+      },
+      "extractionObservation": {
+        "vesselInstanceId": "separatory-funnel-1"
+      }
+    },
+    {
+      "id": "identify-layers",
+      "verb": "observe",
+      "label": "Decide which layer is which",
+      "parameters": {
+        "sourceInstanceId": "separatory-funnel-1",
+        "organicDensity": "{{config.organicDensity}}",
+        "aqueousDensity": "{{config.aqueousDensity}}",
+        "inputMode": "choice",
+        "inputRole": "studentResponse",
+        "inputKey": "layer-identity",
+        "inputLabel": "The denser water layer is below the ethyl acetate solution",
+        "inputOptions": [
+          "aqueous-below-organic-confirmed"
+        ],
+        "inputRequired": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Decide which layer is which: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The water layer is the lower one.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "notebook",
+        "density-supported-layer-identification"
+      ],
+      "interaction": {
+        "accessibleLabel": "Decide which layer is which",
+        "type": "recordNotebook",
+        "valueParameter": "inputKey"
+      },
+      "atomId": "atom.observe.identify-extraction-layers-from-evidence",
+      "equipmentRoleBindings": {
+        "extraction-funnel": "separatory-funnel"
+      },
+      "extractionIdentity": {
+        "vesselInstanceId": "separatory-funnel-1"
+      }
+    },
+    {
+      "id": "drain-lower",
+      "verb": "transfer",
+      "label": "Drain the lower layer into the beaker",
+      "parameters": {
+        "sourceInstanceId": "separatory-funnel-1",
+        "sourceDefinitionId": "separatory-funnel",
+        "targetDefinitionId": "beaker-250ml",
+        "targetInstanceId": "beaker-250ml-2",
+        "volumeMl": "{{config.washVolumeMl}}",
+        "layerSoluteIds": "{{config.lowerLayerSoluteIds}}"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Drain the lower layer into the beaker: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The lower layer is in the beaker; the upper layer stays in the funnel.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "fraction-provenance"
+      ],
+      "interaction": {
+        "accessibleLabel": "Drain the lower layer into the beaker",
+        "type": "pourInto",
+        "sourceDefinitionId": "separatory-funnel",
+        "targetDefinitionId": "beaker-250ml",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.drain-separated-phase",
+      "equipmentRoleBindings": {
+        "extraction-funnel": "separatory-funnel",
+        "phase-receiver": "beaker-250ml"
+      },
+      "extractionDrain": {
+        "vesselInstanceId": "separatory-funnel-1"
+      }
+    },
+    {
+      "id": "drain-upper",
+      "verb": "transfer",
+      "label": "Run the upper layer into the flask",
+      "parameters": {
+        "sourceInstanceId": "separatory-funnel-1",
+        "sourceDefinitionId": "separatory-funnel",
+        "targetDefinitionId": "erlenmeyer-flask-250ml",
+        "targetInstanceId": "erlenmeyer-flask-250ml-1",
+        "requireFullTransfer": true,
+        "layerSoluteIds": "{{config.upperLayerSoluteIds}}"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Run the upper layer into the flask: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Each layer is in its own labelled container.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer",
+        "fraction-provenance"
+      ],
+      "interaction": {
+        "accessibleLabel": "Run the upper layer into the flask",
+        "type": "pourInto",
+        "sourceDefinitionId": "separatory-funnel",
+        "targetDefinitionId": "erlenmeyer-flask-250ml"
+      },
+      "atomId": "atom.transfer.drain-separated-phase",
+      "equipmentRoleBindings": {
+        "extraction-funnel": "separatory-funnel",
+        "phase-receiver": "erlenmeyer-flask-250ml"
+      },
+      "extractionDrain": {
+        "vesselInstanceId": "separatory-funnel-1"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "charge-organic-node",
+    "nodes": [
+      {
+        "id": "charge-organic-node",
+        "type": "action",
+        "title": "Fill the funnel",
+        "description": "With the stopcock closed, pour all of the ethyl acetate solution from the quick Ache sample in ethyl acetate into the separatory funnel.",
+        "actionId": "charge-organic",
+        "config": {},
+        "validation": [
+          {
+            "id": "charge-organic-node-done",
+            "type": "actionEvidence",
+            "label": "Action charge-organic was completed.",
+            "actionId": "charge-organic"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Fill the funnel complete.",
+          "retry": "Review Fill the funnel and try again."
+        }
+      },
+      {
+        "id": "charge-wash-node",
+        "type": "action",
+        "title": "Add the wash",
+        "description": "Pour {{config.washVolumeMl}} mL of the sodium hydrogen carbonate solution from the 10% sodium hydrogen carbonate solution into the funnel.",
+        "actionId": "charge-wash",
+        "config": {},
+        "validation": [
+          {
+            "id": "charge-wash-node-done",
+            "type": "actionEvidence",
+            "label": "Action charge-wash was completed.",
+            "actionId": "charge-wash"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Add the wash complete.",
+          "retry": "Review Add the wash and try again."
+        }
+      },
+      {
+        "id": "read-controls-node",
+        "type": "action",
+        "title": "Read the instructions",
+        "description": "Read how your teacher wants the funnel mixed, vented and left to settle, and how to recover an emulsion.",
+        "actionId": "read-controls",
+        "config": {},
+        "validation": [
+          {
+            "id": "read-controls-node-done",
+            "type": "notebookEntry",
+            "label": "Read the instructions was completed.",
+            "notebookTag": "extraction-controls-read"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the instructions complete.",
+          "retry": "Review Read the instructions and try again."
+        }
+      },
+      {
+        "id": "mix-node",
+        "type": "action",
+        "title": "Mix",
+        "description": "Put the stopper in, hold it with one hand and the stopcock with the other, and invert the funnel gently a few times.",
+        "actionId": "mix",
+        "config": {},
+        "validation": [
+          {
+            "id": "mix-node-done",
+            "type": "actionEvidence",
+            "label": "Action mix was completed.",
+            "actionId": "mix"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Mix complete.",
+          "retry": "Review Mix and try again."
+        }
+      },
+      {
+        "id": "vent-node",
+        "type": "action",
+        "title": "Vent",
+        "description": "With the stem pointing up and away from everyone, open the stopcock briefly to let the gas out, then close it.",
+        "actionId": "vent",
+        "config": {},
+        "validation": [
+          {
+            "id": "vent-node-done",
+            "type": "actionEvidence",
+            "label": "Action vent was completed.",
+            "actionId": "vent"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Vent complete.",
+          "retry": "Review Vent and try again."
+        }
+      },
+      {
+        "id": "settle-node",
+        "type": "action",
+        "title": "Let it settle",
+        "description": "Stand the funnel back in its ring, take the stopper out and wait for two layers.",
+        "actionId": "settle",
+        "config": {},
+        "validation": [
+          {
+            "id": "settle-node-done",
+            "type": "actionEvidence",
+            "label": "Action settle was completed.",
+            "actionId": "settle"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Let it settle complete.",
+          "retry": "Review Let it settle and try again."
+        }
+      },
+      {
+        "id": "inspect-layers-node",
+        "type": "action",
+        "title": "Look at the layers",
+        "description": "Look at the funnel and record whether there are two clear layers, an emulsion, or no clear boundary yet.",
+        "actionId": "inspect-layers",
+        "config": {},
+        "validation": [
+          {
+            "id": "inspect-layers-node-done",
+            "type": "actionEvidence",
+            "label": "Action inspect-layers was completed.",
+            "actionId": "inspect-layers"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Look at the layers complete.",
+          "retry": "Review Look at the layers and try again."
+        }
+      },
+      {
+        "id": "identify-layers-node",
+        "type": "action",
+        "title": "Which layer is which?",
+        "description": "The ethyl acetate solution's density is {{config.organicDensity}} g/mL and the water layer's is {{config.aqueousDensity}} g/mL. Decide which layer is below.",
+        "actionId": "identify-layers",
+        "config": {},
+        "validation": [
+          {
+            "id": "identify-layers-node-done",
+            "type": "actionEvidence",
+            "label": "Action identify-layers was completed.",
+            "actionId": "identify-layers"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Which layer is which? complete.",
+          "retry": "Review Which layer is which? and try again."
+        }
+      },
+      {
+        "id": "drain-lower-node",
+        "type": "action",
+        "title": "Drain the lower layer",
+        "description": "Put the lower-layer beaker under the stem, open the stopcock and let the lower layer run out, closing it as the boundary reaches the stopcock.",
+        "actionId": "drain-lower",
+        "config": {},
+        "validation": [
+          {
+            "id": "drain-lower-node-done",
+            "type": "actionEvidence",
+            "label": "Action drain-lower was completed.",
+            "actionId": "drain-lower"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Drain the lower layer complete.",
+          "retry": "Review Drain the lower layer and try again."
+        }
+      },
+      {
+        "id": "drain-upper-node",
+        "type": "action",
+        "title": "Run off the upper layer",
+        "description": "Put the upper-layer flask under the stem and let all of the upper layer run into it.",
+        "actionId": "drain-upper",
+        "config": {},
+        "validation": [
+          {
+            "id": "drain-upper-node-done",
+            "type": "actionEvidence",
+            "label": "Action drain-upper was completed.",
+            "actionId": "drain-upper"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Run off the upper layer complete.",
+          "retry": "Review Run off the upper layer and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "charge-organic-node",
+        "to": "charge-wash-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "charge-wash-node",
+        "to": "read-controls-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "read-controls-node",
+        "to": "mix-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "mix-node",
+        "to": "vent-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "vent-node",
+        "to": "settle-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "settle-node",
+        "to": "inspect-layers-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "inspect-layers-node",
+        "to": "identify-layers-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "identify-layers-node",
+        "to": "drain-lower-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "drain-lower-node",
+        "to": "drain-upper-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "liquid-extraction-practice-success",
+      "type": "actionEvidence",
+      "label": "Action drain-upper was completed.",
+      "actionId": "drain-upper"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "practice-3d",
+      "extraction",
+      "separation",
+      "quick-ache"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "charge-organic-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "drain-upper-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "extraction-phase-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-250ml",
+          "reagent-bottle"
+        ],
+        "sourceInstanceIds": [
+          "beaker-250ml-1",
+          "reagent-bottle-1"
+        ]
+      },
+      {
+        "roleId": "extraction-funnel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "separatory-funnel"
+        ],
+        "sourceInstanceIds": [
+          "separatory-funnel-1"
+        ]
+      },
+      {
+        "roleId": "phase-receiver",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-250ml",
+          "erlenmeyer-flask-250ml"
+        ],
+        "sourceInstanceIds": [
+          "beaker-250ml-2",
+          "erlenmeyer-flask-250ml-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "sampleVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "washVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "organicDensity",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "aqueousDensity",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "lowerLayerSoluteIds",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "id": "upperLayerSoluteIds",
+        "valueType": "string",
+        "required": true
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [],
+      "requiredValidationRuleIds": [
+        "liquid-extraction-practice-success"
+      ]
+    },
+    "catalogDisposition": "standalone-practice",
+    "legacyActionEffects": [
+      {
+        "actionId": "read-controls",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
