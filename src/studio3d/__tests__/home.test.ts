@@ -33,9 +33,10 @@ describe("Home fitted to the screen", () => {
     const view = homeView(chromatography, size, rects);
     expect(view.pitch).toBe(DEFAULT_VIEW().pitch);
     expect(view.yaw).toBe(DEFAULT_VIEW().yaw);
-    // About 1.3 times as large as the fixed Home (32 units): the upper tier's cylinder and wash bottle stand above the
-    // shelf, so the height from their tops to the working area's front edge is what binds.
-    expect(DEFAULT_VIEW().distance / view.distance).toBeGreaterThan(1.25);
+    // About 1.25 times as large as the fixed Home: the upper tier's cylinder and wash bottle stand above the shelf, so
+    // the height from their tops to the working area's front edge is what binds. It was about 1.3 until C12
+    // (8261225, 2026-11-18) drew the 100 mL cylinder at DURAN's tall-form height, 256 mm instead of 212 mm.
+    expect(DEFAULT_VIEW().distance / view.distance).toBeGreaterThan(1.24);
     expect(inOneRect(view, size, homeMarks(chromatography), rects)).toBe(true);
   });
 

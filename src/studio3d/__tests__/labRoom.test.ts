@@ -99,6 +99,9 @@ describe("the working area does not move", () => {
     expect([home.yaw, home.pitch, +home.distance.toFixed(4)]).toEqual([0, 0.45, 2.9867]);
   });
 
+  // "paper-chromatography" is the 2D technique (the 3D list has its practice version under another id). Its shelf is
+  // too full for the tiers in start order, so since C26 (59f7871, 2026-11-24) it is dealt longest first; the snapshot
+  // was rewritten for that on 2026-11-26.
   it.each(["hard-water-precipitation", "paper-chromatography"])("keeps the shelf spots and Home of %s", (id) => {
     const state = createRuntimeState(technique3d(id));
     const spots = shelfSpots(stableShelfOrder(state.equipmentInstances, undefined));
