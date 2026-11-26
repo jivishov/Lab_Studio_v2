@@ -1,14 +1,13 @@
 import { describe, expect, it } from "vitest";
-import type { AttachmentRelation, EquipmentInstance } from "../../domain/types";
+import { type AttachmentRelation, emptyContents, type EquipmentInstance } from "../../domain/types";
 import { resolveWorkbenchScene } from "../../player/resolveWorkbenchScene";
 import { runtimeBenchPoints, runtimeBenchPointsMm } from "../adapters/benchCoordinates";
 import { benchFootprintOf, footprintsClash } from "../adapters/footprints";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import { slotPoint, stablePlacementPoint, stableWorkbenchNodes } from "../adapters/stableBench";
 
-const empty = { kind: "empty" as const, label: "empty", solutes: [], contamination: [], wetState: "dry" as const, visualState: "empty" };
 const item = (id: string, definitionId: string, location: "workbench" | "shelf" = "workbench", at?: { x: number; y: number }): EquipmentInstance =>
-  ({ id, definitionId, label: id, location, x: at?.x, y: at?.y, contents: empty });
+  ({ id, definitionId, label: id, location, x: at?.x, y: at?.y, contents: emptyContents() });
 const points = (instances: EquipmentInstance[], attachments: AttachmentRelation[] = []) =>
   runtimeBenchPoints({ equipmentInstances: instances, attachments });
 /** Every pair of bench items stands at least `SPACING_MM` apart by its real 3D footprint. */

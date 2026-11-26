@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ActionDefinition, ActionInteractionSpec, EquipmentInstance } from "../../domain/types";
+import { type ActionDefinition, type ActionInteractionSpec, emptyContents, type EquipmentInstance } from "../../domain/types";
 import { getBenchSize } from "../../equipment/visualCatalog";
 import { resolveBenchOverlap } from "../../player/benchOverlap";
 import { snapPointAligningSourceAnchor } from "../../player/benchTargeting";
@@ -18,9 +18,8 @@ import { benchOccupiedBoundsFromNodes } from "../../player/benchTargeting";
 import { resolveWorkbenchScene } from "../../player/resolveWorkbenchScene";
 import { equipment3dEntry } from "../equipment3d/readiness";
 
-const empty = { kind: "empty" as const, label: "empty", solutes: [], contamination: [], wetState: "dry" as const, visualState: "empty" };
 const inst = (id: string, definitionId: string, label: string): EquipmentInstance =>
-  ({ id, definitionId, label, location: "workbench", x: 0, y: 0, contents: empty });
+  ({ id, definitionId, label, location: "workbench", x: 0, y: 0, contents: emptyContents() });
 const instances = [inst("bottle-1", "sample-bottle", "Sample bottle"), inst("cyl-1", "graduated-cylinder", "Graduated cylinder"),
   inst("flask-1", "volumetric-flask", "Volumetric flask"), inst("cuv-1", "cuvette", "Blank cuvette"),
   inst("spec-1", "spectrophotometer", "Spectrophotometer"), inst("glass-1", "watch-glass", "Watch glass"),
