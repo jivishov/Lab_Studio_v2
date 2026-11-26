@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { deriveActionEffectContract } from "../../domain/atomRegistry";
+import { deriveActionEffectContract, incidentalEffectDomains } from "../../domain/atomRegistry";
 import { resolveActionInteraction } from "../../domain/interactions";
 import type { ActionDefinition, RuntimeState } from "../../domain/types";
 import { getActions, type RuntimeDefinition } from "../../runtime/createRuntime";
@@ -25,34 +25,14 @@ import { modelAnswers } from "./support/modelAnswers";
  * player puts on the bench before a step are not counted against it (`beforeStep`); where an item stands on the
  * bench is not counted at all, since the contract's "equipment" means fittings and states, not places.
  *
- * The step kinds below are where the two disagree today, found by this test's first run (C3D_S20_TIDY_UP_EVIDENCE.md
- * explains each). The test fails when a new disagreement appears, and when one listed here no longer happens, so the
- * list is always the current one: a fix deletes its line. A step kind is its atom, or its verb and interaction when
+ * Besides the contract, any step may write a notebook line and keep a measurement it names (`incidentalEffectDomains`,
+ * beside the checker; S20 follow-up, 2026-11-26, which removed the 19 lines those two rules explain and fixed the
+ * syringe atom's missing material). The step kinds below are where the two still disagree, each a genuine oddity of
+ * the runtime (C3D_S20_TIDY_UP_EVIDENCE.md explains the first run's list). The test fails when a new disagreement
+ * appears, and when one listed here no longer happens, so the list is always the current one: a fix deletes its line. A step kind is its atom, or its verb and interaction when
  * it has no atom.
  */
 const KNOWN: Record<string, string> = {
-  // The runtime writes a line in the notebook for these physical steps; the checker says they write nothing there.
-  "atom.rinse.quantitative-transfer -> evidence": "notebook line",
-  "atom.rinse.stirring-rod-into-vessel -> evidence": "notebook line",
-  "atom.rinse.clean-titration-receiver -> evidence": "notebook line",
-  "atom.rinse.wet-filter-medium -> evidence": "notebook line",
-  "atom.rinse.wash-precipitate -> evidence": "notebook line",
-  "atom.rinse.condition-burette -> evidence": "notebook line",
-  "atom.filter.pour-through-medium -> evidence": "notebook line",
-  "atom.transfer.filtrate-to-drain -> evidence": "notebook line",
-  "atom.transfer.calorimetry-solution-to-drain -> evidence": "notebook line",
-  "atom.stressEquilibrium.reagent-stress -> evidence": "notebook line",
-  "atom.stressEquilibrium.thermal-stress -> evidence": "notebook line",
-  "atom.place.immersed-ph-probe -> evidence": "notebook line",
-  // A typed record keeps the value as a measurement as well; the checker says only the notebook changes.
-  "record as recordNotebook -> measurement-observation": "the recorded value is a measurement",
-  "observe as recordNotebook -> measurement-observation": "the recorded value is a measurement",
-  "atom.record.photometer-reading -> measurement-observation": "the recorded value is a measurement",
-  // A delivery that names an output keeps the volume delivered as a measurement.
-  "atom.transfer.dropwise-to-graduation -> measurement-observation": "volume delivered is a measurement",
-  "atom.dilute.dropwise-to-mark -> measurement-observation": "final volume is a measurement",
-  "atom.transfer.deliver-pipette-to-line -> measurement-observation": "volume delivered is a measurement",
-  "atom.measure.photometric-aliquot -> measurement-observation": "volume drawn is a measurement",
   // Tipping a weighed solid into a calorimeter starts its temperature curve.
   "atom.transfer.weighed-sample-to-vessel -> measurement-observation": "the temperature series starts",
   // Readings and fittings the runtime keeps inside an item's contents, where the checker sees material.
@@ -61,9 +41,6 @@ const KNOWN: Record<string, string> = {
   "atom.observe.open-developing-chamber -> material": "the lid's state is kept in the chamber's contents",
   "atom.observe.extraction-layer-state -> material": "what was seen of the layers is kept in the funnel's contents",
   "atom.observe.identify-extraction-layers-from-evidence -> material": "the layer identity is kept in the funnel's contents",
-  // A real change the checker misses: the syringe's contents change (look, label, temperature), and neither the
-  // checker's order nor the atom allows material.
-  "atom.stressEquilibrium.syringe-manipulation -> material": "the soda in the syringe changes",
 };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -105,7 +82,10 @@ const compare = (lab: RuntimeDefinition, answers: Record<string, string | number
       if (action && before) {
         steps += 1;
         const derived = deriveActionEffectContract(action);
-        const allowed = new Set<string>(derived.contract?.targets.map(({ domain }) => domain) ?? []);
+        const allowed = new Set<string>([
+          ...(derived.contract?.targets.map(({ domain }) => domain) ?? []),
+          ...incidentalEffectDomains(action),
+        ]);
         if (allowed.has("analysis")) allowed.add("calculation");
         for (const domain of changedDomains(before, state)) {
           if (!allowed.has(domain)) found.set(`${kindOf(action)} -> ${domain}`, node!.id);

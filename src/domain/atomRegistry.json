@@ -6476,9 +6476,16 @@
       ],
       "effectContract": {
         "classes": [
+          "apparatus-material-instrument-state",
           "evidence-recording"
         ],
         "targets": [
+          {
+            "domain": "equipment"
+          },
+          {
+            "domain": "material"
+          },
           {
             "domain": "evidence"
           }

@@ -371,6 +371,22 @@ export const isExternalMaterialTransitionForm = (
   interactionType === "recordNotebook";
 
 /**
+ * What any step may change besides its effect contract: the runtime's bookkeeping, which the contract does not
+ * describe (S20 follow-up, 2026-11-26). Every handler may write a line in the notebook, and a step that names the
+ * measurement it produces (`measurementId` or `outputMeasurementId`, in its parameters or volume) may keep
+ * that value as a measurement. This is an addition beside `deriveActionEffectContract`, not part of it: the derived
+ * contract stays the one that authored effects and legacy effect entries must match. The 3D agreement test
+ * (`src/studio3d/__tests__/effectAgreement.test.ts`) uses it.
+ */
+export const incidentalEffectDomains = (action: ActionDefinition): ActionEffectTargetDomain[] => {
+  const named =
+    nonEmptyParameterString(action.parameters, "measurementId") ??
+    nonEmptyParameterString(action.parameters, "outputMeasurementId") ??
+    action.volume?.outputMeasurementId;
+  return named ? ["evidence", "measurement-observation"] : ["evidence"];
+};
+
+/**
  * Resolve the effective contract without trusting a local declaration. Atom semantics are the
  * ceiling; handler semantics must be represented by the atom or the action fails closed.
  */
@@ -544,6 +560,15 @@ export const deriveActionEffectContract = (
         { domain: "measurement-observation" },
         { domain: "evidence" },
       ],
+    };
+  } else if (action.verb === "stressEquilibrium" && interaction.type === "recordNotebook") {
+    // Handling a sealed equilibrium apparatus (the syringe's invert, expel, close, pull and shake; S20
+    // follow-up, 2026-11-26). Every stressEquilibrium action reaches the reducer's stress handler, which
+    // sets the named vessel's mixture to the step's result look, label and colour and records the stress,
+    // whatever the process control is.
+    handler = {
+      classes: ["apparatus-material-instrument-state", "evidence-recording"],
+      targets: [{ domain: "equipment" }, { domain: "material" }, { domain: "evidence" }],
     };
   } else if (observeHandler) {
     handler = observeHandler;
