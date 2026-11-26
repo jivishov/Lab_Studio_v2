@@ -7,12 +7,8 @@ import {
   LOWER_TIER_CLEAR_MM, SHELF, SIDE_STATION, shelfDealtLongestFirst, shelfSpots, stableShelfOrder, type ShelfSpot,
 } from "../adapters/shelfSpots";
 import { equipment3dRegistry } from "../equipment3d/readiness";
-import { readRepoJson } from "./support/publicFiles";
+import { technique3d } from "./support/publicFiles";
 
-const technique3d = (id: string): RuntimeDefinition => {
-  const entry = (readRepoJson("public/techniques-3d/index.json") as Array<{ id: string; file: string }>).find((t) => t.id === id);
-  return readRepoJson(entry ? `public/techniques-3d/${entry.file}` : `public/techniques/${id}.json`);
-};
 const startSpots = (definition: RuntimeDefinition) => {
   const state = createRuntimeState(definition);
   const shelf = state.equipmentInstances.filter((instance) => instance.location === "shelf");

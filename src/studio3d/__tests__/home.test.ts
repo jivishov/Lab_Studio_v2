@@ -1,19 +1,15 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { createRuntimeState, type RuntimeDefinition } from "../../runtime";
+import { createRuntimeState } from "../../runtime";
 import { shelfSpots, stableShelfOrder, type ShelfSpot } from "../adapters/shelfSpots";
 import { applyView, DEFAULT_VIEW, MANUAL, safeRects, type OrbitView, type Rect, type Size } from "../bench/camera/benchCamera";
 import { homeMarks, homeView } from "../bench/camera/home";
 import { DEFAULT_HAND_HOME, palmCursor } from "../hand/handTracker";
 import { HAND_DEFAULTS } from "../hand/handTuning";
-import { readRepoJson } from "./support/publicFiles";
+import { technique3d } from "./support/publicFiles";
 
 // Home fitted to the screen (you, 2026-10-12: "the equipment is small and difficult to notice").
 
-const technique3d = (id: string): RuntimeDefinition => {
-  const entry = (readRepoJson("public/techniques-3d/index.json") as Array<{ id: string; file: string }>).find((t) => t.id === id);
-  return readRepoJson(entry ? `public/techniques-3d/${entry.file}` : `public/techniques/${id}.json`);
-};
 /** The spots of what starts on the shelf and at the side station. */
 const startSpots = (id: string): ShelfSpot[] => {
   const state = createRuntimeState(technique3d(id));
