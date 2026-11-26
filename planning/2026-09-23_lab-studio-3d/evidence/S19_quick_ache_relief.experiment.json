@@ -1,0 +1,1112 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "quick-ache-relief-3d",
+  "title": "Separating the Components of Quick Ache Relief",
+  "description": "Test the three pure components with a bicarbonate solution, design and get approval for a separation, then wash a tablet sample in ethyl acetate with sodium hydrogen carbonate, recover the acidic component by acidifying the water layer and the acetaminophen by evaporating the ethyl acetate, and weigh both to judge the label.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Use property evidence for pure sucrose, acetaminophen and aspirin to justify a separation design.",
+    "Carry out a teacher-approved acid-base extraction with safe venting, labelled fractions, filtration, drying and gravimetry.",
+    "Calculate each recovered component's percent by mass and the total recovery separately, and judge the label's claims with their uncertainty.",
+    "Explain the separation at the particle level using polarity, ion formation, partitioning and precipitation."
+  ],
+  "safetyNotes": [
+    "Wear safety goggles at all times, and read the SDS for ethyl acetate, hydrochloric acid and sodium hydrogen carbonate first.",
+    "Keep ethyl acetate in the fume hood, away from flames and hot plates.",
+    "Vent the separatory funnel often, with the stem up and pointed away from people; the bicarbonate wash makes gas.",
+    "Hydrochloric acid burns skin and eyes; add it slowly, as the layer fizzes.",
+    "Put liquid and solid waste only in the containers your teacher names."
+  ],
+  "bench": [
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "separatory-funnel-1",
+      "definitionId": "separatory-funnel",
+      "label": "Separatory funnel in its ring stand",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "bicarbonate-bottle-1",
+      "definitionId": "reagent-bottle-1l",
+      "label": "10% sodium hydrogen carbonate solution (1 L stock)",
+      "location": "workbench",
+      "contents": {
+        "kind": "solution",
+        "label": "10% sodium hydrogen carbonate solution",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 1000
+      }
+    },
+    {
+      "id": "wash-bicarbonate-1",
+      "definitionId": "reagent-bottle",
+      "label": "10% sodium hydrogen carbonate solution for the wash",
+      "location": "workbench",
+      "contents": {
+        "kind": "solution",
+        "label": "10% sodium hydrogen carbonate solution",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Wash bottle (water)",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    },
+    {
+      "id": "etoac-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Ethyl acetate - hood only",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Ethyl acetate",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "etoac-wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Wash bottle (ethyl acetate)",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Ethyl acetate",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 250
+      }
+    },
+    {
+      "id": "spatula-1",
+      "definitionId": "spatula",
+      "label": "Spatula",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vial-sucrose",
+      "definitionId": "small-vial",
+      "label": "Pure sucrose",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Sucrose",
+        "massG": 1,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid"
+      }
+    },
+    {
+      "id": "tube-sucrose",
+      "definitionId": "test-tube",
+      "label": "Test tube: sucrose",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vial-acetaminophen",
+      "definitionId": "small-vial",
+      "label": "Pure acetaminophen",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Acetaminophen",
+        "massG": 1,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid"
+      }
+    },
+    {
+      "id": "tube-acetaminophen",
+      "definitionId": "test-tube",
+      "label": "Test tube: acetaminophen",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vial-aspirin",
+      "definitionId": "small-vial",
+      "label": "Pure aspirin",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Aspirin",
+        "massG": 1,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid"
+      }
+    },
+    {
+      "id": "tube-aspirin",
+      "definitionId": "test-tube",
+      "label": "Test tube: aspirin",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "quick-ache-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Quick Ache Relief, ground tablets",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Quick Ache Relief powder",
+        "massG": 30,
+        "solutes": [
+          {
+            "id": "qar-sucrose-binder",
+            "label": "Sucrose binder",
+            "amount": 4.5,
+            "unit": "g"
+          },
+          {
+            "id": "qar-acetaminophen",
+            "label": "Acetaminophen",
+            "amount": 24,
+            "unit": "g"
+          },
+          {
+            "id": "qar-unidentified-acidic-component",
+            "label": "Unidentified acidic component",
+            "amount": 1.5,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder"
+      }
+    },
+    {
+      "id": "weigh-boat-1",
+      "definitionId": "weigh-boat",
+      "label": "Weighing boat",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "stirring-rod-1",
+      "definitionId": "stirring-rod",
+      "label": "Stirring rod",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "sample-beaker-1",
+      "definitionId": "beaker-250ml",
+      "label": "Quick Ache sample beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "aqueous-beaker-1",
+      "definitionId": "beaker-250ml",
+      "label": "Aqueous layer beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "organic-flask-1",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Organic layer flask",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "acid-beaker-1",
+      "definitionId": "beaker-150ml",
+      "label": "Hydrochloric acid, 6 M",
+      "location": "workbench",
+      "contents": {
+        "kind": "solution",
+        "label": "Hydrochloric acid, 6 M",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": {
+          "setup": "acidPortionMl"
+        }
+      }
+    },
+    {
+      "id": "beral-pipette-1",
+      "definitionId": "beral-pipette",
+      "label": "Dropping pipette (acid)",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "buchner-funnel-1",
+      "definitionId": "buchner-funnel",
+      "label": "Buchner funnel",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "filter-flask-1",
+      "definitionId": "side-arm-filter-flask",
+      "label": "Side-arm filter flask",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "filter-paper-1",
+      "definitionId": "filter-paper",
+      "label": "Filter paper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vacuum-source-1",
+      "definitionId": "vacuum-source",
+      "label": "Vacuum pump",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "drying-oven-1",
+      "definitionId": "drying-oven",
+      "label": "Drying oven",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "heat-safe-pad-1",
+      "definitionId": "heat-safe-pad",
+      "label": "Heat-safe pad",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "lab-sink-1",
+      "definitionId": "lab-sink",
+      "label": "Sink",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "crucible-tongs-1",
+      "definitionId": "crucible-tongs",
+      "label": "Crucible tongs",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "watch-glass-acidic",
+      "definitionId": "watch-glass",
+      "label": "Watch glass labelled acidic fraction",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "mgso4-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Anhydrous magnesium sulfate",
+      "location": "workbench",
+      "contents": {
+        "kind": "solid",
+        "label": "Anhydrous magnesium sulfate",
+        "massG": 50,
+        "solutes": [
+          {
+            "id": "magnesium-sulfate",
+            "label": "Magnesium sulfate",
+            "amount": 50,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder"
+      }
+    },
+    {
+      "id": "evaporating-beaker-1",
+      "definitionId": "beaker-250ml",
+      "label": "Evaporating beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "watch-glass-organic",
+      "definitionId": "watch-glass",
+      "label": "Watch glass labelled organic fraction",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "property-sucrose",
+      "title": "Test pure sucrose with the bicarbonate solution",
+      "part": "property-test-3d",
+      "items": {
+        "sample-vial-1": "vial-sucrose",
+        "test-tube-1": "tube-sucrose",
+        "spatula-1": "spatula-1",
+        "test-liquid-1": "bicarbonate-bottle-1"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "clear-solution"
+      },
+      "materials": {
+        "liquid": {
+          "label": "10% sodium hydrogen carbonate solution",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "property-acetaminophen",
+      "title": "Test pure acetaminophen with the bicarbonate solution",
+      "part": "property-test-3d",
+      "items": {
+        "sample-vial-1": "vial-acetaminophen",
+        "test-tube-1": "tube-acetaminophen",
+        "spatula-1": "spatula-1",
+        "test-liquid-1": "bicarbonate-bottle-1"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "dissolving-solid"
+      },
+      "materials": {
+        "liquid": {
+          "label": "10% sodium hydrogen carbonate solution",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "property-aspirin",
+      "title": "Test pure aspirin with the bicarbonate solution",
+      "part": "property-test-3d",
+      "items": {
+        "sample-vial-1": "vial-aspirin",
+        "test-tube-1": "tube-aspirin",
+        "spatula-1": "spatula-1",
+        "test-liquid-1": "bicarbonate-bottle-1"
+      },
+      "values": {
+        "portionMassG": 0.1,
+        "liquidVolumeMl": 3,
+        "resultLook": "clear-solution"
+      },
+      "materials": {
+        "liquid": {
+          "label": "10% sodium hydrogen carbonate solution",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "weigh-sample",
+      "title": "Weigh the Quick Ache sample",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "quick-ache-bottle-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "sampleMassG"
+        }
+      },
+      "words": {
+        "solid": "Quick Ache Relief powder"
+      }
+    },
+    {
+      "instanceId": "dissolve-sample",
+      "title": "Take the sample up in ethyl acetate",
+      "part": "dissolving-3d",
+      "items": {
+        "beaker-250ml-1": "sample-beaker-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "water-bottle-1": "etoac-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "wash-bottle-1": "etoac-wash-bottle-1"
+      },
+      "values": {
+        "soluteId": "qar-acetaminophen",
+        "solventVolumeMl": {
+          "setup": "organicVolumeMl"
+        },
+        "solutionObservation": "Cloudy: most of the powder dissolves, but a fine white solid stays suspended."
+      },
+      "words": {
+        "solid": "Quick Ache sample",
+        "solvent": "ethyl acetate"
+      },
+      "materials": {
+        "water": {
+          "label": "Ethyl acetate",
+          "kind": "liquid",
+          "visualState": "clear-liquid",
+          "solutes": []
+        },
+        "rinseWater": {
+          "label": "Ethyl acetate",
+          "kind": "liquid",
+          "visualState": "clear-liquid",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "extract",
+      "title": "Wash the solution with sodium hydrogen carbonate",
+      "part": "liquid-extraction-3d",
+      "items": {
+        "beaker-250ml-1": "sample-beaker-1",
+        "separatory-funnel-1": "separatory-funnel-1",
+        "reagent-bottle-1": "wash-bicarbonate-1",
+        "beaker-250ml-2": "aqueous-beaker-1",
+        "erlenmeyer-flask-250ml-1": "organic-flask-1"
+      },
+      "values": {
+        "washVolumeMl": {
+          "setup": "washVolumeMl"
+        },
+        "organicDensity": 0.902,
+        "aqueousDensity": 1.07,
+        "lowerLayerSoluteIds": "qar-sucrose-binder, qar-unidentified-acidic-component",
+        "upperLayerSoluteIds": "qar-acetaminophen"
+      },
+      "materials": {
+        "sampleSolution": {
+          "label": "Quick Ache sample in ethyl acetate",
+          "kind": "mixture",
+          "visualState": "cloudy-liquid",
+          "solutes": []
+        },
+        "washSolution": {
+          "label": "10% sodium hydrogen carbonate solution",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "acidify",
+      "title": "Acidify the aqueous layer",
+      "part": "hard-water-precipitation-3d",
+      "items": {
+        "beaker-250ml-1": "aqueous-beaker-1",
+        "reagent-beaker-1": "acid-beaker-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "beral-pipette-1": "beral-pipette-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "reagentVolumeMl": {
+          "setup": "acidVolumeMl"
+        },
+        "precipitateMassG": {
+          "setup": "acidicMassG"
+        },
+        "precipitateObservation": "Fizzing as the acid goes in, then a white solid comes out of the clear layer.",
+        "completenessObservation": "No fizzing and no new cloudiness where the drop meets the liquid."
+      },
+      "words": {
+        "title": "Recover the Acidic Component",
+        "sample": "aqueous layer",
+        "reagent": "hydrochloric acid",
+        "reagentName": "acid",
+        "analyte": "acidic component",
+        "colour": "white"
+      },
+      "materials": {
+        "product": {
+          "substance": "Acidic component",
+          "soluteId": "qar-unidentified-acidic-component"
+        },
+        "reagentSolution": {
+          "label": "Hydrochloric acid, 6 M",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "filter-acidic",
+      "title": "Filter the acidic component by suction",
+      "part": "vacuum-filtration-3d",
+      "items": {
+        "beaker-250ml-1": "aqueous-beaker-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "buchner-funnel-1": "buchner-funnel-1",
+        "side-arm-filter-flask-1": "filter-flask-1",
+        "filter-paper-1": "filter-paper-1",
+        "vacuum-source-1": "vacuum-source-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-acidic",
+      "title": "Dry the acidic component to constant mass",
+      "part": "constant-mass-drying-3d",
+      "items": {
+        "drying-oven-1": "drying-oven-1",
+        "buchner-funnel-1": "buchner-funnel-1",
+        "filter-paper-1": "filter-paper-1",
+        "side-arm-filter-flask-1": "filter-flask-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "lab-sink-1": "lab-sink-1",
+        "watch-glass-1": "watch-glass-acidic",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "scoopula-1": "spatula-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        },
+        "watchGlassMassG": {
+          "setup": "glassAcidicMassG"
+        },
+        "firstDryingMinutes": {
+          "setup": "firstDryingMinutes"
+        },
+        "filterPaperMassMeasurementId": {
+          "from": {
+            "part": "filter-acidic",
+            "output": "filter-paper-mass"
+          }
+        }
+      }
+    },
+    {
+      "instanceId": "recover-organic",
+      "title": "Recover the acetaminophen from the organic layer",
+      "part": "solvent-recovery-3d",
+      "items": {
+        "erlenmeyer-flask-250ml-1": "organic-flask-1",
+        "reagent-bottle-1": "mgso4-bottle-1",
+        "spatula-1": "spatula-1",
+        "beaker-250ml-1": "evaporating-beaker-1",
+        "watch-glass-1": "watch-glass-organic",
+        "analytical-balance-1": "analytical-balance-1"
+      },
+      "values": {
+        "dryingAgentMassG": 1,
+        "dryingObservation": "Some of the powder moves freely when swirled, and the solution is clear.",
+        "drynessCriterion": "free-flowing crystals with no smell of solvent"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "hypotheses",
+      "title": "Commit your hypotheses",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "consumer-hypotheses",
+          "title": "Commit the competing hypotheses",
+          "description": "Team A says the label is accurate: about 80% acetaminophen and 15% binder, and no aspirin. Team B says the tablet holds less acetaminophen than claimed and some aspirin. Write what evidence would support each team, before you see any result.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "What would support Team A, and what would support Team B"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "select-tests",
+          "title": "Choose the property test",
+          "description": "Your teacher's test for the three pure components is a 0.1 g portion in 3 mL of 10% sodium hydrogen carbonate solution. Say what each result could tell you about how to separate them.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "What the bicarbonate test can tell you"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Design the separation",
+      "after": "property-aspirin",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "property-matrix",
+          "title": "Compare the property evidence",
+          "description": "Put the three results side by side: which solid dissolved in the bicarbonate solution, which did not, and which fizzed.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your evidence table for sucrose, acetaminophen and aspirin"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "draft-flowchart",
+          "title": "Draft your separation flowchart",
+          "description": "Pair each step with its reason: ethyl acetate takes up the acetaminophen, the bicarbonate wash takes the binder and any acid into the water layer, acid brings the acidic component back out as a solid, and evaporating the dried organic layer leaves the acetaminophen.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your flowchart, step by step, with the reason for each"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "safety-audit",
+          "title": "Audit safety and waste",
+          "description": "Plan the venting (stem up, away from people), the fume hood for ethyl acetate, no flame or hot plate near it, and where each liquid and solid waste goes."
+        },
+        {
+          "kind": "approval",
+          "id": "approve-plan",
+          "title": "Teacher's approval",
+          "description": "Your teacher checks your flowchart and safety plan before you weigh the sample."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Work out the composition",
+      "after": "recover-organic",
+      "steps": [
+        {
+          "kind": "calculation",
+          "id": "acetaminophen-percent",
+          "title": "Acetaminophen percent by mass",
+          "description": "Divide the recovered acetaminophen's mass by the sample's mass and multiply by 100.",
+          "parameters": {
+            "calculationId": "acetaminophen-percent",
+            "template": "massPercentFromCalculation",
+            "componentMassCalculationId": {
+              "from": {
+                "part": "recover-organic",
+                "output": "residue-mass"
+              }
+            },
+            "totalMassMeasurementId": {
+              "from": {
+                "part": "weigh-sample",
+                "output": "solid-mass"
+              }
+            },
+            "unit": "%",
+            "tolerance": 0.5,
+            "formula": "percent = component mass / sample mass x 100"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "acidic-percent",
+          "title": "Acidic component percent by mass",
+          "description": "Divide the dry acidic component's mass by the sample's mass and multiply by 100. A small figure is still evidence; do not call it zero.",
+          "parameters": {
+            "calculationId": "acidic-percent",
+            "template": "massPercentFromCalculation",
+            "componentMassCalculationId": {
+              "from": {
+                "part": "dry-acidic",
+                "output": "precipitate-mass"
+              }
+            },
+            "totalMassMeasurementId": {
+              "from": {
+                "part": "weigh-sample",
+                "output": "solid-mass"
+              }
+            },
+            "unit": "%",
+            "tolerance": 0.5,
+            "formula": "percent = component mass / sample mass x 100"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "total-recovery",
+          "title": "Total percent recovery",
+          "description": "Add the two recovered masses, divide by the sample's mass and multiply by 100. The sucrose binder went down the sink with the filtrate, so it is not in this total.",
+          "input": {
+            "inputMode": "numeric",
+            "inputLabel": "Total recovery, in %"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "label-conclusion",
+          "title": "Which team does the evidence support?",
+          "description": "Use the label's ranges, your two percentages and the acidic component's evidence to support Team A or Team B.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your claim, with the evidence for it"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "uncertainty",
+          "title": "Weigh up the uncertainty",
+          "description": "Separate the balance's readability from what the method loses: solid left on the glassware, acetaminophen left in the water layer, water left in the solids, and that this is one trial.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The uncertainty in your result and where it comes from"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "particulate",
+          "title": "Explain it at the particle level",
+          "description": "Explain the separation by polarity and ion formation: why the bicarbonate turns the acid into an ion that stays in the water layer, and why acid turns it back into a solid.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your particle-level explanation"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "sampleMassG",
+      "label": "Quick Ache sample to weigh (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 1.5,
+      "min": 0.5,
+      "max": 3,
+      "help": "About this much is tapped onto the boat. The 2D lab's sample is 3.0 g (public/techniques/quick-ache-extraction-recovery.json); half keeps the 3D layers inside the 250 mL glassware."
+    },
+    {
+      "id": "organicVolumeMl",
+      "label": "Ethyl acetate measured",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 20,
+      "min": 10,
+      "max": 25,
+      "help": "Measured in the 25 mL cylinder; the ethyl acetate rinses add to it."
+    },
+    {
+      "id": "washVolumeMl",
+      "label": "Bicarbonate wash",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 20,
+      "min": 10,
+      "max": 50,
+      "help": "Poured into the funnel from the bottle; all of it drains as the lower layer."
+    },
+    {
+      "id": "acidPortionMl",
+      "label": "6 M hydrochloric acid in the working beaker",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 15,
+      "min": 5,
+      "max": 100,
+      "help": "Poured before class; it must hold the acid added and 1 mL more for the dropping pipette."
+    },
+    {
+      "id": "acidVolumeMl",
+      "label": "Acid added to the aqueous layer",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 9,
+      "min": 3,
+      "max": 30,
+      "help": "In three portions. 9 mL of 6 M acid is more than the 20 mL of 10% bicarbonate uses up, so the layer ends up acidic."
+    },
+    {
+      "id": "acidicMassG",
+      "label": "Acidic component that comes out (the model's value)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 0.075,
+      "min": 0.001,
+      "max": 1,
+      "help": "What the sample's acidic component gives: 5% of 1.5 g. It is never shown to the student as a measurement."
+    },
+    {
+      "id": "paperMassG",
+      "label": "Dry filter paper's mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 0.553,
+      "min": 0.1,
+      "max": 2,
+      "help": "What the balance shows for the dry 9 cm paper."
+    },
+    {
+      "id": "glassAcidicMassG",
+      "label": "Acidic-fraction watch glass's mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 30.214,
+      "min": 1,
+      "max": 100,
+      "help": "What the balance shows for the clean, dry watch glass."
+    },
+    {
+      "id": "firstDryingMinutes",
+      "label": "First drying stage",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 12,
+      "min": 10,
+      "max": 15,
+      "help": "Dry within 10 to 15 minutes; the second stage is 5 minutes, and so is the constant-mass check."
+    }
+  ],
+  "rules": [
+    {
+      "fields": [
+        "acidVolumeMl"
+      ],
+      "plus": 1,
+      "atMost": "acidPortionMl",
+      "message": "The working beaker must hold the acid added and 1 mL more for the dropping pipette."
+    }
+  ],
+  "modelAnswers": {
+    "property-sucrose--observe-result": "Dissolves completely; no fizzing.",
+    "property-acetaminophen--observe-result": "Most of the solid stays undissolved; no fizzing.",
+    "property-aspirin--observe-result": "Fizzes and dissolves.",
+    "consumer-hypotheses": "Team A: acetaminophen near 80% of the mass, the binder near 15%, and no solid when the bicarbonate layer is acidified. Team B: acetaminophen well under 80%, and a solid that comes out when the bicarbonate layer is acidified.",
+    "select-tests": "Sucrose and aspirin should dissolve in the bicarbonate solution and acetaminophen should not, so a bicarbonate wash can pull the binder and any acid out of an ethyl acetate solution of the tablet.",
+    "property-matrix": "Sucrose: dissolves, no fizz. Acetaminophen: mostly undissolved, no fizz. Aspirin: fizzes and dissolves.",
+    "draft-flowchart": "Weigh 1.5 g; take it up in 20 mL ethyl acetate; wash with 20 mL bicarbonate in the separatory funnel, venting; drain the water layer and acidify it with 6 M HCl; filter the solid by suction and dry it to constant mass; dry the ethyl acetate layer with magnesium sulfate, pour it off, evaporate it in the hood and weigh the solid.",
+    "safety-audit": "Goggles throughout; vent the funnel with the stem up and pointed at the back of the hood; ethyl acetate stays in the hood with no flame or hot plate; acid and bicarbonate go in the aqueous waste, ethyl acetate rinses in the organic waste, solids in the solid waste.",
+    "total-recovery": "85",
+    "label-conclusion": "Acetaminophen came out at about 80%, inside the label's range, so the main claim holds. A small acidic solid came out on acidifying, about 5%, which supports Team B's claim that some aspirin is present, though one trial cannot name it.",
+    "uncertainty": "The balance reads to 0.0001 g, far smaller than the method's losses: solid left in the beaker and funnel, acetaminophen carried into the water layer, and water or solvent left in the solids. This is one trial.",
+    "particulate": "Hydrogen carbonate takes the proton from the acid's carboxyl group, so it becomes an ion that water surrounds and holds in the lower layer. Hydrochloric acid gives the proton back, and the neutral molecule is barely soluble in water, so it comes out as a solid. Acetaminophen's phenol is too weak an acid for bicarbonate, so it stays in the ethyl acetate."
+  }
+}
