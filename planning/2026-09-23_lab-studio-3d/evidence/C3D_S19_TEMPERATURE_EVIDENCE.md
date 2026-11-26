@@ -43,3 +43,51 @@ written up as C51 onward in the plan's DECISIONS_FOR_EMIL.md for him to review.
 - The mass contract that scales the series by the weighed marble: the shipped models are for 1.3 g, and the learner
   weighs about that much. The readings do not change with the weighed mass.
 - The watch glass: the marble comes on the weighing boat it was weighed on.
+
+## The hand warmer
+
+- **Two new models** (commit `bd432f8`, C56): the **foam cup calorimeter**, two nested 8 oz polystyrene cups under a
+  hardboard cover with a hole for the probe, one item holding 237 mL; and the **hot plate stirrer**, a grey housing
+  with a white ceramic top and heat and stir knobs. Their sizes are drawn, not from a catalogue. The knobs do not move;
+  whether it heats or stirs is on the step card.
+- **A third model, the probe thermometer** (commit `400b26b`, C58): a pocket digital thermometer, a 4 mm steel probe
+  under a plastic head with a reading window, sizes drawn. The shipped lab reads its cup to 0.1 °C with a probe
+  thermometer; the glass thermometer's model has no scale the viewer can read, so the parts checker refused it at
+  every read step. A new display policy, `probe-temperature`, shows on the window the temperature the runtime recorded
+  at the last read step done with the probe. The probe also goes through the cup's cover hole.
+- **Two new parts** (commit `400b26b`, C57), sharing their steps in `calorimetrySteps.mjs`:
+  - Find a Calorimeter's Heat Capacity (`calorimeter-calibration-3d`, 20 steps): 100 mL of cool water in the cup,
+    100 mL heated to 50 °C in a 150 mL beaker on the hot plate, poured in, the three temperatures read and recorded,
+    then the heat the cool water gained, the heat the hot water lost and the cup's heat capacity worked out.
+  - Measure a Temperature Change on Dissolving (`temperature-change-practice`, 17 steps; `temperature-change-3d` for
+    experiments): the cup on the stirrer, 100 mL of water measured in and stirred, the probe in, the start read, the
+    weighed solid tipped in from its boat, the highest temperature read (the lowest for a solid that cools the water),
+    the change and the heat worked out with the calorimeter's heat capacity, which comes from the calibration.
+- **A shared runtime change** (C57): a `lowest` temperature reading, and a highest or lowest reading that names its
+  temperature curve is taken from that curve alone. Before, it took the extreme of every reading of the cup in the
+  scope, so the calibration mixture's 34.6 °C leaked into the first solid's "highest" reading. The foam cup calorimeter can be a
+  receiving vessel, and the two calorimetry atoms' evidence text names the lowest reading.
+- **The experiment**, `evidence/S19_hand_warmer.experiment.json` (id `hand-warmer-3d`), checked by
+  `src/studio3d/__tests__/handWarmer.test.ts`: safety, the calibration, then 5.00 g each of magnesium sulfate (twice),
+  calcium chloride, ammonium nitrate and sodium acetate weighed and dissolved, then the solids compared. 128 steps.
+- **The numbers.** The cup's true heat capacity is a setup value, 25 J/°C (drawn, not from a source). Hot and cool water
+  mix to 34.565 °C, which the probe shows as 34.6; worked from that, the heat capacity comes out 22.9 J/°C, within the
+  step's 0.5 J/°C of the student's own numbers. Each solid's highest (lowest) temperature is the one worked out from
+  the CRC Handbook's enthalpy of solution at infinite dilution (kJ/mol: MgSO4 −91.2, CaCl2 −81.3, NH4NO3 +25.69,
+  NaC2H3O2 −17.32) and molar mass (120.37, 110.98, 80.04, 82.03 g/mol) for 5.00 g in 100 mL from 20 °C, with 105 g of
+  solution at 4.184 J/(g·°C) and the cup's 25 J/°C: 28.2, 27.9, 16.5 and 22.3 °C. The changes read are +8.2 (both
+  magnesium sulfate trials), +7.9, −3.5 and +2.3 °C.
+
+### Left out of the hand warmer (C57)
+
+- The shipped lab's three calibration runs and its retry: one calibration run is kept, and the two magnesium sulfate
+  trials.
+- The timed 15 s mixture reading and the stopwatch (C21): the mixture is read once it stops changing; the simulator
+  mixes at once.
+- The stir bar: stirring is a step on the card; the bar is not drawn.
+- The dilution before disposal and the clean-up checklists: a used cup is poured down the bench sink, as the teacher
+  directs. The 250 mL waste beaker cannot hold six runs.
+- Moving the probe into the hot water's beaker: the hot water reading assumes the probe is dipped in; the bench does not
+  draw it.
+- Changing the solid's mass, the water's volume or its starting temperature: the dissolving temperatures were worked
+  out for 5.00 g in 100 mL from 20 °C, so those stay fixed; only the cup's heat capacity is a setup value.

@@ -1,0 +1,601 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "hand-warmer-3d",
+  "title": "Designing an Effective Hand Warmer",
+  "description": "Find a foam cup calorimeter's heat capacity by mixing hot and cool water, then dissolve 5 g each of magnesium sulfate (twice), calcium chloride, ammonium nitrate and sodium acetate in 100 mL of water, read the highest or lowest temperature, and work out the heat each gave out or took in.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Work out a calorimeter's heat capacity from the temperatures of hot and cool water mixed in it.",
+    "Read a starting temperature and the highest or lowest temperature a dissolving solid reaches.",
+    "Work out the heat a dissolving gives out or takes in, counting the calorimeter as well as the water.",
+    "Choose a solid for a hand warmer, and one for a cold pack, from the evidence."
+  ],
+  "safetyNotes": [
+    "Wear splash goggles.",
+    "The hot plate and the hot water burn: touch only the knobs, and lift the hot beaker with a beaker holder.",
+    "Calcium chloride and ammonium nitrate irritate skin and eyes: handle them with the spatula, and wash your hands afterwards.",
+    "Pour the used solutions down the sink with plenty of water, as your teacher directs."
+  ],
+  "bench": [
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "calorimeter-1",
+      "definitionId": "foam-cup-calorimeter",
+      "label": "Foam cup calorimeter",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "hot-plate-stirrer-1",
+      "definitionId": "hot-plate-stirrer",
+      "label": "Hot plate stirrer",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "lab-sink-1",
+      "definitionId": "lab-sink",
+      "label": "Sink",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      },
+      "x": 604,
+      "y": 0
+    },
+    {
+      "id": "probe-thermometer-1",
+      "definitionId": "probe-thermometer",
+      "label": "Probe thermometer",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder",
+      "label": "Graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "beaker-150ml-1",
+      "definitionId": "beaker-150ml",
+      "label": "150 mL beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "weigh-boat-1",
+      "definitionId": "weigh-boat",
+      "label": "Weighing boat",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "spatula-1",
+      "definitionId": "spatula",
+      "label": "Spatula",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "water-bottle-a",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500,
+        "temperatureC": 20
+      }
+    },
+    {
+      "id": "water-bottle-b",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500,
+        "temperatureC": 20
+      }
+    },
+    {
+      "id": "mgso4-jar",
+      "definitionId": "reagent-bottle",
+      "label": "Anhydrous magnesium sulfate",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Anhydrous magnesium sulfate",
+        "solutes": [
+          {
+            "id": "magnesium-sulfate",
+            "label": "Anhydrous magnesium sulfate",
+            "amount": 15,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder",
+        "massG": 15
+      }
+    },
+    {
+      "id": "cacl2-jar",
+      "definitionId": "reagent-bottle",
+      "label": "Anhydrous calcium chloride",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Anhydrous calcium chloride",
+        "solutes": [
+          {
+            "id": "calcium-chloride",
+            "label": "Anhydrous calcium chloride",
+            "amount": 10,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder",
+        "massG": 10
+      }
+    },
+    {
+      "id": "nh4no3-jar",
+      "definitionId": "reagent-bottle",
+      "label": "Ammonium nitrate",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Ammonium nitrate",
+        "solutes": [
+          {
+            "id": "ammonium-nitrate",
+            "label": "Ammonium nitrate",
+            "amount": 10,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder",
+        "massG": 10
+      }
+    },
+    {
+      "id": "naoac-jar",
+      "definitionId": "reagent-bottle",
+      "label": "Anhydrous sodium acetate",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Anhydrous sodium acetate",
+        "solutes": [
+          {
+            "id": "sodium-acetate",
+            "label": "Anhydrous sodium acetate",
+            "amount": 10,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder",
+        "massG": 10
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "calibrate",
+      "title": "Find the calorimeter's heat capacity",
+      "part": "calorimeter-calibration-3d",
+      "items": {
+        "calorimeter-1": "calorimeter-1",
+        "hot-plate-stirrer-1": "hot-plate-stirrer-1",
+        "probe-thermometer-1": "probe-thermometer-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "lab-sink-1": "lab-sink-1",
+        "water-bottle-1": "water-bottle-a",
+        "beaker-150ml-1": "beaker-150ml-1"
+      },
+      "values": {
+        "waterVolumeMl": 100,
+        "waterTemperatureC": 20,
+        "calorimeterConstantJPerC": {
+          "setup": "calorimeterConstantJPerC"
+        }
+      }
+    },
+    {
+      "instanceId": "weigh-mgso4-1",
+      "title": "Weigh the magnesium sulfate, trial 1",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "mgso4-jar",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": 5.0
+      },
+      "words": {
+        "solid": "anhydrous magnesium sulfate"
+      }
+    },
+    {
+      "instanceId": "dissolve-mgso4-1",
+      "title": "Dissolve the magnesium sulfate, trial 1",
+      "part": "temperature-change-3d",
+      "items": {
+        "calorimeter-1": "calorimeter-1",
+        "hot-plate-stirrer-1": "hot-plate-stirrer-1",
+        "probe-thermometer-1": "probe-thermometer-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "lab-sink-1": "lab-sink-1",
+        "water-bottle-1": "water-bottle-a",
+        "weigh-boat-1": "weigh-boat-1"
+      },
+      "values": {
+        "waterVolumeMl": 100,
+        "waterTemperatureC": 20,
+        "idealExtremeC": 28.2,
+        "extremeKind": "peak",
+        "responseSeed": 12,
+        "seriesLabel": "Temperature, magnesium sulfate, trial 1",
+        "solutionLabel": "Magnesium sulfate solution",
+        "calorimeterConstantCalculationId": {
+          "from": {
+            "part": "calibrate",
+            "output": "calorimeter-constant"
+          }
+        }
+      },
+      "words": {
+        "solid": "magnesium sulfate",
+        "extreme": "highest"
+      }
+    },
+    {
+      "instanceId": "weigh-mgso4-2",
+      "title": "Weigh the magnesium sulfate, trial 2",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "mgso4-jar",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": 5.0
+      },
+      "words": {
+        "solid": "anhydrous magnesium sulfate"
+      }
+    },
+    {
+      "instanceId": "dissolve-mgso4-2",
+      "title": "Dissolve the magnesium sulfate, trial 2",
+      "part": "temperature-change-3d",
+      "items": {
+        "calorimeter-1": "calorimeter-1",
+        "hot-plate-stirrer-1": "hot-plate-stirrer-1",
+        "probe-thermometer-1": "probe-thermometer-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "lab-sink-1": "lab-sink-1",
+        "water-bottle-1": "water-bottle-a",
+        "weigh-boat-1": "weigh-boat-1"
+      },
+      "values": {
+        "waterVolumeMl": 100,
+        "waterTemperatureC": 20,
+        "idealExtremeC": 28.2,
+        "extremeKind": "peak",
+        "responseSeed": 13,
+        "seriesLabel": "Temperature, magnesium sulfate, trial 2",
+        "solutionLabel": "Magnesium sulfate solution",
+        "calorimeterConstantCalculationId": {
+          "from": {
+            "part": "calibrate",
+            "output": "calorimeter-constant"
+          }
+        }
+      },
+      "words": {
+        "solid": "magnesium sulfate",
+        "extreme": "highest"
+      }
+    },
+    {
+      "instanceId": "weigh-cacl2",
+      "title": "Weigh the calcium chloride",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "cacl2-jar",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": 5.0
+      },
+      "words": {
+        "solid": "anhydrous calcium chloride"
+      }
+    },
+    {
+      "instanceId": "dissolve-cacl2",
+      "title": "Dissolve the calcium chloride",
+      "part": "temperature-change-3d",
+      "items": {
+        "calorimeter-1": "calorimeter-1",
+        "hot-plate-stirrer-1": "hot-plate-stirrer-1",
+        "probe-thermometer-1": "probe-thermometer-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "lab-sink-1": "lab-sink-1",
+        "water-bottle-1": "water-bottle-b",
+        "weigh-boat-1": "weigh-boat-1"
+      },
+      "values": {
+        "waterVolumeMl": 100,
+        "waterTemperatureC": 20,
+        "idealExtremeC": 27.9,
+        "extremeKind": "peak",
+        "responseSeed": 15,
+        "seriesLabel": "Temperature, calcium chloride",
+        "solutionLabel": "Calcium chloride solution",
+        "calorimeterConstantCalculationId": {
+          "from": {
+            "part": "calibrate",
+            "output": "calorimeter-constant"
+          }
+        }
+      },
+      "words": {
+        "solid": "calcium chloride",
+        "extreme": "highest"
+      }
+    },
+    {
+      "instanceId": "weigh-nh4no3",
+      "title": "Weigh the ammonium nitrate",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "nh4no3-jar",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": 5.0
+      },
+      "words": {
+        "solid": "ammonium nitrate"
+      }
+    },
+    {
+      "instanceId": "dissolve-nh4no3",
+      "title": "Dissolve the ammonium nitrate",
+      "part": "temperature-change-3d",
+      "items": {
+        "calorimeter-1": "calorimeter-1",
+        "hot-plate-stirrer-1": "hot-plate-stirrer-1",
+        "probe-thermometer-1": "probe-thermometer-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "lab-sink-1": "lab-sink-1",
+        "water-bottle-1": "water-bottle-b",
+        "weigh-boat-1": "weigh-boat-1"
+      },
+      "values": {
+        "waterVolumeMl": 100,
+        "waterTemperatureC": 20,
+        "idealExtremeC": 16.5,
+        "extremeKind": "lowest",
+        "responseSeed": 16,
+        "seriesLabel": "Temperature, ammonium nitrate",
+        "solutionLabel": "Ammonium nitrate solution",
+        "calorimeterConstantCalculationId": {
+          "from": {
+            "part": "calibrate",
+            "output": "calorimeter-constant"
+          }
+        }
+      },
+      "words": {
+        "solid": "ammonium nitrate",
+        "extreme": "lowest"
+      }
+    },
+    {
+      "instanceId": "weigh-naoac",
+      "title": "Weigh the sodium acetate",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "naoac-jar",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": 5.0
+      },
+      "words": {
+        "solid": "anhydrous sodium acetate"
+      }
+    },
+    {
+      "instanceId": "dissolve-naoac",
+      "title": "Dissolve the sodium acetate",
+      "part": "temperature-change-3d",
+      "items": {
+        "calorimeter-1": "calorimeter-1",
+        "hot-plate-stirrer-1": "hot-plate-stirrer-1",
+        "probe-thermometer-1": "probe-thermometer-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "lab-sink-1": "lab-sink-1",
+        "water-bottle-1": "water-bottle-b",
+        "weigh-boat-1": "weigh-boat-1"
+      },
+      "values": {
+        "waterVolumeMl": 100,
+        "waterTemperatureC": 20,
+        "idealExtremeC": 22.3,
+        "extremeKind": "peak",
+        "responseSeed": 17,
+        "seriesLabel": "Temperature, sodium acetate",
+        "solutionLabel": "Sodium acetate solution",
+        "calorimeterConstantCalculationId": {
+          "from": {
+            "part": "calibrate",
+            "output": "calorimeter-constant"
+          }
+        }
+      },
+      "words": {
+        "solid": "sodium acetate",
+        "extreme": "highest"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "safety",
+      "title": "Safety first",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "safety-ppe",
+          "title": "Put on goggles",
+          "description": "Splash goggles go on before any water is heated or any solid is weighed."
+        },
+        {
+          "kind": "record",
+          "id": "safety-hot",
+          "title": "Know what is hot",
+          "description": "The hot plate's top and the heated water can burn. Touch only the knobs, and lift the hot beaker with a beaker holder.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "What on this bench can burn you, and how you will handle it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Choose the solids",
+      "after": "dissolve-naoac",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "compare-solids",
+          "title": "Compare the solids",
+          "description": "Put the temperature changes and heats side by side. Do the two magnesium sulfate trials agree? Which solid would make the best hand warmer, and which a cold pack?",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Which solid for a hand warmer, which for a cold pack, and why"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "calorimeterConstantJPerC",
+      "label": "The cup's true heat capacity",
+      "unit": "J/°C",
+      "kind": "number",
+      "defaultValue": 25,
+      "min": 0,
+      "max": 100,
+      "help": "How much heat the simulator's foam cup takes up per °C, which the students work out in the calibration. 25 J/°C is drawn, not from a source; the dissolving temperatures were worked out with it, so they move only a little with another value."
+    }
+  ],
+  "rules": [],
+  "modelAnswers": {
+    "safety-hot": "The hot plate's top and the heated water. I touch only the knobs and lift the hot beaker with a beaker holder.",
+    "compare-solids": "Magnesium sulfate warmed the water most, by 8.2 °C, and its two trials agree; calcium chloride came close at 7.9 °C. Either would make a hand warmer, magnesium sulfate the better. Sodium acetate warmed it only 2.3 °C. Ammonium nitrate cooled the water by 3.5 °C: it took heat in as it dissolved, so it suits a cold pack."
+  }
+}
