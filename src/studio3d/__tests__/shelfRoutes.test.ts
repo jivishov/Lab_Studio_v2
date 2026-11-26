@@ -97,7 +97,7 @@ describe("every 3D technique and lab, with the shelf in place of the tray", () =
     shelfLaidOut(createRuntimeState(lab), lab as never, id);
   });
 
-  it("deals every shelf a 3D lab, part or saved experiment starts with in start order, as before C26, but the fruit juice titration's", async () => {
+  it("deals every shelf a 3D lab, part or saved experiment starts with in start order, as before C26, but the fruit juice titration's and Quick Ache Relief's", async () => {
     // C26 (2026-11-24): a shelf whose start order would overfill a tier is dealt longest first. A shelf that fits in
     // start order is dealt exactly as before, so this list is every start shelf whose layout C26 changed.
     const shelves: Array<{ id: string; definition: RuntimeDefinition }> = [];
@@ -117,6 +117,8 @@ describe("every 3D technique and lab, with the shelf in place of the tray", () =
     // Only the calculation parts start with nothing on the shelf.
     expect(starts.filter(({ order }) => order.length === 0).map(({ id }) => id)).toEqual(EMPTY_SHELVES);
     expect(starts.filter(({ order }) => order.length > 0).length).toBeGreaterThan(40);
-    expect(starts.filter(({ order }) => shelfDealtLongestFirst(order)).map(({ id }) => id)).toEqual(["S19_fruit_juice_titration.experiment.json"]);
+    // Quick Ache Relief (S19 pack 7, 2026-11-26) starts with 20 items on its shelf, too many for its tiers in start order (C26).
+    expect(starts.filter(({ order }) => shelfDealtLongestFirst(order)).map(({ id }) => id)).toEqual([
+      "S19_fruit_juice_titration.experiment.json", "S19_quick_ache_relief.experiment.json"]);
   });
 });
