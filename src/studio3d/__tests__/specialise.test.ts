@@ -135,6 +135,9 @@ describe("generic parts (S04)", () => {
     for (const gone of [/sample/i, /beaker/i, /hard water/i, /deionized/i, /wash bottle/i, /graduated cylinder/i]) expect(transferText).not.toMatch(gone);
     for (const kept of ["zorbleck", "flask", "Flask F", "Cylinder C", "Bottle B", "Quorvane fluid", "Plimsoll rinse"]) expect(transferText).toContain(kept);
     expect(kindNoun("erlenmeyer-flask-250ml")).toBe("flask");
+    // "0.100 M NaOH" ends in a formula, so the noun comes from the id, not "naoh" (the fidelity review of S00-S20, M5).
+    expect(kindNoun("naoh-bottle")).toBe("bottle");
+    expect(kindNoun("sample-bottle-1l")).toBe("bottle");
 
     const { part: precipitationPart, sheet: precipitationSheet } = PARTS.precipitation;
     const precipitationChoices: PartChoices = {

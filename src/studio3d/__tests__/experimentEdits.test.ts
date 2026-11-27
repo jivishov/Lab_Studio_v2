@@ -6,6 +6,7 @@ import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "
 import { declaredIn, FORMULA_RESULT_LABEL, resultsOf } from "../experiment/connections";
 import { checkDocument, resolveDocumentParts } from "../experiment/compose";
 import { documentShapeProblems, type ExperimentDocument } from "../experiment/document";
+import { matchResults, type StudentResults } from "../experiment/results";
 import type { PartContentsMaterial, PartProductMaterial } from "../experiment/partSheet";
 import { benchLab, setBeforeText, startingInstance } from "../studio/experiment/experimentBench";
 import { partEntryNode, previewStart } from "../studio/experiment/ExperimentPreview";
@@ -190,6 +191,23 @@ describe("Experiment mode's changes", () => {
     // A document's titration model needs an id and a type.
     expect(documentShapeProblems({ ...document, titrationModels: [{ id: "x" }] } as unknown as ExperimentDocument))
       .toContain('The titration model "x" needs an id and a type, "redox" or "acidBase".');
+  });
+
+  it("copies a timed-series part's reaction-rate model into the experiment as it is, and takes it away with the part", async () => {
+    // The fidelity review of S00-S20 (2026-11-26, H2): Collect a Gas in a Syringe, added in the Studio, lost its model.
+    const { toAdd, check } = await library();
+    const gas = await toAdd("gas-collection");
+    const one = addPart(described(), gas);
+    expect(one.kineticsModels).toEqual(gas.technique.kineticsModels);
+    expect((await check(one)).diagnostics).toEqual([]);
+    const document = addPart(one, gas);
+    expect(document.kineticsModels?.map((model) => model.id)).toEqual(["marble-gas-syringe-model"]);
+    expect(document.parts.map((part) => part.models)).toEqual([
+      { "marble-gas-syringe-model": "marble-gas-syringe-model" }, { "marble-gas-syringe-model": "marble-gas-syringe-model" },
+    ]);
+    expect(document).not.toHaveProperty("titrationModels");
+    expect(removePart(document, "gas-collection").kineticsModels).toHaveLength(1);
+    expect(removePart(removePart(document, "gas-collection"), "gas-collection-2")).not.toHaveProperty("kineticsModels");
   });
 
   it("removes a part with only what it alone used, and moves the lab steps after it to the part before", async () => {
@@ -1208,5 +1226,18 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
     expect(renamed.setup[0]).toMatchObject({ label: "Water sample", min: 5, max: 25, defaultValue: 30 });
     expect(() => setFieldWords(outside, sample.id, { label: "Water sample", unit: "mL", min: 5, max: 28 })).toThrow(/starts at 30, outside the new limits/);
     expect(setFieldWords(outside, sample.id, { label: "Water sample", unit: "mL", min: 5, max: 30 }).setup[0]).toMatchObject({ max: 30 });
+  });
+});
+
+describe("a new experiment's id (the fidelity review of S00-S20, M1)", () => {
+  it("gives every new experiment an id of its own, so the results reader does not take one for another", () => {
+    const [first, second] = [blankExperiment(), blankExperiment()];
+    expect(first.id).toMatch(/^untitled-experiment-[0-9a-f]{8}$/);
+    expect(second.id).not.toBe(first.id);
+    expect(documentShapeProblems(first)).toEqual([]);
+    // Results from one new experiment, read with another new experiment open, are from another experiment.
+    const results = { experiment: { id: first.id, title: first.title, catalogueVersion: "v", fingerprint: "a" } } as StudentResults;
+    expect(matchResults(results, { id: second.id, fingerprint: "b" })).toBe("other");
+    expect(matchResults(results, { id: first.id, fingerprint: "b" })).toBe("changed");
   });
 });

@@ -1,6 +1,5 @@
 import { useContext, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { equipmentById } from "../../equipment/catalog";
-import { formatEvidenceValue } from "../../player/evidenceFormatting";
 import { downloadJson } from "../../studio/importExport";
 import { benchPositionWords } from "../adapters/benchCoordinates";
 import { displaySourceLabel } from "../adapters/instrumentDisplay";
@@ -11,13 +10,17 @@ import { Icon } from "../ui/Icon";
 import { ProvenanceChip } from "../ui/ProvenanceChip";
 import { CORNERS, clampBox, resizeBox, type Corner, type PanelBox, type PanelId, type PanelLayout, type Viewport } from "./panelLayout";
 import { measurementProvenance, notebookProvenance } from "./provenance";
+import { measurementPlaces, readingText } from "./readingText";
 import { SharedResultsContext } from "./sharedResults";
 import { currentStepEquipmentIds, currentStepInstanceIds } from "./stepRules";
 import type { Player3DController } from "./usePlayer3D";
 
-/** Values read the same as in the 2D player's evidence and results (evidenceFormatting). */
-const evidenceValue = (value: number, unit?: string): string => {
-  const text = formatEvidenceValue(value, unit ?? "");
+/**
+ * Values read the same as in the 2D player's evidence and results (evidenceFormatting), but never to fewer decimal
+ * places than `places`, the resolution the reading was taken at (readingText).
+ */
+const evidenceValue = (value: number, unit?: string, places?: number): string => {
+  const text = readingText(value, unit ?? "", places);
   // The 2D decimals, with the handoff's thin space before the unit (§3.2).
   return unit && text.endsWith(` ${unit}`) ? `${text.slice(0, -unit.length - 1)} ${unit}` : text;
 };
@@ -357,7 +360,7 @@ type Entry = Parameters<typeof notebookProvenance>[2];
 const entryValue = (player: Player3DController, e: Entry): string => {
   if (e.type !== "measurement") return e.value;
   const m = player.runtime.state.measurements.find((candidate) => e.tags.includes(candidate.id));
-  return m && `${m.value} ${m.unit}`.trim() === e.value ? evidenceValue(m.value, m.unit) : e.value;
+  return m && `${m.value} ${m.unit}`.trim() === e.value ? evidenceValue(m.value, m.unit, measurementPlaces(player.definition, m)) : e.value;
 };
 const provenanceForEntry = (player: Player3DController, entry: Entry) =>
   notebookProvenance(player.definition, player.authoredDefinition, entry);
@@ -414,7 +417,7 @@ export const NotebookSheet = ({ player, width, onResize, onClose }: {
         {state.measurements.map((m) => (
           <div key={m.id} className="s3d-nb-row">
             <span className="s3d-nb-row__label">{m.label}</span>
-            <span className="s3d-nb-row__value s3d-mono">{evidenceValue(m.value, m.unit)}</span>
+            <span className="s3d-nb-row__value s3d-mono">{evidenceValue(m.value, m.unit, measurementPlaces(player.definition, m))}</span>
             <span className="s3d-nb-row__meta"><ProvenanceChip kind={provenanceForMeasurement(player, m)} /></span>
           </div>
         ))}
@@ -493,7 +496,7 @@ export const ResultsSheet = ({ player, onPlayAgain, backHref }: { player: Player
         {state.measurements.map((m) => (
           <div key={m.id} className="s3d-nb-row">
             <span className="s3d-nb-row__label">{m.label}</span>
-            <span className="s3d-nb-row__value s3d-mono">{evidenceValue(m.value, m.unit)}</span>
+            <span className="s3d-nb-row__value s3d-mono">{evidenceValue(m.value, m.unit, measurementPlaces(player.definition, m))}</span>
             <span className="s3d-nb-row__meta">
               <ProvenanceChip kind={provenanceForMeasurement(player, m)} />
               {/* What the instrument showed, beside the entry; neither is judged (decided 2026-09-25). */}

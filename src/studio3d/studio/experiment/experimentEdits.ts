@@ -1,4 +1,4 @@
-import type { EquipmentInstance, TechniqueConfigurationValue, TechniqueDefinition, TitrationModelDefinition } from "../../../domain/types";
+import type { EquipmentInstance, KineticsModelDefinition, TechniqueConfigurationValue, TechniqueDefinition, TitrationModelDefinition } from "../../../domain/types";
 import { equipmentById } from "../../../equipment/catalog";
 import { liquidStyleKeys } from "../../../equipment/liquidRendering/styles";
 import type { AmountId } from "../../chemistry/workedOut";
@@ -53,11 +53,22 @@ export const freeId = (wanted: string, taken: ReadonlySet<string>): string => {
   for (let n = 2; ; n += 1) if (!taken.has(`${stem}-${n}`)) return `${stem}-${n}`;
 };
 
-/** A new experiment with nothing in it; the same id and title a new flat experiment had (`useStudio3DDraft.ts`). */
+/**
+ * A new experiment's id, its own: `untitled-experiment-` and eight random hex digits. Every new experiment had the id
+ * "untitled-experiment", so the results reader, which tells experiments apart by id, took one experiment's results
+ * for a changed version of another (the fidelity review of S00-S20, M1). `getRandomValues` works in every context the
+ * Studio runs in, a page served over plain HTTP included.
+ */
+export const newExperimentId = (): string => {
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(4));
+  return `untitled-experiment-${Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+};
+
+/** A new experiment with nothing in it, the title a new flat experiment has (`useStudio3DDraft.ts`) and an id of its own. */
 export const blankExperiment = (): ExperimentDocument => ({
   format: EXPERIMENT_FORMAT,
   formatVersion: 1,
-  id: "untitled-experiment",
+  id: newExperimentId(),
   title: "Untitled experiment",
   description: "",
   audience: "",
@@ -146,19 +157,22 @@ export const addPart = (document: ExperimentDocument, { entry, technique }: Part
   const models: Record<string, string> = {};
   const added: DocumentChromatographyModel[] = [];
   const addedTitration: TitrationModelDefinition[] = [];
-  const present = new Set([...document.chromatographyModels ?? [], ...document.titrationModels ?? []].map((model) => model.id));
+  const addedKinetics: KineticsModelDefinition[] = [];
+  const present = new Set([...document.chromatographyModels ?? [], ...document.titrationModels ?? [], ...document.kineticsModels ?? []].map((model) => model.id));
   for (const slot of contract!.modelSlots) {
     const model = slot.kind === "chromatography" ? technique.chromatographyModels?.find((candidate) => candidate.id === slot.sourceModelId) : undefined;
-    // A titration part's chemistry (S19) is copied as it is.
+    // A titration part's chemistry and a timed-series part's reaction-rate model (S19) are copied as they are.
     const titration = slot.kind === "titration" ? technique.titrationModels?.find((candidate) => candidate.id === slot.sourceModelId) : undefined;
-    if (!model && !titration) continue;
-    const id = (model ?? titration)!.id;
-    models[slot.id] = id;
-    if (present.has(id)) continue;
-    present.add(id);
+    const kinetics = slot.kind === "kinetics" ? technique.kineticsModels?.find((candidate) => candidate.id === slot.sourceModelId) : undefined;
+    const source = model ?? titration ?? kinetics;
+    if (!source) continue;
+    models[slot.id] = source.id;
+    if (present.has(source.id)) continue;
+    present.add(source.id);
     // The experiment's copy: compose works each band's expected Rf out from the distances again.
     if (model) added.push({ id: model.id, solventFrontMm: model.solventFrontMm, bands: model.bands.map(({ expectedRf: _rf, ...band }) => ({ ...band })) });
-    else addedTitration.push(structuredClone(titration!));
+    else if (titration) addedTitration.push(structuredClone(titration));
+    else if (kinetics) addedKinetics.push(structuredClone(kinetics));
   }
   const part: DocumentPart = { instanceId, part: entry.id, items, values, ...(Object.keys(models).length ? { models } : {}) };
   const parts = [...document.parts];
@@ -169,6 +183,7 @@ export const addPart = (document: ExperimentDocument, { entry, technique }: Part
     parts,
     ...(added.length ? { chromatographyModels: [...(document.chromatographyModels ?? []), ...added] } : {}),
     ...(addedTitration.length ? { titrationModels: [...(document.titrationModels ?? []), ...addedTitration] } : {}),
+    ...(addedKinetics.length ? { kineticsModels: [...(document.kineticsModels ?? []), ...addedKinetics] } : {}),
   };
   return library ? connectSuggested(settleStoppers(next, library), instanceId, library) : next;
 };
@@ -277,6 +292,7 @@ export const removePart = (document: ExperimentDocument, instanceId: string, lib
   const keeps = (model: { id: string }) => boundModels.has(model.id) || !Object.values(removed.models ?? {}).includes(model.id);
   const models = (document.chromatographyModels ?? []).filter(keeps);
   const titrationModels = (document.titrationModels ?? []).filter(keeps);
+  const kineticsModels = (document.kineticsModels ?? []).filter(keeps);
   const before = index > 0 ? document.parts[index - 1].instanceId : undefined;
   const steps = document.steps?.map((group): DocumentStepGroup => {
     if (group.after !== instanceId) return group;
@@ -298,11 +314,13 @@ export const removePart = (document: ExperimentDocument, instanceId: string, lib
     ...(steps ? { steps } : {}),
     ...(document.chromatographyModels ? { chromatographyModels: models } : {}),
     ...(document.titrationModels ? { titrationModels } : {}),
+    ...(document.kineticsModels ? { kineticsModels } : {}),
     ...(answers ? { modelAnswers: answers } : {}),
     ...(document.layout ? { layout } : {}),
   };
   if (next.chromatographyModels?.length === 0) delete next.chromatographyModels;
   if (next.titrationModels?.length === 0) delete next.titrationModels;
+  if (next.kineticsModels?.length === 0) delete next.kineticsModels;
   const settled = dropUnusedFields(next, candidates);
   return library ? settleStoppers(settled, library) : settled;
 };

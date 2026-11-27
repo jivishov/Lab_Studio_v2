@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-dcffa7e6",
+  "version": "catalogue-fnv1a-29f45406",
   "parts": [
     {
       "schemaVersion": 1,
@@ -120,6 +120,12 @@
         "passes": "beaker-250ml-1"
       },
       "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "transferVolumeMl"
+          ]
+        },
         {
           "itemId": "beaker-250ml-1",
           "slots": [
@@ -5258,15 +5264,21 @@
           "label": "the bottle of iron(II) standard",
           "excludes": [
             {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of iron(II) standard starts with 100 mL"
             }
           ],
           "kind": "reagent-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "naoh-bottle",
-            "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -5279,15 +5291,21 @@
           "label": "the bottle of sulfuric acid",
           "excludes": [
             {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of sulfuric acid starts with 100 mL"
             }
           ],
           "kind": "reagent-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "naoh-bottle",
-            "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -5539,12 +5557,20 @@
         {
           "itemId": "analyte-bottle-1",
           "label": "the bottle of hydrogen peroxide sample",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            }
+          ],
           "kind": "sample-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "dropper-bottle",
             "naoh-bottle",
-            "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -5557,15 +5583,21 @@
           "label": "the bottle of sulfuric acid",
           "excludes": [
             {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of sulfuric acid starts with 100 mL"
             }
           ],
           "kind": "reagent-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "naoh-bottle",
-            "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -6063,19 +6095,28 @@
           "label": "the bottle of acid",
           "excludes": [
             {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of acid starts with 120 mL"
+            },
+            {
+              "kind": "volumetric-flask",
+              "reason": "it holds 100 mL, and the bottle of acid starts with 120 mL"
             }
           ],
           "kind": "sample-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "naoh-bottle",
-            "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
-            "volumetric-flask",
             "wash-bottle"
           ]
         },
@@ -6357,15 +6398,21 @@
           "label": "the bottle of acid",
           "excludes": [
             {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of acid starts with 100 mL"
             }
           ],
           "kind": "sample-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "naoh-bottle",
-            "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -6610,15 +6657,21 @@
           "label": "the bottle of acid",
           "excludes": [
             {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of acid starts with 50 mL"
             }
           ],
           "kind": "reagent-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "naoh-bottle",
-            "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
@@ -6866,19 +6919,28 @@
           "label": "the bottle of sample",
           "excludes": [
             {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of sample starts with 125 mL"
+            },
+            {
+              "kind": "volumetric-flask",
+              "reason": "it holds 100 mL, and the bottle of sample starts with 125 mL"
             }
           ],
           "kind": "sample-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "naoh-bottle",
-            "propanol-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
-            "volumetric-flask",
             "wash-bottle"
           ]
         },
@@ -9995,16 +10057,30 @@
         {
           "itemId": "water-bottle-1",
           "label": "the bottle of distilled water",
+          "excludes": [
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle starts with 250 mL of water"
+            },
+            {
+              "kind": "sample-bottle",
+              "reason": "it holds 125 mL, and the bottle starts with 250 mL of water"
+            },
+            {
+              "kind": "volumetric-flask",
+              "reason": "it holds 100 mL, and the bottle starts with 250 mL of water"
+            }
+          ],
           "kind": "distilled-water-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
-            "dropper-bottle",
             "naoh-bottle",
-            "propanol-bottle",
             "reagent-bottle",
-            "sample-bottle",
             "sample-bottle-1l",
-            "volumetric-flask",
             "wash-bottle"
           ]
         },
@@ -10148,16 +10224,30 @@
         {
           "itemId": "water-bottle-1",
           "label": "the bottle of distilled water",
+          "excludes": [
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle starts with 250 mL of water"
+            },
+            {
+              "kind": "sample-bottle",
+              "reason": "it holds 125 mL, and the bottle starts with 250 mL of water"
+            },
+            {
+              "kind": "volumetric-flask",
+              "reason": "it holds 100 mL, and the bottle starts with 250 mL of water"
+            }
+          ],
           "kind": "distilled-water-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
-            "dropper-bottle",
             "naoh-bottle",
-            "propanol-bottle",
             "reagent-bottle",
-            "sample-bottle",
             "sample-bottle-1l",
-            "volumetric-flask",
             "wash-bottle"
           ]
         },

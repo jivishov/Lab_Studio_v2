@@ -120,7 +120,8 @@ const built = partFrom(template, {
     { id: "sampleLiquid", label: "what the cylinder holds", type: "contents", accepts: ["liquid", "solution"], defaultValue: sampleLiquid, items: [CYLINDER] },
     { id: "rinseWater", label: "the rinse water", type: "contents", accepts: ["liquid"], defaultValue: rinseWater, items: ["wash-bottle-1"] },
   ],
-  capacity: [{ itemId: BEAKER, slots: ["transferVolumeMl"] }],
+  // The cylinder starts holding the sample, so a smaller cylinder is warned of too (the fidelity review of S00-S20, H3).
+  capacity: [{ itemId: CYLINDER, slots: ["transferVolumeMl"] }, { itemId: BEAKER, slots: ["transferVolumeMl"] }],
   // The observation the experiments' setup page offers first (experiments/intro-filtration-demo.json).
   values: { transferObservation: "The sample is clear and colourless, and none was spilled." },
   // Labels and limits follow the experiments' setup fields that fill the slot (experiments/intro-filtration-demo.json); a

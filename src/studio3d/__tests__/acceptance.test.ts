@@ -85,8 +85,10 @@ const eachKind = (
   }));
 
 // The 10 mL graduated cylinder, made for the 3D player only (S15, 2026-11-16), cannot hold these parts' own 20 mL.
-// With 8 mL each part completes with it, as two copies too. In the Studio, Measure Liquid Volume warns that the
-// amount does not fit its cylinder; Transfer Liquid's cylinder has no such warning yet (it lists only its beaker).
+// With 8 mL each part completes with it, as two copies too. The amount is a setting, so the cylinder is offered, and
+// in the Studio both parts warn that the amount does not fit it (Transfer Liquid since the fidelity review of
+// S00-S20, H3). A kind too small for an amount an item starts with that no setting changes is not offered: the
+// parts library's build refuses to offer it (`offersOnlyWhatFits` in `experiment/catalogue.ts`).
 const TEN_ML_CYLINDER = "graduated-cylinder-1 as graduated-cylinder-10ml";
 
 const PARTS: Record<string, ExpectedPart> = {
@@ -284,6 +286,9 @@ const PARTS: Record<string, ExpectedPart> = {
     "titration-flask-1 as erlenmeyer-flask-125ml",
     "titrant-bottle-1 as naoh-bottle",
   ], "completes in 5 steps", []),
+  // In this and the titration parts below, the bottles of acid, standard and sample may be any bottle but the two
+  // printed "Distilled water" and "2-Propanol", which would name what they do not hold (the fidelity review of
+  // S00-S20, after H3). The wash bottle may still be the distilled-water bottle: it holds water.
   // Standardize the Permanganate (2026-11-24): the automatic player adds titrant in large portions, then small ones, so
   // one trial takes 136 steps. It never sees bubbles in the tip and never rejects a trial, so the tip check's and the
   // decision's other ways and the rejected trial's four steps go unchecked here; the hydrogen peroxide experiment's
@@ -291,11 +296,9 @@ const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Standardize the Permanganate", "permanganate-standardization-3d", [
     "titration-flask-1 as erlenmeyer-flask-125ml",
     "titrant-bottle-1 as naoh-bottle",
-    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle", "sample-bottle",
-      "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    ...["naoh-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
-    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle", "sample-bottle",
-      "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    ...["naoh-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `acid-bottle-1 as ${kind}`),
     "graduated-cylinder-1 as graduated-cylinder-10ml",
     "graduated-cylinder-1 as graduated-cylinder-25ml",
@@ -313,11 +316,9 @@ const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Titrate a Hydrogen Peroxide Sample", "peroxide-sample-3d", [
     "titration-flask-1 as erlenmeyer-flask-125ml",
     "titrant-bottle-1 as naoh-bottle",
-    ...["distilled-water-bottle", "dropper-bottle", "naoh-bottle", "propanol-bottle",
-      "reagent-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    ...["dropper-bottle", "naoh-bottle", "reagent-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
-    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle", "sample-bottle",
-      "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    ...["naoh-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `acid-bottle-1 as ${kind}`),
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 170 steps; 6 warnings", [
@@ -334,23 +335,13 @@ const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Average a Sample's Trials", "sample-mean-3d", [], "completes in 5 steps", []),
   // Titrate an Acid to an Indicator Endpoint (2026-11-24): the acid-base trial, 25 mL of the acid to the first lasting
   // pink with 0.100 M NaOH, then the pH at the endpoint; the same ways go unchecked. Two sizes are too small for the
-  // acid-base titration's own amounts: the 100 mL volumetric flask cannot hold the 120 mL of acid the lab starts with,
-  // and the 10 mL cylinder cannot measure the 25 mL of acid (the Studio warns of that one).
+  // acid-base titration's own amounts. The 100 mL volumetric flask cannot hold the 120 mL of acid the lab starts with,
+  // a fixed amount, so it is not offered (the fidelity review of S00-S20, H3). The 10 mL cylinder cannot measure the
+  // 25 mL of acid, a setting the teacher can lower, so it is offered and the Studio warns of it.
   ...eachKind("ok", "Titrate an Acid to an Indicator Endpoint", "indicator-titration-3d", [
     "titrant-bottle-1 as naoh-bottle",
-    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle",
-      "reagent-bottle", "sample-bottle-1l"]
+    ...["naoh-bottle", "reagent-bottle", "sample-bottle-1l"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
-    { choice: "analyte-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 203 steps; 1 error, 6 warnings",
-      findings: [
-      "warning unchecked-path part--check-tip-node",
-      "warning unchecked-path part--deliver-decide-node",
-      "warning unchecked-path part--deliver-retry-dispose-node",
-      "warning unchecked-path part--deliver-retry-dispose-rinse-node",
-      "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
-      "warning unchecked-path part--deliver-retry-reset-node",
-      "error overfull -",
-    ] },
     "analyte-bottle-1 as wash-bottle",
     { choice: TEN_ML_CYLINDER, status: "FAIL", result: "stops after 7 steps; 2 errors, 2 warnings", findings: [
       "error stops part--measure-aliquot-node",
@@ -375,8 +366,7 @@ const PARTS: Record<string, ExpectedPart> = {
   // check's stand-ins. Every bottle the acid can come from holds the lab's 100 mL.
   ...eachKind("ok", "Titrate an Acid and Record its pH Curve", "ph-curve-titration-3d", [
     "titrant-bottle-1 as naoh-bottle",
-    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle", "reagent-bottle",
-      "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    ...["naoh-bottle", "reagent-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
     "indicator-dropper-1 as dropper-bottle",
     "wash-bottle-1 as distilled-water-bottle",
@@ -394,8 +384,7 @@ const PARTS: Record<string, ExpectedPart> = {
   // the way that throws a practice out and starts again goes unchecked. Every bottle the acid can come from holds the
   // lab's 50 mL.
   ...eachKind("ok", "Count Drops to an Indicator Endpoint", "drop-count-practice-3d", [
-    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle", "sample-bottle",
-      "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    ...["naoh-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
     "indicator-dropper-1 as dropper-bottle",
     "wash-bottle-1 as distilled-water-bottle",
@@ -409,23 +398,12 @@ const PARTS: Record<string, ExpectedPart> = {
   // Record an Indicator-Free pH Curve (2026-11-24): the titration curves experiment's formal trial, 25 mL of 0.1 M HCl
   // titrated with 0.1 M NaOH and no indicator, the pH read after each addition until the runtime's stability review
   // lets the curve finish; the same ways go unchecked as in the other trials. Its two sizes too small are the
-  // acid-base titration's: the 100 mL volumetric flask cannot hold the 125 mL of sample the lab starts with, and the
-  // 10 mL cylinder cannot measure the 25 mL aliquot.
+  // acid-base titration's: the 100 mL volumetric flask cannot hold the 125 mL of sample the lab starts with, so it is
+  // not offered, and the 10 mL cylinder cannot measure the 25 mL aliquot, which the Studio warns of.
   ...eachKind("ok", "Record an Indicator-Free pH Curve", "formal-ph-curve-3d", [
     "titrant-bottle-1 as naoh-bottle",
-    ...["distilled-water-bottle", "naoh-bottle", "propanol-bottle",
-      "reagent-bottle", "sample-bottle-1l"]
+    ...["naoh-bottle", "reagent-bottle", "sample-bottle-1l"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
-    { choice: "analyte-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 176 steps; 1 error, 6 warnings",
-      findings: [
-      "warning unchecked-path part--check-tip-node",
-      "warning unchecked-path part--deliver-decide-node",
-      "warning unchecked-path part--deliver-retry-dispose-node",
-      "warning unchecked-path part--deliver-retry-dispose-rinse-node",
-      "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
-      "warning unchecked-path part--deliver-retry-reset-node",
-      "error overfull -",
-    ] },
     "analyte-bottle-1 as wash-bottle",
     "graduated-cylinder-1 as graduated-cylinder",
     { choice: TEN_ML_CYLINDER, status: "FAIL", result: "stops after 7 steps; 2 errors, 2 warnings", findings: [
@@ -581,8 +559,10 @@ const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Lower the Pressure on a Gas Equilibrium", "syringe-pressure-3d", [], "completes in 10 steps", []),
   ...eachKind("ok", "Set Out an Equilibrium Colour Display", "colour-display-3d", [], "completes in 7 steps", []),
   // The temperature and time pack (S19 pack 9, 2026-11-26): a gas collected in a syringe, a calorimeter's heat
-  // capacity, and a temperature change on dissolving. The parts measure 100 mL of water, so the 10 and 25 mL cylinders
-  // and the bottles under 100 mL are too small (C57, C58); like the 10 mL cylinder above, they are not offered.
+  // capacity, and a temperature change on dissolving. The water bottle starts with a fixed 250 mL, so the bottles that
+  // hold less are not offered, nor the bottle printed "2-Propanol" (the fidelity review of S00-S20, H3). The 100 mL of
+  // water each portion measures is a setting: the 10 and 25 mL cylinders are offered, fail at 100 mL, and the Studio
+  // warns of them, as of the 10 mL cylinder above (C57, C58).
   ...eachKind("ok", "Collect a Gas in a Syringe", "gas-collection-3d", [
     "acid-bottle-1 as naoh-bottle",
     "acid-bottle-1 as sample-bottle",
@@ -598,16 +578,9 @@ const PARTS: Record<string, ExpectedPart> = {
       findings: ["error stops part--measure-cool-water-node", "error overfull -"] },
     { choice: "graduated-cylinder-1 as graduated-cylinder-25ml", status: "FAIL", result: "stops after 0 steps; 2 errors",
       findings: ["error stops part--measure-cool-water-node", "error overfull -"] },
-    { choice: "water-bottle-1 as dropper-bottle", status: "FAIL", result: "completes in 20 steps; 1 error",
-      findings: ["error overfull -"] },
     "water-bottle-1 as naoh-bottle",
-    "water-bottle-1 as propanol-bottle",
     "water-bottle-1 as reagent-bottle",
-    { choice: "water-bottle-1 as sample-bottle", status: "FAIL", result: "completes in 20 steps; 1 error",
-      findings: ["error overfull -"] },
     "water-bottle-1 as sample-bottle-1l",
-    { choice: "water-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 20 steps; 1 error",
-      findings: ["error overfull -"] },
     "water-bottle-1 as wash-bottle",
   ], "completes in 20 steps", []),
   ...eachKind("ok", "Measure a Temperature Change on Dissolving", "temperature-change-practice", [
@@ -615,16 +588,9 @@ const PARTS: Record<string, ExpectedPart> = {
       findings: ["error stops part--measure-water-node", "error overfull -"] },
     { choice: "graduated-cylinder-1 as graduated-cylinder-25ml", status: "FAIL", result: "stops after 3 steps; 2 errors",
       findings: ["error stops part--measure-water-node", "error overfull -"] },
-    { choice: "water-bottle-1 as dropper-bottle", status: "FAIL", result: "completes in 17 steps; 1 error",
-      findings: ["error overfull -"] },
     "water-bottle-1 as naoh-bottle",
-    "water-bottle-1 as propanol-bottle",
     "water-bottle-1 as reagent-bottle",
-    { choice: "water-bottle-1 as sample-bottle", status: "FAIL", result: "completes in 17 steps; 1 error",
-      findings: ["error overfull -"] },
     "water-bottle-1 as sample-bottle-1l",
-    { choice: "water-bottle-1 as volumetric-flask", status: "FAIL", result: "completes in 17 steps; 1 error",
-      findings: ["error overfull -"] },
     "water-bottle-1 as wash-bottle",
     "weigh-boat-1 as reagent-bottle",
     "weigh-boat-1 as sample-bottle",

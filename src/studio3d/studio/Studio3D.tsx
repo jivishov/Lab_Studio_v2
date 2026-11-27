@@ -228,7 +228,8 @@ export const Studio3D = () => {
     }
     const run = () => {
       const blank = blankExperiment();
-      if (JSON.stringify(experiment.document) !== JSON.stringify(blank)) experiment.replace("New experiment", blank);
+      // Each blank has its own id (M1), so an experiment that is already blank is compared with the id set aside.
+      if (JSON.stringify({ ...experiment.document, id: blank.id }) !== JSON.stringify(blank)) experiment.replace("New experiment", blank);
       setPartPreview(undefined);
       setEditing("experiment");
       setView("flow");

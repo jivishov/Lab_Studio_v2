@@ -1,5 +1,5 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { emptyContents, item, technique, tooSmall } from "../common.mjs";
+import { emptyContents, item, printedLabel, technique, tooSmall } from "../common.mjs";
 import {
   ANALYTE_BOTTLE, BURETTE, CYLINDER, ENDPOINT_SETTINGS, ENDPOINT_SLOTS, FLASK, FORMAL_SAMPLE, FORMAL_TITRANT, FUNNEL, PH_METER,
   STAND, TITRANT_BOTTLE, WASH, WASTE, formalTrialBench, materialOf, titrationTrial,
@@ -122,7 +122,7 @@ const built = partFrom(template, {
     { itemId: TITRANT_BOTTLE, label: "the bottle of titrant" },
     // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
     { itemId: ANALYTE_BOTTLE, label: "the bottle of sample",
-      excludes: [tooSmall("dropper-bottle", 30, "the bottle of sample starts with 125 mL")] },
+      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle of sample starts with 125 mL"), tooSmall("volumetric-flask", 100, "the bottle of sample starts with 125 mL")] },
     { itemId: CYLINDER, label: "the cylinder the sample is measured in" },
     { itemId: PH_METER, label: "the pH meter" },
     { itemId: FUNNEL, label: "the funnel the burette is filled through" },

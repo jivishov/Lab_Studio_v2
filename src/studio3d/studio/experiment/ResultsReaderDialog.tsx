@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { formatEvidenceValue } from "../../../player/evidenceFormatting";
 import { matchResults, readResultsText, resultsCounts, type ResultsMark, type ResultsMatch, type StudentResults } from "../../experiment/results";
+import { readingText, recordedPlaces } from "../../player/readingText";
 import { Icon } from "../../ui/Icon";
 import { Dialog } from "../StudioDialogs";
 import { plural } from "./experimentFlowModel";
@@ -75,7 +76,8 @@ const Results = ({ results, match }: { results: StudentResults; match: ResultsMa
           {results.measurements.map((m, index) => (
             <div key={`m${index}`} className="s3d-nb-row">
               <span className="s3d-nb-row__label">{m.label}</span>
-              <span className="s3d-nb-row__value s3d-mono">{formatEvidenceValue(m.value, m.unit)}</span>
+              {/* The file has the value without the step that took it, so its places come from the number (H5). */}
+              <span className="s3d-nb-row__value s3d-mono">{readingText(m.value, m.unit, recordedPlaces(m.value))}</span>
             </div>
           ))}
           {results.series.map((s, index) => (

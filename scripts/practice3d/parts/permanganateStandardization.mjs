@@ -1,5 +1,5 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, item, node, technique, tooSmall } from "../common.mjs";
+import { action, emptyContents, item, node, printedLabel, technique, tooSmall } from "../common.mjs";
 import {
   ACID_BOTTLE, ANALYTE_BOTTLE, BURETTE, CYLINDER, FLASK, FUNNEL, IRON_STANDARD, PERMANGANATE, PIPETTE, STAND, TITRANT_BOTTLE, TRIAL_SETTINGS,
   TRIAL_SLOTS, WASH, WASTE, materialOf, titrationTrial, trialBench,
@@ -112,9 +112,9 @@ const built = partFrom(template, {
     { itemId: TITRANT_BOTTLE, label: "the bottle of titrant" },
     // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
     { itemId: ANALYTE_BOTTLE, label: "the bottle of iron(II) standard",
-      excludes: [tooSmall("dropper-bottle", 30, "the bottle of iron(II) standard starts with 100 mL")] },
+      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle of iron(II) standard starts with 100 mL")] },
     { itemId: ACID_BOTTLE, label: "the bottle of sulfuric acid",
-      excludes: [tooSmall("dropper-bottle", 30, "the bottle of sulfuric acid starts with 100 mL")] },
+      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle of sulfuric acid starts with 100 mL")] },
     { itemId: CYLINDER, label: "the cylinder the standard is measured in" },
     { itemId: PIPETTE, label: "the pipette the acid is measured in" },
     { itemId: FUNNEL, label: "the funnel the burette is filled through" },

@@ -369,7 +369,8 @@
       "parameters": {
         "sourceInstanceId": "graduated-cylinder-1",
         "targetInstanceId": "standard-tube-1",
-        "sourceDefinitionId": "graduated-cylinder-10ml"
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "keepVisualState": true
       },
       "prerequisites": [],
       "stateChanges": [

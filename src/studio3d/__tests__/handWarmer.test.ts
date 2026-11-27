@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
 import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
+import { readRepoJson } from "./support/publicFiles";
 import { roundedResults } from "./support/runState";
 
 /**
@@ -47,5 +48,13 @@ describe("The hand warmer, from the temperature-and-time pack's parts", () => {
       ["dissolve-naoac--temperature-change", 2.3, true],
       ["dissolve-naoac--dissolving-heat", 1015.05, true],
     ]);
+  });
+
+  it("keeps the 2D lab's safety lines on gloves and on ammonium nitrate near heat (the fidelity review of S00-S20, H8)", async () => {
+    const saved = await evidence(SAVED);
+    const shipped = (readRepoJson("public/labs/hand-warmer-calorimetry.json") as { safetyNotes: string[] }).safetyNotes;
+    expect(shipped).toContain("Keep ammonium nitrate away from heat and ignition sources.");
+    expect(saved.safetyNotes.some((line) => /protective gloves/.test(line))).toBe(true);
+    expect(saved.safetyNotes.some((line) => line.startsWith("Keep ammonium nitrate away from heat and ignition sources"))).toBe(true);
   });
 });

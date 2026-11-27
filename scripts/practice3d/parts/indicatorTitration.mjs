@@ -1,5 +1,5 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, item, node, technique, tooSmall } from "../common.mjs";
+import { action, emptyContents, item, node, printedLabel, technique, tooSmall } from "../common.mjs";
 import {
   ANALYTE_BOTTLE, BURETTE, CYLINDER, ENDPOINT_SETTINGS, ENDPOINT_SLOTS, FLASK, FUNNEL, INDICATOR, INDICATOR_PH_SETTINGS, INDICATOR_PH_SLOTS,
   PH_METER, SODIUM_HYDROXIDE, STAND, TITRANT_BOTTLE, UNKNOWN_ACID, WASH, WASTE, acidBaseTrialBench, materialOf, titrationTrial,
@@ -124,7 +124,7 @@ const built = partFrom(template, {
     { itemId: TITRANT_BOTTLE, label: "the bottle of titrant" },
     // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
     { itemId: ANALYTE_BOTTLE, label: "the bottle of acid",
-      excludes: [tooSmall("dropper-bottle", 30, "the bottle of acid starts with 120 mL")] },
+      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle of acid starts with 120 mL"), tooSmall("volumetric-flask", 100, "the bottle of acid starts with 120 mL")] },
     { itemId: CYLINDER, label: "the cylinder the acid is measured in" },
     { itemId: INDICATOR, label: "the indicator's dropper bottle" },
     { itemId: PH_METER, label: "the pH meter" },

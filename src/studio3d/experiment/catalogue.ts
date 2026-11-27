@@ -1,5 +1,6 @@
 import { atomFamilies } from "../../domain/atomRegistry";
 import type { TechniqueConfigurationValue, TechniqueDefinition } from "../../domain/types";
+import { equipmentById } from "../../equipment/catalog";
 import { stableValueFingerprint } from "../../experimentComposer/fingerprint";
 import type { PartChoices } from "./partChoices";
 import type { PartJob, PartNeed, PartPreset, PartSetting, PartSheet } from "./partSheet";
@@ -100,6 +101,26 @@ const keeps = (sheet: PartSheet, technique: TechniqueDefinition): Pick<Catalogue
   };
 };
 
+/**
+ * The jobs as they are, or a throw when one offers a kind that holds less than its item starts with as a fixed
+ * amount (the fidelity review of S00-S20, H3, 2026-11-27). Such a kind always fails the part's check, so the sheet
+ * leaves it out (`tooSmall` in `scripts/practice3d/common.mjs`), with the reason the teacher reads. An amount a
+ * setting gives is not checked here: the teacher can lower it, and the Studio warns of it (the sheet's `capacity`).
+ */
+const offersOnlyWhatFits = (part: TechniqueDefinition, sheetId: string, jobs: CatalogueJob[]): CatalogueJob[] => {
+  for (const job of jobs) {
+    const volume: unknown = part.initialState.equipment.find((item) => item.id === job.itemId)?.contents?.volumeMl;
+    if (typeof volume !== "number") continue;
+    for (const kind of job.allowedKinds) {
+      const capacity = equipmentById.get(kind)?.capacity;
+      if (capacity?.unit === "mL" && capacity.amount > 0 && volume > capacity.amount) {
+        throw new Error(`${sheetId}: "${job.label}" offers ${kind}, which holds ${capacity.amount} mL, but ${job.itemId} starts with ${volume} mL; leave it out with tooSmall.`);
+      }
+    }
+  }
+  return jobs;
+};
+
 /** A generic part's entry: its sheet, with each job's kinds, each input's default and what each preset keeps. */
 export const cataloguePart = (part: TechniqueDefinition, sheet: PartSheet, basedOn: string): CataloguePart => {
   const slots = new Map((part.composition?.configurationSlots ?? []).map((slot) => [slot.id, slot]));
@@ -116,7 +137,7 @@ export const cataloguePart = (part: TechniqueDefinition, sheet: PartSheet, based
     techniqueId: sheet.techniqueId,
     file: `${part.id}.json`,
     composable: isComposable(part),
-    jobs: sheet.jobs.map((job) => ({ ...job, kind: kindOf(job.itemId), allowedKinds: jobKinds(part, sheet, job.itemId) })),
+    jobs: offersOnlyWhatFits(part, sheet.id, sheet.jobs.map((job) => ({ ...job, kind: kindOf(job.itemId), allowedKinds: jobKinds(part, sheet, job.itemId) }))),
     words: sheet.words,
     materials: sheet.materials,
     settings: sheet.settings.map((setting) => ({ ...setting, valueType: slots.get(setting.slot)!.valueType, defaultValue: startingValue(setting.slot) })),

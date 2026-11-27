@@ -161,7 +161,8 @@ describe("Milestone B: the sulfate experiment the Studio saved", () => {
 
   it("ships as the fourth 3D experiment, and the student route plays it as the Studio built it", async () => {
     // Decision C5 ("Yes, ship it"): the document ships unchanged but for its id, the name the Studio gave its file;
-    // the Studio gives every new experiment the id "untitled-experiment" (friction 10).
+    // the Studio then gave every new experiment the id "untitled-experiment" (friction 10; each has its own since the
+    // fidelity review of S00-S20, M1).
     const index = await readPublic("labs-3d", "index.json") as Array<{ id: string; title: string }>;
     expect(index.at(-1)).toMatchObject({ id: SHIPPED, title: "Determine Sulfate in Water" });
     expect(await readPublic("labs-3d/documents", `${SHIPPED}.json`)).toEqual({ ...saved, id: SHIPPED });

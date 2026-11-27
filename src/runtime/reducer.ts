@@ -4179,7 +4179,14 @@ const executeAction = (
         finalVolumeMl,
         concentration,
         wetState: "wet",
-        visualState: stringSetting(params, "visualState") ?? "clear-solution",
+        // A step that opts in with `keepVisualState` keeps the look the solution had, so a coloured stock stays
+        // coloured once diluted (Lab Studio 3D's measured dilutions; the fidelity review of S00-S20, H4). Without
+        // it, as before, a dilution that names no look is clear.
+        visualState: stringSetting(params, "visualState")
+          ?? (booleanSetting(params, "keepVisualState") && instance.contents.kind !== "empty" && instance.contents.visualState !== "empty"
+            ? instance.contents.visualState
+            : undefined)
+          ?? "clear-solution",
       },
     }));
     const next =

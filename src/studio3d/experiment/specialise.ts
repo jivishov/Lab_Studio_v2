@@ -85,11 +85,17 @@ export const templatesOf = (technique: TechniqueDefinition): Record<string, stri
   return templates;
 };
 
-/** The plain noun for a kind of equipment, the last word of its catalogue name: "beaker", "flask", "cylinder". */
+/**
+ * The plain noun for a kind of equipment, the last word of its catalogue name: "beaker", "flask", "cylinder". A name
+ * that ends in a formula or a symbol, such as "0.100 M NaOH", gives the last plain word of its id instead ("bottle"),
+ * so a sentence never names the kind "naoh" (the fidelity review of S00-S20, M5).
+ */
 export const kindNoun = (definitionId: string): string => {
   const label = equipmentById.get(definitionId)?.label;
   if (!label) throw new Error(`There is no catalogue entry for "${definitionId}".`);
-  return label.replace(/\s*\(.*\)\s*$/, "").trim().split(/\s+/).at(-1)!.toLowerCase();
+  const last = label.replace(/\s*\(.*\)\s*$/, "").trim().split(/\s+/).at(-1)!;
+  if (/^[A-Z]?[a-z]+$/.test(last)) return last.toLowerCase();
+  return definitionId.split("-").filter((word) => /^[a-z]+$/.test(word)).at(-1) ?? last;
 };
 
 const benchOf = (technique: TechniqueDefinition): EquipmentInstance[] => technique.initialState?.equipment ?? [];
@@ -1139,14 +1145,19 @@ export const capacityProblems = (technique: TechniqueDefinition, sheet: PartShee
     return capacity && capacity.unit === "mL" && capacity.amount > 0 ? capacity.amount : undefined;
   };
   const problems: string[] = [];
+  const startsOverfull = new Set<string>();
   for (const item of benchOf(technique)) {
     const limit = holds(item);
     const volume = amount((item.contents as unknown as Obj | undefined)?.volumeMl);
     if (limit !== undefined && volume !== undefined && volume > limit) {
+      startsOverfull.add(item.id);
       problems.push(`The ${sentenceEquipmentLabel(item.label)} holds ${limit} mL, but it starts with ${volume} mL.`);
     }
   }
   for (const entry of sheet?.capacity ?? []) {
+    // An item that starts with more than it holds is said once (Transfer Liquid's cylinder starts with the setting
+    // its capacity entry adds up).
+    if (startsOverfull.has(entry.itemId)) continue;
     const item = benchOf(technique).find((candidate) => candidate.id === entry.itemId);
     const limit = item ? holds(item) : undefined;
     const parts = entry.slots.filter((slotId) => slots.has(slotId)).map(valueOf);

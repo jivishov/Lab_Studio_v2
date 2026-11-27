@@ -390,6 +390,9 @@ For both experiments:
 - **The standards are recorded as "clear-solution" after mixing**, crystal violet's as well as Blue #1's: the
   runtime's mixing rule sets that look, not the parts. How the 3D bench then draws the tubes and cuvettes was not
   looked at in the browser.
+  Fixed 2026-11-27 (C3D_S00_S20_FIDELITY_REVIEW.md, H4): Mix a Dilution's `add-water` now keeps the stock's look
+  (`keepVisualState`). The crystal violet standards are "purple-solution", and Blue #1's keep the stock's look. They
+  show the stock's colour, not a paler shade.
 - From Mix a Dilution: the series asks the student to work out the concentration made, not first how much stock
   to measure. The teacher types the stock concentration, which is not read from Make a Solution. The dye amount
   inside the tube does not follow that setting. The final volume cannot be connected to a later part. After mixing,

@@ -38,6 +38,9 @@ describe("Mix a Dilution from Measured Volumes", () => {
     for (const [index, part] of document.parts.entries()) {
       const tube = played.state.equipmentInstances.find((item) => item.id === part.items["standard-tube-1"])!;
       expect(tube.contents.volumeMl, part.instanceId).toBe(10);
+      // The standard keeps the stock's look once diluted, not the clear one a dilution gets by default (the
+      // fidelity review of S00-S20, H4).
+      expect(tube.contents.visualState, part.instanceId).toBe("purple-solution");
       const dye = tube.contents.solutes.find((solute) => solute.id === "crystal-violet");
       expect(dye?.unit, part.instanceId).toBe("mol");
       expect((dye?.amount ?? 0) * 1e8, part.instanceId).toBeCloseTo(5 * (index + 1), 9);

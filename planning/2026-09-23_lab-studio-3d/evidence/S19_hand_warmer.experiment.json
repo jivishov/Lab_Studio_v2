@@ -12,9 +12,10 @@
     "Choose a solid for a hand warmer, and one for a cold pack, from the evidence."
   ],
   "safetyNotes": [
-    "Wear splash goggles.",
+    "Wear splash goggles and protective gloves.",
     "The hot plate and the hot water burn: touch only the knobs, and lift the hot beaker with a beaker holder.",
     "Calcium chloride and ammonium nitrate irritate skin and eyes: handle them with the spatula, and wash your hands afterwards.",
+    "Keep ammonium nitrate away from heat and ignition sources, including the hot plate.",
     "Pour the used solutions down the sink with plenty of water, as your teacher directs."
   ],
   "bench": [
@@ -548,8 +549,8 @@
         {
           "kind": "record",
           "id": "safety-ppe",
-          "title": "Put on goggles",
-          "description": "Splash goggles go on before any water is heated or any solid is weighed."
+          "title": "Put on goggles and gloves",
+          "description": "Splash goggles and protective gloves go on before any water is heated or any solid is weighed."
         },
         {
           "kind": "record",

@@ -144,6 +144,10 @@ export const dilutionPart = (variant) => {
         sourceInstanceId: CYLINDER,
         targetInstanceId: TUBE,
         sourceDefinitionId: "graduated-cylinder-10ml",
+        // The standard keeps the stock's look (the fidelity review of S00-S20, H4): without it the runtime draws a
+        // dilution clear, and a crystal violet or Blue #1 standard came out colourless. The look is the stock's own,
+        // not lighter: no look scales with concentration, and the photometer reads the model, not the look.
+        keepVisualState: true,
       }, {
         atomId: "atom.dilute.record-resulting-final-volume",
         interaction: { type: "pourInto", sourceDefinitionId: "graduated-cylinder-10ml", targetDefinitionId: "test-tube" },
