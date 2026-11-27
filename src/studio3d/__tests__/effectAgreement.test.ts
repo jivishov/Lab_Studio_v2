@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { deriveActionEffectContract, incidentalEffectDomains } from "../../domain/atomRegistry";
+import { deriveActionEffectContract } from "../../domain/atomRegistry";
 import { resolveActionInteraction } from "../../domain/interactions";
 import type { ActionDefinition, RuntimeState } from "../../domain/types";
 import { getActions, type RuntimeDefinition } from "../../runtime/createRuntime";
@@ -25,14 +25,29 @@ import { modelAnswers } from "./support/modelAnswers";
  * player puts on the bench before a step are not counted against it (`beforeStep`); where an item stands on the
  * bench is not counted at all, since the contract's "equipment" means fittings and states, not places.
  *
- * Besides the contract, any step may write a notebook line and keep a measurement it names (`incidentalEffectDomains`,
- * beside the checker; S20 follow-up, 2026-11-26, which removed the 19 lines those two rules explain and fixed the
- * syringe atom's missing material). The step kinds below are where the two still disagree, each a genuine oddity of
- * the runtime (C3D_S20_TIDY_UP_EVIDENCE.md explains the first run's list). The test fails when a new disagreement
- * appears, and when one listed here no longer happens, so the list is always the current one: a fix deletes its line. A step kind is its atom, or its verb and interaction when
- * it has no atom.
+ * Besides its contract, a step that names the measurement it produces (`measurementId` or `outputMeasurementId`, in
+ * its parameters or its volume) may keep that value as a measurement (`namedMeasurement`). That rule lives here, not
+ * in the checker, which stays what the Studio's checks use (S20 follow-up, C64, amended by C65 on 2026-11-26).
+ *
+ * The step kinds below are where the two still disagree (C3D_S20_TIDY_UP_EVIDENCE.md explains the first run's list).
+ * The test fails when a new disagreement appears, and when one listed here no longer happens, so the list is always
+ * the current one: a fix deletes its line. A step kind is its atom, or its verb and interaction when it has no atom.
  */
 const KNOWN: Record<string, string> = {
+  // The runtime writes a line in the notebook for these physical steps; the checker says they write nothing there.
+  // They stay listed, not allowed for every step, so a step that starts writing in the notebook is still noticed.
+  "atom.rinse.quantitative-transfer -> evidence": "notebook line",
+  "atom.rinse.stirring-rod-into-vessel -> evidence": "notebook line",
+  "atom.rinse.clean-titration-receiver -> evidence": "notebook line",
+  "atom.rinse.wet-filter-medium -> evidence": "notebook line",
+  "atom.rinse.wash-precipitate -> evidence": "notebook line",
+  "atom.rinse.condition-burette -> evidence": "notebook line",
+  "atom.filter.pour-through-medium -> evidence": "notebook line",
+  "atom.transfer.filtrate-to-drain -> evidence": "notebook line",
+  "atom.transfer.calorimetry-solution-to-drain -> evidence": "notebook line",
+  "atom.stressEquilibrium.reagent-stress -> evidence": "notebook line",
+  "atom.stressEquilibrium.thermal-stress -> evidence": "notebook line",
+  "atom.place.immersed-ph-probe -> evidence": "notebook line",
   // Tipping a weighed solid into a calorimeter starts its temperature curve.
   "atom.transfer.weighed-sample-to-vessel -> measurement-observation": "the temperature series starts",
   // Readings and fittings the runtime keeps inside an item's contents, where the checker sees material.
@@ -66,6 +81,17 @@ const changedDomains = (before: RuntimeState, after: RuntimeState): Set<string> 
   return changed;
 };
 
+/** A step that names the measurement it produces may keep it as a measurement. */
+const namedMeasurement = (action: ActionDefinition): string[] => {
+  const named = (key: string) => {
+    const value = action.parameters[key];
+    return typeof value === "string" && value.trim() !== "";
+  };
+  return named("measurementId") || named("outputMeasurementId") || action.volume?.outputMeasurementId
+    ? ["measurement-observation"]
+    : [];
+};
+
 const kindOf = (action: ActionDefinition) => action.atomId ?? `${action.verb} as ${resolveActionInteraction(action)?.type}`;
 
 /** Plays one experiment; gives the steps compared and each disagreement as "<step kind> -> <domain>", with where. */
@@ -84,7 +110,7 @@ const compare = (lab: RuntimeDefinition, answers: Record<string, string | number
         const derived = deriveActionEffectContract(action);
         const allowed = new Set<string>([
           ...(derived.contract?.targets.map(({ domain }) => domain) ?? []),
-          ...incidentalEffectDomains(action),
+          ...namedMeasurement(action),
         ]);
         if (allowed.has("analysis")) allowed.add("calculation");
         for (const domain of changedDomains(before, state)) {
