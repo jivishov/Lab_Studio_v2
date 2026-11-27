@@ -566,6 +566,54 @@
       }
     },
     {
+      "id": "place-flask",
+      "verb": "place",
+      "label": "Put the flask under the funnel",
+      "parameters": {
+        "equipmentDefinitionId": "erlenmeyer-flask-250ml",
+        "equipmentInstanceId": "erlenmeyer-flask-250ml-1",
+        "targetDefinitionId": "funnel-stand",
+        "targetInstanceId": "funnel-stand-1",
+        "location": "snapZone",
+        "snapZoneId": "funnel-receiving-vessel-zone"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the flask under the funnel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The stem touches the inside of the flask's neck.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "atomId": "atom.place.filtration-receiver",
+      "equipmentRoleBindings": {
+        "filtration-receiver": "erlenmeyer-flask-250ml"
+      }
+    },
+    {
       "id": "wet-paper",
       "verb": "rinse",
       "label": "Wet the paper",
@@ -619,54 +667,6 @@
       "equipmentRoleBindings": {
         "rinse-water-source": "wash-bottle",
         "filter-medium": "filter-paper"
-      }
-    },
-    {
-      "id": "place-flask",
-      "verb": "place",
-      "label": "Put the flask under the funnel",
-      "parameters": {
-        "equipmentDefinitionId": "erlenmeyer-flask-250ml",
-        "equipmentInstanceId": "erlenmeyer-flask-250ml-1",
-        "targetDefinitionId": "funnel-stand",
-        "targetInstanceId": "funnel-stand-1",
-        "location": "snapZone",
-        "snapZoneId": "funnel-receiving-vessel-zone"
-      },
-      "prerequisites": [],
-      "stateChanges": [
-        "Put the flask under the funnel: changes the named equipment and contents only."
-      ],
-      "invalidCases": [
-        {
-          "id": "wrong-order",
-          "when": "current node expects a different action",
-          "message": "That action is out of sequence for the current technique step.",
-          "recovery": "Check the process map and perform the highlighted step first."
-        },
-        {
-          "id": "missing-source",
-          "when": "source equipment or contents are missing",
-          "message": "The selected source does not contain the material required for this action.",
-          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
-        },
-        {
-          "id": "overflow",
-          "when": "target capacity would be exceeded",
-          "message": "The target equipment cannot hold the requested volume.",
-          "recovery": "Use a larger container or transfer a smaller measured amount."
-        }
-      ],
-      "feedback": {
-        "success": "The stem touches the inside of the flask's neck.",
-        "invalid": "The simulator could not complete that action. Review the step requirements."
-      },
-      "evidence": [
-        "place"
-      ],
-      "atomId": "atom.place.filtration-receiver",
-      "equipmentRoleBindings": {
-        "filtration-receiver": "erlenmeyer-flask-250ml"
       }
     },
     {
@@ -1019,27 +1019,6 @@
         }
       },
       {
-        "id": "wet-paper-node",
-        "type": "action",
-        "title": "Wet the paper",
-        "description": "Wet the paper with a little water from the wash bottle so it seals against the glass.",
-        "actionId": "wet-paper",
-        "config": {},
-        "validation": [
-          {
-            "id": "wet-paper-node-done",
-            "type": "actionEvidence",
-            "label": "Action wet-paper was completed.",
-            "actionId": "wet-paper"
-          }
-        ],
-        "hints": [],
-        "feedback": {
-          "success": "Wet the paper complete.",
-          "retry": "Review Wet the paper and try again."
-        }
-      },
-      {
         "id": "place-flask-node",
         "type": "action",
         "title": "Put the flask under the stem",
@@ -1058,6 +1037,27 @@
         "feedback": {
           "success": "Put the flask under the stem complete.",
           "retry": "Review Put the flask under the stem and try again."
+        }
+      },
+      {
+        "id": "wet-paper-node",
+        "type": "action",
+        "title": "Wet the paper",
+        "description": "Wet the paper with a little water from the wash bottle so it seals against the glass.",
+        "actionId": "wet-paper",
+        "config": {},
+        "validation": [
+          {
+            "id": "wet-paper-node-done",
+            "type": "actionEvidence",
+            "label": "Action wet-paper was completed.",
+            "actionId": "wet-paper"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Wet the paper complete.",
+          "retry": "Review Wet the paper and try again."
         }
       },
       {
@@ -1183,14 +1183,6 @@
       },
       {
         "from": "seat-paper-node",
-        "to": "wet-paper-node",
-        "label": "Next",
-        "condition": {
-          "type": "validationPassed"
-        }
-      },
-      {
-        "from": "wet-paper-node",
         "to": "place-flask-node",
         "label": "Next",
         "condition": {
@@ -1199,6 +1191,14 @@
       },
       {
         "from": "place-flask-node",
+        "to": "wet-paper-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "wet-paper-node",
         "to": "pour-through-filter-node",
         "label": "Next",
         "condition": {
@@ -1323,16 +1323,6 @@
         ]
       },
       {
-        "roleId": "rinse-water-source",
-        "required": true,
-        "allowedDefinitionIds": [
-          "wash-bottle"
-        ],
-        "sourceInstanceIds": [
-          "wash-bottle-1"
-        ]
-      },
-      {
         "roleId": "filtration-receiver",
         "required": true,
         "allowedDefinitionIds": [
@@ -1340,6 +1330,16 @@
         ],
         "sourceInstanceIds": [
           "erlenmeyer-flask-250ml-1"
+        ]
+      },
+      {
+        "roleId": "rinse-water-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "wash-bottle"
+        ],
+        "sourceInstanceIds": [
+          "wash-bottle-1"
         ]
       },
       {

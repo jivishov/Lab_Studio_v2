@@ -215,7 +215,7 @@ const actions = [
     requiredFormRecovery: "Fold the paper in half and in half again first, then open it into a cone in the funnel.",
   }, { atomId: "atom.place.filter-medium", roles: { "filtration-funnel": "funnel-stand", "filter-medium": "filter-paper" },
     success: "The paper cone sits in the funnel." }),
-  wetting.action,
+  // The flask goes under the stem before the paper is wetted, so the wetting water drains into it (C2, C63).
   action("place-flask", "place", "Put the flask under the funnel", {
     equipmentDefinitionId: "erlenmeyer-flask-250ml",
     equipmentInstanceId: FLASK,
@@ -225,6 +225,7 @@ const actions = [
     snapZoneId: "funnel-receiving-vessel-zone",
   }, { atomId: "atom.place.filtration-receiver", roles: { "filtration-receiver": "erlenmeyer-flask-250ml" },
     success: "The stem touches the inside of the flask's neck." }),
+  wetting.action,
   action("pour-through-filter", "filter", "Pour the mixture through the filter", {
     sourceDefinitionId: "beaker-250ml",
     sourceInstanceId: BEAKER,
@@ -251,8 +252,8 @@ const nodes = [
   node("fold-paper", "Fold the paper", "Lift the paper off the pan onto the bench, then fold it in half and in half again.",
     { notebookTag: "filter-paper-folded" }),
   node("seat-paper", "Open it into the funnel", "Open the folded paper into a cone, three layers on one side, and seat it in the funnel."),
-  wetting.node,
   node("place-flask", "Put the flask under the stem", "Stand the flask under the funnel, the stem touching the inside of its neck."),
+  wetting.node,
   node("pour-through-filter", "Pour the mixture through",
     `Hold the stirring rod to the {{noun.${BEAKER}}}'s lip and pour down it: the clear liquid first, then the solid, a little at a time so the liquid stays about 1 cm below the paper's rim. Let the funnel drain between pours.`,
     { notebookTag: "mixture-filtered" }),

@@ -1,13 +1,13 @@
 {
   "intro-filtration-demo": {
-    "sha256": "a4f4bca8b2b2774f91705d264a397786f8ec0cf621659b60e70d4b1ea63e975b",
+    "sha256": "3055ac9d4acb9c0d80daec299e6bd1290aa24377ebc49af5d2a7a2faaf9d9b08",
     "steps": 33,
     "benchItems": 15,
     "completedSteps": 33,
     "endState": "d1e31dc6d19058db462396339d057377d969ed06042a6e1ec6389069fd3091c6"
   },
   "hard-water-demo": {
-    "sha256": "350932f12fa528529ed226b4b8a6d8a7a920583bf10b841d132226e206a0d201",
+    "sha256": "5c37b0ab1a63d800b7eb15043eef6cbfdd016c65be46ce372213de4567423a39",
     "steps": 59,
     "benchItems": 21,
     "completedSteps": 59,
@@ -21,7 +21,7 @@
     "endState": "89c9f1c2a63ff65bdbd5bdf6b42d32170992376bf39d8ab1daac84a5c41a63a9"
   },
   "determine-sulfate-in-water": {
-    "sha256": "bf13c9fe344a18ae4386fd2be70ad6abe1ee6586cfc7e4d4ab0060b2d337b75e",
+    "sha256": "2cfe950af6373b65c54b56783e02b19a4c7e1a4ca4c84706e21633a2ad711847",
     "steps": 59,
     "benchItems": 21,
     "completedSteps": 59,

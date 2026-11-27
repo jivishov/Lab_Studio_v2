@@ -499,21 +499,21 @@
               }
             ]
           },
-          "rinse-water-source": {
-            "sourceInstances": [
-              {
-                "sourceInstanceId": "wash-bottle-1",
-                "definitionId": "wash-bottle",
-                "instanceId": "wash-bottle-1"
-              }
-            ]
-          },
           "filtration-receiver": {
             "sourceInstances": [
               {
                 "sourceInstanceId": "erlenmeyer-flask-250ml-1",
                 "definitionId": "erlenmeyer-flask-250ml",
                 "instanceId": "erlenmeyer-flask-250ml-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
               }
             ]
           },

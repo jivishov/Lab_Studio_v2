@@ -120,6 +120,17 @@ describe("Pack 2 3D practice versions", () => {
     expect(byId("erlenmeyer-flask-250ml-1").contents.volumeMl).toBeCloseTo(54.05 + 18 + 5, 6);
   });
 
+  it("Filter a Precipitate puts the flask under the funnel before wetting the paper, so the water drains into it (C2)", () => {
+    const flaskIn = (state: RuntimeState) => ({
+      seat: state.attachments.find((relation) => relation.childInstanceId === "erlenmeyer-flask-250ml-1"),
+      volumeMl: state.equipmentInstances.find((instance) => instance.id === "erlenmeyer-flask-250ml-1")!.contents.volumeMl ?? 0,
+    });
+    const beforeWetting = flaskIn(playTo("filtration-practice", "wet-paper").state);
+    expect(beforeWetting.seat).toMatchObject({ parentInstanceId: "funnel-stand-1", zoneId: "funnel-receiving-vessel-zone" });
+    expect(beforeWetting.volumeMl).toBe(0);
+    expect(flaskIn(playTo("filtration-practice", "pour-through-filter").state).volumeMl).toBeCloseTo(5, 6);
+  });
+
   it("Precipitation rinses the rod back into the beaker, losing none of the precipitate", () => {
     const { state } = playTo("hard-water-precipitation-practice", "remove-stirring-rod");
     const byId = (id: string) => state.equipmentInstances.find((instance) => instance.id === id)!;
