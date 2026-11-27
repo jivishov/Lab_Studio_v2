@@ -23,6 +23,7 @@ import { buildRoom, roomBackground, type Room } from "./look/room";
 import { RoomReflections } from "./look/roomReflections";
 import { buildSpines, type Spines } from "./look/spines";
 import { disposeTextures, makeTextures, type BenchTextures } from "./look/textures";
+import { absorbJump, addPose, decayOffset, offsetSettled, ZERO_POSE, type CarryPose } from "./scene/carryEase";
 import { carriedOriginLiftMm } from "./scene/carryLift";
 import { buildContents, buildTiltingLiquid, disposeObject, liquidOpacity3D, parseCssColour } from "./scene/contents";
 import { buildDisplayFace, type DisplayFace } from "./scene/displays";
@@ -202,6 +203,11 @@ export class BenchEngine {
   private lastTime = 0;
   private tween?: { from: OrbitView; to: OrbitView; t: number; duration: number };
   private carried?: { instanceId: string; position: THREE.Vector3; lift: number };
+  /**
+   * The carried item's glide (scene/carryEase.ts): its aim, what is left of the glide, the pour target it faces, and the
+   * one it faced while a pour cue tilts back upright.
+   */
+  private carryEase?: { instanceId: string; goal: CarryPose; offset: CarryPose; pourToward?: string; easingToward?: string };
   private beaconId: string | null = null;
   private demo?: { sourceId: string; targetId?: string; viaId?: string; t: number; ghost?: THREE.Object3D; material?: THREE.Material;
     from?: THREE.Vector3; via?: THREE.Vector3; to?: THREE.Vector3 };
@@ -436,6 +442,12 @@ export class BenchEngine {
       if (press.t >= 0.16) this.controlPress = undefined;
       animating = true;
     }
+    // A carried item gliding across a jump in its aim (scene/carryEase.ts).
+    if (this.carryEase && !offsetSettled(this.carryEase.offset)) {
+      this.carryEase.offset = decayOffset(this.carryEase.offset, dt);
+      this.drawCarryEase();
+      if (!offsetSettled(this.carryEase.offset)) animating = true;
+    }
     if (this.turntable && !this.options.reducedMotion && !this.tween) {
       this.view.yaw += TURNTABLE_RAD_PER_S * dt;
       this.updateCamera();
@@ -489,6 +501,7 @@ export class BenchEngine {
     const generation = ++this.syncGeneration;
     this.stopPour();
     this.carried = undefined;
+    this.carryEase = undefined;
     const tray = description.tray ?? [];
     const wanted = new Set([...description.bench, ...tray].map((item) => item.instanceId));
     for (const [id, view] of this.items) {
@@ -1780,7 +1793,7 @@ export class BenchEngine {
    */
   carryPointAt(clientX: number, clientY: number, carriedId?: string): { xMm: number; yMm: number; surfaceMm: number; instanceId?: string } | undefined {
     this.raycaster.setFromCamera(this.ndc(clientX, clientY), this.camera);
-    const skip = new Set(carriedId ? [carriedId, ...this.lockedDescendants(carriedId)] : []);
+    const skip = new Set(carriedId ? [carriedId, ...this.drawnWithCarried(carriedId)] : []);
     const hit = this.firstItemHit(this.raycaster.intersectObject(this.itemLayer, true), skip);
     if (hit) {
       return { xMm: hit.point.x / MM, yMm: -hit.point.z / MM, surfaceMm: Math.max(0, hit.point.y / MM),
@@ -1954,6 +1967,27 @@ export class BenchEngine {
     this.requestRender();
   }
 
+  /** Items seated on `instanceId`, locked or not, and theirs in turn. */
+  private seatedDescendants(instanceId: string, seen = new Set<string>()): string[] {
+    const children = (this.lastScene?.bench ?? []).filter((item) => item.placement.kind === "seated"
+      && item.placement.parentInstanceId === instanceId && !seen.has(item.instanceId));
+    return children.flatMap((child) => {
+      seen.add(child.instanceId);
+      return [child.instanceId, ...this.seatedDescendants(child.instanceId, seen)];
+    });
+  }
+
+  /**
+   * Items drawn moving with a carried one (`poseCarried`): those locked to it, or everything seated on a `benchRest`
+   * item turned upright, and an item a carried tool grips with what is seated on it (`poseToolHeld`). The carry's aim
+   * looks past them: met by the pointer's ray, they pulled the aim onto themselves, moved with it, and pulled it again.
+   */
+  private drawnWithCarried(carriedId: string): string[] {
+    const seated = this.items.get(carriedId)?.entry?.benchRest ? this.seatedDescendants(carriedId) : this.lockedDescendants(carriedId);
+    const held = this.toolHeld?.toolId === carriedId ? [this.toolHeld.heldId, ...this.seatedDescendants(this.toolHeld.heldId)] : [];
+    return [...seated, ...held];
+  }
+
   /** Items seated on `instanceId` and locked to it, and theirs in turn (the runtime's moveLockedChildren). */
   private lockedDescendants(instanceId: string, seen = new Set<string>()): string[] {
     const children = (this.lastScene?.bench ?? []).filter((item) => item.placement.kind === "seated"
@@ -1968,9 +2002,41 @@ export class BenchEngine {
    * Draw a carried item at a bench point, lifted, with whatever is locked to it following along
    * (handoff §5.6); unlocked items stay where the runtime keeps them. The runtime is not touched
    * (G-5): the next sync puts everything back where the runtime has it. `pourTiltDeg` is the cue's
-   * tilt (30°), deeper while a mouse pour stroke is dragged down.
+   * tilt (30°), deeper while a hand pour stroke is lowered. A move the pointer makes smoothly is drawn at once; a jump
+   * in the aim (onto or off another item's surface, to a seat, or the pick-up itself) glides over about 150 ms, and
+   * under reduced motion is drawn at once too (scene/carryEase.ts).
    */
   previewCarry(instanceId: string, xMm: number, yMm: number, liftMm: number, pourToward?: string, pourTiltDeg = 30): void {
+    const view = this.items.get(instanceId);
+    if (!view) return;
+    // Drawn eased across a jump in the aim (scene/carryEase.ts); `carried` and the caller's point stay the aim itself.
+    const goal: CarryPose = { xMm, yMm, liftMm, tiltDeg: pourToward ? pourTiltDeg : 0 };
+    const ease = this.carryEase?.instanceId === instanceId ? this.carryEase : undefined;
+    let offset: CarryPose;
+    if (this.options.reducedMotion) offset = ZERO_POSE;
+    else if (ease) offset = absorbJump(ease.offset, ease.goal, goal);
+    else {
+      // Picked up: it glides from where it is drawn now (its rest, its seat, or its spot on the shelf) to the aim.
+      const at = view.root.position;
+      offset = { xMm: at.x / MM - xMm, yMm: -at.z / MM - yMm, liftMm: at.y / MM - carriedOriginLiftMm(view.entry, 0) - liftMm, tiltDeg: 0 };
+    }
+    // While a pour cue tilts back upright, the item keeps facing the target it has left.
+    this.carryEase = { instanceId, goal, offset, pourToward, easingToward: pourToward ?? ease?.pourToward ?? ease?.easingToward };
+    this.carried = { instanceId, position: toWorld(xMm, yMm), lift: liftMm };
+    this.drawCarryEase();
+  }
+
+  /** Draw the carried item at its aim plus what is left of its glide. */
+  private drawCarryEase(): void {
+    const ease = this.carryEase;
+    if (!ease) return;
+    const pose = addPose(ease.goal, ease.offset);
+    const toward = ease.pourToward ?? (pose.tiltDeg > 0.5 ? ease.easingToward : undefined);
+    this.poseCarried(ease.instanceId, pose.xMm, pose.yMm, pose.liftMm, toward, Math.max(0, pose.tiltDeg));
+  }
+
+  /** Pose a carried item at a bench point, lifted, with what is locked to it (`previewCarry`'s drawing). */
+  private poseCarried(instanceId: string, xMm: number, yMm: number, liftMm: number, pourToward: string | undefined, pourTiltDeg: number): void {
     const view = this.items.get(instanceId);
     if (!view) return;
     const base = toWorld(xMm, yMm);
@@ -2011,19 +2077,21 @@ export class BenchEngine {
     }
     this.itemLayer.updateMatrixWorld(true);
     if (this.toolHeld?.toolId === instanceId) this.poseToolHeld();
-    this.carried = { instanceId, position: base, lift: liftMm };
     this.signals.setFootprint(base, this.footprintRadius(instanceId));
     this.shadowsDirty = true;
     this.requestRender();
   }
 
   /**
-   * While an item is held, a one-finger touch drag must carry it, not orbit the camera; mouse
-   * orbiting is on the right button and unaffected (handoff §5.9, §5.19).
+   * While an item is held, a drag carries it and the camera stays still (handoff §5.9, §5.19): a one-finger touch
+   * drag does not move the view, and a left-button slide the same press began is dropped, whichever listener heard
+   * the press first. Pointer capture is left to the carry, which set it on the same canvas.
    */
   holdCameraInput(held: boolean): void {
     this.cameraHeld = held;
-    if (held) this.touchGesture = undefined;
+    if (!held) return;
+    this.touchGesture = undefined;
+    if (this.camDrag?.button === 0) this.camDrag = undefined;
   }
 
   /**
@@ -2036,6 +2104,7 @@ export class BenchEngine {
       ? { instanceId: carried.instanceId, position: carried.root.position.clone(), quaternion: carried.root.quaternion.clone(), at: performance.now() }
       : undefined;
     this.carried = undefined;
+    this.carryEase = undefined;
     this.signals.setFootprint(null);
     this.signals.setTarget(null);
     this.requestRender();
@@ -2574,7 +2643,10 @@ export class BenchEngine {
       }
       if (e.button === 0) {
         const p = point(e);
-        if (!(this.canSlideBench?.() ?? false) || this.pick(e.clientX, e.clientY) || this.pickControl(e.clientX, e.clientY)) return;
+        // A press on an item on the shelf or at the side station takes it (useBenchCarry), so it never slides the bench:
+        // the slide followed the pointer along with the item carried from the shelf.
+        if (this.cameraHeld || !(this.canSlideBench?.() ?? false) || this.pick(e.clientX, e.clientY) || this.pickControl(e.clientX, e.clientY)
+          || this.pickShelf(e.clientX, e.clientY)) return;
         if (!this.anchor(p.x, p.y)) return;
         this.camDrag = { id: e.pointerId, button: 0, mode: "slide", x: p.x, y: p.y, startX: p.x, startY: p.y, drag: false };
         canvas.setPointerCapture(e.pointerId);
@@ -2597,6 +2669,12 @@ export class BenchEngine {
       const d = this.camDrag;
       if (!d || d.id !== e.pointerId) return;
       const p = point(e);
+      if (this.cameraHeld) {
+        // An item is carried: the view stays still and only the item moves.
+        d.x = p.x;
+        d.y = p.y;
+        return;
+      }
       if (!d.drag && Math.hypot(p.x - d.startX, p.y - d.startY) > MANUAL.dragPx) {
         d.drag = true;
         this.beginManualCamera();

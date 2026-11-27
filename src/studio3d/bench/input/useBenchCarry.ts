@@ -34,6 +34,10 @@ import { getActions, getProcess } from "../../../runtime/createRuntime";
  * Releasing over a panel or the dock changes nothing, as releasing off the 2D workbench does.
  */
 export interface CarryCallout {
+  /**
+   * Where the callout was when its text or kind last changed, over the canvas. The player docks it and draws only
+   * the text and kind, so moves that change neither set no state (`setCallout`).
+   */
   x: number;
   y: number;
   text: string;
@@ -135,7 +139,16 @@ export const useBenchCarry = (engine: BenchEngine | undefined, player: Player3DC
   const carryRef = useRef<Carry | undefined>(undefined);
   const mouseIgnoredRef = useRef(mouseIgnored);
   mouseIgnoredRef.current = mouseIgnored;
-  const [callout, setCallout] = useState<CarryCallout>();
+  const [callout, setCalloutState] = useState<CarryCallout>();
+  // A carry used to set a new callout on every pointer move, re-rendering the whole player each time (and, through the
+  // listeners below, releasing the camera hold): one that says the same thing as the last sets no state.
+  const calloutRef = useRef<CarryCallout | undefined>(undefined);
+  const setCallout = useCallback((next: CarryCallout | undefined) => {
+    const prev = calloutRef.current;
+    if (prev === next || (prev && next && prev.text === next.text && prev.kind === next.kind)) return;
+    calloutRef.current = next;
+    setCalloutState(next);
+  }, []);
   // What is being carried, by definition (the tool's guidance follows it); undefined when nothing is.
   const [carriedDefinitionId, setCarriedDefinitionId] = useState<string>();
   const carrying = Boolean(carriedDefinitionId);
@@ -852,6 +865,13 @@ export const useBenchCarry = (engine: BenchEngine | undefined, player: Player3DC
     engine.previewCarry(carry.instanceId, drawAt.xMm, drawAt.yMm, Math.max(0, lowered), carry.pourToward, 30 + 30 * depth);
   }, [engine, toolTransfer]);
 
+  // The latest of what the canvas listeners below call. They are attached once per engine: attached afresh on every
+  // render (the player is a new object each render, and a carry re-rendered it on every move), their cleanup released
+  // the camera hold in the middle of a carry, so a touch drag moved the view as well as the item, and it dropped a touch
+  // press's 300 ms hold timer.
+  const live = useRef({ cancel, carryToPointer, heldBack, onBusyPress, onControl, onHover, onTap, overflowRefused, putBack, release, scene });
+  live.current = { cancel, carryToPointer, heldBack, onBusyPress, onControl, onHover, onTap, overflowRefused, putBack, release, scene };
+
   // Pointer handling on the canvas: drag and drop (decided 2026-10-22). A mouse press selects the item, or acts on it
   // at an invert, swirl, oven or burner step, at once; moved 4 px with the button held it becomes a carry, and letting
   // go acts where it is. Touch presses and holds 300 ms first (§5.6). Either way, letting go over a panel or the dock
@@ -871,7 +891,7 @@ export const useBenchCarry = (engine: BenchEngine | undefined, player: Player3DC
      * where it is let go; a click (or a tap) places it in its slot.
      */
     const takeFromShelf = (shelfItem: SceneItem, event: PointerEvent) => {
-      if (carryRef.current) cancel();
+      if (carryRef.current) live.current.cancel();
       carryRef.current = { kind: "tray", via: "pointer", definitionId: shelfItem.definitionId, instanceId: shelfItem.instanceId,
         pressedAt: { x: event.clientX, y: event.clientY } };
       setCarrying(true);
@@ -881,6 +901,7 @@ export const useBenchCarry = (engine: BenchEngine | undefined, player: Player3DC
     };
 
     const down = (event: PointerEvent) => {
+      const { cancel, heldBack, onBusyPress, onControl, onTap, overflowRefused, scene } = live.current;
       // Nothing is picked up while a committed pour is still being drawn; reaching for the beaker while
       // the filter drains is refused as an overflow.
       if (event.button !== 0) return;
@@ -920,11 +941,12 @@ export const useBenchCarry = (engine: BenchEngine | undefined, player: Player3DC
         if (carry?.kind === "bench" && !carry.active) {
           carry.active = true;
           setCarrying(true);
-          carryToPointer(carry.startX, carry.startY);
+          live.current.carryToPointer(carry.startX, carry.startY);
         }
       }, 300);
     };
     const move = (event: PointerEvent) => {
+      const { carryToPointer, heldBack, onControl, onHover } = live.current;
       if (event.pointerType === "mouse" && mouseIgnoredRef.current?.()) return;
       const carry = carryRef.current;
       if (!carry || carry.via !== "pointer") {
@@ -959,6 +981,7 @@ export const useBenchCarry = (engine: BenchEngine | undefined, player: Player3DC
       carryToPointer(event.clientX, event.clientY);
     };
     const up = (event: PointerEvent) => {
+      const { cancel, onControl, onTap, putBack, release } = live.current;
       const carry = carryRef.current;
       window.clearTimeout(holdTimer);
       engine.holdCameraInput(false);
@@ -985,11 +1008,11 @@ export const useBenchCarry = (engine: BenchEngine | undefined, player: Player3DC
     };
     const key = (event: KeyboardEvent) => {
       const carry = carryRef.current;
-      if (event.key === "Escape" && carry && !(carry.kind === "bench" && carry.via === "keyboard")) cancel();
+      if (event.key === "Escape" && carry && !(carry.kind === "bench" && carry.via === "keyboard")) live.current.cancel();
     };
     // A keyboard carry belongs to the focused bench; leaving it drops the carry without committing.
     const blur = () => {
-      if (carryRef.current?.kind === "bench" && carryRef.current.via === "keyboard") cancel();
+      if (carryRef.current?.kind === "bench" && carryRef.current.via === "keyboard") live.current.cancel();
     };
     canvas.addEventListener("pointerdown", down);
     canvas.addEventListener("blur", blur);
@@ -1007,7 +1030,7 @@ export const useBenchCarry = (engine: BenchEngine | undefined, player: Player3DC
       window.removeEventListener("pointercancel", up);
       window.removeEventListener("keydown", key);
     };
-  }, [cancel, carryToPointer, engine, heldBack, onBusyPress, onControl, onHover, onTap, overflowRefused, putBack, release, scene]);
+  }, [engine, setCallout, setCarrying]);
 
   /** Whether a bench item can be carried now: probes move only as part of their interaction (parity). */
   const canCarry = useCallback((instanceId: string): boolean => {

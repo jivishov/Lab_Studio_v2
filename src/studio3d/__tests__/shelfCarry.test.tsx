@@ -43,9 +43,10 @@ const fakeEngine = () => {
   return { engine, where, canvas };
 };
 
-const setUp = () => {
+const setUp = (onRender?: () => void) => {
   const fake = fakeEngine();
   const hook = renderHook(() => {
+    onRender?.();
     const player = usePlayer3D(filtrationTechnique);
     const carry = useBenchCarry(fake.engine as unknown as BenchEngine, player, () => undefined);
     return { player, carry };
@@ -103,6 +104,31 @@ describe("taking an item off the shelf", () => {
     expect(t.engine.sync).toHaveBeenCalled();
     // Announced on a short timer (usePlayer3D's announce).
     await waitFor(() => expect(t.hook.result.current.player.announcement).toMatch(/^Put back on the shelf\. Nothing moved\./));
+  });
+
+  it("with the mouse: the camera stays held for the whole drag, however often the player redraws", () => {
+    const t = setUp();
+    t.press(100, 80);
+    expect(t.engine.holdCameraInput).toHaveBeenLastCalledWith(true);
+    t.move(300, 400);
+    t.move(320, 410);
+    t.hook.rerender();
+    // The pointer listeners are attached once per engine, so a redraw no longer lets the view slide with the item.
+    expect(t.engine.holdCameraInput).not.toHaveBeenCalledWith(false);
+    t.up(320, 410);
+    expect(t.engine.holdCameraInput).toHaveBeenLastCalledWith(false);
+  });
+
+  it("with the mouse: dragging over the same kind of spot redraws the item, not the player", () => {
+    let renders = 0;
+    const t = setUp(() => { renders += 1; });
+    t.press(100, 80);
+    t.move(300, 400);
+    const drawn = renders;
+    for (let step = 1; step <= 5; step += 1) t.move(300 + step * 10, 400 + step * 5);
+    expect(t.engine.previewCarry).toHaveBeenCalledTimes(6);
+    // The callout's words and kind are unchanged, so it is not set again (the player docks it).
+    expect(renders).toBe(drawn);
   });
 
   it("with the mouse: Esc while dragging puts it back", () => {

@@ -1,4 +1,4 @@
-import { useContext, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Fragment, useContext, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { equipmentById } from "../../equipment/catalog";
 import { downloadJson } from "../../studio/importExport";
 import { benchPositionWords } from "../adapters/benchCoordinates";
@@ -247,6 +247,14 @@ export const catalogueSpecs = (definitionId: string): string[] => {
   return specs;
 };
 
+/**
+ * A file path with a line-break opportunity after each slash, so a long generator path wraps between its folders
+ * inside the Examine card instead of running past its edge; the text, and what is copied, are unchanged.
+ */
+export const breakablePath = (path: string) => path.split("/").map((part, i, parts) => (
+  <Fragment key={i}>{part}{i < parts.length - 1 ? <>/<wbr /></> : null}</Fragment>
+));
+
 /** Examine (§5.8): the camera moves, the item does not. */
 export const ExamineCard = ({ item, holderLabel, onClose, onEyeLevel }: {
   item: SceneItem;
@@ -279,7 +287,7 @@ export const ExamineCard = ({ item, holderLabel, onClose, onEyeLevel }: {
         {item.scenery ? <p className="s3d-small">Stands in a rack <span className="s3d-chip s3d-chip--neutral">Scenery</span></p> : null}
         {item.benchScenery && item.placement.kind === "bench" ? <p className="s3d-small">Lies on a white tile <span className="s3d-chip s3d-chip--neutral">Scenery</span></p> : null}
         {onEyeLevel && item.contents.kind === "liquid" ? <button type="button" className="s3d-button" onClick={onEyeLevel}><Icon name="eye" />Eye level</button> : null}
-        <p className="s3d-small s3d-examine__prov">3D model built in Blender · <span className="s3d-mono">{entry?.provenance.generator ?? "no model yet"}</span></p>
+        <p className="s3d-small s3d-examine__prov">3D model built in Blender · <span className="s3d-mono">{entry ? breakablePath(entry.provenance.generator) : "no model yet"}</span></p>
       </div>
     </section>
   );
