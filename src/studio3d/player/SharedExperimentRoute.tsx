@@ -6,9 +6,11 @@ import {
   encodeSharePayload,
   openShared,
   readSharedText,
+  SHARED_TOO_LARGE,
   type OpenedShared,
   type SharedExperiment,
 } from "../experiment/share";
+import { FILE_LIMITS, tooLargeToRead } from "../experiment/fileLimits";
 import { load3DCatalogue } from "../labs3d";
 import { studio3DFallbackHash, studio3DRouteHash } from "../routes3d";
 import { Icon } from "../ui/Icon";
@@ -175,6 +177,10 @@ export const Home3D = () => {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
+    if (tooLargeToRead(file, FILE_LIMITS.shared)) {
+      setMessage(SHARED_TOO_LARGE);
+      return;
+    }
     let text: string;
     try {
       text = await file.text();

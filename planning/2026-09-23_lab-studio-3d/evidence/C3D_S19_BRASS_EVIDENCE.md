@@ -95,3 +95,35 @@ juice titration's is (C26). That was pack 7's own experiment, not brass, and is 
   not as copper(II) nitrate; the readings come from the experiment's prepared values, as in the other absorbance
   experiments, not from the copper in the tube.
 - **Not looked at in a browser.**
+
+## Changed 2026-11-27: H7 of the fidelity review of S00–S20
+
+Taken under Emil's words of 2026-11-27, "Go with your recommendations and ask if only you can't decide confidently"
+(recorded in `DECISIONS.md`). The limits above that say otherwise are superseded by this section.
+
+- **The teacher dissolves the brass.** The Dissolve a Metal in Acid part is gone from the experiment, and with it the
+  15.8 M nitric acid bottle, its 25 mL cylinder, the stirring rod and the acid-volume setting. The student weighs the
+  brass and works out the acid the teacher needs; the teacher's step ("Your teacher dissolves the brass") is an
+  approval. The digestion beaker starts on the bench with the teacher's digest, diluted with 50 mL of water as in the
+  2D technique: 56 mL holding 1.05 g of copper, the same contents Rinse a Solution into a Volumetric Flask has on its
+  own practice bench. The safety note, the hazards and the hood step now say only the teacher handles the
+  concentrated acid. Left as it is: the weighed brass stays in its boat on the bench, since no part hands it to the
+  teacher.
+- **Standards a 10 mL cylinder can measure.** The parts library has no graduated pipette or burette that delivers a
+  measured volume into a test tube, so the standards are 8.0, 6.0, 4.0 and 2.0 mL of the 0.400 M standard made up to
+  10.0 mL: 0.320, 0.240, 0.160 and 0.0800 M, on the cylinder's 0.2 mL lines. The old series (0.625, 1.25, 2.50 and
+  5.00 mL) could not be measured with it. The ids follow the concentrations (`standard-0320`, `read-0320` and so on).
+- **Where the numbers come from.** The first readings (0.055, 0.110, 0.222, 0.442 and 0.887 for the standards, 0.366
+  for the unknown) are from Emil's copper-in-brass app (C50). Neither that app nor the 2D lab's files
+  (`public/labs/brass-colorimetry.json`, `public/techniques/brass-spectrophotometry.json`) hold them in this
+  repository, so they stay unsourced here. The new standards' readings are worked out from the line through those
+  first readings (slope 2.21823 per M, intercept -0.000625) and rounded to 0.001: 0.177, 0.354, 0.532, 0.709 and
+  0.887. The line through them has slope 2.21875, intercept -0.0007
+  and R squared 0.999999, and gives 0.165273 M, 1.05025 g and 70.0164% copper. That a slope of about 2.2 per M fits
+  copper(II) at 635 nm, on the side of a band whose molar absorptivity is about 12 per M per cm near 800 nm, is an
+  inference, not a sourced value.
+- **The wavelength stays 635 nm, with a note.** At about 800 nm, copper(II)'s maximum, the 0.400 M standard would read
+  near 4.8, far above what the photometer can read well, so moving there would mean diluting every standard and the
+  unknown. The proposal step and the wavelength setting's help now say so.
+- Composed with the parts library (no play): no warnings, 120 steps. `brassColorimetry.test.ts` expects 120 steps and
+  the new results; written, not run.

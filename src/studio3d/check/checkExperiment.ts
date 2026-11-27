@@ -194,8 +194,11 @@ const TIMES: Record<number, string> = { 2: "twice", 3: "three times", 4: "four t
 /**
  * The starting bench, when it is past a line in `benchBudget.ts` (S18): a warning, never an error, since a heavy bench
  * that works is the teacher's choice. It gives the bench's counts, the line it crossed and its three heaviest kinds.
- * The lines are provisional until Emil agrees them or a measurement replaces them.
+ * The lines are provisional until Emil agrees them or a measurement replaces them, and the message says so (M9 of the
+ * S00–S20 fidelity review, 2026-11-27).
  */
+export const PROVISIONAL_LINES = "These lines are provisional: how fast a bench draws has not yet been measured on a student's device.";
+
 export const heavyBenchFinding = (cost: BenchCost): Finding | undefined => {
   const crossed = (line: BenchLine) => [
     ...(cost.triangles > line.triangles ? [`${COUNT.format(line.triangles)} triangles`] : []),
@@ -211,7 +214,7 @@ export const heavyBenchFinding = (cost: BenchCost): Finding | undefined => {
   return {
     severity: "warning",
     kind: "heavy-bench",
-    message: `${lead}: at the start it draws ${COUNT.format(cost.triangles)} triangles in ${COUNT.format(cost.draws)} draws, past the ${past.length > 1 ? "lines" : "line"} of ${listText(past)} (${TIMES[line.multiple] ?? `${line.multiple} times`} the heaviest experiment that ships). The heaviest items are ${listText(items)}.`,
+    message: `${lead}: at the start it draws ${COUNT.format(cost.triangles)} triangles in ${COUNT.format(cost.draws)} draws, past the ${past.length > 1 ? "lines" : "line"} of ${listText(past)} (${TIMES[line.multiple] ?? `${line.multiple} times`} the heaviest experiment that ships). The heaviest items are ${listText(items)}. ${PROVISIONAL_LINES}`,
   };
 };
 

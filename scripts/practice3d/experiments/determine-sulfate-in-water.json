@@ -3,7 +3,7 @@
   "formatVersion": 1,
   "id": "determine-sulfate-in-water",
   "title": "Determine Sulfate in Water",
-  "description": "Measure a water sample, precipitate its sulfate as barium sulfate, filter, dry and weigh the solid, and calculate the sulfate in mg/L.",
+  "description": "Measure a water sample, precipitate its sulfate as barium sulfate, filter, dry and weigh the solid, and calculate the sulfate in mg/L. This is a simplified version of the standard method: the sample is not acidified with hydrochloric acid, the precipitate is not digested (kept hot so its crystals grow) before filtering, and the solid is dried in an oven instead of ignited in a crucible. A laboratory analysis does all three for a more exact result.",
   "audience": "Introductory chemistry students",
   "learningGoals": [
     "Measure a liquid sample with a graduated cylinder",
@@ -563,12 +563,12 @@
           "sulfateMolarMass": {
             "value": 96.06,
             "label": "Molar mass of sulfate, SO4 2− (g/mol)",
-            "source": "CIAAW abridged standard atomic weights (Atomic Weights 2021): S 32.06, O 15.999; 32.06 + 4 × 15.999 = 96.056, rounded to 96.06"
+            "source": "IUPAC atomic weights of the elements 2007, as the 3D chemistry tables give them (src/studio3d/chemistry/atomicMasses.json): S 32.065, O 15.9994; 32.065 + 4 × 15.9994 = 96.0626, rounded to 96.06"
           },
           "bariumSulfateMolarMass": {
             "value": 233.39,
             "label": "Molar mass of barium sulfate, BaSO4 (g/mol)",
-            "source": "CIAAW abridged standard atomic weights (Atomic Weights 2021): Ba 137.33; 137.33 + 96.056 = 233.386, rounded to 233.39"
+            "source": "IUPAC atomic weights of the elements 2007, as the 3D chemistry tables give them (src/studio3d/chemistry/atomicMasses.json): Ba 137.327; 137.327 + 96.0626 = 233.3896, rounded to 233.39"
           }
         },
         "decimalPlaces": 2,
@@ -663,7 +663,7 @@
       "unit": "min",
       "min": 10,
       "max": 15,
-      "help": "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes."
+      "help": "Dry for 10 to 15 minutes; the second stage is 5 minutes."
     }
   ],
   "rules": [

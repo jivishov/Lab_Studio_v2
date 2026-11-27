@@ -199,6 +199,16 @@ const isText = (value: unknown): value is string => typeof value === "string" &&
 const isTextList = (value: unknown): value is string[] => Array.isArray(value) && value.every((entry) => typeof entry === "string");
 const isTextRecord = (value: unknown): boolean => isObj(value) && Object.values(value).every((entry) => typeof entry === "string");
 
+/**
+ * The most parts, groups of lab steps and lab steps an experiment may have (M10 of the S00–S20 fidelity review,
+ * 2026-11-27), so a damaged or hostile file cannot make the build resolve and play without end. The largest
+ * experiment so far has 24 parts, 7 groups and 32 lab steps. The Studio refuses an edit that would go past them
+ * (`experimentEdits.ts`), so a draft never becomes one that cannot be read back.
+ */
+export const MAX_PARTS = 100;
+export const MAX_STEP_GROUPS = 100;
+export const MAX_LAB_STEPS = 400;
+
 /** How a list entry is named in a message: by its id when it has one, else by its place. */
 const named = (noun: string, entry: unknown, index: number, key = "id"): string =>
   isObj(entry) && isText(entry[key]) ? `The ${noun} "${entry[key]}"` : `${noun[0].toUpperCase()}${noun.slice(1)} ${index + 1}`;
@@ -219,6 +229,13 @@ export const documentShapeProblems = (raw: unknown): string[] => {
   for (const key of ["bench", "parts", "setup", "rules"] as const) if (!Array.isArray(raw[key])) problems.push(`The experiment has no list of ${key}.`);
   for (const key of ["steps", "chromatographyModels", "titrationModels", "kineticsModels"] as const) if (raw[key] !== undefined && !Array.isArray(raw[key])) problems.push(`The experiment's ${key} must be a list.`);
   if (raw.modelAnswers !== undefined && !isTextRecord(raw.modelAnswers)) problems.push("The experiment's model answers must each be text.");
+  if (problems.length) return problems;
+  // Size limits come first, so a huge file is refused before its entries are looked at.
+  const groups = (raw.steps as unknown[] | undefined) ?? [];
+  const labSteps = groups.reduce<number>((count, group) => count + (isObj(group) && Array.isArray(group.steps) ? group.steps.length : 0), 0);
+  if ((raw.parts as unknown[]).length > MAX_PARTS) problems.push(`The experiment has ${(raw.parts as unknown[]).length} parts; an experiment may have at most ${MAX_PARTS}.`);
+  if (groups.length > MAX_STEP_GROUPS) problems.push(`The experiment has ${groups.length} groups of lab steps; an experiment may have at most ${MAX_STEP_GROUPS}.`);
+  if (labSteps > MAX_LAB_STEPS) problems.push(`The experiment has ${labSteps} lab steps; an experiment may have at most ${MAX_LAB_STEPS}.`);
   if (problems.length) return problems;
 
   const twice = (noun: string, ids: unknown[]) => {

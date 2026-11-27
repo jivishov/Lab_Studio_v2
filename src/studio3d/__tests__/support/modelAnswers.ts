@@ -9,8 +9,9 @@ import { join } from "node:path";
  * Since stage S07 (2026-11-10) each experiment document holds its own (`modelAnswers`, written in
  * `scripts/practice3d/experiments/`). This reads them from the shipped documents, `public/labs-3d/documents/`, for
  * each experiment `public/labs-3d/index.json` lists; one that asks for no free text has none. Used by `lab3d.test.ts`,
- * `goldenLabs.test.ts`, `acceptance.test.ts` and `c3d:check`, each run from the repository's root, as
- * `support/bundledFiles.ts` reads `public/`.
+ * `goldenLabs.test.ts`, `acceptance.test.ts` and others, each run from the repository's root, as
+ * `support/bundledFiles.ts` reads `public/`. `c3d:check` reads the same answers through `check/shipped.ts`
+ * (`shippedModelAnswers`), so no script imports a test file.
  */
 const readLabs = (...path: string[]): unknown => JSON.parse(readFileSync(join(process.cwd(), "public", "labs-3d", ...path), "utf8"));
 

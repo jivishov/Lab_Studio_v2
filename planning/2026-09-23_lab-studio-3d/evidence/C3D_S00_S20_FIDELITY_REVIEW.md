@@ -14,7 +14,7 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
 | `c3d:costs:check` | passes |
 | `content:check` | 22 violations, the same as the baseline |
 | `validate_equipment3d.py` on the glassware packs | passes |
-| `capabilities:check` | **fails** (see H1) |
+| `capabilities:check` | **fails** (see H1; passes since H1 was fixed, 2026-11-27) |
 
 **Not run, by policy:**
 - vitest, including the acceptance, registry and agreement tests;
@@ -74,9 +74,10 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
 
 ### High
 
-- [ ] **H1. The capability manifest has drifted, so `capabilities:check` fails (checked).**
+- [x] **H1. The capability manifest has drifted, so `capabilities:check` fails (checked). Fixed 2026-11-27.**
   - In `public/capabilities/v2/manifest.json`, "Foam cup calorimeter" is missing `"pourable"`. The manifest was last rebuilt in `fadde4e` (S15), and the S19 commit `bd432f8` then changed the catalogue entry.
   - Fix: regenerate the manifest, which needs your yes under B4/C13. Then add `capabilities:check` to the per-pack check list so this cannot recur.
+  - Done (decided 2026-11-27 on the recommendation, recorded in `DECISIONS.md`): `npm run capabilities:generate` added the one missing `"pourable"` line, and `capabilities:check` exits 0. The plan folder's `WORKING_RULES.md` and S19 stage brief now list it with the per-pack checks.
 - [x] **H2. The Studio editor ignores kinetics models (checked). Fixed 2026-11-27.**
   - In `src/studio3d/studio/experiment/experimentEdits.ts:149-171`, `addPart` skips any part that has neither a chromatography nor a titration model (`if (!model && !titration) continue;`). `removePart` (around lines 278–305) also ignores `kineticsModels`.
   - Result: "Collect a Gas in a Syringe", added in the Studio, does not build.
@@ -125,14 +126,24 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
     - The Studio's results reader has the value without its step. It takes the places from the number, to four at most.
   - Side effect, intended: any 3D reading whose step is finer than the 2D formatter now shows those places too. For example, a burette read to 0.01 mL shows "20.35 mL", not "20.4 mL" (see M11).
   - New test `readingText.test.ts` (written, not run).
-- [ ] **H6. Weak-acid and weak-base pH curves end before half-equivalence (checked, C28).**
+- [x] **H6. Weak-acid and weak-base pH curves end before half-equivalence (checked, C28). Fixed 2026-11-27; shared code, decided on the recommendation.**
   - The curves can stop at about 7 mL, while equivalence is at 20 mL, so the experiment cannot show pKa at half-equivalence.
   - This was parked with your yes. I recommend reopening it.
-- [ ] **H7. The brass experiment's safety story contradicts itself (text conflict checked; the rest reported).**
+  - Fix: C28 is reopened. The formal titration's decide-curve step (`src/runtime/titrationProcedure.ts`) takes an opt-in parameter, `minimumEquivalenceMultiple`. A trial that sets it is finished only once the titrant added is at least that multiple of its equivalence volume. No 2D content sets it.
+    - Record an Indicator-Free pH Curve sets it from a new teacher setting, default 1.2 (24 mL for 25 mL of the 0.08 M acetic acid). Its words now say to go well past the steep change. The parts library and `S19_titration_curves.experiment.json` were rebuilt.
+    - The model answers' end points (31.1, 26.1 and 24.85 mL) are already past 1.2 times their equivalence, so they are unchanged.
+    - New tests in `titrationProcedure.test.ts` (written, not run). Recorded in `DECISIONS.md`.
+- [x] **H7. The brass experiment's safety story contradicts itself (text conflict checked; the rest reported). Fixed 2026-11-27, decided on the recommendation.**
   - **Concentrated acid.** The text says "in a classroom your teacher does these steps", but the student's parts handle "Nitric acid, 15.8 M - fume hood only", and no part is limited to the teacher. Either give the step to the teacher or start the student from the dissolved solution.
   - **Unmeasurable volumes.** The standards need 0.625, 1.25, 8.75 and 9.375 mL, which a 10 mL cylinder graduated in 0.2 mL cannot measure. Use a pipette or burette, or round the volumes.
   - **Unsourced numbers.** The source cited for the brass numbers is not in the repo.
   - **Wavelength.** 635 nm is on the shoulder of the Cu²⁺ band, whose λmax is about 800 nm. This needs a decision or a note to students.
+  - Fix, in `evidence/S19_brass_colorimetry.experiment.json` (details in `C3D_S19_BRASS_EVIDENCE.md`, "Changed 2026-11-27"):
+    - The student starts from the teacher's diluted digest. The teacher dissolves the brass in the fume hood, and no student part handles the 15.8 M acid. The student still weighs the brass.
+    - The standards are the 0.400 M stock and dilutions of 8 + 2, 6 + 4, 4 + 6 and 2 + 8 mL (0.320, 0.240, 0.160 and 0.0800 M), which the 10 mL cylinder can measure. No pipette or burette part delivers into a test tube. The readings and answers were worked out again from the same calibration line.
+    - The evidence note now says the numbers are unsourced: they come from Emil's copper-in-brass app (C50), which is not in the repo.
+    - 635 nm is kept, with a note to students: at about 800 nm the 0.400 M standard would read about 4.8.
+    - It composes with no warnings, in 120 steps. `brassColorimetry.test.ts` is updated (written, not run). Recorded in `DECISIONS.md`.
 - [x] **H8. The 3D hand warmer has dropped the 2D safety lines (checked). Fixed 2026-11-27.** The 3D `safetyNotes` lacked two lines that `public/labs/hand-warmer-calorimetry.json:12,14` has:
   - protective gloves;
   - "Keep ammonium nitrate away from heat and ignition sources."
@@ -149,11 +160,14 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
   - Fix: `newExperimentId()` gives each new experiment `untitled-experiment-` plus 8 random hex digits.
   - The Studio's "New experiment" check (`Studio3D.tsx`) compares with the id set aside, so an already blank experiment is still left alone.
   - New test in `experimentEdits.test.ts` (written, not run).
-- [ ] **M2. A precipitation message is hard-coded (checked).** `src/runtime/reducer.ts:2091` always says "…the white precipitate grows as you stir." It should come from the part's wording or from the product's colour.
+- [x] **M2. A precipitation message is hard-coded (checked). Fixed 2026-11-27; shared code, approved in the recommendations.** `src/runtime/reducer.ts:2091` always says "…the white precipitate grows as you stir." It should come from the part's wording or from the product's colour.
+  - Fix: each portion says its step's own wording, such as the part's "a {{word.colour}} precipitate forms". A step with none gets the message with no colour named. Only 3D parts add a reagent in portions, so 2D is unchanged. New test in `pack2Practice.test.ts` (written, not run). Recorded in `DECISIONS.md`.
 - [ ] **M3. Model abilities do not cover the S19 operation kinds (checked).**
   - `stepNeeds` in `src/studio3d/equipment3d/modelAbilities.ts` covers only `benchOperation` and `chromatography`. Shipped content also uses `titrationOperation` (7 files), `mixOperation` (14), `photometerOperation` (8) and `phProbeOperation` (3).
   - `abilitiesNeeded` in `specialise.ts:299-341` passes `canShow` for only pour, fill and measure-volume, which is S04's table, not S14's single table.
-- [ ] **M4. The rainbow model answer reads an unreadable thermometer (checked).** The answer reads the glass thermometer "at eye level", but C58 says that thermometer cannot be read.
+- [x] **M4. The rainbow model answer reads an unreadable thermometer (checked). Fixed 2026-11-27.** The answer read the glass thermometer "at eye level", but C58 says that thermometer cannot be read.
+  - Fix: in `evidence/S19_equilibrium_rainbow.experiment.json` the bath check now asks for the temperature the teacher gives, and the model answer records it that way and says the scale cannot be read on screen.
+  - New expectations in `equilibriumRainbow.test.ts` (written, not run).
 - [x] **M5. The kind noun is lowercased wrongly (checked). Fixed 2026-11-27.** `kindNoun` (`specialise.ts:89-93`) lowercased the last word of the label, so "0.100 M NaOH" became "naoh".
   - Fix: a label that ends in a formula or symbol gives the last plain word of the id instead, so `naoh-bottle` is "bottle".
   - A scan of the catalogue found that this changes only `naoh-bottle`.
@@ -166,27 +180,32 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
   - It does not enforce the catalogue's min/max on values.
   - Capacity is checked per part, never summed across parts that share a vessel.
   - Hand-typed derived constants, such as 32.25, remain in the rules.
-- [ ] **M8. The S20 agreement test is half done (helpers checked).**
-  - It checks only that step changes are inside the contract, not the reverse, and only the branches the 3D experiments reach.
+- [ ] **M8. The S20 agreement test is half done (helpers checked). The helpers are fixed (2026-11-27); the test is still open.**
+  - Open: it checks only that step changes are inside the contract, not the reverse, and only the branches the 3D experiments reach.
   - Duplicated test helpers remain, although the evidence note says none do:
     - `stopperHandOn.test.tsx:24` (`readPublic`) and `:46` (`errors`) duplicate `support/publicFiles.ts:13` and `support/experimentLibrary.ts:33`;
     - `clone` is duplicated in `equipment3dRegistry.test.ts:11` and `modelAbilities.test.ts:18`.
-- [ ] **M9. The S18 bench-weight warning is unmeasured (reported).** The warning is live, but its weight lines were never measured, and the message does not say they are provisional. C17 said to measure first.
-- [ ] **M10. S13 sharing has gaps (reported).**
-  - Share links do not work in default builds: `VITE_STUDIO_3D_V1` defaults to false, so `#/3d/open` goes to the 2D home.
-  - The file size is checked only after `file.text()` has read the whole file.
-  - There is no limit on the number of parts or steps.
+  - Fixed 2026-11-27: `stopperHandOn.test.tsx` imports `readPublic`, `errors`, `evidence` and `labOf` from the support files, and `clone` is in `support/clone.ts` only.
+- [ ] **M9. The S18 bench-weight warning is unmeasured (reported). The wording is fixed (2026-11-27); measuring is still decision 7 in section 3.** The warning is live, but its weight lines were never measured, and the message does not say they are provisional. C17 said to measure first.
+  - Fix: the heavy-bench message now ends "These lines are provisional: how fast a bench draws has not yet been measured on a student's device." (`PROVISIONAL_LINES` in `checkExperiment.ts`); `benchCost.test.ts` expects it (not run).
+  - Decided 2026-11-27 (recorded in `DECISIONS.md`): the warning stays live with this wording. Measuring stays open; it needs a browser run on a student laptop.
+- [ ] **M10. S13 sharing has gaps (reported). The size checks are fixed (2026-11-27); the flag and hosting are still decision 6 in section 3.**
+  - Open: share links do not work in default builds: `VITE_STUDIO_3D_V1` defaults to false, so `#/3d/open` goes to the 2D home.
+  - Fixed: the file size is checked only after `file.text()` has read the whole file. Now every file the 3D app reads (a shared experiment, results, an experiment, a Studio import) is refused by its `file.size` before it is read (`experiment/fileLimits.ts`).
+  - Fixed: there is no limit on the number of parts or steps. `documentShapeProblems` now refuses more than 100 parts, 100 groups of lab steps or 400 lab steps (the largest experiment so far has 24, 7 and 32), before it looks at them, and the Studio's add-part and add-steps edits refuse to go past the same limits. New test in `experimentDocument.test.ts` (written, not run).
+  - Decided 2026-11-27 (recorded in `DECISIONS.md`): the flag stays off by default, and the share dialog now says the link needs a copy of Lab Studio with 3D turned on. Where shared experiments are hosted is still open.
 - [ ] **M11. Titration and heating technique fidelity (reported).**
   - Burette resolution is inconsistent: 0.01 mL in one place and 0.05 mL in another.
   - Conditioning is a single 1 mL pour straight into the open top, with no funnel and no draining.
   - There is no pipette pump, and no "no mouth pipetting" warning.
   - Heating's "constant mass" is the same value twice.
   - The heating calculation uses the planned sample mass, not the measured one.
-- [ ] **M12. Sulfate procedure fidelity (reported).**
-  - Simplifications are not disclosed to students: no HCl, no digestion, no ignition.
-  - The "Barium waste" safety step does not exist.
-  - The help text cites "Investigation 3".
-  - The experiment still uses the teacher's value rather than S17's worked-out mass.
+- [ ] **M12. Sulfate procedure fidelity (reported). The text is fixed (2026-11-27); the waste step and the mass are open.**
+  - Fixed: simplifications are not disclosed to students: no HCl, no digestion, no ignition. The experiment's description now says the sample is not acidified, the precipitate is not digested and the solid is dried in an oven, not ignited, and that a laboratory analysis does all three.
+  - Open: the "Barium waste" safety step does not exist.
+  - Fixed: the help text cites "Investigation 3". The drying part's default help and the sulfate experiment's help now read "Dry for 10 to 15 minutes; the second stage is 5 minutes." The 2D hard-water demo, which is Investigation 3, keeps its wording.
+  - Open: the experiment still uses the teacher's value rather than S17's worked-out mass.
+  - The text changes alter the sulfate experiment's compiled `sha256` in `src/studio3d/__tests__/golden/labs.json` (its end state should not change). Re-recording it needs `UPDATE_GOLDEN=1` and a test run, so it was not done under the validation policy.
 - [ ] **M13. Rate and extraction models (reported; two points are inferences).**
   - **Marble rate:**
     - the plateau is 70 mL, against about 310 mL in theory;
@@ -202,21 +221,23 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
   - precipitation: 0.8987 g of salt;
   - the waste beakers;
   - the cobalt portions.
+  - Decided 2026-11-27 (recorded in `DECISIONS.md`): it stays a warning until each leak is owned, then becomes blocking for 3D. The leaks are in the long-work group.
 - [ ] **M15. The S19 packs are unverified on screen and unshipped (shipping checked).**
   - No S19 pack had its 1536×864 browser look.
   - The experiments live only in `evidence/S19_*.experiment.json`.
   - The hard-water S19 experiment was built by an uncommitted scratchpad generator.
+  - Decided 2026-11-27 (recorded in `DECISIONS.md`): the S19 experiments stay as evidence only. The generator is now `scripts/practice3d/makeHardWaterAnalysisEvidence.py`, and it writes the evidence file byte for byte. The browser look is still unchecked.
 
 ### Low
 
 - [ ] **Auto-play (checked).** It sends `origin: "keyboard"` intents and does not call `stepRules.stepFlow`. The reducer still enforces prerequisites and the configuration lock (`reducer.ts:8314`, `:8420`).
-- [ ] **Checking and resolution:**
-  - `lostResults` in `checkPart` uses `nodeId ""`;
+- [ ] **Checking and resolution (two of four fixed 2026-11-27):**
+  - [x] `lostResults` in `checkPart` uses `nodeId ""`. Fixed: it reports the steps that recorded the lost result.
   - the c3d resolver skips `checkedTechnique` validation;
-  - `check.mts` imports a `__tests__` support file;
+  - [x] `check.mts` imports a `__tests__` support file. Fixed: it uses `shippedModelAnswers` in `src/studio3d/check/shipped.ts`.
   - conservation is checked per step, not per action.
-- [ ] **Editor:**
-  - the "older kind" notice shows on imported labs;
+- [ ] **Editor (one of three fixed 2026-11-27):**
+  - [x] the "older kind" notice shows on imported labs. Fixed: the notice and the "Flattened" badge show only for a draft with steps copied from a technique (`isFlattenedDraft` in `flowModel.ts`). New test in `studio3d.test.ts` (written, not run).
   - "Preview from here" is offered for parts only;
   - `instrumentInstanceId` is cleared only on the generic placement path.
 - [ ] **Models:**
@@ -224,19 +245,20 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
   - the 125 mL flask's scale stops at 100;
   - the 250 mL flask cites no catalogue entry;
   - the analytical balance reads 0.001 g.
-- [ ] **Chemistry text:**
-  - "0.1 M" is shown where 0.100 M is meant;
-  - Ka is inconsistent (1.8e-5 vs 1.753e-5);
+- [ ] **Chemistry text (two of four fixed and one decided 2026-11-27):**
+  - [x] "0.1 M" is shown where 0.100 M is meant. Fixed: a setup value written before " M" in a step's text is shown to three significant figures (`stepTextValue` in `repairs.ts`), so Dilute's stock reads "0.100 M". New test `stepTextValue.test.ts` (written, not run). The bonding safety note's "0.1 M", copied from 2D for qualitative reagents, is left as it is.
+  - [x] Ka is inconsistent (1.8e-5 vs 1.753e-5). Needs a decision: the shared `src/runtime/titrationProcedure.ts:19,23` pins 1.8e-5 for the formal weak-acid and weak-base contexts and refuses any other value, so 1.753e-5 everywhere needs a shared-code yes. The other way is to use 1.8e-5 in `indicatorTitration.mjs` and `phCurveTitration.mjs`. Decided 2026-11-27: no change. Each 3D titration keeps its 2D source lab's value, which the equality tests require, and the difference is 0.01 in pKa. Recorded in `DECISIONS.md`.
   - the crystal violet ε may be half the literature value (inference);
-  - the cited atomic-weight sources disagree (CIAAW vs IUPAC 2007).
+  - [x] the cited atomic-weight sources disagree (CIAAW vs IUPAC 2007). Fixed: the sulfate experiment's constants cite the IUPAC 2007 table, as `chemistry/substances.json` does, with the same sums (96.0626 and 233.3896 g/mol, rounded to 96.06 and 233.39).
 - [ ] **Content.** The vacuum pack dropped the 2D practice-yield steps without a note.
-- [ ] **Scripts.** Four orphan compatibility modules remain in `scripts/practice3d`: `dryingPractice.mjs`, `filtrationPractice.mjs`, `hardWaterCalculationPractice.mjs` and `measuringVolumeTwin.mjs`.
+- [x] **Scripts. Fixed 2026-11-27.** Four orphan compatibility modules remain in `scripts/practice3d`: `dryingPractice.mjs`, `filtrationPractice.mjs`, `hardWaterCalculationPractice.mjs` and `measuringVolumeTwin.mjs`.
+  - Fix: deleted. Each only re-exported a `parts/*.mjs` module, and nothing imported them.
 
 ---
 
 ## 3. Open issues and decisions that need your answer
 
-1. **Regenerate the capability manifest** (B4/C13), as in H1.
+1. **Regenerate the capability manifest** (B4/C13), as in H1. Done 2026-11-27 (H1).
 2. **Review the shared-code changes made without a personal yes.** These are:
    - C29–C58 and C61/C64, made under the 2026-11-24 standing instruction;
    - the titration changes to `checkPart` and auto-play;
@@ -249,11 +271,12 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
    - A2: confirm it and record it.
    - C65's fingerprint rewrite, which was made without a specific yes.
    - The 2026-11-11 approval of the `usePlayerRuntime.ts` `startState` change (S09, commit `596d2a8`).
-4. **Reopen C28** (H6)?
-5. **The S19 experiments:** ship them to `public/labs-3d`, or keep them as evidence only? Also commit or retire the scratchpad hard-water generator.
-6. **S13 sharing:** decide where shared experiments are hosted, and whether `VITE_STUDIO_3D_V1` should default on.
-7. **S18:** measure the bench-weight lines before the warning stays live (C17).
-8. **Conservation:** keep it as a warning, or make it blocking once the leaks in M14 are owned?
+   - Done 2026-11-27: all three are rows in `DECISIONS.md`, as facts, beside the rows for the decisions taken on the recommendations.
+4. **Reopen C28** (H6)? Done 2026-11-27: reopened and built (H6).
+5. **The S19 experiments:** ship them to `public/labs-3d`, or keep them as evidence only? Also commit or retire the scratchpad hard-water generator. Decided 2026-11-27: evidence only; the generator is kept as `scripts/practice3d/makeHardWaterAnalysisEvidence.py` (M15).
+6. **S13 sharing:** decide where shared experiments are hosted, and whether `VITE_STUDIO_3D_V1` should default on. Decided 2026-11-27: the flag stays off and the share dialog says so; hosting is still open (M10).
+7. **S18:** measure the bench-weight lines before the warning stays live (C17). Decided 2026-11-27: the warning stays live with its provisional wording; measuring is still to do (M9).
+8. **Conservation:** keep it as a warning, or make it blocking once the leaks in M14 are owned? Decided 2026-11-27: blocking for 3D once the leaks are owned (M14).
 9. **Unanswered stage questions:**
    - S08: should `scopedReference` be exported?
    - S10: items 1 and 3.
@@ -262,6 +285,7 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
    - S16: questions 2 and 3. The `extensionScope` collision has happened, and there is no test for `buildRegistries`.
    - The 29 equipment-name tests still in `src/runtime`: moving them out was never put to you.
    - S12 friction items 1–4 and 6–10, and S11 friction items 9, 11, 12, 13 and 15, were never carried to `NEXT_SESSION.md`.
+   - Decided 2026-11-27 (rows in `DECISIONS.md`): S10 items 1 and 3; S15 problems 3, 5, 7 and 8, kept as known limits; S16 question 2 (yes; the rule is in the plan's `WORKING_RULES.md`) and question 3 (no test for now). The S11 and S12 frictions are now item 8 of the plan's `NEXT_SESSION.md`. Still yours, because each moves shared code: S08's `scopedReference` and S14's runtime equipment names (the 29 in `src/runtime`).
 10. **About 142 failing tests across the whole suite are untriaged.** S20 ran the whole suite, against the validation rules. Triaging them needs your explicit request under the validation policy.
 11. **There are 296 unpushed commits**, which is a single-machine risk. Pushing needs your word (B8).
 12. **The stale seat-B branch `claude/c3d-C1-oven`:** delete it?

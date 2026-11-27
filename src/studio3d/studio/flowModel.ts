@@ -113,6 +113,14 @@ export const sourceTechniqueOf = (draft: LabDefinition, node: ProcessNode): stri
     ? draft.techniques.find((t) => t.id !== draft.id && t.process.nodes.some((n) => n.id === node.id))?.id
     : undefined;
 
+/**
+ * Whether a lab draft is the older kind the Studio made by copying techniques' steps (`appendTechniqueToDraft`): at
+ * least one of its steps came from a copied technique. An imported experiment is not, even when it carries a
+ * technique of its own, since none of its steps is a copy (fidelity review of S00–S20, 2026-11-27).
+ */
+export const isFlattenedDraft = (draft: LabDefinition): boolean =>
+  !draft.compositionManifest && draft.process.nodes.some((node) => sourceTechniqueOf(draft, node) !== undefined);
+
 export const nodeCards = (draft: LabDefinition, diagnostics: StudioDiagnostic[]): NodeCard[] => {
   const issues = issuesByNode(draft, diagnostics);
   const actions = new Map(draft.actions.map((a) => [a.id, a]));

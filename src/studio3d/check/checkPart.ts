@@ -309,9 +309,13 @@ const lostResults = (part: TechniqueDefinition, built: BuiltExperiment, state: R
           : output.kind === "notebook"
             ? state.notebook.filter((entry) => entry.tags.includes(name)).map((entry) => entry.nodeId)
             : output.kind === "calculation"
-              ? state.calculations.filter((record) => record.id === name).map(() => "")
-              : [""];
-      const own = recordedBy.some((nodeId) => nodeId === "" || instanceOfNode.get(nodeId) === instanceId);
+              ? state.calculations.filter((record) => record.id === name).map((record) => record.nodeId)
+              // Action evidence is the step itself: the completed steps that perform the output's action.
+              : built.lab.process.nodes
+                .filter((node) => node.actionId === output.actionId && state.completedNodes.includes(node.id))
+                .map((node) => node.id);
+      // Each result names the step that recorded it, so a copy's result counts only when one of its own steps did.
+      const own = recordedBy.some((nodeId) => instanceOfNode.get(nodeId) === instanceId);
       if (own) continue;
       findings.push({
         severity: "error",

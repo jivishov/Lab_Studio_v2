@@ -56,7 +56,7 @@
       "formula": "BaSO4",
       "elements": { "Ba": 1, "S": 1, "O": 4 },
       "molarMassGPerMol": 233.3896,
-      "source": "Worked out from the IUPAC 2007 atomic masses: 137.327 + 32.065 + 4 × 15.9994 = 233.3896. The sulfate experiment's formula uses 233.39, from the current CIAAW table (233.386); both round to 233.39."
+      "source": "Worked out from the IUPAC 2007 atomic masses: 137.327 + 32.065 + 4 × 15.9994 = 233.3896. The sulfate experiment's formula uses 233.39, this mass rounded, and cites the same table."
     },
     {
       "id": "sulfate-ion",
@@ -65,7 +65,7 @@
       "charge": -2,
       "elements": { "S": 1, "O": 4 },
       "molarMassGPerMol": 96.0626,
-      "source": "Worked out from the IUPAC 2007 atomic masses: 32.065 + 4 × 15.9994 = 96.0626. The two extra electrons (about 0.0011 g/mol) are left out, as textbooks do. No reaction uses it: it turns a sulfate figure in mg/L into an amount. The sulfate experiment's formula uses 96.06, from the current CIAAW table (96.056); both round to 96.06."
+      "source": "Worked out from the IUPAC 2007 atomic masses: 32.065 + 4 × 15.9994 = 96.0626. The two extra electrons (about 0.0011 g/mol) are left out, as textbooks do. No reaction uses it: it turns a sulfate figure in mg/L into an amount. The sulfate experiment's formula uses 96.06, this mass rounded, and cites the same table."
     }
   ]
 }

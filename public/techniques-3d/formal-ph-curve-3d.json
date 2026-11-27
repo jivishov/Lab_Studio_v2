@@ -1,7 +1,7 @@
 {
   "id": "formal-ph-curve-3d",
   "title": "Record an Indicator-Free pH Curve",
-  "learningGoal": "Titrate a measured sample with no indicator, reading the pH after every addition until the curve has passed its steepest change and levelled off, and record every titrant-volume and pH point.",
+  "learningGoal": "Titrate a measured sample with no indicator, reading the pH after every addition until the curve has gone well past its steep change at equivalence and levelled off, and record every titrant-volume and pH point.",
   "requiredEquipment": [
     "ring-stand-clamp",
     "burette-50ml",
@@ -492,6 +492,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "read-initial",
         "sourceInstanceId": "burette-1",
         "targetInstanceId": "titration-flask-1",
@@ -567,6 +568,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "record-initial",
         "sourceInstanceId": "burette-1",
         "targetInstanceId": "titration-flask-1",
@@ -923,6 +925,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "observe",
         "sourceInstanceId": "titration-flask-1",
         "targetInstanceId": "titration-flask-1"
@@ -996,6 +999,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "read-ph",
         "sourceInstanceId": "ph-meter-1",
         "targetInstanceId": "titration-flask-1",
@@ -1071,6 +1075,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "record-point",
         "sourceInstanceId": "burette-1",
         "targetInstanceId": "titration-flask-1"
@@ -1145,6 +1150,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "deliver",
         "sourceInstanceId": "burette-1",
         "targetInstanceId": "titration-flask-1",
@@ -1227,6 +1233,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "mix",
         "sourceInstanceId": "titration-flask-1",
         "targetInstanceId": "titration-flask-1"
@@ -1300,6 +1307,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "observe",
         "sourceInstanceId": "titration-flask-1",
         "targetInstanceId": "titration-flask-1"
@@ -1373,6 +1381,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "read-ph",
         "sourceInstanceId": "ph-meter-1",
         "targetInstanceId": "titration-flask-1",
@@ -1448,6 +1457,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "record-point",
         "sourceInstanceId": "burette-1",
         "targetInstanceId": "titration-flask-1"
@@ -1522,6 +1532,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "decide-curve",
         "sourceInstanceId": "burette-1",
         "targetInstanceId": "titration-flask-1",
@@ -1615,6 +1626,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "read-final",
         "sourceInstanceId": "burette-1",
         "targetInstanceId": "titration-flask-1",
@@ -1690,6 +1702,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "record-final",
         "sourceInstanceId": "burette-1",
         "targetInstanceId": "titration-flask-1",
@@ -2099,6 +2112,7 @@
         "stabilityDeltaPh": "{{config.stabilityDeltaPh}}",
         "stabilityConsecutiveReadings": "{{config.stabilityConsecutiveReadings}}",
         "minimumPostSteepRegionMl": "{{config.minimumPostSteepRegionMl}}",
+        "minimumEquivalenceMultiple": "{{config.minimumEquivalenceMultiple}}",
         "titrationOperation": "archive-retry",
         "sourceInstanceId": "burette-1",
         "targetInstanceId": "titration-flask-1",
@@ -2600,7 +2614,7 @@
         "id": "deliver-decide-node",
         "type": "action",
         "title": "Continue, finish after curve-stability review, or restart",
-        "description": "Continue while the pH is still changing; finish once the curve has risen steeply and then levelled off over your last readings; dispose and restart if the trial has gone wrong.",
+        "description": "Continue while the pH is still changing; finish once the curve has gone well past its steep change at equivalence and levelled off over your last readings; dispose and restart if the trial has gone wrong.",
         "actionId": "deliver-decide",
         "config": {},
         "validation": [
@@ -3336,6 +3350,12 @@
         "valueType": "number",
         "required": true,
         "defaultValue": 6
+      },
+      {
+        "id": "minimumEquivalenceMultiple",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 1.2
       }
     ],
     "approvalGates": [],

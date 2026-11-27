@@ -1,4 +1,5 @@
 import { documentShapeProblems, EXPERIMENT_FORMAT, type ExperimentDocument } from "../../experiment/document";
+import { FILE_LIMITS, tooLargeToRead } from "../../experiment/fileLimits";
 import { slugOf } from "./experimentEdits";
 
 /**
@@ -17,6 +18,10 @@ export type ExperimentFileRead = { document: ExperimentDocument } | { refusal: s
 
 const isObj = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const titled = (raw: Record<string, unknown>) => (typeof raw.title === "string" && raw.title ? ` (“${raw.title}”)` : "");
+
+/** Why a picked file is refused from its size alone, before it is read; undefined when it may be read (M10). */
+export const experimentFileSizeRefusal = (file: { name: string; size: number }): string | undefined =>
+  tooLargeToRead(file, FILE_LIMITS.experiment) ? `“${file.name}” is far larger than any experiment, so the Studio did not open it.` : undefined;
 
 /**
  * A file's text as an experiment document, or why it is not one. A file with steps of its own is told apart the way

@@ -83,6 +83,12 @@ export const ShareDialog = ({ document, catalogue, onSaved, onClose }: {
                 {link.link.length.toLocaleString("en-US")} characters
               </span>
             </div>
+            {/* M10 of the fidelity review of S00–S20 (2026-11-27): 3D is off by default (`VITE_STUDIO_3D_V1`), and a copy
+                without it sends `#/3d/open` to its home page, where no 3D code runs to say why. */}
+            <p className="s3d-small">
+              The link opens this copy of Lab Studio, at the address it starts with, where 3D is turned on. A copy of Lab Studio
+              without 3D turned on opens its home page instead of the experiment.
+            </p>
             {tooLong ? (
               <div className="s3d-diag is-warning" role="status">
                 <Icon name="warn" />

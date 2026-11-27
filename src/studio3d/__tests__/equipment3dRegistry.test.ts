@@ -7,8 +7,7 @@ import {
   equipment3dRegistry,
   parseEquipment3DRegistry,
 } from "../equipment3d/readiness";
-
-const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
+import { clone } from "./support/clone";
 
 describe("equipment3d registry", () => {
   it("parses the generated registry and indexes entries by definition id", () => {

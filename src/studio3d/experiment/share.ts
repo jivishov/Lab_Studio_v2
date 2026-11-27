@@ -4,6 +4,7 @@ import { buildFromDocument, type BuildResult, type BuiltExperiment } from "./bui
 import { resolvePart, type Catalogue } from "./catalogue";
 import { declaredIn } from "./connections";
 import { documentShapeProblems, type ExperimentDocument } from "./document";
+import { FILE_LIMITS } from "./fileLimits";
 
 /**
  * Sharing an experiment with students (stage S13 of the composable 3D plan, 2026-11-16): a file, and a link that
@@ -39,7 +40,10 @@ export interface SharedExperiment {
 export const LINK_LENGTH_LIMIT = 8000;
 
 /** A shared experiment bigger than this, unpacked, is refused rather than read. The largest shipped one is about 30 kB. */
-const MAX_SHARED_CHARACTERS = 4_000_000;
+const MAX_SHARED_CHARACTERS = FILE_LIMITS.shared;
+
+/** Why a share file or link was refused for its size; a picked file is checked by its size before it is read. */
+export const SHARED_TOO_LARGE = "This file is far larger than any shared experiment, so it was not opened.";
 
 // ---------------------------------------------------------------------------------------------------------------
 // The fingerprint.
@@ -128,7 +132,7 @@ export const readShared = (value: unknown): SharedRead => {
 
 /** A file's text as a share file. */
 export const readSharedText = (text: string): SharedRead => {
-  if (text.length > MAX_SHARED_CHARACTERS) return { ok: false, message: "This file is far larger than any shared experiment, so it was not opened." };
+  if (text.length > MAX_SHARED_CHARACTERS) return { ok: false, message: SHARED_TOO_LARGE };
   let value: unknown;
   try {
     value = JSON.parse(text);

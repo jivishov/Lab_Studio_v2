@@ -404,6 +404,10 @@ const FORMAL_METER = {
   stabilityDeltaPh: "{{config.stabilityDeltaPh}}",
   stabilityConsecutiveReadings: "{{config.stabilityConsecutiveReadings}}",
   minimumPostSteepRegionMl: "{{config.minimumPostSteepRegionMl}}",
+  // The runtime's opt-in floor (H6 of the fidelity review of S00–S20, 2026-11-27): the curve is finished only once
+  // the titrant added is at least this multiple of the equivalence volume, so a weak pairing's half-equivalence point
+  // and jump are always on it. The shipped 2D trial does not set it.
+  minimumEquivalenceMultiple: "{{config.minimumEquivalenceMultiple}}",
 };
 
 const BURETTE_AND_FLASK = { "titrant-delivery-device": "burette-50ml", "analyte-receiver": "erlenmeyer-flask-250ml" };
@@ -798,7 +802,7 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox" }) 
     label: "Continue, finish after curve-stability review, or restart",
     input: "Formal curve decision from recorded pH-volume evidence",
     options: ["Continue delivery", "Finish after stability review", "Dispose and restart trial"],
-    description: "Continue while the pH is still changing; finish once the curve has risen steeply and then levelled off over your last readings; dispose and restart if the trial has gone wrong.",
+    description: "Continue while the pH is still changing; finish once the curve has gone well past its steep change at equivalence and levelled off over your last readings; dispose and restart if the trial has gone wrong.",
   } : {
     label: "Decide whether to continue, accept, or restart",
     input: "Titration decision",

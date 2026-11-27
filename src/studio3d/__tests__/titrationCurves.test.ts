@@ -14,8 +14,8 @@ import { leftIn, readings } from "./support/runState";
  * Exploring Acid-Base Titration Curves (stage S19, the titration pack, 2026-11-24): the pack's parts on one bench, as
  * the shipped titration curves experiment runs them (`public/labs/acid-base-titration-curves.json`): the plan
  * recorded, the burette prepared with the titrant, then one titration of 25 mL of the sample with no indicator, the pH
- * read after every addition until the curve has passed its steepest change and levelled off, and the curve's
- * landmarks, its uncertainty and the waste's disposal written up. The experiment's words, safety notes, bottles,
+ * read after every addition until the curve has gone well past its steep change at equivalence and levelled off, and
+ * the curve's landmarks, its uncertainty and the waste's disposal written up. The experiment's words, safety notes, bottles,
  * questions and chemistry are that lab's, with all three of its pairings' models; its own description is the pack's.
  * All three of the lab's learning goals are kept: as in the lab, the student works the molarity and the constants out
  * in the written interpretation.
@@ -57,7 +57,7 @@ const inTheStudio = async () => {
   const lab = await shippedLab();
   const studio = studioSession({ catalogue, toAdd }, setExperimentInfo(blankExperiment(), {
     title: lab.title,
-    description: "Record the approved plan, prepare the burette with the titrant, then titrate 25 mL of the sample with no indicator, reading the pH after every addition until the curve has passed its steepest change and levelled off, and interpret the curve.",
+    description: "Record the approved plan, prepare the burette with the titrant, then titrate 25 mL of the sample with no indicator, reading the pH after every addition until the curve has gone well past its steep change at equivalence and levelled off, and interpret the curve.",
     audience: lab.audience,
     learningGoals: lab.learningGoals,
     safetyNotes: lab.safetyNotes,
@@ -182,6 +182,8 @@ describe("The titration curves experiment, from the titration pack's parts", () 
     };
 
     // 25 mL of the 0.08 M acetic acid: pH 4.74 at half-equivalence (the pKa of its Ka, 1.8e-5), the jump across 20.00 mL.
+    // The part's equivalence multiple, 1.2, holds the curve open to at least 24 mL (H6, 2026-11-27); the player's run
+    // already went on to 26.1 mL, so its points are unchanged.
     const acid = await run("weak-acid-strong-base", "formal-weak-acid-strong-base-model");
     expect([acid.verdict.completes, acid.verdict.steps, acid.errors]).toEqual([true, 180, []]);
     expect(at(trialRecord(acid.played.state).points, [0, 10, 19.9, 20, 20.1, 26.1])).toEqual([[0, 2.92], [10, 4.74], [19.9, 7.04], [20, 8.7], [20.1, 10.35], [26.1, 12.08]]);

@@ -3,7 +3,7 @@ import type { TechniqueDefinition } from "../../domain/types";
 import { buildFromDocument, type BuildDiagnostic, type ExperimentAuthority } from "../experiment/build";
 import { loadCatalogue, resolvePart } from "../experiment/catalogue";
 import { resolveDocumentParts, validateExperimentDocument } from "../experiment/compose";
-import { documentShapeProblems, type ExperimentDocument } from "../experiment/document";
+import { MAX_LAB_STEPS, MAX_PARTS, MAX_STEP_GROUPS, documentShapeProblems, type ExperimentDocument } from "../experiment/document";
 import { EXPERIMENT_DRAFT_KEY, loadExperimentDraft, saveExperimentDraft } from "../experiment/draftStore";
 import type { ResolvePart } from "../experiment/partChoices";
 import { STUDIO3D_DRAFT_KEY } from "../studio/useStudio3DDraft";
@@ -121,6 +121,20 @@ describe("checking an experiment document", () => {
       "Two bench items have the id \"sample-bottle-1\".",
       "Two parts have the id \"transfer\".",
       "Two setup fields have the id \"sampleVolumeMl\".",
+    ]);
+  });
+
+  it("refuses more parts, step groups or lab steps than an experiment may have, before looking at them (M10, 2026-11-27)", async () => {
+    const document = structuredClone(await shippedDocument("intro-filtration-demo"));
+    const parts = Array.from({ length: MAX_PARTS + 1 }, (_, index) => ({ ...structuredClone(document.parts[0]), id: `part-${index}` }));
+    expect(documentShapeProblems({ ...document, parts })).toEqual([`The experiment has ${MAX_PARTS + 1} parts; an experiment may have at most ${MAX_PARTS}.`]);
+    const groups = Array.from({ length: MAX_STEP_GROUPS + 1 }, (_, index) => ({ id: `group-${index}`, steps: [] }));
+    expect(documentShapeProblems({ ...document, steps: groups })).toEqual([
+      `The experiment has ${MAX_STEP_GROUPS + 1} groups of lab steps; an experiment may have at most ${MAX_STEP_GROUPS}.`,
+    ]);
+    const steps = Array.from({ length: MAX_LAB_STEPS + 1 }, (_, index) => ({ id: `step-${index}` }));
+    expect(documentShapeProblems({ ...document, steps: [{ id: "group", steps }] })).toEqual([
+      `The experiment has ${MAX_LAB_STEPS + 1} lab steps; an experiment may have at most ${MAX_LAB_STEPS}.`,
     ]);
   });
 

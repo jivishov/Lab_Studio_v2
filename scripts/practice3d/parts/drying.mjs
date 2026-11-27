@@ -429,7 +429,7 @@ const built = partFrom(template, {
     { slot: "watchGlassMassG", label: "Empty watch glass's mass", unit: "g", min: 1, max: 100,
       help: "What the balance shows for the clean, dry, labelled watch glass." },
     { slot: "firstDryingMinutes", label: "First drying stage", unit: "min", min: 10, max: 15,
-      help: "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes." },
+      help: "Dry for 10 to 15 minutes; the second stage is 5 minutes." },
   ],
   needs: [{
     slot: "filterPaperMassMeasurementId", kind: "measurement", unit: "g", label: "the dry filter paper's mass, weighed before filtering",

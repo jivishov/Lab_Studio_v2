@@ -11,7 +11,7 @@ import { currentWorkflowInstance, workflowConfigurationBlocker, workflowNeedsCon
 import { equipment3dReadiness } from "../equipment3d/readiness";
 import { Icon } from "../ui/Icon";
 import { ProvenanceChip } from "../ui/ProvenanceChip";
-import { CONDITION_GLYPH, CONDITION_LABEL, INTERACTION_ICON, NODE_TYPE_ICON, NODE_TYPE_LABEL, actionEquipment } from "./flowModel";
+import { CONDITION_GLYPH, CONDITION_LABEL, INTERACTION_ICON, NODE_TYPE_ICON, NODE_TYPE_LABEL, actionEquipment, isFlattenedDraft } from "./flowModel";
 import { Thumbnail } from "./LibraryPanel";
 import { SetupSlotsForm, initialSetupValues, setupComplete } from "./SetupSlotsForm";
 import type { Studio3DController } from "./useStudio3DDraft";
@@ -289,10 +289,10 @@ const EdgeInspector = ({ studio, index, edge, onDelete }: { studio: Studio3DCont
  */
 const ExperimentSummary = ({ studio }: { studio: Studio3DController }) => {
   const { draft } = studio;
-  if (studio.artifactKind !== "lab" || draft.compositionManifest) return null;
+  // An imported experiment, or a draft with no copied steps, is not the older kind: it has no summary here.
+  if (studio.artifactKind !== "lab" || !isFlattenedDraft(draft)) return null;
   // S09: the one added line. A flat draft still opens here as it always has; it is never turned into parts.
   const older = <p className="s3d-small">This is an older kind of experiment draft, a list of copied steps. New experiments are built from parts: choose New, then Experiment.</p>;
-  if (draft.techniques.length === 0) return older;
   return (
     <>
       <div className="s3d-eyebrow">Experiment draft</div>

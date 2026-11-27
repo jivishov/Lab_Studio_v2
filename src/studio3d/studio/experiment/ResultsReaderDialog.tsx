@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { formatEvidenceValue } from "../../../player/evidenceFormatting";
-import { matchResults, readResultsText, resultsCounts, type ResultsMark, type ResultsMatch, type StudentResults } from "../../experiment/results";
+import { FILE_LIMITS, tooLargeToRead } from "../../experiment/fileLimits";
+import { matchResults, NOT_RESULTS, readResultsText, resultsCounts, type ResultsMark, type ResultsMatch, type StudentResults } from "../../experiment/results";
 import { readingText, recordedPlaces } from "../../player/readingText";
 import { Icon } from "../../ui/Icon";
 import { Dialog } from "../StudioDialogs";
@@ -107,6 +108,10 @@ export const ResultsReaderDialog = ({ open, onClose }: {
   const [refusal, setRefusal] = useState<string>();
   const fileRef = useRef<HTMLInputElement>(null);
   const openFile = async (file: File) => {
+    if (tooLargeToRead(file, FILE_LIMITS.results)) {
+      setRefusal(NOT_RESULTS);
+      return;
+    }
     let text: string;
     try {
       text = await file.text();

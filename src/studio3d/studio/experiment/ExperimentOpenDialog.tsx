@@ -3,7 +3,7 @@ import type { ExperimentDocument } from "../../experiment/document";
 import { load3DExampleDocument, loadLab3DSummaries, type Lab3DSummary } from "../../labs3d";
 import { Icon } from "../../ui/Icon";
 import { Dialog } from "../StudioDialogs";
-import { readExperimentFile } from "./experimentFiles";
+import { experimentFileSizeRefusal, readExperimentFile } from "./experimentFiles";
 import { plural } from "./experimentFlowModel";
 
 /**
@@ -52,7 +52,15 @@ export const ExperimentOpenDialog = ({ current, other, onOpen, onClose }: {
   };
   const openFile = async (file: File) => {
     setRefusal(undefined);
-    const read = readExperimentFile(file.name, await file.text());
+    const tooLarge = experimentFileSizeRefusal(file);
+    if (tooLarge) return void setRefusal({ text: tooLarge, problems: [] });
+    let text: string;
+    try {
+      text = await file.text();
+    } catch {
+      return void setRefusal({ text: `“${file.name}” could not be read. Choose it again.`, problems: [] });
+    }
+    const read = readExperimentFile(file.name, text);
     if ("document" in read) onOpen(read.document, `Open ${file.name}`);
     else setRefusal({ text: read.refusal, problems: read.problems });
   };

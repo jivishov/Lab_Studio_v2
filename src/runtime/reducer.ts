@@ -2085,10 +2085,14 @@ const addPrecipitatingPortion = (
     },
   }));
   const next = { ...intoTarget, precipitationPortions: { ...intoTarget.precipitationPortions, [target.id]: index } };
+  // Each portion says what its step authored, such as the part's "a {{word.colour}} precipitate forms", so a coloured
+  // product is never called white (M2 of the 3D fidelity review, 2026-11-27). A step with no wording of its own names
+  // no colour. Only 3D parts add a reagent in portions; no 2D content reaches this path.
+  const authored = actionDefinition.feedback.success?.trim();
   return {
     ok: true,
     state: next,
-    message: index < count ? `Portion ${index} of ${count} is in; the white precipitate grows as you stir.` : actionDefinition.feedback.success,
+    message: authored || (index < count ? `Portion ${index} of ${count} is in; the precipitate grows as you stir.` : "All the reagent is in."),
   };
 };
 

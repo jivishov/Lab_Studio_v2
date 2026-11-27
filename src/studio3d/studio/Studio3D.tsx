@@ -8,6 +8,7 @@ import { collectStudioEquipmentIds } from "../../studio/studioValidation";
 import { workflowSourceId } from "../../studio/workflowConfiguration";
 import { equipment3dReadiness } from "../equipment3d/readiness";
 import type { ExperimentDocument } from "../experiment/document";
+import { FILE_LIMITS, tooLargeToRead } from "../experiment/fileLimits";
 import { experimentFingerprint } from "../experiment/share";
 import { Icon } from "../ui/Icon";
 import { THEME_LABELS, useStudio3DTheme } from "../ui/theme";
@@ -27,6 +28,7 @@ import { blankExperiment, setExperimentInfo } from "./experiment/experimentEdits
 import { usePartFamilies } from "./experiment/partsLibrary";
 import { useExperimentDraft } from "./experiment/useExperimentDraft";
 import { FlowView } from "./FlowView";
+import { isFlattenedDraft } from "./flowModel";
 import { Inspector, type DragPreview, type InspectorTab } from "./Inspector";
 import { LibraryPanel } from "./LibraryPanel";
 import type { LibraryDrag } from "./libraryDrag";
@@ -113,7 +115,8 @@ export const Studio3D = () => {
   const issues = failures + warnings;
   const runnable = isRunnableReadiness(readiness);
   const models = equipment3dReadiness(collectStudioEquipmentIds(draft));
-  const flattened = artifactKind === "lab" && draft.techniques.length > 0 && !draft.compositionManifest;
+  // Only a draft of copied steps is flattened; an imported experiment carrying a technique is not (fidelity review, 2026-11-27).
+  const flattened = artifactKind === "lab" && isFlattenedDraft(draft);
   const needsSetup = draft.techniques.some((t) => needsTeacherSetup(t)) || readiness.diagnostics.some((d) => d.id.startsWith("unresolved-configuration"));
   const catalogueOf = (id: string) => techniques.find((t) => t.id === id);
   const publishedPack = readOnly ? catalogueOf(readOnly.techniqueId)?.pack : undefined;
@@ -254,6 +257,10 @@ export const Studio3D = () => {
     }
   };
   const importFile = async (file: File) => {
+    if (tooLargeToRead(file, FILE_LIMITS.studioImport)) {
+      setDialog({ kind: "import-errors", errors: [`“${file.name}” is far larger than any experiment or technique, so it was not imported.`] });
+      return;
+    }
     const parsed = parseImportedJson(await file.text());
     if (!parsed.ok || !parsed.value) { setDialog({ kind: "import-errors", errors: parsed.errors }); return; }
     const value = parsed.value;

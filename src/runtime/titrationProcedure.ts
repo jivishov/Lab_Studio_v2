@@ -238,6 +238,18 @@ export function executeTitrationStep(definition: RuntimeDefinition, state: Runti
       if (steepest.deltaPh <= stabilityDelta || stableTail.some(change => change.deltaPh > stabilityDelta) || postSteepVolume + 1e-8 < minimumPostSteep) {
         return reject("Continue recording: the observed curve must include a steeper change followed by the configured consecutive stable pH changes and post-steep volume.");
       }
+      // An opt-in floor on how far the curve runs (H6 of the 3D fidelity review, 2026-11-27). A weak acid's or weak
+      // base's first addition can be its steepest change per mL, and its buffer region then levels off, so the review
+      // above can pass at about 7 mL of a 20 mL equivalence, before the half-equivalence point (the pKa) or the jump is
+      // recorded. A trial that sets `minimumEquivalenceMultiple` is finished only once the titrant added is at least
+      // that multiple of its equivalence volume. No 2D content sets it, so 2D trials are unchanged.
+      if (p.minimumEquivalenceMultiple !== undefined) {
+        const equivalenceMultiple = num("minimumEquivalenceMultiple");
+        if (!Number.isFinite(equivalenceMultiple) || equivalenceMultiple < 1) return reject("The configured stability review requires a valid equivalence multiple of at least 1.");
+        if (points.at(-1)!.volumeMl + 1e-8 < equivalenceMultiple * equivalent) {
+          return reject("Continue recording: the curve must run well past the equivalence point, through the steep change and beyond it, before it is finished.");
+        }
+      }
       trial.accepted = true;
       return finish(note(save(trial), `Formal curve completed from recorded evidence: ${stabilityCount} consecutive pH changes at or below ${stabilityDelta}, ${postSteepVolume.toFixed(2)} mL recorded after the steepest observed interval. Equivalence is not selected by this trial contract.`));
     }

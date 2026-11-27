@@ -84,8 +84,20 @@ const notBuilt = (result: Extract<BuildResult, { ok: false }>): ExperimentVerdic
     })),
 });
 
+/**
+ * The free-text answers each shipped experiment's document holds (`modelAnswers`, since S07), by experiment id: what
+ * `c3d:check` gives the automatic player. An experiment that asks for no free text has none. The tests read the same
+ * answers through `__tests__/support/modelAnswers.ts`, synchronously.
+ */
+export const shippedModelAnswers = async (read: PublicReader): Promise<AnswersByExperiment> => {
+  const summaries = (await read("labs-3d", "index.json")) as Lab3DSummary[];
+  const entries = await Promise.all(summaries.map(async ({ id }) =>
+    [id, ((await read("labs-3d/documents", `${id}.json`)) as Pick<ExperimentDocument, "modelAnswers">).modelAnswers ?? {}] as const));
+  return Object.fromEntries(entries);
+};
+
 /** Each shipped experiment, in the order the switcher lists them. */
-export const judgeExperiments = async (read: PublicReader, answers: AnswersByExperiment = {}): Promise<JudgedSubject[]> => {
+export const judgeExperiments =async (read: PublicReader, answers: AnswersByExperiment = {}): Promise<JudgedSubject[]> => {
   const content = await shipped(read);
   const judged: JudgedSubject[] = [];
   for (const summary of content.summaries) {

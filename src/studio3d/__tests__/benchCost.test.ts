@@ -224,7 +224,7 @@ describe("The heavy-bench warning", () => {
     expect(heavyBenchFinding(cost({ triangles: 400_000, draws: 200 }))).toEqual({
       severity: "warning",
       kind: "heavy-bench",
-      message: "This bench is heavy to draw: at the start it draws 400,000 triangles in 200 draws, past the line of 295,920 triangles (twice the heaviest experiment that ships). The heaviest items are 12 × distilled water bottle (240,000 triangles together), the analytical balance (8,681 triangles) and the drying oven (6,512 triangles).",
+      message: "This bench is heavy to draw: at the start it draws 400,000 triangles in 200 draws, past the line of 295,920 triangles (twice the heaviest experiment that ships). The heaviest items are 12 × distilled water bottle (240,000 triangles together), the analytical balance (8,681 triangles) and the drying oven (6,512 triangles). These lines are provisional: how fast a bench draws has not yet been measured on a student's device.",
     });
     expect(heavyBenchFinding(cost({ draws: 400 }))?.message).toContain("in 400 draws, past the line of 300 draws (twice");
     const slow = heavyBenchFinding(cost({ triangles: 700_000, draws: 700 }));

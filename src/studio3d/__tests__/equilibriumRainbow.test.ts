@@ -20,6 +20,12 @@ describe("The equilibrium rainbow display, from the qualitative pack's parts", (
     expect(errors(result.diagnostics)).toEqual([]);
     const built = builtOf(result);
     const answers = saved.modelAnswers ?? {};
+    // The glass thermometer has no scale the 3D bench can show (C58), so the bath step takes the teacher's temperature
+    // and its model answer reads no thermometer (M4 of the S00–S20 fidelity review, 2026-11-27).
+    expect(answers["check-bath-conditions"]).not.toMatch(/eye level|scale division/);
+    expect(saved.steps!.find((group) => group.id === "bath-conditions")!.steps[0]).toMatchObject({
+      input: { inputLabel: "The bath temperature your teacher gives and its uncertainty" },
+    });
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers });
     expect([verdict.completes, verdict.steps]).toEqual([true, 86]);
     // The known warnings: a portion of the cobalt stock carries all of the stock's undissolved 2 g of cobalt chloride

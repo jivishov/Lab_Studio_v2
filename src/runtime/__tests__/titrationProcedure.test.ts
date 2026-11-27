@@ -94,11 +94,11 @@ describe("the formal pH curve's stability review (C27)", () => {
   type Pairing = keyof typeof pairings;
 
   /** The first volume at which "Finish after stability review" is taken, adding by `next` and recording every pH. */
-  const finishesAt = (pairing: Pairing, next: (deliveredMl: number, equivalenceMl: number) => number) => {
+  const finishesAt = (pairing: Pairing, next: (deliveredMl: number, equivalenceMl: number) => number, extra: Record<string, number> = {}) => {
     const definition = rawFormalTechnique as unknown as TechniqueDefinition;
     const decide = structuredClone(definition.actions.find(a => a.parameters.titrationOperation === "decide-curve")!);
     Object.assign(decide.parameters, { formalContextId: pairing, formalContextModelId: pairings[pairing], indicatorPolicy: "indicator-free-formal",
-      maximumIncrementMl: 5, maximumDeliveryMl: 50, stabilityDeltaPh: 0.12, stabilityConsecutiveReadings: 2, minimumPostSteepRegionMl: 6 });
+      maximumIncrementMl: 5, maximumDeliveryMl: 50, stabilityDeltaPh: 0.12, stabilityConsecutiveReadings: 2, minimumPostSteepRegionMl: 6, ...extra });
     const model = findTitrationModel(definition, pairings[pairing]);
     if (model?.type !== "acidBase") throw new Error(`No acid-base model for ${pairing}`);
     const equivalence = model.analyteMolarityM * 25 / model.titrantMolarityM;
@@ -136,5 +136,30 @@ describe("the formal pH curve's stability review (C27)", () => {
   it("finishes the shipped strong acid run where it did, 6 mL past the jump", () => {
     expect(finishesAt("strong-acid-strong-base", closeIn)).toEqual({ delivered: 31.1, equivalence: 25 });
     expect(finishesAt("strong-acid-strong-base", () => 1)).toEqual({ delivered: 31, equivalence: 25 });
+  });
+
+  // H6 of the 3D fidelity review (2026-11-27): a first millilitre, then half-millilitre additions. Per mL, the first
+  // addition is the weak acid's steepest change, the buffer region levels off, and the review passes near 7 mL, short
+  // of the 10 mL half-equivalence point. The opt-in equivalence multiple holds the curve open past equivalence.
+  const firstMlThenHalves = (delivered: number) => delivered === 0 ? 1 : 0.5;
+
+  it("can finish a weak acid's curve before half-equivalence without the equivalence multiple", () => {
+    const { delivered, equivalence } = finishesAt("weak-acid-strong-base", firstMlThenHalves);
+    expect(equivalence).toBe(20);
+    expect(delivered).toBeLessThan(equivalence / 2);
+  });
+
+  it("finishes it only at the configured multiple of the equivalence volume or later when the multiple is set", () => {
+    const acid = finishesAt("weak-acid-strong-base", firstMlThenHalves, { minimumEquivalenceMultiple: 1.2 });
+    expect(acid.delivered).toBeGreaterThanOrEqual(1.2 * acid.equivalence);
+    const base = finishesAt("weak-base-strong-acid", firstMlThenHalves, { minimumEquivalenceMultiple: 1.2 });
+    expect(base.delivered).toBeGreaterThanOrEqual(1.2 * base.equivalence);
+    // The shipped 3D runs already went past 1.2 times equivalence, so they finish where they did.
+    expect(finishesAt("weak-acid-strong-base", closeIn, { minimumEquivalenceMultiple: 1.2 })).toEqual({ delivered: 26.1, equivalence: 20 });
+    expect(finishesAt("strong-acid-strong-base", closeIn, { minimumEquivalenceMultiple: 1.2 })).toEqual({ delivered: 31.1, equivalence: 25 });
+  });
+
+  it("refuses an equivalence multiple under 1", () => {
+    expect(finishesAt("strong-acid-strong-base", closeIn, { minimumEquivalenceMultiple: 0.5 }).delivered).toBeUndefined();
   });
 });

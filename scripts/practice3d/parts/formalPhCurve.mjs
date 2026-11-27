@@ -9,8 +9,10 @@ import {
  * Record an Indicator-Free pH Curve, a generic part (stage S19, the titration pack, 2026-11-24). One titration of a
  * measured sample with the titrant in the clamped burette, with no indicator: the pH is read after every addition and
  * recorded with the volume added, and the curve is finished only when the runtime's stability review passes, so the
- * steepest change is behind it and the last readings have levelled off. The student picks no equivalence volume and
- * works out no concentration; the experiment's own questions interpret the curve.
+ * steepest change is behind it, the last readings have levelled off and the titrant added is at least 1.2 times the
+ * equivalence volume (H6 of the fidelity review of S00–S20, 2026-11-27: a weak pairing's curve could otherwise level
+ * off in its buffer region at about 7 mL of 20, before its half-equivalence point). The student picks no equivalence
+ * volume and works out no concentration; the experiment's own questions interpret the curve.
  *
  * The steps are the shipped titration curves experiment's formal trial (`public/techniques/ph-volume-formal-titration
  * -trial.json`), through the shared trial in `titrationSteps.mjs` (its "formal" mode), with these left out: the
@@ -54,7 +56,7 @@ const SHARED = ["tipPurgeMl", "maximumIncrementMl", "rinseVolumeMl"];
 const definition = technique({
   id: "formal-ph-curve-3d",
   title: "Record an Indicator-Free pH Curve",
-  learningGoal: "Titrate a measured sample with no indicator, reading the pH after every addition until the curve has passed its steepest change and levelled off, and record every titrant-volume and pH point.",
+  learningGoal: "Titrate a measured sample with no indicator, reading the pH after every addition until the curve has gone well past its steep change at equivalence and levelled off, and record every titrant-volume and pH point.",
   equipment: formalTrialBench(item(ANALYTE_BOTTLE, "sample-bottle", "Configured formal-trial analyte", { ...emptyContents(), ...FORMAL_SAMPLE })),
   actions: trial.actions,
   nodes: trial.nodes,
@@ -69,6 +71,7 @@ const definition = technique({
     { id: "stabilityDeltaPh", valueType: "number", required: true, defaultValue: 0.12 },
     { id: "stabilityConsecutiveReadings", valueType: "number", required: true, defaultValue: 2 },
     { id: "minimumPostSteepRegionMl", valueType: "number", required: true, defaultValue: 6 },
+    { id: "minimumEquivalenceMultiple", valueType: "number", required: true, defaultValue: 1.2 },
   ],
   // As the shipped trial's: the first row, every later row, the stability decision and the final burette reading.
   evidenceOutputs: [
@@ -113,7 +116,7 @@ const built = partFrom(template, {
   schemaVersion: 1,
   id: "formal-ph-curve",
   techniqueId: "formal-ph-curve-3d",
-  description: "One titration of a measured sample with the titrant in the clamped burette and no indicator, reading the pH after every addition and recording each titrant-volume and pH point, finished once the curve has passed its steepest change and levelled off.",
+  description: "One titration of a measured sample with the titrant in the clamped burette and no indicator, reading the pH after every addition and recording each titrant-volume and pH point, finished once the curve has gone well past its steep change at equivalence and levelled off.",
   family: "titration",
   jobs: [
     { itemId: STAND, label: "the stand holding the burette" },
@@ -155,6 +158,8 @@ const built = partFrom(template, {
       help: "How many of the last changes must be stable before the curve may be finished. The shipped experiment uses 2." },
     { slot: "minimumPostSteepRegionMl", label: "Titrant added past the steepest change", unit: "mL", min: 0,
       help: "The curve may be finished only after at least this much more titrant than at its steepest change. The shipped experiment uses 6 mL." },
+    { slot: "minimumEquivalenceMultiple", label: "Titrant added, as a multiple of the equivalence volume", min: 1,
+      help: "The curve may be finished only once the titrant added is at least this many times the equivalence volume, so a weak acid's or weak base's curve always includes its half-equivalence point and its steep change. 1.2 is 24 mL for 25 mL of the 0.08 M acetic acid; the shipped 2D experiment has no such setting." },
   ],
   needs: [],
   results: [],

@@ -14,8 +14,8 @@ import {
 import registryJson from "../equipment3d/registry.json";
 import { equipment3dEntry, equipment3dRegistry, parseEquipment3DRegistry } from "../equipment3d/readiness";
 import { DECLARED_MODEL_ABILITIES, type Equipment3DEntry } from "../equipment3d/types";
+import { clone } from "./support/clone";
 
-const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 const entries = equipment3dRegistry.entries;
 const holders = (ability: string) =>
   entries.filter((entry) => (abilitiesOf(entry) as string[]).includes(ability)).map((entry) => entry.definitionId);

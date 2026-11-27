@@ -3,7 +3,7 @@
   "formatVersion": 1,
   "id": "acid-base-titration-curves",
   "title": "Exploring Acid-Base Titration Curves",
-  "description": "Record the approved plan, prepare the burette with the titrant, then titrate 25 mL of the sample with no indicator, reading the pH after every addition until the curve has passed its steepest change and levelled off, and interpret the curve.",
+  "description": "Record the approved plan, prepare the burette with the titrant, then titrate 25 mL of the sample with no indicator, reading the pH after every addition until the curve has gone well past its steep change at equivalence and levelled off, and interpret the curve.",
   "audience": "Chemistry students",
   "learningGoals": [
     "Compare how strong and weak acid/base structure changes pH-volume titration curves.",
@@ -219,7 +219,8 @@
         "maximumDeliveryMl": 50,
         "stabilityDeltaPh": 0.12,
         "stabilityConsecutiveReadings": 2,
-        "minimumPostSteepRegionMl": 6
+        "minimumPostSteepRegionMl": 6,
+        "minimumEquivalenceMultiple": 1.2
       },
       "models": {
         "formal-strong-acid-strong-base-model": "formal-strong-acid-strong-base-model",

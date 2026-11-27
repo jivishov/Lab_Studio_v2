@@ -1012,11 +1012,11 @@
           "kind": "record",
           "id": "check-bath-conditions",
           "title": "Record the teacher-configured bath conditions",
-          "description": "Record the observed bath temperatures and uncertainty; the simulator does not impose invented temperature thresholds.",
+          "description": "Record the bath temperature your teacher gives and its uncertainty. The glass thermometer in the bath has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
           "tag": "cobalt-bath-conditions",
           "input": {
             "inputMode": "text",
-            "inputLabel": "The bath temperature you read and its uncertainty"
+            "inputLabel": "The bath temperature your teacher gives and its uncertainty"
           }
         }
       ]
@@ -1218,7 +1218,7 @@
     "iron-record-explanation-order": "Extra Fe3+ speeds the forward reaction until more FeSCN2+ forms: red. Phosphate takes Fe3+ out, so the reverse reaction runs ahead: pale yellow. In the red tube Fe3+ is below FeSCN2+; in the phosphate tube FeSCN2+ is below Fe3+.",
     "iron-record-method-uncertainty": "Stock quantities from the source; the solids were small spatula portions, not measured. Uncertainty: the solid amounts, mixing, and depth of colour by eye.",
     "predict-cobalt-stresses": "The forward reaction to the blue chloride complex is endothermic, so heating shifts it to blue; water is a product, so adding water shifts it back to pink; extra chloride shifts it towards blue.",
-    "check-bath-conditions": "I read the hot bath's temperature on the thermometer at eye level and recorded it; the reading is good to about one scale division.",
+    "check-bath-conditions": "I recorded the hot bath's temperature and its uncertainty as my teacher gave them. The glass thermometer stands in the bath, but its scale cannot be read on screen, so I did not read it myself.",
     "cobalt-record-equation-species": "[Co(H2O)6]2+ + 4Cl− ⇌ [CoCl4]2− + 6H2O. The hydrated complex is pink, the tetrachlorocobaltate(II) complex blue. In ethanol water is not the solvent, so it stays in the expression.",
     "cobalt-record-stress-observation": "Stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol, violet. Hot bath (temperature): blue. Water (concentration): pink. Solid NaCl (concentration): stayed violet, between pink and blue.",
     "cobalt-record-explanation-order": "Heat favours the endothermic forward reaction: blue. Added water speeds the reverse reaction: pink. Extra Cl− pushes forward only part way: violet. In the pink tube the blue complex is below the pink; in the hot tube the pink is below the blue.",

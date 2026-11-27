@@ -760,7 +760,7 @@
   {
     "id": "determine-sulfate-in-water",
     "title": "Determine Sulfate in Water",
-    "description": "Measure a water sample, precipitate its sulfate as barium sulfate, filter, dry and weigh the solid, and calculate the sulfate in mg/L.",
+    "description": "Measure a water sample, precipitate its sulfate as barium sulfate, filter, dry and weigh the solid, and calculate the sulfate in mg/L. This is a simplified version of the standard method: the sample is not acidified with hydrochloric acid, the precipitate is not digested (kept hot so its crystals grow) before filtering, and the solid is dried in an oven instead of ignited in a crucible. A laboratory analysis does all three for a more exact result.",
     "file": "determine-sulfate-in-water.json",
     "parts": [
       {
@@ -795,7 +795,7 @@
       },
       {
         "instanceId": "hard-water-calculation",
-        "techniqueId": "hard-water-calculation-3d_e8f0485a",
+        "techniqueId": "hard-water-calculation-3d_741f6b5d",
         "title": "Calculate the sulfate",
         "techniqueTitle": "Calculate Hardness"
       }
@@ -950,7 +950,7 @@
         "unit": "min",
         "min": 10,
         "max": 15,
-        "help": "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes.",
+        "help": "Dry for 10 to 15 minutes; the second stage is 5 minutes.",
         "targets": [
           {
             "instanceId": "drying",

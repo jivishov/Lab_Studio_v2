@@ -1,12 +1,10 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { ActionDefinition, RuntimeState } from "../../domain/types";
 import { runtimeToScene } from "../adapters/runtimeToScene";
 import { resolveRelease } from "../adapters/sceneToIntent";
 import { playTo } from "../check/autoPlay";
-import { buildFromDocument, type BuildResult } from "../experiment/build";
+import { buildFromDocument } from "../experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
 import { declaredIn } from "../experiment/connections";
 import type { ExperimentDocument } from "../experiment/document";
@@ -15,15 +13,14 @@ import { seatNeededLater } from "../player/stepRules";
 import { usePlayer3D } from "../player/usePlayer3D";
 import { addPart, blankExperiment, movePart, removePart, setExperimentInfo, settleStoppers } from "../studio/experiment/experimentEdits";
 import { jobRows } from "../studio/experiment/partEquipment";
+import { errors, evidence, labOf } from "./support/experimentLibrary";
+import { readPublic } from "./support/publicFiles";
 
 /**
  * Dilute takes the stopper out of a stock handed on stoppered (C20, decided 2026-11-22: "Take stopper out"). Make a
  * Solution ends with its flask stoppered and inverted; when Dilute takes its stock from that flask, it begins by taking
  * the stopper out, and only then. Against the parts library as it is on disk.
  */
-const readPublic = async (folder: string, file: string): Promise<unknown> =>
-  JSON.parse(await readFile(join(process.cwd(), "public", folder, file), "utf8"));
-
 const STOCK = "stock-bottle-1";
 const STOPPER_JOB = "stock-stopper-1";
 const SEAT = "volumetric-flask-stopper-seat";
@@ -43,11 +40,6 @@ const library = async () => {
   return { catalogue, resolve, toAdd, build, chain };
 };
 
-const errors = (diagnostics: Array<{ severity: string; message: string }>) => diagnostics.filter((entry) => entry.severity !== "info");
-const labOf = (result: BuildResult) => {
-  if (!result.ok) throw new Error(result.diagnostics.map((entry) => entry.message).join("\n"));
-  return result.built.lab;
-};
 /** The experiment S19 saved: Weigh, Make up the solution and Dilute, the last taking the stopper out (C20). */
 const SAVED = "S19_weighing_solutions.experiment.json";
 
@@ -153,7 +145,7 @@ describe("Dilute's stopper step (C20)", () => {
   it("lets the 3D bench lift the stopper off at that step, and not before", async () => {
     // The S19 experiment as saved (weighed sodium carbonate, made up and diluted): the Studio would leave it as it is.
     const { catalogue, build } = await library();
-    const document = JSON.parse(await readFile(join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence", SAVED), "utf8")) as ExperimentDocument;
+    const document = await evidence(SAVED);
     expect(settleStoppers(document, catalogue)).toBe(document);
     const [, make, dilute] = document.parts;
     const lab = labOf(await build(document));

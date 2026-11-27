@@ -240,3 +240,13 @@ describe("Heat and Reweigh's burner and crucible", () => {
     expect(result.refusal).toBe("Use the crucible tongs.");
   });
 });
+
+describe("a reagent portion's message (M2 of the fidelity review of S00–S20, 2026-11-27)", () => {
+  it("is what the portion's step authored, so the runtime never names a colour of its own", () => {
+    const { state } = playTo("hard-water-precipitation-practice");
+    const messages = state.feedbackQueue.map((entry) => entry.message);
+    expect(messages).toContain("The first portion is in: a white precipitate forms.");
+    expect(messages).toContain("The second portion is in; the precipitate grows.");
+    expect(messages.some((message) => /^Portion \d of \d is in/.test(message))).toBe(false);
+  });
+});

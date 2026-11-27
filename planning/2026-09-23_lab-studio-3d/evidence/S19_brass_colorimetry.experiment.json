@@ -3,17 +3,17 @@
   "formatVersion": 1,
   "id": "brass-colorimetry-3d",
   "title": "Copper in Brass by Colorimetry",
-  "description": "Weigh a brass sample, dissolve it in nitric acid in the fume hood, rinse the solution into a 100 mL volumetric flask, make five copper(II) standards, read them and the unknown at 635 nm, and work out the brass's percent copper from the calibration line.",
+  "description": "Weigh a brass sample for your teacher to dissolve in nitric acid in the fume hood, rinse the diluted solution into a 100 mL volumetric flask, make five copper(II) standards, read them and the unknown at 635 nm, and work out the brass's percent copper from the calibration line.",
   "audience": "Chemistry students",
   "learningGoals": [
-    "Work out the nitric acid a brass sample needs, and dissolve it safely in the fume hood.",
+    "Work out the nitric acid your teacher needs to dissolve a brass sample in the fume hood.",
     "Rinse a solution into a volumetric flask without losing any, and make a five-standard dilution series.",
     "Zero a spectrophotometer on a blank, read the standards and the unknown, and fit a calibration line.",
     "Calculate the percent copper in brass from the line, and judge how far the result can be trusted."
   ],
   "safetyNotes": [
     "Wear splash-proof goggles, chemical-resistant gloves and an apron.",
-    "Concentrated nitric acid is measured and the brass dissolved only inside a working fume hood; in a classroom your teacher does these steps.",
+    "Only your teacher handles the concentrated nitric acid: the brass is dissolved inside a working fume hood and diluted with water before you get it.",
     "Dissolving brass gives off NO, which turns into toxic reddish-brown NO2 in air. Keep it in the hood.",
     "Cover an acid spill with baking soda, then wash it away with plenty of water.",
     "Neutralise the copper waste with baking soda to pH 5 to 9, and put it where your teacher says."
@@ -86,58 +86,23 @@
     {
       "id": "digest-beaker-1",
       "definitionId": "beaker-250ml",
-      "label": "Digestion beaker",
-      "location": "shelf",
-      "contents": {
-        "kind": "empty",
-        "label": "empty",
-        "solutes": [],
-        "contamination": [],
-        "wetState": "dry",
-        "visualState": "empty"
-      }
-    },
-    {
-      "id": "nitric-acid-bottle-1",
-      "definitionId": "reagent-bottle",
-      "label": "Nitric acid, 15.8 M - fume hood only",
+      "label": "Diluted brass digest (from your teacher)",
       "location": "workbench",
       "contents": {
-        "kind": "liquid",
-        "label": "Nitric acid, 15.8 M",
-        "solutes": [],
+        "kind": "solution",
+        "label": "Brass digest",
+        "solutes": [
+          {
+            "id": "copper",
+            "label": "Copper",
+            "amount": 1.05,
+            "unit": "g"
+          }
+        ],
         "contamination": [],
         "wetState": "wet",
-        "visualState": "clear-liquid",
-        "volumeMl": 100
-      }
-    },
-    {
-      "id": "acid-cylinder-1",
-      "definitionId": "graduated-cylinder-25ml",
-      "label": "25 mL graduated cylinder (acid)",
-      "location": "shelf",
-      "contents": {
-        "kind": "empty",
-        "label": "empty",
-        "solutes": [],
-        "contamination": [],
-        "wetState": "dry",
-        "visualState": "empty"
-      }
-    },
-    {
-      "id": "stirring-rod-1",
-      "definitionId": "stirring-rod",
-      "label": "Stirring rod",
-      "location": "shelf",
-      "contents": {
-        "kind": "empty",
-        "label": "empty",
-        "solutes": [],
-        "contamination": [],
-        "wetState": "dry",
-        "visualState": "empty"
+        "visualState": "copper-blue-solution",
+        "volumeMl": 56
       }
     },
     {
@@ -277,9 +242,9 @@
       }
     },
     {
-      "id": "tube-0200",
+      "id": "tube-0320",
       "definitionId": "test-tube",
-      "label": "0.200 M standard tube",
+      "label": "0.320 M standard tube",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -291,9 +256,9 @@
       }
     },
     {
-      "id": "stopper-0200",
+      "id": "stopper-0320",
       "definitionId": "rubber-stopper-set",
-      "label": "0.200 M tube stopper",
+      "label": "0.320 M tube stopper",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -305,9 +270,9 @@
       }
     },
     {
-      "id": "tube-0100",
+      "id": "tube-0240",
       "definitionId": "test-tube",
-      "label": "0.100 M standard tube",
+      "label": "0.240 M standard tube",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -319,9 +284,9 @@
       }
     },
     {
-      "id": "stopper-0100",
+      "id": "stopper-0240",
       "definitionId": "rubber-stopper-set",
-      "label": "0.100 M tube stopper",
+      "label": "0.240 M tube stopper",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -333,9 +298,9 @@
       }
     },
     {
-      "id": "tube-0050",
+      "id": "tube-0160",
       "definitionId": "test-tube",
-      "label": "0.0500 M standard tube",
+      "label": "0.160 M standard tube",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -347,9 +312,9 @@
       }
     },
     {
-      "id": "stopper-0050",
+      "id": "stopper-0160",
       "definitionId": "rubber-stopper-set",
-      "label": "0.0500 M tube stopper",
+      "label": "0.160 M tube stopper",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -361,9 +326,9 @@
       }
     },
     {
-      "id": "tube-0025",
+      "id": "tube-0080",
       "definitionId": "test-tube",
-      "label": "0.0250 M standard tube",
+      "label": "0.0800 M standard tube",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -375,9 +340,9 @@
       }
     },
     {
-      "id": "stopper-0025",
+      "id": "stopper-0080",
       "definitionId": "rubber-stopper-set",
-      "label": "0.0250 M tube stopper",
+      "label": "0.0800 M tube stopper",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -432,9 +397,9 @@
       }
     },
     {
-      "id": "cuvette-0025",
+      "id": "cuvette-0080",
       "definitionId": "cuvette",
-      "label": "Cuvette: 0.0250 M standard",
+      "label": "Cuvette: 0.0800 M standard",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -446,9 +411,9 @@
       }
     },
     {
-      "id": "cuvette-0050",
+      "id": "cuvette-0160",
       "definitionId": "cuvette",
-      "label": "Cuvette: 0.0500 M standard",
+      "label": "Cuvette: 0.160 M standard",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -460,9 +425,9 @@
       }
     },
     {
-      "id": "cuvette-0100",
+      "id": "cuvette-0240",
       "definitionId": "cuvette",
-      "label": "Cuvette: 0.100 M standard",
+      "label": "Cuvette: 0.240 M standard",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -474,9 +439,9 @@
       }
     },
     {
-      "id": "cuvette-0200",
+      "id": "cuvette-0320",
       "definitionId": "cuvette",
-      "label": "Cuvette: 0.200 M standard",
+      "label": "Cuvette: 0.320 M standard",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -537,28 +502,6 @@
       }
     },
     {
-      "instanceId": "dissolve-brass",
-      "title": "In the fume hood: dissolve the brass in nitric acid",
-      "part": "dissolving-in-acid-3d",
-      "items": {
-        "beaker-250ml-1": "digest-beaker-1",
-        "weigh-boat-1": "weigh-boat-1",
-        "water-bottle-1": "nitric-acid-bottle-1",
-        "graduated-cylinder-1": "acid-cylinder-1",
-        "stirring-rod-1": "stirring-rod-1",
-        "wash-bottle-1": "wash-bottle-1"
-      },
-      "values": {
-        "soluteId": "brass",
-        "solventVolumeMl": {
-          "setup": "acidVolumeMl"
-        },
-        "solutionLabel": "Brass digest",
-        "solutionLook": "copper-blue-solution",
-        "solutionObservation": "The brass fizzes and reddish-brown gas rises in the hood; it ends as a clear blue solution with no metal left."
-      }
-    },
-    {
       "instanceId": "transfer",
       "title": "Rinse the copper solution into the volumetric flask",
       "part": "quantitative-transfer-3d",
@@ -610,73 +553,73 @@
       }
     },
     {
-      "instanceId": "standard-0200",
-      "title": "Make the 0.200 M standard",
+      "instanceId": "standard-0320",
+      "title": "Make the 0.320 M standard",
       "part": "measured-dilution-molar-3d",
       "items": {
-        "standard-tube-1": "tube-0200",
+        "standard-tube-1": "tube-0320",
         "graduated-cylinder-1": "graduated-cylinder-10-1",
         "stock-bottle-1": "copper-standard-bottle-1",
         "wash-bottle-1": "wash-bottle-1",
-        "tube-stopper-1": "stopper-0200"
+        "tube-stopper-1": "stopper-0320"
       },
       "values": {
-        "stockVolumeMl": 5,
-        "waterVolumeMl": 5,
+        "stockVolumeMl": 8,
+        "waterVolumeMl": 2,
         "finalVolumeMl": 10,
         "stockConcentrationM": 0.4
       }
     },
     {
-      "instanceId": "standard-0100",
-      "title": "Make the 0.100 M standard",
+      "instanceId": "standard-0240",
+      "title": "Make the 0.240 M standard",
       "part": "measured-dilution-molar-3d",
       "items": {
-        "standard-tube-1": "tube-0100",
+        "standard-tube-1": "tube-0240",
         "graduated-cylinder-1": "graduated-cylinder-10-1",
         "stock-bottle-1": "copper-standard-bottle-1",
         "wash-bottle-1": "wash-bottle-1",
-        "tube-stopper-1": "stopper-0100"
+        "tube-stopper-1": "stopper-0240"
       },
       "values": {
-        "stockVolumeMl": 2.5,
-        "waterVolumeMl": 7.5,
+        "stockVolumeMl": 6,
+        "waterVolumeMl": 4,
         "finalVolumeMl": 10,
         "stockConcentrationM": 0.4
       }
     },
     {
-      "instanceId": "standard-0050",
-      "title": "Make the 0.0500 M standard",
+      "instanceId": "standard-0160",
+      "title": "Make the 0.160 M standard",
       "part": "measured-dilution-molar-3d",
       "items": {
-        "standard-tube-1": "tube-0050",
+        "standard-tube-1": "tube-0160",
         "graduated-cylinder-1": "graduated-cylinder-10-1",
         "stock-bottle-1": "copper-standard-bottle-1",
         "wash-bottle-1": "wash-bottle-1",
-        "tube-stopper-1": "stopper-0050"
+        "tube-stopper-1": "stopper-0160"
       },
       "values": {
-        "stockVolumeMl": 1.25,
-        "waterVolumeMl": 8.75,
+        "stockVolumeMl": 4,
+        "waterVolumeMl": 6,
         "finalVolumeMl": 10,
         "stockConcentrationM": 0.4
       }
     },
     {
-      "instanceId": "standard-0025",
-      "title": "Make the 0.0250 M standard",
+      "instanceId": "standard-0080",
+      "title": "Make the 0.0800 M standard",
       "part": "measured-dilution-molar-3d",
       "items": {
-        "standard-tube-1": "tube-0025",
+        "standard-tube-1": "tube-0080",
         "graduated-cylinder-1": "graduated-cylinder-10-1",
         "stock-bottle-1": "copper-standard-bottle-1",
         "wash-bottle-1": "wash-bottle-1",
-        "tube-stopper-1": "stopper-0025"
+        "tube-stopper-1": "stopper-0080"
       },
       "values": {
-        "stockVolumeMl": 0.625,
-        "waterVolumeMl": 9.375,
+        "stockVolumeMl": 2,
+        "waterVolumeMl": 8,
         "finalVolumeMl": 10,
         "stockConcentrationM": 0.4
       }
@@ -697,15 +640,15 @@
       }
     },
     {
-      "instanceId": "read-0025",
-      "title": "Read the 0.0250 M standard",
+      "instanceId": "read-0080",
+      "title": "Read the 0.0800 M standard",
       "part": "photometer-reading-3d",
       "items": {
         "spectrophotometer-1": "spectrophotometer-1",
         "blank-cuvette-1": "blank-cuvette-1",
-        "sample-tube-1": "tube-0025",
-        "sample-cuvette-1": "cuvette-0025",
-        "sample-stopper-1": "stopper-0025"
+        "sample-tube-1": "tube-0080",
+        "sample-cuvette-1": "cuvette-0080",
+        "sample-stopper-1": "stopper-0080"
       },
       "values": {
         "wavelengthMeasurementId": {
@@ -715,23 +658,23 @@
           }
         },
         "zeroNotebookTag": "photometer-blanked",
-        "absorbanceReading": 0.055
+        "absorbanceReading": 0.177
       },
       "words": {
-        "sample": "0.0250 M standard"
+        "sample": "0.0800 M standard"
       },
       "receivesStoppered": true
     },
     {
-      "instanceId": "read-0050",
-      "title": "Read the 0.0500 M standard",
+      "instanceId": "read-0160",
+      "title": "Read the 0.160 M standard",
       "part": "photometer-reading-3d",
       "items": {
         "spectrophotometer-1": "spectrophotometer-1",
         "blank-cuvette-1": "blank-cuvette-1",
-        "sample-tube-1": "tube-0050",
-        "sample-cuvette-1": "cuvette-0050",
-        "sample-stopper-1": "stopper-0050"
+        "sample-tube-1": "tube-0160",
+        "sample-cuvette-1": "cuvette-0160",
+        "sample-stopper-1": "stopper-0160"
       },
       "values": {
         "wavelengthMeasurementId": {
@@ -741,23 +684,23 @@
           }
         },
         "zeroNotebookTag": "photometer-blanked",
-        "absorbanceReading": 0.11
+        "absorbanceReading": 0.354
       },
       "words": {
-        "sample": "0.0500 M standard"
+        "sample": "0.160 M standard"
       },
       "receivesStoppered": true
     },
     {
-      "instanceId": "read-0100",
-      "title": "Read the 0.100 M standard",
+      "instanceId": "read-0240",
+      "title": "Read the 0.240 M standard",
       "part": "photometer-reading-3d",
       "items": {
         "spectrophotometer-1": "spectrophotometer-1",
         "blank-cuvette-1": "blank-cuvette-1",
-        "sample-tube-1": "tube-0100",
-        "sample-cuvette-1": "cuvette-0100",
-        "sample-stopper-1": "stopper-0100"
+        "sample-tube-1": "tube-0240",
+        "sample-cuvette-1": "cuvette-0240",
+        "sample-stopper-1": "stopper-0240"
       },
       "values": {
         "wavelengthMeasurementId": {
@@ -767,23 +710,23 @@
           }
         },
         "zeroNotebookTag": "photometer-blanked",
-        "absorbanceReading": 0.222
+        "absorbanceReading": 0.532
       },
       "words": {
-        "sample": "0.100 M standard"
+        "sample": "0.240 M standard"
       },
       "receivesStoppered": true
     },
     {
-      "instanceId": "read-0200",
-      "title": "Read the 0.200 M standard",
+      "instanceId": "read-0320",
+      "title": "Read the 0.320 M standard",
       "part": "photometer-reading-3d",
       "items": {
         "spectrophotometer-1": "spectrophotometer-1",
         "blank-cuvette-1": "blank-cuvette-1",
-        "sample-tube-1": "tube-0200",
-        "sample-cuvette-1": "cuvette-0200",
-        "sample-stopper-1": "stopper-0200"
+        "sample-tube-1": "tube-0320",
+        "sample-cuvette-1": "cuvette-0320",
+        "sample-stopper-1": "stopper-0320"
       },
       "values": {
         "wavelengthMeasurementId": {
@@ -793,10 +736,10 @@
           }
         },
         "zeroNotebookTag": "photometer-blanked",
-        "absorbanceReading": 0.442
+        "absorbanceReading": 0.709
       },
       "words": {
-        "sample": "0.200 M standard"
+        "sample": "0.320 M standard"
       },
       "receivesStoppered": true
     },
@@ -864,7 +807,7 @@
           "kind": "record",
           "id": "safety-hazards",
           "title": "Review the nitric acid hazards",
-          "description": "15.8 M nitric acid burns skin and eyes. The colourless NO the brass gives off turns into toxic reddish-brown NO2 in air. A spill is covered with baking soda, then washed with plenty of water.",
+          "description": "15.8 M nitric acid burns skin and eyes; only your teacher handles it. The diluted solution you are given is still acidic. The colourless NO the brass gives off turns into toxic reddish-brown NO2 in air. A spill is covered with baking soda, then washed with plenty of water.",
           "input": {
             "inputMode": "text",
             "inputLabel": "What you will do if acid touches your skin or spills"
@@ -873,14 +816,14 @@
         {
           "kind": "record",
           "id": "safety-hood",
-          "title": "Check the fume hood",
-          "description": "The acid is measured and the brass dissolved only inside a working fume hood, with the sash at the safe height. In a classroom your teacher does those steps; here you carry them out for your teacher."
+          "title": "Your teacher's fume hood step",
+          "description": "Your teacher measures the acid and dissolves the brass only inside a working fume hood, with the sash at the safe height, then dilutes the solution with about 50 mL of water. You do not handle the concentrated acid: you are given the diluted solution."
         },
         {
           "kind": "record",
           "id": "propose-wavelength",
           "title": "Propose a wavelength",
-          "description": "From the copper(II) spectrum, choose a wavelength copper(II) absorbs strongly, while keeping the 0.400 M standard at or below 1.00 absorbance.",
+          "description": "From the copper(II) spectrum, choose a wavelength copper(II) absorbs strongly, while keeping the 0.400 M standard at or below 1.00 absorbance. Copper(II) absorbs most near 800 nm, but standards this concentrated would read far above 1.00 there, so look along the side of its band.",
           "input": {
             "inputMode": "numeric",
             "inputLabel": "Your proposed wavelength, in nm"
@@ -903,7 +846,7 @@
           "kind": "calculation",
           "id": "minimum-acid-volume",
           "title": "Minimum volume of 15.8 M nitric acid",
-          "description": "Treat the brass as pure copper, the worst case. 3 Cu + 8 HNO3 -> 3 Cu(NO3)2 + 2 NO + 4 H2O: work out the volume of 15.8 M acid that just dissolves it.",
+          "description": "Treat the brass as pure copper, the worst case. 3 Cu + 8 HNO3 -> 3 Cu(NO3)2 + 2 NO + 4 H2O: work out the volume of 15.8 M acid that just dissolves it, for your teacher to measure in the fume hood.",
           "parameters": {
             "calculationId": "minimum-acid-volume",
             "template": "nitricAcidVolumeFromBrassMass",
@@ -924,8 +867,8 @@
         {
           "kind": "approval",
           "id": "approve-acid",
-          "title": "Teacher's approval for the hood",
-          "description": "Your teacher checks the volume: the minimum and about 2 mL more. Then, at the hood, you measure and add the acid for your teacher."
+          "title": "Your teacher dissolves the brass",
+          "description": "Your teacher checks your volume (the minimum and about 2 mL more), then dissolves your brass in that much acid in the fume hood and dilutes it with about 50 mL of water. The beaker of blue solution on your bench is that diluted digest."
         }
       ]
     },
@@ -938,7 +881,7 @@
           "kind": "record",
           "id": "plan-standards",
           "title": "Plan the standard series",
-          "description": "From the 0.400 M copper(II) standard, plan 10.0 mL each of 0.200, 0.100, 0.0500 and 0.0250 M: how much standard and how much water goes into each tube.",
+          "description": "From the 0.400 M copper(II) standard, plan 10.0 mL each of 0.320, 0.240, 0.160 and 0.0800 M, measured in the 10 mL graduated cylinder, which reads to 0.2 mL: how much standard and how much water goes into each tube.",
           "input": {
             "inputMode": "text",
             "inputLabel": "Standard and water for each tube, in mL"
@@ -965,7 +908,7 @@
           "parameters": {
             "calculationId": "calibration-slope",
             "template": "linearRegressionMeasurements",
-            "expected": 2.2182,
+            "expected": 2.2188,
             "tolerance": 0.005,
             "unit": "AU/M",
             "xQuantity": "[Cu2+]",
@@ -975,25 +918,25 @@
             "sourceMeasurements": [
               {
                 "from": {
-                  "part": "read-0025",
+                  "part": "read-0080",
                   "output": "absorbance"
                 }
               },
               {
                 "from": {
-                  "part": "read-0050",
+                  "part": "read-0160",
                   "output": "absorbance"
                 }
               },
               {
                 "from": {
-                  "part": "read-0100",
+                  "part": "read-0240",
                   "output": "absorbance"
                 }
               },
               {
                 "from": {
-                  "part": "read-0200",
+                  "part": "read-0320",
                   "output": "absorbance"
                 }
               },
@@ -1005,10 +948,10 @@
               }
             ],
             "sourceValues": [
-              "0.025",
-              "0.05",
-              "0.1",
-              "0.2",
+              "0.08",
+              "0.16",
+              "0.24",
+              "0.32",
               "0.4"
             ]
           }
@@ -1135,16 +1078,6 @@
       "help": "About this much is tapped onto the boat. Emil's copperinbrass app and the 2D lab use 1.500 g of 70% brass."
     },
     {
-      "id": "acidVolumeMl",
-      "label": "15.8 M nitric acid measured",
-      "unit": "mL",
-      "kind": "number",
-      "defaultValue": 6,
-      "min": 3,
-      "max": 10,
-      "help": "The minimum for 1.5 g treated as pure copper is 3.98 mL; the 2D teacher adds about 2 mL more."
-    },
-    {
       "id": "wavelengthNm",
       "label": "Approved wavelength",
       "unit": "nm",
@@ -1152,15 +1085,15 @@
       "defaultValue": 635,
       "min": 400,
       "max": 700,
-      "help": "Copper(II) absorbs strongly here, and the 0.400 M standard reads 0.887, under 1.00."
+      "help": "Copper(II)'s band peaks near 800 nm, where these standards would read far above 1.00; at 635 nm, on the side of the band, the 0.400 M standard reads 0.887."
     }
   ],
   "rules": [],
   "modelAnswers": {
     "safety-hazards": "Rinse skin with plenty of water for 15 minutes and tell the teacher; cover a spill with baking soda, then wash it away with plenty of water.",
     "propose-wavelength": "635",
-    "plan-standards": "0.200 M: 5.00 mL standard + 5.00 mL water. 0.100 M: 2.50 + 7.50. 0.0500 M: 1.25 + 8.75. 0.0250 M: 0.625 + 9.375.",
-    "accuracy": "The line fits almost perfectly (R-squared 0.99999) and the unknown's absorbance sits inside the standards, so the main errors are copper left in the beaker or funnel and the 10 mL cylinder's readings; about 70% is probably close.",
+    "plan-standards": "0.320 M: 8.0 mL standard + 2.0 mL water. 0.240 M: 6.0 + 4.0. 0.160 M: 4.0 + 6.0. 0.0800 M: 2.0 + 8.0.",
+    "accuracy": "The line fits almost perfectly (R-squared 0.999999) and the unknown's absorbance sits inside the standards, so the main errors are copper left in the beaker or funnel and the 10 mL cylinder's readings; about 70% is probably close.",
     "waste": "7"
   }
 }

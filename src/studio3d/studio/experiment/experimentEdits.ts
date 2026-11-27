@@ -12,6 +12,9 @@ import {
   EXPERIMENT_FORMAT,
   isResultReference,
   isSetupValue,
+  MAX_LAB_STEPS,
+  MAX_PARTS,
+  MAX_STEP_GROUPS,
   type DocumentBenchItem,
   type DocumentChromatographyModel,
   type DocumentLabStep,
@@ -133,6 +136,7 @@ export const startingValue = (entry: CatalogueTechnique, slot: { id: string; def
 export const addPart = (document: ExperimentDocument, { entry, technique }: PartToAdd, index = document.parts.length, library?: CatalogueFile): ExperimentDocument => {
   const contract = technique.composition;
   if (!contract || !entry.composable) refuse(`"${technique.title}" cannot be put into an experiment.`);
+  if (document.parts.length >= MAX_PARTS) refuse(`An experiment may have at most ${MAX_PARTS} parts.`);
   const instanceId = newPartId(document, entry);
   const at = Math.max(0, Math.min(index, document.parts.length));
   const shared = library ? handedOn(document, at, entry, technique, library) : undefined;
@@ -516,7 +520,10 @@ export const newGroupId = (document: ExperimentDocument, title: string): string 
  */
 export const addStepGroup = (document: ExperimentDocument, group: { title: string; after?: string; steps: DocumentLabStep[] }): ExperimentDocument => {
   if (group.after !== undefined) partOf(document, group.after);
+  if ((document.steps ?? []).length >= MAX_STEP_GROUPS) refuse(`An experiment may have at most ${MAX_STEP_GROUPS} groups of lab steps.`);
   const taken = new Set((document.steps ?? []).flatMap((entry) => entry.steps.map((step) => step.id)));
+  const stepCount = (document.steps ?? []).reduce((count, entry) => count + entry.steps.length, 0);
+  if (stepCount + group.steps.length > MAX_LAB_STEPS) refuse(`An experiment may have at most ${MAX_LAB_STEPS} lab steps.`);
   const steps = group.steps.map((step) => {
     const id = freeId(step.id, taken);
     taken.add(id);

@@ -1,17 +1,18 @@
 import { describe, expect, it } from "vitest";
 import type { EquipmentInstance, LabDefinition } from "../../domain/types";
 import { createRuntimeState } from "../../runtime";
-import { labDraftFromTechnique } from "../../studio/studioArtifact";
+import { createBlankStudioLab, labDraftFromTechnique } from "../../studio/studioArtifact";
+import { appendTechniqueToDraft } from "../../studio/studioState";
 import { assessStudioReadiness } from "../../studio/studioReadiness";
 import { commitStudioTransaction, createInitialStudioRevision, type StudioOperation } from "../../studio/studioTransactions";
-import { neighbourAlongEdges, nodeCards } from "../studio/flowModel";
+import { isFlattenedDraft, neighbourAlongEdges, nodeCards } from "../studio/flowModel";
 import { seatingZonesFor, startingState } from "../studio/BenchSetupView";
 import { hasIncompleteInboundStep } from "../studio/PreviewView";
 import { initialSetupValues, setupComplete, setupSlots } from "../studio/SetupSlotsForm";
 import { readStudioUi, STUDIO_UI_KEY } from "../studio/studioUi";
 import { describeTechnique, needsTeacherSetup } from "../studio/techniqueCatalog";
 import { configurationSlots } from "../../data/techniqueConfiguration";
-import { readTechnique } from "./support/publicFiles";
+import { readRepoJson, readTechnique } from "./support/publicFiles";
 
 const apply = (draft: LabDefinition, operations: StudioOperation[]) => {
   const revision = createInitialStudioRevision();
@@ -48,6 +49,20 @@ describe("the Flow view reads a draft without changing it (handoff §4.4)", () =
     const [a, b] = draft.process.nodes;
     expect(neighbourAlongEdges(draft, a.id, "ArrowRight")).toBe(b.id);
     expect(neighbourAlongEdges(draft, b.id, "ArrowLeft")).toBe(a.id);
+  });
+});
+
+describe("only a draft of copied steps is the older, flattened kind (fidelity review of S00–S20, 2026-11-27)", () => {
+  it("calls a draft flattened once a technique's steps are copied into it", () => {
+    const copied = appendTechniqueToDraft(createBlankStudioLab(), readTechnique("making-solution")).lab;
+    expect(isFlattenedDraft(copied)).toBe(true);
+  });
+
+  it("does not call an imported experiment or a technique opened as a draft flattened", () => {
+    // The 2D bonding lab carries one technique, but none of its steps is a copy of that technique's.
+    expect(isFlattenedDraft(readRepoJson("public/labs/bonding-unknown-solids.json") as LabDefinition)).toBe(false);
+    expect(isFlattenedDraft(labDraftFromTechnique(readTechnique("making-solution")))).toBe(false);
+    expect(isFlattenedDraft(createBlankStudioLab())).toBe(false);
   });
 });
 

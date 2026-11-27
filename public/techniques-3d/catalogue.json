@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-29f45406",
+  "version": "catalogue-fnv1a-1501fe7f",
   "parts": [
     {
       "schemaVersion": 1,
@@ -861,7 +861,7 @@
           "unit": "min",
           "min": 10,
           "max": 15,
-          "help": "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes.",
+          "help": "Dry for 10 to 15 minutes; the second stage is 5 minutes.",
           "valueType": "number",
           "defaultValue": 12
         }
@@ -6874,7 +6874,7 @@
       "id": "formal-ph-curve",
       "generic": true,
       "title": "Record an Indicator-Free pH Curve",
-      "description": "One titration of a measured sample with the titrant in the clamped burette and no indicator, reading the pH after every addition and recording each titrant-volume and pH point, finished once the curve has passed its steepest change and levelled off.",
+      "description": "One titration of a measured sample with the titrant in the clamped burette and no indicator, reading the pH after every addition and recording each titrant-volume and pH point, finished once the curve has gone well past its steep change at equivalence and levelled off.",
       "family": "titration",
       "basedOn": "ph-volume-formal-titration-trial",
       "techniqueId": "formal-ph-curve-3d",
@@ -7113,6 +7113,14 @@
           "help": "The curve may be finished only after at least this much more titrant than at its steepest change. The shipped experiment uses 6 mL.",
           "valueType": "number",
           "defaultValue": 6
+        },
+        {
+          "slot": "minimumEquivalenceMultiple",
+          "label": "Titrant added, as a multiple of the equivalence volume",
+          "min": 1,
+          "help": "The curve may be finished only once the titrant added is at least this many times the equivalence volume, so a weak acid's or weak base's curve always includes its half-equivalence point and its steep change. 1.2 is 24 mL for 25 mL of the 0.08 M acetic acid; the shipped 2D experiment has no such setting.",
+          "valueType": "number",
+          "defaultValue": 1.2
         }
       ],
       "needs": [],
@@ -7492,7 +7500,7 @@
           "unit": "min",
           "min": 10,
           "max": 15,
-          "help": "Investigation 3: dry within 10 to 15 minutes; the second stage is 5 minutes.",
+          "help": "Dry for 10 to 15 minutes; the second stage is 5 minutes.",
           "valueType": "number",
           "defaultValue": 12
         }

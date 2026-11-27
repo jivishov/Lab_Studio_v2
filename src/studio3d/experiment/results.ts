@@ -1,5 +1,6 @@
 import type { NotebookEntry, ProcessNode, RuntimeMode, RuntimeState } from "../../domain/types";
 import { slugOf } from "./document";
+import { FILE_LIMITS } from "./fileLimits";
 
 /**
  * A student's results from a shared experiment (stage S13): what the results sheet shows, as a file the student
@@ -112,9 +113,10 @@ export const resultsFileText = (results: StudentResults): string => `${JSON.stri
 export type ResultsRead = { ok: true; results: StudentResults } | { ok: false; message: string };
 
 /** The largest results file read; a run's results are a few kilobytes. */
-const MAX_RESULTS_CHARACTERS = 2_000_000;
+const MAX_RESULTS_CHARACTERS = FILE_LIMITS.results;
 
-const NOT_RESULTS = "This file is not a results file from Lab Studio.";
+/** Also what a picked file too big to be a results file is told, before it is read. */
+export const NOT_RESULTS = "This file is not a results file from Lab Studio.";
 const DAMAGED = "This results file is incomplete or damaged, so it cannot be read.";
 
 const isObj = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);

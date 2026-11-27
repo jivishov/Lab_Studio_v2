@@ -22,6 +22,18 @@ export const authoredLabView = (lab: LabDefinition, techniques: ReadonlyMap<stri
 };
 
 const CONFIG_TEXT = /\{\{\s*config\.([A-Za-z0-9_-]+)\s*\}\}/g;
+/** What follows a value written in mol/L: " M" as a word of its own. */
+const MOLAR_AFTER = /^\s+M\b/;
+
+/**
+ * A value as a step's text shows it. A molar concentration ("{{config.stockConcentrationM}} M") is written to three
+ * significant figures, as a stock's label gives it, so 0.1 reads "0.100 M" (fidelity review of S00–S20, 2026-11-27);
+ * a value too large or too small for that to stay plain decimal is shown as it is. Everything else is shown as it is.
+ */
+export const stepTextValue = (value: unknown, molar: boolean): string =>
+  molar && typeof value === "number" && Number.isFinite(value) && Math.abs(value) >= 1e-6 && Math.abs(value) < 1000
+    ? value.toPrecision(3)
+    : String(value);
 
 /**
  * The step text with each part's setup values in place. The compiler binds `{{config.*}}` in the parameters
@@ -39,7 +51,8 @@ export const fillStepText = (lab: LabDefinition, configured: LabCompositionSourc
       nodes: lab.process.nodes.map((node) => {
         const configuration = values.get(partOf.get(node.id) ?? "");
         if (!configuration) return node;
-        const fill = (text: string) => text.replace(CONFIG_TEXT, (whole, key: string) => (key in configuration ? String(configuration[key]) : whole));
+        const fill = (text: string) => text.replace(CONFIG_TEXT, (whole, key: string, at: number) =>
+          (key in configuration ? stepTextValue(configuration[key], MOLAR_AFTER.test(text.slice(at + whole.length))) : whole));
         return { ...node, title: fill(node.title), ...(node.description ? { description: fill(node.description) } : {}) };
       }),
     },
