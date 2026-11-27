@@ -159,9 +159,10 @@
           "sampleVolumeMl",
           "reagentVolumeMl"
         ],
-        "plus": 32.25,
+        "plus": 37.25,
         "atMost": 250,
-        "message": "The sample, the reagent and the rinses must fit in the 250 mL receiving flask: lower the sample or the reagent."
+        "message": "The sample, the reagent and the rinses must fit in the 250 mL receiving flask: lower the sample or the reagent.",
+        "vessel": "erlenmeyer-flask-250ml-1"
       },
       {
         "fields": [
@@ -381,9 +382,10 @@
           "sampleVolumeMl",
           "reagentVolumeMl"
         ],
-        "plus": 32.25,
+        "plus": 37.25,
         "atMost": 250,
-        "message": "The sample, the reagent and the rinses must fit in the 250 mL receiving flask: lower the sample or the reagent."
+        "message": "The sample, the reagent and the rinses must fit in the 250 mL receiving flask: lower the sample or the reagent.",
+        "vessel": "erlenmeyer-flask-250ml-1"
       },
       {
         "fields": [
@@ -798,6 +800,13 @@
         "techniqueId": "hard-water-calculation-3d_741f6b5d",
         "title": "Calculate the sulfate",
         "techniqueTitle": "Calculate Hardness"
+      },
+      {
+        "instanceId": "clean-up",
+        "title": "Clean up",
+        "nodeIds": [
+          "barium-waste-node"
+        ]
       }
     ],
     "setup": [
@@ -965,9 +974,10 @@
           "targetVolumeMl",
           "reagentVolumeMl"
         ],
-        "plus": 32.25,
+        "plus": 37.25,
         "atMost": 250,
-        "message": "The sample, the reagent and the rinses must fit in the 250 mL receiving flask: lower the sample or the reagent."
+        "message": "The sample, the reagent and the rinses must fit in the 250 mL receiving flask: lower the sample or the reagent.",
+        "vessel": "erlenmeyer-flask-250ml-1"
       },
       {
         "fields": [

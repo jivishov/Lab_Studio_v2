@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { equipmentById } from "../../../equipment/catalog";
 import { catalogueTechnique, type CatalogueTechnique } from "../../experiment/catalogue";
 import type { DocumentLabStep, DocumentPart, DocumentSetupField, ExperimentDocument } from "../../experiment/document";
 import { Icon } from "../../ui/Icon";
@@ -281,7 +282,9 @@ const LAB_STEP: Record<DocumentLabStep["kind"], { label: string; icon: "note" | 
   approval: { label: "Teacher's check", icon: "check" },
 };
 
-const GroupInspector = ({ experiment, card, cards, onToast }: { experiment: ExperimentController; card: RunCard; cards: RunCard[]; onToast: Toast }) => {
+const GroupInspector = ({ experiment, card, cards, onToast, onPreview }: {
+  experiment: ExperimentController; card: RunCard; cards: RunCard[]; onToast: Toast; onPreview?: (id: string, firstStepId?: string) => void;
+}) => {
   const group = experiment.document.steps?.find((candidate) => candidate.id === card.id);
   if (!group) return null;
   const after = group.after ? cards.find((candidate) => candidate.id === group.after)?.title ?? group.after : undefined;
@@ -309,6 +312,9 @@ const GroupInspector = ({ experiment, card, cards, onToast }: { experiment: Expe
       </ul>
       <p className="s3d-small">These steps came with the experiment. They can be removed here, but not yet written or changed.</p>
       <div className="s3d-row s3d-ins-actions">
+        {onPreview && group.steps[0] ? (
+          <button type="button" className="s3d-button" disabled={!experiment.good} onClick={() => onPreview(group.id, group.steps[0].id)}><Icon name="play" />Preview from here</button>
+        ) : null}
         <button type="button" className="s3d-button s3d-button--danger-quiet" onClick={remove}>Remove these steps</button>
       </div>
     </>
@@ -471,8 +477,15 @@ const SetupFieldView = ({ experiment, field }: { experiment: ExperimentControlle
 const ruleSum = (document: ExperimentDocument, rule: ExperimentDocument["rules"][number]): string => {
   const name = (id: string) => document.setup.find((field) => field.id === id)?.label ?? id;
   const amount = rule.plus > 0 ? ` + ${rule.plus}` : rule.plus < 0 ? ` − ${-rule.plus}` : "";
-  return `${rule.fields.map(name).join(" + ")}${amount} must not pass ${typeof rule.atMost === "number" ? rule.atMost : name(rule.atMost)}.`;
+  const vessel = rule.vessel === undefined ? undefined : document.bench.find((item) => item.id === rule.vessel)?.label ?? rule.vessel;
+  return `${rule.fields.map(name).join(" + ")}${amount} must not pass ${typeof rule.atMost === "number" ? rule.atMost : name(rule.atMost)}${vessel ? `, in the ${vessel}` : ""}.`;
 };
+
+/** The bench items a rule can be about: those that hold an amount in mL (M7). */
+const vesselsOf = (document: ExperimentDocument) => document.bench.filter((item) => {
+  const capacity = equipmentById.get(item.definitionId)?.capacity;
+  return capacity?.unit === "mL" && capacity.amount > 0;
+});
 
 /**
  * The rules the "Before you start" page checks before class, each with a button to remove it, and a form that adds
@@ -490,6 +503,11 @@ const RulesEditor = ({ experiment }: { experiment: ExperimentController }) => {
   const limitOn = numbers.some((field) => field.id === limitField) ? limitField : "";
   const [limit, setLimit] = useState("");
   const [message, setMessage] = useState("");
+  // The vessel the sum fills (M7): the check then works out the least amount the rule may add. One that has since
+  // left the bench falls back to none.
+  const vessels = vesselsOf(document);
+  const [vesselChoice, setVesselChoice] = useState("");
+  const vessel = vessels.some((item) => item.id === vesselChoice) ? vesselChoice : "";
   const tick = (id: string, on: boolean) => setTicked((current) => {
     const next = new Set(current);
     if (on) next.add(id); else next.delete(id);
@@ -500,13 +518,14 @@ const RulesEditor = ({ experiment }: { experiment: ExperimentController }) => {
     const fields = numbers.filter((field) => ticked.has(field.id)).map((field) => field.id);
     const atMost = limitOn || (limit.trim() ? Number(limit) : Number.NaN);
     const added = edit("Add a rule to the “Before you start” page",
-      (current) => addRule(current, { fields, plus: plus.trim() ? Number(plus) : 0, atMost, message }));
+      (current) => addRule(current, { fields, plus: plus.trim() ? Number(plus) : 0, atMost, message, ...(vessel ? { vessel } : {}) }));
     if (!added) return;
     setTicked(new Set());
     setPlus("0");
     setLimitField("");
     setLimit("");
     setMessage("");
+    setVesselChoice("");
   };
   return (
     <>
@@ -557,6 +576,13 @@ const RulesEditor = ({ experiment }: { experiment: ExperimentController }) => {
                 </label>
               )}
             </div>
+            <label className="s3d-field">
+              <span>The vessel the sum fills</span>
+              <select value={vessel} onChange={(event) => setVesselChoice(event.target.value)}>
+                <option value="">None</option>
+                {vessels.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+              </select>
+            </label>
             <label className="s3d-field">
               <span>What the teacher reads when the values break it</span>
               <textarea rows={2} value={message} onChange={(event) => setMessage(event.target.value)} />
@@ -648,8 +674,8 @@ export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview
   tab: InspectorTab;
   onTab: (tab: InspectorTab) => void;
   onToast: Toast;
-  /** Plays the experiment from the start of a part. */
-  onPreview?: (instanceId: string) => void;
+  /** Plays the experiment from the start of a part, or of a group of lab steps (its first step's id). */
+  onPreview?: (id: string, firstStepId?: string) => void;
   /** The starting bench, for a selected bench item. */
   bench?: StartingBenchSource;
   /** With nothing selected, list the starting bench's items instead of the run (the Starting bench view). */
@@ -667,7 +693,7 @@ export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview
     onTab("selected");
   };
   const selected = card?.kind === "part" ? <PartInspector key={card.id} experiment={experiment} card={card} cards={cards} onToast={onToast} {...(onPreview ? { onPreview } : {})} />
-    : card?.kind === "group" ? <GroupInspector key={card.id} experiment={experiment} card={card} cards={cards} onToast={onToast} />
+    : card?.kind === "group" ? <GroupInspector key={card.id} experiment={experiment} card={card} cards={cards} onToast={onToast} {...(onPreview ? { onPreview } : {})} />
       : selection?.kind === "item" && bench ? <ItemInspector key={selection.id} experiment={experiment} bench={bench} cards={cards} id={selection.id} />
         : showInventory && bench ? <StartingInventory source={bench} />
           : <RunOutline experiment={experiment} cards={cards} />;

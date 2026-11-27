@@ -4,7 +4,7 @@ import type { Reaction } from "../chemistry/tables";
 import type { TechniqueDefinition, TechniqueInstanceIdBindings } from "../../domain/types";
 import type { CatalogueFile } from "./catalogue";
 import { isResultReference, type DocumentPart, type ExperimentDocument, type ResultReference } from "./document";
-import type { PartHandsOn, PartNeed, PartRecordKind, PartResult, PartWorkedOut } from "./partSheet";
+import type { PartHandsOn, PartNeed, PartRecordKind, PartResult, PartSetting, PartWorkedOut } from "./partSheet";
 
 /**
  * Result connections (stage S08 of the composable 3D plan, 2026-11-11): one part's value pointing at another part's
@@ -163,6 +163,12 @@ export interface PartConnections {
   workedOut?: DeclaredWorkedOut;
   /** Which jobs carry the work along, and the stopper a part hands on or takes out (C20); a preset keeps its part's. */
   handsOn?: PartHandsOn;
+  /**
+   * The settings with their limits, as the parts library gives them; a preset has only those it keeps. Compose holds
+   * a document's values, and the setup fields that set them, to these limits (M7 of the fidelity review of S00-S20,
+   * 2026-11-27).
+   */
+  settings?: PartSetting[];
 }
 
 /** A worked-out setting as compose reads it: the sheet's declaration, the setting's limits and the product's substance. */
@@ -199,11 +205,13 @@ export const declaredIn = (catalogue: Pick<CatalogueFile, "parts">): DeclaredFor
       return { workedOut: { ...declared, ...(soluteId ? { soluteId } : {}),
         ...(setting?.min !== undefined ? { min: setting.min } : {}), ...(setting?.max !== undefined ? { max: setting.max } : {}) } };
     };
-    if (part.id === id || part.techniqueId === id) return { results: part.results, needs: part.needs, ...formula, ...workedOut(), handsOn: part.handsOn };
+    if (part.id === id || part.techniqueId === id) {
+      return { results: part.results, needs: part.needs, ...formula, ...workedOut(), handsOn: part.handsOn, settings: part.settings };
+    }
     const preset = part.presets.find((entry) => entry.id === id);
     if (preset) {
       return { results: part.results.filter((result) => preset.results.includes(result.name)), needs: part.needs.filter((need) => preset.needs.includes(need.slot)),
-        ...formula, ...workedOut(preset.settings), handsOn: part.handsOn };
+        ...formula, ...workedOut(preset.settings), handsOn: part.handsOn, settings: part.settings.filter((setting) => preset.settings.includes(setting.slot)) };
     }
   }
   return undefined;

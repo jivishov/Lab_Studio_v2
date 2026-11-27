@@ -61,6 +61,20 @@
       }
     },
     {
+      "id": "funnel-1",
+      "definitionId": "funnel",
+      "label": "Burette filling funnel",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
       "id": "titrant-bottle-1",
       "definitionId": "reagent-bottle",
       "label": "Potassium permanganate solution",
@@ -150,20 +164,6 @@
           "value": 6,
           "unit": "M"
         }
-      }
-    },
-    {
-      "id": "funnel-1",
-      "definitionId": "funnel",
-      "label": "Glass funnel for burette filling",
-      "location": "shelf",
-      "contents": {
-        "kind": "empty",
-        "label": "empty",
-        "solutes": [],
-        "contamination": [],
-        "wetState": "dry",
-        "visualState": "empty"
       }
     },
     {
@@ -270,6 +270,7 @@
         "ring-stand-1": "ring-stand-1",
         "burette-1": "burette-1",
         "titration-flask-1": "titration-flask-1",
+        "funnel-1": "funnel-1",
         "titrant-bottle-1": "titrant-bottle-1",
         "waste-beaker-1": "waste-beaker-1"
       },

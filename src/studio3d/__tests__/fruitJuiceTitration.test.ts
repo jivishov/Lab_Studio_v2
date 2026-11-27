@@ -147,7 +147,7 @@ const inTheStudio = async () => {
   const ALL = ["ring-stand-1", "titration-flask-1", "titrant-bottle-1", "graduated-pipette-1", "indicator-dropper-1", "ph-meter-1", "funnel-1",
     "wash-bottle-1", "waste-beaker-1"];
   const a1 = await add("ph-curve-titration-3d", "Beverage A trial 1");
-  share(a1, prepare, ["ring-stand-1", "titration-flask-1", "titrant-bottle-1", "waste-beaker-1"]);
+  share(a1, prepare, ["ring-stand-1", "titration-flask-1", "funnel-1", "titrant-bottle-1", "waste-beaker-1"]);
   share(a1, hcl, ["graduated-pipette-1", "indicator-dropper-1", "wash-bottle-1"]);
   const a2 = await add("ph-curve-titration-3d", "Beverage A trial 2");
   share(a2, a1, [...ALL, "analyte-bottle-1"]);
@@ -231,8 +231,8 @@ describe("The fruit juice titration, from the titration pack's parts", () => {
     const SHIPPED = [["test-tube-1", "practice-hcl-tube"], ["analyte-bottle-1", "practice-hcl-bottle"], ["titrant-bottle-1", "quantitative-naoh-010"],
       ["graduated-pipette-1", "quantitative-pipette"], ["indicator-dropper-1", "phenolphthalein-practice-dropper"], ["wash-bottle-1", "rinse-wash-bottle"],
       ["waste-beaker-1", "teacher-directed-waste"], ["analyte-bottle-2", "practice-acetic-acid-bottle"], ["ring-stand-1", "beverage-ring-stand"],
-      ["burette-1", "beverage-burette"], ["titration-flask-1", "beverage-flask"], ["analyte-bottle-3", "beverage-a-sample"], ["ph-meter-1", "beverage-ph-meter"],
-      ["funnel-1", "funnel-1"], ["analyte-bottle-4", "beverage-b-sample"]];
+      ["burette-1", "beverage-burette"], ["titration-flask-1", "beverage-flask"], ["funnel-1", "funnel-1"], ["analyte-bottle-3", "beverage-a-sample"],
+      ["ph-meter-1", "beverage-ph-meter"], ["analyte-bottle-4", "beverage-b-sample"]];
     expect(saved.bench.map((item) => item.id)).toEqual(SHIPPED.map(([benchId]) => benchId));
     for (const [benchId, shippedId] of SHIPPED) {
       const item = saved.bench.find((entry) => entry.id === benchId)!;
@@ -249,7 +249,7 @@ describe("The fruit juice titration, from the titration pack's parts", () => {
     const result = await build(document);
     expect(errors(result.diagnostics)).toEqual([]);
     const built = builtOf(result);
-    expect(built.lab.process.nodes).toHaveLength(214);
+    expect(built.lab.process.nodes).toHaveLength(216);
     // The shelf: in the teacher's order the burette would overfill a tier, so the items are dealt longest first (C26).
     expect(shelfDealtLongestFirst(document.bench.filter((item) => item.location === "shelf")
       .map((item) => ({ instanceId: item.id, definitionId: item.definitionId })))).toBe(true);

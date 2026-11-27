@@ -45,6 +45,7 @@ export interface PartSheet {
    * Every string in the technique that holds a placeholder, by where it sits (`actions/#place-beaker/label`;
    * entries of a list with ids are addressed `#id`, others by position). The placeholders are `{{word.x}}` (a
    * wording input), `{{item.x}}` (the name of the bench item doing item x's job, as a sentence uses it),
+   * `{{label.x}}` (that item's label as written, for a step that quotes it),
    * `{{noun.x}}` (the plain noun for item x's kind: "beaker") and `{{material.x}}` (a material's name).
    */
   templates: Record<string, string>;

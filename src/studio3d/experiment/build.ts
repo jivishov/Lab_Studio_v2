@@ -3,7 +3,7 @@ import { compileLabComposition } from "../../data/compileLabComposition";
 import { PER_COPY_PARAMETER_NAMES } from "../../domain/compositionValidation";
 import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../../domain/types";
 import { validateLabCompositionSource } from "../../domain/validation";
-import { applyLab3DSetup, lab3DDefaults, type Lab3DSummary } from "../labs3dSetup";
+import { applyLab3DSetup, lab3DDefaults, parseLab3DValues, type Lab3DSummary } from "../labs3dSetup";
 import { preparedLab3DSource, withLabStopDistances } from "../prepared3d";
 import { checkDocument, resolveDocumentParts } from "./compose";
 import type { DeclaredFor } from "./connections";
@@ -59,6 +59,8 @@ export interface BuiltExperiment {
   source: LabCompositionSourceDefinition;
   /** With the teacher's values and the prepared values in place: what was compiled. */
   configured: LabCompositionSourceDefinition;
+  /** The setup page's values as the build took them, by field id (the experiment check reads the rules' fields). */
+  setupValues: Record<string, number | string>;
   /** The compiled, repaired lab the player plays. */
   lab: LabDefinition;
   /** The same lab with each action's parameters as its technique wrote them (for the provenance chips). */
@@ -160,7 +162,10 @@ export const buildExperiment = async (input: BuildInput): Promise<BuildResult> =
     const lab = inRunOrder(fillStepText(withLabStopDistances(compiled), configured));
     return {
       ok: true,
-      built: { summary, source, configured, lab, authored: authoredLabView(lab, techniques), parts: labPartLabels(lab, summary), techniques },
+      built: {
+        summary, source, configured, setupValues: parseLab3DValues(summary, values), lab, authored: authoredLabView(lab, techniques),
+        parts: labPartLabels(lab, summary), techniques,
+      },
       diagnostics: [],
     };
   } catch (error) {

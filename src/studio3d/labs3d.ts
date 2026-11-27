@@ -1,10 +1,10 @@
-import { assessBundledTechniqueCatalogPolicy } from "../data/bundledCatalogPolicyBoundary";
 import { loadBundledTechnique } from "../data/loadBundledTechniques";
 import { isCompositionSource } from "../domain/compositionValidation";
 import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../domain/types";
-import { validateBundledLabSource, validateTechniqueDefinition } from "../domain/validation";
+import { validateBundledLabSource } from "../domain/validation";
 import { buildExperiment } from "./experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart } from "./experiment/catalogue";
+import { checkedTechnique } from "./experiment/checkedTechnique";
 import { specialisedTechniques } from "./experiment/compose";
 import { documentShapeProblems, type ExperimentDocument } from "./experiment/document";
 import type { Lab3DPartLabel } from "./experiment/types";
@@ -97,18 +97,6 @@ const remembered = <T>(cache: Map<string, Promise<T>>, key: string, load: () => 
   cache.set(key, loading);
   loading.catch(() => { if (cache.get(key) === loading) cache.delete(key); });
   return loading;
-};
-
-/**
- * A technique made from the parts library, checked as a shipped file is: validation, the id it was asked for when
- * one is given, then the bundled catalogue policy under `artifact`.
- */
-const checkedTechnique = async (raw: TechniqueDefinition, artifact: string, id?: string): Promise<TechniqueDefinition> => {
-  const validation = validateTechniqueDefinition(raw);
-  if (!validation.ok || !validation.value) throw new Error(validation.errors.join("\n"));
-  if (id !== undefined && validation.value.id !== id) throw new Error(`The parts library made "${validation.value.id}" for "${id}".`);
-  await assessBundledTechniqueCatalogPolicy("public-bundle", artifact, validation.value);
-  return validation.value;
 };
 
 const resolvedCache = new Map<string, Promise<TechniqueDefinition>>();

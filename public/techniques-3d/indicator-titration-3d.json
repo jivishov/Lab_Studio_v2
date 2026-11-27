@@ -844,7 +844,7 @@
         "inputMin": 0,
         "inputMinExclusive": true,
         "inputMax": "{{config.maximumIncrementMl}}",
-        "inputStep": 0.01,
+        "inputStep": 0.05,
         "inputLabel": "Addition in mL (smaller drops near endpoint)"
       },
       "prerequisites": [],
@@ -2261,7 +2261,7 @@
         "id": "record-initial-burette-node",
         "type": "action",
         "title": "Record the initial burette reading",
-        "description": "Record the initial reading to 0.01 mL.",
+        "description": "Record the initial reading to 0.05 mL.",
         "actionId": "record-initial-burette",
         "config": {},
         "validation": [
@@ -2597,7 +2597,7 @@
         "id": "record-final-burette-node",
         "type": "action",
         "title": "Record the final burette reading",
-        "description": "Record the final reading to 0.01 mL.",
+        "description": "Record the final reading to 0.05 mL.",
         "actionId": "record-final-burette",
         "config": {},
         "validation": [

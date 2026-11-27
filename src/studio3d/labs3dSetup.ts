@@ -36,6 +36,12 @@ export interface Lab3DRule {
   plus: number;
   atMost: number | string;
   message: string;
+  /**
+   * The bench item whose contents the sum is, in mL. With it, compose holds a number `atMost` to what the item holds,
+   * and the experiment check plays the run and works out the least `plus` can be: what every part's steps put in the
+   * item besides the fields (M7 of the fidelity review of S00-S20, 2026-11-27).
+   */
+  vessel?: string;
 }
 
 /**

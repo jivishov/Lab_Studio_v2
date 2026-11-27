@@ -1,6 +1,7 @@
 import type { LabCompositionSourceDefinition, TechniqueDefinition } from "../../domain/types";
 import { buildExperiment, type BuildResult } from "../experiment/build";
 import { catalogueTechnique, loadCatalogue, resolvePart, type Catalogue, type CataloguePart, type PublicReader } from "../experiment/catalogue";
+import { checkedTechnique } from "../experiment/checkedTechnique";
 import { specialisedTechniques } from "../experiment/compose";
 import { needLandingProblems } from "../experiment/connections";
 import type { ExperimentDocument } from "../experiment/document";
@@ -37,8 +38,9 @@ interface Shipped {
 /**
  * The experiment list, the parts library and a resolver per experiment: a technique the library names, made from
  * its part; else one the experiment's document specialises (`specialisedTechniques`, read only when needed); else
- * one from `techniques/`. That is how `loadLab3D` in `labs3d.ts` finds them (it fetches, and checks each part against
- * the bundled catalogue policy; the bundled build below applies the policy to the experiment).
+ * one from `techniques/`. That is how `loadLab3D` in `labs3d.ts` finds them, and each is checked as it checks them
+ * (`checkedTechnique`: validation, the id, the bundled catalogue policy under the file it ships in); the bundled
+ * build below applies the policy to the experiment.
  */
 const shipped = async (read: PublicReader): Promise<Shipped> => {
   const summaries = (await read("labs-3d", "index.json")) as Lab3DSummary[];
@@ -46,9 +48,17 @@ const shipped = async (read: PublicReader): Promise<Shipped> => {
   const resolverFor = (labId: string) => {
     let specialised: Promise<Map<string, TechniqueDefinition>> | undefined;
     return async (id: string): Promise<TechniqueDefinition> => {
-      if (catalogueTechnique(catalogue, id)) return resolvePart(catalogue, id, {});
-      specialised ??= read("labs-3d/documents", `${labId}.json`).then((document) => specialisedTechniques(document as ExperimentDocument, catalogue));
-      return (await specialised).get(id) ?? (read("techniques", `${id}.json`) as Promise<TechniqueDefinition>);
+      const named = catalogueTechnique(catalogue, id);
+      if (named) return checkedTechnique(await resolvePart(catalogue, id, {}), `public/techniques-3d/${named.file}`, id);
+      specialised ??= read("labs-3d/documents", `${labId}.json`).then(async (document) => {
+        const checked = new Map<string, TechniqueDefinition>();
+        for (const [made, technique] of await specialisedTechniques(document as ExperimentDocument, catalogue)) {
+          checked.set(made, await checkedTechnique(technique, `public/labs-3d/documents/${labId}.json`));
+        }
+        return checked;
+      });
+      const own = (await specialised).get(id);
+      return own ?? checkedTechnique((await read("techniques", `${id}.json`)) as TechniqueDefinition, `public/techniques/${id}.json`, id);
     };
   };
   return { summaries, catalogue, resolverFor, read };

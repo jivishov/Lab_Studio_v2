@@ -9,7 +9,7 @@ import { documentShapeProblems, type ExperimentDocument } from "../experiment/do
 import { matchResults, type StudentResults } from "../experiment/results";
 import type { PartContentsMaterial, PartProductMaterial } from "../experiment/partSheet";
 import { benchLab, setBeforeText, startingInstance } from "../studio/experiment/experimentBench";
-import { partEntryNode, previewStart } from "../studio/experiment/ExperimentPreview";
+import { labStepNode, partEntryNode, previewStart } from "../studio/experiment/ExperimentPreview";
 import {
   addBenchItem,
   addPart,
@@ -547,6 +547,19 @@ describe("The experiment's starting bench and preview", () => {
     for (const id of INTRO) document = addPart(document, await toAdd(id));
     const stops = (await studioCheck(document)).built!.lab;
     expect(previewStart(stops, "filtration")).toEqual({ error: expect.stringMatching(/^transfer--/) });
+  });
+
+  it("starts the preview at a group of lab steps' first step too (the fidelity review of S00-S20, Low, 2026-11-27)", async () => {
+    const { studioCheck } = await library();
+    const sulfate = await shipped("determine-sulfate-in-water");
+    const lab = (await studioCheck(sulfate)).built!.lab;
+    expect(labStepNode(lab, "barium-waste")).toBe("barium-waste-node");
+    expect(labStepNode(lab, "no-such-step")).toBeUndefined();
+    const start = previewStart(lab, "clean-up", sulfate.modelAnswers, "barium-waste");
+    if (!("state" in start)) throw new Error(start.error);
+    expect([start.nodeId, start.state.currentNodeId]).toEqual(["barium-waste-node", "barium-waste-node"]);
+    expect(start.state.completedNodes).toHaveLength(59);
+    expect(previewStart(lab, "clean-up", {}, "no-such-step")).toEqual({ error: "The last build does not have these steps yet." });
   });
 });
 

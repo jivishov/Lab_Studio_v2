@@ -1183,7 +1183,7 @@
         "id": "measure-aliquot-node",
         "type": "action",
         "title": "Measure the practice acid",
-        "description": "Draw {{config.aliquotVolumeMl}} mL of the 0.10 M HCl into the 10 mL graduated quantitative pipette.",
+        "description": "Draw {{config.aliquotVolumeMl}} mL of the 0.10 M HCl into the 10 mL graduated quantitative pipette. Never pipette by mouth.",
         "actionId": "measure-aliquot",
         "config": {},
         "validation": [

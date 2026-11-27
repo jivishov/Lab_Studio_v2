@@ -13,7 +13,7 @@ import type {
   TechniqueDefinition,
 } from "../../domain/types";
 import { equipmentById } from "../../equipment/catalog";
-import { canShow, type ModelAbility } from "../equipment3d/modelAbilities";
+import { canShow, stepNeeds, type AbilityNeed } from "../equipment3d/modelAbilities";
 import { reactionForming } from "../chemistry/workedOut";
 import { equipment3dEntry } from "../equipment3d/readiness";
 import type { ContentsMaterial, FormulaChoice, MaterialChoice, PartChoices, ProductMaterial } from "./partChoices";
@@ -71,10 +71,12 @@ const locate = (root: unknown, path: string): { parent: Obj | unknown[]; key: st
 };
 
 // ---------------------------------------------------------------------------------------------------------------
-// Placeholders: {{word.x}}, {{item.x}}, {{noun.x}}, {{material.x}}. `{{config.x}}` is the experiment's and is left alone.
+// Placeholders: {{word.x}}, {{item.x}}, {{label.x}}, {{noun.x}}, {{material.x}}. `{{config.x}}` is the experiment's and is
+// left alone. `{{label.x}}` is the bench item's label as written, for a step that quotes it (the beaker labelled
+// "Unused Sample"), where `{{item.x}}` is the label as a sentence uses it (the fidelity review of S00-S20, M6).
 
-const PLACEHOLDER = /\{\{(word|item|noun|material)\.([A-Za-z0-9_-]+)\}\}/g;
-const hasPlaceholder = (text: string): boolean => /\{\{(?:word|item|noun|material)\.[A-Za-z0-9_-]+\}\}/.test(text);
+const PLACEHOLDER = /\{\{(word|item|label|noun|material)\.([A-Za-z0-9_-]+)\}\}/g;
+const hasPlaceholder = (text: string): boolean => /\{\{(?:word|item|label|noun|material)\.[A-Za-z0-9_-]+\}\}/.test(text);
 
 /** Every string in a technique that holds a placeholder, by its path: a sheet's `templates`. */
 export const templatesOf = (technique: TechniqueDefinition): Record<string, string> => {
@@ -117,7 +119,7 @@ const materialValue = (sheet: PartSheet, choices: PartChoices, id: string): Mate
   return { ...input.defaultValue, ...((chosen as ContentsMaterial | undefined) ?? {}) };
 };
 
-/** Fills the sheet's templates into `technique`: bench labels first, because `{{item.x}}` reads them. */
+/** Fills the sheet's templates into `technique`: bench labels first, because `{{item.x}}` and `{{label.x}}` read them. */
 const applyTemplates = (technique: TechniqueDefinition, sheet: PartSheet, choices: PartChoices): void => {
   const LABEL = /^initialState\/equipment\/#([^/]+)\/label$/;
   const fill = (template: string, path: string) =>
@@ -128,6 +130,7 @@ const applyTemplates = (technique: TechniqueDefinition, sheet: PartSheet, choice
         return choices.words?.[id] ?? word.defaultValue;
       }
       if (type === "item") return sentenceEquipmentLabel(benchItem(technique, id, path).label);
+      if (type === "label") return benchItem(technique, id, path).label;
       if (type === "noun") return kindNoun(benchItem(technique, id, path).definitionId);
       const material = materialValue(sheet, choices, id);
       return isProduct(material) ? material.substance : material.label;
@@ -300,12 +303,15 @@ const handledAlike = (kind: string, ownKind: string): boolean => {
 
 /**
  * What the item does in the steps, as abilities its kind's model must have (S14): a lip to pour from, a fill, a
- * scale where a role reads a volume. `canShow` asks the model.
+ * scale where a role reads a volume, and every need S14's one table (`stepNeeds`) gives the item in the part's steps,
+ * so a kind is offered only where the checker's "cannot show" finding would pass it (M3 of the fidelity review of
+ * S00–S20, 2026-11-27). `canShow` asks the model.
  */
-const abilitiesNeeded = (needs: Needs): ModelAbility[] => [
+const abilitiesNeeded = (part: TechniqueDefinition, itemId: string, needs: Needs): AbilityNeed[] => [
   ...(needs.pour ? ["pour-from" as const] : []),
   ...(needs.fill ? ["hold-liquid" as const] : []),
   ...(needs.scale ? ["measure-volume" as const] : []),
+  ...part.actions.flatMap((action) => stepNeeds(action)).filter((need) => need.instanceId === itemId).flatMap((need) => need.needs),
 ];
 
 /** Whether a kind's model has the attachment points the steps and the starting bench use. */
@@ -343,8 +349,9 @@ const kindsPassing = (part: TechniqueDefinition, itemId: string): string[] | und
     if (entry.constraints?.readsQuantity === "volume") needs.scale = true;
   }
   // `handledAlike` asks for a model first, so a kind with none never reaches `canShow`.
+  const abilities = abilitiesNeeded(part, itemId, needs);
   return (candidates ?? [])
-    .filter((kind) => !prohibited.has(kind) && handledAlike(kind, item.definitionId) && canShow(kind, abilitiesNeeded(needs)) && fitsZones(kind, needs))
+    .filter((kind) => !prohibited.has(kind) && handledAlike(kind, item.definitionId) && canShow(kind, abilities) && fitsZones(kind, needs))
     .sort();
 };
 

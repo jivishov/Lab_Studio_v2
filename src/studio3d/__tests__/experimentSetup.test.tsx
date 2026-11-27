@@ -72,7 +72,8 @@ describe("the experiment's \"Before you start\" page in the Studio", () => {
     const { container } = render(<ExperimentSetup experiment={experiment} />);
     const sums = [...container.querySelectorAll(".s3d-rulelist li .s3d-small")].map((sum) => sum.textContent);
     expect(sums).toEqual([
-      "Sample volume + Sodium carbonate added + 32.25 must not pass 250.",
+      // The first rule names the flask it guards (M7 of the fidelity review of S00-S20, 2026-11-27).
+      "Sample volume + Sodium carbonate added + 37.25 must not pass 250, in the Receiving flask.",
       "Sodium carbonate added + 1 must not pass Sodium carbonate working portion.",
     ]);
     fireEvent.click(within(container).getByRole("button", { name: "Remove rule 1" }));
@@ -83,13 +84,17 @@ describe("the experiment's \"Before you start\" page in the Studio", () => {
     // Ticked in either order, the fields are added up in the page's order.
     fireEvent.click(form.getByRole("checkbox", { name: "Sodium carbonate added" }));
     fireEvent.click(form.getByRole("checkbox", { name: "Sample volume" }));
-    fireEvent.change(form.getByLabelText("Amount added to the sum"), { target: { value: "32.25" } });
+    fireEvent.change(form.getByLabelText("Amount added to the sum"), { target: { value: "37.25" } });
     fireEvent.change(form.getByLabelText("The limit"), { target: { value: "250" } });
+    fireEvent.change(form.getByLabelText("The vessel the sum fills"), { target: { value: "erlenmeyer-flask-250ml-1" } });
     fireEvent.change(form.getByLabelText("What the teacher reads when the values break it"), { target: { value: "  It must fit the flask. " } });
     fireEvent.click(form.getByRole("button", { name: "Add the rule" }));
     expect(kept[1]![0]).toBe("Add a rule to the “Before you start” page");
-    expect(kept[1]![1].rules.at(-1)).toEqual({ fields: ["sampleVolumeMl", "reagentVolumeMl"], plus: 32.25, atMost: 250, message: "It must fit the flask." });
+    expect(kept[1]![1].rules.at(-1)).toEqual({
+      fields: ["sampleVolumeMl", "reagentVolumeMl"], plus: 37.25, atMost: 250, message: "It must fit the flask.", vessel: "erlenmeyer-flask-250ml-1",
+    });
     expect((form.getByRole("checkbox", { name: "Sample volume" }) as HTMLInputElement).checked).toBe(false);
+    expect((form.getByLabelText("The vessel the sum fills") as HTMLSelectElement).value).toBe("");
     expect((form.getByLabelText("What the teacher reads when the values break it") as HTMLTextAreaElement).value).toBe("");
 
     // Another field as the limit; without its sentence the rule is refused, and the form keeps what was chosen.

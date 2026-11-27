@@ -1,12 +1,13 @@
 import { getInteractionZone } from "../../domain/interactionZones";
 import { resolveActionInteraction } from "../../domain/interactions";
-import type { ActionDefinition, ProcessNode, RuntimeState } from "../../domain/types";
+import type { ActionDefinition, ActionInteractionSpec, ProcessNode, RuntimeState } from "../../domain/types";
 import { resolveActionInput, type ActionInputResolution } from "../../runtime/actionInputs";
 import { zoneOccupancy } from "../../runtime/attachments";
 import { createRuntimeState, getActions, getProcess, type RuntimeDefinition } from "../../runtime/createRuntime";
 import { resolveInteractionIntent, type RuntimeInteractionIntent } from "../../runtime/interactionIntents";
 import { performRuntimeAction } from "../../runtime/reducer";
 import { benchMoveRequest, benchOpStepFor, intentTypeForInteraction, mergeActionInput } from "../adapters/sceneToIntent";
+import { displayRulePasses, stepFlow } from "../player/stepRules";
 import { answerFor, waitBeforeMs } from "./answers";
 
 /**
@@ -32,6 +33,11 @@ export interface AutoPlayOptions {
   observe?: (state: RuntimeState, node: ProcessNode | null) => void;
   /** Called before each try at a step begins, once the items it needs are on the bench (S20). */
   beforeStep?: (state: RuntimeState, node: ProcessNode) => void;
+  /**
+   * Called after each runtime action the player keeps, with the step it was for: a free move (no action) or a try
+   * at the step (the step's action). Never for a try it undoes, nor for one it makes only to test an answer.
+   */
+  afterAction?: (state: RuntimeState, node: ProcessNode, action: ActionDefinition | undefined) => void;
 }
 
 export interface AutoPlayStop {
@@ -151,12 +157,35 @@ const afterWaiting = <T>(ms: number, play: () => T): T => {
   }
 };
 
-interface Attempt { state: RuntimeState; refusal?: string; needsAnswer?: boolean; performed: number }
+interface Attempt { state: RuntimeState; refusal?: string; needsAnswer?: boolean; cannotPerform?: boolean; performed: number }
+
+/** The steps a student does only from the step card: a record, a calculation, a timed series. */
+const CARD_ONLY = new Set(["recordNotebook", "submitCalculation", "recordTimeSeries"]);
+
+/**
+ * Why the step card leaves its button off at a card-only step, or undefined when it is on. It asks stepRules'
+ * `stepFlow`, the function the card itself asks (fidelity review, Low, 2026-11-27): the lock, the prerequisites as
+ * the card counts them, the entry, and for a record the evidence it records.
+ */
+const cardButtonOff = (state: RuntimeState, node: ProcessNode, action: ActionDefinition, interaction: ActionInteractionSpec,
+  text: string): string | undefined => {
+  const flow = stepFlow({ state, node, action, interaction, inputValue: text, showGuidance: false });
+  const on = interaction.type === "recordNotebook" ? flow.canRecord || flow.canRecordObservation
+    : interaction.type === "submitCalculation" ? flow.canSubmitCalculation : flow.canRecordTimeSeries;
+  if (on) return undefined;
+  if (flow.configurationLock) return flow.configurationLock.message;
+  const unmet = (action.prerequisites ?? []).find((rule) => !displayRulePasses(rule, state, node.id));
+  if (unmet) return `The step card's button stays off until this is done: ${unmet.label}.`;
+  if (!flow.inputReady) return flow.inputResolution.error ?? "The step card's button stays off until the entry is valid.";
+  return "The step card's button stays off at this step: it has nothing it can record or submit.";
+};
 
 const attempt = (definition: RuntimeDefinition, state: RuntimeState, options: AutoPlayOptions): Attempt => {
   const { node, action, interaction } = stepAt(definition, state);
   if (!node || !action || !interaction) return { state, refusal: undefined, performed: 0 };
-  const mainIntent = { origin: "keyboard", type: intentTypeForInteraction[interaction.type] } as RuntimeInteractionIntent;
+  // The step card's buttons send "programmatic" intents (usePlayer3D's recordEvidence and the rest), so the player
+  // does too. It sent "keyboard" until 2026-11-27; nothing in the runtime reads an intent's origin.
+  const mainIntent = { origin: "programmatic", type: intentTypeForInteraction[interaction.type] } as RuntimeInteractionIntent;
   const trial = (text: string) => {
     const tried = send(definition, state, action, resolveActionInput(action, text), mainIntent);
     return tried.refusal ? undefined : tried.state;
@@ -165,17 +194,22 @@ const attempt = (definition: RuntimeDefinition, state: RuntimeState, options: Au
   const input = resolveActionInput(action, answer.text);
   const needsAnswer = !answer.text.trim() && Boolean(input.field?.required) && input.field?.role === "studentResponse";
 
-  // A record or a calculation is made only from the step card (its button, a key, the instrument's control), and
-  // each waits until the entry is valid (stepRules' `inputReady`): a required entry left empty, or a number out of
-  // range, cannot be sent, so the player does not send it either. The runtime would take some of them, writing the
-  // step's prompt where the student's answer belongs. A value the teacher set up is ready as set. Any other step
-  // can also be done on the bench, which does not wait for the entry, so there the runtime decides.
+  // A record, a calculation or a timed series is made only from the step card (its button, a key, the instrument's
+  // control), and each waits until the entry is valid (stepRules' `inputReady`): a required entry left empty, or a
+  // number out of range, cannot be sent, so the player does not send it either. The runtime would take some of
+  // them, writing the step's prompt where the student's answer belongs. A value the teacher set up is ready as set.
+  // Any other step can also be done on the bench, which does not wait for the entry, so there the runtime decides.
   const configuredByTeacher = input.field?.role === "teacherConfiguration" && typeof action.parameters.configuredValue === "number";
-  const cardOnly = interaction.type === "recordNotebook" || interaction.type === "submitCalculation";
+  const cardOnly = CARD_ONLY.has(interaction.type);
   if (cardOnly && input.field && !configuredByTeacher && !input.valid) return { state, refusal: input.error, needsAnswer, performed: 0 };
 
   if (interaction.type !== "dispenseDrops") {
     const sent = afterWaiting(waitBeforeMs(action, answer.text), () => send(definition, state, action, input, mainIntent));
+    // Where the runtime refuses, its own words say why, as before. Where it takes a card-only step the card would
+    // not have let the student send, the try is undone and the run stops: no student gets past that step.
+    const off = cardOnly && !sent.refusal ? cardButtonOff(state, node, action, interaction, answer.text) : undefined;
+    if (off) return { state, refusal: off, cannotPerform: true, performed: 0 };
+    if (sent.performed) options.afterAction?.(sent.state, node, action);
     return { ...sent, needsAnswer: needsAnswer && Boolean(sent.refusal) };
   }
   // A drop-to-the-line step: the drops, a squeeze at a time; any drawn back; then "at the line".
@@ -183,18 +217,19 @@ const attempt = (definition: RuntimeDefinition, state: RuntimeState, options: Au
   const run = (intent: RuntimeInteractionIntent) => {
     const sent = send(definition, current.state, action, input, intent);
     current = { ...sent, performed: current.performed + sent.performed };
+    if (sent.performed) options.afterAction?.(current.state, node, action);
     return !sent.refusal;
   };
   const drops = dropsToTheLine(action, state) + (options.mistakes?.extraDrops ?? 0);
   for (let sent = 0; sent < drops; sent += DROPS_PER_SQUEEZE) {
     const dropCount = Math.min(DROPS_PER_SQUEEZE, drops - sent);
-    if (!run({ origin: "keyboard", type: "dispenseDropIntent", runtimeParameters: { dropCount } } as RuntimeInteractionIntent)) return current;
+    if (!run({ origin: "programmatic", type: "dispenseDropIntent", runtimeParameters: { dropCount } } as RuntimeInteractionIntent)) return current;
   }
   const drawnBack = options.mistakes?.drawnBackDrops;
-  if (drawnBack && !run({ origin: "keyboard", type: "dispenseDrawBackIntent", runtimeParameters: { dropCount: drawnBack } } as RuntimeInteractionIntent)) {
+  if (drawnBack && !run({ origin: "programmatic", type: "dispenseDrawBackIntent", runtimeParameters: { dropCount: drawnBack } } as RuntimeInteractionIntent)) {
     return current;
   }
-  run({ origin: "keyboard", type: "dispenseCompleteIntent" } as RuntimeInteractionIntent);
+  run({ origin: "programmatic", type: "dispenseCompleteIntent" } as RuntimeInteractionIntent);
   return current;
 };
 
@@ -239,6 +274,7 @@ export const autoPlay = (definition: RuntimeDefinition, options: AutoPlayOptions
     for (const moved of given ? [given] : movesFor(definition, state, action)) {
       state = performRuntimeAction(definition, state, benchMoveRequest(moved, MOVE_POINT, MOVE_Z_INDEX));
       actionsPerformed += 1;
+      options.afterAction?.(state, node, undefined);
     }
     options.beforeStep?.(state, node);
     // Again until the step is complete, as its own parameters require (a rinse in portions, a pour in parts);
@@ -253,7 +289,9 @@ export const autoPlay = (definition: RuntimeDefinition, options: AutoPlayOptions
       const result = attempt(definition, state, options);
       state = result.state;
       actionsPerformed += result.performed;
-      if (result.refusal) return finish(false, { kind: result.needsAnswer ? "needs-answer" : "refused", ...where, reason: result.refusal });
+      if (result.refusal) {
+        return finish(false, { kind: result.cannotPerform ? "cannot-perform" : result.needsAnswer ? "needs-answer" : "refused", ...where, reason: result.refusal });
+      }
     }
     if (state.completedNodes.includes(node.id)) {
       completedNodeIds.push(node.id);

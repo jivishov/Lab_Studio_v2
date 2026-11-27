@@ -139,6 +139,45 @@ describe("what a step needs of its models", () => {
     ]);
   });
 
+  // M3 of the fidelity review of S00–S20 (2026-11-27): the S19 operation kinds are in the same table.
+  it("asks the S19 operations' items for what each operation does", () => {
+    const titration = { buretteInstanceId: "burette", meterInstanceId: "meter", receiverInstanceId: "flask" };
+    expect(stepNeeds(step("transfer", { ...titration, titrationOperation: "deliver" }, "recordNotebook"))).toEqual([
+      { part: "receiver", instanceId: "flask", needs: ["receive"] },
+      { part: "burette", instanceId: "burette", needs: ["pour-from"] },
+    ]);
+    expect(stepNeeds(step("observe", { ...titration, titrationOperation: "read-initial" }, "recordNotebook")))
+      .toContainEqual({ part: "burette", instanceId: "burette", needs: ["read-scale"] });
+    expect(stepNeeds(step("observe", { ...titration, titrationOperation: "read-ph" }, "recordNotebook")))
+      .toContainEqual({ part: "pH meter", instanceId: "meter", needs: ["show-display"] });
+    expect(stepNeeds(step("transfer", { buretteInstanceId: "bottle", titrationOperation: "practice-deliver" }, "recordNotebook")))
+      .toEqual([{ part: "burette", instanceId: "bottle", needs: [["pour-from", "dispense-drops"]] }]);
+    expect(stepNeeds(step("record", { ...titration, titrationOperation: "record-final" }, "recordNotebook")))
+      .toEqual([{ part: "receiver", instanceId: "flask", needs: ["receive"] }]);
+    expect(stepNeeds(step("dissolve", { mixOperation: "stir", attachmentChildInstanceId: "rod", targetInstanceId: "beaker" }, "recordNotebook")))
+      .toEqual([
+        { part: "stirring rod", instanceId: "rod", needs: ["stir-with"] },
+        { part: "vessel", instanceId: "beaker", needs: ["hold-liquid"] },
+      ]);
+    expect(stepNeeds(step("mix", { mixOperation: "invert", vesselInstanceId: "flask", attachmentParentInstanceId: "flask" }, "recordNotebook")))
+      .toEqual([
+        { part: "vessel", instanceId: "flask", needs: ["hold-liquid"] },
+        { part: "stoppered vessel", instanceId: "flask", needs: ["hold-in-seat"] },
+      ]);
+    expect(stepNeeds(step("observe", { photometerOperation: "read", photometerInstanceId: "photometer", cuvetteInstanceId: "cuvette" }, "recordNotebook")))
+      .toEqual([
+        { part: "photometer", instanceId: "photometer", needs: ["show-display"] },
+        { part: "cuvette", instanceId: "cuvette", needs: ["hold-liquid"] },
+      ]);
+    expect(stepNeeds(step("place", { phProbeOperation: "immerse", sourceInstanceId: "meter", targetInstanceId: "flask" }, "snapIntoTarget")))
+      .toEqual([
+        { part: "source", instanceId: "meter", needs: ["carry"] },
+        { part: "target", instanceId: "flask", needs: ["hold-in-seat"] },
+        { part: "pH meter", instanceId: "meter", needs: ["show-display"] },
+        { part: "vessel", instanceId: "flask", needs: ["hold-liquid"] },
+      ]);
+  });
+
   it("asks nothing of a notebook entry or a calculation", () => {
     expect(stepNeeds(step("record", {}, "recordNotebook"))).toEqual([]);
     expect(stepNeeds(step("calculate", {}, "submitCalculation"))).toEqual([]);

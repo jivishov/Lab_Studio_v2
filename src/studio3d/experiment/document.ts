@@ -284,6 +284,8 @@ export const documentShapeProblems = (raw: unknown): string[] => {
     if (!isObj(entry) || !isTextList(entry.fields) || entry.fields.length === 0 || typeof entry.plus !== "number"
       || (typeof entry.atMost !== "number" && typeof entry.atMost !== "string") || !isText(entry.message)) {
       problems.push(`Rule ${index + 1} needs its fields, an amount added, a limit and a message.`);
+    } else if (entry.vessel !== undefined && !isText(entry.vessel)) {
+      problems.push(`Rule ${index + 1} names its vessel by something other than a bench item's id.`);
     }
   });
   (raw.steps as unknown[] | undefined)?.forEach((entry, index) => {

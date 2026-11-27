@@ -614,7 +614,7 @@
     {
       "id": "return-unused-mixture",
       "verb": "transfer",
-      "label": "Return the rest to Unused Sample",
+      "label": "Return the rest to its labelled beaker",
       "parameters": {
         "sourceInstanceId": "working-sample-portion-1",
         "sourceDefinitionId": "small-vial",
@@ -624,7 +624,7 @@
       },
       "prerequisites": [],
       "stateChanges": [
-        "Return the rest to Unused Sample: changes the named equipment and contents only."
+        "Return the rest to its labelled beaker: changes the named equipment and contents only."
       ],
       "invalidCases": [
         {
@@ -647,14 +647,14 @@
         }
       ],
       "feedback": {
-        "success": "The unheated mixture left over is in the Unused Sample beaker.",
+        "success": "The unheated mixture left over is in its labelled beaker.",
         "invalid": "The simulator could not complete that action. Review the step requirements."
       },
       "evidence": [
         "transfer"
       ],
       "interaction": {
-        "accessibleLabel": "Return the rest to Unused Sample",
+        "accessibleLabel": "Return the rest to its labelled beaker",
         "type": "pourInto",
         "sourceDefinitionId": "small-vial",
         "targetDefinitionId": "beaker-250ml"
@@ -1656,7 +1656,6 @@
         "crucibleSeatZoneId": "ring-stand-crucible-seat",
         "heatMinutes": "{{config.heatingMinutes}}",
         "heatIntensity": "{{config.heatingIntensity}}",
-        "residueMassG": "{{config.residueMassG}}",
         "tag": "heat-again-done"
       },
       "prerequisites": [],
@@ -2311,7 +2310,7 @@
         "id": "return-unused-mixture-node",
         "type": "action",
         "title": "Return the unused mixture",
-        "description": "Tip what is left in the vial into the beaker labelled \"Unused Sample\". Unheated mixture and heated product go to separate labelled beakers.",
+        "description": "Tip what is left in the vial into the beaker labelled \"Unused Sample — unheated\". Unheated mixture and heated product go to separate labelled beakers.",
         "actionId": "return-unused-mixture",
         "config": {},
         "validation": [

@@ -14,7 +14,8 @@ import { allowedKinds, applyPreset, capacityProblems, jobKinds, kindNoun, partFr
  * Transfer Liquid and Hard-Water Calcium Carbonate Precipitation, each a part with a sheet of what a teacher may
  * choose. With no choices a part is exactly what shipped and its presets are the shipped twins; every kind of
  * equipment a job allows still completes in the part checks; made-up wording and materials leave none of the
- * defaults in what a student reads; ids are stable; and what cannot work is refused.
+ * defaults in what a student reads, in these two and in the other four parts S05 made generic (since the fidelity
+ * review of S00-S20, M6, 2026-11-27); ids are stable; and what cannot work is refused.
  */
 const read = <T>(path: string): T => JSON.parse(readFileSync(join(process.cwd(), "public", ...path.split("/")), "utf8")) as T;
 
@@ -179,6 +180,77 @@ describe("generic parts (S04)", () => {
       expect(verdict.completes, name).toBe(true);
     }
   }, 120_000);
+
+  /*
+   * The other four parts S05 made generic (the fidelity review of S00-S20, M6, 2026-11-27): until then the proof
+   * above covered only Transfer Liquid and the precipitation. These four name their items by kind ("the ring stand"),
+   * so a teacher's label renames the bench item and a kind's noun replaces the old one; a step that quotes a label
+   * quotes the teacher's (`{{label.x}}`). Each is played as the parts check plays it, its stand-ins' names its own.
+   */
+  it("leave no default wording, material or old equipment name in the other four S05 parts", async () => {
+    const cases: Array<{ id: string; choices: PartChoices; gone: RegExp[]; kept: string[] }> = [
+      {
+        id: "filtration",
+        choices: {
+          items: { "beaker-250ml-1": "erlenmeyer-flask-250ml", "wash-bottle-1": "distilled-water-bottle" },
+          labels: { "beaker-250ml-1": "Flask F", "filter-paper-1": "Paper P", "wash-bottle-1": "Bottle B" },
+          materials: { rinseWater: { label: "Plimsoll rinse" } },
+        },
+        gone: [/beaker/i, /deionized/i, /wash bottle/i],
+        kept: ["flask", "Flask F", "Paper P", "Bottle B", "Plimsoll rinse"],
+      },
+      {
+        id: "drying",
+        choices: {
+          items: { "erlenmeyer-flask-250ml-1": "beaker-250ml", "lab-sink-1": "waste-beaker", "scoopula-1": "spatula" },
+          labels: { "erlenmeyer-flask-250ml-1": "Vessel V", "lab-sink-1": "Waste W", "scoopula-1": "Spatula S", "drying-oven-1": "Oven O" },
+        },
+        gone: [/flask/i, /sink/i, /scoop/i, /drying oven/i],
+        kept: ["beaker", "spatula", "Vessel V", "Waste W", "Spatula S", "Oven O"],
+      },
+      {
+        id: "thermal-decomposition",
+        choices: {
+          items: {
+            "working-sample-portion-1": "sample-bottle",
+            "unused-sample-recovery-1": "erlenmeyer-flask-250ml",
+            "heated-product-recovery-1": "erlenmeyer-flask-250ml",
+          },
+          labels: { "working-sample-portion-1": "Bottle M", "unused-sample-recovery-1": "Flask U", "heated-product-recovery-1": "Flask H" },
+        },
+        // The recovery steps quoted the default labels ("labelled "Unused Sample"") until 2026-11-27.
+        gone: [/vial/i, /beaker/i, /issued to you/i, /unused sample/i, /made from heating/i],
+        kept: ["bottle", "flask", 'labelled "Flask U"', 'labelled "Flask H"', "Bottle M"],
+      },
+      {
+        id: "calculation",
+        choices: {
+          labels: { "graduated-cylinder-1": "Cylinder C" },
+          words: { step: "Work out the glorp", question: "Work out the glorp in zorbs per litre, then enter it.", done: "The glorp is within tolerance." },
+        },
+        gone: [/calculate the hardness/i, /hardness is within/i, /1,000,000/, /25 mL graduated cylinder/i],
+        kept: ["Work out the glorp", "zorbs per litre", "The glorp is within tolerance.", "Cylinder C"],
+      },
+    ];
+    for (const { id, choices, gone, kept } of cases) {
+      const sheet = sheetOf(id);
+      const part = read<TechniqueDefinition>(`techniques-3d/${sheet.techniqueId}.json`);
+      const text = studentText(specialise(part, sheet, choices));
+      for (const pattern of gone) expect(text, `${id}: ${pattern}`).not.toMatch(pattern);
+      for (const phrase of kept) expect(text, `${id}: ${phrase}`).toContain(phrase);
+      if (id === "calculation") {
+        // What a teacher cannot choose yet (M6, reported): the part's own title and learning goal, the only text
+        // left that names hardness in mg/L as CaCO3. The unit of the result is the template's.
+        expect(text.split("\n").filter((line) => /hardness|CaCO3/i.test(line))).toEqual([part.title, part.learningGoal]);
+      }
+      const verdict = await checkPart(presetOf(part, sheet, { id: `check-${id}-made-up`, composable: true, choices }), {
+        values: sheet.values,
+        ownNames: sheet.needs.filter((need) => need.standIn).map((need) => need.slot),
+      });
+      expect(errors(verdict), `${id} made up`).toEqual([]);
+      expect(verdict.completes, `${id} made up`).toBe(true);
+    }
+  }, 240_000);
 
   it("name a specialised part by its choices: the same choices give the same id, others another", () => {
     const { part, sheet } = PARTS.transfer;

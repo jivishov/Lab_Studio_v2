@@ -343,10 +343,86 @@
       }
     ]
   },
-  "actions": [],
+  "actions": [
+    {
+      "id": "barium-waste",
+      "verb": "observe",
+      "label": "Put the barium waste away",
+      "parameters": {
+        "note": "Pour the leftover barium chloride solution from the working beaker, and any left in the dropping pipette, into the container labelled \"Barium waste\". Put the filter paper with its solid in it too, now that the last weighing is done. Nothing that held barium chloride goes down the sink. Then wash your hands.",
+        "tag": "barium-waste-disposed"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put the barium waste away: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Put the barium waste away recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "barium-waste-disposed"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "barium-waste-disposed"
+          }
+        ]
+      }
+    }
+  ],
   "process": {
     "startNodeId": "measuring-volume--start",
-    "nodes": [],
+    "nodes": [
+      {
+        "id": "barium-waste-node",
+        "type": "observation",
+        "title": "Put the barium waste away",
+        "description": "Pour the leftover barium chloride solution from the working beaker, and any left in the dropping pipette, into the container labelled \"Barium waste\". Put the filter paper with its solid in it too, now that the last weighing is done. Nothing that held barium chloride goes down the sink. Then wash your hands.",
+        "actionId": "barium-waste",
+        "config": {},
+        "validation": [
+          {
+            "id": "barium-waste-node-done",
+            "type": "notebookEntry",
+            "label": "Put the barium waste away was completed.",
+            "notebookTag": "barium-waste-disposed"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put the barium waste away complete.",
+          "retry": "Review Put the barium waste away and try again."
+        }
+      }
+    ],
     "edges": []
   },
   "assessments": [],
@@ -861,6 +937,22 @@
         "kind": "technique-port",
         "instanceId": "hard-water-calculation",
         "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "hard-water-calculation-to-barium-waste-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "hard-water-calculation",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "barium-waste-node"
       },
       "label": "Next",
       "condition": {

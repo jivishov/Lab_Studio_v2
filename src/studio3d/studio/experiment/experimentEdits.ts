@@ -481,13 +481,19 @@ const itemOf = (document: ExperimentDocument, id: string): DocumentBenchItem =>
 export const addBenchItem = (document: ExperimentDocument, item: DocumentBenchItem): ExperimentDocument =>
   ({ ...document, bench: [...document.bench, { ...structuredClone(item), id: freeId(item.id, new Set(document.bench.map((entry) => entry.id))) }] });
 
+/** The document with no rule about a bench item in `gone` (M7): such a rule keeps its sum and loses only its vessel. */
+const withoutVessels = (document: ExperimentDocument, gone: ReadonlySet<string>): ExperimentDocument =>
+  document.rules.some((rule) => rule.vessel !== undefined && gone.has(rule.vessel))
+    ? { ...document, rules: document.rules.map(({ vessel, ...rule }) => (vessel !== undefined && !gone.has(vessel) ? { ...rule, vessel } : rule)) }
+    : document;
+
 /** Removes a bench item no part uses; one that does a job in a part stays until that part goes. */
 export const removeBenchItem = (document: ExperimentDocument, id: string): ExperimentDocument => {
   const item = itemOf(document, id);
   const users = document.parts.filter((part) => Object.values(part.items).includes(id));
   const names = users.map(partName);
   if (users.length) refuse(`"${item.label}" does a job in ${names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0]}, so it stays on the bench while ${users.length === 1 ? "that part is" : "those parts are"} in the experiment.`);
-  return dropUnusedFields({ ...document, bench: document.bench.filter((entry) => entry !== item) }, setupNames(item.contents.volumeMl));
+  return dropUnusedFields(withoutVessels({ ...document, bench: document.bench.filter((entry) => entry !== item) }, new Set([id])), setupNames(item.contents.volumeMl));
 };
 
 /**
@@ -615,7 +621,8 @@ const dropUnusedItems = (document: ExperimentDocument, candidates: string[]): Ex
   const used = new Set(document.parts.flatMap((part) => Object.values(part.items)));
   const gone = document.bench.filter((item) => candidates.includes(item.id) && !used.has(item.id));
   if (!gone.length) return document;
-  return dropUnusedFields({ ...document, bench: document.bench.filter((item) => !gone.includes(item)) }, gone.flatMap((item) => setupNames(item.contents.volumeMl)));
+  return dropUnusedFields(withoutVessels({ ...document, bench: document.bench.filter((item) => !gone.includes(item)) }, new Set(gone.map((item) => item.id))),
+    gone.flatMap((item) => setupNames(item.contents.volumeMl)));
 };
 
 const jobOf = (part: DocumentPart, job: JobOf): string =>
@@ -871,7 +878,8 @@ export const unexposeBenchVolume = (document: ExperimentDocument, itemId: string
 /**
  * Adds a rule the "Before you start" page checks before class: the number fields `fields` added up, plus `plus`,
  * may not be more than `atMost`, a number or another number field. `message` is what the teacher reads when the
- * values they set break it. Whether the starting values keep it is the check's to say, as for any other value.
+ * values they set break it. Whether the starting values keep it is the check's to say, as for any other value. A
+ * rule may name the bench item whose contents the sum is (`vessel`, M7); the check then says the least `plus` can be.
  */
 export const addRule = (document: ExperimentDocument, rule: DocumentRule): ExperimentDocument => {
   const message = rule.message.trim();
@@ -883,7 +891,8 @@ export const addRule = (document: ExperimentDocument, rule: DocumentRule): Exper
     const field = document.setup.find((entry) => entry.id === id) ?? refuse(`The "Before you start" page has no field "${id}".`);
     if (field.kind !== "number") refuse(`"${field.label}" is text, so a rule cannot add it up.`);
   }
-  return { ...document, rules: [...document.rules, { fields: [...rule.fields], plus: rule.plus, atMost: rule.atMost, message }] };
+  if (rule.vessel !== undefined) itemOf(document, rule.vessel);
+  return { ...document, rules: [...document.rules, { fields: [...rule.fields], plus: rule.plus, atMost: rule.atMost, message, ...(rule.vessel !== undefined ? { vessel: rule.vessel } : {}) }] };
 };
 
 /** Removes the rule at `index`, as the "Before you start" page lists them. */

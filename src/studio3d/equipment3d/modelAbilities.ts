@@ -185,6 +185,48 @@ const BENCH_OPERATION_NEEDS: NeedTable = {
   "turn-off-burner": [["burnerInstanceId", "burner", "heat-on"]],
 };
 
+/**
+ * What a titration operation (src/domain/titrationOperations.ts) needs of the burette and the pH meter it names. The
+ * receiver is the named-item row's. Records, decisions and calculations are shown on the step card and need nothing.
+ * The drop-count practice's "burette" is a dropping bottle, so a practice drop needs a lip or a dropper.
+ */
+const TITRATION_NEEDS: NeedTable = {
+  "deliver": [["buretteInstanceId", "burette", "pour-from"]],
+  "practice-deliver": [["buretteInstanceId", "burette", ["pour-from", "dispense-drops"]]],
+  "read-initial": [["buretteInstanceId", "burette", "read-scale"]],
+  "read-final": [["buretteInstanceId", "burette", "read-scale"]],
+  "read-ph": [["meterInstanceId", "pH meter", "show-display"]],
+};
+
+/** What mixing a solution needs: a vessel that holds it, a seat for an inverted vessel's stopper, a rod that stirs. */
+const MIX_NEEDS: NeedTable = {
+  "invert": [["vesselInstanceId", "vessel", "hold-liquid"], ["attachmentParentInstanceId", "stoppered vessel", "hold-in-seat"]],
+  "stir": [["attachmentChildInstanceId", "stirring rod", "stir-with"], ["targetInstanceId", "vessel", "hold-liquid"]],
+  "swirl": [["targetInstanceId", "vessel", "hold-liquid"]],
+};
+
+/** What zeroing or reading a photometer needs of the instrument and its cuvette. */
+const PHOTOMETER_NEEDS: NeedTable = {
+  "zero": [["photometerInstanceId", "photometer", "show-display"], ["cuvetteInstanceId", "cuvette", "hold-liquid"]],
+  "read": [["photometerInstanceId", "photometer", "show-display"], ["cuvetteInstanceId", "cuvette", "hold-liquid"]],
+};
+
+/** What immersing a pH probe needs: a meter that shows the reading and a vessel holding the solution. */
+const PH_PROBE_NEEDS: NeedTable = {
+  "immerse": [["sourceInstanceId", "pH meter", "show-display"], ["targetInstanceId", "vessel", "hold-liquid"]],
+};
+
+/**
+ * The operation tables, by the parameter that names the operation: S14's one table of what each step needs, extended
+ * to the S19 operation kinds (M3 of the fidelity review of S00–S20, 2026-11-27).
+ */
+const OPERATION_NEEDS: Readonly<Record<string, NeedTable>> = {
+  titrationOperation: TITRATION_NEEDS,
+  mixOperation: MIX_NEEDS,
+  photometerOperation: PHOTOMETER_NEEDS,
+  phProbeOperation: PH_PROBE_NEEDS,
+};
+
 /** What a chromatography operation, or developing the strip, needs of the strip and its chamber. */
 const CHROMATOGRAPHY_NEEDS: NeedTable = {
   markBaseline: [["sourceInstanceId", "strip", "show-spots"]],
@@ -223,6 +265,10 @@ export const stepNeeds = (action: ActionDefinition): StepNeed[] => {
   }
   const chromatography = action.verb === "developChromatogram" ? "develop" : parameter("chromatographyOperation");
   if (chromatography && Object.prototype.hasOwnProperty.call(CHROMATOGRAPHY_NEEDS, chromatography)) named(CHROMATOGRAPHY_NEEDS[chromatography]);
+  for (const [key, table] of Object.entries(OPERATION_NEEDS)) {
+    const operation = parameter(key);
+    if (operation && Object.prototype.hasOwnProperty.call(table, operation)) named(table[operation]);
+  }
   return found;
 };
 

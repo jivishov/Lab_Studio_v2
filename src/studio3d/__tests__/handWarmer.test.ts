@@ -57,4 +57,17 @@ describe("The hand warmer, from the temperature-and-time pack's parts", () => {
     expect(saved.safetyNotes.some((line) => /protective gloves/.test(line))).toBe(true);
     expect(saved.safetyNotes.some((line) => line.startsWith("Keep ammonium nitrate away from heat and ignition sources"))).toBe(true);
   });
+
+  it("is played as the step card allows it, and stops where the card's button stays off (fidelity review, Low, 2026-11-27)", async () => {
+    const { build } = await library();
+    const saved = await evidence(SAVED);
+    const lab = structuredClone(builtOf(await build(saved)).lab);
+    // Without its stirrer setting, the stir step is a bare observation: the runtime would take it, the card would not.
+    const stir = lab.actions.find((action) => action.parameters.controlType === "stirrer")!;
+    delete stir.parameters.controlType;
+    const played = autoPlay(lab, { answers: { ...(saved.modelAnswers ?? {}) } });
+    expect(played.completes).toBe(false);
+    expect(played.stop).toMatchObject({ kind: "cannot-perform", actionId: stir.id,
+      reason: "The step card's button stays off at this step: it has nothing it can record or submit." });
+  });
 });

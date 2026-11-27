@@ -7,7 +7,7 @@ import { autoPlay, type AutoPlayStop } from "./autoPlay";
 import { listText } from "../experiment/words";
 import { HEAVY_BENCH, SLOW_BENCH, type BenchLine } from "./benchBudget";
 import { benchCost, type BenchCost } from "./benchCost";
-import { formatAmount, isDeclaredChange, ledgerChanges, ledgerOf, type Ledger } from "./conservation";
+import { formatAmount, isDeclaredChange, ledgerChanges, ledgerOf, type Ledger, type LedgerChange } from "./conservation";
 
 /**
  * Judges a built 3D experiment (stage S03 of the composable 3D plan, 2026-11-10): plays it with the automatic
@@ -34,6 +34,7 @@ export const FINDING_KINDS = [
   "unreadable-need", // a result a part reads lands where the compiler renames it, so no connection can reach it (S08)
   "cannot-show", // a step's equipment has a model that lacks an ability the step needs (S14)
   "heavy-bench", // the starting bench is much heavier to draw than any shipped experiment's; a warning, never an error (S18)
+  "rule-short", // a rule about a vessel adds less than the parts' steps put in it (M7 of the fidelity review of S00-S20)
 ] as const;
 
 export type FindingKind = (typeof FINDING_KINDS)[number];
@@ -59,8 +60,8 @@ export interface CheckOptions {
   answers?: Record<string, string | number>;
 }
 
-/** The parts of a built experiment the checks read. */
-export type CheckedExperiment = Pick<BuiltExperiment, "lab" | "parts">;
+/** The parts of a built experiment the checks read; the rules are checked when the summary and the values are given. */
+export type CheckedExperiment = Pick<BuiltExperiment, "lab" | "parts"> & Partial<Pick<BuiltExperiment, "summary" | "setupValues">>;
 
 /** Where a step sits, for a message: `step "Wet the paper" of "Filtration"`. */
 export const stepName = (built: CheckedExperiment, nodeId: string): string => {
@@ -229,14 +230,47 @@ export const runExperimentChecks = (
   const kinds = new Map<string, string>();
   const definitionLabel = new Map<string, string>();
   const overflowing = new Set<string>();
+  /** Each item's fullest moment, in mL, and the step that left it so (the rules' vessels, M7). */
+  const fullest = new Map<string, { volumeMl: number; nodeId?: string }>();
   let ledger: Ledger | undefined;
   let start: RuntimeState | undefined;
+  // Each runtime action is compared too, not only each step as a whole (the fidelity review of S00-S20, Low,
+  // 2026-11-27): a change one action makes and a later one undoes, or a free move's change that the step's own
+  // declaration would excuse, is lost in the step's sum. Those found since the last completed step wait here, by
+  // line and direction, and are reported with it only where the step's own totals do not already show them.
+  let actionLedger: Ledger | undefined;
+  let within = new Map<string, LedgerChange & { move: boolean }>();
+  const names = (ids: string[]) => ids.map((id) => labels.get(id) ?? id).join(", ");
+  const directionOf = (change: LedgerChange) => `${change.key}:${change.amount > 0 ? "+" : "-"}`;
+  const whereItWent = (change: LedgerChange) => {
+    const appears = change.amount > 0;
+    const from = change.lostBy.length ? `it left ${names(change.lostBy)}` : "nothing lost it";
+    const to = change.gainedBy.length ? `it reached ${names(change.gainedBy)}` : "nothing received it";
+    return `${formatAmount(change.amount, change.unit)} of ${change.label} ${appears ? "appeared" : "vanished"} (${appears ? `${to}; ${from}` : `${from}; ${to}`})`;
+  };
 
   const result = autoPlay(lab, {
     answers: options.answers,
+    afterAction: (state, _node, action) => {
+      const next = ledgerOf(state);
+      if (actionLedger) {
+        for (const change of ledgerChanges(actionLedger, next)) {
+          if (isDeclaredChange(action, change)) continue;
+          const id = `${action ? "step" : "move"}:${directionOf(change)}`;
+          const seen = within.get(id);
+          within.set(id, seen
+            ? { ...seen, amount: seen.amount + change.amount, lostBy: [...new Set([...seen.lostBy, ...change.lostBy])],
+              gainedBy: [...new Set([...seen.gainedBy, ...change.gainedBy])] }
+            : { ...change, move: !action });
+        }
+      }
+      actionLedger = next;
+    },
     observe: (state, node) => {
       if (!node) start = state;
       for (const instance of state.equipmentInstances) {
+        const volumeMl = Number(instance.contents?.volumeMl ?? 0);
+        if (Number.isFinite(volumeMl) && volumeMl > (fullest.get(instance.id)?.volumeMl ?? 0)) fullest.set(instance.id, { volumeMl, ...(node ? { nodeId: node.id } : {}) });
         labels.set(instance.id, instance.label);
         kinds.set(instance.id, instance.definitionId);
         if (!definitionLabel.has(instance.definitionId)) definitionLabel.set(instance.definitionId, instance.label);
@@ -254,21 +288,32 @@ export const runExperimentChecks = (
       const next = ledgerOf(state);
       if (node && ledger) {
         const action = node.actionId ? lab.actions.find((candidate) => candidate.id === node.actionId) : undefined;
+        const shown = new Set<string>();
         for (const change of ledgerChanges(ledger, next)) {
           if (isDeclaredChange(action, change)) continue;
-          const names = (ids: string[]) => ids.map((id) => labels.get(id) ?? id).join(", ");
-          const appears = change.amount > 0;
-          const from = change.lostBy.length ? `it left ${names(change.lostBy)}` : "nothing lost it";
-          const to = change.gainedBy.length ? `it reached ${names(change.gainedBy)}` : "nothing received it";
+          shown.add(directionOf(change));
           findings.push({
             severity: "warning",
-            kind: appears ? "appears" : "vanishes",
-            message: `At ${stepName(built, node.id)}, ${formatAmount(change.amount, change.unit)} of ${change.label} ${appears ? "appeared" : "vanished"} (${appears ? `${to}; ${from}` : `${from}; ${to}`}).`,
+            kind: change.amount > 0 ? "appears" : "vanishes",
+            message: `At ${stepName(built, node.id)}, ${whereItWent(change)}.`,
+            ...located(built, node.id),
+          });
+        }
+        for (const change of within.values()) {
+          if (shown.has(directionOf(change))) continue;
+          findings.push({
+            severity: "warning",
+            kind: change.amount > 0 ? "appears" : "vanishes",
+            message: change.move
+              ? `As the items were set out for ${stepName(built, node.id)}, ${whereItWent(change)}.`
+              : `During ${stepName(built, node.id)}, ${whereItWent(change)}, though the step's own totals do not show it.`,
             ...located(built, node.id),
           });
         }
       }
+      within = new Map();
       ledger = next;
+      actionLedger = next;
     },
   });
 
@@ -280,6 +325,7 @@ export const runExperimentChecks = (
   findings.push(...cannotShowFindings(built, kinds, labels, definitionLabel, new Set(noModel)));
   findings.push(...placeholderFindings(built, result.state));
   findings.push(...pathFindings(built, result.completedNodeIds, result.completes));
+  if (result.completes) findings.push(...ruleFindings(built, fullest, labels));
   const heavy = heavyBenchFinding(benchCost(lab, start));
   if (heavy) findings.push(heavy);
   return {
@@ -287,6 +333,37 @@ export const runExperimentChecks = (
     state: result.state,
     ...(result.stop ? { stop: result.stop } : {}),
   };
+};
+
+/**
+ * Each rule about a vessel that adds less than the run put in it (M7 of the fidelity review of S00-S20, 2026-11-27).
+ * What the parts' steps put in the vessel besides the rule's fields is its fullest moment less the fields' values, as
+ * the automatic player played it. That is the least the rule may add: a student's play can add more than the player's
+ * (an overshoot a step accepts), so a rule that adds more is not reported. Each field is taken to go into the vessel
+ * whole, as a sample or a reagent volume does.
+ */
+const ruleFindings = (built: CheckedExperiment, fullest: Map<string, { volumeMl: number; nodeId?: string }>, labels: Map<string, string>): Finding[] => {
+  const { summary, setupValues } = built;
+  if (!summary || !setupValues) return [];
+  const findings: Finding[] = [];
+  for (const rule of summary.rules) {
+    if (rule.vessel === undefined) continue;
+    const peak = fullest.get(rule.vessel);
+    const values = rule.fields.map((id) => Number(setupValues[id]));
+    if (!peak || values.some((value) => !Number.isFinite(value))) continue;
+    const added = Math.round((peak.volumeMl - values.reduce((sum, value) => sum + value, 0)) * 1e6) / 1e6;
+    if (rule.plus >= added - 1e-6) continue;
+    const label = labels.get(rule.vessel) ?? rule.vessel;
+    const names = listText(rule.fields.map((id) => summary.setup.find((field) => field.id === id)?.label ?? id));
+    findings.push({
+      severity: "error",
+      kind: "rule-short",
+      message: `The rule "${rule.message}" adds ${rule.plus} mL to ${names}, but the steps put ${added} mL more than that into the ${label}`
+        + ` (it holds ${formatAmount(peak.volumeMl, "mL")}${peak.nodeId ? ` after ${stepName(built, peak.nodeId)}` : ""}). Make the amount added at least ${added}.`,
+      ...(peak.nodeId ? located(built, peak.nodeId) : {}),
+    });
+  }
+  return findings;
 };
 
 export const checkExperiment = (built: CheckedExperiment, options: CheckOptions = {}): ExperimentVerdict =>

@@ -45,8 +45,9 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     findings: [...chromatographyMaterial("trial-water"), ...chromatographyMaterial("trial-propanol")],
   },
   // Built in the Studio at stage S12 and shipped on Emil's yes (decision C5); its filtration part is hard water's.
+  // Its closing step puts the barium waste away (M12 of the fidelity review of S00-S20, 2026-11-27).
   "determine-sulfate-in-water": {
-    line: "ok   Determine Sulfate in Water (determine-sulfate-in-water): completes in 59 steps",
+    line: "ok   Determine Sulfate in Water (determine-sulfate-in-water): completes in 60 steps",
     findings: [],
   },
 };
@@ -285,7 +286,7 @@ const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Prepare a Burette", "burette-preparation-3d", [
     "titration-flask-1 as erlenmeyer-flask-125ml",
     "titrant-bottle-1 as naoh-bottle",
-  ], "completes in 5 steps", []),
+  ], "completes in 7 steps", []),
   // In this and the titration parts below, the bottles of acid, standard and sample may be any bottle but the two
   // printed "Distilled water" and "2-Propanol", which would name what they do not hold (the fidelity review of
   // S00-S20, after H3). The wash bottle may still be the distilled-water bottle: it holds water.

@@ -379,10 +379,12 @@ export const sameExperiment = (first: ComparedExperiment, second: ComparedExperi
       fieldIds.push(`Setup field ${index + 1} (“${field.label}”) is called “${field.id}” in the first experiment and “${other.id}” in the second.`);
     }
   });
+  // A rule's vessel (M7) is a bench item, named by its place as every item is.
   const rules = [first, second].map((experiment, side) => experiment.summary.rules.map((rule) => ({
     ...rule,
     fields: rule.fields.map((id) => fieldName(side, id)),
     atMost: typeof rule.atMost === "string" ? fieldName(side, rule.atMost) : rule.atMost,
+    ...(rule.vessel !== undefined ? { vessel: names[side].rename(rule.vessel) } : {}),
   })));
   if (rules[0].length !== rules[1].length) {
     differences.push(`The first experiment has ${rules[0].length} rules and the second ${rules[1].length}.`);

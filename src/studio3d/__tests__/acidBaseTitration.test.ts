@@ -53,7 +53,7 @@ const inTheStudio = async () => {
   studio.edit((document) => writeBenchItem(document, { ...bottle, contents: { ...bottle.contents, volumeMl: naoh.contents.volumeMl, concentration: naoh.contents.concentration } } as never));
 
   const trial = await studio.add("indicator-titration-3d", "Titrate the unknown acid");
-  studio.share(trial, prepare, ["ring-stand-1", "titration-flask-1", "titrant-bottle-1", "waste-beaker-1"]);
+  studio.share(trial, prepare, ["ring-stand-1", "titration-flask-1", "funnel-1", "titrant-bottle-1", "waste-beaker-1"]);
   // The Studio names the saved file from the title and keeps a new experiment's id; it is given one here, as each
   // experiment S19 saved has.
   studio.edit((document) => ({ ...document, id: "acid-base-endpoint-titration" }));
@@ -88,8 +88,9 @@ describe("The acid-base titration, from the titration pack's parts", () => {
     expect(saved.learningGoals).toEqual(lab.learningGoals.slice(1));
     expect(saved.parts.map((part) => part.title)).toEqual(["Prepare the burette", "Titrate the unknown acid"]);
     // One item for each of the lab's eleven; the acid and the base are in the bench's sample and reagent bottles (C23).
-    expect(saved.bench.map((item) => item.definitionId)).toEqual(["ring-stand-clamp", "burette-50ml", "erlenmeyer-flask-250ml", "reagent-bottle",
-      "waste-beaker", "sample-bottle", "graduated-cylinder", "phenolphthalein-dropper", "ph-meter", "funnel", "wash-bottle"]);
+    // The funnel follows the flask: Prepare a Burette conditions the burette through it (M11, 2026-11-27).
+    expect(saved.bench.map((item) => item.definitionId)).toEqual(["ring-stand-clamp", "burette-50ml", "erlenmeyer-flask-250ml", "funnel",
+      "reagent-bottle", "waste-beaker", "sample-bottle", "graduated-cylinder", "phenolphthalein-dropper", "ph-meter", "wash-bottle"]);
     const BOTTLES = [["titrant-bottle-1", "naoh-bottle-1"], ["analyte-bottle-1", "unknown-acid-bottle-1"], ["indicator-dropper-1", "phenolphthalein-dropper-1"],
       ["wash-bottle-1", "titration-rinse-water"]];
     for (const [benchId, shippedId] of BOTTLES) {
@@ -104,7 +105,7 @@ describe("The acid-base titration, from the titration pack's parts", () => {
     const result = await build(await evidence());
     expect(errors(result.diagnostics)).toEqual([]);
     const built = builtOf(result);
-    expect(built.lab.process.nodes).toHaveLength(36);
+    expect(built.lab.process.nodes).toHaveLength(38);
     // The 3D check plays every step; what it leaves are the six branches no default answer takes, as in every trial.
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers: {} });
     expect([verdict.completes, verdict.steps]).toEqual([true, 208]);

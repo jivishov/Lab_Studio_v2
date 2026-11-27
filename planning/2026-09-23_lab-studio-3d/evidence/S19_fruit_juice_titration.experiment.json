@@ -191,6 +191,20 @@
       }
     },
     {
+      "id": "funnel-1",
+      "definitionId": "funnel",
+      "label": "Burette filling funnel",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
       "id": "analyte-bottle-3",
       "definitionId": "sample-bottle",
       "label": "Teacher-assigned beverage A",
@@ -209,20 +223,6 @@
       "id": "ph-meter-1",
       "definitionId": "ph-meter",
       "label": "pH meter and probe",
-      "location": "shelf",
-      "contents": {
-        "kind": "empty",
-        "label": "empty",
-        "solutes": [],
-        "contamination": [],
-        "wetState": "dry",
-        "visualState": "empty"
-      }
-    },
-    {
-      "id": "funnel-1",
-      "definitionId": "funnel",
-      "label": "Burette filling funnel",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -322,6 +322,7 @@
         "ring-stand-1": "ring-stand-1",
         "burette-1": "burette-1",
         "titration-flask-1": "titration-flask-1",
+        "funnel-1": "funnel-1",
         "titrant-bottle-1": "titrant-bottle-1",
         "waste-beaker-1": "waste-beaker-1"
       },

@@ -78,7 +78,7 @@ add(measure("measure-aliquot", "Measure the practice acid", ANALYTE_BOTTLE, "rea
   aliquotIsTeacherConfigured: true,
 }, "Practice acid measured."),
 node("measure-aliquot", "Measure the practice acid",
-  `Draw {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} into the {{item.${PIPETTE}}}.`, { measurementId: ALIQUOT }));
+  `Draw {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} into the {{item.${PIPETTE}}}. Never pipette by mouth.`, { measurementId: ALIQUOT }));
 add(pourMeasured("transfer-aliquot", "Transfer the acid to the test tube", PIPETTE, "graduated-pipette-10ml", ALIQUOT, ["transfer"],
   "The measured acid is in the test tube.", VESSEL),
 node("transfer-aliquot", "Transfer the acid to the test tube",

@@ -10,13 +10,16 @@ import type { ExperimentController } from "./useExperimentDraft";
  * The experiment's preview (stage S09 of the composable 3D plan, 2026-11-11): the 3D player on the last build, in
  * the preview chrome the technique draft uses. "Preview from here" on a part has the automatic player play the
  * experiment to the part's first step (`playTo`, with the experiment's model answers) and opens the player in that
- * state, so the earlier parts' measurements and records are there; Restart goes back to it. There is no 2D preview
- * of an experiment built from parts.
+ * state, so the earlier parts' measurements and records are there; Restart goes back to it. A group of the
+ * experiment's own steps has it too, from its first step (the fidelity review of S00-S20, Low, 2026-11-27). There is
+ * no 2D preview of an experiment built from parts.
  */
 
-/** Where the preview starts: a part, asked for the `version`th time. */
+/** Where the preview starts: a part or a group of lab steps, by its run card's id, asked for the `version`th time. */
 export interface PreviewFrom {
   instanceId: string;
+  /** For a group of lab steps: its first step's id. */
+  firstStepId?: string;
   version: number;
 }
 
@@ -32,12 +35,21 @@ export const partEntryNode = (lab: LabDefinition, instanceId: string): string | 
   return (entry ?? nodes.find((node) => inPart(node.id)))?.id;
 };
 
+/** A lab step's node, when the build has it: lab steps keep their ids when compiled, as `<id>-node` (labSteps.ts). */
+export const labStepNode = (lab: LabDefinition, stepId: string): string | undefined => {
+  const id = `${stepId}-node`;
+  return lab.process.nodes.some((node) => node.id === id) ? id : undefined;
+};
+
 export type PreviewStart = { nodeId: string; state: RuntimeState } | { error: string };
 
-/** The state the experiment is in at a part's first step, as the automatic player leaves it; or why it cannot get there. */
-export const previewStart = (lab: LabDefinition, instanceId: string, answers: Record<string, string | number> = {}): PreviewStart => {
-  const nodeId = partEntryNode(lab, instanceId);
-  if (!nodeId) return { error: "The last build has no steps for this part yet." };
+/**
+ * The state the experiment is in at a part's first step, or at the first step of a group of lab steps (`firstStepId`),
+ * as the automatic player leaves it; or why it cannot get there.
+ */
+export const previewStart = (lab: LabDefinition, instanceId: string, answers: Record<string, string | number> = {}, firstStepId?: string): PreviewStart => {
+  const nodeId = firstStepId !== undefined ? labStepNode(lab, firstStepId) : partEntryNode(lab, instanceId);
+  if (!nodeId) return { error: firstStepId !== undefined ? "The last build does not have these steps yet." : "The last build has no steps for this part yet." };
   try {
     return { nodeId, state: playTo(lab, { nodeId }, { answers }) };
   } catch (error) {
@@ -57,9 +69,9 @@ export const ExperimentPreview = ({ experiment, from, onFromStart, expanded, onE
   const lab = good?.built.lab;
   const answers = document.modelAnswers;
   // Played again on each new build and each "Preview from here", so it never starts from a state the build has not got.
-  const start = useMemo(() => (lab && from ? previewStart(lab, from.instanceId, answers) : undefined),
+  const start = useMemo(() => (lab && from ? previewStart(lab, from.instanceId, answers, from.firstStepId) : undefined),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lab, from?.instanceId, from?.version]);
+    [lab, from?.instanceId, from?.firstStepId, from?.version]);
   if (!good || !lab) {
     return (
       <div className="s3d-stage-empty">

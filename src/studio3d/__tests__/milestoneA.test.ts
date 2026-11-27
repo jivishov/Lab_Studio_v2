@@ -163,8 +163,8 @@ const rebuild = async (): Promise<ExperimentDocument> => {
 
   // 7. The two rules checked before class.
   change((current) => addRule(current, {
-    fields: [fieldFor("Sample volume"), fieldFor("Sodium carbonate added")], plus: 32.25, atMost: 250,
-    message: worksheet.rules[0].message,
+    fields: [fieldFor("Sample volume"), fieldFor("Sodium carbonate added")], plus: 37.25, atMost: 250,
+    message: worksheet.rules[0].message, vessel: itemDoing("filtration-3d", "erlenmeyer-flask-250ml-1"),
   }));
   change((current) => addRule(current, {
     fields: [fieldFor("Sodium carbonate added")], plus: 1, atMost: fieldFor("Sodium carbonate working portion"),

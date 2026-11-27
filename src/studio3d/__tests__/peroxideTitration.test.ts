@@ -55,7 +55,7 @@ const inTheStudio = async () => {
   const standardizations: string[] = [];
   for (const n of [1, 2, 3]) {
     const trial = await add("permanganate-standardization-3d", `Standardization trial ${n}`);
-    if (n === 1) share(trial, prepare, ["ring-stand-1", "titration-flask-1", "titrant-bottle-1", "waste-beaker-1"]);
+    if (n === 1) share(trial, prepare, ["ring-stand-1", "titration-flask-1", "funnel-1", "titrant-bottle-1", "waste-beaker-1"]);
     else share(trial, standardizations[0], [...SHARED, "analyte-bottle-1", "graduated-cylinder-1"]);
     standardizations.push(trial);
   }
@@ -132,8 +132,9 @@ describe("The hydrogen peroxide titration, from the titration pack's parts", () 
     expect(saved.titrationModels).toEqual(lab.titrationModels);
     expect(saved.safetyNotes).toEqual(lab.safetyNotes);
     // One of each item serves every trial; each sample bottle is labelled and filled as the lab's.
-    expect(saved.bench.map((item) => item.definitionId)).toEqual(["ring-stand-clamp", "burette-50ml", "erlenmeyer-flask-250ml", "reagent-bottle",
-      "waste-beaker", "reagent-bottle", "reagent-bottle", "funnel", "wash-bottle", "graduated-cylinder", "graduated-pipette-10ml", "sample-bottle", "sample-bottle"]);
+    // The funnel follows the flask: Prepare a Burette conditions the burette through it (M11, 2026-11-27).
+    expect(saved.bench.map((item) => item.definitionId)).toEqual(["ring-stand-clamp", "burette-50ml", "erlenmeyer-flask-250ml", "funnel",
+      "reagent-bottle", "waste-beaker", "reagent-bottle", "reagent-bottle", "wash-bottle", "graduated-cylinder", "graduated-pipette-10ml", "sample-bottle", "sample-bottle"]);
     for (const [benchId, shippedId] of [["analyte-bottle-2", "peroxide-sample-a"], ["analyte-bottle-3", "peroxide-sample-b"]]) {
       const item = saved.bench.find((entry) => entry.id === benchId)!;
       const shipped = lab.initialState.equipment.find((entry) => entry.id === shippedId)!;
@@ -147,7 +148,7 @@ describe("The hydrogen peroxide titration, from the titration pack's parts", () 
     const result = await build(await evidence());
     expect(errors(result.diagnostics)).toEqual([]);
     const built = builtOf(result);
-    expect(built.lab.process.nodes).toHaveLength(204);
+    expect(built.lab.process.nodes).toHaveLength(206);
     // The 3D check plays every step; what it leaves are the branches no default answer takes, six in each trial
     // (both choices that send the student back, and the four steps of a restart).
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers: {} });

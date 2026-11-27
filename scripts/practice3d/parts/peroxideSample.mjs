@@ -104,7 +104,7 @@ const trial = titrationTrial({
   modelId: MODEL,
   aliquot: {
     label: "Measure the sample aliquot",
-    description: `Measure {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} in the {{item.${PIPETTE}}}.`,
+    description: `Measure {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} in the {{item.${PIPETTE}}}. Never pipette by mouth.`,
     source: ANALYTE_BOTTLE,
     sourceKind: "sample-bottle",
     tool: PIPETTE,

@@ -33,13 +33,17 @@ Numbers worked out by hand:
 
 - Measure Liquid Volume's `pourVolumeMl` is the sample volume less 1 mL (`"offset": -1`). The pour stops 1 mL under
   the line, and the last millilitre goes in drop by drop.
-- The first rule's `plus` is 32.25 mL: what the runtime adds to the 250 mL vessel besides the sample and the reagent.
-  It is the sum of:
+- The first rule's `plus` is 37.25 mL: what the runtime adds to the 250 mL receiving flask besides the sample and the
+  reagent. The rule names the flask (`vessel`), so the experiment check plays the run and refuses an amount below what
+  the steps put in it (37.05 mL as the automatic player plays it, with no overshoot; M7 of the fidelity review of
+  S00-S20, 2026-11-27). It is the sum of:
   - 0.2 mL, how far over the line the cylinder's level is accepted (Measure Liquid Volume);
   - 9 mL, three 3 mL squirts rinsing the cylinder (Transfer Liquid);
   - 5 mL, the rod rinsed back into the beaker (Precipitation);
   - 0.05 mL, one drop at the completeness test;
+  - 5 mL, the water that wets the paper, which drains into the flask since decision C2 (Filter a Precipitate);
   - 18 mL, three squirts each into the funnel and onto the solid (Filter a Precipitate).
+  It was 32.25 mL until 2026-11-27, written before the wetting water reached the flask.
 - The second rule's `plus` is 1 mL, the dropping pipette's fill from the working portion.
 
 ## hard-water-demo

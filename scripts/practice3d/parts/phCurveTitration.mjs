@@ -32,7 +32,7 @@ const trial = titrationTrial({
   mode: "curve",
   aliquot: {
     label: "Measure the acid aliquot",
-    description: `Draw {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} into the {{item.${PIPETTE}}}.`,
+    description: `Draw {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} into the {{item.${PIPETTE}}}. Never pipette by mouth.`,
     source: ANALYTE_BOTTLE,
     sourceKind: "sample-bottle",
     tool: PIPETTE,

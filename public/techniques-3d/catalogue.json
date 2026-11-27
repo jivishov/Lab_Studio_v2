@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-1501fe7f",
+  "version": "catalogue-fnv1a-329cdcf4",
   "parts": [
     {
       "schemaVersion": 1,
@@ -1192,14 +1192,17 @@
         }
       ],
       "templates": {
-        "actions/#return-unused-mixture/feedback/success": "The unheated mixture left over is in the Unused Sample {{noun.unused-sample-recovery-1}}.",
+        "actions/#return-unused-mixture/label": "Return the rest to its labelled {{noun.unused-sample-recovery-1}}",
+        "actions/#return-unused-mixture/stateChanges/0": "Return the rest to its labelled {{noun.unused-sample-recovery-1}}: changes the named equipment and contents only.",
+        "actions/#return-unused-mixture/feedback/success": "The unheated mixture left over is in its labelled {{noun.unused-sample-recovery-1}}.",
+        "actions/#return-unused-mixture/interaction/accessibleLabel": "Return the rest to its labelled {{noun.unused-sample-recovery-1}}",
         "actions/#recover-product/label": "Tip the product into its labelled {{noun.heated-product-recovery-1}}",
         "actions/#recover-product/stateChanges/0": "Tip the product into its labelled {{noun.heated-product-recovery-1}}: changes the named equipment and contents only.",
         "actions/#recover-product/feedback/success": "The product is in its labelled {{noun.heated-product-recovery-1}}.",
         "actions/#recover-product/interaction/accessibleLabel": "Tip the product into its labelled {{noun.heated-product-recovery-1}}",
         "process/nodes/#add-sample-node/description": "With the crucible on the pan, tap about {{config.sampleMassG}} g of the mixture from its {{noun.working-sample-portion-1}} into the crucible.",
-        "process/nodes/#return-unused-mixture-node/description": "Tip what is left in the {{noun.working-sample-portion-1}} into the {{noun.unused-sample-recovery-1}} labelled \"Unused Sample\". Unheated mixture and heated product go to separate labelled {{noun.unused-sample-recovery-1}}s.",
-        "process/nodes/#recover-product-node/description": "Tip the cool product into the {{noun.heated-product-recovery-1}} labelled \"Product Made from Heating Samples\"."
+        "process/nodes/#return-unused-mixture-node/description": "Tip what is left in the {{noun.working-sample-portion-1}} into the {{noun.unused-sample-recovery-1}} labelled \"{{label.unused-sample-recovery-1}}\". Unheated mixture and heated product go to separate labelled {{noun.unused-sample-recovery-1}}s.",
+        "process/nodes/#recover-product-node/description": "Tip the cool product into the {{noun.heated-product-recovery-1}} labelled \"{{label.heated-product-recovery-1}}\"."
       }
     },
     {
@@ -5141,6 +5144,14 @@
           ]
         },
         {
+          "itemId": "funnel-1",
+          "label": "the funnel the burette is filled through",
+          "kind": "funnel",
+          "allowedKinds": [
+            "funnel"
+          ]
+        },
+        {
           "itemId": "titrant-bottle-1",
           "label": "the bottle of titrant the burette is conditioned with",
           "kind": "reagent-bottle",
@@ -5209,8 +5220,9 @@
         "process/nodes/#place-stand-node/description": "Stand the {{item.ring-stand-1}} on the bench.",
         "process/nodes/#mount-burette-node/description": "Clamp the {{item.burette-1}} upright in the stand's burette clamp, with the stopcock where you can reach it.",
         "process/nodes/#position-flask-node/description": "Stand the {{item.titration-flask-1}} on the stand's base, under the burette's tip.",
-        "process/nodes/#condition-burette-node/description": "Condition the empty burette directly through its open mouth with {{config.conditioningVolumeMl}} mL of the titrant from the {{item.titrant-bottle-1}}. Filling through the funnel is a later operation.",
-        "process/nodes/#discard-rinsate-node/description": "Drain the conditioning portion into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run."
+        "process/nodes/#seat-funnel-node/description": "Seat the {{item.funnel-1}} upright in the burette's open top.",
+        "process/nodes/#condition-burette-node/description": "Pour {{config.conditioningVolumeMl}} mL of the titrant from the {{item.titrant-bottle-1}} through the funnel into the empty burette, so it runs down and wets the inside wall.",
+        "process/nodes/#discard-rinsate-node/description": "Open the stopcock and drain the conditioning portion through the tip into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run."
       }
     },
     {
@@ -5495,7 +5507,7 @@
         "initialState/equipment/#analyte-bottle-1/label": "{{material.standard}}",
         "process/nodes/#measure-aliquot-node/description": "Measure {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} in the {{item.graduated-cylinder-1}}.",
         "process/nodes/#transfer-aliquot-node/description": "Pour the measured aliquot from the {{item.graduated-cylinder-1}} into the {{item.titration-flask-1}} under the burette.",
-        "process/nodes/#measure-acid-node/description": "Draw {{config.acidVolumeMl}} mL of the {{item.acid-bottle-1}} into the {{item.graduated-pipette-1}}. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.",
+        "process/nodes/#measure-acid-node/description": "Draw {{config.acidVolumeMl}} mL of the {{item.acid-bottle-1}} into the {{item.graduated-pipette-1}}; never pipette by mouth. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.",
         "process/nodes/#acidify-analyte-node/description": "Run the acid from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}}.",
         "process/nodes/#seat-funnel-node/description": "Seat the {{item.funnel-1}} upright in the burette's open top.",
         "process/nodes/#refill-burette-node/description": "Pour the titrant from the {{item.titrant-bottle-1}} through the funnel into the burette.",
@@ -5823,9 +5835,9 @@
       "templates": {
         "initialState/equipment/#titrant-bottle-1/label": "{{material.titrant}}",
         "initialState/equipment/#analyte-bottle-1/label": "{{material.sample}}",
-        "process/nodes/#measure-aliquot-node/description": "Measure {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} in the {{item.graduated-pipette-1}}.",
+        "process/nodes/#measure-aliquot-node/description": "Measure {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} in the {{item.graduated-pipette-1}}. Never pipette by mouth.",
         "process/nodes/#transfer-aliquot-node/description": "Pour the measured aliquot from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}} under the burette.",
-        "process/nodes/#measure-acid-node/description": "Draw {{config.acidVolumeMl}} mL of the {{item.acid-bottle-1}} into the {{item.graduated-pipette-1}}. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.",
+        "process/nodes/#measure-acid-node/description": "Draw {{config.acidVolumeMl}} mL of the {{item.acid-bottle-1}} into the {{item.graduated-pipette-1}}; never pipette by mouth. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.",
         "process/nodes/#acidify-analyte-node/description": "Run the acid from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}}.",
         "process/nodes/#seat-funnel-node/description": "Seat the {{item.funnel-1}} upright in the burette's open top.",
         "process/nodes/#refill-burette-node/description": "Pour the titrant from the {{item.titrant-bottle-1}} through the funnel into the burette.",
@@ -6620,7 +6632,7 @@
         "process/nodes/#seat-funnel-node/description": "Seat the {{item.funnel-1}} upright in the burette's open top.",
         "process/nodes/#refill-burette-node/description": "Pour the titrant from the {{item.titrant-bottle-1}} through the funnel into the burette.",
         "process/nodes/#purge-tip-node/description": "Open the stopcock and run {{config.tipPurgeMl}} mL of titrant through the tip into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run.",
-        "process/nodes/#measure-aliquot-node/description": "Draw {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} into the {{item.graduated-pipette-1}}.",
+        "process/nodes/#measure-aliquot-node/description": "Draw {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} into the {{item.graduated-pipette-1}}. Never pipette by mouth.",
         "process/nodes/#transfer-aliquot-node/description": "Pour the measured acid from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}} under the burette.",
         "process/nodes/#add-indicator-node/description": "Add a few drops of the {{item.indicator-dropper-1}} to the acid in the {{item.titration-flask-1}}.",
         "process/nodes/#place-ph-meter-node/description": "Move the {{item.ph-meter-1}} from the shelf to a steady place on the workbench.",
@@ -6856,7 +6868,7 @@
         "initialState/equipment/#analyte-bottle-1/label": "{{material.acid}}",
         "initialState/equipment/#titrant-bottle-1/label": "{{material.titrant}}",
         "actions/#indicator-choice/parameters/note": "{{word.indicatorNote}}",
-        "process/nodes/#measure-aliquot-node/description": "Draw {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} into the {{item.graduated-pipette-1}}.",
+        "process/nodes/#measure-aliquot-node/description": "Draw {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} into the {{item.graduated-pipette-1}}. Never pipette by mouth.",
         "process/nodes/#transfer-aliquot-node/description": "Run the measured acid from the {{item.graduated-pipette-1}} into the {{item.test-tube-1}}.",
         "process/nodes/#indicator-choice-node/description": "{{word.indicatorNote}}",
         "process/nodes/#add-indicator-node/description": "Add a few drops of the {{item.indicator-dropper-1}} to the acid in the {{item.test-tube-1}}.",

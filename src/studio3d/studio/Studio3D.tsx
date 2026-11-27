@@ -313,8 +313,8 @@ export const Studio3D = () => {
     setFocus((f) => ({ nodeId, version: f.version + 1 }));
     setView("preview");
   };
-  const previewPart = (instanceId: string) => {
-    setPartPreview((from) => ({ instanceId, version: (from?.version ?? 0) + 1 }));
+  const previewPart = (instanceId: string, firstStepId?: string) => {
+    setPartPreview((from) => ({ instanceId, ...(firstStepId !== undefined ? { firstStepId } : {}), version: (from?.version ?? 0) + 1 }));
     setView("preview");
   };
   // In the Preview view the preview follows the selected step (§4.6).

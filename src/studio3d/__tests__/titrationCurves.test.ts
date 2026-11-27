@@ -84,7 +84,7 @@ const inTheStudio = async () => {
   const prepare = await add("burette-preparation-3d", "Prepare the burette");
   studio.edit((document) => setContentsMaterial(document, prepare, titrant("burette-preparation"), titrant("formal-ph-curve").defaultValue));
   const trial = await add("formal-ph-curve-3d", "Record the pH curve");
-  share(trial, prepare, ["ring-stand-1", "titration-flask-1", "titrant-bottle-1", "waste-beaker-1"]);
+  share(trial, prepare, ["ring-stand-1", "titration-flask-1", "funnel-1", "titrant-bottle-1", "waste-beaker-1"]);
   for (const [part, itemId, shippedId] of [[prepare, "ring-stand-1", "formal-ring-stand"], [prepare, "burette-1", "formal-burette"],
     [prepare, "titration-flask-1", "formal-receiver"], [prepare, "titrant-bottle-1", "formal-titrant-stock"], [prepare, "waste-beaker-1", "formal-waste"],
     [trial, "analyte-bottle-1", "formal-analyte-stock"], [trial, "graduated-cylinder-1", "formal-aliquot-cylinder"], [trial, "ph-meter-1", "formal-ph-meter"],
@@ -123,8 +123,9 @@ describe("The titration curves experiment, from the titration pack's parts", () 
     expect(saved.learningGoals).toEqual(lab.learningGoals);
     expect(saved.parts.map((part) => part.title)).toEqual(["Prepare the burette", "Record the pH curve"]);
     // One item for each of the lab's ten, named and filled as the lab's.
-    const SHIPPED = ["formal-ring-stand", "formal-burette", "formal-receiver", "formal-titrant-stock", "formal-waste", "formal-analyte-stock",
-      "formal-aliquot-cylinder", "formal-ph-meter", "formal-funnel", "formal-rinse-water"];
+    // The funnel follows the receiver: Prepare a Burette conditions the burette through it (M11, 2026-11-27).
+    const SHIPPED = ["formal-ring-stand", "formal-burette", "formal-receiver", "formal-funnel", "formal-titrant-stock", "formal-waste",
+      "formal-analyte-stock", "formal-aliquot-cylinder", "formal-ph-meter", "formal-rinse-water"];
     const shipped = SHIPPED.map((id) => lab.initialState.equipment.find((entry) => entry.id === id)!);
     expect(saved.bench.map((item) => [item.definitionId, item.label, item.contents.volumeMl, item.contents.concentration]))
       .toEqual(shipped.map((item) => [item.definitionId, item.label, item.contents.volumeMl, item.contents.concentration]));
@@ -142,7 +143,7 @@ describe("The titration curves experiment, from the titration pack's parts", () 
     const result = await build(document);
     expect(errors(result.diagnostics)).toEqual([]);
     const built = builtOf(result);
-    expect(built.lab.process.nodes).toHaveLength(39);
+    expect(built.lab.process.nodes).toHaveLength(41);
     // The 3D check plays every step; what it leaves are the six branches no default answer takes, as in every trial.
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers: document.modelAnswers ?? {} });
     expect([verdict.completes, verdict.steps]).toEqual([true, 185]);

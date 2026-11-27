@@ -18,7 +18,9 @@ import { action, evidenceEffect, item, node, technique, zeroEmptyBalance } from 
  * Pack 2 fidelity review), and an experiment runs a second replicate as a second copy of the part.
  *
  * Student text that names the mixture's container or the two recovery containers is written with placeholders
- * (`{{noun.x}}`); with the sheet's defaults it is the text that shipped. The calculation is the carbonate's own
+ * (`{{noun.x}}`, and `{{label.x}}` where a step quotes a container's label, so a teacher's own label is the one the
+ * student reads: the fidelity review of S00-S20, M6, 2026-11-27); with the sheet's defaults it is the text that
+ * shipped, except that those steps now quote the labels in full. The calculation is the carbonate's own
  * template (`carbonateMassLossComposition`), so the part takes no formula, and the mixture is a solid, which the
  * sheet's materials cannot offer, so it has none.
  */
@@ -167,7 +169,7 @@ const actions = [
   read("read-loaded-crucible", "Read the loaded crucible and lid mass", "Balance display for the crucible, lid and mixture (g)", "loaded-crucible-mass"),
   record("record-loaded-crucible", "Record the loaded crucible and lid mass", "loaded-crucible-mass", "Crucible, lid and mixture"),
   // EX-08 and S-07: the unheated mixture left over has a labelled container of its own, never the product's.
-  { ...action("return-unused-mixture", "transfer", "Return the rest to Unused Sample", {
+  { ...action("return-unused-mixture", "transfer", `Return the rest to its labelled {{noun.${UNUSED}}}`, {
     sourceInstanceId: VIAL,
     sourceDefinitionId: "small-vial",
     targetInstanceId: UNUSED,
@@ -175,7 +177,7 @@ const actions = [
     targetLabel: "Unused Sample — unheated",
   }, { atomId: "atom.transfer.unheated-mixture-to-labeled-recovery", roles: { "solid-reagent-source": "small-vial", "recovery-vessel": "beaker-250ml" },
     interaction: { type: "pourInto", sourceDefinitionId: "small-vial", targetDefinitionId: "beaker-250ml" },
-    success: `The unheated mixture left over is in the Unused Sample {{noun.${UNUSED}}}.` }),
+    success: `The unheated mixture left over is in its labelled {{noun.${UNUSED}}}.` }),
   solidTransfer: { mode: "whole-remaining", destinationRepresentation: "physical", requireNonEmptySource: false } },
   action("place-ring-stand", "place", "Stand the ring stand on the bench", {
     equipmentDefinitionId: "ring-stand", equipmentInstanceId: "ring-stand-1", location: "workbench",
@@ -215,7 +217,10 @@ const actions = [
   onTriangle("crucible-back-on-triangle", "Set the crucible back in the clay triangle"),
   light("light-burner-2"),
   setFlame("set-flame-2"),
-  heat("heat-again", "Heat it again", "{{config.heatingMinutes}}", "{{config.heatingIntensity}}", { residueMassG: "{{config.residueMassG}}" },
+  // The second heating sets no mass (M11 of the fidelity review of S00–S20, 2026-11-27): the residue is what the
+  // first heating left, so the second cooled weighing reads the bench as it is. When it agrees with the first, the
+  // mass is constant because nothing more was lost, not because the same value was set twice.
+  heat("heat-again", "Heat it again", "{{config.heatingMinutes}}", "{{config.heatingIntensity}}", {},
     "The second heating is done."),
   turnOff("turn-off-2"),
   toPad("second-to-pad"),
@@ -257,7 +262,7 @@ const nodes = [
   node("record-loaded-crucible", "Record the loaded mass", "Record the loaded mass in your notebook.", { measurementId: "loaded-crucible-mass" }),
   // With two recovery containers of different kinds, the plural names the first's kind.
   node("return-unused-mixture", "Return the unused mixture",
-    `Tip what is left in the {{noun.${VIAL}}} into the {{noun.${UNUSED}}} labelled "Unused Sample". Unheated mixture and heated product go to separate labelled {{noun.${UNUSED}}}s.`),
+    `Tip what is left in the {{noun.${VIAL}}} into the {{noun.${UNUSED}}} labelled "{{label.${UNUSED}}}". Unheated mixture and heated product go to separate labelled {{noun.${UNUSED}}}s.`),
   node("place-ring-stand", "Stand the ring stand", "Stand the ring stand on the bench."),
   node("seat-triangle", "Seat the clay triangle", "Rest the clay triangle on the iron ring."),
   node("place-burner", "Place the burner", "Stand the Bunsen burner on the base beneath the ring."),
@@ -283,7 +288,7 @@ const nodes = [
   node("second-on-balance", "Put it on the balance", "Put the cool crucible on balance A's pan."),
   node("read-final", "Read the mass again", "Read the balance and enter the mass, then compare it with the first cooled mass. When the two agree, the mass is constant.", { measurementId: "final-cooled-crucible-mass" }),
   node("record-final", "Record the final mass", "Record the constant final mass in your notebook.", { measurementId: "final-cooled-crucible-mass" }),
-  node("recover-product", "Recover the product", `Tip the cool product into the {{noun.${PRODUCT}}} labelled "Product Made from Heating Samples".`),
+  node("recover-product", "Recover the product", `Tip the cool product into the {{noun.${PRODUCT}}} labelled "{{label.${PRODUCT}}}".`),
   node("calculate-composition", "Work out the composition",
     "From the mass lost, work out the masses of sodium hydrogen carbonate and sodium carbonate in the mixture.", { calculationId: "composition-analysis" }, "calculation"),
 ];

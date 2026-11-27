@@ -6,6 +6,7 @@
     "ring-stand-clamp",
     "burette-50ml",
     "erlenmeyer-flask-250ml",
+    "funnel",
     "reagent-bottle",
     "waste-beaker"
   ],
@@ -43,6 +44,20 @@
         "id": "titration-flask-1",
         "definitionId": "erlenmeyer-flask-250ml",
         "label": "Titration flask",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "funnel-1",
+        "definitionId": "funnel",
+        "label": "Burette filling funnel",
         "location": "shelf",
         "contents": {
           "kind": "empty",
@@ -263,6 +278,63 @@
       }
     },
     {
+      "id": "seat-funnel",
+      "verb": "place",
+      "label": "Seat the filling funnel in the burette",
+      "parameters": {
+        "equipmentDefinitionId": "funnel",
+        "sourceDefinitionId": "funnel",
+        "targetDefinitionId": "burette-50ml",
+        "snapZoneId": "burette-funnel-seat",
+        "sourceInstanceId": "funnel-1",
+        "targetInstanceId": "burette-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Seat the filling funnel in the burette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The filling funnel is seated upright in the burette opening.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place",
+        "titration-setup"
+      ],
+      "interaction": {
+        "accessibleLabel": "Seat the filling funnel in the burette",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "funnel",
+        "targetDefinitionId": "burette-50ml",
+        "snapZoneId": "burette-funnel-seat"
+      },
+      "atomId": "atom.place.burette-filling-funnel",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "burette-filling-funnel": "funnel"
+      }
+    },
+    {
       "id": "condition-burette",
       "verb": "rinse",
       "label": "Condition the burette with titrant",
@@ -319,6 +391,66 @@
         "titrant-source": "reagent-bottle",
         "titrant-delivery-device": "burette-50ml",
         "waste-receiver": "waste-beaker"
+      }
+    },
+    {
+      "id": "remove-funnel",
+      "verb": "place",
+      "label": "Remove the filling funnel",
+      "parameters": {
+        "equipmentDefinitionId": "funnel",
+        "sourceDefinitionId": "funnel",
+        "location": "workbench",
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "burette-50ml",
+        "attachmentChildDefinitionId": "funnel",
+        "attachmentSnapZoneId": "burette-funnel-seat",
+        "attachmentParentInstanceId": "burette-1",
+        "attachmentChildInstanceId": "funnel-1",
+        "sourceInstanceId": "funnel-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Remove the filling funnel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The filling funnel is removed and placed on the workbench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place",
+        "titration-setup"
+      ],
+      "interaction": {
+        "accessibleLabel": "Remove the filling funnel",
+        "type": "dragToZone",
+        "sourceDefinitionId": "funnel",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.remove-burette-filling-funnel",
+      "equipmentRoleBindings": {
+        "titrant-delivery-device": "burette-50ml",
+        "burette-filling-funnel": "funnel"
       }
     },
     {
@@ -443,10 +575,31 @@
         }
       },
       {
+        "id": "seat-funnel-node",
+        "type": "action",
+        "title": "Seat the filling funnel in the burette",
+        "description": "Seat the burette filling funnel upright in the burette's open top.",
+        "actionId": "seat-funnel",
+        "config": {},
+        "validation": [
+          {
+            "id": "seat-funnel-node-done",
+            "type": "actionEvidence",
+            "label": "Action seat-funnel was completed.",
+            "actionId": "seat-funnel"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Seat the filling funnel in the burette complete.",
+          "retry": "Review Seat the filling funnel in the burette and try again."
+        }
+      },
+      {
         "id": "condition-burette-node",
         "type": "action",
         "title": "Condition the burette with titrant",
-        "description": "Condition the empty burette directly through its open mouth with {{config.conditioningVolumeMl}} mL of the titrant from the potassium permanganate solution. Filling through the funnel is a later operation.",
+        "description": "Pour {{config.conditioningVolumeMl}} mL of the titrant from the potassium permanganate solution through the funnel into the empty burette, so it runs down and wets the inside wall.",
         "actionId": "condition-burette",
         "config": {},
         "validation": [
@@ -464,10 +617,31 @@
         }
       },
       {
+        "id": "remove-funnel-node",
+        "type": "action",
+        "title": "Remove the filling funnel",
+        "description": "Lift the funnel out of the burette and stand it on the bench. You seat it again to fill the burette.",
+        "actionId": "remove-funnel",
+        "config": {},
+        "validation": [
+          {
+            "id": "remove-funnel-node-done",
+            "type": "actionEvidence",
+            "label": "Action remove-funnel was completed.",
+            "actionId": "remove-funnel"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Remove the filling funnel complete.",
+          "retry": "Review Remove the filling funnel and try again."
+        }
+      },
+      {
         "id": "discard-rinsate-node",
         "type": "action",
         "title": "Transfer rinsate to the instructor-designated waste",
-        "description": "Drain the conditioning portion into the instructor-designated waste container. Use only the approved waste route entered before this run.",
+        "description": "Open the stopcock and drain the conditioning portion through the tip into the instructor-designated waste container. Use only the approved waste route entered before this run.",
         "actionId": "discard-rinsate",
         "config": {},
         "validation": [
@@ -504,6 +678,14 @@
       },
       {
         "from": "position-flask-node",
+        "to": "seat-funnel-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "seat-funnel-node",
         "to": "condition-burette-node",
         "label": "Next",
         "condition": {
@@ -512,6 +694,14 @@
       },
       {
         "from": "condition-burette-node",
+        "to": "remove-funnel-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "remove-funnel-node",
         "to": "discard-rinsate-node",
         "label": "Next",
         "condition": {
@@ -605,6 +795,16 @@
         ],
         "sourceInstanceIds": [
           "titration-flask-1"
+        ]
+      },
+      {
+        "roleId": "burette-filling-funnel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "funnel"
+        ],
+        "sourceInstanceIds": [
+          "funnel-1"
         ]
       },
       {

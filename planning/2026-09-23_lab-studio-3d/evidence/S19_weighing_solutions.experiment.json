@@ -117,6 +117,8 @@
       "unit": "mL",
       "kind": "number",
       "defaultValue": 10,
+      "min": 0.05,
+      "max": 10,
       "help": "The line the 10 mL graduated pipette delivers to, from its zero mark: 10 mL in 100 mL is a tenfold dilution."
     },
     {

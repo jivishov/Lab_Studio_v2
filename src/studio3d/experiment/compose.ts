@@ -12,6 +12,7 @@ import type {
 } from "../../domain/types";
 import { amountTexts, workOutSolidMass, type AmountId, type AmountValues } from "../chemistry/workedOut";
 import { withOffset, type Lab3DPart, type Lab3DSetupField, type Lab3DSetupTarget, type Lab3DSummary, type Lab3DWorkedOut } from "../labs3dSetup";
+import { equipmentById } from "../../equipment/catalog";
 import type { BuildDiagnostic } from "./build";
 import { catalogueTechnique, resolvePart as libraryPart, type Catalogue } from "./catalogue";
 import { kindText } from "./words";
@@ -39,6 +40,7 @@ import {
 } from "./document";
 import { expandLabStep, readsRecord, type ExpandedLabStep } from "./labSteps";
 import type { PartChoices, ResolvePart } from "./partChoices";
+import type { PartSetting } from "./partSheet";
 import { stoppersHandedOn } from "./stoppers";
 
 /**
@@ -89,6 +91,33 @@ const round4 = (value: number) => Math.round(value * 1e4) / 1e4;
 
 const partName = (part: DocumentPart) => (part.title ? `The part "${part.title}"` : `The part "${part.instanceId}"`);
 const fieldName = (field: { id: string; label: string }) => `The setup field "${field.label || field.id}"`;
+
+/**
+ * Where a part's value, or the setup field that sets it, can go outside the setting's limits as the parts library
+ * gives them (M7 of the fidelity review of S00-S20, 2026-11-27). A setup field may be narrower than the setting,
+ * never wider: the "Before you start" page holds the teacher to the field's own limits only.
+ */
+const limitProblems = (name: string, setting: PartSetting, written: unknown, value: unknown, fields: Map<string, Lab3DSetupField>): string[] => {
+  const { min, max } = setting;
+  if (typeof value !== "number" || !Number.isFinite(value)) return [];
+  const unit = setting.unit ? ` ${setting.unit}` : "";
+  const range = min === undefined ? `at most ${max}${unit}` : max === undefined ? `at least ${min}${unit}` : `${min} to ${max}${unit}`;
+  const problems: string[] = [];
+  if ((min !== undefined && value < min) || (max !== undefined && value > max)) {
+    problems.push(`${name}'s "${setting.label}" is ${value}${unit}, outside the part's limits (${range}).`);
+  }
+  const field = isSetupValue(written) ? fields.get(written.setup) : undefined;
+  if (field?.kind === "number") {
+    const offset = isSetupValue(written) && typeof written.offset === "number" ? written.offset : 0;
+    const lowest = field.min === undefined ? undefined : withOffset(field.min, offset);
+    const highest = field.max === undefined ? undefined : withOffset(field.max, offset);
+    if ((min !== undefined && (lowest === undefined || lowest < min)) || (max !== undefined && (highest === undefined || highest > max))) {
+      const whose = name.replace(/^The /, "the ");
+      problems.push(`${fieldName(field)} lets the teacher set ${whose}'s "${setting.label}" outside the part's limits (${range}). Keep the field's lowest and highest values inside them.`);
+    }
+  }
+  return problems;
+};
 
 /** Every string under a value, at any depth. */
 const strings = (value: unknown): string[] => (typeof value === "string" ? [value] : Array.isArray(value) ? value.flatMap(strings)
@@ -261,6 +290,9 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     const needs = new Map((declared?.(part.part)?.needs ?? []).map((need) => [need.slot, need]));
     /** The setting the part may work out from amounts (S17); it is worked out when the part holds amounts and no value typed for it. */
     const worked = declared?.(part.part)?.workedOut;
+    /** The part's settings that have limits (M7): a value outside them, or a setup field that lets one go outside, is refused. */
+    const limits = new Map((declared?.(part.part)?.settings ?? [])
+      .filter((setting) => setting.min !== undefined || setting.max !== undefined).map((setting) => [setting.slot, setting]));
     const workingOut = worked !== undefined && part.amounts !== undefined && !(worked.slot in part.values);
     for (const slot of slots) {
       if (!(slot.id in part.values) && !needs.has(slot.id) && !(workingOut && slot.id === worked.slot)) problem(`${name} has no value for "${slot.id}".`, { ...at, slotId: slot.id });
@@ -276,6 +308,8 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       const slotAt = { ...at, slotId };
       if (!isResultReference(value)) {
         configuration[slotId] = fill(value, { instanceId: part.instanceId, slotId }, `${name}'s value for "${slotId}"`, slotAt) as TechniqueConfigurationValue;
+        const setting = limits.get(slotId);
+        if (setting) for (const message of limitProblems(name, setting, value, configuration[slotId], fields)) problem(message, slotAt);
         continue;
       }
       const slot = slots.find((entry) => entry.id === slotId);
@@ -354,6 +388,16 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
   for (const rule of document.rules) {
     for (const id of [...rule.fields, ...(typeof rule.atMost === "string" ? [rule.atMost] : [])]) {
       if (!fields.has(id)) problem(`A rule ("${rule.message}") names "${id}", which is not a setup field.`);
+    }
+    // A rule that names its vessel (M7): the experiment check works out what the parts put in it besides the fields,
+    // and here the limit may not pass what the vessel holds.
+    if (rule.vessel === undefined) continue;
+    const vessel = benchById.get(rule.vessel);
+    const capacity = vessel ? equipmentById.get(vessel.definitionId)?.capacity : undefined;
+    if (!vessel) problem(`A rule ("${rule.message}") is about "${rule.vessel}", which is not on the bench.`);
+    else if (!capacity || capacity.unit !== "mL" || !(capacity.amount > 0)) problem(`A rule ("${rule.message}") is about the "${vessel.label}", which has no capacity in mL.`);
+    else if (typeof rule.atMost === "number" && rule.atMost > capacity.amount) {
+      problem(`A rule ("${rule.message}") lets the sum reach ${rule.atMost} mL, but the "${vessel.label}" holds ${capacity.amount} mL.`);
     }
   }
 

@@ -61,6 +61,20 @@
       }
     },
     {
+      "id": "funnel-1",
+      "definitionId": "funnel",
+      "label": "Burette filling funnel",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
       "id": "titrant-bottle-1",
       "definitionId": "reagent-bottle",
       "label": "Configured formal-trial titrant",
@@ -141,20 +155,6 @@
       }
     },
     {
-      "id": "funnel-1",
-      "definitionId": "funnel",
-      "label": "Burette filling funnel",
-      "location": "shelf",
-      "contents": {
-        "kind": "empty",
-        "label": "empty",
-        "solutes": [],
-        "contamination": [],
-        "wetState": "dry",
-        "visualState": "empty"
-      }
-    },
-    {
       "id": "wash-bottle-1",
       "definitionId": "wash-bottle",
       "label": "Deionized-water wash bottle",
@@ -178,6 +178,7 @@
         "ring-stand-1": "ring-stand-1",
         "burette-1": "burette-1",
         "titration-flask-1": "titration-flask-1",
+        "funnel-1": "funnel-1",
         "titrant-bottle-1": "titrant-bottle-1",
         "waste-beaker-1": "waste-beaker-1"
       },

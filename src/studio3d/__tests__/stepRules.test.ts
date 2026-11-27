@@ -25,3 +25,23 @@ describe("the step card's timed-series control (S19, the temperature-and-time pa
     expect(flow(["record-series-node"]).canRecordTimeSeries).toBe(false);
   });
 });
+
+describe("the temperature-change part's card steps (fidelity review, Low, 2026-11-27)", () => {
+  const stateWith = (completedNodes: string[]) => ({ completedNodes, measurements: [], dataSeries: [], notebook: [], calculations: [],
+    attemptHistory: [], equipmentInstances: [] }) as unknown as RuntimeState;
+  const flowFor = (id: string, parameters: Record<string, unknown>, completedNodes: string[] = []) => stepFlow({
+    state: stateWith(completedNodes), node: { id: `${id}-node`, actionId: id } as unknown as ProcessNode,
+    action: { id, verb: "observe", label: id, parameters, prerequisites: [] } as unknown as ActionDefinition,
+    interaction: { type: "recordNotebook", accessibleLabel: id }, inputValue: "", showGuidance: true });
+
+  it("lets the student set the stirrer and read the extreme from the card, until the step is done", () => {
+    const stir = { controlType: "stirrer", targetInstanceId: "hot-plate-stirrer-1", stirLevel: 3, splashThreshold: 7 };
+    const extreme = { sourceInstanceId: "calorimeter-1", targetInstanceId: "probe-thermometer-1", temperatureEvidenceKind: "highest" };
+    expect(flowFor("stir", stir).canRecordObservation).toBe(true);
+    expect(flowFor("stir-off", { ...stir, stirLevel: 0 }).canRecordObservation).toBe(true);
+    expect(flowFor("read-extreme", extreme).canRecordObservation).toBe(true);
+    expect(flowFor("stir", stir, ["stir-node"]).canRecordObservation).toBe(false);
+    // An observe step with nothing the runtime can do from its parameters still leaves the button off.
+    expect(flowFor("look", { targetInstanceId: "calorimeter-1" }).canRecordObservation).toBe(false);
+  });
+});

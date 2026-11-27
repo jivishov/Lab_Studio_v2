@@ -97,6 +97,19 @@ models or the experiment, and render reviews beyond the build's own thumbnails.
   elsewhere"): the 2D technique's step does not take the paper out of the funnel first, as the 3D part's
   `moveFromHolder` does. Either a deeper side station or a station that turns the balance, and a runtime place that
   lifts an attached item out of its holder, would open it.
+- **The practice's yield steps are not ported** (noted 2026-11-27, from the fidelity review of S00-S20, Low). The 2D
+  lab's practice ends with five steps from Two-Stage Precipitate Drying:
+  - "Calculate theoretical CaCO3 mass": the runtime template `calciumCarbonateTheoreticalMass`, from the two recorded
+    reactant masses, read as anhydrous;
+  - "Calculate collected CaCO3 mass";
+  - "Compare collected and theoretical mass";
+  - "Evaluate optional 1 g carbonate rerun";
+  - "Explain wet and unwashed bias".
+
+  Only the collected mass has a counterpart: Dry to Constant Mass works it out from its last weighing. Porting the
+  rest needs two things: a lab calculation step that reads the two weighings by reference with the theoretical-mass
+  template, and three written questions with model answers. The experiment stays evidence only (M15), so this waits
+  until it ships.
 - **Not drawn:** the rubbing-alcohol bottle and the permanent marker the 2D bench lists; no step of the experiment
   needs either.
 - **Not looked at in a browser.** The models were checked by the build's validation and thumbnails only.

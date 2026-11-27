@@ -22,7 +22,9 @@ import { readPublic } from "./support/publicFiles";
  * - an answer outside the 0.5 mg/L tolerance is marked wrong;
  * - another sample volume on the "Before you start" page changes the answer as the formula says;
  * - the filtrate goes into the waste beaker labelled "Barium waste", never down the sink (decision C4);
- * - it ships, its id aside, as the Studio saved it, and the student route plays it to the same answer (decision C5).
+ * - it ships, its id aside, as the Studio saved it, and the student route plays it to the same answer (decision C5);
+ *   since the fidelity review of S00-S20 (2026-11-27), the shipped copy also has the review's text and a closing
+ *   "Barium waste" step.
  *
  * The numbers below are the design's, worked out by hand there: 0.0121 g of barium sulfate × 96.06 ÷ 233.39 ×
  * 1,000,000 ÷ the sample's volume in mL, to two decimal places.
@@ -165,14 +167,27 @@ describe("Milestone B: the sulfate experiment the Studio saved", () => {
     // fidelity review of S00-S20, M1).
     const index = await readPublic("labs-3d", "index.json") as Array<{ id: string; title: string }>;
     expect(index.at(-1)).toMatchObject({ id: SHIPPED, title: "Determine Sulfate in Water" });
-    expect(await readPublic("labs-3d/documents", `${SHIPPED}.json`)).toEqual({ ...saved, id: SHIPPED });
+    // The fidelity review of S00-S20 (2026-11-27) changed the shipped copy, and the Studio's saved copy stays as the
+    // record. The description says what the classroom method leaves out, the molar masses cite the 3D chemistry
+    // tables, the drying help no longer cites Investigation 3 (M5, M12), a closing step puts the barium waste away
+    // (M12), and the first rule names the receiving flask and adds what the run puts in it (M7). Nothing else differs.
+    const shippedDocument = (await readPublic("labs-3d/documents", `${SHIPPED}.json`)) as ExperimentDocument;
+    const unreviewed = (document: ExperimentDocument) => JSON.parse(JSON.stringify(
+      { ...document, id: SHIPPED, description: "", steps: [], rules: document.rules.map(({ plus: _plus, vessel: _vessel, ...rule }) => rule) },
+      (key, value) => (key === "source" || key === "help" ? undefined : value),
+    ));
+    expect(unreviewed(shippedDocument)).toEqual(unreviewed(saved));
+    expect(shippedDocument.rules.map((rule) => [rule.plus, rule.vessel])).toEqual([[37.25, "erlenmeyer-flask-250ml-1"], [1, undefined]]);
+    expect(shippedDocument.description).toContain("This is a simplified version of the standard method");
+    expect(shippedDocument.steps?.map((group) => [group.after, group.steps.map((step) => step.id)])).toEqual([["hard-water-calculation", ["barium-waste"]]]);
     // `#/3d/play/<labId>` builds the shipped copy under the bundled policy, making the parts the document specialises
     // from the document (gap 6). It must give the Studio build's steps and answer.
     const { labs3d } = await useBundledFiles();
     try {
       const summary = (await labs3d.loadLab3DSummaries()).find((entry) => entry.id === SHIPPED)!;
       const { lab } = await labs3d.loadLab3D(summary, lab3DDefaults(summary));
-      expect(lab.process.nodes.map((node) => node.id)).toEqual(sulfate.lab.process.nodes.map((node) => node.id));
+      expect(lab.process.nodes.map((node) => node.id)).toEqual([...sulfate.lab.process.nodes.map((node) => node.id), "barium-waste-node"]);
+      expect(lab.process.nodes.at(-1)!.description).toContain("into the container labelled \"Barium waste\"");
       const played = autoPlay(lab);
       expect(played.completes).toBe(true);
       expect(resultOf(played.state)).toMatchObject({ value: 249.01, expected: 249.01, passed: true });

@@ -576,6 +576,22 @@
       }
     }
   ],
+  "steps": [
+    {
+      "id": "clean-up",
+      "title": "Clean up",
+      "after": "hard-water-calculation",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "barium-waste",
+          "title": "Put the barium waste away",
+          "description": "Pour the leftover barium chloride solution from the working beaker, and any left in the dropping pipette, into the container labelled \"Barium waste\". Put the filter paper with its solid in it too, now that the last weighing is done. Nothing that held barium chloride goes down the sink. Then wash your hands.",
+          "tag": "barium-waste-disposed"
+        }
+      ]
+    }
+  ],
   "setup": [
     {
       "id": "targetVolumeMl",
@@ -672,9 +688,10 @@
         "targetVolumeMl",
         "reagentVolumeMl"
       ],
-      "plus": 32.25,
+      "plus": 37.25,
       "atMost": 250,
-      "message": "The sample, the reagent and the rinses must fit in the 250 mL receiving flask: lower the sample or the reagent."
+      "message": "The sample, the reagent and the rinses must fit in the 250 mL receiving flask: lower the sample or the reagent.",
+      "vessel": "erlenmeyer-flask-250ml-1"
     },
     {
       "fields": [
