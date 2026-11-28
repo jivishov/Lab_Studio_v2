@@ -741,6 +741,12 @@ export interface GasSyringeKineticsModel {
   timepointsS: number[];
   baseMaxVolumeMl: number;
   baseRateConstant: number;
+  /**
+   * Optional: the step, in mL, the syringe's volumes are read to, its scale's division. Without it the series is rounded
+   * to 0.1 mL, as it always has been. Lab Studio 3D's gas-collection part sets 1, the gas syringe's catalogue precision
+   * (the fidelity review of S00-S20, M13; the shared-code change approved 2026-11-27).
+   */
+  readingStepMl?: number;
   defaultVariable: KineticsVariable;
   controlled: {
     acidVolumeMl: number;

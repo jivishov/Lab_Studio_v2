@@ -37,6 +37,10 @@ const FLASK_KIND = "erlenmeyer-flask-250ml";
 // the syringe.
 const MARBLE_G = 0.29;
 const PLATEAU_ML = 70.9;
+// The syringe is read to its scale's division, 1 mL, the gas syringe's catalogue precision (gas_syringe.py), not to
+// 0.1 mL as the 2D technique's series is (the runtime's opt-in `readingStepMl`; the fidelity review of S00-S20, M13,
+// the shared-code change approved 2026-11-27).
+const READING_STEP_ML = 1;
 
 // 4 M hydrochloric acid, 100 mL in a reagent bottle (0.400 mol), the 2D technique's guided concentration; and
 // 0.29 g of marble chips on the boat, as Weigh a Solid leaves them, when the part is played alone.
@@ -182,7 +186,7 @@ const nodes = [
   node("seat-stopper", "Push the stopper in",
     `At once, push the {{noun.${STOPPER}}} firmly into the flask's neck, so the gas goes along the tube into the syringe.`),
   node("record-series", "Record the gas volumes",
-    "Read the syringe every 5 s from time zero and record the gas volumes. On this bench the readings come from the run's rate model, not a real syringe.",
+    "Read the syringe every 5 s from time zero, to the nearest 1 mL mark, and record the gas volumes. On this bench the readings come from the run's rate model, not a real syringe.",
     { action: "record-series" }),
   node("calculate-rate", "Work out the initial rate",
     "Work out the initial rate: the gas collected from time zero to {{config.rateIntervalS}} s, divided by that time, in mL per second. The reaction slows as the marble is used up, so this average falls below the rate at time zero; the shorter the interval, the closer it comes.",
@@ -225,6 +229,7 @@ definition.kineticsModels = [{
   timepointsS: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45],
   baseMaxVolumeMl: PLATEAU_ML,
   baseRateConstant: 0.055,
+  readingStepMl: READING_STEP_ML,
   defaultVariable: "acidConcentration",
   controlled: { acidVolumeMl: 50, marbleMassG: MARBLE_G, acidConcentrationM: 4, chipSize: "medium", temperatureC: 25 },
   conditions: [{ id: "guided-configuration", label: "Guided simulator configuration", variable: "acidConcentration",

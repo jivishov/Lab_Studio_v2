@@ -557,6 +557,9 @@ const PARTS: Record<string, ExpectedPart> = {
     "stress-reagent-1 as reagent-bottle",
     "stress-reagent-1 as small-vial",
   ], "completes in 2 steps", []),
+  // Keep a Portion of an Equilibrium Mixture: the Rainbow's violet, the cobalt stock's own, since its chloride trial
+  // uses 12 M hydrochloric acid and turns blue (the fidelity review of S00-S20, M13, 2026-11-27).
+  ...eachKind("ok", "Keep a Portion of an Equilibrium Mixture", "equilibrium-portion-3d", [], "completes in 1 steps", []),
   ...eachKind("ok", "Heat an Equilibrium Mixture", "heat-trial-3d", [], "completes in 3 steps", []),
   ...eachKind("ok", "Lower the Pressure on a Gas Equilibrium", "syringe-pressure-3d", [], "completes in 10 steps", []),
   ...eachKind("ok", "Set Out an Equilibrium Colour Display", "colour-display-3d", [], "completes in 7 steps", []),

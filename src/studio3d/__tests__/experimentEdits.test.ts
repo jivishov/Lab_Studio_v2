@@ -373,7 +373,7 @@ describe("The parts library in experiment mode", () => {
       // The extraction and recovery pack (S19 pack 7, 2026-11-26).
       ["Separation", ["liquid-extraction-3d", "solvent-recovery-3d"]],
       ["Equilibrium", ["equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
-        "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d"]],
+        "equilibrium-portion-3d", "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d"]],
       // The temperature and time pack (S19 pack 9, 2026-11-26).
       ["Kinetics", ["gas-collection-3d"]],
       ["Calorimetry", ["calorimeter-calibration-3d", "temperature-change-practice", "temperature-change-3d"]],

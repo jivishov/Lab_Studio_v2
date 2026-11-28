@@ -526,9 +526,10 @@
         "inputMode": "choice",
         "inputRole": "studentResponse",
         "inputKey": "layer-identity",
-        "inputLabel": "The denser water layer is below the ethyl acetate solution",
+        "inputLabel": "Which layer is below: the water layer or the ethyl acetate solution?",
         "inputOptions": [
-          "aqueous-below-organic-confirmed"
+          "aqueous-below-organic-confirmed",
+          "organic-below-aqueous-confirmed"
         ],
         "inputRequired": true
       },
@@ -557,7 +558,7 @@
         }
       ],
       "feedback": {
-        "success": "The water layer is the lower one.",
+        "success": "The layers are named from their densities: the denser one is below.",
         "invalid": "The simulator could not complete that action. Review the step requirements."
       },
       "evidence": [
@@ -586,7 +587,7 @@
         "sourceDefinitionId": "separatory-funnel",
         "targetDefinitionId": "beaker-250ml",
         "targetInstanceId": "beaker-250ml-2",
-        "volumeMl": "{{config.washVolumeMl}}",
+        "volumeMl": "{{config.lowerLayerVolumeMl}}",
         "layerSoluteIds": "{{config.lowerLayerSoluteIds}}"
       },
       "prerequisites": [],
@@ -851,7 +852,7 @@
         "id": "identify-layers-node",
         "type": "action",
         "title": "Which layer is which?",
-        "description": "The ethyl acetate solution's density is {{config.organicDensity}} g/mL and the water layer's is {{config.aqueousDensity}} g/mL. Decide which layer is below.",
+        "description": "The ethyl acetate solution's density is {{config.organicDensity}} g/mL and the water layer's is {{config.aqueousDensity}} g/mL. The denser layer sinks: decide which layer is below.",
         "actionId": "identify-layers",
         "config": {},
         "validation": [
@@ -872,7 +873,7 @@
         "id": "drain-lower-node",
         "type": "action",
         "title": "Drain the lower layer",
-        "description": "Put the lower-layer beaker under the stem, open the stopcock and let the lower layer run out, closing it as the boundary reaches the stopcock.",
+        "description": "Put the lower-layer beaker under the stem, open the stopcock and let the lower layer, {{config.lowerLayerVolumeMl}} mL, run out, closing it as the boundary reaches the stopcock.",
         "actionId": "drain-lower",
         "config": {},
         "validation": [
@@ -1083,6 +1084,11 @@
     "configurationSlots": [
       {
         "id": "washVolumeMl",
+        "valueType": "number",
+        "required": true
+      },
+      {
+        "id": "lowerLayerVolumeMl",
         "valueType": "number",
         "required": true
       },

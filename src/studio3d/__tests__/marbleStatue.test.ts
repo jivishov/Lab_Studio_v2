@@ -29,12 +29,12 @@ describe("The marble statue, from the temperature-and-time pack's parts", () => 
     const played = autoPlay(built.lab, { answers: { ...answers } });
     expect([played.completes, (played as { stop?: unknown }).stop]).toEqual([true, undefined]);
     // The shipped lab's gas-syringe models with 0.29 g of marble: 70.9 mL at most (0.29 g of calcium carbonate at
-    // 24.47 L/mol), V = 70.9(1 - e^(-0.055 f t)) with f 0.55, 1 and 1.45 for 2 M, 4 M and 6 M acid, so 10.0, 17.0 and
-    // 23.3 mL after 5 s.
+    // 24.47 L/mol), V = 70.9(1 - e^(-0.055 f t)) with f 0.55, 1 and 1.45 for 2 M, 4 M and 6 M acid, so 9.95, 17.0 and
+    // 23.3 mL after 5 s, read to the syringe's 1 mL marks (`readingStepMl`, M13): 10, 17 and 23 mL.
     expect(roundedResults(played.state)).toEqual([
       ["run-2m--initial-rate", 2, true],
       ["run-4m--initial-rate", 3.4, true],
-      ["run-6m--initial-rate", 4.66, true],
+      ["run-6m--initial-rate", 4.6, true],
     ]);
   });
 });

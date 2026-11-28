@@ -15,6 +15,7 @@
     "Splash-proof goggles are mandatory; glove use is optional in the source procedure.",
     "Some solutions can cause skin burns and eye damage. Wash skin contact with copious water.",
     "Turn off all flames before handling 95% ethanol.",
+    "12 M HCl requires teacher approval and small, dropwise additions while stirring. It causes severe skin burns and eye damage and may irritate the airways.",
     "Direct the syringe away from people and toward a wall or floor before changing pressure.",
     "Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
   ],
@@ -242,18 +243,29 @@
       }
     },
     {
-      "id": "cobalt-nacl",
-      "definitionId": "small-vial",
-      "label": "Solid NaCl",
+      "id": "cobalt-hcl",
+      "definitionId": "dropper-bottle",
+      "label": "12 M HCl",
       "location": "shelf",
       "contents": {
-        "kind": "solid",
-        "label": "Solid NaCl",
-        "massG": 10,
-        "solutes": [],
+        "kind": "solution",
+        "label": "12 M HCl",
+        "volumeMl": 15,
+        "solutes": [
+          {
+            "id": "hcl-12m",
+            "label": "Hydrochloric acid",
+            "amount": 0.18,
+            "unit": "mol"
+          }
+        ],
+        "concentration": {
+          "value": 12,
+          "unit": "M"
+        },
         "contamination": [],
-        "wetState": "dry",
-        "visualState": "dry-solid"
+        "wetState": "wet",
+        "visualState": "clear-solution"
       }
     },
     {
@@ -486,7 +498,21 @@
     {
       "id": "tube-cobalt-chloride",
       "definitionId": "test-tube",
-      "label": "Cobalt-chloride NaCl trial",
+      "label": "Cobalt-chloride HCl trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-cobalt-stock",
+      "definitionId": "test-tube",
+      "label": "Cobalt-chloride stock comparison",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -696,6 +722,18 @@
       }
     },
     {
+      "instanceId": "cobalt-portion",
+      "title": "Keep a portion of the cobalt-chloride stock",
+      "part": "equilibrium-portion-3d",
+      "items": {
+        "stock-beaker-1": "beaker-cobalt-stock",
+        "trial-tube-1": "tube-cobalt-stock"
+      },
+      "values": {
+        "portionVolumeMl": 3
+      }
+    },
+    {
       "instanceId": "cobalt-hot",
       "title": "Cobalt chloride in the hot bath",
       "part": "heat-trial-3d",
@@ -740,23 +778,23 @@
     },
     {
       "instanceId": "cobalt-chloride",
-      "title": "Cobalt chloride with sodium chloride",
+      "title": "Cobalt chloride with 12 M hydrochloric acid",
       "part": "equilibrium-trial-3d",
       "items": {
         "stock-beaker-1": "beaker-cobalt-stock",
         "trial-tube-1": "tube-cobalt-chloride",
-        "stress-reagent-1": "cobalt-nacl"
+        "stress-reagent-1": "cobalt-hcl"
       },
       "values": {
         "portionVolumeMl": 3,
         "systemId": "cobalt-chloride",
         "stressType": "concentration",
-        "resultLook": "equilibrium-violet",
-        "resultColour": "violet"
+        "resultLook": "equilibrium-blue",
+        "resultColour": "blue"
       },
       "words": {
-        "resultLabel": "teacher-approved intermediate cobalt trial",
-        "stressNote": "The configured violet appearance is an intermediate visual mixture between the source-stated pink and blue forms; it does not define an exact composition or endpoint."
+        "resultLabel": "hydrochloric-acid-stressed cobalt-chloride trial",
+        "stressNote": "Concentrated hydrochloric acid adds chloride, which qualitatively favors the blue tetrachlorocobaltate(II) complex; color remains qualitative."
       }
     },
     {
@@ -803,7 +841,7 @@
         "display-tube-3": "tube-iron-removal",
         "display-tube-4": "tube-btb-control",
         "display-tube-5": "tube-btb-base",
-        "display-tube-6": "tube-cobalt-chloride"
+        "display-tube-6": "tube-cobalt-stock"
       },
       "values": {}
     }
@@ -997,7 +1035,7 @@
           "kind": "approval",
           "id": "approve-cobalt-stresses",
           "title": "Obtain teacher approval for cobalt-chloride work",
-          "description": "Teacher approval sets available bath conditions and qualitative endpoints; disposal remains instructor-configured.",
+          "description": "Teacher approval covers the dropwise 12 M HCl and sets available bath conditions and qualitative endpoints; disposal remains instructor-configured.",
           "option": "Teacher approved cobalt-chloride",
           "tag": "cobalt-teacher-approval"
         }
@@ -1217,12 +1255,12 @@
     "iron-record-stress-observation": "Stock: 20 mL 0.10 M KSCN, 20 mL water and five drops of 0.20 M Fe(NO3)3, orange. Solid FeCl3 (concentration) turned a portion red; sodium phosphate (removal) turned a portion pale yellow.",
     "iron-record-explanation-order": "Extra Fe3+ speeds the forward reaction until more FeSCN2+ forms: red. Phosphate takes Fe3+ out, so the reverse reaction runs ahead: pale yellow. In the red tube Fe3+ is below FeSCN2+; in the phosphate tube FeSCN2+ is below Fe3+.",
     "iron-record-method-uncertainty": "Stock quantities from the source; the solids were small spatula portions, not measured. Uncertainty: the solid amounts, mixing, and depth of colour by eye.",
-    "predict-cobalt-stresses": "The forward reaction to the blue chloride complex is endothermic, so heating shifts it to blue; water is a product, so adding water shifts it back to pink; extra chloride shifts it towards blue.",
+    "predict-cobalt-stresses": "The forward reaction to the blue chloride complex is endothermic, so heating shifts it to blue; water is a product, so adding water shifts it back to pink; extra chloride from 12 M HCl shifts it to blue.",
     "check-bath-conditions": "I recorded the hot bath's temperature and its uncertainty as my teacher gave them. The glass thermometer stands in the bath, but its scale cannot be read on screen, so I did not read it myself.",
     "cobalt-record-equation-species": "[Co(H2O)6]2+ + 4Cl− ⇌ [CoCl4]2− + 6H2O. The hydrated complex is pink, the tetrachlorocobaltate(II) complex blue. In ethanol water is not the solvent, so it stays in the expression.",
-    "cobalt-record-stress-observation": "Stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol, violet. Hot bath (temperature): blue. Water (concentration): pink. Solid NaCl (concentration): stayed violet, between pink and blue.",
-    "cobalt-record-explanation-order": "Heat favours the endothermic forward reaction: blue. Added water speeds the reverse reaction: pink. Extra Cl− pushes forward only part way: violet. In the pink tube the blue complex is below the pink; in the hot tube the pink is below the blue.",
-    "cobalt-record-method-uncertainty": "Stock as the source gives it, all flames off; 3 mL portions. Uncertainty: the bath temperature, how long each tube stood, the solid amounts and colour by eye.",
+    "cobalt-record-stress-observation": "Stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol, violet. Hot bath (temperature): blue. Water (concentration): pink. 12 M HCl dropwise (concentration): blue. A 3 mL portion kept unstressed stayed violet.",
+    "cobalt-record-explanation-order": "Heat favours the endothermic forward reaction: blue. Added water speeds the reverse reaction: pink. Added Cl− from the acid speeds the forward reaction: blue. The unstressed stock is violet, with both complexes present. In the pink tube the blue complex is below the pink; in the hot and acid tubes the pink is below the blue.",
+    "cobalt-record-method-uncertainty": "Stock as the source gives it, all flames off; 3 mL portions; the 12 M HCl dropwise with teacher approval. Uncertainty: the bath temperature, how long each tube stood, the drops of acid and colour by eye.",
     "predict-soda-pressure": "Pulling the plunger back lowers the pressure, so CO2 leaves the solution, there is less carbonic acid and fewer hydronium ions, and methyl red shifts from red towards orange or yellow.",
     "soda-record-equation-species": "CO2(g) ⇌ CO2(aq); CO2(aq) + H2O(l) ⇌ H2CO3(aq) ⇌ H+(aq) + HCO3−(aq). Methyl red's acid form is red and its basic form yellow.",
     "soda-record-stress-observation": "20 mL cold soda water with 1 mL methyl red: red. 10 mL drawn into the syringe, gas expelled, valve closed; plunger pulled back and locked (pressure-volume): orange, then yellow-orange after shaking.",
@@ -1230,8 +1268,8 @@
     "soda-record-method-uncertainty": "Source quantities: 20 mL soda water, 1 mL methyl red, 10 mL in the syringe. Uncertainty: how far the plunger went, any leak at the valve, shaking time and colour by eye.",
     "soda-pressure--observe-before-shake": "After the plunger was pulled back and locked, the mixture had gone from red to orange.",
     "review-all-evidence": "Reviewed all four systems: predictions, approved stresses, procedures, observations, equations, species orders, explanations and uncertainties.",
-    "select-candidates": "Red: iron with more FeCl3. Orange: the soda syringe sample. Yellow: iron with phosphate. Green: bromothymol blue with NaCl. Blue: bromothymol blue with NaOH. Violet: cobalt chloride with NaCl.",
-    "check-stress-diversity": "Four stress types: concentration (red, blue, violet), pressure-volume (orange), removal (yellow) and a control (green). The hot cobalt tube is blue only while hot, so the base tube stands for blue.",
-    "record-display-rationale": "Red: Fe3+ added, shift to FeSCN2+. Orange: lower pressure, CO2 out, less acid. Yellow: Fe3+ removed, shift to Fe3+ and SCN−. Green: no ion in the equilibrium added. Blue: H+ removed, shift to In−. Violet: Cl− added, part way to the blue complex. Every colour as observed; colour depth is not a concentration."
+    "select-candidates": "Red: iron with more FeCl3. Orange: the soda syringe sample. Yellow: iron with phosphate. Green: bromothymol blue with NaCl. Blue: bromothymol blue with NaOH. Violet: the unstressed cobalt-chloride stock.",
+    "check-stress-diversity": "Four stress types: concentration (red, blue), pressure-volume (orange), removal (yellow) and a control (green); violet is the unstressed cobalt stock. The hot cobalt tube is blue only while hot, so the base tube stands for blue.",
+    "record-display-rationale": "Red: Fe3+ added, shift to FeSCN2+. Orange: lower pressure, CO2 out, less acid. Yellow: Fe3+ removed, shift to Fe3+ and SCN−. Green: no ion in the equilibrium added. Blue: H+ removed, shift to In−. Violet: the unstressed cobalt stock, both complexes present. Every colour as observed; colour depth is not a concentration."
   }
 }

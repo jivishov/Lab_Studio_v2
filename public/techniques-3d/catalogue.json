@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-222b870b",
+  "version": "catalogue-fnv1a-ee7696b0",
   "parts": [
     {
       "schemaVersion": 1,
@@ -8424,7 +8424,16 @@
           "unit": "mL",
           "min": 5,
           "max": 100,
-          "help": "All of it drains as the lower layer.",
+          "valueType": "number",
+          "defaultValue": 20
+        },
+        {
+          "slot": "lowerLayerVolumeMl",
+          "label": "Lower layer drained",
+          "unit": "mL",
+          "min": 5,
+          "max": 100,
+          "help": "The denser layer's volume: the wash's when the solvent is lighter than water, the organic solution's when it is denser.",
           "valueType": "number",
           "defaultValue": 20
         },
@@ -8433,7 +8442,8 @@
           "label": "Organic solvent's density",
           "unit": "g/mL",
           "min": 0.6,
-          "max": 0.99,
+          "max": 1.6,
+          "help": "Below the aqueous layer's for a solvent lighter than water, such as ethyl acetate; above it for a denser one, such as dichloromethane.",
           "valueType": "number",
           "defaultValue": 0.902
         },
@@ -8471,13 +8481,14 @@
         {
           "itemId": "beaker-250ml-2",
           "slots": [
-            "washVolumeMl"
+            "lowerLayerVolumeMl"
           ]
         }
       ],
       "values": {
         "sampleVolumeMl": 25,
         "washVolumeMl": 20,
+        "lowerLayerVolumeMl": 20,
         "organicDensity": 0.902,
         "aqueousDensity": 1.07,
         "lowerLayerSoluteIds": "qar-sucrose-binder, qar-unidentified-acidic-component",
@@ -8495,6 +8506,7 @@
           "file": "liquid-extraction-3d.json",
           "settings": [
             "washVolumeMl",
+            "lowerLayerVolumeMl",
             "organicDensity",
             "aqueousDensity",
             "lowerLayerSoluteIds",
@@ -8521,7 +8533,7 @@
         "actions/#vent/label": "Vent the {{noun.separatory-funnel-1}} until no more gas escapes",
         "actions/#vent/stateChanges/0": "Vent the {{noun.separatory-funnel-1}} until no more gas escapes: changes the named equipment and contents only.",
         "actions/#vent/interaction/accessibleLabel": "Vent the {{noun.separatory-funnel-1}} until no more gas escapes",
-        "actions/#identify-layers/parameters/inputLabel": "The denser water layer is below the {{word.organic}}",
+        "actions/#identify-layers/parameters/inputLabel": "Which layer is below: the water layer or the {{word.organic}}?",
         "actions/#drain-lower/label": "Drain the lower layer into the {{noun.beaker-250ml-2}}",
         "actions/#drain-lower/stateChanges/0": "Drain the lower layer into the {{noun.beaker-250ml-2}}: changes the named equipment and contents only.",
         "actions/#drain-lower/feedback/success": "The lower layer is in the {{noun.beaker-250ml-2}}; the upper layer stays in the funnel.",
@@ -8533,8 +8545,8 @@
         "process/nodes/#charge-wash-node/description": "Pour {{config.washVolumeMl}} mL of the {{word.wash}} from the {{item.reagent-bottle-1}} into the {{noun.separatory-funnel-1}}.",
         "process/nodes/#mix-node/description": "Put the stopper in, hold it with one hand and the stopcock with the other, and invert the {{noun.separatory-funnel-1}}. At once, with the stem pointing up and away from everyone, open the stopcock to let the gas out, then close it. Mix by inverting gently a few more times, stopping now and then to vent the same way.",
         "process/nodes/#settle-node/description": "Stand the {{noun.separatory-funnel-1}} back in its ring, take the stopper out and wait for two layers.",
-        "process/nodes/#identify-layers-node/description": "The {{word.organic}}'s density is {{config.organicDensity}} g/mL and the water layer's is {{config.aqueousDensity}} g/mL. Decide which layer is below.",
-        "process/nodes/#drain-lower-node/description": "Put the {{item.beaker-250ml-2}} under the stem, open the stopcock and let the lower layer run out, closing it as the boundary reaches the stopcock.",
+        "process/nodes/#identify-layers-node/description": "The {{word.organic}}'s density is {{config.organicDensity}} g/mL and the water layer's is {{config.aqueousDensity}} g/mL. The denser layer sinks: decide which layer is below.",
+        "process/nodes/#drain-lower-node/description": "Put the {{item.beaker-250ml-2}} under the stem, open the stopcock and let the lower layer, {{config.lowerLayerVolumeMl}} mL, run out, closing it as the boundary reaches the stopcock.",
         "process/nodes/#drain-upper-node/description": "Put the {{item.erlenmeyer-flask-250ml-1}} under the stem and let all of the upper layer run into it."
       }
     },
@@ -9465,6 +9477,88 @@
         "actions/#add-reagent/parameters/note": "{{word.stressNote}}",
         "process/nodes/#take-portion-node/description": "Pour about {{config.portionVolumeMl}} mL of the {{item.stock-beaker-1}} into the clean {{item.trial-tube-1}}. Keep the rest of the stock for the other trials.",
         "process/nodes/#add-reagent-node/description": "Add the {{item.stress-reagent-1}} to the {{item.trial-tube-1}} a little at a time while stirring, and watch the colour. {{word.stressNote}}"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "equilibrium-portion",
+      "generic": true,
+      "title": "Keep a Portion of an Equilibrium Mixture",
+      "description": "A small portion of a stock in a test tube, kept unstressed for comparison.",
+      "family": "equilibrium",
+      "basedOn": "equilibrium-rainbow-inquiry",
+      "techniqueId": "equilibrium-portion-3d",
+      "file": "equilibrium-portion-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "stock-beaker-1",
+          "label": "the beaker of stock",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "trial-tube-1",
+          "label": "the comparison test tube",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "mixture",
+          "label": "the stock",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "Bromothymol blue stock",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "equilibrium-green",
+            "volumeMl": 26
+          },
+          "items": [
+            "stock-beaker-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "portionVolumeMl",
+          "label": "Stock in the comparison tube",
+          "unit": "mL",
+          "min": 0,
+          "help": "The shipped lab says a small portion and names no volume; 3 mL is the 3D default (C39), as in the trials.",
+          "valueType": "number",
+          "defaultValue": 3
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "trial-tube-1",
+          "slots": [
+            "portionVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#stock-beaker-1/label": "{{material.mixture}}",
+        "process/nodes/#take-portion-node/description": "Pour about {{config.portionVolumeMl}} mL of the {{item.stock-beaker-1}} into the clean {{item.trial-tube-1}}. Keep the rest of the stock for the other trials."
       }
     },
     {

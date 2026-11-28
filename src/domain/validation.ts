@@ -1450,6 +1450,7 @@ const validateKineticsModels = (
     }
     requirePositiveNumber(errors, model.baseMaxVolumeMl, `${modelPath}.baseMaxVolumeMl`);
     requirePositiveNumber(errors, model.baseRateConstant, `${modelPath}.baseRateConstant`);
+    if (model.readingStepMl !== undefined) requirePositiveNumber(errors, model.readingStepMl, `${modelPath}.readingStepMl`);
     if (!kineticsVariables.has(String(model.defaultVariable))) {
       errors.push(`${modelPath}.defaultVariable must be acidConcentration, chipSize, or temperature.`);
     }

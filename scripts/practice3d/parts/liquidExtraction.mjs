@@ -9,6 +9,12 @@ import { action, emptyContents, evidenceEffect, item, node, technique, tooSmall 
  * instructions, mix, vent and let the layers settle, look at them, confirm which is which from the two densities, drain
  * the lower layer through the stopcock into one receiver and then all of the upper layer into another.
  *
+ * The denser layer is the lower one. The student confirms either order, the water layer below a lighter solvent such as
+ * ethyl acetate or the organic layer below water for a denser one; the runtime accepts an order only when the two
+ * densities agree with it. The lower layer's volume is its own setting: the wash's when water is below, the organic
+ * solution's when the solvent is denser (the fidelity review of S00-S20, M13; the shared-code change approved
+ * 2026-11-27). Before, only "aqueous below organic" was offered, and the wash always drained as the lower layer.
+ *
  * Each layer takes the components the teacher assigns it (`layerSoluteIds`, C42): the shipped 2D route leaves the
  * allocation open, but the 3D bench weighs what each fraction holds, so the part names it. The 2D technique's further
  * planned washes are not steps here; an experiment composes the part again for a second wash.
@@ -123,15 +129,15 @@ const actions = [
       sourceInstanceId: FUNNEL,
       organicDensity: "{{config.organicDensity}}",
       aqueousDensity: "{{config.aqueousDensity}}",
-      ...choice("layer-identity", "The denser water layer is below the {{word.organic}}", ["aqueous-below-organic-confirmed"]),
+      ...choice("layer-identity", "Which layer is below: the water layer or the {{word.organic}}?", ["aqueous-below-organic-confirmed", "organic-below-aqueous-confirmed"]),
     }, {
       atomId: "atom.observe.identify-extraction-layers-from-evidence", evidence: ["notebook", "density-supported-layer-identification"],
-      interaction: { type: "recordNotebook", valueParameter: "inputKey" }, roles: FUNNEL_ROLE, success: "The water layer is the lower one.",
+      interaction: { type: "recordNotebook", valueParameter: "inputKey" }, roles: FUNNEL_ROLE, success: "The layers are named from their densities: the denser one is below.",
     }),
     extractionIdentity: { vesselInstanceId: FUNNEL },
   },
   drain("drain-lower", `Drain the lower layer into the {{noun.${LOWER}}}`, LOWER, "beaker-250ml",
-    { volumeMl: "{{config.washVolumeMl}}", layerSoluteIds: "{{config.lowerLayerSoluteIds}}" },
+    { volumeMl: "{{config.lowerLayerVolumeMl}}", layerSoluteIds: "{{config.lowerLayerSoluteIds}}" },
     `The lower layer is in the {{noun.${LOWER}}}; the upper layer stays in the funnel.`),
   drain("drain-upper", `Run the upper layer into the {{noun.${UPPER}}}`, UPPER, "erlenmeyer-flask-250ml",
     { requireFullTransfer: true, layerSoluteIds: "{{config.upperLayerSoluteIds}}" },
@@ -148,9 +154,9 @@ const nodes = [
   node("settle", "Let it settle", `Stand the {{noun.${FUNNEL}}} back in its ring, take the stopper out and wait for two layers.`),
   node("inspect-layers", "Look at the layers", "Look at the funnel and record whether there are two clear layers, an emulsion, or no clear boundary yet."),
   node("identify-layers", "Which layer is which?",
-    "The {{word.organic}}'s density is {{config.organicDensity}} g/mL and the water layer's is {{config.aqueousDensity}} g/mL. Decide which layer is below."),
+    "The {{word.organic}}'s density is {{config.organicDensity}} g/mL and the water layer's is {{config.aqueousDensity}} g/mL. The denser layer sinks: decide which layer is below."),
   node("drain-lower", "Drain the lower layer",
-    `Put the {{item.${LOWER}}} under the stem, open the stopcock and let the lower layer run out, closing it as the boundary reaches the stopcock.`),
+    `Put the {{item.${LOWER}}} under the stem, open the stopcock and let the lower layer, {{config.lowerLayerVolumeMl}} mL, run out, closing it as the boundary reaches the stopcock.`),
   node("drain-upper", "Run off the upper layer", `Put the {{item.${UPPER}}} under the stem and let all of the upper layer run into it.`),
 ];
 
@@ -166,6 +172,7 @@ const template = technique({
   slots: [
     { id: "sampleVolumeMl", valueType: "number", required: true },
     { id: "washVolumeMl", valueType: "number", required: true },
+    { id: "lowerLayerVolumeMl", valueType: "number", required: true },
     { id: "organicDensity", valueType: "number", required: true },
     { id: "aqueousDensity", valueType: "number", required: true },
     { id: "lowerLayerSoluteIds", valueType: "string", required: true },
@@ -211,11 +218,13 @@ const built = partFrom(template, {
     { id: "sampleSolution", label: "the solution extracted", type: "contents", accepts: ["mixture", "solution", "liquid"], defaultValue: sampleSolution, items: [SAMPLE] },
     { id: "washSolution", label: "the aqueous wash", type: "contents", accepts: ["solution", "liquid"], defaultValue: washSolution, items: [WASH] },
   ],
-  capacity: [{ itemId: LOWER, slots: ["washVolumeMl"] }],
-  // The Quick Ache figures: ethyl acetate (0.902 g/mL) over 10% sodium hydrogen carbonate (about 1.07 g/mL).
+  capacity: [{ itemId: LOWER, slots: ["lowerLayerVolumeMl"] }],
+  // The Quick Ache figures: ethyl acetate (0.902 g/mL) over 10% sodium hydrogen carbonate (about 1.07 g/mL), so the
+  // 20 mL wash is the lower layer.
   values: {
     sampleVolumeMl: 25,
     washVolumeMl: 20,
+    lowerLayerVolumeMl: 20,
     organicDensity: 0.902,
     aqueousDensity: 1.07,
     lowerLayerSoluteIds: "qar-sucrose-binder, qar-unidentified-acidic-component",
@@ -224,8 +233,11 @@ const built = partFrom(template, {
   settings: [
     { slot: "sampleVolumeMl", label: "The solution in the beaker", unit: "mL",
       help: "Only when the part is played alone; in an experiment the beaker holds the dissolved sample." },
-    { slot: "washVolumeMl", label: "Aqueous wash added", unit: "mL", min: 5, max: 100, help: "All of it drains as the lower layer." },
-    { slot: "organicDensity", label: "Organic solvent's density", unit: "g/mL", min: 0.6, max: 0.99 },
+    { slot: "washVolumeMl", label: "Aqueous wash added", unit: "mL", min: 5, max: 100 },
+    { slot: "lowerLayerVolumeMl", label: "Lower layer drained", unit: "mL", min: 5, max: 100,
+      help: "The denser layer's volume: the wash's when the solvent is lighter than water, the organic solution's when it is denser." },
+    { slot: "organicDensity", label: "Organic solvent's density", unit: "g/mL", min: 0.6, max: 1.6,
+      help: "Below the aqueous layer's for a solvent lighter than water, such as ethyl acetate; above it for a denser one, such as dichloromethane." },
     { slot: "aqueousDensity", label: "Aqueous layer's density", unit: "g/mL", min: 1, max: 1.5 },
     { slot: "lowerLayerSoluteIds", label: "Components the lower layer takes",
       help: "The components' names as the bench's contents give them, separated by commas." },

@@ -9,7 +9,9 @@ import { builtOf, errors, evidence, library } from "./support/experimentLibrary"
  * lab built from catalogue parts. Four of its six systems (bromothymol blue, iron-thiocyanate, cobalt chloride and soda
  * water with methyl red): each stock made, portions stressed by concentration, removal, temperature and pressure, the
  * lab's predictions, approvals and evidence records between them, then six tubes set out in rainbow order in the display
- * rack (C3D_S19_QUALITATIVE_EVIDENCE.md).
+ * rack (C3D_S19_QUALITATIVE_EVIDENCE.md). Since the fidelity review of S00-S20 (M13, 2026-11-27) the cobalt chloride's
+ * chloride trial uses 12 M hydrochloric acid and turns blue, and the violet tube is a portion of the unstressed stock,
+ * kept by Keep a Portion of an Equilibrium Mixture.
  */
 const SAVED = "S19_equilibrium_rainbow.experiment.json";
 
@@ -28,12 +30,13 @@ describe("The equilibrium rainbow display, from the qualitative pack's parts", (
       input: { inputLabel: "The bath temperature your teacher gives and its uncertainty" },
     });
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers });
-    expect([verdict.completes, verdict.steps]).toEqual([true, 86]);
-    // The known warnings: a portion of the cobalt stock carries all of the stock's undissolved 2 g of cobalt chloride
-    // (the runtime moves a vessel's solid whole: its own known gap since M14 of the fidelity review of S00-S20,
-    // 2026-11-27, so it warns and says why), and the bench is past the drawing line with seven dropper bottles.
+    expect([verdict.completes, verdict.steps]).toEqual([true, 87]);
+    // The known warnings: each portion of the cobalt stock, the unstressed one too, carries all of the stock's
+    // undissolved 2 g of cobalt chloride (the runtime moves a vessel's solid whole: its own known gap since M14 of the
+    // fidelity review of S00-S20, 2026-11-27, so it warns and says why), and the bench is past the drawing line with
+    // eight dropper bottles, the 12 M HCl among them.
     expect(verdict.findings.map((finding) => `${finding.severity} ${finding.kind} ${finding.nodeId ?? ""}`.trim())).toEqual([
-      ...["cobalt-hot", "cobalt-water", "cobalt-chloride"].map((run) => `warning appears ${run}--take-portion-node`),
+      ...["cobalt-portion", "cobalt-hot", "cobalt-water", "cobalt-chloride"].map((run) => `warning appears ${run}--take-portion-node`),
       "warning heavy-bench",
     ]);
     expect(verdict.findings.filter((finding) => finding.kind === "appears")
@@ -53,5 +56,8 @@ describe("The equilibrium rainbow display, from the qualitative pack's parts", (
       ["sample-rack-slot-5", "equilibrium-blue"],
       ["sample-rack-slot-6", "equilibrium-violet"],
     ]);
+    // The violet is the unstressed stock's own; the 12 M HCl trial turned blue.
+    const look = (id: string) => played.state.equipmentInstances.find((item) => item.id === id)?.contents.visualState;
+    expect([look("tube-cobalt-stock"), look("tube-cobalt-chloride")]).toEqual(["equilibrium-violet", "equilibrium-blue"]);
   });
 });

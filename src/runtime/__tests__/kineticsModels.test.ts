@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../../domain/types";
+import type { KineticsModelDefinition, LabCompositionSourceDefinition, LabDefinition, TechniqueDefinition } from "../../domain/types";
 import { validateLabCompositionSource, validateTechniqueDefinition } from "../../domain/validation";
 import { compileLabComposition } from "../../data/compileLabComposition";
 import {
@@ -75,6 +75,23 @@ describe("gas-syringe kinetics models", () => {
       fastestConditionId: "marble-model-acid-6m",
       slowestConditionId: "marble-model-acid-2m",
     });
+  });
+
+  it("reads a model's volumes to its syringe's division only when the model names one (readingStepMl)", () => {
+    // Lab Studio 3D's gas-collection part reads its 100 mL syringe to 1 mL (the fidelity review of S00-S20, M13,
+    // 2026-11-27); a model without the step is rounded to 0.1 mL, as before. 70.9(1 - e^(-0.055 x 1.45 x 5)) = 23.3 mL.
+    const model: KineticsModelDefinition = {
+      id: "reading-step",
+      type: "gasSyringe",
+      timepointsS: [0, 5],
+      baseMaxVolumeMl: 70.9,
+      baseRateConstant: 0.055,
+      defaultVariable: "acidConcentration",
+      controlled: { acidVolumeMl: 50, marbleMassG: 0.29, acidConcentrationM: 6, chipSize: "medium", temperatureC: 25 },
+      conditions: [{ id: "six-molar", label: "6 M", variable: "acidConcentration", acidConcentrationM: 6, chipSize: "medium", temperatureC: 25, rateFactor: 1.45 }],
+    };
+    expect(generateGasVolumeSeries(model, "six-molar").points.map((point) => point.y)).toEqual([0, 23.3]);
+    expect(generateGasVolumeSeries({ ...model, readingStepMl: 1 }, "six-molar").points.map((point) => point.y)).toEqual([0, 23]);
   });
 
   it("requires exact 0 s and 15 s readings for initial-rate calculations", () => {

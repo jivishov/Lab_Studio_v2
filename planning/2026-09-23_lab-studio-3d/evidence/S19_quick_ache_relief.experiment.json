@@ -694,6 +694,9 @@
         "washVolumeMl": {
           "setup": "washVolumeMl"
         },
+        "lowerLayerVolumeMl": {
+          "setup": "washVolumeMl"
+        },
         "organicDensity": 0.902,
         "aqueousDensity": 1.07,
         "lowerLayerSoluteIds": "qar-sucrose-binder, qar-unidentified-acidic-component",
@@ -999,20 +1002,20 @@
       "label": "Quick Ache sample to weigh (planned)",
       "unit": "g",
       "kind": "number",
-      "defaultValue": 1.5,
-      "min": 0.5,
-      "max": 3,
-      "help": "About this much is tapped onto the boat. The 2D lab's sample is 3.0 g (public/techniques/quick-ache-extraction-recovery.json); half keeps the 3D layers inside the 250 mL glassware."
+      "defaultValue": 0.25,
+      "min": 0.1,
+      "max": 0.25,
+      "help": "About this much is tapped onto the boat. Acetaminophen, 80% of the powder, dissolves to 9.45 g per kg of ethyl acetate at 25 °C (Granberg and Rasmuson, J. Chem. Eng. Data 1999, 44, 1391), so 0.25 g of powder, 0.20 g of acetaminophen, needs 21.2 g (23.5 mL) of ethyl acetate. The 2D lab's sample is 3.0 g (public/techniques/quick-ache-extraction-recovery.json); 1.5 g, used here until the fidelity review of S00-S20 (M13, 2026-11-27), was about six times what 20 mL dissolves."
     },
     {
       "id": "organicVolumeMl",
       "label": "Ethyl acetate measured",
       "unit": "mL",
       "kind": "number",
-      "defaultValue": 20,
-      "min": 10,
+      "defaultValue": 25,
+      "min": 24,
       "max": 25,
-      "help": "Measured in the 25 mL cylinder; the ethyl acetate rinses add to it."
+      "help": "Measured in the 25 mL cylinder; the ethyl acetate rinses add to it. At least 24 mL, so the largest sample's acetaminophen dissolves."
     },
     {
       "id": "washVolumeMl",
@@ -1022,7 +1025,7 @@
       "defaultValue": 20,
       "min": 10,
       "max": 50,
-      "help": "Poured into the funnel from the bottle; all of it drains as the lower layer."
+      "help": "Poured into the funnel from the bottle. It is denser than ethyl acetate, so all of it drains as the lower layer."
     },
     {
       "id": "acidPortionMl",
@@ -1049,10 +1052,10 @@
       "label": "Acidic component that comes out (the model's value)",
       "unit": "g",
       "kind": "number",
-      "defaultValue": 0.075,
+      "defaultValue": 0.0125,
       "min": 0.001,
       "max": 1,
-      "help": "What the sample's acidic component gives: 5% of 1.5 g. It is never shown to the student as a measurement."
+      "help": "What the sample's acidic component gives: 5% of 0.25 g. It is never shown to the student as a measurement."
     },
     {
       "id": "paperMassG",
@@ -1102,7 +1105,7 @@
     "consumer-hypotheses": "Team A: acetaminophen near 80% of the mass, the binder near 15%, and no solid when the bicarbonate layer is acidified. Team B: acetaminophen well under 80%, and a solid that comes out when the bicarbonate layer is acidified.",
     "select-tests": "Sucrose and aspirin should dissolve in the bicarbonate solution and acetaminophen should not, so a bicarbonate wash can pull the binder and any acid out of an ethyl acetate solution of the tablet.",
     "property-matrix": "Sucrose: dissolves, no fizz. Acetaminophen: mostly undissolved, no fizz. Aspirin: fizzes and dissolves.",
-    "draft-flowchart": "Weigh 1.5 g; take it up in 20 mL ethyl acetate; wash with 20 mL bicarbonate in the separatory funnel, venting; drain the water layer and acidify it with 6 M HCl; filter the solid by suction and dry it to constant mass; dry the ethyl acetate layer with magnesium sulfate, pour it off, evaporate it in the hood and weigh the solid.",
+    "draft-flowchart": "Weigh 0.25 g; take it up in 25 mL ethyl acetate; wash with 20 mL bicarbonate in the separatory funnel, venting; drain the water layer and acidify it with 6 M HCl; filter the solid by suction and dry it to constant mass; dry the ethyl acetate layer with magnesium sulfate, pour it off, evaporate it in the hood and weigh the solid.",
     "safety-audit": "Goggles throughout; vent the funnel with the stem up and pointed at the back of the hood; ethyl acetate stays in the hood with no flame or hot plate; acid and bicarbonate go in the aqueous waste, ethyl acetate rinses in the organic waste, solids in the solid waste.",
     "total-recovery": "85",
     "label-conclusion": "Acetaminophen came out at about 80%, inside the label's range, so the main claim holds. A small acidic solid came out on acidifying, about 5%, which supports Team B's claim that some aspirin is present, though one trial cannot name it.",

@@ -64,7 +64,7 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
 | titration | Partly | Burette resolution and conditioning (M11, fixed 2026-11-27), and C28 (H6, fixed 2026-11-27). There is still no pipette pump. |
 | vacuum | Full | It dropped the 2D practice-yield steps without a note (the note is in its evidence since 2026-11-27). |
 | qualitative | Full | — |
-| extraction | Full | Fidelity notes in M13 (the solubility and the vent timing fixed 2026-11-27; the denser solvents, cobalt and the S19 amount wait for you). |
+| extraction | Full | Fidelity notes in M13 (all fixed 2026-11-27: the solubility, the vent timing, and with your yes the denser solvents, the cobalt stress and the S19 amount). |
 | brass | Full in build | Fidelity problems (H7). |
 | temperature | Partly | The hand-warmer safety lines were missing (H8, fixed 2026-11-27), and the rainbow answer contradicts C58 (M4). |
 
@@ -246,24 +246,33 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
     - The teacher now sets the sulfate in the sample, 250 mg/L by default. The barium sulfate's mass is worked out from it, the sample volume and the 0.10 mol/L reagent.
     - Tests in `milestoneB.test.ts`, `workedOutMass.test.ts` and `chemistry.test.ts` (written, not run).
   - The text changes alter the sulfate experiment's compiled `sha256` in `src/studio3d/__tests__/golden/labs.json` (its end state should not change). Re-recording it needs `UPDATE_GOLDEN=1` and a test run, so it was not done under the validation policy.
-- [ ] **M13. Rate and extraction models (reported; two points are inferences). Four of seven fixed 2026-11-27; three wait for your decision.**
+- [x] **M13. Rate and extraction models (reported; two points are inferences). Fixed 2026-11-27, the last four with your yes.**
   - **Marble rate:**
     - the plateau is 70 mL, against about 310 mL in theory;
       - Fixed: the marble is 0.29 g, not 1.3 g, so the plateau matches the theory. 0.29 g of calcium carbonate is 0.002897 mol at 100.0869 g/mol. That gives 70.9 mL of carbon dioxide at 25 °C and 1 atm (RT/p = 24.47 L/mol, CODATA 2022), with the acid in excess. The gas part and the S19 marble experiment both use 0.29 g and 70.9 mL.
     - the syringe shows 0.1 mL resolution on a 1 mL syringe;
-      - Open, needs your yes: the gas series is rounded to 0.1 mL in the shared `src/runtime/calculations.ts`. Recommended: an opt-in `readingStepMl` on gas-syringe kinetics models (`src/domain/types.ts`, `src/runtime/calculations.ts`), so the 3D parts read to the syringe's own divisions and 2D is unchanged.
+      - The gas series was rounded to 0.1 mL in the shared `src/runtime/calculations.ts`.
+      - Fixed with your yes (2026-11-27, recorded in `DECISIONS.md`): gas-syringe kinetics models take an opt-in `readingStepMl` (`src/domain/types.ts`, validated in `src/domain/validation.ts`). A model that names it is read to that step; any other is rounded to 0.1 mL as before, so 2D is unchanged. The gas-collection part and the S19 marble experiment set 1 mL, the gas syringe's catalogue precision and its model's minor graduation (`gas_syringe.py`), and the record step says to read to the nearest 1 mL mark. Test in `kineticsModels.test.ts` (written, not run).
     - the "initial rate" is about 58% of the true slope.
-      - Fixed: the rate is read over the first 5 s, the first reading time, not 15 s. Over 15 s the 6 M run's average is about 58% of the slope at time zero. The S19 experiment's model answers are now about 2.0, 3.4 and 4.7 mL/s (`marbleStatue.test.ts`, written, not run).
+      - Fixed: the rate is read over the first 5 s, the first reading time, not 15 s. Over 15 s the 6 M run's average is about 58% of the slope at time zero. The S19 experiment's model answers are now 2.0, 3.4 and 4.6 mL/s, with the volumes read to 1 mL (4.7 with 0.1 mL readings; `marbleStatue.test.ts`, written, not run).
   - **Extraction:**
     - acetaminophen's solubility looks questionable (inference);
       - Checked against a source: 9.45 g per kg of ethyl acetate at 25 °C (Granberg and Rasmuson, J. Chem. Eng. Data 1999, 44, 1391). 25 mL of ethyl acetate holds about 0.21 g.
       - Fixed: the extraction and solvent-recovery parts, played alone, now hold 0.16 g of acetaminophen instead of 1.2 g.
-      - Open, needs your decision: the S19 Quick Ache Relief experiment still dissolves 1.2 g of acetaminophen in 20 mL, about six times too much. Recommended: about 0.25 g of the powder in 25 mL, or 0.5 g in 50 to 60 mL with the 100 mL cylinder and a larger funnel.
+      - The S19 Quick Ache Relief experiment dissolved 1.2 g of acetaminophen in 20 mL, about six times too much.
+      - Fixed on your decision (2026-11-27): 0.25 g of the powder, 0.20 g of acetaminophen, in 25 mL of ethyl acetate. 0.20 g needs 21.2 g (23.5 mL) of ethyl acetate, so the teacher's settings now allow 0.1 to 0.25 g of sample and 24 to 25 mL of solvent. The acidic component's model value is 0.0125 g, 5% of 0.25 g, and the model answer and evidence follow. `quickAcheRelief.test.ts` expects 0.2 g and 0.0125 g, still 80% and 5% (written, not run).
       - An inference, not checked: acetaminophen dissolves better in water (14.9 g per kg) than in ethyl acetate, so the hydrogen carbonate wash would also take much of it.
     - Separate Two Layers works only for solvents lighter than water;
-      - Open, needs your yes: the shared reducer accepts only "aqueous below organic" (`reducer.ts` `extractionIdentity`). Recommended: it also accepts "organic-below-aqueous-confirmed" when the organic solvent is the denser, with the notebook text to match. The 3D part then drains the lower layer by the densities.
+      - The shared reducer accepted only "aqueous below organic" (`reducer.ts` `extractionIdentity`).
+      - Fixed with your yes (2026-11-27, recorded in `DECISIONS.md`): it also accepts "organic-below-aqueous-confirmed" when the organic density is the greater, and either order only when the densities agree. The notebook names the order confirmed. The 2D route's note, hint and notebook text are unchanged.
+      - The part offers both orders, and the lower layer's volume is a new setting, `lowerLayerVolumeMl` (the wash's when water is below, the organic solution's when the solvent is denser), which the drain and the lower receiver's capacity use. The organic density may now be up to 1.6 g/mL. The S19 Quick Ache experiment sets the lower layer to its wash.
+      - Test in `quickAcheRelief.test.ts`: the part played with a denser organic layer completes with "organic below aqueous" and stops with the other order, and the shipped lighter solvent refuses "organic below aqueous" (written, not run).
     - cobalt chloride shows no colour change;
-      - Open, needs your decision (safety text needs a source): the tube stressed with solid sodium chloride shows no change, and that is physically honest, since sodium chloride barely dissolves in ethanol. Recommended: stress it with concentrated (12 M) hydrochloric acid, which turns it blue (RSC, Flinn), and take the rainbow's violet from the unstressed stock. Otherwise, keep the sodium chloride and correct the explanation.
+      - The tube stressed with solid sodium chloride showed no change, and that is physically honest, since sodium chloride barely dissolves in ethanol.
+      - Fixed on your decision (2026-11-27): the chloride trial uses the 2D lab's 12 M HCl dropper bottle and turns blue. Concentrated hydrochloric acid turns the pink complex violet, then blue, mainly [CoCl4]2- (RSC Education, "The equilibrium between two coloured cobalt species", Nuffield Foundation and RSC).
+      - The rainbow's violet is now the unstressed stock's own: a 3 mL portion kept by a new part, Keep a Portion of an Equilibrium Mixture (`equilibrium-portion-3d`, `scripts/practice3d/parts/equilibriumPortion.mjs`), in the display's sixth place.
+      - Safety: the 2D lab's "12 M HCl requires teacher approval and small, dropwise additions while stirring" (without the ammonia the 3D experiment does not use), and RSC's hazard, that it causes severe skin burns and eye damage and may irritate the airways (CLEAPSS HC047a). The cobalt approval step covers the acid.
+      - The model answers that named sodium chloride and its violet now name the acid's blue and the stock's violet. Tests in `equilibriumRainbow.test.ts` (87 steps, a fourth known copied-whole warning, the stock tube violet and the acid tube blue), `acceptance.test.ts`, `catalogue.test.ts`, `experimentEdits.test.ts` and `lab3d.test.ts` (written, not run).
     - the vent timing is wrong.
       - Fixed: the funnel is vented at once after the first inversion, with the funnel still inverted, and then now and then while mixing. A last vent follows until no more gas escapes. The source is Nichols, Organic Chemistry Laboratory Techniques, 4.6 "Step-by-Step Procedures for Extractions", steps 8 and 9 and its safety note. Before, the funnel was vented only once mixing was done (`liquidExtraction.mjs`).
 - [x] **M14. Conservation is warning-only, with known unowned leaks (reported). Fixed 2026-11-27.**

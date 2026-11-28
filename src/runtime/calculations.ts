@@ -624,9 +624,15 @@ export const generateGasVolumeSeries = (
   const effectiveMaxVolumeMl = measuredMassG === undefined
     ? model.baseMaxVolumeMl
     : model.baseMaxVolumeMl * measuredMassG / referenceMassG;
+  // A model that names its syringe's division (`readingStepMl`, opt-in) is read to it; any other to 0.1 mL, as before.
+  const step = model.readingStepMl;
+  const read = (volumeMl: number): number =>
+    step !== undefined && Number.isFinite(step) && step > 0
+      ? Number((Math.round(volumeMl / step) * step).toFixed(6))
+      : round(volumeMl, 1);
   const points = model.timepointsS.map((timeS) => ({
     x: timeS,
-    y: round(effectiveMaxVolumeMl * (1 - Math.exp(-model.baseRateConstant * condition.rateFactor * timeS)), 1),
+    y: read(effectiveMaxVolumeMl * (1 - Math.exp(-model.baseRateConstant * condition.rateFactor * timeS))),
   }));
   return { condition, points, effectiveMaxVolumeMl };
 };

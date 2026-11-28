@@ -847,7 +847,7 @@
         "id": "record-series-node",
         "type": "action",
         "title": "Record the gas volumes",
-        "description": "Read the syringe every 5 s from time zero and record the gas volumes. On this bench the readings come from the run's rate model, not a real syringe.",
+        "description": "Read the syringe every 5 s from time zero, to the nearest 1 mL mark, and record the gas volumes. On this bench the readings come from the run's rate model, not a real syringe.",
         "actionId": "record-series",
         "config": {},
         "validation": [
@@ -1254,6 +1254,7 @@
       ],
       "baseMaxVolumeMl": 70.9,
       "baseRateConstant": 0.055,
+      "readingStepMl": 1,
       "defaultVariable": "acidConcentration",
       "controlled": {
         "acidVolumeMl": 50,

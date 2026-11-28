@@ -1,0 +1,228 @@
+{
+  "id": "equilibrium-portion-3d",
+  "title": "Keep a Portion of an Equilibrium Mixture",
+  "learningGoal": "Put a small portion of an equilibrium mixture in a test tube, unstressed, to compare its colour with the stressed trials.",
+  "requiredEquipment": [
+    "beaker-250ml",
+    "test-tube"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "stock-beaker-1",
+        "definitionId": "beaker-250ml",
+        "label": "Bromothymol blue stock",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Bromothymol blue stock",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-green",
+          "volumeMl": 26
+        }
+      },
+      {
+        "id": "trial-tube-1",
+        "definitionId": "test-tube",
+        "label": "Test tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "take-portion",
+      "verb": "transfer",
+      "label": "Pour a small portion of the stock into the test tube",
+      "parameters": {
+        "sourceDefinitionId": "beaker-250ml",
+        "sourceInstanceId": "stock-beaker-1",
+        "targetDefinitionId": "test-tube",
+        "targetInstanceId": "trial-tube-1",
+        "volumeMl": "{{config.portionVolumeMl}}",
+        "qualitativeSmallPortion": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour a small portion of the stock into the test tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "A small portion of the stock is in the test tube.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour a small portion of the stock into the test tube",
+        "type": "pourInto",
+        "sourceDefinitionId": "beaker-250ml",
+        "targetDefinitionId": "test-tube",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.equilibrium-mixture-portion",
+      "equipmentRoleBindings": {
+        "equilibrium-mixture-source": "beaker-250ml",
+        "equilibrium-mixture-receiver": "test-tube"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "take-portion-node",
+    "nodes": [
+      {
+        "id": "take-portion-node",
+        "type": "action",
+        "title": "Pour a small portion of the stock into the test tube",
+        "description": "Pour about {{config.portionVolumeMl}} mL of the bromothymol blue stock into the clean test tube. Keep the rest of the stock for the other trials.",
+        "actionId": "take-portion",
+        "config": {},
+        "validation": [
+          {
+            "id": "take-portion-node-done",
+            "type": "actionEvidence",
+            "label": "Action take-portion was completed.",
+            "actionId": "take-portion"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour a small portion of the stock into the test tube complete.",
+          "retry": "Review Pour a small portion of the stock into the test tube and try again."
+        }
+      }
+    ],
+    "edges": []
+  },
+  "successCriteria": [
+    {
+      "id": "equilibrium-portion-3d-success",
+      "type": "actionEvidence",
+      "label": "Action take-portion was completed.",
+      "actionId": "take-portion"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "equilibrium"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "take-portion-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "take-portion-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "equilibrium-mixture-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-250ml"
+        ],
+        "sourceInstanceIds": [
+          "stock-beaker-1"
+        ]
+      },
+      {
+        "roleId": "equilibrium-mixture-receiver",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "trial-tube-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "portionVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 3
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [],
+      "requiredValidationRuleIds": [
+        "equilibrium-portion-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": []
+  }
+}

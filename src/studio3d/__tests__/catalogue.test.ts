@@ -86,6 +86,8 @@ describe("the parts library", () => {
       "solid-equilibrium-mixture generic",
       "equilibrium-addition generic",
       "equilibrium-trial generic",
+      // Added by the fidelity review of S00-S20 (M13, 2026-11-27): the Rainbow's unstressed cobalt portion.
+      "equilibrium-portion generic",
       "heat-trial generic",
       "syringe-pressure generic",
       "colour-display generic",

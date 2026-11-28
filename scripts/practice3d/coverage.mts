@@ -36,7 +36,8 @@ const USAGE = "Usage: coverage.mts [--out <file>] [--entry <technique>.<setting>
  * its four trials to the titration parts (2026-11-24) and keeps only Titration Curve Analysis, which C23 left out.
  * "vacuum-gravimetry" lost the vacuum filtration and the two-stage drying to the parts "vacuum-filtration" and
  * "constant-mass-drying" (2026-11-24). "qualitative" left the list once its three techniques became the bonding tests'
- * parts (water-test, solvent-test, dry-test), property-test and the equilibrium rainbow's seven parts (2026-11-25).
+ * parts (water-test, solvent-test, dry-test), property-test and the equilibrium rainbow's seven parts (2026-11-25); the
+ * fidelity review of S00-S20 added an eighth, equilibrium-portion (2026-11-27).
  * "extraction" lost Quick Ache's extraction to the parts "liquid-extraction" and "solvent-recovery" (2026-11-26).
  * "metal-colorimetry" left the list once Brass Spectrophotometry became the part "dissolving-in-acid" and its three
  * helpers, "quantitative-transfer", "measured-portion" and "measured-dilution-molar" (2026-11-26).

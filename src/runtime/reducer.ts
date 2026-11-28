@@ -2169,8 +2169,13 @@ const executeAction = (
     const vessel = state.equipmentInstances.find((entry) => entry.id === actionDefinition.extractionIdentity!.vesselInstanceId);
     const organic = actionDefinition.parameters.organicDensity;
     const aqueous = actionDefinition.parameters.aqueousDensity;
-    if (!vessel || !matchesEquipmentRole(vessel, "extraction-funnel") || vessel.contents.extractionState?.observation !== "layers-observed" || action.note !== "aqueous-below-organic-confirmed" || typeof organic !== "number" || typeof aqueous !== "number" || organic <= 0 || aqueous <= organic) return fail(state, "Confirm the observed layer order against the supplied positive density evidence.", "This supported route requires aqueous below organic; preserve unresolved or incompatible layers.", nodeId);
-    return { ok: true, state: addNotebook(updateInstance(state, vessel.id, (entry) => ({ ...entry, contents: { ...entry.contents, extractionState: { ...entry.contents.extractionState!, layerIdentityConfirmed: true } } })), nodeId, actionDefinition.label, `Observed aqueous-below-organic order agrees with supplied densities ${aqueous} and ${organic} g/mL.`, ["layer-identity", "classroom-observation"]), message: actionDefinition.feedback.success };
+    // The denser layer is the lower one. "aqueous-below-organic-confirmed" is the route every 2D lab uses; Lab Studio 3D's
+    // Separate Two Layers also confirms "organic-below-aqueous-confirmed" for a solvent denser than water (the fidelity
+    // review of S00-S20, M13; the shared-code change approved 2026-11-27). Either holds only when the densities agree.
+    const order = action.note === "aqueous-below-organic-confirmed" ? "aqueous-below-organic" : action.note === "organic-below-aqueous-confirmed" ? "organic-below-aqueous" : undefined;
+    const densitiesAgree = typeof organic === "number" && typeof aqueous === "number" && organic > 0 && aqueous > 0 && (order === "aqueous-below-organic" ? aqueous > organic : order === "organic-below-aqueous" && organic > aqueous);
+    if (!vessel || !matchesEquipmentRole(vessel, "extraction-funnel") || vessel.contents.extractionState?.observation !== "layers-observed" || !order || !densitiesAgree) return fail(state, "Confirm the observed layer order against the supplied positive density evidence.", order === "organic-below-aqueous" ? "The organic layer is below only when its density is greater than the aqueous layer's; preserve unresolved or incompatible layers." : "This supported route requires aqueous below organic; preserve unresolved or incompatible layers.", nodeId);
+    return { ok: true, state: addNotebook(updateInstance(state, vessel.id, (entry) => ({ ...entry, contents: { ...entry.contents, extractionState: { ...entry.contents.extractionState!, layerIdentityConfirmed: true } } })), nodeId, actionDefinition.label, `Observed ${order} order agrees with supplied densities ${aqueous} and ${organic} g/mL.`, ["layer-identity", "classroom-observation"]), message: actionDefinition.feedback.success };
   }
   if (actionDefinition.fractionHandling) {
     const contract = actionDefinition.fractionHandling;

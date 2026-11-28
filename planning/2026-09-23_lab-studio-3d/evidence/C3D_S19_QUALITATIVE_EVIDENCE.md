@@ -49,15 +49,25 @@ plan's DECISIONS_FOR_EMIL.md for him to review.
 - **Equilibrium Rainbow Display**, `evidence/S19_equilibrium_rainbow.experiment.json` (id
   `equilibrium-rainbow-display-3d`), checked by `src/studio3d/__tests__/equilibriumRainbow.test.ts`:
   - Four of the lab's six systems: bromothymol blue (stressed with acid, base and a sodium chloride control),
-    iron-thiocyanate (more iron(III), then phosphate), cobalt chloride in ethanol (the hot bath, water, sodium
-    chloride) and soda water with methyl red (lowering the pressure in the syringe). The stocks' quantities and
-    the colours are the 2D technique's; the 3 mL portions are this pack's (C39).
+    iron-thiocyanate (more iron(III), then phosphate), cobalt chloride in ethanol (the hot bath, water, 12 M
+    hydrochloric acid, and a portion kept unstressed) and soda water with methyl red (lowering the pressure in the
+    syringe). The stocks' quantities and the colours are the 2D technique's; the 3 mL portions are this pack's (C39).
+  - Changed 2026-11-27 (the fidelity review of S00-S20, M13, on your yes): the cobalt chloride's chloride trial used
+    solid sodium chloride and showed no change, which is honest, since sodium chloride barely dissolves in ethanol, but
+    the experiment called the result an intermediate violet. It now uses the 2D lab's 12 M HCl dropper bottle, and
+    turns blue: concentrated hydrochloric acid turns the pink complex violet, then blue, mainly [CoCl4]2- (RSC
+    Education, "The equilibrium between two coloured cobalt species", Nuffield Foundation and RSC). The violet comes
+    from the stock itself, a 3 mL portion kept unstressed by the new part Keep a Portion of an Equilibrium Mixture
+    (`equilibrium-portion-3d`). The safety notes add the 2D lab's "12 M HCl requires teacher approval and small,
+    dropwise additions while stirring" (without the ammonia this experiment does not use) and RSC's hazard: it causes
+    severe skin burns and eye damage and may irritate the airways (CLEAPSS HC047a).
   - The lab's safety and glove steps, a prediction and teacher approval before each system, four evidence records
     after each, the hot bath's temperature, the review, the choice of a tube for each colour, the stress-diversity
     check, the rationale and the teacher's final review, with model answers.
   - The display: red (iron with more iron(III)), orange (the soda sample), yellow (iron with phosphate), green
-    (bromothymol blue control), blue (bromothymol blue with base) and violet (cobalt with sodium chloride), in the
-    rack's six places. 15 parts; plays to the end in 86 steps.
+    (bromothymol blue control), blue (bromothymol blue with base) and violet (the unstressed cobalt stock), in the
+    rack's six places. 16 parts; plays to the end in 87 steps (15 parts and 86 steps before 2026-11-27; read from the
+    source, not run).
 
 ## Shared code changed
 
@@ -112,9 +122,10 @@ models or the experiments, and render reviews beyond the build's own thumbnails.
   in the shared runtime's merge of mixtures.
 - **The cobalt portions carry the whole solid.** The cobalt stock holds 2 g of cobalt chloride as a solid in the
   ledger, and the runtime moves a vessel's solid whole, so each 3 mL portion takes all of it: 3 "appears" warnings in
-  the rainbow. Also a shared-runtime fix.
+  the rainbow, 4 since the unstressed portion was added (2026-11-27). Also a shared-runtime fix.
 - **The rainbow bench is heavy.** With seven dropper bottles, the bench draws 339,197 triangles, past the line of
-  295,920, so the check warns "heavy-bench". The line is still provisional (S18 was never measured on a student
+  295,920, so the check warns "heavy-bench". Since 2026-11-27 it has eight, the 12 M HCl in place of the sodium
+  chloride vial, and one more test tube; the count was not measured again. The line is still provisional (S18 was never measured on a student
   laptop).
 - **Two of the six rainbow systems are left out.** The copper systems need ammonia and more bottles on a bench that is
   already past the line, and the four other systems already give all six colours (C39).

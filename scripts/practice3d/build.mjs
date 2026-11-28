@@ -94,6 +94,7 @@ const TWINS = [
   { module: "./parts/solidMixture.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   { module: "./parts/equilibriumAddition.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   { module: "./parts/equilibriumTrial.mjs", basedOn: "equilibrium-rainbow-inquiry" },
+  { module: "./parts/equilibriumPortion.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   { module: "./parts/heatTrial.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   { module: "./parts/syringePressure.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   { module: "./parts/colourDisplay.mjs", basedOn: "equilibrium-rainbow-inquiry" },

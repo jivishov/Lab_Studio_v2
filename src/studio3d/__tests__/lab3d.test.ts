@@ -67,7 +67,7 @@ const OUT_OF_PRACTICE_LIST = ["weighing", "making-solution", "dilution", "dissol
   "temperature-change"];
 
 describe("D8 twins", () => {
-  it("lists the fifty-four twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
+  it("lists the fifty-five twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
     // Pack 3a adds Dry and Weigh's and Calculate Hardness's, in the practice list's order (2026-10-10), and Paper
     // Chromatography's two trials, water then 2-propanol, both from its one module (2026-10-11). Stage S19 adds Heat and
     // Reweigh's, in the practice list's order, and the weighing and solutions pack's four after Measure Liquid Volume;
@@ -80,7 +80,8 @@ describe("D8 twins", () => {
     // Curve's. The vacuum pack (2026-11-24) adds Filter by Suction's and Dry to Constant Mass's last, and the
     // qualitative tests pack (2026-11-25) its eleven parts after them. The brass pack (2026-11-26) adds its four after
     // Mix a Dilution from Measured Volumes's. The temperature and time pack (2026-11-26) adds its gas collection part
-    // and the hand warmer's three parts last.
+    // and the hand warmer's three parts last. The fidelity review of S00-S20 (2026-11-27) adds Keep a Portion of an
+    // Equilibrium Mixture's after Stress an Equilibrium Mixture's.
     expect(twins.map((twin) => twin.id)).toEqual(["transfer-3d","hard-water-precipitation-3d", "filtration-3d", "drying-3d",
       "thermal-decomposition-mass-loss-3d", "paper-chromatography-water-3d", "paper-chromatography-propanol-3d", "hard-water-calculation-3d",
       "measuring-volume-3d", "weighing-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d",
@@ -91,7 +92,7 @@ describe("D8 twins", () => {
       "sample-mean-of-trials-3d", "indicator-titration-3d", "ph-curve-titration-3d", "drop-count-practice-3d",
       "formal-ph-curve-3d", "vacuum-filtration-3d", "constant-mass-drying-3d", "water-test-3d", "solvent-test-3d", "dry-test-3d",
       "property-test-3d", "liquid-extraction-3d", "solvent-recovery-3d", "equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
-      "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d", "gas-collection-3d", "calorimeter-calibration-3d",
+      "equilibrium-portion-3d", "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d", "gas-collection-3d", "calorimeter-calibration-3d",
       "temperature-change-practice", "temperature-change-3d"]);
     for (const twin of twins) {
       const raw = readRepoJson(`public/techniques-3d/${twin.file}`) as TechniqueDefinition;

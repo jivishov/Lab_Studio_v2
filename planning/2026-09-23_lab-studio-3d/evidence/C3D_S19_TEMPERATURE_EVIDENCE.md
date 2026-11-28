@@ -30,12 +30,16 @@ written up as C51 onward in the plan's DECISIONS_FOR_EMIL.md for him to review.
 - **The experiment**, `evidence/S19_marble_statue.experiment.json` (id `marble-statue-3d`), checked by
   `src/studio3d/__tests__/marbleStatue.test.ts`: safety, then for 2 M, 4 M and 6 M acid in turn 0.29 g of marble
   weighed, 50 mL of acid measured, the gas collected and the rate over the first 5 s worked out; then the three rates
-  compared. 54 steps. The rates are 2.00, 3.40 and 4.66 mL/s, from the shipped lab's three rate models with the
-  plateau and mass changed (70.9 mL at most, V = 70.9(1 - e^(-0.055 f t)) with f 0.55, 1 and 1.45).
+  compared. 54 steps. The rates are 2.0, 3.4 and 4.6 mL/s, from the shipped lab's three rate models with the
+  plateau and mass changed (70.9 mL at most, V = 70.9(1 - e^(-0.055 f t)) with f 0.55, 1 and 1.45), each volume read
+  to the syringe's 1 mL marks.
   - Changed by the fidelity review of S00-S20 (M13, 2026-11-27). The shipped 2D lab weighs 1.3 g against a 70 mL
     plateau, but 1.3 g of calcium carbonate gives about 318 mL of carbon dioxide at 25 °C, three times the 100 mL
     syringe. 0.29 g gives 70.9 mL (24.47 L/mol). Its rate over 15 s was 58% to 81% of the slope at time zero; over
     5 s it is 82% to 93%. The 2D lab is unchanged. It was 1.3 g, 15 s, 70 mL and 1.70, 2.62 and 3.25 mL/s before.
+  - The volumes are read to 1 mL, the gas syringe's catalogue precision, not 0.1 mL (M13, 2026-11-27). The rate
+    models set the runtime's opt-in `readingStepMl`, approved as a shared-code change; the 2D lab still reads to
+    0.1 mL. Before, the rates were 2.00, 3.40 and 4.66 mL/s.
 
 ### Left out of the marble statue (C55)
 

@@ -21,6 +21,13 @@ review.
     organic solution, add the wash, read the instructions, mix, vent, let it settle, look at the layers, say which
     layer is which, drain the lower layer and run off the upper. The lower layer takes with it the components the
     teacher says it holds.
+    - Since 2026-11-27 (the fidelity review of S00-S20, M13, with your yes to the shared-code change) the student
+      chooses either order, the water layer below or the organic layer below, and the shared reducer accepts an order
+      only when the two densities agree with it: the denser layer is the lower one. A solvent denser than water, such
+      as dichloromethane, now separates too. The lower layer's volume is its own setting, `lowerLayerVolumeMl`: the
+      wash's when water is below, the organic solution's when the solvent is denser. Before, only "aqueous below
+      organic" was offered, and the wash always drained as the lower layer. 2D is unchanged: its route still confirms
+      "aqueous-below-organic-confirmed", with the same hint and notebook text.
   - **Recover a Solid by Evaporating its Solvent** (`solvent-recovery-3d`, 16 steps): dry the solution over a
     drying agent, say whether it is dry, pour it off the agent, evaporate the solvent and say whether any is left,
     look for a residue, then weigh the watch glass, collect the residue on it, weigh again and work out the
@@ -31,11 +38,17 @@ review.
   - The hypotheses and the choice of tests, then the three pure components (sucrose, acetaminophen, aspirin) each
     tested in sodium hydrogen carbonate solution with the property-test part.
   - The property matrix, the separation flowchart, the safety audit and the teacher's approval of the plan.
-  - 1.5 g of ground tablet weighed and dissolved in 20 mL of ethyl acetate (the dissolving part, with the solvent
+  - 0.25 g of ground tablet weighed and dissolved in 25 mL of ethyl acetate (the dissolving part, with the solvent
     word set to ethyl acetate), then washed with 20 mL of sodium hydrogen carbonate solution in the funnel.
   - The water layer is acidified with 9 mL of 6 M hydrochloric acid (the precipitation part); the acidic component
-    that comes down is filtered by suction and dried to constant mass: 0.075 g.
-  - The ethyl acetate layer is dried over magnesium sulfate and evaporated; the residue weighs 1.2 g.
+    that comes down is filtered by suction and dried to constant mass: 0.0125 g.
+  - The ethyl acetate layer is dried over magnesium sulfate and evaporated; the residue weighs 0.2 g.
+  - Changed 2026-11-27 (the fidelity review of S00-S20, M13, on your yes): it was 1.5 g in 20 mL, giving 0.075 g and
+    1.2 g. Acetaminophen dissolves to 9.45 g per kg of ethyl acetate at 25 °C (Granberg and Rasmuson, J. Chem. Eng.
+    Data 1999, 44, 1391), so 20 mL (18.0 g) holds about 0.17 g, and 1.2 g was about six times too much. 0.25 g of
+    tablet holds 0.20 g of acetaminophen, which needs 21.2 g (23.5 mL) of ethyl acetate; the teacher's setting now
+    allows 0.1 to 0.25 g of sample and 24 to 25 mL of ethyl acetate. The step count is unchanged (read from the
+    source, not run).
   - The analysis: acetaminophen 80% and the acidic component 5% of the sample, worked out by the runtime's
     mass-percent calculation; then the total recovery, the conclusion about the label, the uncertainty and the
     particulate question, with model answers.
@@ -81,7 +94,9 @@ model or the experiment.
 - **One wash.** The 2D lab has a step to repeat the extraction as the teacher approves. The 3D experiment washes the
   ethyl acetate once and that wash takes all of the acidic component; a repeated wash would need the part again and
   more beakers on a bench already past its drawing line.
-- **Half the 2D sample.** 1.5 g of tablet, not 3.0 g, so the percentages are the 2D lab's from a smaller mass.
+- **A twelfth of the 2D sample.** 0.25 g of tablet, not 3.0 g, so the percentages are the 2D lab's from a smaller
+  mass; 0.25 g is what 25 mL of ethyl acetate dissolves (it was 1.5 g until 2026-11-27). The 2D lab leaves the ethyl
+  acetate's volume to the teacher, so its 3.0 g is not checked here, and the 2D lab is not changed.
 - **Salts and gas are not tracked.** The sodium hydrogen carbonate and the hydrochloric acid leave no salt in the
   ledger, and the fizzing on acidifying is in the observation text only. The acidifying reuses the precipitation part.
 - **No pH reading.** The 2D lab adjusts the acidified layer to an approved end point with pH paper; the 3D experiment

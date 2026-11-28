@@ -468,6 +468,7 @@
       ],
       "baseMaxVolumeMl": 70.9,
       "baseRateConstant": 0.055,
+      "readingStepMl": 1,
       "defaultVariable": "acidConcentration",
       "controlled": {
         "acidVolumeMl": 50,
@@ -505,6 +506,7 @@
       ],
       "baseMaxVolumeMl": 70.9,
       "baseRateConstant": 0.055,
+      "readingStepMl": 1,
       "defaultVariable": "acidConcentration",
       "controlled": {
         "acidVolumeMl": 50,
@@ -542,6 +544,7 @@
       ],
       "baseMaxVolumeMl": 70.9,
       "baseRateConstant": 0.055,
+      "readingStepMl": 1,
       "defaultVariable": "acidConcentration",
       "controlled": {
         "acidVolumeMl": 50,
