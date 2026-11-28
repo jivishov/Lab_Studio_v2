@@ -1,7 +1,9 @@
-"""`analytical-balance`: generic milligram balance with a glass draft shield.
+"""`analytical-balance`: generic analytical balance with a glass draft shield.
 
 The catalogue records its precision as 0.001 with the unit mL, which is a volume unit, so the
-model claims no readability and prints no specification (decision U9). The display face is blank
+model claims no readability and prints no specification (decision U9). The weighing steps say what
+the display shows: every 3D weighing on it reads to 0.0001 g, as an analytical balance does, since
+the fidelity review of S00-S20 (2026-11-27); it was called a milligram balance before. The display face is blank
 glass: the viewer draws only what `balance-status-and-entry` allows, the teacher-prepared mass on
 the pan (decided 2026-09-25). The front panel has three plain keys and a wider TARE key, the one
 control the viewer operates (`controls`: pressing it performs the technique's zero step). Its

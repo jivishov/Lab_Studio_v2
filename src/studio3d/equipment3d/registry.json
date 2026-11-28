@@ -89,7 +89,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/analytical_balance.py",
-        "sourceHash": "b08e558a528ebdb30a3038c83d06e24f94596ad5fc3547fb139c05d238019f93"
+        "sourceHash": "35c622b03e1332526decc9c32c9668a199b02133468af105304a91be03caf165"
       }
     },
     {
@@ -1421,7 +1421,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/erlenmeyer_flask_125ml.py",
-        "sourceHash": "dc339493405fb56adec2bb1f529346d73a3cc8bfa9a08e56532010e9fa0a73d8"
+        "sourceHash": "50f8881fa64addef3561b297db3ad32a9d0c7fbd41a9467bc15b45f7f64b526b"
       }
     },
     {
@@ -1504,7 +1504,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/erlenmeyer_flask_250ml.py",
-        "sourceHash": "671451d24047fea1f7cbe5c1d8b7b573b5d15527f983404a04d5fa02d918104b"
+        "sourceHash": "91d71e35a547577586bb288abad3108453d42f7b444ebcaef871c8d7d148102a"
       }
     },
     {
@@ -1900,7 +1900,7 @@
       "thumbnail": "thumbs/graduated-cylinder-10ml.png",
       "footprintMm": {
         "shape": "circle",
-        "radius": 26.0
+        "radius": 24.0
       },
       "grip": {
         "heightMm": 85.0
@@ -1947,20 +1947,20 @@
       "states": {},
       "boundsMm": {
         "min": [
-          -22.52,
-          -25.5,
+          -20.78,
+          -23.5,
           0.0
         ],
         "max": [
-          22.52,
-          25.5,
+          20.78,
+          23.5,
           138.0
         ]
       },
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/graduated_cylinder_10ml.py",
-        "sourceHash": "17e7684bd6aa1ea8cc90809468e8468939f1d7a354ea4a8713300203f8e035cb"
+        "sourceHash": "08b285abcf5aa3c880e1f7d41add0e8dddf53037ec32f7c9e9b40dd6bb88f9f9"
       }
     },
     {

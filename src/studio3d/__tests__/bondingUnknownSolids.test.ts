@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
+import { KNOWN_GAPS } from "../check/conservation";
 import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
 
 /**
@@ -24,10 +25,12 @@ describe("The bonding unknown solids lab, from the qualitative pack's parts", ()
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers });
     expect([verdict.completes, verdict.steps]).toEqual([true, 117]);
     // The known warnings: a waste beaker that already holds one sample's mixture takes the next pour's liquid but not
-    // its 0.1 g of solid, so every pour after the first into each waste stream loses its solid from the ledger.
+    // its 0.1 g of solid, so every pour after the first into each waste stream loses its solid from the ledger. It is
+    // the runtime's own known gap (M14 of the fidelity review of S00-S20, 2026-11-27), so it warns and says why.
     expect(verdict.findings.map((finding) => `${finding.severity} ${finding.kind} ${finding.nodeId ?? ""}`.trim())).toEqual(
       SAMPLES.slice(1).flatMap((sample) => [`warning vanishes water-${sample}--dispose-node`, `warning vanishes hexanes-${sample}--dispose-node`]),
     );
+    expect(verdict.findings.every((finding) => finding.message.endsWith(KNOWN_GAPS["waste-drops-solid"].explanation))).toBe(true);
 
     const played = autoPlay(built.lab, { answers: { ...answers } });
     expect([played.completes, (played as { stop?: unknown }).stop]).toEqual([true, undefined]);

@@ -91,7 +91,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/erlenmeyer_flask_250ml.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "671451d24047fea1f7cbe5c1d8b7b573b5d15527f983404a04d5fa02d918104b",
+    "sourceHash": "91d71e35a547577586bb288abad3108453d42f7b444ebcaef871c8d7d148102a",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

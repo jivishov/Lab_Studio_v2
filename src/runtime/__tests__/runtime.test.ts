@@ -1786,6 +1786,38 @@ describe("runtime reducer", () => {
       .toBe(0.3);
   });
 
+  it("works the carbonate composition out for the weighed sample when asked to (sampleMassFrom, 2026-11-27)", () => {
+    // Lab Studio 3D's Heat and Reweigh opts in (the fidelity review of S00–S20, M11): the sample mass is the loaded
+    // crucible less the empty one, and the planned sampleMassG (deliberately wrong here) is not read.
+    const configured: TechniqueDefinition = {
+      ...thermalDecompositionTechnique,
+      actions: thermalDecompositionTechnique.actions.map((action) =>
+        action.id === "calculate-carbonate-composition"
+          ? {
+              ...action,
+              prerequisites: [],
+              parameters: { ...action.parameters, sampleMassFrom: "weighings", emptyMassMeasurementId: "empty-crucible-mass", sampleMassG: 99 },
+            }
+          : action,
+      ),
+    };
+    const mass = (id: string, value: number) => ({ id, label: id, value, unit: "g", nodeId: "synthetic-evidence" });
+    const withoutEmpty = {
+      ...createRuntimeState(configured),
+      currentNodeId: "calculate-carbonate-composition-node",
+      measurements: [mass("loaded-crucible-mass", 24.5), mass("final-cooled-crucible-mass", 24.1899)],
+    };
+    const refused = performRuntimeAction(configured, withoutEmpty, { actionId: "calculate-carbonate-composition", verb: "calculate", value: 0.3101 });
+    expect(refused.feedbackQueue.at(-1)?.message).toMatch(/Required mass evidence is missing/);
+    expect(refused.calculations.find((calculation) => calculation.id === "composition-analysis")).toBeUndefined();
+
+    const weighed = { ...withoutEmpty, measurements: [mass("empty-crucible-mass", 23), ...withoutEmpty.measurements] };
+    const calculated = performRuntimeAction(configured, weighed, { actionId: "calculate-carbonate-composition", verb: "calculate", value: 0.3101 });
+    // 24.5 g less 23 g is the 1.5 g sample of the test above, so the composition is the same 56 %.
+    expect(calculated.calculations.find((calculation) => calculation.id === "composition-analysis-nahco3-percent"))
+      .toMatchObject({ value: 56, unit: "%", passed: true });
+  });
+
   it("rejects synthetic carbonate composition evidence that exceeds its configured sample mass", () => {
     const configured: TechniqueDefinition = {
       ...thermalDecompositionTechnique,

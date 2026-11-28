@@ -250,7 +250,7 @@
     {
       "id": "mix",
       "verb": "mix",
-      "label": "Stopper the funnel, invert it and mix gently",
+      "label": "Stopper the funnel, invert it, vent it at once, and mix gently",
       "parameters": {
         "sourceInstanceId": "separatory-funnel-1",
         "sourceDefinitionId": "separatory-funnel"
@@ -270,7 +270,7 @@
         }
       ],
       "stateChanges": [
-        "Stopper the funnel, invert it and mix gently: changes the named equipment and contents only."
+        "Stopper the funnel, invert it, vent it at once, and mix gently: changes the named equipment and contents only."
       ],
       "invalidCases": [
         {
@@ -293,14 +293,14 @@
         }
       ],
       "feedback": {
-        "success": "The two liquids have been mixed.",
+        "success": "The two liquids have been mixed, with the gas let out as it formed.",
         "invalid": "The simulator could not complete that action. Review the step requirements."
       },
       "evidence": [
         "notebook"
       ],
       "interaction": {
-        "accessibleLabel": "Stopper the funnel, invert it and mix gently",
+        "accessibleLabel": "Stopper the funnel, invert it, vent it at once, and mix gently",
         "type": "recordNotebook"
       },
       "atomId": "atom.mix.extraction-funnel",
@@ -318,7 +318,7 @@
     {
       "id": "vent",
       "verb": "vent",
-      "label": "Vent the funnel",
+      "label": "Vent the funnel until no more gas escapes",
       "parameters": {
         "sourceInstanceId": "separatory-funnel-1",
         "sourceDefinitionId": "separatory-funnel"
@@ -338,7 +338,7 @@
         }
       ],
       "stateChanges": [
-        "Vent the funnel: changes the named equipment and contents only."
+        "Vent the funnel until no more gas escapes: changes the named equipment and contents only."
       ],
       "invalidCases": [
         {
@@ -368,7 +368,7 @@
         "notebook"
       ],
       "interaction": {
-        "accessibleLabel": "Vent the funnel",
+        "accessibleLabel": "Vent the funnel until no more gas escapes",
         "type": "recordNotebook"
       },
       "atomId": "atom.vent.extraction-funnel",
@@ -766,8 +766,8 @@
       {
         "id": "mix-node",
         "type": "action",
-        "title": "Mix",
-        "description": "Put the stopper in, hold it with one hand and the stopcock with the other, and invert the funnel gently a few times.",
+        "title": "Mix and vent",
+        "description": "Put the stopper in, hold it with one hand and the stopcock with the other, and invert the funnel. At once, with the stem pointing up and away from everyone, open the stopcock to let the gas out, then close it. Mix by inverting gently a few more times, stopping now and then to vent the same way.",
         "actionId": "mix",
         "config": {},
         "validation": [
@@ -780,15 +780,15 @@
         ],
         "hints": [],
         "feedback": {
-          "success": "Mix complete.",
-          "retry": "Review Mix and try again."
+          "success": "Mix and vent complete.",
+          "retry": "Review Mix and vent and try again."
         }
       },
       {
         "id": "vent-node",
         "type": "action",
-        "title": "Vent",
-        "description": "With the stem pointing up and away from everyone, open the stopcock briefly to let the gas out, then close it.",
+        "title": "Vent a last time",
+        "description": "With the stem pointing up and away from everyone, open the stopcock again, and close it once no more gas escapes.",
         "actionId": "vent",
         "config": {},
         "validation": [
@@ -801,8 +801,8 @@
         ],
         "hints": [],
         "feedback": {
-          "success": "Vent complete.",
-          "retry": "Review Vent and try again."
+          "success": "Vent a last time complete.",
+          "retry": "Review Vent a last time and try again."
         }
       },
       {

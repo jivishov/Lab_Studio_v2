@@ -89,6 +89,12 @@ models or the experiment, and render reviews beyond the build's own thumbnails.
 - **The carbonate's dissolved salt.** The precipitation step moves the reagent's volume but not its dissolved
   solutes, so with a real sodium carbonate solution the ledger reports 0.8987 g of it "appearing" at "Fill a dropping
   pipette". The shipped demo hides this with an empty solute list. A fix is in the shared runtime.
+  - Explained 2026-11-27 (M14 of the fidelity review of S00-S20): the salt is copied, not left behind. The reducer
+    shares a transfer out by volume only when `canConserveOrdinaryContent` allows it. That test refuses any step whose
+    id, label or atom matches `usesSpecializedContentMovement`, and this copy's id, "precipitate-practice--…", matches
+    /precipitat/. Read from the source, not run, that is the likely reason. So filling the pipette gives it a copy of
+    the beaker's salt at the poured volume, and the beaker keeps it. The check names this as the runtime's known gap
+    "copied-whole" and keeps it a warning. Any other leak is now an error.
 - **The wet paper's water.** Wetting each paper loses 5 mL from the wash bottle with nothing receiving it, as in the
   gravity filter (three warnings in the experiment).
 - **Tablet Separation stays out of 3D.** It starts the balance and the oven on the shelf; both stand at the side

@@ -242,6 +242,8 @@ player has a control for. Green Chemistry meets that measure but is far from rem
   - Name the weighing balance through its job instead of "balance A".
 - **Teach the material ledger about heating.** A heat step with a residue declares a change: solid lost as gas,
   the residue's substance appearing. That would clear the two warnings. It is shared 3D check code.
+  - Done 2026-11-27 (M14 of the fidelity review of S00-S20): `isDeclaredChange` declares a "heat-crucible" step with
+    a `residueMassG`, so Heat and Reweigh plays with no warning.
 
 ## The commits
 

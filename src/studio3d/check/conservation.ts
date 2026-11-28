@@ -131,7 +131,101 @@ export const isDeclaredChange = (action: ActionDefinition | undefined, change: L
     return (change.key === "liquid" && change.amount < 0) || (action.parameters.residueFromSolutes === true && change.key === "solid" && change.amount > 0);
   }
   if (action.verb === "dissolve") return change.key === "solid" && change.amount < 0;
+  // Heating a carbonate mixture to its set residue (the "heat-crucible" bench operation with `residueMassG`) turns its
+  // sodium hydrogen carbonate into sodium carbonate, giving off carbon dioxide and water as gas (2 NaHCO3 -> Na2CO3 +
+  // CO2 + H2O): the crucible's solid shrinks, any "sodium-bicarbonate" it lists goes, and the residue is named as
+  // sodium carbonate in grams (the reducer's heat-crucible branch). The gas leaves the bench, so the loss is real (the
+  // fidelity review of S00-S20, M14, 2026-11-27; before, Heat and Reweigh warned of it at "Heat the mixture").
+  if (action.parameters.benchOperation === "heat-crucible" && action.parameters.residueMassG !== undefined) {
+    return (change.key === "solid" && change.amount < 0)
+      || (change.key === "dissolved:sodium-bicarbonate:g" && change.amount < 0)
+      || (change.key === "dissolved:sodium-carbonate:g" && change.amount > 0);
+  }
   return false;
+};
+
+/**
+ * The known gaps in the runtime's own accounting (M14 of the fidelity review of S00-S20, 2026-11-27). Each is a fault
+ * in the shared runtime, not in the step or the experiment, and its fix belongs there (`src/runtime`, which a 3D
+ * change may not edit without your word). Until then each is named here, matched as narrowly as the ledger allows,
+ * and reported as a warning that says why. Any other change the ledger finds and no step declares is an error, which
+ * blocks the experiment (decided 2026-11-27: conservation blocks 3D once its leaks are owned).
+ */
+export type KnownGapId = "copied-whole" | "spot-unrecorded" | "waste-drops-solid";
+
+export interface KnownGap {
+  id: KnownGapId;
+  /** One sentence a teacher can read: what the runtime does and where its fix belongs. */
+  explanation: string;
+}
+
+export const KNOWN_GAPS: Record<KnownGapId, KnownGap> = {
+  // Where a transfer cannot share its source out by volume (the reducer's `canConserveOrdinaryContent`: a source
+  // that is a mixture or carries a temperature, or a step whose id, label or atom reads as special movement, such as
+  // one naming a precipitation), the reducer gives the receiver a copy of the source's contents at the poured volume
+  // (the transfer's `cloneContent` fallback) and takes only the volume from the source, so the source keeps what the
+  // receiver gets. Paper Chromatography's "Fill the capillary" meets it (the dye vial's 1 mg, written as a mixture), the
+  // equilibrium trial's "Take a portion" (the cobalt stock's undissolved 2 g) and the precipitation part's "Fill a
+  // dropping pipette" (the carbonate reagent's dissolved salt).
+  "copied-whole": {
+    id: "copied-whole",
+    explanation: "The runtime's transfer copied what the source holds into the receiver instead of sharing it out by volume, a known gap in the shared runtime's accounting (M14), not a fault of this step.",
+  },
+  // The reducer's spot takes its volume from the capillary and records no amount on the paper. Paper
+  // Chromatography's "Spot 1 to 3" meet it (0.005 mL each).
+  "spot-unrecorded": {
+    id: "spot-unrecorded",
+    explanation: "The runtime's spot takes its volume from the capillary and records none on the paper, a known gap in the shared runtime's accounting (M14), not a fault of this step.",
+  },
+  // A pour into a receiver that already holds something keeps the receiver's own solid mass and drops the pour's
+  // (the reducer's `mergeContents`). The qualitative tests' "Empty the test tube into the waste" meet it from a waste
+  // beaker's second pour on (each sample's 0.1 g).
+  "waste-drops-solid": {
+    id: "waste-drops-solid",
+    explanation: "The runtime's pour into a container that already holds something keeps that container's solid and drops the pour's, a known gap in the shared runtime's accounting (M14), not a fault of this step.",
+  },
+};
+
+const instanceParameter = (action: ActionDefinition, name: "sourceInstanceId" | "targetInstanceId"): string | undefined => {
+  const value = action.parameters[name];
+  return typeof value === "string" && value.length > 0 ? value : undefined;
+};
+
+const heldBefore = (before: Ledger, key: string, instanceId: string): number => before.get(key)?.held.get(instanceId) ?? 0;
+
+/**
+ * The known gap a change that no step declares comes from, if any. `before` is the ledger the change was measured
+ * from. Each gap is matched by the action, the line, the direction and the items that lost and gained, so a new
+ * leak of another shape is never taken for a known one.
+ */
+export const knownGap = (action: ActionDefinition | undefined, change: LedgerChange, before: Ledger): KnownGap | undefined => {
+  if (!action) return undefined;
+  const source = instanceParameter(action, "sourceInstanceId");
+  const target = instanceParameter(action, "targetInstanceId");
+  if (!source) return undefined;
+  const only = (ids: string[], id: string | undefined) => ids.length === 1 && ids[0] === id;
+  // Material appeared in the transfer's receiver, no more than its source held, and the source lost none of it.
+  if (
+    action.verb === "transfer" && action.parameters.toDrain !== true && target && change.amount > 0
+    && only(change.gainedBy, target) && change.lostBy.length === 0
+    && change.amount <= heldBefore(before, change.key, source) + LEDGER_TOLERANCE
+  ) {
+    return KNOWN_GAPS["copied-whole"];
+  }
+  // Liquid left the capillary at a spot and reached nothing.
+  if (action.verb === "spotSample" && change.key === "liquid" && change.amount < 0 && only(change.lostBy, source) && change.gainedBy.length === 0) {
+    return KNOWN_GAPS["spot-unrecorded"];
+  }
+  // Solid left the pour's source, no more than it held, and reached nothing, its receiver already holding something.
+  if (
+    action.verb === "transfer" && action.parameters.toDrain !== true && target && change.key === "solid" && change.amount < 0
+    && only(change.lostBy, source) && change.gainedBy.length === 0
+    && -change.amount <= heldBefore(before, "solid", source) + LEDGER_TOLERANCE
+    && [...before.values()].some((line) => (line.held.get(target) ?? 0) > LEDGER_TOLERANCE)
+  ) {
+    return KNOWN_GAPS["waste-drops-solid"];
+  }
+  return undefined;
 };
 
 /** An amount as a teacher reads it: 5 mL, 0.005 mL, 1 mg. */

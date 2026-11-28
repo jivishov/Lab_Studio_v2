@@ -21,8 +21,9 @@ import { action, evidenceEffect, item, node, technique, zeroEmptyBalance } from 
  * (`{{noun.x}}`, and `{{label.x}}` where a step quotes a container's label, so a teacher's own label is the one the
  * student reads: the fidelity review of S00-S20, M6, 2026-11-27); with the sheet's defaults it is the text that
  * shipped, except that those steps now quote the labels in full. The calculation is the carbonate's own
- * template (`carbonateMassLossComposition`), so the part takes no formula, and the mixture is a solid, which the
- * sheet's materials cannot offer, so it has none.
+ * template (`carbonateMassLossComposition`), so the part takes no formula; it works the composition out for the
+ * sample the student weighed (the loaded crucible less the empty one), not the planned mass (M11, 2026-11-27). The
+ * mixture is a solid, which the sheet's materials cannot offer, so it has none.
  */
 const SEAT = "ring-stand-crucible-seat";
 const BAY = "ring-stand-burner-bay";
@@ -124,7 +125,8 @@ const read = (id, label, inputLabel, measurementId, extra = {}) => ({
     inputLabel,
     inputMin: 0,
     inputMinExclusive: true,
-    inputStep: 0.001,
+    // The analytical balance reads to 0.1 mg, as Pack 2's other weighings do (the fidelity review of S00-S20, 2026-11-27).
+    inputStep: 0.0001,
     inputRequired: true,
     unit: "g",
     ...extra,
@@ -140,7 +142,7 @@ const onTriangle = (id, label, extra = {}) => crucibleTo(id, label, STAND, SEAT,
   success: "The crucible stands in the clay triangle.",
 }, extra);
 
-const [zeroAction, zeroNode] = zeroEmptyBalance("zero-balance", "analytical-balance-a");
+const [zeroAction, zeroNode] = zeroEmptyBalance("zero-balance", "analytical-balance-a", 4);
 
 const actions = [
   action("place-balance", "place", "Put balance A on the bench", {
@@ -242,10 +244,12 @@ const actions = [
   action("calculate-composition", "calculate", "Work out the mixture's composition", {
     calculationId: "composition-analysis",
     template: "carbonateMassLossComposition",
+    // The sample mass is the one weighed, the loaded crucible less the empty one, not the planned one (M11 of the
+    // fidelity review of S00–S20; the shared reducer's opt-in `sampleMassFrom`, approved 2026-11-27).
+    sampleMassFrom: "weighings",
     emptyMassMeasurementId: "empty-crucible-mass",
     initialMassMeasurementId: "loaded-crucible-mass",
     finalMassMeasurementId: "final-cooled-crucible-mass",
-    sampleMassG: "{{config.sampleMassG}}",
     tolerance: 0.002,
     reactionEquation: "2 NaHCO3(s) -> Na2CO3(s) + CO2(g) + H2O(g)",
   }, { evidence: ["calculate"], success: "Composition worked out." }),
@@ -360,7 +364,7 @@ const built = partFrom(template, {
     { slot: "issuedMassG", label: "Mixture issued (the model's value)", unit: "g",
       help: "Only when the part is played alone: the mixture the container starts with. The planned sample must not be more." },
     { slot: "sampleMassG", label: "Planned sample mass", unit: "g",
-      help: "About this much mixture is tapped into the crucible; the composition is worked out for it." },
+      help: "About this much mixture is tapped into the crucible; the composition is worked out for the mass the student weighs." },
     { slot: "residueMassG", label: "Residue after heating (the model's value)", unit: "g",
       help: "What the sample leaves once its sodium hydrogen carbonate has decomposed. 1.557 g from 2.000 g is a mixture of 60 % sodium hydrogen carbonate." },
     { slot: "warmMinutes", label: "Gentle warming", unit: "min", help: "How long the crucible is warmed gently, lid askew, before the heating." },

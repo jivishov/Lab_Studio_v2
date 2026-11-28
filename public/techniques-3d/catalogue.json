@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-329cdcf4",
+  "version": "catalogue-fnv1a-222b870b",
   "parts": [
     {
       "schemaVersion": 1,
@@ -1091,7 +1091,7 @@
           "slot": "sampleMassG",
           "label": "Planned sample mass",
           "unit": "g",
-          "help": "About this much mixture is tapped into the crucible; the composition is worked out for it.",
+          "help": "About this much mixture is tapped into the crucible; the composition is worked out for the mass the student weighs.",
           "valueType": "number",
           "defaultValue": 2
         },
@@ -8369,19 +8369,19 @@
               {
                 "id": "qar-sucrose-binder",
                 "label": "Sucrose binder",
-                "amount": 0.225,
+                "amount": 0.03,
                 "unit": "g"
               },
               {
                 "id": "qar-acetaminophen",
                 "label": "Acetaminophen",
-                "amount": 1.2,
+                "amount": 0.16,
                 "unit": "g"
               },
               {
                 "id": "qar-unidentified-acidic-component",
                 "label": "Unidentified acidic component",
-                "amount": 0.075,
+                "amount": 0.01,
                 "unit": "g"
               }
             ]
@@ -8515,12 +8515,12 @@
         "actions/#charge-wash/stateChanges/0": "Add the {{word.wash}} to the {{noun.separatory-funnel-1}}: changes the named equipment and contents only.",
         "actions/#charge-wash/feedback/success": "The {{word.wash}} is in the {{noun.separatory-funnel-1}} with the {{word.organic}}.",
         "actions/#charge-wash/interaction/accessibleLabel": "Add the {{word.wash}} to the {{noun.separatory-funnel-1}}",
-        "actions/#mix/label": "Stopper the {{noun.separatory-funnel-1}}, invert it and mix gently",
-        "actions/#mix/stateChanges/0": "Stopper the {{noun.separatory-funnel-1}}, invert it and mix gently: changes the named equipment and contents only.",
-        "actions/#mix/interaction/accessibleLabel": "Stopper the {{noun.separatory-funnel-1}}, invert it and mix gently",
-        "actions/#vent/label": "Vent the {{noun.separatory-funnel-1}}",
-        "actions/#vent/stateChanges/0": "Vent the {{noun.separatory-funnel-1}}: changes the named equipment and contents only.",
-        "actions/#vent/interaction/accessibleLabel": "Vent the {{noun.separatory-funnel-1}}",
+        "actions/#mix/label": "Stopper the {{noun.separatory-funnel-1}}, invert it, vent it at once, and mix gently",
+        "actions/#mix/stateChanges/0": "Stopper the {{noun.separatory-funnel-1}}, invert it, vent it at once, and mix gently: changes the named equipment and contents only.",
+        "actions/#mix/interaction/accessibleLabel": "Stopper the {{noun.separatory-funnel-1}}, invert it, vent it at once, and mix gently",
+        "actions/#vent/label": "Vent the {{noun.separatory-funnel-1}} until no more gas escapes",
+        "actions/#vent/stateChanges/0": "Vent the {{noun.separatory-funnel-1}} until no more gas escapes: changes the named equipment and contents only.",
+        "actions/#vent/interaction/accessibleLabel": "Vent the {{noun.separatory-funnel-1}} until no more gas escapes",
         "actions/#identify-layers/parameters/inputLabel": "The denser water layer is below the {{word.organic}}",
         "actions/#drain-lower/label": "Drain the lower layer into the {{noun.beaker-250ml-2}}",
         "actions/#drain-lower/stateChanges/0": "Drain the lower layer into the {{noun.beaker-250ml-2}}: changes the named equipment and contents only.",
@@ -8531,7 +8531,7 @@
         "actions/#drain-upper/interaction/accessibleLabel": "Run the upper layer into the {{noun.erlenmeyer-flask-250ml-1}}",
         "process/nodes/#charge-organic-node/description": "With the stopcock closed, pour all of the {{word.organic}} from the {{item.beaker-250ml-1}} into the {{item.separatory-funnel-1}}.",
         "process/nodes/#charge-wash-node/description": "Pour {{config.washVolumeMl}} mL of the {{word.wash}} from the {{item.reagent-bottle-1}} into the {{noun.separatory-funnel-1}}.",
-        "process/nodes/#mix-node/description": "Put the stopper in, hold it with one hand and the stopcock with the other, and invert the {{noun.separatory-funnel-1}} gently a few times.",
+        "process/nodes/#mix-node/description": "Put the stopper in, hold it with one hand and the stopcock with the other, and invert the {{noun.separatory-funnel-1}}. At once, with the stem pointing up and away from everyone, open the stopcock to let the gas out, then close it. Mix by inverting gently a few more times, stopping now and then to vent the same way.",
         "process/nodes/#settle-node/description": "Stand the {{noun.separatory-funnel-1}} back in its ring, take the stopper out and wait for two layers.",
         "process/nodes/#identify-layers-node/description": "The {{word.organic}}'s density is {{config.organicDensity}} g/mL and the water layer's is {{config.aqueousDensity}} g/mL. Decide which layer is below.",
         "process/nodes/#drain-lower-node/description": "Put the {{item.beaker-250ml-2}} under the stem, open the stopcock and let the lower layer run out, closing it as the boundary reaches the stopcock.",
@@ -9963,9 +9963,9 @@
           "label": "Initial-rate interval",
           "unit": "s",
           "min": 5,
-          "help": "The rate is the gas collected from time zero to this time, divided by it; it must be one of the readings' times (every 5 s to 45 s). The marble statue experiment uses 15 s.",
+          "help": "The rate is the gas collected from time zero to this time, divided by it; it must be one of the readings' times (every 5 s to 45 s). The reaction slows as it goes, so the first reading, 5 s, comes closest to the rate at time zero.",
           "valueType": "number",
-          "defaultValue": 15
+          "defaultValue": 5
         },
         {
           "slot": "seriesLabel",
@@ -10011,7 +10011,7 @@
       ],
       "values": {
         "acidVolumeMl": 50,
-        "rateIntervalS": 15,
+        "rateIntervalS": 5,
         "seriesLabel": "Gas volume, 4 M acid"
       },
       "presets": [],

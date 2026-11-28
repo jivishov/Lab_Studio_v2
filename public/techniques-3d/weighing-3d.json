@@ -307,7 +307,7 @@
         "inputLabel": "Balance display for the sodium carbonate on the boat (g)",
         "inputMin": 0,
         "inputMinExclusive": true,
-        "inputStep": 0.001,
+        "inputStep": 0.0001,
         "inputRequired": true,
         "unit": "g"
       },

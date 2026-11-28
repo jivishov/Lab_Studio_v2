@@ -6,7 +6,7 @@
   "registry": {
     "footprintMm": {
       "shape": "circle",
-      "radius": 26.0
+      "radius": 24.0
     },
     "grip": {
       "heightMm": 85.0
@@ -55,13 +55,13 @@
   "build": {
     "boundsMm": {
       "min": [
-        -22.52,
-        -25.5,
+        -20.78,
+        -23.5,
         0.0
       ],
       "max": [
-        22.52,
-        25.5,
+        20.78,
+        23.5,
         138.0
       ]
     },
@@ -77,7 +77,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/graduated_cylinder_10ml.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "17e7684bd6aa1ea8cc90809468e8468939f1d7a354ea4a8713300203f8e035cb",
+    "sourceHash": "08b285abcf5aa3c880e1f7d41add0e8dddf53037ec32f7c9e9b40dd6bb88f9f9",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

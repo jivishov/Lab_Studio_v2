@@ -64,7 +64,7 @@
         113.91
       ]
     },
-    "triangles": 12867,
+    "triangles": 12875,
     "materials": [
       "Borosilicate glass",
       "Borosilicate glass thick",
@@ -76,7 +76,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/erlenmeyer_flask_125ml.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "dc339493405fb56adec2bb1f529346d73a3cc8bfa9a08e56532010e9fa0a73d8",
+    "sourceHash": "50f8881fa64addef3561b297db3ad32a9d0c7fbd41a9467bc15b45f7f64b526b",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

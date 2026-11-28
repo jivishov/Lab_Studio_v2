@@ -48,23 +48,23 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
 | S14 Model capabilities | Partly | `stepNeeds` has no rows for the S19 operation kinds (fixed 2026-11-27, M3). |
 | S15 Glassware families | Full | Its claim that the manifest is current is now false (H1). |
 | S16 Registries by family | Full | The predicted `extensionScope` collision has happened. Questions 2 and 3 are unanswered. |
-| S17 Chemistry rules | Full | The sulfate experiment still uses the teacher's value, not the worked-out mass. |
+| S17 Chemistry rules | Full | The sulfate experiment used the teacher's value, not the worked-out mass (fixed 2026-11-27, M12). |
 | S18 Performance budget | Full | The weight lines are unmeasured. |
 | S19 Part packs | See below | — |
-| S20 Tidy-up | Partly | The agreement test checks only one direction. The duplicated helpers remain. |
+| S20 Tidy-up | Partly | The agreement test checked only one direction, and the duplicated helpers remained (both fixed 2026-11-27, M8). |
 | C1/C62, C2/C63/C65, C64/C65, C61 | Full | — |
 
 **S19 packs.** These experiments are evidence JSON only; none is shipped in `public/labs-3d` **(checked)**.
 
 | Pack | Verdict | Main reason |
 |---|---|---|
-| heating | Partly | "Constant mass" is the same value twice (fixed 2026-11-27, M11). The calculation uses the planned mass, not the measured one (open: it needs a shared-code yes, M11). |
+| heating | Partly | "Constant mass" is the same value twice (fixed 2026-11-27, M11). The calculation used the planned mass, not the measured one (fixed 2026-11-27 with your yes, M11). |
 | weighing | Full | It changed `conservation.ts`, which is shared code. |
 | absorbance | Partly | The standards are shown clear (H4). |
 | titration | Partly | Burette resolution and conditioning (M11, fixed 2026-11-27), and C28 (H6, fixed 2026-11-27). There is still no pipette pump. |
 | vacuum | Full | It dropped the 2D practice-yield steps without a note (the note is in its evidence since 2026-11-27). |
 | qualitative | Full | — |
-| extraction | Full | Fidelity notes in M13. |
+| extraction | Full | Fidelity notes in M13 (the solubility and the vent timing fixed 2026-11-27; the denser solvents, cobalt and the S19 amount wait for you). |
 | brass | Full in build | Fidelity problems (H7). |
 | temperature | Partly | The hand-warmer safety lines were missing (H8, fixed 2026-11-27), and the rainbow answer contradicts C58 (M4). |
 
@@ -200,8 +200,11 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
     - The Studio's rule editor offers the vessel.
   - The hand-typed constant was wrong. The three shipped experiments' receiving-flask rule added 32.25 mL; the run puts 37.25 mL in besides the fields, so it now adds 37.25. The check now catches a wrong constant like this one.
   - New test `ruleLimits.test.ts`; `milestoneA`, `milestoneB`, `experimentSetup` and `acceptance` updated (written, not run).
-- [ ] **M8. The S20 agreement test is half done (helpers checked). The helpers are fixed (2026-11-27); the test is still open.**
-  - Open: it checks only that step changes are inside the contract, not the reverse, and only the branches the 3D experiments reach.
+- [x] **M8. The S20 agreement test is half done (helpers checked). Fixed 2026-11-27.**
+  - It checked only that step changes are inside the contract, not the reverse, and only the branches the 3D experiments reach.
+    - Fixed (`effectAgreement.test.ts`): the other direction is checked too. A part of the state a step kind's contract allows, which no step of that kind changes in any run, is listed (`unusedDomains`).
+    - Fixed: each step is named by the branch of `deriveActionEffectContract`'s chain it takes (`branchOf`). The 2D labs that hold the branches no 3D experiment takes are played too (`WIDER`), by the same rules. The branches no shipped step takes (`unreachedBranches`) and the disagreements only the 2D labs show (`widerDisagreements`) are listed.
+    - The lists live in `golden/effectAgreement.json`, and the test fails both ways against them, as against `KNOWN`. The file is not written yet: its first run needs `UPDATE_GOLDEN=1`, and tests are run only when you ask. Read the lists it writes before keeping them.
   - Duplicated test helpers remain, although the evidence note says none do:
     - `stopperHandOn.test.tsx:24` (`readPublic`) and `:46` (`errors`) duplicate `support/publicFiles.ts:13` and `support/experimentLibrary.ts:33`;
     - `clone` is duplicated in `equipment3dRegistry.test.ts:11` and `modelAbilities.test.ts:18`.
@@ -214,7 +217,7 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
   - Fixed: the file size is checked only after `file.text()` has read the whole file. Now every file the 3D app reads (a shared experiment, results, an experiment, a Studio import) is refused by its `file.size` before it is read (`experiment/fileLimits.ts`).
   - Fixed: there is no limit on the number of parts or steps. `documentShapeProblems` now refuses more than 100 parts, 100 groups of lab steps or 400 lab steps (the largest experiment so far has 24, 7 and 32), before it looks at them, and the Studio's add-part and add-steps edits refuse to go past the same limits. New test in `experimentDocument.test.ts` (written, not run).
   - Decided 2026-11-27 (recorded in `DECISIONS.md`): the flag stays off by default, and the share dialog now says the link needs a copy of Lab Studio with 3D turned on. Where shared experiments are hosted is still open.
-- [ ] **M11. Titration and heating technique fidelity (reported). Three of five fixed 2026-11-27; the pump waits for a model, and the measured mass needs your yes.**
+- [ ] **M11. Titration and heating technique fidelity (reported). Four of five fixed 2026-11-27; the pump waits for a model.**
   - Burette resolution is inconsistent: 0.01 mL in one place and 0.05 mL in another.
     - Fixed: every burette reading is recorded to 0.05 mL, the catalogue's precision (C24), in the steps' text and in the entry's step (`titrationSteps.mjs`).
   - Conditioning is a single 1 mL pour straight into the open top, with no funnel and no draining.
@@ -225,9 +228,10 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
   - Heating's "constant mass" is the same value twice.
     - Fixed: the second heating sets no mass. The second cooled weighing reads the bench as the first heating left it, so the mass is constant because nothing more was lost (`thermalDecomposition.mjs`).
   - The heating calculation uses the planned sample mass, not the measured one.
-    - Open, needs your yes: the runtime template `carbonateMassLossComposition` takes the planned `sampleMassG`. It would read the loaded mass less the empty crucible's (`emptyMassMeasurementId`, which the step already names) only with a change to the shared reducer.
+    - Fixed with your yes (2026-11-27, recorded in `DECISIONS.md`): the shared reducer's `carbonateMassLossComposition` takes an opt-in `sampleMassFrom: "weighings"`. With it, the sample mass is the loaded crucible less the empty one (`emptyMassMeasurementId`), and Heat and Reweigh sets it. Without it, the template reads the planned `sampleMassG` as before, so 2D is unchanged. Tests in `runtime.test.ts` and `pack2Practice.test.ts` (written, not run).
+    - The analytical balance now reads 0.0001 g in Heat and Reweigh and in Weigh a Solid, as the Models item below asks.
   - The titration experiments' played step totals change, so their tests' expected totals were updated (written, not run).
-- [ ] **M12. Sulfate procedure fidelity (reported). The text and the waste step are fixed (2026-11-27); the mass is open.**
+- [x] **M12. Sulfate procedure fidelity (reported). Fixed 2026-11-27.**
   - Fixed: simplifications are not disclosed to students: no HCl, no digestion, no ignition. The experiment's description now says the sample is not acidified, the precipitate is not digested and the solid is dried in an oven, not ignited, and that a laboratory analysis does all three.
   - Fixed: the "Barium waste" safety step does not exist. The experiment now ends with a "Clean up" group with one step, "Put the barium waste away":
     - the leftover barium chloride and the filter paper with its solid go into the container labelled "Barium waste";
@@ -236,24 +240,45 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
 
     It is a record step, so it changes no amounts. The experiment plays 60 steps.
   - Fixed: the help text cites "Investigation 3". The drying part's default help and the sulfate experiment's help now read "Dry for 10 to 15 minutes; the second stage is 5 minutes." The 2D hard-water demo, which is Investigation 3, keeps its wording.
-  - Open: the experiment still uses the teacher's value rather than S17's worked-out mass. Working it out needs the barium chloride solution's strength, and no source in the repository gives it for this experiment. A number with no source is yours to give.
+  - The experiment used the teacher's value rather than S17's worked-out mass, because no source gave the barium chloride solution's strength.
+    - Fixed, on your instruction to find the closest strength for a high-school AP Chemistry experiment (2026-11-27): 0.10 mol/L. Santa Monica College's general-chemistry gravimetric sulfate experiment (LibreTexts) adds 25 mL of 0.1 M barium chloride, and a second gravimetric-sulfate handout uses 50.0 mL of 0.10 M. A general chemistry course is the level of AP Chemistry.
+    - The source is `general-chemistry-barium-chloride` in `chemistry/reactions.json`, which is now the barium chloride's default.
+    - The teacher now sets the sulfate in the sample, 250 mg/L by default. The barium sulfate's mass is worked out from it, the sample volume and the 0.10 mol/L reagent.
+    - Tests in `milestoneB.test.ts`, `workedOutMass.test.ts` and `chemistry.test.ts` (written, not run).
   - The text changes alter the sulfate experiment's compiled `sha256` in `src/studio3d/__tests__/golden/labs.json` (its end state should not change). Re-recording it needs `UPDATE_GOLDEN=1` and a test run, so it was not done under the validation policy.
-- [ ] **M13. Rate and extraction models (reported; two points are inferences).**
+- [ ] **M13. Rate and extraction models (reported; two points are inferences). Four of seven fixed 2026-11-27; three wait for your decision.**
   - **Marble rate:**
     - the plateau is 70 mL, against about 310 mL in theory;
+      - Fixed: the marble is 0.29 g, not 1.3 g, so the plateau matches the theory. 0.29 g of calcium carbonate is 0.002897 mol at 100.0869 g/mol. That gives 70.9 mL of carbon dioxide at 25 °C and 1 atm (RT/p = 24.47 L/mol, CODATA 2022), with the acid in excess. The gas part and the S19 marble experiment both use 0.29 g and 70.9 mL.
     - the syringe shows 0.1 mL resolution on a 1 mL syringe;
+      - Open, needs your yes: the gas series is rounded to 0.1 mL in the shared `src/runtime/calculations.ts`. Recommended: an opt-in `readingStepMl` on gas-syringe kinetics models (`src/domain/types.ts`, `src/runtime/calculations.ts`), so the 3D parts read to the syringe's own divisions and 2D is unchanged.
     - the "initial rate" is about 58% of the true slope.
+      - Fixed: the rate is read over the first 5 s, the first reading time, not 15 s. Over 15 s the 6 M run's average is about 58% of the slope at time zero. The S19 experiment's model answers are now about 2.0, 3.4 and 4.7 mL/s (`marbleStatue.test.ts`, written, not run).
   - **Extraction:**
     - acetaminophen's solubility looks questionable (inference);
+      - Checked against a source: 9.45 g per kg of ethyl acetate at 25 °C (Granberg and Rasmuson, J. Chem. Eng. Data 1999, 44, 1391). 25 mL of ethyl acetate holds about 0.21 g.
+      - Fixed: the extraction and solvent-recovery parts, played alone, now hold 0.16 g of acetaminophen instead of 1.2 g.
+      - Open, needs your decision: the S19 Quick Ache Relief experiment still dissolves 1.2 g of acetaminophen in 20 mL, about six times too much. Recommended: about 0.25 g of the powder in 25 mL, or 0.5 g in 50 to 60 mL with the 100 mL cylinder and a larger funnel.
+      - An inference, not checked: acetaminophen dissolves better in water (14.9 g per kg) than in ethyl acetate, so the hydrogen carbonate wash would also take much of it.
     - Separate Two Layers works only for solvents lighter than water;
+      - Open, needs your yes: the shared reducer accepts only "aqueous below organic" (`reducer.ts` `extractionIdentity`). Recommended: it also accepts "organic-below-aqueous-confirmed" when the organic solvent is the denser, with the notebook text to match. The 3D part then drains the lower layer by the densities.
     - cobalt chloride shows no colour change;
+      - Open, needs your decision (safety text needs a source): the tube stressed with solid sodium chloride shows no change, and that is physically honest, since sodium chloride barely dissolves in ethanol. Recommended: stress it with concentrated (12 M) hydrochloric acid, which turns it blue (RSC, Flinn), and take the rainbow's violet from the unstressed stock. Otherwise, keep the sodium chloride and correct the explanation.
     - the vent timing is wrong.
-- [ ] **M14. Conservation is warning-only, with known unowned leaks (reported).**
+      - Fixed: the funnel is vented at once after the first inversion, with the funnel still inverted, and then now and then while mixing. A last vent follows until no more gas escapes. The source is Nichols, Organic Chemistry Laboratory Techniques, 4.6 "Step-by-Step Procedures for Extractions", steps 8 and 9 and its safety note. Before, the funnel was vented only once mixing was done (`liquidExtraction.mjs`).
+- [x] **M14. Conservation is warning-only, with known unowned leaks (reported). Fixed 2026-11-27.**
   - chromatography: 1 mg of dye and 0.005 mL;
   - precipitation: 0.8987 g of salt;
   - the waste beakers;
   - the cobalt portions.
   - Decided 2026-11-27 (recorded in `DECISIONS.md`): it stays a warning until each leak is owned, then becomes blocking for 3D. The leaks are in the long-work group.
+  - Fixed: each leak is traced to the shared runtime and named in `KNOWN_GAPS` (`check/conservation.ts`):
+    - "copied-whole". Where the reducer cannot share a transfer out by volume (`canConserveOrdinaryContent`), it gives the receiver a copy of the source's contents at the poured volume and takes only the volume from the source. This explains the dye, the cobalt portions and the carbonate salt. The salt's step is likely refused because its id names a precipitation; that was read from the source, not run.
+    - "spot-unrecorded". The spot takes its volume from the capillary and records none on the paper.
+    - "waste-drops-solid". `mergeContents` keeps a non-empty receiver's own solid mass and drops the pour's.
+  - `knownGap` matches each gap by its action, line, direction and the items that lost and gained. A match stays a warning, and its message says it is the runtime's known gap. Any other material that appears or vanishes is now an error, which fails the check and stops sharing. 2D is not affected. The gaps' fixes belong in `src/runtime`, which needs your yes.
+  - Also found: Heat and Reweigh's two warnings were not a leak. The heat step had never declared its change. `isDeclaredChange` now declares a "heat-crucible" step with a `residueMassG`: the solid lost as gas, and the residue named as sodium carbonate. The part now plays with no warning.
+  - Tests in `acceptance.test.ts`, `bondingUnknownSolids.test.ts`, `equilibriumRainbow.test.ts` and `hardWaterAnalysis.test.ts` (written, not run).
 - [ ] **M15. The S19 packs are unverified on screen and unshipped (shipping checked).**
   - No S19 pack had its 1536×864 browser look.
   - The experiments live only in `evidence/S19_*.experiment.json`.
@@ -287,11 +312,17 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
     - Several reducer paths move an item out of the oven and keep the id.
     - Every reader ignores it unless the item is in an oven (`runtimeToScene.ts:381`, `reducer.ts:1896` and `:2806`), so nothing reads a stale one.
     - Clearing it everywhere would change the shared reducer for no visible effect. Recorded in `DECISIONS.md`.
-- [ ] **Models:**
+- [x] **Models. Fixed 2026-11-27.**
   - the 10 mL cylinder's foot is oversized;
+    - Fixed: 48 mm across its corners, was 52 mm. Eisco Labs lists its 10 mL class B hexagonal-base cylinder (CH0345A10) with a 1.9 in (48 mm) base, the one 10 mL foot size found in a catalogue. The registry footprint radius is now 24 mm.
   - the 125 mL flask's scale stops at 100;
+    - Fixed: the scale runs 50 to 125 mL in 25 mL steps, as Corning gives for cat. no. 4980-125. The 125 line is short and unnumbered, like the shared approximate scale's other odd steps; the "125 mL" print names it.
   - the 250 mL flask cites no catalogue entry;
+    - Fixed: it cites DURAN 21 216 36 for its 85 x 85 x 145 mm body, as a distributor lists it,, and Corning 4980-250 for its 50 to 200 mL scale. Its 34 mm neck is still the model's own. The geometry is unchanged.
   - the analytical balance reads 0.001 g.
+    - Fixed: every 3D weighing on it reads to 0.0001 g. Heat and Reweigh's and Weigh a Solid's `inputStep` is now 0.0001, which is also the default in `common.mjs`. The model's display was already blank, so only its docstring changed, and it is no longer called a milligram balance.
+    - This overrides the earlier instruction to leave Heat and Reweigh's crucible weighings at 0.001 g, because this review asks for the change (recorded in `DECISIONS.md`).
+  - All four went through the Blender pipeline: built with `--review`, packed, and validated against every pack that holds them (exit 0). I looked at each review render: the 10 mL foot is in proportion, and the 125 mL scale reaches 125.
 - [ ] **Chemistry text (two of four fixed and one decided 2026-11-27):**
   - [x] "0.1 M" is shown where 0.100 M is meant. Fixed: a setup value written before " M" in a step's text is shown to three significant figures (`stepTextValue` in `repairs.ts`), so Dilute's stock reads "0.100 M". New test `stepTextValue.test.ts` (written, not run). The bonding safety note's "0.1 M", copied from 2D for qualitative reagents, is left as it is.
   - [x] Ka is inconsistent (1.8e-5 vs 1.753e-5). Needs a decision: the shared `src/runtime/titrationProcedure.ts:19,23` pins 1.8e-5 for the formal weak-acid and weak-base contexts and refuses any other value, so 1.753e-5 everywhere needs a shared-code yes. The other way is to use 1.8e-5 in `indicatorTitration.mjs` and `phCurveTitration.mjs`. Decided 2026-11-27: no change. Each 3D titration keeps its 2D source lab's value, which the equality tests require, and the difference is 0.01 in pKa. Recorded in `DECISIONS.md`.
@@ -324,7 +355,7 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
 5. **The S19 experiments:** ship them to `public/labs-3d`, or keep them as evidence only? Also commit or retire the scratchpad hard-water generator. Decided 2026-11-27: evidence only; the generator is kept as `scripts/practice3d/makeHardWaterAnalysisEvidence.py` (M15).
 6. **S13 sharing:** decide where shared experiments are hosted, and whether `VITE_STUDIO_3D_V1` should default on. Decided 2026-11-27: the flag stays off and the share dialog says so; hosting is still open (M10).
 7. **S18:** measure the bench-weight lines before the warning stays live (C17). Decided 2026-11-27: the warning stays live with its provisional wording; measuring is still to do (M9).
-8. **Conservation:** keep it as a warning, or make it blocking once the leaks in M14 are owned? Decided 2026-11-27: blocking for 3D once the leaks are owned (M14).
+8. **Conservation:** keep it as a warning, or make it blocking once the leaks in M14 are owned? Decided 2026-11-27: blocking for 3D once the leaks are owned (M14). Done 2026-11-27: the leaks are named as the runtime's known gaps, and any other material that appears or vanishes is an error (M14).
 9. **Unanswered stage questions:**
    - S08: should `scopedReference` be exported?
    - S10: items 1 and 3.

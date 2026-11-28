@@ -28,10 +28,14 @@ written up as C51 onward in the plan's DECISIONS_FOR_EMIL.md for him to review.
   hands them to the lab, and `share.ts` keeps them in a shared file. Before this, a saved experiment had nowhere to
   hold the series a timed step reads.
 - **The experiment**, `evidence/S19_marble_statue.experiment.json` (id `marble-statue-3d`), checked by
-  `src/studio3d/__tests__/marbleStatue.test.ts`: safety, then for 2 M, 4 M and 6 M acid in turn 1.3 g of marble
-  weighed, 50 mL of acid measured, the gas collected and the rate over the first 15 s worked out; then the three rates
-  compared. 54 steps. The rates are 1.70, 2.62 and 3.25 mL/s, from the shipped lab's three rate models unchanged
-  (70 mL at most, V = 70(1 - e^(-0.055 f t)) with f 0.55, 1 and 1.45).
+  `src/studio3d/__tests__/marbleStatue.test.ts`: safety, then for 2 M, 4 M and 6 M acid in turn 0.29 g of marble
+  weighed, 50 mL of acid measured, the gas collected and the rate over the first 5 s worked out; then the three rates
+  compared. 54 steps. The rates are 2.00, 3.40 and 4.66 mL/s, from the shipped lab's three rate models with the
+  plateau and mass changed (70.9 mL at most, V = 70.9(1 - e^(-0.055 f t)) with f 0.55, 1 and 1.45).
+  - Changed by the fidelity review of S00-S20 (M13, 2026-11-27). The shipped 2D lab weighs 1.3 g against a 70 mL
+    plateau, but 1.3 g of calcium carbonate gives about 318 mL of carbon dioxide at 25 °C, three times the 100 mL
+    syringe. 0.29 g gives 70.9 mL (24.47 L/mol). Its rate over 15 s was 58% to 81% of the slope at time zero; over
+    5 s it is 82% to 93%. The 2D lab is unchanged. It was 1.3 g, 15 s, 70 mL and 1.70, 2.62 and 3.25 mL/s before.
 
 ### Left out of the marble statue (C55)
 
@@ -40,8 +44,8 @@ written up as C51 onward in the plan's DECISIONS_FOR_EMIL.md for him to review.
   nothing the learner reads.
 - The 2D "connect the syringe to the delivery tube" and "read the baseline" steps: the tube meets the nozzle when the
   stopper is seated, and the plunger is drawn at zero.
-- The mass contract that scales the series by the weighed marble: the shipped models are for 1.3 g, and the learner
-  weighs about that much. The readings do not change with the weighed mass.
+- The mass contract that scales the series by the weighed marble: the models are for 0.29 g (1.3 g until the
+  fidelity review, M13), and the learner weighs about that much. The readings do not change with the weighed mass.
 - The watch glass: the marble comes on the weighing boat it was weighed on.
 
 ## The hand warmer

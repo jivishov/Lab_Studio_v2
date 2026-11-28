@@ -7705,10 +7705,27 @@ const executeAction = (
       const finalMassMeasurementId = String(params.finalMassMeasurementId ?? "crucible-final-mass");
       const initialMassMeasurement = state.measurements.find((measurement) => measurement.id === initialMassMeasurementId);
       const finalMassMeasurement = state.measurements.find((measurement) => measurement.id === finalMassMeasurementId);
-      const sampleMassG = Number(
-        measurementValue(state, stringSetting(params, "sampleMassMeasurementId")) ??
-          params.sampleMassG,
-      );
+      // `sampleMassFrom: "weighings"` (opt-in; Lab Studio 3D's Heat and Reweigh, the fidelity review of S00–S20, M11,
+      // approved 2026-11-27): the sample mass is what the student weighed, the loaded crucible less the empty one
+      // (`emptyMassMeasurementId`), not the planned `sampleMassG`. Without it the template reads as it always has.
+      const fromWeighings = params.sampleMassFrom === "weighings";
+      const emptyMassG = fromWeighings
+        ? measurementValue(state, String(params.emptyMassMeasurementId ?? "empty-crucible-mass"))
+        : undefined;
+      if (fromWeighings && (emptyMassG === undefined || !initialMassMeasurement)) {
+        return fail(
+          state,
+          "Required mass evidence is missing for the carbonate composition calculation.",
+          "Record the empty crucible mass and the loaded crucible mass before calculating composition.",
+          nodeId,
+        );
+      }
+      const sampleMassG = fromWeighings
+        ? Math.round((initialMassMeasurement!.value - emptyMassG!) * 1e6) / 1e6
+        : Number(
+          measurementValue(state, stringSetting(params, "sampleMassMeasurementId")) ??
+            params.sampleMassG,
+        );
       if (!initialMassMeasurement || !finalMassMeasurement || !Number.isFinite(sampleMassG) || sampleMassG <= 0) {
         return fail(
           state,

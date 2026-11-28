@@ -108,9 +108,10 @@ export const technique = ({ id, title, learningGoal, equipment, actions, nodes, 
  * Checking the empty balance reads zero before a technique's first weighing (decided 2026-10-06, the Pack 2
  * fidelity review): nothing is on the pan, so the item weighed next is itself the mass read. The action and
  * its process node; the 3D player lights the balance's TARE key for it. `decimals` is the balance's resolution: Pack 2's
- * 3D weighings on the analytical balance read to 0.0001 g (Pack 3 decision 9, 2026-10-10), Heat and Reweigh's to 0.001 g.
+ * 3D weighings on the analytical balance read to 0.0001 g (Pack 3 decision 9, 2026-10-10), and Heat and Reweigh's and
+ * Weigh a Solid's since the fidelity review of S00-S20 (2026-11-27), so 0.0001 g is the default.
  */
-export const zeroEmptyBalance = (id, balanceInstanceId, decimals = 3) => [
+export const zeroEmptyBalance = (id, balanceInstanceId, decimals = 4) => [
   action(id, "observe", "Zero the balance", {
     instrumentInstanceId: balanceInstanceId,
     instrumentDefinitionId: "analytical-balance",

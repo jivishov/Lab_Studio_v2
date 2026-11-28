@@ -3,7 +3,7 @@ import { resolveActionInteraction } from "../../domain/interactions";
 import type { ContentState, RuntimeState } from "../../domain/types";
 import { checkExperiment, FINDING_KINDS, formatVerdict } from "../check/checkExperiment";
 import { checkPart, STAND_IN_ANSWER, standInAnswers } from "../check/checkPart";
-import { isDeclaredChange, ledgerChanges, ledgerOf } from "../check/conservation";
+import { isDeclaredChange, KNOWN_GAPS, knownGap, ledgerChanges, ledgerOf } from "../check/conservation";
 import { buildShippedExperiment, judgeExperiments, judgeParts, report, type JudgedSubject } from "../check/shipped";
 import { hasAbility } from "../equipment3d/modelAbilities";
 import { modelAnswers } from "./support/modelAnswers";
@@ -22,8 +22,9 @@ const listed = (subject: JudgedSubject): string[] =>
 
 // The chromatography parts' "Fill the capillary": the dye vial is written as a "mixture", which the runtime's
 // transfer copies whole instead of sharing out, so the vial's 1 mg of dye appears again in the capillary. Its
-// "Spot 1 to 3": the runtime's spot takes 0.005 mL from the capillary and records no amount on the paper. No stage
-// owns either yet (S05 does not convert the chromatography parts; the spot is a runtime rule); see the S03 evidence note.
+// "Spot 1 to 3": the runtime's spot takes 0.005 mL from the capillary and records no amount on the paper. Both are
+// the runtime's own known gaps since M14 of the fidelity review of S00-S20 (2026-11-27, `KNOWN_GAPS`), so they stay
+// warnings that say why; any other material that appears or vanishes is an error. The fix is in the shared runtime.
 const chromatographyMaterial = (instanceId: string) => [
   `warning appears ${instanceId}--load-capillary-node`,
   `warning vanishes ${instanceId}--spot-1-node`,
@@ -126,9 +127,9 @@ const PARTS: Record<string, ExpectedPart> = {
     // Breaks up the solid by its blade's end, which its model marks (S14, Emil 2026-11-16: "Mark its blade end").
     "scoopula-1 as spatula",
   ], "completes in 26 steps", []),
-  // Generic since S19 (2026-11-22). "Heat the mixture" gives off water and carbon dioxide as gas, which the ledger
-  // reads as solid vanishing, and names the residue, which it reads as sodium carbonate appearing: a heat step does
-  // not declare its change yet (C3D_S19_HEATING_EVIDENCE.md, a follow-up there).
+  // Generic since S19 (2026-11-22). "Heat the mixture" gives off water and carbon dioxide as gas and names the
+  // residue sodium carbonate: since M14 of the fidelity review of S00-S20 (2026-11-27) the heat step declares that
+  // change, so the ledger no longer warns of the solid vanishing and the carbonate appearing.
   ...eachKind("ok", "Heat and Reweigh a Carbonate Mixture", "thermal-decomposition-mass-loss-practice", [
     "working-sample-portion-1 as reagent-bottle",
     "working-sample-portion-1 as sample-bottle",
@@ -136,7 +137,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "unused-sample-recovery-1 as erlenmeyer-flask-250ml",
     "heated-product-recovery-1 as erlenmeyer-flask-125ml",
     "heated-product-recovery-1 as erlenmeyer-flask-250ml",
-  ], "completes in 36 steps; 2 warnings", ["warning vanishes part--heat-mixture-node", "warning appears part--heat-mixture-node"]),
+  ], "completes in 36 steps", []),
   // Not generic yet (S05 converts only the hard-water chain): each preset experiments compose, from its own file.
   // Both complete alone and as two copies, each copy with its own readings, since the 3D build gives each copy its
   // own `measurementPrefix` (B3 item 5, decided 2026-11-10). Before that, each stopped at "Calculate each band's Rf"
@@ -669,6 +670,58 @@ describe("S03 checks on made-up cases", () => {
     expect(isDeclaredChange({ verb: "transfer", parameters: {} } as never, change)).toBe(false);
     // Liquid lost at a dissolve step is still reported.
     expect(isDeclaredChange({ verb: "dissolve", parameters: {} } as never, { ...change, key: "liquid", unit: "mL" })).toBe(false);
+  });
+
+  it("lets a heat step that sets a residue lose the gas and name the carbonate (M14)", () => {
+    const before = ledgerOf(stateOf(["crucible", contents({ kind: "solid", massG: 2 })]));
+    const after = ledgerOf(stateOf(["crucible", contents({ kind: "solid", massG: 1.557,
+      solutes: [{ id: "sodium-carbonate", label: "Sodium carbonate", amount: 1.557, unit: "g" }] })]));
+    const changes = ledgerChanges(before, after);
+    expect(changes.map((change) => [change.key, Math.sign(change.amount)])).toEqual([["solid", -1], ["dissolved:sodium-carbonate:g", 1]]);
+    const heat = { verb: "observe", parameters: { benchOperation: "heat-crucible", residueMassG: 1.557 } } as never;
+    expect(changes.every((change) => isDeclaredChange(heat, change))).toBe(true);
+    // A heating that sets no residue declares nothing: its mass must not change.
+    const again = { verb: "observe", parameters: { benchOperation: "heat-crucible" } } as never;
+    expect(changes.some((change) => isDeclaredChange(again, change))).toBe(false);
+  });
+
+  it("names the runtime's known gaps narrowly, so any other leak is an error (M14)", () => {
+    const transfer = (parameters: Record<string, unknown>) => ({ verb: "transfer", parameters: { sourceInstanceId: "vial", targetInstanceId: "tube", ...parameters } }) as never;
+    const dye = { id: "dye", label: "Dye", amount: 1, unit: "mg" as const };
+    // A transfer that copies the source's 1 mg into the receiver, the source keeping it: copied whole.
+    const before = ledgerOf(stateOf(["vial", contents({ kind: "mixture", volumeMl: 5, solutes: [dye] })], ["tube", contents({})]));
+    const copied = ledgerOf(stateOf(["vial", contents({ kind: "mixture", volumeMl: 4.99, solutes: [dye] })],
+      ["tube", contents({ kind: "mixture", volumeMl: 0.01, solutes: [dye] })]));
+    const [copy] = ledgerChanges(before, copied);
+    expect(copy).toMatchObject({ key: "dissolved:dye:mg", amount: 1, lostBy: [], gainedBy: ["tube"] });
+    expect(knownGap(transfer({}), copy, before)).toBe(KNOWN_GAPS["copied-whole"]);
+    // More than the source held, a receiver the action does not name, or another verb is not that gap.
+    expect(knownGap(transfer({}), { ...copy, amount: 2 }, before)).toBeUndefined();
+    expect(knownGap(transfer({ targetInstanceId: "flask" }), copy, before)).toBeUndefined();
+    expect(knownGap({ verb: "dissolve", parameters: { sourceInstanceId: "vial", targetInstanceId: "tube" } } as never, copy, before)).toBeUndefined();
+    expect(knownGap(undefined, copy, before)).toBeUndefined();
+
+    // A spot's liquid that leaves the capillary and reaches nothing.
+    const capillary = ledgerOf(stateOf(["capillary", contents({ kind: "mixture", volumeMl: 0.01 })], ["paper", contents({})]));
+    const spotted = ledgerOf(stateOf(["capillary", contents({ kind: "mixture", volumeMl: 0.005 })], ["paper", contents({})]));
+    const [spot] = ledgerChanges(capillary, spotted);
+    const spotAction = { verb: "spotSample", parameters: { sourceInstanceId: "capillary", targetInstanceId: "paper" } } as never;
+    expect(knownGap(spotAction, spot, capillary)).toBe(KNOWN_GAPS["spot-unrecorded"]);
+    expect(knownGap(spotAction, { ...spot, amount: 0.005, lostBy: [], gainedBy: ["capillary"] }, capillary)).toBeUndefined();
+
+    // A pour's 0.1 g of solid that a waste beaker already holding something drops.
+    const pour = ledgerOf(stateOf(["tube", contents({ kind: "mixture", volumeMl: 5, massG: 0.1 })],
+      ["waste", contents({ kind: "mixture", volumeMl: 5, massG: 0.1 })]));
+    const poured = ledgerOf(stateOf(["tube", contents({})], ["waste", contents({ kind: "mixture", volumeMl: 10, massG: 0.1 })]));
+    const dropped = ledgerChanges(pour, poured).find((change) => change.key === "solid")!;
+    expect(dropped).toMatchObject({ amount: -0.1, lostBy: ["tube"], gainedBy: [] });
+    const dispose = { verb: "transfer", parameters: { sourceInstanceId: "tube", targetInstanceId: "waste" } } as never;
+    expect(knownGap(dispose, dropped, pour)).toBe(KNOWN_GAPS["waste-drops-solid"]);
+    // Into an empty receiver the same loss is no known gap.
+    const intoEmpty = ledgerOf(stateOf(["tube", contents({ kind: "mixture", volumeMl: 5, massG: 0.1 })], ["waste", contents({})]));
+    expect(knownGap(dispose, dropped, intoEmpty)).toBeUndefined();
+    // Every gap's sentence says it is the runtime's, not the step's.
+    expect(Object.values(KNOWN_GAPS).every((gap) => gap.explanation.includes("known gap in the shared runtime's accounting"))).toBe(true);
   });
 
   it("reports a placeholder left in a step's text and a branch the player did not take", async () => {

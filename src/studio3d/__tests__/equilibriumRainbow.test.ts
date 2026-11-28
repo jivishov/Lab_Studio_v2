@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
+import { KNOWN_GAPS } from "../check/conservation";
 import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
 
 /**
@@ -29,11 +30,14 @@ describe("The equilibrium rainbow display, from the qualitative pack's parts", (
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers });
     expect([verdict.completes, verdict.steps]).toEqual([true, 86]);
     // The known warnings: a portion of the cobalt stock carries all of the stock's undissolved 2 g of cobalt chloride
-    // (the runtime moves a vessel's solid whole), and the bench is past the drawing line with seven dropper bottles.
+    // (the runtime moves a vessel's solid whole: its own known gap since M14 of the fidelity review of S00-S20,
+    // 2026-11-27, so it warns and says why), and the bench is past the drawing line with seven dropper bottles.
     expect(verdict.findings.map((finding) => `${finding.severity} ${finding.kind} ${finding.nodeId ?? ""}`.trim())).toEqual([
       ...["cobalt-hot", "cobalt-water", "cobalt-chloride"].map((run) => `warning appears ${run}--take-portion-node`),
       "warning heavy-bench",
     ]);
+    expect(verdict.findings.filter((finding) => finding.kind === "appears")
+      .every((finding) => finding.message.endsWith(KNOWN_GAPS["copied-whole"].explanation))).toBe(true);
 
     const played = autoPlay(built.lab, { answers: { ...answers } });
     expect([played.completes, (played as { stop?: unknown }).stop]).toEqual([true, undefined]);

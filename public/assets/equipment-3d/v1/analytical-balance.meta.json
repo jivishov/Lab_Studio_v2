@@ -101,7 +101,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/analytical_balance.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "b08e558a528ebdb30a3038c83d06e24f94596ad5fc3547fb139c05d238019f93",
+    "sourceHash": "35c622b03e1332526decc9c32c9668a199b02133468af105304a91be03caf165",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

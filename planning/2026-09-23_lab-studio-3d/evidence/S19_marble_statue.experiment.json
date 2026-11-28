@@ -423,10 +423,10 @@
       "label": "Marble to weigh (planned)",
       "unit": "g",
       "kind": "number",
-      "defaultValue": 1.3,
-      "min": 0.5,
-      "max": 2,
-      "help": "About this much is tapped onto the boat for each run. The shipped lab and its rate models use 1.3 g."
+      "defaultValue": 0.29,
+      "min": 0.1,
+      "max": 0.4,
+      "help": "About this much is tapped onto the boat for each run. 0.29 g of calcium carbonate gives the rate models' 70.9 mL of gas at 25 °C; 0.4 g would nearly fill the 100 mL syringe. The shipped 2D lab's 1.3 g would give about 318 mL."
     },
     {
       "id": "acidVolumeMl",
@@ -443,10 +443,10 @@
       "label": "Initial-rate interval",
       "unit": "s",
       "kind": "number",
-      "defaultValue": 15,
+      "defaultValue": 5,
       "min": 5,
       "max": 45,
-      "help": "The rate is the gas collected from time zero to this time, divided by it; it must be a reading time, every 5 s."
+      "help": "The rate is the gas collected from time zero to this time, divided by it; it must be a reading time, every 5 s. The reaction slows as it goes, so the first reading, 5 s, comes closest to the rate at time zero: over 15 s the 6 M run's average is only about 58% of it."
     }
   ],
   "rules": [],
@@ -466,12 +466,12 @@
         40,
         45
       ],
-      "baseMaxVolumeMl": 70,
+      "baseMaxVolumeMl": 70.9,
       "baseRateConstant": 0.055,
       "defaultVariable": "acidConcentration",
       "controlled": {
         "acidVolumeMl": 50,
-        "marbleMassG": 1.3,
+        "marbleMassG": 0.29,
         "acidConcentrationM": 2,
         "chipSize": "medium",
         "temperatureC": 25
@@ -503,12 +503,12 @@
         40,
         45
       ],
-      "baseMaxVolumeMl": 70,
+      "baseMaxVolumeMl": 70.9,
       "baseRateConstant": 0.055,
       "defaultVariable": "acidConcentration",
       "controlled": {
         "acidVolumeMl": 50,
-        "marbleMassG": 1.3,
+        "marbleMassG": 0.29,
         "acidConcentrationM": 4,
         "chipSize": "medium",
         "temperatureC": 25
@@ -540,12 +540,12 @@
         40,
         45
       ],
-      "baseMaxVolumeMl": 70,
+      "baseMaxVolumeMl": 70.9,
       "baseRateConstant": 0.055,
       "defaultVariable": "acidConcentration",
       "controlled": {
         "acidVolumeMl": 50,
-        "marbleMassG": 1.3,
+        "marbleMassG": 0.29,
         "acidConcentrationM": 6,
         "chipSize": "medium",
         "temperatureC": 25
@@ -565,6 +565,6 @@
   ],
   "modelAnswers": {
     "safety-gas-path": "The gas goes along the tube into the syringe, and the plunger moves out to make room, so no pressure builds up in the flask.",
-    "compare-rates": "About 1.7 mL/s in 2 M acid, 2.6 mL/s in 4 M and 3.3 mL/s in 6 M: the more concentrated the acid, the faster the marble reacts. Acid rain is far weaker than any of these, so a statue wears away slowly, but it keeps wearing away for as long as the rain falls on it."
+    "compare-rates": "About 2.0 mL/s in 2 M acid, 3.4 mL/s in 4 M and 4.7 mL/s in 6 M: the more concentrated the acid, the faster the marble reacts. Acid rain is far weaker than any of these, so a statue wears away slowly, but it keeps wearing away for as long as the rain falls on it."
   }
 }

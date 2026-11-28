@@ -106,7 +106,8 @@ const actions = [
       inputLabel: "Balance display for the {{word.solid}} on the boat (g)",
       inputMin: 0,
       inputMinExclusive: true,
-      inputStep: 0.001,
+      // The analytical balance reads to 0.1 mg, as Pack 2's weighings do (the fidelity review of S00-S20, 2026-11-27).
+      inputStep: 0.0001,
       inputRequired: true,
       unit: "g",
     }, {
@@ -171,7 +172,7 @@ const built = partFrom(template, {
   materials: [],
   capacity: [],
   // 0.0100 mol of sodium carbonate (105.9884 g/mol, src/studio3d/chemistry/substances.json, IUPAC 2007 as you chose
-  // on 2026-11-20) is 1.060 g to the balance's 0.001 g: the solid for 100 mL of 0.100 mol/L solution, which Make a
+  // on 2026-11-20) is 1.0599 g to the balance's 0.0001 g, about 1.06 g: the solid for 100 mL of 0.100 mol/L solution, which Make a
   // Solution makes in its 100 mL flask.
   values: { solidMassG: 1.06 },
   settings: [

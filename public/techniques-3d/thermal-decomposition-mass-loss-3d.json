@@ -228,7 +228,7 @@
         "instrumentDefinitionId": "analytical-balance",
         "balanceOperation": "zero",
         "tag": "zero-balance-done",
-        "note": "The empty balance reads 0.000 g."
+        "note": "The empty balance reads 0.0000 g."
       },
       "prerequisites": [],
       "stateChanges": [
@@ -338,7 +338,7 @@
         "inputLabel": "Balance display for the empty crucible and lid (g)",
         "inputMin": 0,
         "inputMinExclusive": true,
-        "inputStep": 0.001,
+        "inputStep": 0.0001,
         "inputRequired": true,
         "unit": "g"
       },
@@ -513,7 +513,7 @@
         "inputLabel": "Balance display for the crucible, lid and mixture (g)",
         "inputMin": 0,
         "inputMinExclusive": true,
-        "inputStep": 0.001,
+        "inputStep": 0.0001,
         "inputRequired": true,
         "unit": "g"
       },
@@ -1385,7 +1385,7 @@
         "inputLabel": "Balance display after the first heating (g)",
         "inputMin": 0,
         "inputMinExclusive": true,
-        "inputStep": 0.001,
+        "inputStep": 0.0001,
         "inputRequired": true,
         "unit": "g"
       },
@@ -1934,7 +1934,7 @@
         "inputLabel": "Balance display after the second heating (g)",
         "inputMin": 0,
         "inputMinExclusive": true,
-        "inputStep": 0.001,
+        "inputStep": 0.0001,
         "inputRequired": true,
         "unit": "g"
       },
@@ -2095,10 +2095,10 @@
       "parameters": {
         "calculationId": "composition-analysis",
         "template": "carbonateMassLossComposition",
+        "sampleMassFrom": "weighings",
         "emptyMassMeasurementId": "empty-crucible-mass",
         "initialMassMeasurementId": "loaded-crucible-mass",
         "finalMassMeasurementId": "final-cooled-crucible-mass",
-        "sampleMassG": "{{config.sampleMassG}}",
         "tolerance": 0.002,
         "reactionEquation": "2 NaHCO3(s) -> Na2CO3(s) + CO2(g) + H2O(g)"
       },
@@ -2163,7 +2163,7 @@
         "id": "zero-balance-node",
         "type": "action",
         "title": "Zero the balance",
-        "description": "With the pan empty and the draft-shield doors closed, check that the balance reads 0.000 g, and press TARE if it does not.",
+        "description": "With the pan empty and the draft-shield doors closed, check that the balance reads 0.0000 g, and press TARE if it does not.",
         "actionId": "zero-balance",
         "config": {},
         "validation": [

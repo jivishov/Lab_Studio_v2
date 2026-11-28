@@ -392,9 +392,6 @@
         "reagentVolumeMl": {
           "setup": "reagentVolumeMl"
         },
-        "precipitateMassG": {
-          "setup": "precipitateMassG"
-        },
         "precipitateObservation": {
           "setup": "precipitateObservation"
         },
@@ -426,6 +423,15 @@
         "product": {
           "substance": "Barium sulfate",
           "soluteId": "barium-sulfate"
+        }
+      },
+      "amounts": {
+        "sampleMgL": {
+          "setup": "sampleMgL"
+        },
+        "reagentMolL": 0.1,
+        "sampleVolumeMl": {
+          "setup": "targetVolumeMl"
         }
       }
     },
@@ -630,14 +636,12 @@
       "help": "Added in three equal portions while stirring."
     },
     {
-      "id": "precipitateMassG",
-      "label": "Barium sulfate mass (the model's value)",
+      "id": "sampleMgL",
+      "label": "Sulfate in the sample",
       "kind": "number",
-      "defaultValue": 0.0121,
-      "unit": "g",
-      "min": 0.0001,
-      "max": 5,
-      "help": "The barium sulfate the sample gives. It is never shown to the student as a measurement."
+      "defaultValue": 250,
+      "unit": "mg/L",
+      "help": "How much sulfate the water sample holds, in milligrams of sulfate ion per litre. The barium sulfate's mass is worked out from it, the sample volume and the barium chloride added (0.10 mol/L)."
     },
     {
       "id": "precipitateObservation",

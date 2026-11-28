@@ -11,9 +11,10 @@ import { readPublic } from "./support/publicFiles";
 
 /**
  * A precipitate's mass worked out from amounts (composable 3D plan, stage S17, step 6, 2026-11-20; Emil's yes to all
- * four parts of `proposals/C3D_WORKED_OUT_MASS_DESIGN.md`). The shipped experiments type their mass and are not
- * changed; these tests turn the working out on in copies of them, through the Studio's own edits, and build them
- * the way the Studio does (with the parts library's declarations).
+ * four parts of `proposals/C3D_WORKED_OUT_MASS_DESIGN.md`). The shipped hard-water experiment types its mass and is
+ * not changed; these tests turn the working out on in copies of it, through the Studio's own edits, and build them
+ * the way the Studio does (with the parts library's declarations). The shipped sulfate experiment works its mass out
+ * since the fidelity review of S00-S20 sourced the barium chloride's strength (M12, 2026-11-27).
  *
  * - The Studio offers the switch on the precipitation part, with the reaction's sourced defaults and the sample
  *   volume the measuring part follows.
@@ -152,13 +153,22 @@ describe("building an experiment that works the mass out", () => {
     expect(studio.diagnostics.find((entry) => runsOut.test(entry.message))).toMatchObject({ instanceId: PART, slotId: MASS });
   });
 
-  it("asks for the barium chloride's strength, which no source gives, and then gives milestone B's 0.0121 g", async () => {
+  it("works the shipped sulfate experiment's mass out with the sourced 0.10 mol/L barium chloride: milestone B's 0.0121 g", async () => {
+    // The barium chloride's strength had no source until the fidelity review of S00-S20 (M12, 2026-11-27), and the
+    // Studio asked for it; the chemistry table now gives 0.10 mol/L from general-chemistry gravimetric sulfate
+    // procedures, and the shipped experiment works its mass out at the defaults.
     const view = workedOutView(sulfate, PART, catalogueTechnique(catalogue, sulfate.parts.find((entry) => entry.instanceId === PART)!.part)!)!;
     expect(view.reaction.id).toBe("barium-sulfate-precipitation");
-    expect(view.starting).toEqual({ sampleMgL: 250, sampleVolumeMl: { setup: "targetVolumeMl" } });
-    const on = startWorkingOut(sulfate, PART, MASS, view.starting);
-    expect(errors(await build(on))).toContain("Barium chloride concentration needs a value.");
-    expect(massIn(await built(setAmount(on, PART, "reagentMolL", 0.1)))).toBe(0.0121);
+    expect(view.starting).toEqual({ sampleMgL: 250, reagentMolL: 0.1, sampleVolumeMl: { setup: "targetVolumeMl" } });
+    expect(view).toMatchObject({ on: true, held: true, result: { ok: true, massG: 0.0121 } });
+    const result = await built(sulfate);
+    expect(massIn(result)).toBe(0.0121);
+    expect(result.summary.workedOut).toEqual([expect.objectContaining({
+      instanceId: PART, slotId: MASS, reaction: "barium-sulfate-precipitation", amounts: { sampleMgL: 250, reagentMolL: 0.1, sampleVolumeMl: 20 },
+    })]);
+    // At class time the mass follows the sample volume (rounded to the balance's 0.0001 g).
+    expect(massIn(await built(sulfate, { targetVolumeMl: "25" }))).toBe(0.0152);
+    expect(massIn(await built(sulfate, { targetVolumeMl: "10" }))).toBe(0.0061);
   });
 });
 

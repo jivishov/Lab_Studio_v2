@@ -268,7 +268,8 @@ describe("working out the mass of solid", () => {
     ]);
     expect(amountTexts(sulfate).map((text) => [text.label, text.defaultValue])).toEqual([
       ["Sulfate in the sample", 250],
-      ["Barium chloride concentration", undefined],
+      // Sourced since the fidelity review of S00-S20 (M12, 2026-11-27): general-chemistry gravimetric sulfate procedures.
+      ["Barium chloride concentration", 0.1],
       ["Sample volume", undefined],
     ]);
     // Every default names its source in the reaction table.

@@ -11,7 +11,7 @@
       "vertices": 6489,
       "materials": 8,
       "textures": 0,
-      "bytes": 91744
+      "bytes": 92008
     },
     {
       "id": "beaker-100ml",
@@ -270,12 +270,12 @@
     {
       "id": "erlenmeyer-flask-125ml",
       "file": "erlenmeyer-flask-125ml.glb",
-      "triangles": 12867,
+      "triangles": 12875,
       "draws": 3,
-      "vertices": 8129,
+      "vertices": 8139,
       "materials": 3,
       "textures": 0,
-      "bytes": 80360
+      "bytes": 79992
     },
     {
       "id": "erlenmeyer-flask-250ml",
@@ -285,7 +285,7 @@
       "vertices": 10355,
       "materials": 3,
       "textures": 0,
-      "bytes": 96192
+      "bytes": 96756
     },
     {
       "id": "filter-paper",
@@ -373,7 +373,7 @@
       "vertices": 4960,
       "materials": 3,
       "textures": 0,
-      "bytes": 49984
+      "bytes": 50000
     },
     {
       "id": "graduated-cylinder-25ml",

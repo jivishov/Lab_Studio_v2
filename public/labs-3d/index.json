@@ -828,6 +828,10 @@
             "instanceId": "measuring-volume",
             "slotId": "pourVolumeMl",
             "offset": -1
+          },
+          {
+            "instanceId": "hard-water-precipitation",
+            "amount": "sampleVolumeMl"
           }
         ]
       },
@@ -876,18 +880,16 @@
         ]
       },
       {
-        "id": "precipitateMassG",
-        "label": "Barium sulfate mass (the model's value)",
+        "id": "sampleMgL",
+        "label": "Sulfate in the sample",
         "kind": "number",
-        "defaultValue": 0.0121,
-        "unit": "g",
-        "min": 0.0001,
-        "max": 5,
-        "help": "The barium sulfate the sample gives. It is never shown to the student as a measurement.",
+        "defaultValue": 250,
+        "unit": "mg/L",
+        "help": "How much sulfate the water sample holds, in milligrams of sulfate ion per litre. The barium sulfate's mass is worked out from it, the sample volume and the barium chloride added (0.10 mol/L).",
         "targets": [
           {
             "instanceId": "hard-water-precipitation",
-            "slotId": "precipitateMassG"
+            "amount": "sampleMgL"
           }
         ]
       },
@@ -986,6 +988,21 @@
         "plus": 1,
         "atMost": "reagent-beaker-1-volume",
         "message": "The working portion must hold the reagent added and 1 mL more for the dropping pipette."
+      }
+    ],
+    "workedOut": [
+      {
+        "instanceId": "hard-water-precipitation",
+        "slotId": "precipitateMassG",
+        "reaction": "barium-sulfate-precipitation",
+        "amounts": {
+          "sampleMgL": 250,
+          "reagentMolL": 0.1,
+          "sampleVolumeMl": 20
+        },
+        "reagentVolumeSlot": "reagentVolumeMl",
+        "min": 0.0001,
+        "max": 5
       }
     ]
   }

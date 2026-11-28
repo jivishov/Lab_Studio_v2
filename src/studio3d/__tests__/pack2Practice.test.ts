@@ -80,10 +80,14 @@ describe("Pack 2 3D practice versions", () => {
   });
 
   it("Heat and Reweigh works out the configured composition from the recorded masses", () => {
-    const { state } = playTo("thermal-decomposition-mass-loss-practice");
+    const { technique, state } = playTo("thermal-decomposition-mass-loss-practice");
     const value = (calculationId: string) => state.calculations.find((entry) => entry.id === calculationId)?.value;
     expect(value("composition-analysis")).toBeCloseTo(0.443, 3);
     expect(value("composition-analysis-nahco3-percent")).toBeCloseTo(60, 0);
+    // The composition is worked out for the weighed sample, not the planned one (M11, 2026-11-27).
+    const calculation = technique.actions.find((action) => action.id === "calculate-composition")!;
+    expect(calculation.parameters).toMatchObject({ sampleMassFrom: "weighings", emptyMassMeasurementId: "empty-crucible-mass" });
+    expect(calculation.parameters).not.toHaveProperty("sampleMassG");
   });
 
   it("offers Submit again after a wrong calculation, and takes the corrected one (2026-10-10)", () => {
@@ -150,14 +154,17 @@ describe("Pack 2 3D practice versions", () => {
     }
   });
 
-  it("reads Pack 2's analytical-balance weighings to 0.0001 g, and Heat and Reweigh's to 0.001 g (Pack 3 decision 9)", () => {
+  it("reads Pack 2's analytical-balance weighings to 0.0001 g (Pack 3 decision 9), Heat and Reweigh's too since the fidelity review", () => {
     const steps = (id: string) => load(id).actions.filter((action) => action.verb === "weigh").map((action) => [action.id, action.parameters.inputStep]);
     expect(steps("filtration-practice")).toEqual([["weigh-paper", 0.0001]]);
     expect(steps("drying-practice")).toEqual([["weigh-glass", 0.0001], ["weigh-combined", 0.0001]]);
-    expect(new Set(steps("thermal-decomposition-mass-loss-practice").map(([, step]) => step))).toEqual(new Set([0.001]));
+    expect(new Set(steps("thermal-decomposition-mass-loss-practice").map(([, step]) => step))).toEqual(new Set([0.0001]));
+    // Weigh a Solid is not in Pack 2, but weighs on the same balance.
+    const weighSolid = readRepoJson("public/techniques-3d/weighing-practice.json") as TechniqueDefinition;
+    expect(weighSolid.actions.filter((action) => action.verb === "weigh").map((action) => action.parameters.inputStep)).toEqual([0.0001]);
     const zero = (id: string) => load(id).actions.find((action) => action.atomId === "atom.observe.zero-empty-balance")!.parameters.note;
     expect(zero("drying-practice")).toBe("The empty balance reads 0.0000 g.");
-    expect(zero("thermal-decomposition-mass-loss-practice")).toBe("The empty balance reads 0.000 g.");
+    expect(zero("thermal-decomposition-mass-loss-practice")).toBe("The empty balance reads 0.0000 g.");
   });
 
   it("Dry and Weigh keeps the oven door shut while the solid is broken up and while it cools", () => {

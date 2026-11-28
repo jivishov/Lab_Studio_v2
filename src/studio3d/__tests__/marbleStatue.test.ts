@@ -7,9 +7,10 @@ import { roundedResults } from "./support/runState";
 /**
  * How Long Will That Marble Statue Last? (stage S19, the temperature-and-time pack, 2026-11-26): the shipped
  * marble-statue-kinetics lab's three acid runs built from catalogue parts. Safety, then for 2 M, 4 M and 6 M acid in
- * turn 1.3 g of marble weighed, 50 mL of acid measured into a flask at the gas syringe, the marble tipped in and the
+ * turn 0.29 g of marble weighed, 50 mL of acid measured into a flask at the gas syringe, the marble tipped in and the
  * stopper with its delivery tube seated, the gas volume read every 5 s from the shipped lab's rate model for that
- * acid, and the initial rate over 15 s worked out; then the three rates compared (C3D_S19_TEMPERATURE_EVIDENCE.md).
+ * acid, and the initial rate over 5 s worked out; then the three rates compared (C3D_S19_TEMPERATURE_EVIDENCE.md).
+ * The marble, the plateau and the interval changed with the fidelity review of S00-S20 (M13, 2026-11-27).
  */
 const SAVED = "S19_marble_statue.experiment.json";
 
@@ -27,12 +28,13 @@ describe("The marble statue, from the temperature-and-time pack's parts", () => 
 
     const played = autoPlay(built.lab, { answers: { ...answers } });
     expect([played.completes, (played as { stop?: unknown }).stop]).toEqual([true, undefined]);
-    // The shipped lab's gas-syringe models: 70 mL at most, V = 70(1 - e^(-0.055 f t)) with f 0.55, 1 and 1.45 for
-    // 2 M, 4 M and 6 M acid, so 25.5, 39.3 and 48.8 mL after 15 s.
+    // The shipped lab's gas-syringe models with 0.29 g of marble: 70.9 mL at most (0.29 g of calcium carbonate at
+    // 24.47 L/mol), V = 70.9(1 - e^(-0.055 f t)) with f 0.55, 1 and 1.45 for 2 M, 4 M and 6 M acid, so 10.0, 17.0 and
+    // 23.3 mL after 5 s.
     expect(roundedResults(played.state)).toEqual([
-      ["run-2m--initial-rate", 1.7, true],
-      ["run-4m--initial-rate", 2.62, true],
-      ["run-6m--initial-rate", 3.253, true],
+      ["run-2m--initial-rate", 2, true],
+      ["run-4m--initial-rate", 3.4, true],
+      ["run-6m--initial-rate", 4.66, true],
     ]);
   });
 });

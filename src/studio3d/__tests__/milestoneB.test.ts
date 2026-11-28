@@ -23,8 +23,8 @@ import { readPublic } from "./support/publicFiles";
  * - another sample volume on the "Before you start" page changes the answer as the formula says;
  * - the filtrate goes into the waste beaker labelled "Barium waste", never down the sink (decision C4);
  * - it ships, its id aside, as the Studio saved it, and the student route plays it to the same answer (decision C5);
- *   since the fidelity review of S00-S20 (2026-11-27), the shipped copy also has the review's text and a closing
- *   "Barium waste" step.
+ *   since the fidelity review of S00-S20 (2026-11-27), the shipped copy also has the review's text, a closing
+ *   "Barium waste" step, and the barium sulfate's mass worked out from the sample (M12).
  *
  * The numbers below are the design's, worked out by hand there: 0.0121 g of barium sulfate × 96.06 ÷ 233.39 ×
  * 1,000,000 ÷ the sample's volume in mL, to two decimal places.
@@ -170,16 +170,32 @@ describe("Milestone B: the sulfate experiment the Studio saved", () => {
     // The fidelity review of S00-S20 (2026-11-27) changed the shipped copy, and the Studio's saved copy stays as the
     // record. The description says what the classroom method leaves out, the molar masses cite the 3D chemistry
     // tables, the drying help no longer cites Investigation 3 (M5, M12), a closing step puts the barium waste away
-    // (M12), and the first rule names the receiving flask and adds what the run puts in it (M7). Nothing else differs.
+    // (M12), and the first rule names the receiving flask and adds what the run puts in it (M7). The barium sulfate's
+    // mass is worked out from the sulfate level, the sample volume and 0.10 mol/L barium chloride (S17's amounts),
+    // in place of the typed model value (M12, the sourced strength, 2026-11-27). Nothing else differs.
     const shippedDocument = (await readPublic("labs-3d/documents", `${SHIPPED}.json`)) as ExperimentDocument;
+    const MASS_FIELDS = new Set(["precipitateMassG", "sampleMgL"]);
     const unreviewed = (document: ExperimentDocument) => JSON.parse(JSON.stringify(
-      { ...document, id: SHIPPED, description: "", steps: [], rules: document.rules.map(({ plus: _plus, vessel: _vessel, ...rule }) => rule) },
+      {
+        ...document, id: SHIPPED, description: "", steps: [],
+        rules: document.rules.map(({ plus: _plus, vessel: _vessel, ...rule }) => rule),
+        setup: document.setup.filter((field) => !MASS_FIELDS.has(field.id)),
+        parts: document.parts.map(({ amounts: _amounts, ...part }) => ({
+          ...part, values: Object.fromEntries(Object.entries(part.values).filter(([slot]) => slot !== "precipitateMassG")),
+        })),
+      },
       (key, value) => (key === "source" || key === "help" ? undefined : value),
     ));
     expect(unreviewed(shippedDocument)).toEqual(unreviewed(saved));
     expect(shippedDocument.rules.map((rule) => [rule.plus, rule.vessel])).toEqual([[37.25, "erlenmeyer-flask-250ml-1"], [1, undefined]]);
     expect(shippedDocument.description).toContain("This is a simplified version of the standard method");
     expect(shippedDocument.steps?.map((group) => [group.after, group.steps.map((step) => step.id)])).toEqual([["hard-water-calculation", ["barium-waste"]]]);
+    const precipitation = shippedDocument.parts.find((part) => part.instanceId === "hard-water-precipitation")!;
+    expect(precipitation.amounts).toEqual({ sampleMgL: { setup: "sampleMgL" }, reagentMolL: 0.1, sampleVolumeMl: { setup: "targetVolumeMl" } });
+    expect(precipitation.values).not.toHaveProperty("precipitateMassG");
+    // The sulfate level's field stands where the typed mass's field stood.
+    expect(shippedDocument.setup.map((field) => field.id)).toEqual(saved.setup.map((field) => (field.id === "precipitateMassG" ? "sampleMgL" : field.id)));
+    expect(shippedDocument.setup.find((field) => field.id === "sampleMgL")).toMatchObject({ kind: "number", defaultValue: 250, unit: "mg/L" });
     // `#/3d/play/<labId>` builds the shipped copy under the bundled policy, making the parts the document specialises
     // from the document (gap 6). It must give the Studio build's steps and answer.
     const { labs3d } = await useBundledFiles();
@@ -191,6 +207,12 @@ describe("Milestone B: the sulfate experiment the Studio saved", () => {
       const played = autoPlay(lab);
       expect(played.completes).toBe(true);
       expect(resultOf(played.state)).toMatchObject({ value: 249.01, expected: 249.01, passed: true });
+      // Worked out, the mass follows the sample volume, so the answer stays near the sample's 250 mg/L; the mass is
+      // rounded to the analytical balance's 0.0001 g (0.0152 g at 25 mL, 0.0061 g at 10 mL).
+      for (const [volume, expected] of [["25", 250.24], ["10", 251.07]] as const) {
+        const other = await labs3d.loadLab3D(summary, { ...lab3DDefaults(summary), targetVolumeMl: volume });
+        expect(resultOf(autoPlay(other.lab).state), `${volume} mL`).toMatchObject({ expected, passed: true });
+      }
     } finally {
       releaseBundledFiles();
     }

@@ -19,13 +19,17 @@ const WASH = "reagent-bottle-1";
 const LOWER = "beaker-250ml-2";
 const UPPER = "erlenmeyer-flask-250ml-1";
 
-// Played alone: about 1.5 g of the Quick Ache powder in ethyl acetate, the binder still undissolved.
+// Played alone: 0.20 g of the Quick Ache powder (80% acetaminophen, 15% binder, 5% acidic component, as the S19
+// experiment's bottle) in 25 mL of ethyl acetate, the binder still undissolved. Acetaminophen dissolves to 9.45 g per
+// kg of ethyl acetate at 25 °C (Granberg and Rasmuson, J. Chem. Eng. Data 1999, 44, 1391), so 25 mL (22.5 g at
+// 0.9003 g/mL) holds about 0.21 g: 0.16 g dissolves. It was 1.2 g, about six times too much, until the fidelity review
+// of S00-S20 (M13, 2026-11-27).
 const sampleSolution = {
   label: "Quick Ache sample in ethyl acetate", kind: "mixture", visualState: "cloudy-liquid",
   solutes: [
-    { id: "qar-sucrose-binder", label: "Sucrose binder", amount: 0.225, unit: "g" },
-    { id: "qar-acetaminophen", label: "Acetaminophen", amount: 1.2, unit: "g" },
-    { id: "qar-unidentified-acidic-component", label: "Unidentified acidic component", amount: 0.075, unit: "g" },
+    { id: "qar-sucrose-binder", label: "Sucrose binder", amount: 0.03, unit: "g" },
+    { id: "qar-acetaminophen", label: "Acetaminophen", amount: 0.16, unit: "g" },
+    { id: "qar-unidentified-acidic-component", label: "Unidentified acidic component", amount: 0.01, unit: "g" },
   ],
 };
 const washSolution = { label: "10% sodium hydrogen carbonate solution", kind: "solution", visualState: "clear-solution", solutes: [] };
@@ -96,8 +100,13 @@ const actions = [
     inputLabel: "Your teacher's mixing, venting and settling instructions", inputOptions: ["instructions-read"], inputRequired: true,
     tag: "extraction-controls-read",
   }, { evidence: ["configuration"], interaction: { type: "recordNotebook", valueParameter: "inputKey" }, success: "Instructions read." }),
-  operation("mix", "mix", `Stopper the {{noun.${FUNNEL}}}, invert it and mix gently`, "The two liquids have been mixed.", "charge-wash"),
-  operation("vent", "vent", `Vent the {{noun.${FUNNEL}}}`, "The pressure is released.", "mix"),
+  // Vented at once after the first inversion, the funnel still inverted, and now and then while mixing, the stem
+  // never pointed at anyone: Nichols, Organic Chemistry Laboratory Techniques, 4.6 "Step-by-Step Procedures for
+  // Extractions" (LibreTexts), steps 8 and 9 and its safety note. Before, the student vented only once mixing was done,
+  // though the sodium hydrogen carbonate wash gives carbon dioxide with the acidic component (the fidelity review of
+  // S00-S20, M13, 2026-11-27). The runtime's controls stay one mix and one vent; the steps' words carry the timing.
+  operation("mix", "mix", `Stopper the {{noun.${FUNNEL}}}, invert it, vent it at once, and mix gently`, "The two liquids have been mixed, with the gas let out as it formed.", "charge-wash"),
+  operation("vent", "vent", `Vent the {{noun.${FUNNEL}}} until no more gas escapes`, "The pressure is released.", "mix"),
   operation("settle", "settle", "Let the layers settle", "The layers have settled.", "vent"),
   {
     ...action("inspect-layers", "observe", "Look at the settled layers", {
@@ -133,8 +142,9 @@ const nodes = [
   node("charge-organic", "Fill the funnel", `With the stopcock closed, pour all of the {{word.organic}} from the {{item.${SAMPLE}}} into the {{item.${FUNNEL}}}.`),
   node("charge-wash", "Add the wash", `Pour {{config.washVolumeMl}} mL of the {{word.wash}} from the {{item.${WASH}}} into the {{noun.${FUNNEL}}}.`),
   node("read-controls", "Read the instructions", "Read how your teacher wants the funnel mixed, vented and left to settle, and how to recover an emulsion.", { notebookTag: "extraction-controls-read" }),
-  node("mix", "Mix", `Put the stopper in, hold it with one hand and the stopcock with the other, and invert the {{noun.${FUNNEL}}} gently a few times.`),
-  node("vent", "Vent", "With the stem pointing up and away from everyone, open the stopcock briefly to let the gas out, then close it."),
+  node("mix", "Mix and vent",
+    `Put the stopper in, hold it with one hand and the stopcock with the other, and invert the {{noun.${FUNNEL}}}. At once, with the stem pointing up and away from everyone, open the stopcock to let the gas out, then close it. Mix by inverting gently a few more times, stopping now and then to vent the same way.`),
+  node("vent", "Vent a last time", "With the stem pointing up and away from everyone, open the stopcock again, and close it once no more gas escapes."),
   node("settle", "Let it settle", `Stand the {{noun.${FUNNEL}}} back in its ring, take the stopper out and wait for two layers.`),
   node("inspect-layers", "Look at the layers", "Look at the funnel and record whether there are two clear layers, an emulsion, or no clear boundary yet."),
   node("identify-layers", "Which layer is which?",

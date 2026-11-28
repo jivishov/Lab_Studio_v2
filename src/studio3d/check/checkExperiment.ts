@@ -7,13 +7,17 @@ import { autoPlay, type AutoPlayStop } from "./autoPlay";
 import { listText } from "../experiment/words";
 import { HEAVY_BENCH, SLOW_BENCH, type BenchLine } from "./benchBudget";
 import { benchCost, type BenchCost } from "./benchCost";
-import { formatAmount, isDeclaredChange, ledgerChanges, ledgerOf, type Ledger, type LedgerChange } from "./conservation";
+import { formatAmount, isDeclaredChange, knownGap, ledgerChanges, ledgerOf, type KnownGap, type Ledger, type LedgerChange } from "./conservation";
 
 /**
  * Judges a built 3D experiment (stage S03 of the composable 3D plan, 2026-11-10): plays it with the automatic
  * player and reports, in sentences a teacher can read, where it stops, material that appears or vanishes, kinds
  * of equipment with no 3D model, items that do not fit on the shelf, placeholders left in the text, and steps the
  * player did not check. "Completes" is only ever said about the one path the player walked.
+ *
+ * Material that appears or vanishes is an error, which blocks the experiment, unless it is one of the runtime's own
+ * known accounting gaps (`KNOWN_GAPS` in `conservation.ts`), which stays a warning that says why (M14 of the fidelity
+ * review of S00-S20, decided 2026-11-27: conservation blocks 3D once its leaks are owned; before, it only warned).
  */
 
 /** Every kind of finding. A later stage adds a kind with one line here (S14 "cannot-show", S18 "heavy-bench"). */
@@ -239,7 +243,7 @@ export const runExperimentChecks = (
   // declaration would excuse, is lost in the step's sum. Those found since the last completed step wait here, by
   // line and direction, and are reported with it only where the step's own totals do not already show them.
   let actionLedger: Ledger | undefined;
-  let within = new Map<string, LedgerChange & { move: boolean }>();
+  let within = new Map<string, LedgerChange & { move: boolean; gap?: KnownGap }>();
   const names = (ids: string[]) => ids.map((id) => labels.get(id) ?? id).join(", ");
   const directionOf = (change: LedgerChange) => `${change.key}:${change.amount > 0 ? "+" : "-"}`;
   const whereItWent = (change: LedgerChange) => {
@@ -258,10 +262,12 @@ export const runExperimentChecks = (
           if (isDeclaredChange(action, change)) continue;
           const id = `${action ? "step" : "move"}:${directionOf(change)}`;
           const seen = within.get(id);
+          const gap = knownGap(action, change, actionLedger);
+          // Changes summed under one line and direction stay a known gap only while every one of them is that gap.
           within.set(id, seen
             ? { ...seen, amount: seen.amount + change.amount, lostBy: [...new Set([...seen.lostBy, ...change.lostBy])],
-              gainedBy: [...new Set([...seen.gainedBy, ...change.gainedBy])] }
-            : { ...change, move: !action });
+              gainedBy: [...new Set([...seen.gainedBy, ...change.gainedBy])], gap: seen.gap && gap?.id === seen.gap.id ? seen.gap : undefined }
+            : { ...change, move: !action, ...(gap ? { gap } : {}) });
         }
       }
       actionLedger = next;
@@ -292,21 +298,23 @@ export const runExperimentChecks = (
         for (const change of ledgerChanges(ledger, next)) {
           if (isDeclaredChange(action, change)) continue;
           shown.add(directionOf(change));
+          const gap = knownGap(action, change, ledger);
           findings.push({
-            severity: "warning",
+            severity: gap ? "warning" : "error",
             kind: change.amount > 0 ? "appears" : "vanishes",
-            message: `At ${stepName(built, node.id)}, ${whereItWent(change)}.`,
+            message: `At ${stepName(built, node.id)}, ${whereItWent(change)}.${gap ? ` ${gap.explanation}` : ""}`,
             ...located(built, node.id),
           });
         }
         for (const change of within.values()) {
           if (shown.has(directionOf(change))) continue;
+          const where = change.move
+            ? `As the items were set out for ${stepName(built, node.id)}, ${whereItWent(change)}.`
+            : `During ${stepName(built, node.id)}, ${whereItWent(change)}, though the step's own totals do not show it.`;
           findings.push({
-            severity: "warning",
+            severity: change.gap ? "warning" : "error",
             kind: change.amount > 0 ? "appears" : "vanishes",
-            message: change.move
-              ? `As the items were set out for ${stepName(built, node.id)}, ${whereItWent(change)}.`
-              : `During ${stepName(built, node.id)}, ${whereItWent(change)}, though the step's own totals do not show it.`,
+            message: change.gap ? `${where} ${change.gap.explanation}` : where,
             ...located(built, node.id),
           });
         }

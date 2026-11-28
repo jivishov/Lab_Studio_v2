@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
+import { KNOWN_GAPS } from "../check/conservation";
 import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
 import { results } from "./support/runState";
 
@@ -28,11 +29,13 @@ describe("The hard water analysis, from the vacuum pack's parts", () => {
     const answers = saved.modelAnswers ?? {};
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers });
     expect([verdict.completes, verdict.steps]).toEqual([true, 240]);
-    // The ledger's one known warning: the precipitation step moves the carbonate solution's volume but not its
-    // dissolved salt. (Wetting each paper drains into the side-arm flask since C2.)
+    // The ledger's one known warning: filling the dropping pipette copies the carbonate reagent's dissolved salt
+    // instead of sharing it out by volume, the runtime's own known gap since M14 of the fidelity review of S00-S20
+    // (2026-11-27), so it warns and says why. (Wetting each paper drains into the side-arm flask since C2.)
     expect(verdict.findings.map((finding) => `${finding.severity} ${finding.kind} ${finding.nodeId}`)).toEqual([
       "warning appears precipitate-practice--fill-dropping-pipette-node",
     ]);
+    expect(verdict.findings[0].message.endsWith(KNOWN_GAPS["copied-whole"].explanation)).toBe(true);
 
     const played = autoPlay(built.lab, { answers: { ...answers } });
     expect([played.completes, (played as { stop?: unknown }).stop]).toEqual([true, undefined]);

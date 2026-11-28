@@ -617,9 +617,9 @@
         "models": {},
         "configuration": {
           "reagentVolumeMl": 20,
-          "precipitateMassG": 0.0121,
           "precipitateObservation": "A white precipitate forms where the barium chloride meets the sample.",
-          "completenessObservation": "No new cloudiness where the drop meets the clear liquid."
+          "completenessObservation": "No new cloudiness where the drop meets the clear liquid.",
+          "precipitateMassG": 0.0121
         }
       }
     },

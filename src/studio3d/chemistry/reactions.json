@@ -40,6 +40,11 @@
       "citation": "40 CFR 143.3, the US EPA's secondary drinking-water levels, as the sulfate experiment's default uses it (evidence/C3D_S12_MILESTONE_B_EVIDENCE.md)",
       "url": "",
       "says": "Sulfate: 250 mg/L, a guideline for taste, not an enforceable limit."
+    },
+    "general-chemistry-barium-chloride": {
+      "citation": "Santa Monica College, Chemistry 11, Experiment 7, \"Gravimetric Analysis\" of an unknown sulfate (Online Chemistry Lab Manual, LibreTexts), procedure step 4; the same strength in \"Gravimetric Determination of Sulfate in an Unknown Solution\" (an analytical-chemistry handout, tsfx.edu.au), procedure step 3. A general chemistry course is the level of AP Chemistry (the fidelity review of S00-S20, M12, 2026-11-27)",
+      "url": "https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/General_Chemistry_Labs/Online_Chemistry_Lab_Manual/Chem_11_Experiments/07:_Gravimetric_Analysis_(Experiment)",
+      "says": "25 mL of 0.1 M barium chloride is added slowly, in excess, to the hot sulfate solution; the second handout uses 50.0 mL of 0.10 M barium chloride for each sample."
     }
   },
   "reactions": [
@@ -103,7 +108,8 @@
         "reagent": {
           "reactant": "barium-chloride",
           "label": "Barium chloride concentration",
-          "noDefault": "No source on this computer gives the barium chloride solution's strength (milestone B: \"No concentration is given for the barium chloride solution\"), so the Studio asks the teacher (Emil, 2026-11-20)."
+          "defaultMolL": 0.1,
+          "defaultSource": "general-chemistry-barium-chloride"
         }
       },
       "equationSource": "epa-375-3",

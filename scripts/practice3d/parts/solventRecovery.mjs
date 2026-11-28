@@ -20,10 +20,12 @@ const RECEIVER = "beaker-250ml-1";
 const GLASS = "watch-glass-1";
 const BALANCE = "analytical-balance-1";
 
-// Played alone: the Quick Ache upper layer, acetaminophen in ethyl acetate.
+// Played alone: the Quick Ache upper layer, acetaminophen in ethyl acetate: the 0.16 g that Separate Two Layers' sample
+// holds when it is played alone, which its 25 mL dissolve (about 0.21 g at 25 °C). It was 1.2 g, more than 28 mL of
+// ethyl acetate holds, until the fidelity review of S00-S20 (M13, 2026-11-27).
 const fraction = {
   label: "Ethyl acetate layer", kind: "solution", visualState: "separated-fraction",
-  solutes: [{ id: "qar-acetaminophen", label: "Acetaminophen", amount: 1.2, unit: "g" }],
+  solutes: [{ id: "qar-acetaminophen", label: "Acetaminophen", amount: 0.16, unit: "g" }],
 };
 const dryingAgent = {
   label: "Anhydrous magnesium sulfate", kind: "solid", visualState: "powder",

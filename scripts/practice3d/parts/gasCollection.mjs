@@ -29,12 +29,21 @@ const BOAT = "weigh-boat-1";
 const MODEL = "marble-gas-syringe-model";
 const FLASK_KIND = "erlenmeyer-flask-250ml";
 
-// 4 M hydrochloric acid, 100 mL in a reagent bottle (0.400 mol), the 2D technique's guided concentration; and the
-// guided 1.3 g of marble chips on the boat, as Weigh a Solid leaves them, when the part is played alone.
+// The marble and the most gas it gives (the fidelity review of S00-S20, M13, 2026-11-27). The 2D technique's 1.3 g of
+// calcium carbonate gives about 318 mL of carbon dioxide, three times the 100 mL syringe, against its model's 70 mL.
+// 0.29 g (0.002897 mol at 100.0869 g/mol, chemistry/substances.json) gives 70.9 mL at 25 °C and 1 atm, the model's
+// temperature: RT/p is 24.47 L/mol (CODATA 2022 R). The acid stays in excess: 50 mL of even 2 M acid is 0.10 mol of
+// HCl, against the 0.0058 mol the marble uses. The marble is taken as calcium carbonate, and all the gas reaches
+// the syringe.
+const MARBLE_G = 0.29;
+const PLATEAU_ML = 70.9;
+
+// 4 M hydrochloric acid, 100 mL in a reagent bottle (0.400 mol), the 2D technique's guided concentration; and
+// 0.29 g of marble chips on the boat, as Weigh a Solid leaves them, when the part is played alone.
 const ACID = { label: "4 M hydrochloric acid", kind: "solution", visualState: "clear-liquid",
   solutes: [{ id: "hydrochloric-acid", label: "Hydrochloric acid", amount: 0.4, unit: "mol" }] };
-const MARBLE = { ...emptyContents(), kind: "solid", label: "Marble chips", massG: 1.3,
-  solutes: [{ id: "marble", label: "Marble chips", amount: 1.3, unit: "g" }], visualState: "solid" };
+const MARBLE = { ...emptyContents(), kind: "solid", label: "Marble chips", massG: MARBLE_G,
+  solutes: [{ id: "marble", label: "Marble chips", amount: MARBLE_G, unit: "g" }], visualState: "solid" };
 
 const equipment = [
   item(SYRINGE, "gas-syringe", "Gas syringe", undefined, "workbench"),
@@ -176,7 +185,7 @@ const nodes = [
     "Read the syringe every 5 s from time zero and record the gas volumes. On this bench the readings come from the run's rate model, not a real syringe.",
     { action: "record-series" }),
   node("calculate-rate", "Work out the initial rate",
-    "Work out the initial rate: the gas collected from time zero to {{config.rateIntervalS}} s, divided by that time, in mL per second.",
+    "Work out the initial rate: the gas collected from time zero to {{config.rateIntervalS}} s, divided by that time, in mL per second. The reaction slows as the marble is used up, so this average falls below the rate at time zero; the shorter the interval, the closer it comes.",
     { calculationId: "initial-rate" }, "calculation"),
   node("remove-stopper", "Take the stopper out", `Take the {{noun.${STOPPER}}} out of the flask and set it on the bench.`),
   node("clear-flask", "Clear the seat",
@@ -208,16 +217,16 @@ const definition = technique({
   ],
 });
 // The part binds the reaction's rate model through its slot, as the shipped technique does, and carries its own copy:
-// the 2D technique's guided 4 M model.
+// the 2D technique's guided 4 M model, with the marble and plateau above in place of its 1.3 g and 70 mL.
 definition.composition.modelSlots = [{ id: MODEL, kind: "kinetics", sourceModelId: MODEL, required: true }];
 definition.kineticsModels = [{
   id: MODEL,
   type: "gasSyringe",
   timepointsS: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45],
-  baseMaxVolumeMl: 70,
+  baseMaxVolumeMl: PLATEAU_ML,
   baseRateConstant: 0.055,
   defaultVariable: "acidConcentration",
-  controlled: { acidVolumeMl: 50, marbleMassG: 1.3, acidConcentrationM: 4, chipSize: "medium", temperatureC: 25 },
+  controlled: { acidVolumeMl: 50, marbleMassG: MARBLE_G, acidConcentrationM: 4, chipSize: "medium", temperatureC: 25 },
   conditions: [{ id: "guided-configuration", label: "Guided simulator configuration", variable: "acidConcentration",
     acidConcentrationM: 4, chipSize: "medium", temperatureC: 25, rateFactor: 1 }],
 }];
@@ -250,16 +259,18 @@ const built = partFrom(template, {
     { itemId: FLASK, slots: ["acidVolumeMl"] },
   ],
   values: {
-    // The 2D technique's guided configuration (marble-statue-kinetics.json): 50 mL of acid, the rate over 0 to 15 s.
+    // The 2D technique's guided configuration (marble-statue-kinetics.json): 50 mL of acid. The rate is taken over the
+    // first reading, 0 to 5 s, not the 2D technique's 0 to 15 s: over 15 s the average is about 68% of the model's
+    // slope at time zero (70.9 mL × 0.055 per s), and over 5 s about 87% (the fidelity review of S00-S20, M13, 2026-11-27).
     acidVolumeMl: 50,
-    rateIntervalS: 15,
+    rateIntervalS: 5,
     seriesLabel: "Gas volume, 4 M acid",
   },
   settings: [
     { slot: "acidVolumeMl", label: "Acid measured", unit: "mL", min: 0,
       help: "The line the acid is poured to in the cylinder; it must fit in the cylinder and the flask. The marble statue experiment uses 50 mL." },
     { slot: "rateIntervalS", label: "Initial-rate interval", unit: "s", min: 5,
-      help: "The rate is the gas collected from time zero to this time, divided by it; it must be one of the readings' times (every 5 s to 45 s). The marble statue experiment uses 15 s." },
+      help: "The rate is the gas collected from time zero to this time, divided by it; it must be one of the readings' times (every 5 s to 45 s). The reaction slows as it goes, so the first reading, 5 s, comes closest to the rate at time zero." },
     { slot: "seriesLabel", label: "Name of the readings", help: "How the notebook names this run's gas volumes." },
   ],
   needs: [],
