@@ -233,6 +233,24 @@ disposal, which stays out with the waste treatment (C21).
   the sodium hydroxide bottle (40 mL, 0.200 M).
 - The analysis steps, their templates, tolerances and units: `public/techniques/crystal-violet-integrated-rate-law-comparison.json`.
 - 590 nm: the commonly quoted value Emil accepted (C21), not a figure from his handouts.
+- **The molar absorptivity, checked 2026-11-27** (the fidelity review of S00-S20, "Chemistry text"). No file gives
+  one; the readings imply it. A 1 cm cuvette reading 0.19 at 5.0 micromolar, rising 0.038 per micromolar to 0.95 at
+  25, means 0.19 / (1 cm x 5.0 x 10^-6 mol/L) = 3.8 x 10^4 L mol^-1 cm^-1. At 590 nm, crystal violet's maximum, the
+  literature is higher:
+  - 87,000 L mol^-1 cm^-1 at 590 nm, in water: Wikipedia, "Crystal violet"
+    (https://en.wikipedia.org/wiki/Crystal_violet), and Chemodex's product data for CAS 548-62-9
+    (https://www.chemodex.com/products/crystal-violet/);
+  - 112,000 L mol^-1 cm^-1 at 590.2 nm: PhotochemCAD, scaled to Zollinger (1987), as OMLC serves it
+    (https://omlc.org/spectra/PhotochemCAD/html/049.html).
+
+  The readings at 590 nm are 44 % of the first value and 34 % of the second, so the review's inference holds. Each
+  number is sound where it comes from. The readings are the 2D calibration's "teacher-approved simulator
+  calibration profile", and there the wavelength is the student's and the teacher's to choose
+  (`cv11-select-wavelength`). 590 nm is the value usually quoted (C21). Put together in 3D, they disagree. With
+  87,000 at 590 nm, the 5 micromolar standard would read 0.44 and the 25 micromolar stock 2.2, past what a school
+  spectrophotometer reads reliably. The profile keeps every standard at or under 0.95, as a wavelength off the
+  peak would. Nothing is changed yet. The readings are the 2D calibration's and the rate-law lab's, shared with 2D,
+  and the wavelength is C21's, so which one moves is Emil's (the review's "Chemistry text").
 - The look of crystal violet ("purple-solution"): `src/equipment/visualStateRegistry.json`.
 - The fading's safety notes: `public/labs/crystal-violet-rate-law.json`, its first two. The calibration's and the
   standards' two notes are cut down from them, keeping only what applies with no sodium hydroxide on the bench.

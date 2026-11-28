@@ -41,6 +41,21 @@ bottles, words and safety notes:
 
 Nothing in the pack changed shared code or data: no file in `src/runtime/`, `src/domain/`, `src/data/`, the 2D
 player, the original Studio, `public/techniques/` or `public/labs/` changed, and the registries are as they were.
+
+> Corrected 2026-11-27 (the fidelity review of S00-S20, section 4). That sentence held until the pack's last step.
+> Then `eb9cca4` (C27, Emil's "Recommended") changed `src/runtime/titrationProcedure.ts`: the formal pH curve's
+> stability review judges the steep part per mL. It is described below under "The runtime's stability review judges
+> the steep part per millilitre". After the pack, the review's H6 (`131ceea`, C28 reopened, recorded in
+> `DECISIONS.md`) changed the same file again. The decide-curve step takes an opt-in `minimumEquivalenceMultiple`,
+> and Record an Indicator-Free pH Curve sets it to 1.2 by default. No 2D content sets it. So the pack and its
+> follow-up made two changes to shared runtime code, both approved, and none to `src/domain/`, `src/data/` or the 2D
+> content.
+>
+> Corrected again 2026-11-28 (the review's M11). The four titration parts now start the pipette pump fitted on the
+> graduated pipette and need it there for every draw. For that, two atoms in `src/domain/registry-src` list
+> `pipette-filler` as an optional role, and `deriveLegacyAttachments` (`src/runtime/attachments.ts`) seats a starting
+> item on a holder whose fitting is still free. Both are approved and recorded in `DECISIONS.md`; no 2D content
+> changes.
 The changes outside the part modules are all 3D code, the shelf's new rule for a full shelf (C26) among them, listed under "What else changed in 3D code". No existing 3D
 part's generated file changed; the catalogue was regenerated.
 
@@ -264,7 +279,8 @@ shipped.
 **Determining Hydrogen Peroxide Concentration** (`S19_peroxide_titration.experiment.json`,
 `peroxideTitration.test.ts`; `60adc75`). Prepare a Burette; three copies of Standardize the Permanganate and their
 average; then Samples A and B, two trials each, each pair averaged. One bench of 13 items: the lab's 15 less the
-pipette pump and the stirring rod, which no step uses. The lab's three chemistries, safety notes and first three
+pipette pump and the stirring rod, which no step uses (14 since 2026-11-28: the pump is fitted on the pipette, which
+starts on the bench; the review's M11). The lab's three chemistries, safety notes and first three
 learning goals (the fourth, the class comparison, has no part). It builds to 204 steps and the 3D check plays it in
 1,224, leaving only the six branches no default answer takes in each trial. Every result passes:
 
@@ -319,7 +335,8 @@ The bench has 15 items. Of the lab's 23, six stay off because no step uses them:
 student-chosen indicator's bottle, the pH paper, the stirring rod, the pipette pump and the 0.25 M sodium hydroxide
 option. Two more are shared, as C26 allowed: the second bottle of 0.10 M sodium hydroxide and the second practice
 test tube. Thirteen go on the shelf's two tiers and fill 1,068 mm of each tier's 1,132; the ring stand and the pH
-meter stand at the side station.
+meter stand at the side station. Since 2026-11-28 the pump is on the bench too, fitted on the pipette, which starts
+on the bench, not the shelf (16 items; the review's M11).
 
 It builds to 214 steps and the 3D check plays it in 1,546, leaving only the branches no default answer takes in
 each practice and trial. Every result passes:
@@ -433,8 +450,8 @@ Titration Curve Analysis, with a note on what was built. What the report says no
 - **No stopcock.** The student types each addition on the step card (C23).
 - **The waste beaker is small for restarts.** The hydrogen peroxide experiment's single 250 mL waste ends 218.3 mL
   full, so a second restarted trial in one run would overflow it.
-- **Left off the benches, as no step uses them:** the pipette pump and stirring rod (hydrogen peroxide, fruit
-  juice), the sample rack, the student-chosen indicator's bottle, the pH paper and the 0.25 M sodium hydroxide
+- **Left off the benches, as no step uses them:** the pipette pump (until 2026-11-28, the review's M11) and stirring
+  rod (hydrogen peroxide, fruit juice), the sample rack, the student-chosen indicator's bottle, the pH paper and the 0.25 M sodium hydroxide
   option (fruit juice). The fruit juice bench also shares one bottle of base and one practice test tube where the lab
   has two of each (C26).
 - **Learning goals left out:** the hydrogen peroxide lab's class comparison (no part), and the acid-base lab's

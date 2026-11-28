@@ -41,6 +41,9 @@ const USAGE = "Usage: coverage.mts [--out <file>] [--entry <technique>.<setting>
  * "extraction" lost Quick Ache's extraction to the parts "liquid-extraction" and "solvent-recovery" (2026-11-26).
  * "metal-colorimetry" left the list once Brass Spectrophotometry became the part "dissolving-in-acid" and its three
  * helpers, "quantitative-transfer", "measured-portion" and "measured-dilution-molar" (2026-11-26).
+ * "temperature-time" left the list once its two techniques became parts: the hand warmer "calorimeter-calibration"
+ * and "temperature-change", the marble kinetics "gas-collection" (2026-11-26). The fidelity review of S00-S20 found
+ * the list still named them, so the script stopped (2026-11-27).
  */
 const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly string[]; note?: string }> = [
   {
@@ -83,7 +86,6 @@ const PACKS: ReadonlyArray<{ id: string; title: string; techniques: readonly str
       "bottle of base and one practice test tube, by C26). Left: Titration Curve Analysis, an older drop-by-drop technique with a data collection interface " +
       "that no shipped experiment uses, left out by C23.",
   },
-  { id: "temperature-time", title: "Temperature and time", techniques: ["hand-warmer-calorimetry", "marble-gas-syringe-kinetics"] },
   {
     id: "extraction",
     title: "Extraction and recovery",
@@ -105,7 +107,7 @@ const EXPERIMENT_NOTES: Readonly<Record<string, string>> = {
   "equilibrium-rainbow-display": "Saved in 3D as `evidence/S19_equilibrium_rainbow.experiment.json`: four of its six systems (bromothymol blue, iron-thiocyanate, cobalt chloride and soda water) and the six-tube display; the two copper systems are left out (C39, `C3D_S19_QUALITATIVE_EVIDENCE.md`).",
   "quick-ache-relief-separation": "Saved in 3D as `evidence/S19_quick_ache_relief.experiment.json`: one bicarbonate wash, the acidic component recovered from the water layer and the acetaminophen from the ethyl acetate; the binder is not recovered (`C3D_S19_EXTRACTION_EVIDENCE.md`).",
   "brass-colorimetry": "Saved in 3D as `evidence/S19_brass_colorimetry.experiment.json`: the teacher's diluted digest of the brass made up to 100 mL, the 0.400 M standard and four dilutions a 10 mL cylinder can measure, and all six tubes read at 635 nm into a calibration line that gives 70% copper; the 10 mL cylinder stands in for the pipettes, and the wavelength scan and the visual colour comparison are left out (`C3D_S19_BRASS_EVIDENCE.md`).",
-  "marble-statue-kinetics": "Saved in 3D as `evidence/S19_marble_statue.experiment.json`: the 2 M, 4 M and 6 M acid runs, each weighed, collected in the gas syringe and read from the shipped lab's rate model, with initial rates of 1.70, 2.62 and 3.25 mL/s; the practice run, the stopwatch and the connect step are left out (C55, `C3D_S19_TEMPERATURE_EVIDENCE.md`).",
+  "marble-statue-kinetics": "Saved in 3D as `evidence/S19_marble_statue.experiment.json`: the 2 M, 4 M and 6 M acid runs, each weighed, collected in the gas syringe and read from the shipped lab's rate model, with initial rates of 2.0, 3.4 and 4.6 mL/s over the first 5 s, read to the syringe's 1 mL marks; the practice run, the stopwatch and the connect step are left out (C55, `C3D_S19_TEMPERATURE_EVIDENCE.md`).",
   "hand-warmer-calorimetry": "Saved in 3D as `evidence/S19_hand_warmer.experiment.json`: one calibration run, then 5.00 g each of magnesium sulfate (twice), calcium chloride, ammonium nitrate and sodium acetate dissolved, with changes of +8.2, +7.9, -3.5 and +2.3 °C; the other calibration runs, the timed reading, the stir bar and the dilution before disposal are left out (C57, `C3D_S19_TEMPERATURE_EVIDENCE.md`).",
   "green-chemistry-mixture-purification": "It plays in its own route (`customPlayerRoutes` in src/App.tsx), with its own model under src/investigations/purifyMixtureGreenChemistry/, so a 3D remake needs more than its part; `C3D_S19_HEATING_EVIDENCE.md` lists what.",
 };

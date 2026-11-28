@@ -14,7 +14,7 @@ Each gap says:
 After the gaps come the frictions. Those are things the Studio could do, at a cost a teacher would notice.
 
 The first build pass, before any fix, already reached "Students can complete this: 59 steps". It had no problems
-and one known warning (the wet-paper rinse, decision C2, left for later). Every gap below was found by reading what
+and one known warning (the wet-paper rinse, decision C2, left for later; built 2026-11-26 as C63 (`5ab9233`; the flask goes under the funnel before the paper is wetted since `d6c521e`, C65): the water drains into the flask, so the warning is gone from both experiments (noted 2026-11-27 by the fidelity review of S00-S20)). Every gap below was found by reading what
 the saved experiment shows a student or a teacher. That means the compiled steps, the bench labels, the notebook
 and the inspector's words. The check found none of them, because none of them stops a student finishing.
 

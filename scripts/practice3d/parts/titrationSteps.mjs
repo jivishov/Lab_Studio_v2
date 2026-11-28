@@ -22,6 +22,7 @@ export const ANALYTE_BOTTLE = "analyte-bottle-1";
 export const ACID_BOTTLE = "acid-bottle-1";
 export const CYLINDER = "graduated-cylinder-1";
 export const PIPETTE = "graduated-pipette-1";
+export const PUMP = "pipette-pump-1";
 export const FUNNEL = "funnel-1";
 export const WASH = "wash-bottle-1";
 export const INDICATOR = "indicator-dropper-1";
@@ -199,6 +200,32 @@ export const titrantBottle = (contents = PERMANGANATE) => item(TITRANT_BOTTLE, "
 /** The empty waste beaker the rinsings and spent mixtures go into. */
 export const wasteBeaker = () => item(WASTE, "waste-beaker", "Instructor-designated waste container");
 
+/**
+ * The 10 mL graduated pipette on the bench with its pump already fitted (fidelity review M11, decided 2026-11-27): the
+ * pump starts seated in the pipette's pump seat, as the prepared stand starts the burette in its clamp, and every draw
+ * into the pipette and delivery from it requires the pump there (`PUMP_GATE`). The pipette lies on the bench, not the
+ * shelf, because the bench draws a seated part on its holder only where that holder lies on the bench.
+ */
+export const pipetteWithPump = (label = "10 mL graduated pipette") => [
+  item(PIPETTE, "graduated-pipette-10ml", label, emptyContents(), "workbench"),
+  { ...item(PUMP, "pipette-pump", "Pipette pump", emptyContents(), "snapZone"), snapZoneId: "graduated-pipette-pump-seat" },
+];
+
+/** What a draw into the graduated pipette, or a delivery from it, requires: the pump seated on it. */
+const PUMP_GATE = {
+  requiredAttachmentState: "attached",
+  attachmentParentDefinitionId: "graduated-pipette-10ml",
+  attachmentChildDefinitionId: "pipette-pump",
+  attachmentSnapZoneId: "graduated-pipette-pump-seat",
+  attachmentParentInstanceId: PIPETTE,
+  attachmentChildInstanceId: PUMP,
+};
+
+/** The pump's gate and role for a step that draws into or runs out of `tool`, when that is the graduated pipette. */
+const pumpFor = (tool) => (tool === PIPETTE
+  ? { parameters: PUMP_GATE, roles: { "pipette-filler": "pipette-pump" } }
+  : { parameters: {}, roles: {} });
+
 /** What Prepare a Burette leaves: the stand on the bench, the empty burette clamped in it and the empty flask under its tip. */
 const preparedStand = () => [
   item(STAND, "ring-stand-clamp", "Ring stand and burette clamp", emptyContents(), "workbench"),
@@ -238,14 +265,14 @@ export const acidBaseTrialBench = (analyteBottle) => [
 
 /**
  * The same for a pH-curve trial, with the fruit juice titration's bench: its 0.10 M NaOH in the titrant bottle, the
- * beverage given, the pipette it is measured with, its phenolphthalein, pH meter, wash bottle of deionized water and
+ * beverage given, the pipette it is measured with (on the bench, its pump fitted), its phenolphthalein, pH meter, wash bottle of deionized water and
  * waste receiver.
  */
 export const curveTrialBench = (analyteBottle) => [
   ...preparedStand(),
   titrantBottle(BEVERAGE_NAOH),
   analyteBottle,
-  item(PIPETTE, "graduated-pipette-10ml", "10 mL graduated quantitative pipette"),
+  ...pipetteWithPump("10 mL graduated quantitative pipette"),
   item(INDICATOR, "phenolphthalein-dropper", "Phenolphthalein indicator", { ...emptyContents(), ...BEVERAGE_INDICATOR }),
   item(PH_METER, "ph-meter", "pH meter and probe"),
   item(FUNNEL, "funnel", "Burette filling funnel"),
@@ -498,7 +525,7 @@ export const emptyVesselNodes = (id, title, description, vessel = FLASK_VESSEL) 
 // The volume is the step's own `volumeMl`, not a volume rule: the runtime's check that one burette can titrate the
 // aliquot (and that the acid is enough for it) reads that parameter, and the validator refuses the two together.
 // That check is for a redox model only; an acid-base aliquot is measured as the acid-base titration measures it.
-/** Measure a volume of liquid from an item into the glassware that measures it. */
+/** Measure a volume of liquid from an item into the glassware that measures it; into the graduated pipette, with its pump. */
 export const measure = (id, label, source, sourceKind, tool, toolKind, extra, success) =>
   action(id, "measureVolume", label, {
     sourceDefinitionId: sourceKind,
@@ -506,26 +533,28 @@ export const measure = (id, label, source, sourceKind, tool, toolKind, extra, su
     targetDefinitionId: toolKind,
     targetInstanceId: tool,
     ...extra,
+    ...pumpFor(tool).parameters,
   }, {
     atomId: "atom.measure.variable-volume",
     evidence: ["measureVolume", "measurement"],
     interaction: { type: "pourInto", sourceDefinitionId: sourceKind, targetDefinitionId: toolKind, valueParameter: "volumeMl" },
-    roles: { "variable-volume-measuring-device": toolKind, "liquid-source": sourceKind },
+    roles: { "variable-volume-measuring-device": toolKind, "liquid-source": sourceKind, ...pumpFor(tool).roles },
     success,
   });
 
-/** Pour what was measured (`measurementId`) from its glassware into the trial's vessel. */
+/** Pour what was measured (`measurementId`) from its glassware into the trial's vessel; from the graduated pipette, with its pump. */
 export const pourMeasured = (id, label, tool, toolKind, measurementId, evidence, success, vessel = FLASK_VESSEL) => ({
   ...action(id, "transfer", label, {
     sourceDefinitionId: toolKind,
     targetDefinitionId: vessel.kind,
     sourceInstanceId: tool,
     targetInstanceId: vessel.id,
+    ...pumpFor(tool).parameters,
   }, {
     atomId: "atom.transfer.measured-liquid",
     evidence,
     interaction: { type: "pourInto", sourceDefinitionId: toolKind, targetDefinitionId: vessel.kind, valueParameter: "volumeMl" },
-    roles: { "measured-solvent-source": toolKind, "receiving-vessel": vessel.kind },
+    roles: { "measured-solvent-source": toolKind, "receiving-vessel": vessel.kind, ...pumpFor(tool).roles },
     success,
   }),
   volume: { source: "measurement", referenceId: measurementId },
@@ -619,7 +648,9 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox" }) 
   add(pourMeasured("transfer-aliquot", aliquot.transferLabel ?? "Transfer the aliquot to the flask", aliquot.tool, aliquot.toolKind, ALIQUOT, ["transfer"],
     aliquot.transferSuccess ?? "Aliquot delivered to the titration flask."),
   node("transfer-aliquot", aliquot.transferLabel ?? "Transfer the aliquot to the flask",
-    `Pour the measured ${aliquot.noun ?? "aliquot"} from the {{item.${aliquot.tool}}} into the {{item.${FLASK}}} under the burette.`));
+    aliquot.tool === PIPETTE
+      ? `Run the measured ${aliquot.noun ?? "aliquot"} from the {{item.${aliquot.tool}}} into the {{item.${FLASK}}} under the burette with the pump.`
+      : `Pour the measured ${aliquot.noun ?? "aliquot"} from the {{item.${aliquot.tool}}} into the {{item.${FLASK}}} under the burette.`));
   if (acidBase) {
     // A formal trial uses no indicator: the pH meter alone follows the titration.
     if (!formal) add(action("add-indicator", "transfer", "Add indicator to the analyte", {
@@ -648,11 +679,11 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox" }) 
       titrationAcidAliquotMeasurementId: ALIQUOT,
     }, "Acid measured."),
     node("measure-acid", "Measure the approved acidification volume",
-      `Draw {{config.acidVolumeMl}} mL of the {{item.${ACID_BOTTLE}}} into the {{item.${PIPETTE}}}; never pipette by mouth. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.`,
+      `Draw {{config.acidVolumeMl}} mL of the {{item.${ACID_BOTTLE}}} into the {{item.${PIPETTE}}} with its pump; never pipette by mouth. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.`,
       { measurementId: ACID }));
     add(pourMeasured("acidify-analyte", "Acidify the analyte", PIPETTE, "graduated-pipette-10ml", ACID, ["transfer", "acidified-analyte"],
       "The analyte is acidified."),
-    node("acidify-analyte", "Acidify the analyte", `Run the acid from the {{item.${PIPETTE}}} into the {{item.${FLASK}}}.`));
+    node("acidify-analyte", "Acidify the analyte", `Run the acid from the {{item.${PIPETTE}}} into the {{item.${FLASK}}} with the pump.`));
     add(action("record-acid-volume", "record", "Record the acid volume", {
       measurementId: ACID,
       label: "6 M H2SO4 volume",

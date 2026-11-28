@@ -106,7 +106,7 @@ const inTheStudio = async () => {
   // The acetic acid practice's acid and word on the indicator are the lab's.
   const hcl = await add("drop-count-practice-3d", "HCl drop-count practice");
   const acetic = await add("drop-count-practice-3d", "Acetic acid drop-count practice");
-  share(acetic, hcl, ["titrant-bottle-1", "test-tube-1", "graduated-pipette-1", "indicator-dropper-1", "wash-bottle-1", "waste-beaker-1"]);
+  share(acetic, hcl, ["titrant-bottle-1", "test-tube-1", "graduated-pipette-1", "pipette-pump-1", "indicator-dropper-1", "wash-bottle-1", "waste-beaker-1"]);
   studio.edit((document) => setContentsMaterial(document, acetic, material("drop-count-practice", "acid"),
     { label: "0.10 M acetic acid", kind: "solution", visualState: "clear-liquid", solutes: [] }));
   const aceticNote = technique.actions.find((action) => action.id === "practice-acetic-indicator-choice")!.parameters.note as string;
@@ -144,11 +144,11 @@ const inTheStudio = async () => {
   // indicator and wash bottle. Beverage B's bottle is named and filled as the lab's, on its bench card: the part's
   // control for its acid refuses the beverage's own look, which is not among the liquid colours the Studio offers,
   // and the part's words never name the acid, so the bottle is all that changes.
-  const ALL = ["ring-stand-1", "titration-flask-1", "titrant-bottle-1", "graduated-pipette-1", "indicator-dropper-1", "ph-meter-1", "funnel-1",
-    "wash-bottle-1", "waste-beaker-1"];
+  const ALL = ["ring-stand-1", "titration-flask-1", "titrant-bottle-1", "graduated-pipette-1", "pipette-pump-1", "indicator-dropper-1", "ph-meter-1",
+    "funnel-1", "wash-bottle-1", "waste-beaker-1"];
   const a1 = await add("ph-curve-titration-3d", "Beverage A trial 1");
   share(a1, prepare, ["ring-stand-1", "titration-flask-1", "funnel-1", "titrant-bottle-1", "waste-beaker-1"]);
-  share(a1, hcl, ["graduated-pipette-1", "indicator-dropper-1", "wash-bottle-1"]);
+  share(a1, hcl, ["graduated-pipette-1", "pipette-pump-1", "indicator-dropper-1", "wash-bottle-1"]);
   const a2 = await add("ph-curve-titration-3d", "Beverage A trial 2");
   share(a2, a1, [...ALL, "analyte-bottle-1"]);
   const b1 = await add("ph-curve-titration-3d", "Beverage B trial 1");
@@ -227,9 +227,11 @@ describe("The fruit juice titration, from the titration pack's parts", () => {
     ]);
     // One item for each of the lab's that a step uses, named and filled as the lab's, but for the second bottle of
     // 0.10 M NaOH and the second practice test tube (C26); the acids and the base are in the bench's reagent and sample
-    // bottles (C23). The one test tube keeps the part's own name, since it serves both practices.
+    // bottles (C23). The one test tube keeps the part's own name, since it serves both practices. The lab's pump lies on
+    // its shelf; here it starts fitted on the pipette, whose draws need it (M11, 2026-11-27).
     const SHIPPED = [["test-tube-1", "practice-hcl-tube"], ["analyte-bottle-1", "practice-hcl-bottle"], ["titrant-bottle-1", "quantitative-naoh-010"],
-      ["graduated-pipette-1", "quantitative-pipette"], ["indicator-dropper-1", "phenolphthalein-practice-dropper"], ["wash-bottle-1", "rinse-wash-bottle"],
+      ["graduated-pipette-1", "quantitative-pipette"], ["pipette-pump-1", "pipette-pump"], ["indicator-dropper-1", "phenolphthalein-practice-dropper"],
+      ["wash-bottle-1", "rinse-wash-bottle"],
       ["waste-beaker-1", "teacher-directed-waste"], ["analyte-bottle-2", "practice-acetic-acid-bottle"], ["ring-stand-1", "beverage-ring-stand"],
       ["burette-1", "beverage-burette"], ["titration-flask-1", "beverage-flask"], ["funnel-1", "funnel-1"], ["analyte-bottle-3", "beverage-a-sample"],
       ["ph-meter-1", "beverage-ph-meter"], ["analyte-bottle-4", "beverage-b-sample"]];
@@ -241,6 +243,9 @@ describe("The fruit juice titration, from the titration pack's parts", () => {
         .toEqual([shipped.label, shipped.contents.volumeMl, shipped.contents.concentration]);
     }
     expect(saved.bench[0].label).toBe("Fresh practice test tube");
+    const pump = saved.bench.find((item) => item.id === "pipette-pump-1")!;
+    expect([pump.location, pump.snapZoneId]).toEqual(["snapZone", "graduated-pipette-pump-seat"]);
+    expect(saved.bench.find((item) => item.id === "graduated-pipette-1")!.location).toBe("workbench");
   });
 
   it("builds clean, fits the shelf and plays to the end: every trial's acid concentration passes", async () => {

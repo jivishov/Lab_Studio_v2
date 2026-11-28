@@ -61,7 +61,7 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
 | heating | Partly | "Constant mass" is the same value twice (fixed 2026-11-27, M11). The calculation used the planned mass, not the measured one (fixed 2026-11-27 with your yes, M11). |
 | weighing | Full | It changed `conservation.ts`, which is shared code. |
 | absorbance | Partly | The standards are shown clear (H4). |
-| titration | Partly | Burette resolution and conditioning (M11, fixed 2026-11-27), and C28 (H6, fixed 2026-11-27). There is still no pipette pump. |
+| titration | Partly | Burette resolution and conditioning (M11, fixed 2026-11-27), and C28 (H6, fixed 2026-11-27). The pipette pump starts fitted and gates every draw (M11, fixed 2026-11-28). |
 | vacuum | Full | It dropped the 2D practice-yield steps without a note (the note is in its evidence since 2026-11-27). |
 | qualitative | Full | — |
 | extraction | Full | Fidelity notes in M13 (all fixed 2026-11-27: the solubility, the vent timing, and with your yes the denser solvents, the cobalt stress and the S19 amount). |
@@ -217,14 +217,26 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
   - Fixed: the file size is checked only after `file.text()` has read the whole file. Now every file the 3D app reads (a shared experiment, results, an experiment, a Studio import) is refused by its `file.size` before it is read (`experiment/fileLimits.ts`).
   - Fixed: there is no limit on the number of parts or steps. `documentShapeProblems` now refuses more than 100 parts, 100 groups of lab steps or 400 lab steps (the largest experiment so far has 24, 7 and 32), before it looks at them, and the Studio's add-part and add-steps edits refuse to go past the same limits. New test in `experimentDocument.test.ts` (written, not run).
   - Decided 2026-11-27 (recorded in `DECISIONS.md`): the flag stays off by default, and the share dialog now says the link needs a copy of Lab Studio with 3D turned on. Where shared experiments are hosted is still open.
-- [ ] **M11. Titration and heating technique fidelity (reported). Four of five fixed 2026-11-27; the pump waits for a model.**
+- [x] **M11. Titration and heating technique fidelity (reported). Four of five fixed 2026-11-27; the pump fixed 2026-11-28 with your yes.**
   - Burette resolution is inconsistent: 0.01 mL in one place and 0.05 mL in another.
     - Fixed: every burette reading is recorded to 0.05 mL, the catalogue's precision (C24), in the steps' text and in the entry's step (`titrationSteps.mjs`).
   - Conditioning is a single 1 mL pour straight into the open top, with no funnel and no draining.
     - Fixed: the titrant goes in through the filling funnel, the funnel comes out, and the portion drains through the stopcock and tip into the waste beaker (`burettePreparation.mjs`).
   - There is no pipette pump, and no "no mouth pipetting" warning.
     - Fixed: every step that draws into a glass pipette says "Never pipette by mouth." This covers the titration, peroxide, pH-curve and drop-count parts; Beral and dropping pipettes have their own bulbs.
-    - Open: the pump needs a new 3D model, so it waits for the model work.
+    - Was open: the pump needs a new 3D model, so it waits for the model work.
+    - Correction 2026-11-27: the model already exists. `pipette-pump` is in the catalogue (decided 2026-10-02), with `tools/blender/equipment/pipette_pump.py` and `pipette-pump.glb` (since `f3fd8af`). The 10 mL graduated pipette's model has the `graduated-pipette-pump-seat` anchor. Dilute a Stock Solution (`dilution.mjs`) already has the student fit the pump and gates its fill on it. The four parts use the same pipette: the measured acid in Standardize the Permanganate, the sample and acid in Titrate a Hydrogen Peroxide Sample, and the aliquot in the pH curve and the drop count. No new model is needed. What is left is a content choice, waiting for you:
+      - Dilute's pattern, a "Fit the pipette pump" step with the draws gated on it, does not survive repeated trials. Every experiment runs these parts several times on one shared pipette, so in trial 2 the pump is already seated. The 3D bench keeps seated a part that a later step needs seated (`seatNeededLater`, `stepRules.ts`), so the second fit step could never be done.
+      - What works for any number of trials: the pump starts seated on the pipette on each part's bench, as the burette starts in its clamp, and every draw into the pipette and delivery from it requires it seated (`requiredAttachmentState`). For the compiler to bind the pump, a step must name it in a role. `content:check` refuses a role the step's atom does not list, and only the fit atom lists `pipette-filler`. So this needs `pipette-filler` added as an optional role of `atom.measure.variable-volume` and `atom.transfer.measured-liquid` in `src/domain/registry-src`. That is shared data, not runtime code, but it needs your yes.
+      - Without a shared change: each trial gets a fit step and the draws stay ungated. From trial 2 on, the student lifts the pump off the pipette and seats it again.
+    - Fixed 2026-11-28, with your answer "Pre-seated, gated (atoms)" (recorded in `DECISIONS.md`):
+      - `atom.measure.variable-volume` and `atom.transfer.measured-liquid` list `pipette-filler` as an optional role (`src/domain/registry-src/atoms/measurement.json`); `atomRegistry.json` and `docs/atomic-steps.md` are regenerated. No 2D content binds the role.
+      - The four parts start the pipette on the bench with the pump seated in its `graduated-pipette-pump-seat` (`pipetteWithPump` in `titrationSteps.mjs`). The pipette is on the bench, not the tray, because the 3D bench draws a seated part only on a holder that is on the bench.
+      - Every step that draws into the pipette or runs it out names the pump as `pipette-filler` and requires it seated (`requiredAttachmentState: "attached"`, with both instance ids): the sample and acid in the peroxide part, the acid in the standardization, and the aliquot in the pH curve and the drop count. Each part gains a job for the pump (`catalogue.json`: 50 parts, 288 jobs).
+      - The steps' text says the student draws "with its pump", and still says never to pipette by mouth.
+      - The S19 experiments put the pump on their benches, fitted on the pipette, and map it in every trial that uses the pipette (7 in the peroxide experiment, 6 in the fruit juice one).
+    - Found while building it, and fixed with your yes ("Yes, fix the pairing", 2026-11-28, recorded in `DECISIONS.md`): with two pipettes on one bench, the shared runtime seated both starting pumps on the first (`deriveLegacyAttachments`), so a part added twice could never draw in its second copy. A starting item now goes to the first holder whose fitting is still free. A static comparison of all 140 shipped starting benches found none paired differently.
+    - Tests in `peroxideTitration.test.ts`, `fruitJuiceTitration.test.ts` and `studio3d.test.ts` (written, not run). The pump was not checked in the browser, under the validation policy.
   - Heating's "constant mass" is the same value twice.
     - Fixed: the second heating sets no mass. The second cooled weighing reads the bench as the first heating left it, so the mass is constant because nothing more was lost (`thermalDecomposition.mjs`).
   - The heating calculation uses the planned sample mass, not the measured one.
@@ -332,10 +344,16 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
     - Fixed: every 3D weighing on it reads to 0.0001 g. Heat and Reweigh's and Weigh a Solid's `inputStep` is now 0.0001, which is also the default in `common.mjs`. The model's display was already blank, so only its docstring changed, and it is no longer called a milligram balance.
     - This overrides the earlier instruction to leave Heat and Reweigh's crucible weighings at 0.001 g, because this review asks for the change (recorded in `DECISIONS.md`).
   - All four went through the Blender pipeline: built with `--review`, packed, and validated against every pack that holds them (exit 0). I looked at each review render: the 10 mL foot is in proportion, and the 125 mL scale reaches 125.
-- [ ] **Chemistry text (two of four fixed and one decided 2026-11-27):**
+- [ ] **Chemistry text (two of four fixed and one decided 2026-11-27; the fourth was checked the same day and waits for your choice):**
   - [x] "0.1 M" is shown where 0.100 M is meant. Fixed: a setup value written before " M" in a step's text is shown to three significant figures (`stepTextValue` in `repairs.ts`), so Dilute's stock reads "0.100 M". New test `stepTextValue.test.ts` (written, not run). The bonding safety note's "0.1 M", copied from 2D for qualitative reagents, is left as it is.
   - [x] Ka is inconsistent (1.8e-5 vs 1.753e-5). Needs a decision: the shared `src/runtime/titrationProcedure.ts:19,23` pins 1.8e-5 for the formal weak-acid and weak-base contexts and refuses any other value, so 1.753e-5 everywhere needs a shared-code yes. The other way is to use 1.8e-5 in `indicatorTitration.mjs` and `phCurveTitration.mjs`. Decided 2026-11-27: no change. Each 3D titration keeps its 2D source lab's value, which the equality tests require, and the difference is 0.01 in pKa. Recorded in `DECISIONS.md`.
   - the crystal violet ε may be half the literature value (inference);
+    - Checked 2026-11-27, confirmed; waits for your choice. No file states an ε. The readings the 3D parts use, 0.19 at 5 µM up to 0.95 at 25 µM, are 2D's "teacher-approved simulator calibration profile" (`public/techniques/crystal-violet-spectrophotometer-calibration.json`, copied into the rate-law lab). In a 1 cm cuvette they imply ε = 3.8 × 10⁴ L mol⁻¹ cm⁻¹. The 3D parts set 590 nm (C21, `photometerSteps.mjs`).
+    - The literature at 590 nm is 87,000 in water (Wikipedia; Chemodex) and 112,000 at 590.2 nm (PhotochemCAD, after Zollinger 1987). So the readings are 44 % and 34 % of those values. The sources are recorded in `C3D_S19_ABSORBANCE_EVIDENCE.md`, "Where the numbers come from".
+    - Not changed: the readings are shared with 2D. There are three ways to make the pair agree:
+      - keep both values, and say on the 3D reading that it is the teacher's simulator profile, read off the peak (3D text only);
+      - move the 3D default wavelength off the peak, which needs a cited spectrum and reopens C21;
+      - raise the 3D readings to 590 nm's (0.44 at 5 µM, 2.2 at 25 µM), which leaves 2D's profile and puts the upper standards out of a reliable range.
   - [x] the cited atomic-weight sources disagree (CIAAW vs IUPAC 2007). Fixed: the sulfate experiment's constants cite the IUPAC 2007 table, as `chemistry/substances.json` does, with the same sums (96.0626 and 233.3896 g/mol, rounded to 96.06 and 233.39).
 - [x] **Content. Fixed 2026-11-27.** The vacuum pack dropped the 2D practice-yield steps without a note.
   - Fix: `C3D_S19_VACUUM_EVIDENCE.md` lists the five 2D steps under its known limits. It says what porting them needs and that it waits until the experiment ships (M15).
@@ -376,29 +394,37 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
    - Decided 2026-11-27 (rows in `DECISIONS.md`): S10 items 1 and 3; S15 problems 3, 5, 7 and 8, kept as known limits; S16 question 2 (yes; the rule is in the plan's `WORKING_RULES.md`) and question 3 (no test for now). The S11 and S12 frictions are now item 8 of the plan's `NEXT_SESSION.md`. Still yours, because each moves shared code: S08's `scopedReference` and S14's runtime equipment names (the 29 in `src/runtime`).
 10. **About 142 failing tests across the whole suite are untriaged.** S20 ran the whole suite, against the validation rules. Triaging them needs your explicit request under the validation policy.
 11. **There are 296 unpushed commits**, which is a single-machine risk. Pushing needs your word (B8).
-12. **The stale seat-B branch `claude/c3d-C1-oven`:** delete it?
+12. **The stale seat-B branch `claude/c3d-C1-oven`:** delete it? Checked 2026-11-27: it is merged (`43285e4`), and it is still checked out in seat B's worktree, `tmp/lab-studio-3d-b`. That worktree would have to be removed before the branch can be deleted.
 
 ---
 
 ## 4. Stale documents
 
-- `reference/CODE_MAP.md` predates S07. It is missing the 245 atoms, the three experiments and the 47 models.
-- `reference/COVERAGE.md` is stale for the temperature pack and has misleading lines.
-- These status files are stale:
+**Done 2026-11-27.** Each document below was checked against the current files and brought up to date. The `reference/` and `status/` files and `NEXT_SESSION.md` are in the plan folder (`tmp/lab-studio-3d-plan`), which git ignores, so those edits are on this computer only. The evidence notes keep what they said; each correction is a dated note beside it.
+
+- [x] `reference/CODE_MAP.md` predates S07. It is missing the 245 atoms, the three experiments and the 47 models.
+  - Fixed: dated as brought up to date at `e4bebd0`. Old counts are kept, marked "at S00", beside today's: 250 atoms, the four shipped experiments (the sulfate one plays 60 steps since M12), 75 models (4 of them scenery), 74 of 86 roles with a model for every kind. It now has how an experiment is made since S07, the Studio's experiment mode, today's parts library, the routes since S13, and a "Later stages" section that points to each later stage's files and evidence.
+- [x] `reference/COVERAGE.md` is stale for the temperature pack and has misleading lines.
+  - Fixed: regenerated by `scripts/practice3d/coverage.mts`. The script had stopped, because its pack list still named the hand warmer and marble kinetics, which are now parts. The "temperature-time" pack is gone from the list, and the marble note gives the rates the parts give (2.0, 3.4 and 4.6 mL/s over the first 5 s).
+- [x] These status files are stale:
   - `status/S20.md` says C1 is open;
   - `status/S20-agreement.md` gives the wrong count (it is 18 now);
   - `status/C1.md` still says "merge";
   - `status/S09.md` says the next step is S10;
   - `status/S06.md` keeps a closed question.
-- These evidence notes contain wrong claims:
+  - Fixed: each has a dated log line. C1 is merged (`43285e4`). The agreement list has 18 lines since C65. S10 is done (`3f4372e`). S06's question was closed by S12 gap 5 (`11795b6`). `status/C1.md` says the branch is still checked out in seat B's worktree (item 12 in section 3).
+- [x] These evidence notes contain wrong claims:
   - the S11 and S12 notes still promise a wet-paper warning;
   - the S04 and S05 kind counts are out of date;
   - the titration note says no runtime change was made, but `eb9cca4` changed `titrationProcedure.ts`;
   - ~~the absorbance note's claim about the standards' colour is wrong (H4);~~ correction: the note reported it correctly, and now says it is fixed (H4);
   - the S15 note says the manifest is current (H1);
   - the S20 note says no helpers are duplicated (M8).
-- `NEXT_SESSION.md` item 2 blames C57 alone for the `--parts` exit 1, but older failures also cause it.
-- The comment at `src/studio3d/runtimeToScene.ts:24` is stale.
+  - Fixed: dated corrections in `C3D_S11_FRICTION.md`, `C3D_S11_MILESTONE_A_EVIDENCE.md`, `C3D_S12_GAPS.md` and `C3D_S12_MILESTONE_B_EVIDENCE.md`: the fix was built as C63 and the warning is gone. `C3D_S04_GENERIC_PARTS_EVIDENCE.md` and `C3D_S05_PARTS_CATALOGUE_EVIDENCE.md` give today's kinds and counts (50 parts, 284 jobs, 114 with a choice, 64 kinds; 288 jobs after M11's pump, 2026-11-28). `C3D_S19_TITRATION_EVIDENCE.md` names `eb9cca4` and H6's opt-in. `C3D_S15_GLASSWARE_FAMILIES_EVIDENCE.md` says how the manifest drifted again and that `capabilities:check` passes now. `C3D_S20_TIDY_UP_EVIDENCE.md` names the helpers that were duplicated and their move in M8.
+- [x] `NEXT_SESSION.md` item 2 blames C57 alone for the `--parts` exit 1, but older failures also cause it.
+  - Fixed: it names all three causes: S15's 10 mL cylinder (`9d816dd`), the titration trials and C57's calorimetry parts. These are the eight FAIL lines `acceptance.test.ts` expects.
+- [x] The comment at `src/studio3d/adapters/runtimeToScene.ts:24` is stale.
+  - Fixed: an item in an oven is seated at the anchor of the oven holding it (C62). The comment no longer says ovens arrive with Pack 2.
 
 ---
 

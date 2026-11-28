@@ -6,6 +6,7 @@
     "test-tube",
     "reagent-bottle",
     "graduated-pipette-10ml",
+    "pipette-pump",
     "phenolphthalein-dropper",
     "wash-bottle",
     "waste-beaker"
@@ -68,7 +69,7 @@
         "id": "graduated-pipette-1",
         "definitionId": "graduated-pipette-10ml",
         "label": "10 mL graduated quantitative pipette",
-        "location": "shelf",
+        "location": "workbench",
         "contents": {
           "kind": "empty",
           "label": "empty",
@@ -77,6 +78,21 @@
           "wetState": "dry",
           "visualState": "empty"
         }
+      },
+      {
+        "id": "pipette-pump-1",
+        "definitionId": "pipette-pump",
+        "label": "Pipette pump",
+        "location": "snapZone",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        },
+        "snapZoneId": "graduated-pipette-pump-seat"
       },
       {
         "id": "indicator-dropper-1",
@@ -137,7 +153,13 @@
         "measurementId": "aliquot",
         "unit": "mL",
         "volumeMl": "{{config.aliquotVolumeMl}}",
-        "aliquotIsTeacherConfigured": true
+        "aliquotIsTeacherConfigured": true,
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "graduated-pipette-10ml",
+        "attachmentChildDefinitionId": "pipette-pump",
+        "attachmentSnapZoneId": "graduated-pipette-pump-seat",
+        "attachmentParentInstanceId": "graduated-pipette-1",
+        "attachmentChildInstanceId": "pipette-pump-1"
       },
       "prerequisites": [],
       "stateChanges": [
@@ -181,7 +203,8 @@
       "atomId": "atom.measure.variable-volume",
       "equipmentRoleBindings": {
         "variable-volume-measuring-device": "graduated-pipette-10ml",
-        "liquid-source": "reagent-bottle"
+        "liquid-source": "reagent-bottle",
+        "pipette-filler": "pipette-pump"
       }
     },
     {
@@ -192,7 +215,13 @@
         "sourceDefinitionId": "graduated-pipette-10ml",
         "targetDefinitionId": "test-tube",
         "sourceInstanceId": "graduated-pipette-1",
-        "targetInstanceId": "test-tube-1"
+        "targetInstanceId": "test-tube-1",
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "graduated-pipette-10ml",
+        "attachmentChildDefinitionId": "pipette-pump",
+        "attachmentSnapZoneId": "graduated-pipette-pump-seat",
+        "attachmentParentInstanceId": "graduated-pipette-1",
+        "attachmentChildInstanceId": "pipette-pump-1"
       },
       "prerequisites": [],
       "stateChanges": [
@@ -235,7 +264,8 @@
       "atomId": "atom.transfer.measured-liquid",
       "equipmentRoleBindings": {
         "measured-solvent-source": "graduated-pipette-10ml",
-        "receiving-vessel": "test-tube"
+        "receiving-vessel": "test-tube",
+        "pipette-filler": "pipette-pump"
       },
       "volume": {
         "source": "measurement",
@@ -1183,7 +1213,7 @@
         "id": "measure-aliquot-node",
         "type": "action",
         "title": "Measure the practice acid",
-        "description": "Draw {{config.aliquotVolumeMl}} mL of the 0.10 M HCl into the 10 mL graduated quantitative pipette. Never pipette by mouth.",
+        "description": "Draw {{config.aliquotVolumeMl}} mL of the 0.10 M HCl into the 10 mL graduated quantitative pipette with its pump. Never pipette by mouth.",
         "actionId": "measure-aliquot",
         "config": {},
         "validation": [
@@ -1204,7 +1234,7 @@
         "id": "transfer-aliquot-node",
         "type": "action",
         "title": "Transfer the acid to the test tube",
-        "description": "Run the measured acid from the 10 mL graduated quantitative pipette into the fresh practice test tube.",
+        "description": "Run the measured acid from the 10 mL graduated quantitative pipette into the fresh practice test tube with the pump.",
         "actionId": "transfer-aliquot",
         "config": {},
         "validation": [
@@ -1762,6 +1792,16 @@
         "sourceInstanceIds": [
           "analyte-bottle-1",
           "titrant-bottle-1"
+        ]
+      },
+      {
+        "roleId": "pipette-filler",
+        "required": true,
+        "allowedDefinitionIds": [
+          "pipette-pump"
+        ],
+        "sourceInstanceIds": [
+          "pipette-pump-1"
         ]
       },
       {

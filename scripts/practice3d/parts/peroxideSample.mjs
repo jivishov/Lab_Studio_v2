@@ -1,8 +1,8 @@
 import { applyPreset, asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
 import { action, emptyContents, item, next, node, printedLabel, technique, tooSmall } from "../common.mjs";
 import {
-  ACID_BOTTLE, ANALYTE_BOTTLE, BURETTE, FLASK, FUNNEL, PERMANGANATE, PIPETTE, STAND, TITRANT_BOTTLE, TRIAL_SETTINGS, TRIAL_SLOTS, WASH,
-  WASTE, materialOf, titrationTrial, trialBench,
+  ACID_BOTTLE, ANALYTE_BOTTLE, BURETTE, FLASK, FUNNEL, PERMANGANATE, PIPETTE, PUMP, STAND, TITRANT_BOTTLE, TRIAL_SETTINGS, TRIAL_SLOTS, WASH,
+  WASTE, materialOf, pipetteWithPump, titrationTrial, trialBench,
 } from "./titrationSteps.mjs";
 
 /**
@@ -104,7 +104,7 @@ const trial = titrationTrial({
   modelId: MODEL,
   aliquot: {
     label: "Measure the sample aliquot",
-    description: `Measure {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} in the {{item.${PIPETTE}}}. Never pipette by mouth.`,
+    description: `Measure {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} in the {{item.${PIPETTE}}} with its pump. Never pipette by mouth.`,
     source: ANALYTE_BOTTLE,
     sourceKind: "sample-bottle",
     tool: PIPETTE,
@@ -116,7 +116,7 @@ const trial = titrationTrial({
 
 const equipment = [
   ...trialBench(item(ANALYTE_BOTTLE, "sample-bottle", "{{material.sample}}", { ...emptyContents(), ...SAMPLE_A })),
-  item(PIPETTE, "graduated-pipette-10ml", "10 mL graduated pipette"),
+  ...pipetteWithPump(),
 ];
 
 const definition = technique({
@@ -180,6 +180,7 @@ const built = partFrom(template, {
     { itemId: ACID_BOTTLE, label: "the bottle of sulfuric acid",
       excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle of sulfuric acid starts with 100 mL")] },
     { itemId: PIPETTE, label: "the pipette the sample and the acid are measured in" },
+    { itemId: PUMP, label: "the pump on the pipette" },
     { itemId: FUNNEL, label: "the funnel the burette is filled through" },
     { itemId: WASH, label: "the wash bottle" },
     { itemId: WASTE, label: "the waste beaker" },

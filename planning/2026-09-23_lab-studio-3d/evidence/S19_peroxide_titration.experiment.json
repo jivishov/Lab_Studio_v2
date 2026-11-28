@@ -199,7 +199,22 @@
       "id": "graduated-pipette-1",
       "definitionId": "graduated-pipette-10ml",
       "label": "10 mL graduated pipette",
-      "location": "shelf",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "pipette-pump-1",
+      "definitionId": "pipette-pump",
+      "label": "Pipette pump",
+      "location": "snapZone",
+      "snapZoneId": "graduated-pipette-pump-seat",
       "contents": {
         "kind": "empty",
         "label": "empty",
@@ -293,7 +308,8 @@
         "wash-bottle-1": "wash-bottle-1",
         "waste-beaker-1": "waste-beaker-1",
         "graduated-cylinder-1": "graduated-cylinder-1",
-        "graduated-pipette-1": "graduated-pipette-1"
+        "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1"
       },
       "values": {
         "aliquotVolumeMl": 10,
@@ -323,7 +339,8 @@
         "wash-bottle-1": "wash-bottle-1",
         "waste-beaker-1": "waste-beaker-1",
         "graduated-cylinder-1": "graduated-cylinder-1",
-        "graduated-pipette-1": "graduated-pipette-1"
+        "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1"
       },
       "values": {
         "aliquotVolumeMl": 10,
@@ -353,7 +370,8 @@
         "wash-bottle-1": "wash-bottle-1",
         "waste-beaker-1": "waste-beaker-1",
         "graduated-cylinder-1": "graduated-cylinder-1",
-        "graduated-pipette-1": "graduated-pipette-1"
+        "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1"
       },
       "values": {
         "aliquotVolumeMl": 10,
@@ -408,7 +426,8 @@
         "funnel-1": "funnel-1",
         "wash-bottle-1": "wash-bottle-1",
         "waste-beaker-1": "waste-beaker-1",
-        "graduated-pipette-1": "graduated-pipette-1"
+        "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1"
       },
       "values": {
         "permanganateCalculationId": {
@@ -443,7 +462,8 @@
         "funnel-1": "funnel-1",
         "wash-bottle-1": "wash-bottle-1",
         "waste-beaker-1": "waste-beaker-1",
-        "graduated-pipette-1": "graduated-pipette-1"
+        "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1"
       },
       "values": {
         "permanganateCalculationId": {
@@ -498,7 +518,8 @@
         "funnel-1": "funnel-1",
         "wash-bottle-1": "wash-bottle-1",
         "waste-beaker-1": "waste-beaker-1",
-        "graduated-pipette-1": "graduated-pipette-1"
+        "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1"
       },
       "values": {
         "permanganateCalculationId": {
@@ -548,7 +569,8 @@
         "funnel-1": "funnel-1",
         "wash-bottle-1": "wash-bottle-1",
         "waste-beaker-1": "waste-beaker-1",
-        "graduated-pipette-1": "graduated-pipette-1"
+        "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1"
       },
       "values": {
         "permanganateCalculationId": {

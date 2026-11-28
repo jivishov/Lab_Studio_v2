@@ -2126,7 +2126,7 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
 - Verb: `measureVolume`
 - Allowed interaction types: `pourInto`, `readInstrument`
 - Required roles: `variable-volume-measuring-device`, `liquid-source`
-- Optional roles: `receiving-vessel`
+- Optional roles: `receiving-vessel`, `pipette-filler`
 - Evidence: measured volume at the device's precision
 - Procedural constraints:
   - The student reads the graduation; the simulator must not report the volume without a read.
@@ -2166,7 +2166,7 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
 - Verb: `transfer`
 - Allowed interaction types: `pourInto`
 - Required roles: `measured-solvent-source`, `receiving-vessel`
-- Optional roles: none
+- Optional roles: `pipette-filler`
 - Evidence: receiving vessel holding the transferred volume
 - Procedural constraints:
   - Measuring and transferring are separate atoms wherever the source states them as separate steps.

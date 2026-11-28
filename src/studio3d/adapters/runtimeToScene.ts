@@ -21,7 +21,10 @@ import { stableRestPoint } from "./stableBench";
  * |--------------------------------------|----------------------------------------------------------|
  * | location "shelf"                     | on its spot on the reagent shelf or the side station      |
  * |                                      | (shelfSpots.ts), drawn as on the bench but not on it      |
- * | location "storage" or "oven"         | not drawn (oven arrives with Pack 2)                     |
+ * | location "storage"                   | not drawn                                                |
+ * | location "oven"                      | seated at the anchor of the oven holding it (its          |
+ * |                                      | `instrumentInstanceId`, C62; else the first that fits);   |
+ * |                                      | not drawn when no oven on the bench has that zone         |
  * | location "workbench"                 | on the bench through benchCoordinates                    |
  * | an AttachmentRelation (or snapZone)  | seated at the parent's anchor for that zone              |
  * | ContentState                         | level from the 3D fill profile; colour from the one      |

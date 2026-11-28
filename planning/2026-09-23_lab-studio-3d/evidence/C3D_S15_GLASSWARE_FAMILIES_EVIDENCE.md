@@ -307,7 +307,8 @@ Each of these is outside what the stage was asked to change, or needs Emil's say
 4. **Fixed after the stage: the capability manifest was six kinds behind**, from before this stage (see "What
    each size was added to"). It lists only items that have a 2D picture (`chemistryEquipmentCapabilitySources`, in
    `src/domain-packs/chemistry/capabilitySources.ts`), so the three 3D-only sizes never enter it. Since `fadde4e` it
-   is current; see "Follow-up: the capability manifest rebuilt" below.
+   is current; see "Follow-up: the capability manifest rebuilt" below. (Corrected 2026-11-27: it did not stay current.
+   See "Since: the manifest drifted again" at the end of that follow-up.)
 5. **The 2D Studio would offer the 3D-only kinds.** Its "add equipment" list (`src/studio/TeacherStudio.tsx`)
    lists the whole catalogue, so the three new sizes appear there with no 2D picture. Recorded only, under the rule
    that 2D is not considered.
@@ -442,3 +443,12 @@ Checks on 2026-11-18: `npm run capabilities:check` reported drift before and rep
 `npm run typecheck` clean; the content check 22, the same findings as the baseline. The one test that reads the
 shipped manifest, `src/platform/capabilities/__tests__/capabilities.test.ts`, passed. Not run, under the
 repository's validation policy: the full test suites and the browser test matrices.
+
+### Since: the manifest drifted again (noted 2026-11-27)
+
+The fidelity review of S00-S20 found the manifest out of date (its H1), and `capabilities:check` failing. The S19
+commit `bd432f8` gave the foam cup calorimeter the ability `"pourable"` in the equipment catalogue, and the manifest
+was not regenerated. On the review's recommendation, recorded in `DECISIONS.md`, `npm run capabilities:generate`
+added that one line (`131ceea`), and `capabilities:check` exits 0 again. The plan folder's `WORKING_RULES.md` and the
+S19 brief now list `capabilities:check` among the checks for each pack, so a catalogue change cannot leave it behind
+unnoticed.

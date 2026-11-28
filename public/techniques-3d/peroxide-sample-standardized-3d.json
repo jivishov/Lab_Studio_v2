@@ -11,7 +11,8 @@
     "funnel",
     "wash-bottle",
     "waste-beaker",
-    "graduated-pipette-10ml"
+    "graduated-pipette-10ml",
+    "pipette-pump"
   ],
   "initialState": {
     "equipment": [
@@ -184,7 +185,7 @@
         "id": "graduated-pipette-1",
         "definitionId": "graduated-pipette-10ml",
         "label": "10 mL graduated pipette",
-        "location": "shelf",
+        "location": "workbench",
         "contents": {
           "kind": "empty",
           "label": "empty",
@@ -193,6 +194,21 @@
           "wetState": "dry",
           "visualState": "empty"
         }
+      },
+      {
+        "id": "pipette-pump-1",
+        "definitionId": "pipette-pump",
+        "label": "Pipette pump",
+        "location": "snapZone",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        },
+        "snapZoneId": "graduated-pipette-pump-seat"
       }
     ]
   },
@@ -211,7 +227,13 @@
         "unit": "mL",
         "volumeMl": "{{config.aliquotVolumeMl}}",
         "aliquotIsTeacherConfigured": true,
-        "maximumTrialDeliveryMl": 45
+        "maximumTrialDeliveryMl": 45,
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "graduated-pipette-10ml",
+        "attachmentChildDefinitionId": "pipette-pump",
+        "attachmentSnapZoneId": "graduated-pipette-pump-seat",
+        "attachmentParentInstanceId": "graduated-pipette-1",
+        "attachmentChildInstanceId": "pipette-pump-1"
       },
       "prerequisites": [],
       "stateChanges": [
@@ -255,7 +277,8 @@
       "atomId": "atom.measure.variable-volume",
       "equipmentRoleBindings": {
         "variable-volume-measuring-device": "graduated-pipette-10ml",
-        "liquid-source": "sample-bottle"
+        "liquid-source": "sample-bottle",
+        "pipette-filler": "pipette-pump"
       }
     },
     {
@@ -266,7 +289,13 @@
         "sourceDefinitionId": "graduated-pipette-10ml",
         "targetDefinitionId": "erlenmeyer-flask-250ml",
         "sourceInstanceId": "graduated-pipette-1",
-        "targetInstanceId": "titration-flask-1"
+        "targetInstanceId": "titration-flask-1",
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "graduated-pipette-10ml",
+        "attachmentChildDefinitionId": "pipette-pump",
+        "attachmentSnapZoneId": "graduated-pipette-pump-seat",
+        "attachmentParentInstanceId": "graduated-pipette-1",
+        "attachmentChildInstanceId": "pipette-pump-1"
       },
       "prerequisites": [],
       "stateChanges": [
@@ -309,7 +338,8 @@
       "atomId": "atom.transfer.measured-liquid",
       "equipmentRoleBindings": {
         "measured-solvent-source": "graduated-pipette-10ml",
-        "receiving-vessel": "erlenmeyer-flask-250ml"
+        "receiving-vessel": "erlenmeyer-flask-250ml",
+        "pipette-filler": "pipette-pump"
       },
       "volume": {
         "source": "measurement",
@@ -330,7 +360,13 @@
         "unit": "mL",
         "volumeMl": "{{config.acidVolumeMl}}",
         "acidVolumeIsTeacherConfigured": true,
-        "titrationAcidAliquotMeasurementId": "aliquot"
+        "titrationAcidAliquotMeasurementId": "aliquot",
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "graduated-pipette-10ml",
+        "attachmentChildDefinitionId": "pipette-pump",
+        "attachmentSnapZoneId": "graduated-pipette-pump-seat",
+        "attachmentParentInstanceId": "graduated-pipette-1",
+        "attachmentChildInstanceId": "pipette-pump-1"
       },
       "prerequisites": [],
       "stateChanges": [
@@ -374,7 +410,8 @@
       "atomId": "atom.measure.variable-volume",
       "equipmentRoleBindings": {
         "variable-volume-measuring-device": "graduated-pipette-10ml",
-        "liquid-source": "reagent-bottle"
+        "liquid-source": "reagent-bottle",
+        "pipette-filler": "pipette-pump"
       }
     },
     {
@@ -385,7 +422,13 @@
         "sourceDefinitionId": "graduated-pipette-10ml",
         "targetDefinitionId": "erlenmeyer-flask-250ml",
         "sourceInstanceId": "graduated-pipette-1",
-        "targetInstanceId": "titration-flask-1"
+        "targetInstanceId": "titration-flask-1",
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "graduated-pipette-10ml",
+        "attachmentChildDefinitionId": "pipette-pump",
+        "attachmentSnapZoneId": "graduated-pipette-pump-seat",
+        "attachmentParentInstanceId": "graduated-pipette-1",
+        "attachmentChildInstanceId": "pipette-pump-1"
       },
       "prerequisites": [],
       "stateChanges": [
@@ -429,7 +472,8 @@
       "atomId": "atom.transfer.measured-liquid",
       "equipmentRoleBindings": {
         "measured-solvent-source": "graduated-pipette-10ml",
-        "receiving-vessel": "erlenmeyer-flask-250ml"
+        "receiving-vessel": "erlenmeyer-flask-250ml",
+        "pipette-filler": "pipette-pump"
       },
       "volume": {
         "source": "measurement",
@@ -1918,7 +1962,7 @@
         "id": "measure-aliquot-node",
         "type": "action",
         "title": "Measure the sample aliquot",
-        "description": "Measure {{config.aliquotVolumeMl}} mL of the assigned H2O2 Sample A (label claim 3.0%) in the 10 mL graduated pipette. Never pipette by mouth.",
+        "description": "Measure {{config.aliquotVolumeMl}} mL of the assigned H2O2 Sample A (label claim 3.0%) in the 10 mL graduated pipette with its pump. Never pipette by mouth.",
         "actionId": "measure-aliquot",
         "config": {},
         "validation": [
@@ -1939,7 +1983,7 @@
         "id": "transfer-aliquot-node",
         "type": "action",
         "title": "Transfer the aliquot to the flask",
-        "description": "Pour the measured aliquot from the 10 mL graduated pipette into the titration flask under the burette.",
+        "description": "Run the measured aliquot from the 10 mL graduated pipette into the titration flask under the burette with the pump.",
         "actionId": "transfer-aliquot",
         "config": {},
         "validation": [
@@ -1960,7 +2004,7 @@
         "id": "measure-acid-node",
         "type": "action",
         "title": "Measure the approved acidification volume",
-        "description": "Draw {{config.acidVolumeMl}} mL of the 6 M H2SO4 solution into the 10 mL graduated pipette; never pipette by mouth. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.",
+        "description": "Draw {{config.acidVolumeMl}} mL of the 6 M H2SO4 solution into the 10 mL graduated pipette with its pump; never pipette by mouth. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.",
         "actionId": "measure-acid",
         "config": {},
         "validation": [
@@ -1981,7 +2025,7 @@
         "id": "acidify-analyte-node",
         "type": "action",
         "title": "Acidify the analyte",
-        "description": "Run the acid from the 10 mL graduated pipette into the titration flask.",
+        "description": "Run the acid from the 10 mL graduated pipette into the titration flask with the pump.",
         "actionId": "acidify-analyte",
         "config": {},
         "validation": [
@@ -2824,6 +2868,16 @@
         "sourceInstanceIds": [
           "analyte-bottle-1",
           "acid-bottle-1"
+        ]
+      },
+      {
+        "roleId": "pipette-filler",
+        "required": true,
+        "allowedDefinitionIds": [
+          "pipette-pump"
+        ],
+        "sourceInstanceIds": [
+          "pipette-pump-1"
         ]
       },
       {

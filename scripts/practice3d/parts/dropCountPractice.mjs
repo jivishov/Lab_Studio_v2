@@ -2,8 +2,8 @@ import { asComposable, partFrom } from "../../../src/studio3d/experiment/special
 import { action, emptyContents, evidenceEffect, item, next, node, printedLabel, technique, tooSmall } from "../common.mjs";
 import {
   ACID_BASE_WASTE_NOTE, ALIQUOT, ANALYTE_BOTTLE, BEVERAGE_INDICATOR, DEIONIZED_WATER, ENDPOINT_SETTINGS, ENDPOINT_SLOTS, INDICATOR,
-  INDICATOR_COLOURS, INDICATOR_PH_SETTINGS, INDICATOR_PH_SLOTS, INITIAL, PIPETTE, TITRANT_BOTTLE, WASH, WASTE, emptyVessel,
-  emptyVesselNodes, materialOf, measure, operation, pourMeasured,
+  INDICATOR_COLOURS, INDICATOR_PH_SETTINGS, INDICATOR_PH_SLOTS, INITIAL, PIPETTE, PUMP, TITRANT_BOTTLE, WASH, WASTE, emptyVessel,
+  emptyVesselNodes, materialOf, measure, operation, pipetteWithPump, pourMeasured,
 } from "./titrationSteps.mjs";
 
 /**
@@ -78,11 +78,11 @@ add(measure("measure-aliquot", "Measure the practice acid", ANALYTE_BOTTLE, "rea
   aliquotIsTeacherConfigured: true,
 }, "Practice acid measured."),
 node("measure-aliquot", "Measure the practice acid",
-  `Draw {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} into the {{item.${PIPETTE}}}. Never pipette by mouth.`, { measurementId: ALIQUOT }));
+  `Draw {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} into the {{item.${PIPETTE}}} with its pump. Never pipette by mouth.`, { measurementId: ALIQUOT }));
 add(pourMeasured("transfer-aliquot", "Transfer the acid to the test tube", PIPETTE, "graduated-pipette-10ml", ALIQUOT, ["transfer"],
   "The measured acid is in the test tube.", VESSEL),
 node("transfer-aliquot", "Transfer the acid to the test tube",
-  `Run the measured acid from the {{item.${PIPETTE}}} into the {{item.${TUBE}}}.`));
+  `Run the measured acid from the {{item.${PIPETTE}}} into the {{item.${TUBE}}} with the pump.`));
 add(action("indicator-choice", "observe", "Confirm the practice indicator", {
   note: "{{word.indicatorNote}}",
   tag: "practice-indicator-choice",
@@ -161,7 +161,7 @@ const definition = technique({
     item(TUBE, "test-tube", "Fresh practice test tube"),
     item(ANALYTE_BOTTLE, "reagent-bottle", "{{material.acid}}", { ...emptyContents(), ...PRACTICE_HCL }),
     item(TITRANT_BOTTLE, "reagent-bottle", "{{material.titrant}}", { ...emptyContents(), ...PRACTICE_NAOH }),
-    item(PIPETTE, "graduated-pipette-10ml", "10 mL graduated quantitative pipette"),
+    ...pipetteWithPump("10 mL graduated quantitative pipette"),
     item(INDICATOR, "phenolphthalein-dropper", "Phenolphthalein indicator", { ...emptyContents(), ...BEVERAGE_INDICATOR }),
     item(WASH, "wash-bottle", "Deionized-water wash bottle", { ...emptyContents(), ...DEIONIZED_WATER, volumeMl: 500 }),
     item(WASTE, "waste-beaker", "Teacher-directed titration waste receiver"),
@@ -225,6 +225,7 @@ const built = partFrom(template, {
       excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle of acid starts with 50 mL")] },
     { itemId: TITRANT_BOTTLE, label: "the bottle of base" },
     { itemId: PIPETTE, label: "the pipette the acid is measured with" },
+    { itemId: PUMP, label: "the pump on the pipette" },
     { itemId: INDICATOR, label: "the indicator's dropper bottle" },
     { itemId: WASH, label: "the wash bottle" },
     { itemId: WASTE, label: "the waste beaker" },

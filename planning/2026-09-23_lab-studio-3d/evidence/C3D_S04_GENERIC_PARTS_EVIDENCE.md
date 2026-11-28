@@ -64,6 +64,12 @@ The precipitation sample beaker has one kind because the rod must stand in it, a
 rest for the rod. The list will widen by itself when S15 adds a beaker with a rod rest. No other kind passes the
 same checks for the rod or the pipette today.
 
+**Since (noted 2026-11-27 by the fidelity review of S00-S20).** These are the kinds as they were at S04. S15's glassware
+widened the lists by itself, as expected. In the parts library now, Transfer Liquid's cylinder can also be the 10 mL
+cylinder, and its receiving vessel also the 100 mL beaker or the 125 mL Erlenmeyer flask. Precipitation's working
+reagent beaker can also be the 100 mL beaker. The sample beaker is still the 250 mL beaker only: no beaker S15 added
+has a rest for the rod. The proof below lists the variants as they were at S04.
+
 ## The proof that the parts are generic
 
 `specialise.test.ts`, run alone: 8 tests pass (7 at first; the review below added one).

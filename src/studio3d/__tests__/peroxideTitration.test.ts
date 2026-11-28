@@ -13,8 +13,8 @@ import { leftIn, results } from "./support/runState";
  * Determine Hydrogen Peroxide by Redox Titration (stage S19, the titration pack, 2026-11-24): the pack's parts on one
  * bench, as the shipped hydrogen peroxide titration runs them (`public/labs/hydrogen-peroxide-redox-titration.json`):
  * the burette prepared, the permanganate standardized three times against the iron(II) standard and averaged, then
- * each of the two assigned samples titrated twice and averaged. One stand, burette, flask, funnel, pipette, cylinder,
- * wash bottle and waste container serve every trial, as in that lab. The experiment's words, safety notes, sample
+ * each of the two assigned samples titrated twice and averaged. One stand, burette, flask, funnel, pipette and its pump,
+ * cylinder, wash bottle and waste container serve every trial, as in that lab. The experiment's words, safety notes, sample
  * bottles and chemistry are that lab's; its own description is the pack's.
  *
  * It is put together here with the Studio's own controls, as a teacher would, and saved in the evidence folder. One
@@ -34,8 +34,12 @@ interface ShippedLab {
 }
 const shippedLab = async () => (await readPublic("labs", "hydrogen-peroxide-redox-titration.json")) as ShippedLab;
 
-/** Every item a trial shares with the standardization before it: all but the bottle it titrates. */
-const SHARED = ["ring-stand-1", "titration-flask-1", "titrant-bottle-1", "acid-bottle-1", "funnel-1", "wash-bottle-1", "waste-beaker-1", "graduated-pipette-1"];
+/**
+ * Every item a trial shares with the standardization before it: all but the bottle it titrates. The pump starts fitted
+ * on the pipette, and the pipette's draws need it there (M11, 2026-11-27).
+ */
+const SHARED = ["ring-stand-1", "titration-flask-1", "titrant-bottle-1", "acid-bottle-1", "funnel-1", "wash-bottle-1", "waste-beaker-1", "graduated-pipette-1",
+  "pipette-pump-1"];
 
 /** The experiment, put together in the Studio one control at a time. */
 const inTheStudio = async () => {
@@ -134,7 +138,13 @@ describe("The hydrogen peroxide titration, from the titration pack's parts", () 
     // One of each item serves every trial; each sample bottle is labelled and filled as the lab's.
     // The funnel follows the flask: Prepare a Burette conditions the burette through it (M11, 2026-11-27).
     expect(saved.bench.map((item) => item.definitionId)).toEqual(["ring-stand-clamp", "burette-50ml", "erlenmeyer-flask-250ml", "funnel",
-      "reagent-bottle", "waste-beaker", "reagent-bottle", "reagent-bottle", "wash-bottle", "graduated-cylinder", "graduated-pipette-10ml", "sample-bottle", "sample-bottle"]);
+      "reagent-bottle", "waste-beaker", "reagent-bottle", "reagent-bottle", "wash-bottle", "graduated-cylinder", "graduated-pipette-10ml", "pipette-pump",
+      "sample-bottle", "sample-bottle"]);
+    // The pipette lies on the bench with the pump fitted, and every draw into it and delivery from it needs the pump (M11, 2026-11-27).
+    const pump = saved.bench.find((item) => item.id === "pipette-pump-1")!;
+    expect([pump.label, pump.location, pump.snapZoneId]).toEqual(["Pipette pump", "snapZone", "graduated-pipette-pump-seat"]);
+    expect(saved.bench.find((item) => item.id === "graduated-pipette-1")!.location).toBe("workbench");
+    expect(saved.parts.filter((part) => part.items["graduated-pipette-1"]).every((part) => part.items["pipette-pump-1"] === "pipette-pump-1")).toBe(true);
     for (const [benchId, shippedId] of [["analyte-bottle-2", "peroxide-sample-a"], ["analyte-bottle-3", "peroxide-sample-b"]]) {
       const item = saved.bench.find((entry) => entry.id === benchId)!;
       const shipped = lab.initialState.equipment.find((entry) => entry.id === shippedId)!;

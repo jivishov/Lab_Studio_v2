@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { EquipmentInstance, LabDefinition } from "../../domain/types";
+import { emptyContents, type EquipmentInstance, type LabDefinition } from "../../domain/types";
 import { createRuntimeState } from "../../runtime";
 import { createBlankStudioLab, labDraftFromTechnique } from "../../studio/studioArtifact";
 import { appendTechniqueToDraft } from "../../studio/studioState";
@@ -132,6 +132,19 @@ describe("the Starting bench seats a starting item the way the runtime will (§4
     const seated = { ...glass, location: "snapZone" as const, snapZoneId: "analytical-balance-pan" };
     const state = createRuntimeState(withBench([balance, seated]));
     expect(state.attachments).toEqual(expect.arrayContaining([expect.objectContaining({ parentInstanceId: balance.id, childInstanceId: glass.id, zoneId: "analytical-balance-pan" })]));
+  });
+
+  // Decided 2026-11-28 (fidelity review M11): with two holders of one kind, each starting child goes to a holder whose
+  // fitting is still free, so a part added twice gets a pump on each pipette, not two on the first.
+  it("seats each starting child on a holder whose fitting is free, and on the first when every fitting is full", () => {
+    const pipette = (id: string): EquipmentInstance => ({ id, definitionId: "graduated-pipette-10ml", label: "10 mL graduated pipette", location: "workbench", contents: emptyContents() });
+    const pump = (id: string): EquipmentInstance => ({ id, definitionId: "pipette-pump", label: "Pipette pump", location: "snapZone", snapZoneId: "graduated-pipette-pump-seat", contents: emptyContents() });
+    const parentOf = (state: ReturnType<typeof createRuntimeState>, childId: string) =>
+      state.attachments.filter((relation) => relation.childInstanceId === childId).map((relation) => relation.parentInstanceId);
+    const state = createRuntimeState(withBench([pipette("graduated-pipette-1"), pump("pipette-pump-1"), pipette("graduated-pipette-2"), pump("pipette-pump-2"), pump("pipette-pump-3")]));
+    expect(parentOf(state, "pipette-pump-1")).toEqual(["graduated-pipette-1"]);
+    expect(parentOf(state, "pipette-pump-2")).toEqual(["graduated-pipette-2"]);
+    expect(parentOf(state, "pipette-pump-3")).toEqual(["graduated-pipette-1"]);
   });
 });
 

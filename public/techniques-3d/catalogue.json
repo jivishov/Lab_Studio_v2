@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-ee7696b0",
+  "version": "catalogue-fnv1a-81e0d386",
   "parts": [
     {
       "schemaVersion": 1,
@@ -5344,6 +5344,14 @@
           ]
         },
         {
+          "itemId": "pipette-pump-1",
+          "label": "the pump on the pipette",
+          "kind": "pipette-pump",
+          "allowedKinds": [
+            "pipette-pump"
+          ]
+        },
+        {
           "itemId": "funnel-1",
           "label": "the funnel the burette is filled through",
           "kind": "funnel",
@@ -5507,8 +5515,8 @@
         "initialState/equipment/#analyte-bottle-1/label": "{{material.standard}}",
         "process/nodes/#measure-aliquot-node/description": "Measure {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} in the {{item.graduated-cylinder-1}}.",
         "process/nodes/#transfer-aliquot-node/description": "Pour the measured aliquot from the {{item.graduated-cylinder-1}} into the {{item.titration-flask-1}} under the burette.",
-        "process/nodes/#measure-acid-node/description": "Draw {{config.acidVolumeMl}} mL of the {{item.acid-bottle-1}} into the {{item.graduated-pipette-1}}; never pipette by mouth. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.",
-        "process/nodes/#acidify-analyte-node/description": "Run the acid from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}}.",
+        "process/nodes/#measure-acid-node/description": "Draw {{config.acidVolumeMl}} mL of the {{item.acid-bottle-1}} into the {{item.graduated-pipette-1}} with its pump; never pipette by mouth. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.",
+        "process/nodes/#acidify-analyte-node/description": "Run the acid from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}} with the pump.",
         "process/nodes/#seat-funnel-node/description": "Seat the {{item.funnel-1}} upright in the burette's open top.",
         "process/nodes/#refill-burette-node/description": "Pour the titrant from the {{item.titrant-bottle-1}} through the funnel into the burette.",
         "process/nodes/#purge-tip-node/description": "Open the stopcock and run {{config.tipPurgeMl}} mL of titrant through the tip into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run.",
@@ -5623,6 +5631,14 @@
           "kind": "graduated-pipette-10ml",
           "allowedKinds": [
             "graduated-pipette-10ml"
+          ]
+        },
+        {
+          "itemId": "pipette-pump-1",
+          "label": "the pump on the pipette",
+          "kind": "pipette-pump",
+          "allowedKinds": [
+            "pipette-pump"
           ]
         },
         {
@@ -5835,10 +5851,10 @@
       "templates": {
         "initialState/equipment/#titrant-bottle-1/label": "{{material.titrant}}",
         "initialState/equipment/#analyte-bottle-1/label": "{{material.sample}}",
-        "process/nodes/#measure-aliquot-node/description": "Measure {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} in the {{item.graduated-pipette-1}}. Never pipette by mouth.",
-        "process/nodes/#transfer-aliquot-node/description": "Pour the measured aliquot from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}} under the burette.",
-        "process/nodes/#measure-acid-node/description": "Draw {{config.acidVolumeMl}} mL of the {{item.acid-bottle-1}} into the {{item.graduated-pipette-1}}; never pipette by mouth. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.",
-        "process/nodes/#acidify-analyte-node/description": "Run the acid from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}}.",
+        "process/nodes/#measure-aliquot-node/description": "Measure {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} in the {{item.graduated-pipette-1}} with its pump. Never pipette by mouth.",
+        "process/nodes/#transfer-aliquot-node/description": "Run the measured aliquot from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}} under the burette with the pump.",
+        "process/nodes/#measure-acid-node/description": "Draw {{config.acidVolumeMl}} mL of the {{item.acid-bottle-1}} into the {{item.graduated-pipette-1}} with its pump; never pipette by mouth. The reaction mixture the titration acts on is the aliquot plus this acid, not the undiluted stock.",
+        "process/nodes/#acidify-analyte-node/description": "Run the acid from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}} with the pump.",
         "process/nodes/#seat-funnel-node/description": "Seat the {{item.funnel-1}} upright in the burette's open top.",
         "process/nodes/#refill-burette-node/description": "Pour the titrant from the {{item.titrant-bottle-1}} through the funnel into the burette.",
         "process/nodes/#purge-tip-node/description": "Open the stopcock and run {{config.tipPurgeMl}} mL of titrant through the tip into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run.",
@@ -6441,6 +6457,14 @@
           ]
         },
         {
+          "itemId": "pipette-pump-1",
+          "label": "the pump on the pipette",
+          "kind": "pipette-pump",
+          "allowedKinds": [
+            "pipette-pump"
+          ]
+        },
+        {
           "itemId": "indicator-dropper-1",
           "label": "the indicator's dropper bottle",
           "kind": "phenolphthalein-dropper",
@@ -6632,8 +6656,8 @@
         "process/nodes/#seat-funnel-node/description": "Seat the {{item.funnel-1}} upright in the burette's open top.",
         "process/nodes/#refill-burette-node/description": "Pour the titrant from the {{item.titrant-bottle-1}} through the funnel into the burette.",
         "process/nodes/#purge-tip-node/description": "Open the stopcock and run {{config.tipPurgeMl}} mL of titrant through the tip into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run.",
-        "process/nodes/#measure-aliquot-node/description": "Draw {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} into the {{item.graduated-pipette-1}}. Never pipette by mouth.",
-        "process/nodes/#transfer-aliquot-node/description": "Pour the measured acid from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}} under the burette.",
+        "process/nodes/#measure-aliquot-node/description": "Draw {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} into the {{item.graduated-pipette-1}} with its pump. Never pipette by mouth.",
+        "process/nodes/#transfer-aliquot-node/description": "Run the measured acid from the {{item.graduated-pipette-1}} into the {{item.titration-flask-1}} under the burette with the pump.",
         "process/nodes/#add-indicator-node/description": "Add a few drops of the {{item.indicator-dropper-1}} to the acid in the {{item.titration-flask-1}}.",
         "process/nodes/#place-ph-meter-node/description": "Move the {{item.ph-meter-1}} from the shelf to a steady place on the workbench.",
         "process/nodes/#discard-mixture-node/description": "Pour the titrated mixture into the {{item.waste-beaker-1}}. Route the spent mixture only through the instructor-designated acid-base waste container.",
@@ -6705,6 +6729,14 @@
           "kind": "graduated-pipette-10ml",
           "allowedKinds": [
             "graduated-pipette-10ml"
+          ]
+        },
+        {
+          "itemId": "pipette-pump-1",
+          "label": "the pump on the pipette",
+          "kind": "pipette-pump",
+          "allowedKinds": [
+            "pipette-pump"
           ]
         },
         {
@@ -6868,8 +6900,8 @@
         "initialState/equipment/#analyte-bottle-1/label": "{{material.acid}}",
         "initialState/equipment/#titrant-bottle-1/label": "{{material.titrant}}",
         "actions/#indicator-choice/parameters/note": "{{word.indicatorNote}}",
-        "process/nodes/#measure-aliquot-node/description": "Draw {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} into the {{item.graduated-pipette-1}}. Never pipette by mouth.",
-        "process/nodes/#transfer-aliquot-node/description": "Run the measured acid from the {{item.graduated-pipette-1}} into the {{item.test-tube-1}}.",
+        "process/nodes/#measure-aliquot-node/description": "Draw {{config.aliquotVolumeMl}} mL of the {{item.analyte-bottle-1}} into the {{item.graduated-pipette-1}} with its pump. Never pipette by mouth.",
+        "process/nodes/#transfer-aliquot-node/description": "Run the measured acid from the {{item.graduated-pipette-1}} into the {{item.test-tube-1}} with the pump.",
         "process/nodes/#indicator-choice-node/description": "{{word.indicatorNote}}",
         "process/nodes/#add-indicator-node/description": "Add a few drops of the {{item.indicator-dropper-1}} to the acid in the {{item.test-tube-1}}.",
         "process/nodes/#deliver-node/description": "Add one drop of the {{item.titrant-bottle-1}} to the {{item.test-tube-1}}.",

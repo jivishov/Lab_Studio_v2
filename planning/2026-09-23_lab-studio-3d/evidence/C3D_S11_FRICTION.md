@@ -166,6 +166,7 @@ How serious each one is uses the brief's three words: **blocks a teacher**, **sl
 - **Where the fix belongs.** Already decided on 2026-11-10, before this stage (`DECISIONS.md`, C2, which S11 missed
   when it asked): a later stage names the flask under the funnel as the step's receiver, since the water drains
   through the paper into it. Not built yet.
+- **Since.** Built 2026-11-26 as C63 (`5ab9233`; the flask goes under the funnel before the paper is wetted since `d6c521e`, C65): the water drains into the flask, so the warning is gone from both experiments (noted 2026-11-27 by the fidelity review of S00-S20).
 
 ### 15. An unshared item seated on a holder lands on another part's holder
 

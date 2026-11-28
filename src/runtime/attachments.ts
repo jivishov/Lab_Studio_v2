@@ -278,17 +278,31 @@ const parentDefinitionForSnapZone = (zoneId: string): string | undefined => {
   return undefined;
 };
 
+/**
+ * The attachments a bench starts with: each item seated in a zone, on an item of the zone's owner kind. With two
+ * holders of that kind (two pipettes each with its pump, two ring stands each with its burette), a child goes to the
+ * first holder whose zone still has room for it, counting the children seated before it; when every zone is full,
+ * to the first holder, as it always did (decided 2026-11-28, fidelity review M11).
+ */
 export const deriveLegacyAttachments = (
   equipmentInstances: EquipmentInstance[],
 ): AttachmentRelation[] => {
   const attachments: AttachmentRelation[] = [];
   for (const child of equipmentInstances) {
     if (!child.snapZoneId || child.location !== "snapZone") continue;
-    const parentDefinitionId = parentDefinitionForSnapZone(child.snapZoneId);
+    const zoneId = child.snapZoneId;
+    const parentDefinitionId = parentDefinitionForSnapZone(zoneId);
     if (!parentDefinitionId) continue;
-    const parent = equipmentInstances.find(
+    const holders = equipmentInstances.filter(
       (candidate) => candidate.definitionId === parentDefinitionId && candidate.id !== child.id,
     );
+    const room = getInteractionZone(zoneId)?.maxOccupancy ?? 1;
+    const parent =
+      holders.find(
+        (holder) =>
+          attachments.filter((attachment) => attachment.parentInstanceId === holder.id && attachment.zoneId === zoneId)
+            .length < room,
+      ) ?? holders[0];
     if (!parent) continue;
     const attachment = makeAttachmentRelation(parent.id, child.id, child.snapZoneId);
     if (attachment) attachments.push(attachment);

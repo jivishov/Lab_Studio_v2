@@ -80,6 +80,13 @@ shared constant (the 2D catalogue's index, in two pack tests) and `evidence = ()
 to each file's own saved experiment. Helpers that share a name but not a body (`shippedLab`, `inTheStudio`, `build`,
 `library` and others) do different work in each file and were left.
 
+> Corrected 2026-11-27 (the fidelity review of S00-S20, M8). The scan missed three copies, so the claim above was
+> wrong. `stopperHandOn.test.tsx` had its own `readPublic` and `errors`, the same as `support/publicFiles.ts` and
+> `support/experimentLibrary.ts`. `clone` was written out in both `equipment3dRegistry.test.ts` and
+> `modelAbilities.test.ts`. Fixed in `f3213ac`: `stopperHandOn.test.tsx` imports `readPublic`, `errors`, `evidence`
+> and `labOf` from the support files, and `clone` lives only in `support/clone.ts`. The fixes were written; the
+> tests were not run.
+
 ## Found on the way: the temperature and time pack's steps without atoms (C60)
 
 Running the tests that used `readRepoJson` showed `lab3d.test.ts` failing since the temperature and time pack (S19

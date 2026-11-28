@@ -107,6 +107,22 @@ drop, and read the volume.
 Plainly: the mechanism works, but the choice is thin. Across the six parts there are 34 jobs. Only 11 allow more
 than one kind, with 15 other kinds in all. The other 23 allow only their own kind.
 
+**Since (noted 2026-11-27 by the fidelity review of S00-S20).** These counts are S05's. S15's glassware and later
+stages widened the lists. The six parts' 34 jobs now have 14 that allow more than one kind, with 19 other kinds in
+all:
+
+- Transfer's cylinder can also be the 10 mL one, and its vessel also the 100 mL beaker or the 125 mL flask.
+- Precipitation's working beaker can also be the 100 mL beaker.
+- Filtering's poured-from vessel can also be the 100 mL beaker or the 125 mL flask, and its receiver either flask.
+- Drying's filtrate vessel can also be the 125 mL flask. The sink can be a waste beaker (S12, gap 2). The scoopula
+  can be the spatula, as before.
+- Measuring's cylinder can also be the 10 mL one. Its bottle can also be the 0.100 M NaOH bottle, and its small
+  vessel also the 100 mL beaker.
+
+The whole library has 50 parts now, with 288 jobs (284 until the pipette pump joined the four titration parts on
+2026-11-28, the review's M11); 114 allow more than one kind, over 64 kinds. Since the review's
+H3, a kind too small for an amount an item starts with is never offered (`offersOnlyWhatFits` in `catalogue.ts`).
+
 Most of the single-kind jobs are instruments, tools and holders that have only one model today: the oven, the
 balance, the ring stand, the funnel and the funnel in its stand, the filter paper, the watch glass, the tongs, the
 heat-safe pad, the sink, the rod and the dropping pipette. The glassware that matters most is just as narrow: the

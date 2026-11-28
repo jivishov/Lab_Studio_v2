@@ -332,7 +332,7 @@ Its eight tests pass:
 - The check says students can complete it.
   - The brief asked for no findings. There is one warning, the wet-paper rinse. The shipped hard-water experiment
     has the same warning, because it belongs to the filtering part, not to this experiment. It is decision C2,
-    which Emil left for later.
+    which Emil left for later. Built 2026-11-26 as C63 (`5ab9233`; the flask goes under the funnel before the paper is wetted since `d6c521e`, C65): the water drains into the flask, so the warning is gone from both experiments (noted 2026-11-27 by the fidelity review of S00-S20).
 - Nothing a student reads, and nothing the run records, names calcium, carbonate or hardness.
 - The automatic player reaches the end. Its answer is the design's 249.01 mg/L, marked right.
 - 248.05, from rounding the molar-mass ratio to 0.41, is marked wrong, and the step stays open. 249.26 and 249.02
@@ -507,7 +507,7 @@ After shipping (`bcabdc3`):
   the shipped copy and plays it on the student route to 249.01 mg/L;
 - `npm run practice3d:check`: exits 0;
 - `npm run c3d:check`: exits 0. The sulfate experiment completes in 59 steps with 1 warning (the wet-paper rinse,
-  C2), and the other three print as before;
+  C2; gone since C63, see the proof above), and the other three print as before;
 - `npm run content:check`: exits 1 on the same 22 findings, with 246 actions.
 
 The whole 3D test set was not run again.

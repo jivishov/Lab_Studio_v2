@@ -2,7 +2,7 @@ import { asComposable, partFrom } from "../../../src/studio3d/experiment/special
 import { emptyContents, item, printedLabel, technique, tooSmall } from "../common.mjs";
 import {
   ANALYTE_BOTTLE, BEVERAGE_A, BEVERAGE_NAOH, BURETTE, ENDPOINT_SETTINGS, ENDPOINT_SLOTS, FLASK, FUNNEL, INDICATOR, INDICATOR_PH_SETTINGS,
-  INDICATOR_PH_SLOTS, PH_METER, PIPETTE, STAND, TITRANT_BOTTLE, WASH, WASTE, curveTrialBench, materialOf, titrationTrial,
+  INDICATOR_PH_SLOTS, PH_METER, PIPETTE, PUMP, STAND, TITRANT_BOTTLE, WASH, WASTE, curveTrialBench, materialOf, titrationTrial,
 } from "./titrationSteps.mjs";
 
 /**
@@ -32,7 +32,7 @@ const trial = titrationTrial({
   mode: "curve",
   aliquot: {
     label: "Measure the acid aliquot",
-    description: `Draw {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} into the {{item.${PIPETTE}}}. Never pipette by mouth.`,
+    description: `Draw {{config.aliquotVolumeMl}} mL of the {{item.${ANALYTE_BOTTLE}}} into the {{item.${PIPETTE}}} with its pump. Never pipette by mouth.`,
     source: ANALYTE_BOTTLE,
     sourceKind: "sample-bottle",
     tool: PIPETTE,
@@ -107,6 +107,7 @@ const built = partFrom(template, {
     { itemId: ANALYTE_BOTTLE, label: "the bottle of acid",
       excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle of acid starts with 100 mL")] },
     { itemId: PIPETTE, label: "the pipette the acid is measured with" },
+    { itemId: PUMP, label: "the pump on the pipette" },
     { itemId: INDICATOR, label: "the indicator's dropper bottle" },
     { itemId: PH_METER, label: "the pH meter" },
     { itemId: FUNNEL, label: "the funnel the burette is filled through" },

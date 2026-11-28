@@ -825,7 +825,8 @@
         "liquid-source"
       ],
       "optionalRoles": [
-        "receiving-vessel"
+        "receiving-vessel",
+        "pipette-filler"
       ],
       "proceduralConstraints": [
         "The student reads the graduation; the simulator must not report the volume without a read.",
@@ -955,7 +956,9 @@
         "measured-solvent-source",
         "receiving-vessel"
       ],
-      "optionalRoles": [],
+      "optionalRoles": [
+        "pipette-filler"
+      ],
       "proceduralConstraints": [
         "Measuring and transferring are separate atoms wherever the source states them as separate steps."
       ],

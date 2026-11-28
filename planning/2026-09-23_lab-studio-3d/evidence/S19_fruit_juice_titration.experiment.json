@@ -75,7 +75,22 @@
       "id": "graduated-pipette-1",
       "definitionId": "graduated-pipette-10ml",
       "label": "10 mL graduated quantitative pipette",
-      "location": "shelf",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "pipette-pump-1",
+      "definitionId": "pipette-pump",
+      "label": "Pipette pump",
+      "location": "snapZone",
+      "snapZoneId": "graduated-pipette-pump-seat",
       "contents": {
         "kind": "empty",
         "label": "empty",
@@ -258,6 +273,7 @@
         "analyte-bottle-1": "analyte-bottle-1",
         "titrant-bottle-1": "titrant-bottle-1",
         "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1",
         "indicator-dropper-1": "indicator-dropper-1",
         "wash-bottle-1": "wash-bottle-1",
         "waste-beaker-1": "waste-beaker-1"
@@ -285,6 +301,7 @@
         "analyte-bottle-1": "analyte-bottle-2",
         "titrant-bottle-1": "titrant-bottle-1",
         "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1",
         "indicator-dropper-1": "indicator-dropper-1",
         "wash-bottle-1": "wash-bottle-1",
         "waste-beaker-1": "waste-beaker-1"
@@ -349,6 +366,7 @@
         "titrant-bottle-1": "titrant-bottle-1",
         "analyte-bottle-1": "analyte-bottle-3",
         "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1",
         "indicator-dropper-1": "indicator-dropper-1",
         "ph-meter-1": "ph-meter-1",
         "funnel-1": "funnel-1",
@@ -381,6 +399,7 @@
         "titrant-bottle-1": "titrant-bottle-1",
         "analyte-bottle-1": "analyte-bottle-3",
         "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1",
         "indicator-dropper-1": "indicator-dropper-1",
         "ph-meter-1": "ph-meter-1",
         "funnel-1": "funnel-1",
@@ -413,6 +432,7 @@
         "titrant-bottle-1": "titrant-bottle-1",
         "analyte-bottle-1": "analyte-bottle-4",
         "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1",
         "indicator-dropper-1": "indicator-dropper-1",
         "ph-meter-1": "ph-meter-1",
         "funnel-1": "funnel-1",
@@ -445,6 +465,7 @@
         "titrant-bottle-1": "titrant-bottle-1",
         "analyte-bottle-1": "analyte-bottle-4",
         "graduated-pipette-1": "graduated-pipette-1",
+        "pipette-pump-1": "pipette-pump-1",
         "indicator-dropper-1": "indicator-dropper-1",
         "ph-meter-1": "ph-meter-1",
         "funnel-1": "funnel-1",

@@ -1,8 +1,8 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
 import { action, emptyContents, item, node, printedLabel, technique, tooSmall } from "../common.mjs";
 import {
-  ACID_BOTTLE, ANALYTE_BOTTLE, BURETTE, CYLINDER, FLASK, FUNNEL, IRON_STANDARD, PERMANGANATE, PIPETTE, STAND, TITRANT_BOTTLE, TRIAL_SETTINGS,
-  TRIAL_SLOTS, WASH, WASTE, materialOf, titrationTrial, trialBench,
+  ACID_BOTTLE, ANALYTE_BOTTLE, BURETTE, CYLINDER, FLASK, FUNNEL, IRON_STANDARD, PERMANGANATE, PIPETTE, PUMP, STAND, TITRANT_BOTTLE,
+  TRIAL_SETTINGS, TRIAL_SLOTS, WASH, WASTE, materialOf, pipetteWithPump, titrationTrial, trialBench,
 } from "./titrationSteps.mjs";
 
 /**
@@ -65,7 +65,7 @@ const trial = titrationTrial({
 const equipment = [
   ...trialBench(item(ANALYTE_BOTTLE, "reagent-bottle", "{{material.standard}}", { ...emptyContents(), ...IRON_STANDARD })),
   item(CYLINDER, "graduated-cylinder", "Graduated cylinder"),
-  item(PIPETTE, "graduated-pipette-10ml", "10 mL graduated pipette"),
+  ...pipetteWithPump(),
 ];
 
 const definition = technique({
@@ -117,6 +117,7 @@ const built = partFrom(template, {
       excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle of sulfuric acid starts with 100 mL")] },
     { itemId: CYLINDER, label: "the cylinder the standard is measured in" },
     { itemId: PIPETTE, label: "the pipette the acid is measured in" },
+    { itemId: PUMP, label: "the pump on the pipette" },
     { itemId: FUNNEL, label: "the funnel the burette is filled through" },
     { itemId: WASH, label: "the wash bottle" },
     { itemId: WASTE, label: "the waste beaker" },
