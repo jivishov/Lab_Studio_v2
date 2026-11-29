@@ -949,8 +949,12 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // and the wash bottle of the metal dissolved in acid. The tubes, stoppers, flask, funnel, pipette, beaker, boat
     // and rod are each the only kind. The temperature and time pack (2026-11-26) added 20, 7 with a choice: the acid's
     // bottle and the weighing boat of the gas collection, the cylinder and water bottle of the calibration, and the
-    // cylinder, water bottle and weighing boat of the temperature change. The others are each the only kind.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 114, all: 281 });
+    // cylinder, water bottle and weighing boat of the temperature change. The others are each the only kind. The fidelity
+    // review of S00-S20 added 7, none with a choice: Prepare a Burette's filling funnel (M11, 2026-11-27); Keep a
+    // Portion of an Equilibrium Mixture's stock beaker and comparison test tube (M13, 2026-11-27); and the pump on the
+    // pipette of Count Drops, Standardize the Permanganate, Titrate a Hydrogen Peroxide Sample and Titrate an Acid and
+    // Record its pH Curve (M11, 2026-11-28) (test triage, 2026-11-28, group 9).
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 114, all: 288 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

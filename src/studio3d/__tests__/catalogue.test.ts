@@ -166,8 +166,9 @@ describe("the parts library", () => {
     // The brass pack (2026-11-26) two each: the dilution in mol/L, the measured portion, the rinse into a flask and the
     // metal dissolved in acid. The temperature and time pack (2026-11-26) four: Collect a Gas in a Syringe and Find a
     // Calorimeter's Heat Capacity one each, their defaults; Measure a Temperature Change on Dissolving two: its default
-    // and its preset.
-    expect(techniques).toHaveLength(79);
+    // and its preset. The fidelity review of S00-S20 (M13, 2026-11-27) one: Keep a Portion of an Equilibrium Mixture's
+    // default (test triage, 2026-11-28, group 9).
+    expect(techniques).toHaveLength(80);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);
