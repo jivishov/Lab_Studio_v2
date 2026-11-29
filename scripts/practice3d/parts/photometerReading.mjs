@@ -240,7 +240,7 @@ const built = readingPart({
     defaultValue: 0.19,
     resultLabel: "the sample's absorbance",
     setting: { label: "The absorbance the display shows", unit: "absorbance", min: 0,
-      help: "What the spectrophotometer shows for this sample once it is zeroed; the student types it in, and the entry is not marked against it. The crystal violet calibration's profile gives 0.19 for the 5 micromolar standard." },
+      help: "What the spectrophotometer shows for this sample once it is zeroed; the student types it in, and the entry is not marked against it. The crystal violet calibration's profile gives 0.19 for the 5 micromolar standard. That profile is the teacher's simulator calibration profile, read at 590 nm, crystal violet's peak: it implies about 3.8 x 10^4 L mol^-1 cm^-1, under half the 87,000 usually quoted there, which keeps every standard at or under 0.95." },
   },
 });
 

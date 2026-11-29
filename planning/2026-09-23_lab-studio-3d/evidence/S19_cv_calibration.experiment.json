@@ -3,7 +3,7 @@
   "formatVersion": 1,
   "id": "crystal-violet-calibration",
   "title": "Crystal Violet Calibration",
-  "description": "Make the four crystal violet standards of the shipped dilution series, 5, 10, 15 and 20 micromolar, zero the spectrophotometer on the blank, read each standard's absorbance, and fit absorbance against concentration.",
+  "description": "Make the four crystal violet standards of the shipped dilution series, 5, 10, 15 and 20 micromolar, zero the spectrophotometer on the blank, read each standard's absorbance, and fit absorbance against concentration. The spectrophotometer shows your teacher's simulator calibration profile, read at 590 nm, crystal violet's peak. Real crystal violet absorbs two to three times as strongly there, so the profile keeps every reading at or under 1.",
   "audience": "Chemistry students building the calibration line for Rate Law of Crystal Violet Fading Using Beer's Law.",
   "learningGoals": [
     "Prepare four independent 10. mL crystal violet standards from 25.0 micromolar stock.",

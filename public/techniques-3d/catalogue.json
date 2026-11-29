@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-81e0d386",
+  "version": "catalogue-fnv1a-619e4199",
   "parts": [
     {
       "schemaVersion": 1,
@@ -4145,7 +4145,7 @@
           "label": "The absorbance the display shows",
           "unit": "absorbance",
           "min": 0,
-          "help": "What the spectrophotometer shows for this sample once it is zeroed; the student types it in, and the entry is not marked against it. The crystal violet calibration's profile gives 0.19 for the 5 micromolar standard.",
+          "help": "What the spectrophotometer shows for this sample once it is zeroed; the student types it in, and the entry is not marked against it. The crystal violet calibration's profile gives 0.19 for the 5 micromolar standard. That profile is the teacher's simulator calibration profile, read at 590 nm, crystal violet's peak: it implies about 3.8 x 10^4 L mol^-1 cm^-1, under half the 87,000 usually quoted there, which keeps every standard at or under 0.95.",
           "valueType": "number",
           "defaultValue": 0.19
         }
@@ -5021,7 +5021,7 @@
           "label": "The absorbance at that time",
           "unit": "absorbance",
           "min": 0,
-          "help": "The reading the display shows at that time, and the one recorded in the notebook. The crystal violet fading's profile gives 0.397 at 15 s.",
+          "help": "The reading the display shows at that time, and the one recorded in the notebook. The crystal violet fading's profile gives 0.397 at 15 s. Like the calibration's, it is the teacher's simulator profile, read at 590 nm, crystal violet's peak, where real crystal violet absorbs more than twice as strongly.",
           "valueType": "number",
           "defaultValue": 0.397
         }

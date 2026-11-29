@@ -3,7 +3,7 @@
   "formatVersion": 1,
   "id": "crystal-violet-fading",
   "title": "Crystal Violet Fading",
-  "description": "Make four crystal violet standards and fit the calibration line, then start the fading with sodium hydroxide, read the absorbance every 30 s from 15 s to 225 s, and compare the integrated rate-law plots to find the order and k*.",
+  "description": "Make four crystal violet standards and fit the calibration line, then start the fading with sodium hydroxide, read the absorbance every 30 s from 15 s to 225 s, and compare the integrated rate-law plots to find the order and k*. The spectrophotometer shows your teacher's simulator calibration profile, read at 590 nm, crystal violet's peak. Real crystal violet absorbs two to three times as strongly there, so the profile keeps every reading at or under 1.",
   "audience": "Chemistry students working through Rate Law of Crystal Violet Fading Using Beer's Law.",
   "learningGoals": [
     "Prepare four independent 10. mL crystal violet standards from 25.0 micromolar stock.",

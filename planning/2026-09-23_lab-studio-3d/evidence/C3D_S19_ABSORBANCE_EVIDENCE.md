@@ -249,8 +249,14 @@ disposal, which stays out with the waste treatment (C21).
   (`cv11-select-wavelength`). 590 nm is the value usually quoted (C21). Put together in 3D, they disagree. With
   87,000 at 590 nm, the 5 micromolar standard would read 0.44 and the 25 micromolar stock 2.2, past what a school
   spectrophotometer reads reliably. The profile keeps every standard at or under 0.95, as a wavelength off the
-  peak would. Nothing is changed yet. The readings are the 2D calibration's and the rate-law lab's, shared with 2D,
-  and the wavelength is C21's, so which one moves is Emil's (the review's "Chemistry text").
+  peak would. The readings are the 2D calibration's and the rate-law lab's, shared with 2D, and the wavelength is
+  C21's, so which one moves was Emil's to decide (the review's "Chemistry text").
+
+  Decided 2026-11-28 (`DECISIONS.md`): neither moves, and the 3D text says what the readings are. The absorbance
+  help in `photometerReading.mjs` and `timedReading.mjs`, and the descriptions of `S19_cv_calibration.experiment.json`
+  and `S19_cv_fading.experiment.json`, now call them the teacher's simulator calibration profile, read at 590 nm,
+  crystal violet's peak, where real crystal violet absorbs two to three times as strongly. `photometer.test.ts`
+  checks both descriptions (written, not run).
 - The look of crystal violet ("purple-solution"): `src/equipment/visualStateRegistry.json`.
 - The fading's safety notes: `public/labs/crystal-violet-rate-law.json`, its first two. The calibration's and the
   standards' two notes are cut down from them, keeping only what applies with no sodium hydroxide on the bench.

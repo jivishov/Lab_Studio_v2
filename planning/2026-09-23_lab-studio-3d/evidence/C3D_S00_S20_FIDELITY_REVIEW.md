@@ -212,11 +212,13 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
 - [ ] **M9. The S18 bench-weight warning is unmeasured (reported). The wording is fixed (2026-11-27); measuring is still decision 7 in section 3.** The warning is live, but its weight lines were never measured, and the message does not say they are provisional. C17 said to measure first.
   - Fix: the heavy-bench message now ends "These lines are provisional: how fast a bench draws has not yet been measured on a student's device." (`PROVISIONAL_LINES` in `checkExperiment.ts`); `benchCost.test.ts` expects it (not run).
   - Decided 2026-11-27 (recorded in `DECISIONS.md`): the warning stays live with this wording. Measuring stays open; it needs a browser run on a student laptop.
-- [ ] **M10. S13 sharing has gaps (reported). The size checks are fixed (2026-11-27); the flag and hosting are still decision 6 in section 3.**
+  - Decided 2026-11-28 (recorded in `DECISIONS.md`): measuring is deferred until you have a student laptop to run `S18_measure.html` on. It stays open.
+- [x] **M10. S13 sharing has gaps (reported). The size checks are fixed (2026-11-27); the flag decided 2026-11-27 and hosting deferred 2026-11-28 (decision 6 in section 3).**
   - Open: share links do not work in default builds: `VITE_STUDIO_3D_V1` defaults to false, so `#/3d/open` goes to the 2D home.
   - Fixed: the file size is checked only after `file.text()` has read the whole file. Now every file the 3D app reads (a shared experiment, results, an experiment, a Studio import) is refused by its `file.size` before it is read (`experiment/fileLimits.ts`).
   - Fixed: there is no limit on the number of parts or steps. `documentShapeProblems` now refuses more than 100 parts, 100 groups of lab steps or 400 lab steps (the largest experiment so far has 24, 7 and 32), before it looks at them, and the Studio's add-part and add-steps edits refuse to go past the same limits. New test in `experimentDocument.test.ts` (written, not run).
   - Decided 2026-11-27 (recorded in `DECISIONS.md`): the flag stays off by default, and the share dialog now says the link needs a copy of Lab Studio with 3D turned on. Where shared experiments are hosted is still open.
+  - Decided 2026-11-28 (recorded in `DECISIONS.md`): hosting is deferred until 3D is on by default, and it comes back with that decision.
 - [x] **M11. Titration and heating technique fidelity (reported). Four of five fixed 2026-11-27; the pump fixed 2026-11-28 with your yes.**
   - Burette resolution is inconsistent: 0.01 mL in one place and 0.05 mL in another.
     - Fixed: every burette reading is recorded to 0.05 mL, the catalogue's precision (C24), in the steps' text and in the entry's step (`titrationSteps.mjs`).
@@ -305,6 +307,7 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
   - The experiments live only in `evidence/S19_*.experiment.json`.
   - The hard-water S19 experiment was built by an uncommitted scratchpad generator.
   - Decided 2026-11-27 (recorded in `DECISIONS.md`): the S19 experiments stay as evidence only. The generator is now `scripts/practice3d/makeHardWaterAnalysisEvidence.py`, and it writes the evidence file byte for byte. The browser look is still unchecked.
+  - Decided 2026-11-28 (recorded in `DECISIONS.md`): the browser look is deferred until the S19 packs ship. It stays open.
 
 ### Low
 
@@ -344,16 +347,17 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
     - Fixed: every 3D weighing on it reads to 0.0001 g. Heat and Reweigh's and Weigh a Solid's `inputStep` is now 0.0001, which is also the default in `common.mjs`. The model's display was already blank, so only its docstring changed, and it is no longer called a milligram balance.
     - This overrides the earlier instruction to leave Heat and Reweigh's crucible weighings at 0.001 g, because this review asks for the change (recorded in `DECISIONS.md`).
   - All four went through the Blender pipeline: built with `--review`, packed, and validated against every pack that holds them (exit 0). I looked at each review render: the 10 mL foot is in proportion, and the 125 mL scale reaches 125.
-- [ ] **Chemistry text (two of four fixed and one decided 2026-11-27; the fourth was checked the same day and waits for your choice):**
+- [x] **Chemistry text (two of four fixed and one decided 2026-11-27; the fourth decided and fixed in the 3D text 2026-11-28):**
   - [x] "0.1 M" is shown where 0.100 M is meant. Fixed: a setup value written before " M" in a step's text is shown to three significant figures (`stepTextValue` in `repairs.ts`), so Dilute's stock reads "0.100 M". New test `stepTextValue.test.ts` (written, not run). The bonding safety note's "0.1 M", copied from 2D for qualitative reagents, is left as it is.
   - [x] Ka is inconsistent (1.8e-5 vs 1.753e-5). Needs a decision: the shared `src/runtime/titrationProcedure.ts:19,23` pins 1.8e-5 for the formal weak-acid and weak-base contexts and refuses any other value, so 1.753e-5 everywhere needs a shared-code yes. The other way is to use 1.8e-5 in `indicatorTitration.mjs` and `phCurveTitration.mjs`. Decided 2026-11-27: no change. Each 3D titration keeps its 2D source lab's value, which the equality tests require, and the difference is 0.01 in pKa. Recorded in `DECISIONS.md`.
-  - the crystal violet ε may be half the literature value (inference);
-    - Checked 2026-11-27, confirmed; waits for your choice. No file states an ε. The readings the 3D parts use, 0.19 at 5 µM up to 0.95 at 25 µM, are 2D's "teacher-approved simulator calibration profile" (`public/techniques/crystal-violet-spectrophotometer-calibration.json`, copied into the rate-law lab). In a 1 cm cuvette they imply ε = 3.8 × 10⁴ L mol⁻¹ cm⁻¹. The 3D parts set 590 nm (C21, `photometerSteps.mjs`).
+  - [x] the crystal violet ε may be half the literature value (inference);
+    - Checked 2026-11-27, confirmed. No file states an ε. The readings the 3D parts use, 0.19 at 5 µM up to 0.95 at 25 µM, are 2D's "teacher-approved simulator calibration profile" (`public/techniques/crystal-violet-spectrophotometer-calibration.json`, copied into the rate-law lab). In a 1 cm cuvette they imply ε = 3.8 × 10⁴ L mol⁻¹ cm⁻¹. The 3D parts set 590 nm (C21, `photometerSteps.mjs`).
     - The literature at 590 nm is 87,000 in water (Wikipedia; Chemodex) and 112,000 at 590.2 nm (PhotochemCAD, after Zollinger 1987). So the readings are 44 % and 34 % of those values. The sources are recorded in `C3D_S19_ABSORBANCE_EVIDENCE.md`, "Where the numbers come from".
     - Not changed: the readings are shared with 2D. There are three ways to make the pair agree:
       - keep both values, and say on the 3D reading that it is the teacher's simulator profile, read off the peak (3D text only);
       - move the 3D default wavelength off the peak, which needs a cited spectrum and reopens C21;
       - raise the 3D readings to 590 nm's (0.44 at 5 µM, 2.2 at 25 µM), which leaves 2D's profile and puts the upper standards out of a reliable range.
+    - Decided 2026-11-28 (recorded in `DECISIONS.md`): the first way. The readings are unchanged. The absorbance help in `photometerReading.mjs` and `timedReading.mjs`, and the descriptions of `S19_cv_calibration.experiment.json` and `S19_cv_fading.experiment.json`, now say the readings are the teacher's simulator calibration profile, read at 590 nm, crystal violet's peak, where real crystal violet absorbs more strongly. The parts library was rebuilt (only `catalogue.json` changed). New test in `photometer.test.ts` (written, not run).
   - [x] the cited atomic-weight sources disagree (CIAAW vs IUPAC 2007). Fixed: the sulfate experiment's constants cite the IUPAC 2007 table, as `chemistry/substances.json` does, with the same sums (96.0626 and 233.3896 g/mol, rounded to 96.06 and 233.39).
 - [x] **Content. Fixed 2026-11-27.** The vacuum pack dropped the 2D practice-yield steps without a note.
   - Fix: `C3D_S19_VACUUM_EVIDENCE.md` lists the five 2D steps under its known limits. It says what porting them needs and that it waits until the experiment ships (M15).
@@ -373,15 +377,17 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
    - S03's validator relaxation, which applies to every caller.
 
    I recommend an explicit review of C29–C65.
+
+   Prepared 2026-11-28 for that review: `C3D_SHARED_CODE_REVIEW_PACKET.md`. For each change, and for the shared changes approved during this review, it gives the commit, the files, what the change does, whether 2D output changes and what to look at, ordered by risk to 2D. Two changes can move 2D: C57's peak reading (the 2D hand-warmer technique names its curves) and S03's validator relaxation. The review itself is still yours.
 3. **Record the missing decisions in `DECISIONS.md`.**
    - A2: confirm it and record it.
    - C65's fingerprint rewrite, which was made without a specific yes.
    - The 2026-11-11 approval of the `usePlayerRuntime.ts` `startState` change (S09, commit `596d2a8`).
    - Done 2026-11-27: all three are rows in `DECISIONS.md`, as facts, beside the rows for the decisions taken on the recommendations.
 4. **Reopen C28** (H6)? Done 2026-11-27: reopened and built (H6).
-5. **The S19 experiments:** ship them to `public/labs-3d`, or keep them as evidence only? Also commit or retire the scratchpad hard-water generator. Decided 2026-11-27: evidence only; the generator is kept as `scripts/practice3d/makeHardWaterAnalysisEvidence.py` (M15).
-6. **S13 sharing:** decide where shared experiments are hosted, and whether `VITE_STUDIO_3D_V1` should default on. Decided 2026-11-27: the flag stays off and the share dialog says so; hosting is still open (M10).
-7. **S18:** measure the bench-weight lines before the warning stays live (C17). Decided 2026-11-27: the warning stays live with its provisional wording; measuring is still to do (M9).
+5. **The S19 experiments:** ship them to `public/labs-3d`, or keep them as evidence only? Also commit or retire the scratchpad hard-water generator. Decided 2026-11-27: evidence only; the generator is kept as `scripts/practice3d/makeHardWaterAnalysisEvidence.py` (M15). Decided 2026-11-28: their browser look is deferred until they ship.
+6. **S13 sharing:** decide where shared experiments are hosted, and whether `VITE_STUDIO_3D_V1` should default on. Decided 2026-11-27: the flag stays off and the share dialog says so; hosting is still open (M10). Decided 2026-11-28: hosting is deferred until 3D is on by default.
+7. **S18:** measure the bench-weight lines before the warning stays live (C17). Decided 2026-11-27: the warning stays live with its provisional wording; measuring is still to do (M9). Decided 2026-11-28: deferred until a student laptop is available.
 8. **Conservation:** keep it as a warning, or make it blocking once the leaks in M14 are owned? Decided 2026-11-27: blocking for 3D once the leaks are owned (M14). Done 2026-11-27: the leaks are named as the runtime's known gaps, and any other material that appears or vanishes is an error (M14).
 9. **Unanswered stage questions:**
    - S08: should `scopedReference` be exported?
@@ -392,9 +398,10 @@ Date: 2026-11-26. Branch `claude/lab-studio-3d`, at `3abb18f`. This is a review 
    - The 29 equipment-name tests still in `src/runtime`: moving them out was never put to you.
    - S12 friction items 1–4 and 6–10, and S11 friction items 9, 11, 12, 13 and 15, were never carried to `NEXT_SESSION.md`.
    - Decided 2026-11-27 (rows in `DECISIONS.md`): S10 items 1 and 3; S15 problems 3, 5, 7 and 8, kept as known limits; S16 question 2 (yes; the rule is in the plan's `WORKING_RULES.md`) and question 3 (no test for now). The S11 and S12 frictions are now item 8 of the plan's `NEXT_SESSION.md`. Still yours, because each moves shared code: S08's `scopedReference` and S14's runtime equipment names (the 29 in `src/runtime`).
-10. **About 142 failing tests across the whole suite are untriaged.** S20 ran the whole suite, against the validation rules. Triaging them needs your explicit request under the validation policy.
-11. **There are 296 unpushed commits**, which is a single-machine risk. Pushing needs your word (B8).
-12. **The stale seat-B branch `claude/c3d-C1-oven`:** delete it? Checked 2026-11-27: it is merged (`43285e4`), and it is still checked out in seat B's worktree, `tmp/lab-studio-3d-b`. That worktree would have to be removed before the branch can be deleted.
+   - Decided 2026-11-28 (rows in `DECISIONS.md`): S08 and S14, no change. The scoping notes are in `C3D_SHARED_CODE_REVIEW_PACKET.md`, section D. Each would move code that every 2D lab runs, and proving 2D unchanged would need tests that run only on your request. Neither changes behaviour.
+10. **About 142 failing tests across the whole suite are untriaged.** S20 ran the whole suite, against the validation rules. Triaging them needs your explicit request under the validation policy. Decided 2026-11-28: triaged in a session of its own, which runs the suite once, writes a report and changes no code. It is proposed as a session for you to start.
+11. **There are 296 unpushed commits**, which is a single-machine risk. Pushing needs your word (B8). Done 2026-11-28 with your word: 303 commits pushed as a fast-forward, `d77938a..33aa6c7`.
+12. **The stale seat-B branch `claude/c3d-C1-oven`:** delete it? Checked 2026-11-27: it is merged (`43285e4`), and it is still checked out in seat B's worktree, `tmp/lab-studio-3d-b`. That worktree would have to be removed before the branch can be deleted. Done 2026-11-28 with your word: the worktree was removed (not forced) and the branch deleted with `git branch -d`. Removing it also emptied this checkout's `node_modules`, which seat B's linked to. It was reinstalled the same day with your yes, without a lockfile. `@xyflow/react` 13, a new major version that `latest` now picks, breaks `tsc`, so 12.12.1 is held in `node_modules` only (`package.json` unchanged).
 
 ---
 

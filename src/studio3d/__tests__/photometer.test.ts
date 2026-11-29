@@ -82,4 +82,11 @@ describe("The spectrophotometer parts", () => {
     expect([played.completes, (played as { stop?: unknown }).stop]).toEqual([true, undefined]);
     expect(played.state.measurements.find((entry) => entry.id === `${reading}--absorbance`)).toMatchObject({ value: 0.19, unit: "absorbance" });
   });
+
+  it("say the crystal violet readings are the teacher's simulator profile, read at the 590 nm peak (fidelity review, 2026-11-28)", async () => {
+    // The readings imply about 3.8 x 10^4 L mol^-1 cm^-1, under half the literature's at 590 nm; the 2D profile is kept.
+    for (const name of [SAVED, "S19_cv_fading.experiment.json"]) {
+      expect((await evidence(name)).description, name).toContain("your teacher's simulator calibration profile, read at 590 nm");
+    }
+  });
 });

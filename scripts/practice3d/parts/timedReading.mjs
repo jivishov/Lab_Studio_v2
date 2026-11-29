@@ -136,7 +136,7 @@ const built = partFrom(template, {
     { slot: "elapsedTimeS", label: "Time of the reading", unit: "s", min: 0,
       help: "Seconds after time zero when this reading is taken; the student notes it. The crystal violet fading reads every 30 s from 15 s to 225 s." },
     { slot: "absorbanceReading", label: "The absorbance at that time", unit: "absorbance", min: 0,
-      help: "The reading the display shows at that time, and the one recorded in the notebook. The crystal violet fading's profile gives 0.397 at 15 s." },
+      help: "The reading the display shows at that time, and the one recorded in the notebook. The crystal violet fading's profile gives 0.397 at 15 s. Like the calibration's, it is the teacher's simulator profile, read at 590 nm, crystal violet's peak, where real crystal violet absorbs more than twice as strongly." },
   ],
   needs: [
     { slot: "wavelengthMeasurementId", kind: "measurement", unit: "nm", label: "the wavelength the spectrophotometer was zeroed at", standIn: "set-wavelength" },
