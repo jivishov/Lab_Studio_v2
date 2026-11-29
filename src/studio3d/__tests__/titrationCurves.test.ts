@@ -146,7 +146,9 @@ describe("The titration curves experiment, from the titration pack's parts", () 
     expect(built.lab.process.nodes).toHaveLength(41);
     // The 3D check plays every step; what it leaves are the six branches no default answer takes, as in every trial.
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers: document.modelAnswers ?? {} });
-    expect([verdict.completes, verdict.steps]).toEqual([true, 185]);
+    // Prepare a Burette's seat-funnel and remove-funnel (M11 of the fidelity review of S00-S20) are two more steps, each
+    // played once (test triage, 2026-11-28, group 6).
+    expect([verdict.completes, verdict.steps]).toEqual([true, 187]);
     expect(verdict.findings.map((finding) => `${finding.kind} ${finding.nodeId}`)).toEqual(UNCHECKED);
 
     const done: string[] = [];
@@ -186,11 +188,12 @@ describe("The titration curves experiment, from the titration pack's parts", () 
     // The part's equivalence multiple, 1.2, holds the curve open to at least 24 mL (H6, 2026-11-27); the player's run
     // already went on to 26.1 mL, so its points are unchanged.
     const acid = await run("weak-acid-strong-base", "formal-weak-acid-strong-base-model");
-    expect([acid.verdict.completes, acid.verdict.steps, acid.errors]).toEqual([true, 180, []]);
+    // 182 steps: Prepare a Burette's seat-funnel and remove-funnel (M11) are played once (test triage, 2026-11-28, group 6).
+    expect([acid.verdict.completes, acid.verdict.steps, acid.errors]).toEqual([true, 182, []]);
     expect(at(trialRecord(acid.played.state).points, [0, 10, 19.9, 20, 20.1, 26.1])).toEqual([[0, 2.92], [10, 4.74], [19.9, 7.04], [20, 8.7], [20.1, 10.35], [26.1, 12.08]]);
     // 25 mL of the 0.075 M ammonia with the 0.1 M HCl: the fall across 18.75 mL.
     const base = await run("weak-base-strong-acid", "formal-weak-base-strong-acid-model");
-    expect([base.verdict.completes, base.verdict.steps, base.errors]).toEqual([true, 180, []]);
+    expect([base.verdict.completes, base.verdict.steps, base.errors]).toEqual([true, 182, []]);
     expect(at(trialRecord(base.played.state).points, [0, 18.65, 18.75, 18.85, 24.85])).toEqual([[0, 11.06], [18.65, 6.98], [18.75, 5.31], [18.85, 3.64], [24.85, 1.91]]);
     // A pairing with another pairing's model: the runtime refuses the trial's first reading, so the check stops there.
     const wrong = await run("weak-acid-strong-base", "formal-strong-acid-strong-base-model");
@@ -215,8 +218,10 @@ describe("The titration curves experiment, from the titration pack's parts", () 
     } });
     expect([played.completes, (played as { stop?: unknown }).stop]).toEqual([true, undefined]);
     // The thrown-out trial starts again from seating the funnel: the burette is refilled and purged before it is read,
-    // and the meter readied and dipped again before the first row.
-    expect(steps(done).slice(6, 40)).toEqual(["seat-funnel", "refill-burette", "purge-tip", "purge-tip", "check-tip", "remove-funnel",
+    // and the meter readied and dipped again before the first row. The trial's own steps start at 8: the plan, then
+    // Prepare a Burette's seven (place-stand, mount-burette, position-flask, seat-funnel, condition-burette,
+    // remove-funnel, discard-rinsate; seat-funnel and remove-funnel since M11, test triage, 2026-11-28, group 6).
+    expect(steps(done).slice(8, 42)).toEqual(["seat-funnel", "refill-burette", "purge-tip", "purge-tip", "check-tip", "remove-funnel",
       "read-initial-burette", "record-initial-burette", "measure-aliquot", "transfer-aliquot", "confirm-ph-meter-ready", "place-ph-meter",
       "immerse-probe", "initial-observe", "initial-read-ph", "initial-record-point", "deliver", "deliver-mix", "deliver-observe", "deliver-read-ph",
       "deliver-record-point", "deliver-retry-dispose", "deliver-retry-dispose-rinse", "deliver-retry-dispose-discard-rinse", "seat-funnel",

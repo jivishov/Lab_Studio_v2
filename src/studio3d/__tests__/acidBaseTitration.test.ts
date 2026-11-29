@@ -108,7 +108,9 @@ describe("The acid-base titration, from the titration pack's parts", () => {
     expect(built.lab.process.nodes).toHaveLength(38);
     // The 3D check plays every step; what it leaves are the six branches no default answer takes, as in every trial.
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers: {} });
-    expect([verdict.completes, verdict.steps]).toEqual([true, 208]);
+    // Prepare a Burette's seat-funnel and remove-funnel (M11 of the fidelity review of S00-S20) are two more steps, each
+    // played once (test triage, 2026-11-28, group 6).
+    expect([verdict.completes, verdict.steps]).toEqual([true, 210]);
     expect(verdict.findings.map((finding) => `${finding.kind} ${finding.nodeId}`)).toEqual([
       "check-tip", "deliver-decide", "deliver-retry-dispose", "deliver-retry-dispose-rinse", "deliver-retry-dispose-discard-rinse", "deliver-retry-reset",
     ].map((step) => `unchecked-path indicator-titration--${step}-node`));

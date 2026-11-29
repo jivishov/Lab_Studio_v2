@@ -162,7 +162,9 @@ describe("The hydrogen peroxide titration, from the titration pack's parts", () 
     // The 3D check plays every step; what it leaves are the branches no default answer takes, six in each trial
     // (both choices that send the student back, and the four steps of a restart).
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers: {} });
-    expect([verdict.completes, verdict.steps]).toEqual([true, 1224]);
+    // Prepare a Burette's seat-funnel and remove-funnel (M11 of the fidelity review of S00-S20) are two more steps, each
+    // played once (test triage, 2026-11-28, group 6).
+    expect([verdict.completes, verdict.steps]).toEqual([true, 1226]);
     expect(verdict.findings.every((finding) => finding.severity === "warning" && finding.kind === "unchecked-path")).toBe(true);
     expect(TRIALS.map((trial) => verdict.findings.filter((finding) => finding.instanceId === trial).length)).toEqual(TRIALS.map(() => 6));
 
