@@ -14,6 +14,11 @@ below. All 24 are new since S20. They come from the fidelity-review commits of 2
 (`18620ce` to `33aa6c7`), whose tests were "written, not run". The other 126 failures and the 10 load failures are
 outside the 3D paths and were not triaged, at the user's instruction. The new photometer test passed.
 
+**Follow-up, later on 2026-11-28.** Groups 2, 4, 5, 6, 8, 9, 10 and 11 are fixed and committed, group 1's decision
+has its row in `DECISIONS.md`, group 3 is analysed with options and a recommendation (nothing applied), and group 7
+waits. See "Status after the follow-up" below. Two of this report's readings were wrong and are corrected in their
+groups: group 6's new steps, and where group 9's new jobs came from.
+
 ## Summary (3D only)
 
 | # | Group | Tests | Kind | Shared with 2D? | Action |
@@ -29,6 +34,28 @@ outside the 3D paths and were not triaged, at the user's instruction. The new ph
 | 9 | Library counts: 288 jobs, not 281; 80 techniques, not 79 | 2 | stale tests (`33aa6c7`, `e4bebd0`) | no | Update the counts |
 | 10 | The fruit juice experiment's shelf no longer needs re-dealing | 2 | stale tests, probably (`33aa6c7`) | no | Check that the new shelf fits, then update the tests |
 | 11 | A test asks for `gas-collection`, a part id, not the technique id `gas-collection-3d` | 1 | test bug (`18620ce`) | no | Update the test |
+
+## Status after the follow-up (2026-11-28)
+
+| # | Status | Commit | What changed |
+|---|---|---|---|
+| 1 | Decided and fixed; decision recorded | `322d5b3`, `9eaaee7` | Deliveries 0.01 mL, readings 0.05 mL. Row "Titrate an Acid and Record its pH Curve delivers in 0.01 mL steps" in `DECISIONS.md`, with a pointer from the M11 row |
+| 2 | Fixed (test) | `31f508d` | `quickAcheRelief.test.ts:50-87` checks the part as `judgeParts` does |
+| 3 | **Waits for your decision** | none | Cause found; four options and a recommendation below. Nothing applied |
+| 4 | Fixed (3D Studio code and test) | `1e995c0` | `removePart` (`experimentEdits.ts:283-325`) drops a rule whose vessel leaves the bench; `experimentEdits.test.ts:234-237` pins which rule goes |
+| 5 | Fixed (tests) | `0a45c8f` | `share.test.ts`, `experimentDocument.test.ts` and `experimentEdits.test.ts:556-566` pass `declared` |
+| 6 | Fixed (tests); report corrected | `979b6f3` | Played counts +2 each; the step list's slice is 8..42 |
+| 7 | **Waits** for group 3 and your OK to run | none | Not run |
+| 8 | Fixed (test) | `e38bf3d` | `milestoneA.test.ts:235-248` lists the two differences; the saved record is unchanged |
+| 9 | Fixed (tests); report corrected | `c7dd365` | 288 jobs (114 with a choice), 80 techniques |
+| 10 | Fixed (tests), settled by reading | `ed68024` | The shelf fits in start order; `fruitJuiceTitration.test.ts`, `shelfRoutes.test.ts`, and a comment in `shelfSpots.test.ts` |
+| 11 | Fixed (test) | `e152cb8` | `toAdd("gas-collection-3d")` |
+
+Every test change is written, not run, under the repository's validation policy: no Vitest, `c3d:check`, Playwright or
+browser was run in the follow-up. Static checks afterwards, on Node 23.3.0: `tsc -p tsconfig.app.json --noEmit` exits
+0; `registries:check`, `practice3d:check`, `c3d:costs:check` and `capabilities:check` pass; `content:check` reports the
+same 22 violations as its baseline (source traces of 2D techniques and one alias collision, none in a file the
+follow-up changed), so it exits 1 as before. No file under `src/runtime`, `src/domain`, `src/player` or any 2D path was changed.
 
 ## The groups
 
@@ -103,6 +130,10 @@ defaults), the reducer branch works:
 Kind: test bug, 3D test only. The shared reducer change needs no fix. Action: in the test, build the part as
 `judgeParts` does, then apply the denser values; give the lighter case the catalogue defaults too.
 
+**Fixed in `31f508d`.** The test takes the catalogue's entry, resolves it, makes it composable as `judgeParts` does,
+and checks it with the catalogue's defaults and own names. The denser values sit on top of the defaults; the lighter
+case uses the defaults alone, both ways round.
+
 ### 3. A conservation error on the cobalt chloride trial (1 test)
 
 `equilibriumRainbow.test.ts:38`: the findings gain `error appears cobalt-chloride--add-reagent-node`.
@@ -112,6 +143,68 @@ Kind: test bug, 3D test only. The shared reducer change needs no fix. Action: in
 "appears" finding is an error unless it is a listed known gap (M14). This is a real gap in the part or in the
 ledger's account of the added acid, or one to list as known. That choice is yours.
 
+**Analysed in the follow-up (2026-11-28). Nothing applied; your decision.**
+
+What appears, where and why, read from the source. The run's output kept only the finding's severity, kind and step,
+so the message below is worked out from the code, not printed by a run.
+
+- **The finding**, as `checkExperiment`'s `observe` and `whereItWent` word it: *At step "Add the reagent to the test
+  tube" of "Cobalt chloride with 12 M hydrochloric acid", 0.18 mol of Hydrochloric acid (dissolved) appeared (it
+  reached Cobalt-chloride HCl trial; nothing lost it).* Ledger line `dissolved:hcl-12m:mol`, item
+  `tube-cobalt-chloride`.
+- **What changed.** `e4bebd0` replaced the trial's stress reagent. Before, it was `cobalt-nacl`, a small vial of 10 g of
+  solid NaCl with `solutes: []`. Now it is `cobalt-hcl`, a dropper bottle of 15 mL of 12 M HCl, written as the 2D lab
+  writes it: `solutes: [{ id: "hcl-12m", amount: 0.18, unit: "mol" }]` (15 mL × 12 M) and a 12 M `concentration`.
+- **The step.** `add-reagent` is `stressEquilibrium` with `preserveSource: true` and no `volumeMl`
+  (`scripts/practice3d/parts/equilibriumSteps.mjs`, `reagentStress` and `stressResult`). The reducer's
+  `executeStressEquilibrium` (`src/runtime/reducer.ts`, around lines 1400 to 1450) gives the target every solute of
+  the source that the target lacks (`sourceSolutes`), whole. With `preserveSource` and no volume, the source stays as
+  it was and the target's volume does not grow. So the 3 mL portion gains the bottle's whole 0.18 mol, and the bottle
+  keeps its 0.18 mol. To the ledger, that is 0.18 mol that no item lost.
+- **Why it was silent before.** The NaCl vial listed no solutes. Its 10 g is `massG`, which the stress step never
+  copies.
+- **Why it is an error and not a warning.** `knownGap`'s "copied-whole" matches only `verb === "transfer"`. Otherwise the
+  change has its shape: the target alone gained it, nothing lost it, and it is no more than the source held. M14's
+  rule (row 186) names three gaps and makes anything else an error, so the experiment check fails and sharing refuses.
+- **The rest of the rainbow.** Its other seven stress reagents (0.10 M HCl, NaOH, NaCl, the iron nitrate, the FeCl3 and
+  phosphate vials, and water) are written label-only, `solutes: []`, as is the trial part's own default reagent
+  (`liquid("0.10 M HCl", …)` in `equilibriumTrial.mjs`). Their stresses copy nothing. The 12 M HCl bottle is the one
+  exception.
+- **2D.** The same reducer branch runs in 2D's `equilibrium-rainbow-inquiry`. All 14 of its reagent additions
+  (`pourInto` stresses) have `preserveSource: true` and no volume, and 2D's bottles carry amounts (0.10 M HCl 0.0015 mol,
+  1.0 M HCl 0.015 mol, 12 M HCl 0.18 mol). So 2D tubes are given each bottle's whole amount too, and nothing reports it,
+  because 2D has no ledger. The colours do not depend on it: `instanceShowsColor` reads the look and the label, and
+  `displayColorRecorded` reads the notebook.
+
+The options:
+
+| | Option | Files | 2D | What it leaves |
+|---|---|---|---|---|
+| A | **Fix the part content.** Write `cobalt-hcl` like the lab's other reagents: keep the label "12 M HCl", the solution kind, the 15 mL, the look and the 12 M concentration; set `solutes: []`. | `evidence/S19_equilibrium_rainbow.experiment.json`, one bench item. No test changes: `equilibriumRainbow.test.ts:38` already expects no error there. | Not affected | The tube does not list the acid, as no tube in the lab lists its reagent. It fixes the shipped document only. A hand-written or imported document with a quantified reagent meets the same error: `setMaterial` copies a material's `solutes` (`experimentEdits.ts:762`). Whether the Studio's form lets a teacher enter amounts was not traced. |
+| B | **Fix the 3D ledger:** `isDeclaredChange` declares a stress step's gain in its target. | `src/studio3d/check/conservation.ts` | Not affected | A runtime copy is passed as a real change, silently, for every quantified reagent from now on. Not recommended. |
+| C | **A fourth known gap under M14 (row 186),** such as `stress-copies-reagent`, matched as narrowly as "copied-whole": verb `stressEquilibrium`, a `dissolved:` line, gained only by the result target, lost by nothing, no more than the reagent held. | `conservation.ts`; `equilibriumRainbow.test.ts` (the finding becomes a warning, and its "copied-whole" assertion must allow the new gap); a narrow conservation test; a `DECISIONS.md` row widening row 186 to four gaps | Not affected | The experiment plays, with the false 0.18 mol in 3 mL and a warning. |
+| D | **Fix `src/runtime`, which needs your yes.** `executeStressEquilibrium` adds the reagent's solutes in proportion to the volume it adds: none when no volume moves (`preserveSource`, or no volume), and when the source is used up, a share by volume taken from it. | `src/runtime/reducer.ts` (around lines 1400 to 1450); a test in `src/runtime/__tests__/equilibriumStress.test.ts` | **Affected:** 2D's rainbow tubes stop listing the reagents' amounts. Colours, labels and the notebook stay the same. Whether any 2D screen or check reads those amounts was not traced. | The root fix, for both apps and for any document. |
+
+**Recommendation: A now.** D is a separate shared-code decision, only if stress steps should carry real reagent
+amounts. The scientific reasons:
+
+- The stress steps are qualitative by design. The part says the simulator does not assign an endpoint volume or an
+  exact species concentration, and the step adds no volume. A reagent amount has nothing to scale by in such a step,
+  so the runtime can only copy it whole.
+- What it copies is false. The bottle's 0.18 mol in a 3 mL portion is about 60 M of HCl, five times concentrated acid's
+  own 12 M. A dropwise addition is a few drops of about 0.05 mL, each about 0.0006 mol.
+- Label-only is what every other trial in this lab, and the part's own default, already do. The tube's record is then
+  incomplete, not false.
+- The colour does not depend on it. The result look (`equilibrium-blue`) is the part's setting, so A changes no
+  colour, step or answer. The bottle still reads 12 M HCl, and the safety note and the teacher's approval still apply.
+  In 3D only the ledger, the Studio's material copy and a bench-setup colour preview read `solutes` (a search of
+  `src/studio3d`).
+- The ledger caught a false state, as M14 meant it to. C would keep that state with a warning, and B would hide it. A
+  removes it without touching shared code, and D, the root fix, is a choice for both apps.
+
+Once A is applied, a narrow run of the rainbow's test would confirm it, with your OK. Then write the effect golden
+(group 7), which includes the rainbow.
+
 ### 4. Removing a part leaves a rule naming a removed vessel (1 test)
 
 `experimentEdits.test.ts:234`. After the filtration part is removed, the check says: A rule ("The sample, the reagent
@@ -120,6 +213,15 @@ bench.
 
 `fd0e610` (M7) let a rule name its vessel. `removePart` takes away what only the removed part used, but it does not
 take away a rule whose vessel it removed, or clear that vessel. Real bug, 3D only. Fix `removePart`.
+
+**Fixed in `1e995c0`: the rule is dropped, not cleared.** Under M7 a rule's sum is the fields plus what the parts'
+steps put in the vessel it names (the shipped receiving-flask rule adds 37.25 mL for the run's own additions).
+`removePart` takes a vessel off the bench only when no other part uses it, so no step left puts anything in it, and
+the rule's sum and its words ("…must fit in the 250 mL receiving flask") are about contents that no longer exist. A
+rule left with its vessel cleared would lose M7's capacity check and keep that stale sum. `withoutVessels` (a job moved
+to another item, or an unused item taken off the bench) still clears only the vessel: there the work goes on in the
+new item. The test now checks that the intro filtration's receiving-flask rule goes with the filtration part and its
+working-portion rule, which names no vessel, stays.
 
 ### 5. The sulfate experiment is built without `declared` (3 tests)
 
@@ -135,6 +237,10 @@ passes it: `openShared` (`share.ts`), the Studio's draft hook (`useExperimentDra
 `scripts/practice3d/build.mjs`. So the code is right and the tests are stale. Update the tests to pass
 `declared: declaredIn(catalogue)`.
 
+**Fixed in `0a45c8f`.** Each of the three product paths was read and passes it: `share.ts:254`,
+`useExperimentDraft.ts:216`, `build.mjs:145-185`. `experimentDocument.test.ts`'s shipped-documents test still waits
+for the sulfate golden (group 7).
+
 ### 6. Prepare a Burette's two new steps (5 tests)
 
 Files: `acidBaseTitration.test.ts` (208 to 210 steps), `peroxideTitration.test.ts` (1224 to 1226),
@@ -145,6 +251,13 @@ Files: `acidBaseTitration.test.ts` (208 to 210 steps), `peroxideTitration.test.t
 `titrationCurves.test.ts:219` takes a fixed slice (6 to 40), so the two new steps shift it. Stale. Update the counts
 and the slice.
 
+**Fixed in `979b6f3`, with a correction.** The two new steps are `seat-funnel` and `remove-funnel`. `discard-rinsate`
+was already there (`scripts/practice3d/parts/burettePreparation.mjs`, the nodes at lines 130 to 140). Each of the four
+experiments runs one Burette Preparation, played once, so each played count gains 2: acid-base 208 to 210, peroxide
+1224 to 1226, titration curves 185 to 187, and its acid and base runs 180 to 182. Those counts are worked out from the
+part source and agree with the triage run's measured values. The step list now starts at index 8 (the plan, then the
+preparation's seven steps), so the slice is 8 to 42, with the same length and contents.
+
 ### 7. Golden files (3 tests)
 
 - `goldenLabs.test.ts` (2 tests): the sulfate experiment has 60 steps, not 59, and a new fingerprint. `fd0e610` said
@@ -154,6 +267,11 @@ and the slice.
 
 Regenerate both, after groups 1 to 3 are settled, so that the effect golden does not record a broken fruit juice run.
 Then review the diff. That is a test run, so it needs your OK.
+
+**Not run in the follow-up.** This waits for group 3's decision and your OK. Two more tests depend on it:
+`experimentDocument.test.ts`'s shipped-documents test compares with `golden/labs.json` and fails until the sulfate
+entry is rewritten, even with group 5's fix. The effect golden walks every evidence experiment, the rainbow among
+them, so write it after group 3 is settled.
 
 ### 8. Milestone A's saved experiment (1 test)
 
@@ -168,12 +286,22 @@ Rule 1: "vessel" is "item 15" in the first experiment and not set in the second.
 saved from the browser is a fixed record that keeps the old rule. Stale. Update the test to list these two differences
 and say why. Leave the saved record as it is.
 
+**Fixed in `e38bf3d`.** The test lists the two differences, expects `same` to be false and the wording to match, and
+says why: 37.25 mL is what the run puts in the flask besides the sample and the reagent, not the 32.25 mL typed by
+hand, and "item 15" is the 250 mL flask the rule guards. A rule limits only the setup page, so both experiments still
+play to the same end. The saved record is unchanged.
+
 ### 9. Library counts (2 tests)
 
 - `experimentEdits.test.ts:942`: 288 jobs, not 281. `33aa6c7` says "50 parts, 288 jobs".
 - `catalogue.test.ts:170`: 80 techniques, not 79. `e4bebd0` added `equilibrium-portion-3d`.
 
 Stale. Update the counts.
+
+**Fixed in `c7dd365`, with a correction.** The seven new jobs come from three commits, not from `33aa6c7` alone:
+Prepare a Burette's filling funnel (`fd0e610`, 1), Keep a Portion of an Equilibrium Mixture's stock beaker and
+comparison tube (`e4bebd0`, 2), and the pump on the pipette of four titration parts (`33aa6c7`, 4). None has a
+choice, so 114 still do. The 80th technique is Keep a Portion's default (`e4bebd0`).
 
 ### 10. The fruit juice shelf (2 tests)
 
@@ -183,6 +311,22 @@ longest first, which the tests expect because "in the teacher's order the burett
 `33aa6c7` changed the experiment's bench (the pipette now carries its pump) and edited this test file, but not this
 line. Probably stale. Before updating the two tests, check that the teacher's order really fits now.
 
+**Settled by reading, fixed in `ed68024`.** `33aa6c7` moved the 10 mL graduated pipette off the shelf: it now starts
+on the bench, seated with its pump. `dealShelf` (`src/studio3d/adapters/shelfSpots.ts`), worked through with the
+registry's bounds:
+
+- Each tier has 1132 mm: 1200 mm, less two 24 mm uprights and two 10 mm edges.
+- The ring stand and the pH meter go to the side station, and the wash bottle (260 mm tall) to the upper tier.
+- In start order, with 22 mm between items, the tiers now hold 680.1 mm and 1104.5 mm, so neither is overfull.
+- Before, the pipette lying along a tier (330 mm) left the burette (750 mm) an upper tier of 1160.8 mm, overfull, so
+  the shelf was dealt longest first.
+- The triage run's measured `false` agrees.
+
+`fruitJuiceTitration.test.ts` now expects start order, and `shelfRoutes.test.ts` names only Quick Ache Relief.
+`shelfSpots.test.ts` keeps its fixed list of members, which still exercises C26, and its comment now says the list is
+the bench as it was before `33aa6c7`. The upper tier has 27.5 mm to spare: about 3 cm more on that tier would tip the
+experiment back to longest first.
+
 ### 11. The wrong id for Collect a Gas (1 test)
 
 `experimentEdits.test.ts:200`: `Cannot read properties of undefined (reading 'composable')` in `addPart`.
@@ -191,12 +335,15 @@ Line 199 (`18620ce`) calls `toAdd("gas-collection")`. `gas-collection` is the pa
 `gas-collection-3d`, and `catalogueTechnique` matches only technique and preset ids. Test bug. Change it to
 `"gas-collection-3d"`.
 
+**Fixed in `e152cb8`.**
+
 ## What needs your decision
 
-- **Group 1** is decided and fixed (deliveries 0.01 mL, readings 0.05 mL), not committed. Its row in `DECISIONS.md`
-  is still to be written.
-- **Group 3:** fix the part or the conservation check, or list the gap as known.
-- **Regenerating the goldens** (group 7), after groups 1 and 3: a test run, so it needs your OK.
+- **Group 1** is decided and fixed (deliveries 0.01 mL, readings 0.05 mL). Committed in `322d5b3`, with its
+  `DECISIONS.md` row in `9eaaee7`.
+- **Group 3:** choose among options A to D in its section. The recommendation is A, the part content (3D evidence
+  only). D, the root fix in `src/runtime`, would also change 2D and needs your yes if wanted.
+- **Regenerating the goldens** (group 7), after group 3: a test run, so it needs your OK.
 
 Everything else is 3D only and needs no decision: groups 2, 4 to 6 and 8 to 11. No group needs a change to code
 shared with 2D.
