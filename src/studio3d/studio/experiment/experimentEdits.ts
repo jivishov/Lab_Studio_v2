@@ -282,9 +282,17 @@ const dropUnusedFields = (document: ExperimentDocument, candidates: Iterable<str
 
 /**
  * Removes a part, and what only it used: the bench items no other part uses, the setup fields nothing else reads
- * (with their rules), the models no other part binds, its model answers and its place on the canvas. Lab steps that
- * ran after it now run after the part before it (or first). A lab step that names its results stays, and the check
- * says so. With the parts library, the stopper steps follow the new run order (`settleStoppers`).
+ * (with their rules), the rules about a vessel that leaves the bench with it, the models no other part binds, its
+ * model answers and its place on the canvas. Lab steps that ran after it now run after the part before it (or
+ * first). A lab step that names its results stays, and the check says so. With the parts library, the stopper steps
+ * follow the new run order (`settleStoppers`).
+ *
+ * A rule names the vessel it guards (M7 of the fidelity review of S00-S20): its sum is the fields plus what the parts'
+ * steps put in that vessel besides them. A vessel leaves the bench here only when no other part uses it, so no step
+ * left puts anything in it, and the rule's sum and words are about contents that no longer exist. Such a rule goes
+ * with the vessel (test triage, 2026-11-28, group 4). A job moved to another item, or a bench item no part uses taken
+ * off the bench, still keeps its rule's sum and clears only the vessel (`withoutVessels`, M7): a moved job's work goes
+ * on in its new item.
  */
 export const removePart = (document: ExperimentDocument, instanceId: string, library?: CatalogueFile): ExperimentDocument => {
   const removed = partOf(document, instanceId);
@@ -292,6 +300,9 @@ export const removePart = (document: ExperimentDocument, instanceId: string, lib
   const parts = document.parts.filter((part) => part !== removed);
   const stillUsed = new Set(parts.flatMap((part) => Object.values(part.items)));
   const bench = document.bench.filter((item) => stillUsed.has(item.id) || !Object.values(removed.items).includes(item.id));
+  const goneItems = document.bench.filter((item) => !bench.includes(item));
+  const goneIds = new Set(goneItems.map((item) => item.id));
+  const rules = document.rules.filter((rule) => rule.vessel === undefined || !goneIds.has(rule.vessel));
   const boundModels = new Set(parts.flatMap((part) => Object.values(part.models ?? {})));
   const keeps = (model: { id: string }) => boundModels.has(model.id) || !Object.values(removed.models ?? {}).includes(model.id);
   const models = (document.chromatographyModels ?? []).filter(keeps);
@@ -308,13 +319,14 @@ export const removePart = (document: ExperimentDocument, instanceId: string, lib
   const { [instanceId]: _place, ...layout } = document.layout ?? {};
   const candidates = [
     ...setupNames([removed.values, removed.amounts ?? {}]),
-    ...document.bench.filter((item) => !bench.includes(item)).flatMap((item) => setupNames(item.contents.volumeMl)),
+    ...goneItems.flatMap((item) => setupNames(item.contents.volumeMl)),
     ...(document.chromatographyModels ?? []).filter((model) => !models.includes(model)).flatMap((model) => setupNames(model)),
   ];
   const next: ExperimentDocument = {
     ...document,
     bench,
     parts,
+    rules,
     ...(steps ? { steps } : {}),
     ...(document.chromatographyModels ? { chromatographyModels: models } : {}),
     ...(document.titrationModels ? { titrationModels } : {}),

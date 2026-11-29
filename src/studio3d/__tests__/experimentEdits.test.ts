@@ -231,6 +231,10 @@ describe("Experiment mode's changes", () => {
     expect(noFiltration.bench.map((item) => item.id)).toEqual(intro.bench.map((item) => item.id).filter((id) =>
       !["analytical-balance-1", "ring-stand-1", "funnel-1", "funnel-stand-1", "filter-paper-1", "erlenmeyer-flask-250ml-1"].includes(id)));
     expect(noFiltration.setup.map((field) => field.id)).not.toContain("paperMassG");
+    // The receiving-flask rule names the 250 mL flask only the filtration used (M7): no step left puts anything in it,
+    // so the rule goes with it. The working-portion rule names no vessel and stays (test triage, 2026-11-28, group 4).
+    expect(intro.rules.map((rule) => rule.vessel)).toEqual(["erlenmeyer-flask-250ml-1", undefined]);
+    expect(noFiltration.rules).toEqual([intro.rules[1]]);
     expect((await check(noFiltration)).diagnostics).toEqual([]);
   });
 
