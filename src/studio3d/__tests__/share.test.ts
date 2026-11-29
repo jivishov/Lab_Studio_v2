@@ -3,6 +3,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { checkExperiment } from "../check/checkExperiment";
 import { buildFromDocument } from "../experiment/build";
 import { loadCatalogue, resolvePart, type Catalogue } from "../experiment/catalogue";
+import { declaredIn } from "../experiment/connections";
 import type { ExperimentDocument } from "../experiment/document";
 import {
   decodeShareLink,
@@ -177,7 +178,12 @@ describe("opening a share", () => {
       expect(opened.ok, document.id).toBe(true);
       if (!opened.ok) continue;
       expect(opened.sameVersion).toBe(true);
-      const direct = await buildFromDocument({ document, resolvePart: (part, choices) => resolvePart(catalogue, part, choices), authority: "teacher" });
+      // As the Studio and `openShared` build it, with the parts library's declarations: without them the sulfate
+      // experiment's worked-out precipitate mass has no value (the fidelity review of S00-S20, M12; test triage,
+      // 2026-11-28, group 5).
+      const direct = await buildFromDocument({
+        document, resolvePart: (part, choices) => resolvePart(catalogue, part, choices), declared: declaredIn(catalogue), authority: "teacher",
+      });
       expect(direct.ok).toBe(true);
       if (!direct.ok) continue;
       expect(opened.built.lab).toEqual(direct.built.lab);

@@ -3,6 +3,7 @@ import type { TechniqueDefinition } from "../../domain/types";
 import { buildFromDocument, type BuildDiagnostic, type ExperimentAuthority } from "../experiment/build";
 import { loadCatalogue, resolvePart } from "../experiment/catalogue";
 import { resolveDocumentParts, validateExperimentDocument } from "../experiment/compose";
+import { declaredIn, type DeclaredFor } from "../experiment/connections";
 import { MAX_LAB_STEPS, MAX_PARTS, MAX_STEP_GROUPS, documentShapeProblems, type ExperimentDocument } from "../experiment/document";
 import { EXPERIMENT_DRAFT_KEY, loadExperimentDraft, saveExperimentDraft } from "../experiment/draftStore";
 import type { ResolvePart } from "../experiment/partChoices";
@@ -25,8 +26,8 @@ const library = async (): Promise<ResolvePart> => {
   return (part, choices) => resolvePart(catalogue, part, choices);
 };
 
-const build = async (document: ExperimentDocument, authority: ExperimentAuthority = "teacher") =>
-  buildFromDocument({ document, resolvePart: await library(), authority });
+const build = async (document: ExperimentDocument, authority: ExperimentAuthority = "teacher", declared?: DeclaredFor) =>
+  buildFromDocument({ document, resolvePart: await library(), authority, ...(declared ? { declared } : {}) });
 
 const messages = (diagnostics: BuildDiagnostic[]) => diagnostics.map((diagnostic) => diagnostic.message);
 
@@ -43,12 +44,17 @@ describe("the shipped experiment documents", () => {
     const golden = recorded();
     expect(Object.keys(golden)).toEqual(expect.arrayContaining(["intro-filtration-demo", "hard-water-demo", "paper-chromatography"]));
     expect(index.map(({ id }) => id)).toEqual(expect.arrayContaining(Object.keys(golden)));
+    // With the parts library's declarations, as every product path builds a shipped experiment (`openShared`, the
+    // Studio's draft and `scripts/practice3d/build.mjs`): the sulfate experiment's precipitate mass is worked out from
+    // its amounts (the fidelity review of S00-S20, M12), and only the declarations name that setting (test triage,
+    // 2026-11-28, group 5).
+    const declared = declaredIn(await loadCatalogue(readPublic));
     for (const { id } of index) {
       const document = await shippedDocument(id);
       expect(document.id).toBe(id);
-      expect(validateExperimentDocument(document, await shippedTechniques(document)), id).toEqual([]);
+      expect(validateExperimentDocument(document, await shippedTechniques(document), undefined, declared), id).toEqual([]);
       for (const authority of ["bundled", "teacher"] as const) {
-        const result = builtOf(await build(document, authority));
+        const result = builtOf(await build(document, authority, declared));
         const actual = { sha256: fingerprint(result), steps: result.lab.process.nodes.length, benchItems: result.lab.initialState?.equipment.length ?? 0 };
         const { sha256, steps, benchItems } = golden[id];
         expect(actual, `${id}, ${authority}`).toEqual({ sha256, steps, benchItems });

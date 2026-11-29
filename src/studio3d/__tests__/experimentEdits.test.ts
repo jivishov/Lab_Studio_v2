@@ -554,9 +554,16 @@ describe("The experiment's starting bench and preview", () => {
   });
 
   it("starts the preview at a group of lab steps' first step too (the fidelity review of S00-S20, Low, 2026-11-27)", async () => {
-    const { studioCheck } = await library();
+    const { catalogue } = await library();
     const sulfate = await shipped("determine-sulfate-in-water");
-    const lab = (await studioCheck(sulfate)).built!.lab;
+    // Built as the Studio's draft hook builds it, with the parts library's declarations: without them the sulfate
+    // experiment's worked-out precipitate mass has no value (the fidelity review of S00-S20, M12; test triage,
+    // 2026-11-28, group 5).
+    const result = await buildFromDocument({
+      document: sulfate, resolvePart: (part, choices) => resolvePart(catalogue, part, choices), declared: declaredIn(catalogue), authority: "teacher",
+    });
+    if (!result.ok) throw new Error(result.diagnostics.map((entry) => entry.message).join(" "));
+    const lab = result.built.lab;
     expect(labStepNode(lab, "barium-waste")).toBe("barium-waste-node");
     expect(labStepNode(lab, "no-such-step")).toBeUndefined();
     const start = previewStart(lab, "clean-up", sulfate.modelAnswers, "barium-waste");
