@@ -251,14 +251,7 @@
         "kind": "solution",
         "label": "12 M HCl",
         "volumeMl": 15,
-        "solutes": [
-          {
-            "id": "hcl-12m",
-            "label": "Hydrochloric acid",
-            "amount": 0.18,
-            "unit": "mol"
-          }
-        ],
+        "solutes": [],
         "concentration": {
           "value": 12,
           "unit": "M"
