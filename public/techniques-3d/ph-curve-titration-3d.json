@@ -1218,7 +1218,7 @@
         "inputMin": 0,
         "inputMinExclusive": true,
         "inputMax": "{{config.maximumIncrementMl}}",
-        "inputStep": 0.05,
+        "inputStep": 0.01,
         "inputLabel": "Addition in mL (smaller drops near endpoint)"
       },
       "prerequisites": [],
@@ -1790,7 +1790,7 @@
         "inputMin": 0,
         "inputMinExclusive": true,
         "inputMax": "{{config.maximumIncrementMl}}",
-        "inputStep": 0.05,
+        "inputStep": 0.01,
         "inputLabel": "Addition in mL (smaller drops near endpoint)",
         "allowPostEndpoint": true
       },

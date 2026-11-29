@@ -596,10 +596,12 @@ export const pourMeasured = (id, label, tool, toolKind, measurementId, evidence,
  *
  * `aliquot` says how the aliquot is measured: the item it comes from, the glassware that measures it, their kinds,
  * the slot holding its volume and the step's words. `calculate` is the trial's own result, as an action and its node.
+ * `deliveryStepMl` is the step of each addition the student types: one drop, 0.05 mL, unless a trial needs split
+ * drops (the pH curve, 2026-11-28).
  * Returns the steps, their nodes in order (the retry path last), the branching edges and the atomless steps' effects;
  * the trial ends at the last rinse's pour, `exitNodeId`.
  */
-export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox" }) => {
+export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", deliveryStepMl = 0.05 }) => {
   const acidBase = mode !== "redox";
   const curve = mode === "curve";
   const formal = mode === "formal";
@@ -794,7 +796,8 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox" }) 
     inputMinExclusive: true,
     inputMax: "{{config.maximumIncrementMl}}",
     // The burette reads to 0.05 mL, its catalogue precision (C24); one drop is about that much (M11, 2026-11-27).
-    inputStep: 0.05,
+    // A trial may deliver in finer steps, as split drops (`deliveryStepMl`); its readings stay at 0.05 mL.
+    inputStep: deliveryStepMl,
     inputLabel: "Addition in mL (smaller drops near endpoint)",
     ...extra,
   }, BURETTE_AND_FLASK, "Titrant added."), atomId: "atom.transfer.titration-deliver", verb: "transfer" },
