@@ -55,7 +55,7 @@
     "@mediapipe/tasks-vision": "latest",
     "@mkkellogg/gaussian-splats-3d": "^0.4.7",
     "@vitejs/plugin-react": "latest",
-    "@xyflow/react": "latest",
+    "@xyflow/react": "^12",
     "ajv": "latest",
     "lucide-react": "latest",
     "playcanvas": "latest",
