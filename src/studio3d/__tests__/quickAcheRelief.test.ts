@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
+import type { TechniqueConfigurationValue } from "../../domain/types";
 import { autoPlay } from "../check/autoPlay";
 import { checkExperiment } from "../check/checkExperiment";
 import { checkPart } from "../check/checkPart";
+import { resolvePart } from "../experiment/catalogue";
+import { asComposable } from "../experiment/specialise";
 import { builtOf, errors, evidence, library } from "./support/experimentLibrary";
-import { readPublic } from "./support/publicFiles";
 import { results } from "./support/runState";
 
 /**
@@ -48,21 +50,39 @@ describe("Quick Ache Relief, from the extraction pack's parts", () => {
   // Separate Two Layers with a solvent denser than water (the fidelity review of S00-S20, M13; the shared-code change
   // approved 2026-11-27): the organic layer is the lower one, so the student confirms "organic below aqueous" and the
   // whole 25 mL of it drains first. The densities are test values, the organic one above the aqueous one's.
+  // The part is checked the way `judgeParts` checks it (src/studio3d/check/shipped.ts): the catalogue's part, made
+  // composable, with the catalogue's defaults. The raw practice file has no default for its volumes, so `checkPart`
+  // would stop before the first step and every case below would fail, the refusals for the wrong reason (test triage,
+  // 2026-11-28, group 2).
   it("Separate Two Layers drains a solvent denser than water as the lower layer, and refuses the other order", async () => {
-    const part = await readPublic("techniques-3d", "liquid-extraction-practice.json");
+    const { catalogue } = await library();
+    const entry = catalogue.parts.find((candidate) => candidate.techniqueId === "liquid-extraction-practice")!;
+    const made = await resolvePart(catalogue, entry.id, {});
+    const part = made.composition?.catalogDisposition === "composable" ? made : asComposable(made);
+    const defaults = Object.fromEntries([...entry.settings, ...entry.needs].map((input) => [input.slot, input.defaultValue]));
+    const ownNames = entry.needs.filter((need) => need.standIn).map((need) => need.slot);
+    const check = (values: Record<string, TechniqueConfigurationValue>, layers: string) =>
+      checkPart(part, { values, ownNames, answers: { "identify-layers": layers } });
     const values = {
+      ...defaults,
       organicDensity: 1.3,
       aqueousDensity: 1.07,
       lowerLayerVolumeMl: 25,
       lowerLayerSoluteIds: "qar-acetaminophen",
       upperLayerSoluteIds: "qar-sucrose-binder, qar-unidentified-acidic-component",
     };
-    const denser = await checkPart(part, { values, answers: { "identify-layers": "organic-below-aqueous-confirmed" } });
+    const denser = await check(values, "organic-below-aqueous-confirmed");
     expect(denser.completes).toBe(true);
-    const wrongOrder = await checkPart(part, { values, answers: { "identify-layers": "aqueous-below-organic-confirmed" } });
+    // The other order is refused where the student says which layer is which, not before.
+    const wrongOrder = await check(values, "aqueous-below-organic-confirmed");
     expect(wrongOrder.completes).toBe(false);
-    // The lighter solvent, as shipped, still takes only "aqueous below organic".
-    const lighter = await checkPart(part, { answers: { "identify-layers": "organic-below-aqueous-confirmed" } });
+    expect(wrongOrder.findings.filter((finding) => finding.severity === "error").map((finding) => `${finding.kind} ${finding.nodeId}`))
+      .toEqual(["stops part--identify-layers-node"]);
+    // The lighter solvent, as shipped (the catalogue's defaults), takes "aqueous below organic" and refuses the other.
+    expect((await check(defaults, "aqueous-below-organic-confirmed")).completes).toBe(true);
+    const lighter = await check(defaults, "organic-below-aqueous-confirmed");
     expect(lighter.completes).toBe(false);
+    expect(lighter.findings.filter((finding) => finding.severity === "error").map((finding) => `${finding.kind} ${finding.nodeId}`))
+      .toEqual(["stops part--identify-layers-node"]);
   });
 });
