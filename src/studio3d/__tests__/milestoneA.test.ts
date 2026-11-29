@@ -232,12 +232,20 @@ describe("Milestone A: the experiments the Studio saved in the browser pass", ()
   const saved = async (tag: "before" | "after") => JSON.parse(await readFile(
     join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence", `S11_browser_rebuild_${tag}.experiment.json`), "utf8")) as ExperimentDocument;
 
-  it("after the fixes, is the shipped experiment apart from names, and plays to the same end", async () => {
+  it("after the fixes, is the shipped experiment apart from names and the flask rule M7 changed, and plays to the same end", async () => {
     const after = await build(await saved("after"));
     const result = sameExperiment(built.shipped, after);
-    expect(result.differences).toEqual([]);
+    // The saved experiment is a record of what the Studio saved in S11, and is kept as it was saved. Since M7 of the
+    // fidelity review of S00-S20 (2026-11-27) the shipped receiving-flask rule adds 37.25 mL, what the run puts in the
+    // flask besides the sample and the reagent, not the 32.25 mL typed by hand, and names the 250 mL flask it guards
+    // (the 15th bench item). The record keeps the old rule: these are its only two differences, its message is the
+    // same, and a rule limits only the setup page, so both play to the same end (test triage, 2026-11-28, group 8).
+    expect(result.differences).toEqual([
+      "Rule 1: “plus” is 37.25 in the first experiment and 32.25 in the second.",
+      "Rule 1: “vessel” is “item 15” in the first experiment and not set in the second.",
+    ]);
     expect(result.wording).toEqual([]);
-    expect(result.same).toBe(true);
+    expect(result.same).toBe(false);
     expect(result.fieldIds).toEqual(sameExperiment(built.shipped, built.rebuilt).fieldIds);
     const played = { shipped: autoPlay(built.shipped.lab, { answers: {} }), after: autoPlay(after.lab, { answers: {} }) };
     expect(played.after.stop).toBeUndefined();
