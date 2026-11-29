@@ -43,7 +43,7 @@ groups: group 6's new steps, and where group 9's new jobs came from.
 | 2 | Fixed (test) | `31f508d` | `quickAcheRelief.test.ts:50-87` checks the part as `judgeParts` does |
 | 3 | **Waits for your decision** | none | Cause found; four options and a recommendation below. Nothing applied |
 | 4 | Fixed (3D Studio code and test) | `1e995c0` | `removePart` (`experimentEdits.ts:283-325`) drops a rule whose vessel leaves the bench; `experimentEdits.test.ts:234-237` pins which rule goes |
-| 5 | Fixed (tests) | `0a45c8f` | `share.test.ts`, `experimentDocument.test.ts` and `experimentEdits.test.ts:556-566` pass `declared` |
+| 5 | Fixed (tests), then the Studio helper | `0a45c8f`, see group 5 | `share.test.ts` and `experimentDocument.test.ts` pass `declared`; `experimentEdits.test.ts`'s `studioCheck` builds with it, as the draft hook does |
 | 6 | Fixed (tests); report corrected | `979b6f3` | Played counts +2 each; the step list's slice is 8..42 |
 | 7 | **Waits** for group 3 and your OK to run | none | Not run |
 | 8 | Fixed (test) | `e38bf3d` | `milestoneA.test.ts:235-248` lists the two differences; the saved record is unchanged |
@@ -240,6 +240,17 @@ passes it: `openShared` (`share.ts`), the Studio's draft hook (`useExperimentDra
 **Fixed in `0a45c8f`.** Each of the three product paths was read and passes it: `share.ts:254`,
 `useExperimentDraft.ts:216`, `build.mjs:145-185`. `experimentDocument.test.ts`'s shipped-documents test still waits
 for the sulfate golden (group 7).
+
+**Then, on the orchestrator's review:** `experimentEdits.test.ts`'s `studioCheck` helper (lines 73-89), documented as
+what the Studio's draft hook keeps, now builds with `declared`, as the hook does, and the sulfate preview test
+(line 567) uses it again instead of its own build. Its ~20 other callers were read: none depends on the declarations
+being missing. The four shipped documents compose with them and with no diagnostic at all, a warning included
+(`practice3d:check`), and only the sulfate experiment holds amounts. The documents built from nothing (the intro's
+four parts, a transfer into a flask, a renamed product, a part's wording) have no part that reads a result, holds
+amounts, passes on a stopper or has a value outside its limits, and the hard-water example with a typed formula keeps
+the shipped connections to its calculation's needs, so the declarations add no problem there. The `build`
+helper (line 95) stays without them: it pairs with the plain `check`, not with a product path, and no product path
+builds without them.
 
 ### 6. Prepare a Burette's two new steps (5 tests)
 

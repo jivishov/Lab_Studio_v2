@@ -71,12 +71,17 @@ import { readPublic } from "./support/publicFiles";
 const library = async () => {
   const catalogue = await loadCatalogue(readPublic);
   const resolve = (part: string, choices: Parameters<typeof resolvePart>[2]) => resolvePart(catalogue, part, choices);
+  /** What the parts library declares each part reads, records and works out (S08, S17), as the Studio passes it. */
+  const declared = declaredIn(catalogue);
   return {
     catalogue,
-    /** What the Studio's draft hook keeps after a change: the parts made, the build, and the automatic player's verdict. */
+    /**
+     * What the Studio's draft hook keeps after a change: the parts made, the build with the parts library's
+     * declarations (`useExperimentDraft.ts`; test triage, 2026-11-28, group 5), and the automatic player's verdict.
+     */
     studioCheck: async (document: ExperimentDocument): Promise<ExperimentCheck> => {
       const { techniques, refusals } = await resolveDocumentParts(document, resolve);
-      const result = await buildFromDocument({ document, resolvePart: resolve, authority: "teacher" });
+      const result = await buildFromDocument({ document, resolvePart: resolve, declared, authority: "teacher" });
       if (!result.ok) return { revision: 0, techniques, refusals, diagnostics: result.diagnostics };
       const verdict = checkExperiment(result.built, { answers: document.modelAnswers ?? {} });
       return { revision: 0, techniques, refusals, diagnostics: result.diagnostics, built: result.built, verdict };
@@ -91,7 +96,7 @@ const library = async () => {
     /** The check as the Studio runs it, with what the parts library declares each part reads and records (S08). */
     checkDeclared: async (document: ExperimentDocument) => {
       const { techniques, refusals } = await resolveDocumentParts(document, resolve);
-      return checkDocument(document, (instanceId) => techniques.get(instanceId), refusals, declaredIn(catalogue));
+      return checkDocument(document, (instanceId) => techniques.get(instanceId), refusals, declared);
     },
   };
 };
@@ -554,16 +559,12 @@ describe("The experiment's starting bench and preview", () => {
   });
 
   it("starts the preview at a group of lab steps' first step too (the fidelity review of S00-S20, Low, 2026-11-27)", async () => {
-    const { catalogue } = await library();
+    const { studioCheck } = await library();
     const sulfate = await shipped("determine-sulfate-in-water");
     // Built as the Studio's draft hook builds it, with the parts library's declarations: without them the sulfate
     // experiment's worked-out precipitate mass has no value (the fidelity review of S00-S20, M12; test triage,
     // 2026-11-28, group 5).
-    const result = await buildFromDocument({
-      document: sulfate, resolvePart: (part, choices) => resolvePart(catalogue, part, choices), declared: declaredIn(catalogue), authority: "teacher",
-    });
-    if (!result.ok) throw new Error(result.diagnostics.map((entry) => entry.message).join(" "));
-    const lab = result.built.lab;
+    const lab = (await studioCheck(sulfate)).built!.lab;
     expect(labStepNode(lab, "barium-waste")).toBe("barium-waste-node");
     expect(labStepNode(lab, "no-such-step")).toBeUndefined();
     const start = previewStart(lab, "clean-up", sulfate.modelAnswers, "barium-waste");
