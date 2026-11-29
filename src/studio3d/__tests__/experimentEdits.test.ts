@@ -196,7 +196,7 @@ describe("Experiment mode's changes", () => {
   it("copies a timed-series part's reaction-rate model into the experiment as it is, and takes it away with the part", async () => {
     // The fidelity review of S00-S20 (2026-11-26, H2): Collect a Gas in a Syringe, added in the Studio, lost its model.
     const { toAdd, check } = await library();
-    const gas = await toAdd("gas-collection");
+    const gas = await toAdd("gas-collection-3d");
     const one = addPart(described(), gas);
     expect(one.kineticsModels).toEqual(gas.technique.kineticsModels);
     expect((await check(one)).diagnostics).toEqual([]);
