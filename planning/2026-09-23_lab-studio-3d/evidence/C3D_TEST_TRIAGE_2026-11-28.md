@@ -19,6 +19,14 @@ has its row in `DECISIONS.md`, group 3 is analysed with options and a recommenda
 waits. See "Status after the follow-up" below. Two of this report's readings were wrong and are corrected in their
 groups: group 6's new steps, and where group 9's new jobs came from.
 
+**Second follow-up, later still on 2026-11-28.** The user answered the orchestrator's two questions. Group 3: "A:
+label-only bottle (Recommended)", applied in `718b0ec` with its `DECISIONS.md` row. The test run: "Run both
+(Recommended)", that is, one narrow run of the 3D test files the triage changed, then the golden regeneration, on
+Node 24.18.0, with the golden diffs reviewed by the orchestrator before anything is committed. Run 1 found two more
+stale assertions in the fruit juice titration's test, fixed in `0c74355` (group 12, new). The goldens were regenerated
+in run 2 and confirmed in run 3, and are **left uncommitted** for that review. Every 3D group is now settled. See
+"Status after the follow-up" and "The runs".
+
 ## Summary (3D only)
 
 | # | Group | Tests | Kind | Shared with 2D? | Action |
@@ -41,21 +49,31 @@ groups: group 6's new steps, and where group 9's new jobs came from.
 |---|---|---|---|
 | 1 | Decided and fixed; decision recorded | `322d5b3`, `9eaaee7` | Deliveries 0.01 mL, readings 0.05 mL. Row "Titrate an Acid and Record its pH Curve delivers in 0.01 mL steps" in `DECISIONS.md`, with a pointer from the M11 row |
 | 2 | Fixed (test) | `31f508d` | `quickAcheRelief.test.ts:50-87` checks the part as `judgeParts` does |
-| 3 | **Waits for your decision** | none | Cause found; four options and a recommendation below. Nothing applied |
+| 3 | Decided and applied: option A (the user: "A: label-only bottle (Recommended)") | `718b0ec` | The rainbow's 12 M HCl bottle is label-only (`solutes: []`). A `DECISIONS.md` row, which row 189 now points to. `equilibriumRainbow.test.ts` passed in run 1 |
 | 4 | Fixed (3D Studio code and test) | `1e995c0` | `removePart` (`experimentEdits.ts:283-325`) drops a rule whose vessel leaves the bench; `experimentEdits.test.ts:234-237` pins which rule goes |
-| 5 | Fixed (tests), then the Studio helper | `0a45c8f`, see group 5 | `share.test.ts` and `experimentDocument.test.ts` pass `declared`; `experimentEdits.test.ts`'s `studioCheck` builds with it, as the draft hook does |
+| 5 | Fixed (tests), then the Studio helper | `0a45c8f`, `0f9bbce` | `share.test.ts` and `experimentDocument.test.ts` pass `declared`; `experimentEdits.test.ts`'s `studioCheck` builds with it, as the draft hook does. `share` and `experimentEdits` passed in run 1, `experimentDocument` in run 3, once the sulfate golden was rewritten |
 | 6 | Fixed (tests); report corrected | `979b6f3` | Played counts +2 each; the step list's slice is 8..42 |
-| 7 | **Waits** for group 3 and your OK to run | none | Not run |
+| 7 | Regenerated (the user: "Run both (Recommended)"); **not committed**, for the orchestrator's review | none | Run 2 rewrote the sulfate entry of `golden/labs.json` and wrote `golden/effectAgreement.json`; run 3 passed against both. See group 7 |
 | 8 | Fixed (test) | `e38bf3d` | `milestoneA.test.ts:235-248` lists the two differences; the saved record is unchanged |
 | 9 | Fixed (tests); report corrected | `c7dd365` | 288 jobs (114 with a choice), 80 techniques |
 | 10 | Fixed (tests), settled by reading | `ed68024` | The shelf fits in start order; `fruitJuiceTitration.test.ts`, `shelfRoutes.test.ts`, and a comment in `shelfSpots.test.ts` |
 | 11 | Fixed (test) | `e152cb8` | `toAdd("gas-collection-3d")` |
+| 12 | Found by run 1; fixed (test) | `0c74355` | `fruitJuiceTitration.test.ts`: 1548 played steps, not 1546, and each trial's acid concentration 0.099 M, not 0.0992 M. Both stale since `fd0e610` (M11). Passed in run 3 |
 
 Every test change is written, not run, under the repository's validation policy: no Vitest, `c3d:check`, Playwright or
 browser was run in the follow-up. Static checks afterwards, on Node 23.3.0: `tsc -p tsconfig.app.json --noEmit` exits
 0; `registries:check`, `practice3d:check`, `c3d:costs:check` and `capabilities:check` pass; `content:check` reports the
 same 22 violations as its baseline (source traces of 2D techniques and one alias collision, none in a file the
 follow-up changed), so it exits 1 as before. No file under `src/runtime`, `src/domain`, `src/player` or any 2D path was changed.
+
+In the second follow-up the user allowed three bounded Vitest runs ("Run both (Recommended)"), described under "The
+runs". Together they ran the 12 3D test files the triage changed and the four more its groups name
+(`equilibriumRainbow`, `acceptance`, `effectAgreement` and `goldenLabs`): 16 files, 148 tests. Every fix of groups 1
+to 6 and 8 to 11 passed as written. Run 1's six failures were group 7's three golden comparisons, the shipped-documents test
+that compares with the same golden (group 5), and the two stale fruit juice assertions (group 12). Run 3 passed all
+four of those files. After the second follow-up's changes, `tsc -p tsconfig.app.json --noEmit` exits 0 and the
+rainbow document parses. Still no file under `src/runtime`, `src/domain`, `src/player` or any 2D path was changed, and
+no whole suite, `c3d:check`, Playwright or browser was run.
 
 ## The groups
 
@@ -205,6 +223,17 @@ amounts. The scientific reasons:
 Once A is applied, a narrow run of the rainbow's test would confirm it, with your OK. Then write the effect golden
 (group 7), which includes the rainbow.
 
+**Applied: option A, in `718b0ec`** (the user, 2026-11-28, answering the orchestrator: "A: label-only bottle
+(Recommended)"). `cobalt-hcl` in `evidence/S19_equilibrium_rainbow.experiment.json` keeps its label "12 M HCl", the
+solution kind, the 15 mL, its wet state, the `clear-solution` look and the 12 M concentration, with `solutes: []`.
+Nothing else in the document changed. The `DECISIONS.md` row "The Equilibrium Rainbow's 12 M HCl bottle is written
+label-only in 3D" records it: row 189's "the same contents" now means the same label, strength and volume, label-only
+in 3D; D was not taken, so 2D's tubes still receive each bottle's whole amount, unreported; and the Studio cannot make
+a quantified stress reagent (`PartSections.tsx`, `setContentsMaterial`, the `equilibrium-trial-3d` default, the bench
+editor), though a hand-written or imported document still could. Row 189 points to the new row. **Run 1:**
+`equilibriumRainbow.test.ts` passed, so the conservation error is gone, and the effect agreement's first test, which
+plays every evidence experiment, the rainbow among them, to the end, passed in runs 1 and 3.
+
 ### 4. Removing a part leaves a rule naming a removed vessel (1 test)
 
 `experimentEdits.test.ts:234`. After the filtration part is removed, the check says: A rule ("The sample, the reagent
@@ -284,6 +313,33 @@ Then review the diff. That is a test run, so it needs your OK.
 entry is rewritten, even with group 5's fix. The effect golden walks every evidence experiment, the rainbow among
 them, so write it after group 3 is settled.
 
+**Regenerated in run 2, after group 3's option A (`718b0ec`) and with the user's OK ("Run both (Recommended)").
+Confirmed in run 3. Not committed: the orchestrator reviews the two files and commits them.**
+
+- `golden/labs.json`: only `determine-sulfate-in-water` changes, in four values. Its `sha256` (the fingerprint)
+  `2cfe950a…` becomes `5eb3c56e…`, and `steps` 59 becomes 60. Two more follow from the added step: `completedSteps` 59
+  becomes 60, and `endState`, the end state's hash, `605227fe…` becomes `c3f9b6ef…`. `benchItems` stays 21. The other
+  three experiments (`intro-filtration-demo`, `hard-water-demo`, `paper-chromatography`) are unchanged. A git diff
+  of 4 lines changed.
+- `golden/effectAgreement.json` (new, 642 lines): `unusedDomains` for 168 step kinds (what a kind's contract allows but
+  no step of that kind changed); `unreachedBranches`, six branches of the checker's chain that no experiment takes
+  ("source inventory", "material transition", "material transition, confirmed", "observe: timer", "observe: visual
+  state" and "observe: photometer configuration"); `widerDisagreements`, empty; and `widerRuns`, where the three 2D
+  labs played for breadth end.
+- **What it records for the rainbow and the fruit juice experiment.** Nothing by name. The golden has no entry for
+  any one experiment: both are played to the end, and their steps feed the pooled tallies behind `unusedDomains` and
+  `unreachedBranches`. That both complete is asserted by the file's first test, not by the golden: `stopped` must be
+  exactly `["S11_browser_rebuild_before.experiment.json"]`, the Studio session's first save, which stops at a balance
+  reading it was not given. That test passed in runs 1 and 3. So the rainbow (after option A) and the fruit juice
+  experiment (after group 1's 0.01 mL deliveries) both play to the end. Group 1's `effectAgreement.test.ts:309` is that
+  test.
+- **`widerRuns`, for review.** The golden pins how the three 2D labs end, and none completes:
+  `hand-warmer-calorimetry` "needs-answer at hand-warmer--p1-09-node", `brass-colorimetry` "refused at
+  scan-configure-salt-a-inventory-action-node", `blue1-spectroscopy` "refused at i1-record-stock-concentration-node".
+  These are 2D labs, out of this triage's scope, so they were recorded as they are and not investigated. The brass and
+  Blue 1 stops may be related to `content:check`'s source-trace violations on 2D techniques. Committing the golden
+  makes these stops the expected result; a 2D fix would then show up as a golden change.
+
 ### 8. Milestone A's saved experiment (1 test)
 
 `milestoneA.test.ts:238`:
@@ -348,15 +404,38 @@ Line 199 (`18620ce`) calls `toAdd("gas-collection")`. `gas-collection` is the pa
 
 **Fixed in `e152cb8`.**
 
+### 12. Found by run 1: the fruit juice titration's steps and results (2 tests)
+
+`fruitJuiceTitration.test.ts`, two assertions, both stale since `fd0e610` (M11). The whole-suite run could not reach
+them: the same two tests failed earlier there, at the shelf order (`:260`, group 10) and at the refused addition
+(`:316`, group 1).
+
+- `:268`, `expected [ true, 1548 ] to deeply equal [ true, 1546 ]`. M11's two new Prepare a Burette steps,
+  `seat-funnel` and `remove-funnel`, as in group 6. The experiment runs one Burette Preparation, so 1546 + 2 = 1548.
+- `:341`, every trial's `--acid-concentration` result is 0.099, not 0.0992, and still passes. `fd0e610` set the
+  equivalence pick's `inputStep` to 0.05 mL, and group 1's decision (`322d5b3`) kept it there. The autoplay picks the
+  equivalence volume rounded to the field's step: 9.92 mL becomes 9.90 mL, and 0.10 M × 9.90 mL ÷ 10 mL = 0.0990 M,
+  0.2% under the lab's 0.0992 M. The calculation still passes.
+
+Test only. **Fixed in `0c74355`:** the count is 1548, and `RESULTS` is 0.099, each with the reason. Run 3 passed all
+three of the file's tests.
+
+Noted, not changed or traced: the test expects each trial's final burette reading to be 10.12 mL (line 192), which is
+not on the 0.05 mL grid, although M11 says burette readings are recorded to 0.05 mL. It passed, so the played run
+records it. That is a question for M11, not for this triage.
+
 ## What needs your decision
 
 - **Group 1** is decided and fixed (deliveries 0.01 mL, readings 0.05 mL). Committed in `322d5b3`, with its
   `DECISIONS.md` row in `9eaaee7`.
-- **Group 3:** choose among options A to D in its section. The recommendation is A, the part content (3D evidence
-  only). D, the root fix in `src/runtime`, would also change 2D and needs your yes if wanted.
-- **Regenerating the goldens** (group 7), after group 3: a test run, so it needs your OK.
+- **Group 3** is decided and applied: option A ("A: label-only bottle (Recommended)"), committed in `718b0ec` with
+  its `DECISIONS.md` row. D, the root fix in `src/runtime`, was not taken; it would also change 2D and still needs
+  your yes if wanted.
+- **The goldens** (group 7) were regenerated and confirmed in the runs you allowed ("Run both (Recommended)"). They
+  are **uncommitted**: the orchestrator reviews the two files and commits them. Committing `effectAgreement.json`
+  also accepts its `widerRuns`, three 2D labs that do not complete (see group 7).
 
-Everything else is 3D only and needs no decision: groups 2, 4 to 6 and 8 to 11. No group needs a change to code
+Everything else is 3D only and needs no decision: groups 2, 4 to 6 and 8 to 12. No group needs a change to code
 shared with 2D.
 
 ## The new photometer test
@@ -393,5 +472,27 @@ layout tests in `home.test.ts` (the camera) and `labRoom.test.ts` (the shelf sna
   `autoPlay` on the shipped pH curve part, the fruit juice experiment and the extraction practice, with variants made
   in memory. No repository file was changed. After group 1's fix, the same file ran once more (19:25) against the
   shipped files, with no variants.
-- Not run: no third whole-suite run, no watch mode, no `c3d:check`, no Playwright, e2e or browser.
+- **Run 1** (21:32:48, 36.05 s, Node 24.18.0, HEAD `718b0ec`), the narrow run the user allowed ("Run both
+  (Recommended)"): `fnm exec --using=24.18.0 node node_modules/vitest/vitest.mjs run --config vite.config.ts` with
+  these 16 files under `src/studio3d/__tests__/`: `quickAcheRelief`, `experimentEdits`, `share`,
+  `experimentDocument`, `acidBaseTitration`, `peroxideTitration`, `titrationCurves`, `milestoneA`, `catalogue`,
+  `fruitJuiceTitration`, `shelfRoutes`, `shelfSpots`, `equilibriumRainbow`, `acceptance`, `effectAgreement` and
+  `goldenLabs`, each `.test.ts`. Test files: 4 failed, 12 passed, 16 in all. Tests: 6 failed, 142 passed, 148 in all.
+  The failures:
+  - `goldenLabs.test.ts` (2 of 4): "compile … exactly as recorded" and "play to the end … ending exactly as
+    recorded", both for `determine-sulfate-in-water` (the stale sulfate golden, group 7);
+  - `effectAgreement.test.ts` (1 of 2): "golden/effectAgreement.json is missing" (group 7);
+  - `experimentDocument.test.ts` (1 of 12): the shipped documents' fingerprints, `determine-sulfate-in-water`,
+    bundled (the same golden, group 5);
+  - `fruitJuiceTitration.test.ts` (2 of 3): 1548 played steps, not 1546, and 0.099 results, not 0.0992 (stale since
+    M11, group 12).
+- **Run 2** (21:35:56, 4.02 s, HEAD `0c74355`), the golden regeneration:
+  `UPDATE_GOLDEN=1 fnm exec --using=24.18.0 node node_modules/vitest/vitest.mjs run --config vite.config.ts src/studio3d/__tests__/goldenLabs.test.ts src/studio3d/__tests__/effectAgreement.test.ts`.
+  Test files: 2 passed. Tests: 6 passed. It rewrote `golden/labs.json` and wrote `golden/effectAgreement.json`.
+- **Run 3** (21:36:18, 4.23 s, HEAD `0c74355`), the confirming run, without `UPDATE_GOLDEN`:
+  `env -u UPDATE_GOLDEN fnm exec --using=24.18.0 node node_modules/vitest/vitest.mjs run --config vite.config.ts`
+  with `goldenLabs`, `effectAgreement`, `experimentDocument` and `fruitJuiceTitration` (`.test.ts`, under
+  `src/studio3d/__tests__/`). Test files: 4 passed. Tests: 21 passed. It was the only re-run.
+- Not run: no third whole-suite run, no watch mode, no `c3d:check`, no Playwright, e2e or browser. After the whole-suite
+  run, only the narrow scratchpad runs and runs 1 to 3 above.
 - The raw JSON report, the 3D failure messages and the narrow runs' output are in the session's shared notes folder.
