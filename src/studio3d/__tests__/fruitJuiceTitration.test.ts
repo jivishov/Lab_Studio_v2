@@ -190,8 +190,13 @@ const TRIALS = ["ph-curve-titration", "ph-curve-titration-2", "ph-curve-titratio
  */
 const READINGS = [...PRACTICES.map((part) => [`${part}--aliquot`, 5]), ...TRIALS.flatMap((part) => [[`${part}--initial-reading`, 0.2],
   [`${part}--aliquot`, 10], [`${part}--final-reading`, 10.12], [`${part}--ph-reading`, 10.4]])];
-/** Each trial's acid concentration, worked back from its equivalence volume. */
-const RESULTS = TRIALS.map((part) => [`${part}--acid-concentration`, 0.0992, true]);
+/**
+ * Each trial's acid concentration, worked back from its equivalence volume. The equivalence volume is picked from the
+ * curve to the field's 0.05 mL step (M11, `fd0e610`; kept at 0.05 mL by the 0.01 mL deliveries' decision, `322d5b3`):
+ * the 9.92 mL endpoint is picked as 9.90 mL, so 0.10 M × 9.90 mL ÷ 10 mL = 0.0990 M, 0.2% under the lab's 0.0992 M,
+ * and the calculation still passes (test triage, 2026-11-28).
+ */
+const RESULTS = TRIALS.map((part) => [`${part}--acid-concentration`, 0.099, true]);
 /** The branches no default answer takes, in every practice and trial, as the 3D check reports them. */
 const UNCHECKED = [
   ...PRACTICES.map((part) => `${part}--deliver-decide`),
@@ -263,9 +268,10 @@ describe("The fruit juice titration, from the titration pack's parts", () => {
     expect(shelfDealtLongestFirst(document.bench.filter((item) => item.location === "shelf")
       .map((item) => ({ instanceId: item.id, definitionId: item.definitionId })))).toBe(false);
     // The 3D check plays every step with every item on the shelf (no "does not fit" error); what it leaves are the
-    // branches no default answer takes, as in every practice and trial.
+    // branches no default answer takes, as in every practice and trial. Prepare a Burette's two new steps, seating and
+    // removing the filling funnel (M11, `fd0e610`), make 1548 (test triage, 2026-11-28, as group 6).
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers: document.modelAnswers ?? {} });
-    expect([verdict.completes, verdict.steps]).toEqual([true, 1546]);
+    expect([verdict.completes, verdict.steps]).toEqual([true, 1548]);
     expect(verdict.findings.map((finding) => `${finding.kind} ${finding.nodeId}`)).toEqual(UNCHECKED);
 
     const done: string[] = [];
