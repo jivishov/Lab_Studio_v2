@@ -21,10 +21,10 @@
     "endState": "89c9f1c2a63ff65bdbd5bdf6b42d32170992376bf39d8ab1daac84a5c41a63a9"
   },
   "determine-sulfate-in-water": {
-    "sha256": "2cfe950af6373b65c54b56783e02b19a4c7e1a4ca4c84706e21633a2ad711847",
-    "steps": 59,
+    "sha256": "5eb3c56eea9f9df1573245fa8fa4d01b2bc9230c30ba0299e10209b661f6044c",
+    "steps": 60,
     "benchItems": 21,
-    "completedSteps": 59,
-    "endState": "605227feae4710f0221ab19b0cf6c993dbc2755b93616a3f969c584c0e29182c"
+    "completedSteps": 60,
+    "endState": "c3f9b6ef044cccbb2e4e28c80593133ae5aef0bb7b6817ddff35f7c9f51a26f0"
   }
 }

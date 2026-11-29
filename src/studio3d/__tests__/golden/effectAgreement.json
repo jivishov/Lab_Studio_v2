@@ -1,0 +1,642 @@
+{
+  "unusedDomains": {
+    "atom.control.light-burner": [
+      "instrument",
+      "material"
+    ],
+    "atom.control.set-burner-flame": [
+      "instrument",
+      "material"
+    ],
+    "atom.control.turn-off-burner": [
+      "instrument",
+      "material"
+    ],
+    "atom.cool.on-heat-safe-pad": [
+      "equipment"
+    ],
+    "atom.developChromatogram.develop-strip": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.dilute.dropwise-to-mark": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.dilute.record-resulting-final-volume": [
+      "equipment",
+      "evidence"
+    ],
+    "atom.dissolve.solid-in-solvent": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.dissolve.swirl-to-dissolve": [
+      "equipment"
+    ],
+    "atom.dry.fraction-observe-dryness": [
+      "equipment"
+    ],
+    "atom.dry.fraction-remove-solvent": [
+      "equipment"
+    ],
+    "atom.filter.pour-through-medium": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.heat.calorimetry-liquid-to-target": [
+      "equipment"
+    ],
+    "atom.heat.crucible-over-burner": [
+      "instrument"
+    ],
+    "atom.measure.photometric-aliquot": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.measure.variable-volume": [
+      "equipment",
+      "evidence",
+      "instrument"
+    ],
+    "atom.mix.extraction-funnel": [
+      "equipment",
+      "evidence"
+    ],
+    "atom.mix.invert-stoppered-vessel": [
+      "equipment",
+      "material"
+    ],
+    "atom.mix.stir-with-rod": [
+      "equipment",
+      "material"
+    ],
+    "atom.mix.titration-mix": [
+      "equipment",
+      "evidence"
+    ],
+    "atom.mix.titration-practice-mix": [
+      "equipment",
+      "evidence"
+    ],
+    "atom.observe.blank-photometer": [
+      "instrument",
+      "measurement-observation"
+    ],
+    "atom.observe.break-up-precipitate": [
+      "equipment"
+    ],
+    "atom.observe.burette-tip-inspection": [
+      "measurement-observation"
+    ],
+    "atom.observe.close-developing-chamber": [
+      "equipment"
+    ],
+    "atom.observe.close-oven-door": [
+      "material"
+    ],
+    "atom.observe.complete-precipitation-test": [
+      "equipment"
+    ],
+    "atom.observe.configure-photometer": [
+      "instrument"
+    ],
+    "atom.observe.control-calorimetry-stirrer": [
+      "equipment",
+      "evidence",
+      "material"
+    ],
+    "atom.observe.dry-chromatography-spot": [
+      "equipment"
+    ],
+    "atom.observe.dry-developed-chromatography-paper": [
+      "equipment"
+    ],
+    "atom.observe.extraction-layer-state": [
+      "measurement-observation"
+    ],
+    "atom.observe.fold-filter-paper": [
+      "material"
+    ],
+    "atom.observe.fraction-observe-residue": [
+      "equipment"
+    ],
+    "atom.observe.identify-extraction-layers-from-evidence": [
+      "measurement-observation"
+    ],
+    "atom.observe.identify-temperature-peak": [
+      "evidence"
+    ],
+    "atom.observe.mark-chromatography-baseline": [
+      "equipment"
+    ],
+    "atom.observe.mark-chromatography-solvent-front": [
+      "equipment"
+    ],
+    "atom.observe.measure-chromatography-distance": [
+      "equipment",
+      "instrument",
+      "material"
+    ],
+    "atom.observe.open-developing-chamber": [
+      "equipment"
+    ],
+    "atom.observe.open-oven-door": [
+      "material"
+    ],
+    "atom.observe.read-aqueous-conductivity": [
+      "instrument",
+      "measurement-observation"
+    ],
+    "atom.observe.read-immersed-probe": [
+      "evidence",
+      "instrument"
+    ],
+    "atom.observe.read-melting-behavior": [
+      "instrument",
+      "measurement-observation"
+    ],
+    "atom.observe.read-ph-indicator": [
+      "instrument"
+    ],
+    "atom.observe.read-photometer": [
+      "instrument"
+    ],
+    "atom.observe.set-crucible-lid-askew": [
+      "instrument",
+      "material"
+    ],
+    "atom.observe.set-drying-oven": [
+      "material"
+    ],
+    "atom.observe.test-magnetic-response": [
+      "instrument",
+      "measurement-observation"
+    ],
+    "atom.observe.titration-decide": [
+      "evidence"
+    ],
+    "atom.observe.titration-observe": [
+      "measurement-observation"
+    ],
+    "atom.observe.titration-practice-decide": [
+      "evidence"
+    ],
+    "atom.observe.titration-practice-observe": [
+      "measurement-observation"
+    ],
+    "atom.observe.titration-practice-read-initial": [
+      "evidence",
+      "measurement-observation"
+    ],
+    "atom.observe.titration-read-final": [
+      "evidence"
+    ],
+    "atom.observe.titration-read-initial": [
+      "evidence"
+    ],
+    "atom.observe.titration-read-ph": [
+      "evidence"
+    ],
+    "atom.place.assemble-calorimeter": [
+      "instrument"
+    ],
+    "atom.place.balance-instrument": [
+      "instrument"
+    ],
+    "atom.place.burette-filling-funnel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.burette-support": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.calorimetry-heating-vessel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.calorimetry-volume-device": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.developing-chamber": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.drying-assembly-into-oven": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.equilibrium-bath-thermometer": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.equilibrium-display-tube": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.filling-funnel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.filter-medium": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.filter-medium-on-balance": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.filtration-funnel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.filtration-receiver": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.filtration-support": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.filtration-vacuum-source": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.gas-collection-apparatus": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.hot-assembly-onto-pad": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.immersed-ph-probe": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.place.insert-cuvette": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.insert-strip-into-chamber": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.lock-syringe-plunger": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.measuring-ruler": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.mount-burette": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.photometer": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.pipette-filler": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.precipitation-vessel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.probe-instrument": [
+      "instrument"
+    ],
+    "atom.place.remove-burette-filling-funnel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.remove-calorimeter-probe": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.remove-calorimetry-heating-vessel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.remove-cuvette": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.remove-developed-strip": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.remove-filling-funnel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.remove-stirring-rod": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.remove-stopper": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.select-clean-dry-receiving-vessel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.stationary-phase": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.stirring-rod-in-vessel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.stopper-vessel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.take-down-gas-collection-apparatus": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.thermal-crucible-assembly": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.thermal-heating-instrument": [
+      "instrument"
+    ],
+    "atom.place.thermal-support": [
+      "instrument"
+    ],
+    "atom.place.titration-receiver": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.transfer-medium-to-drying-vessel": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.variable-volume-device": [
+      "instrument",
+      "material"
+    ],
+    "atom.place.weighed-vessel": [
+      "instrument",
+      "material"
+    ],
+    "atom.precipitate.add-reagent-in-portions": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.record.modelled-gas-volume-series": [
+      "instrument"
+    ],
+    "atom.record.titration-record-final": [
+      "measurement-observation"
+    ],
+    "atom.record.titration-record-initial": [
+      "measurement-observation"
+    ],
+    "atom.rinse.clean-titration-receiver": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.rinse.condition-burette": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.rinse.quantitative-transfer": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.rinse.stirring-rod-into-vessel": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.rinse.wash-precipitate": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.rinse.wet-filter-medium": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.settle.extraction-funnel": [
+      "equipment",
+      "evidence"
+    ],
+    "atom.settle.let-precipitate-settle": [
+      "equipment"
+    ],
+    "atom.spotSample.apply-baseline-spot": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.stressEquilibrium.reagent-stress": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.stressEquilibrium.syringe-manipulation": [
+      "equipment"
+    ],
+    "atom.stressEquilibrium.thermal-stress": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.add-drying-agent": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.add-indicator": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.add-practice-indicator": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.apply-test-solvent": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.brass-digest-to-volumetric-flask": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.burette-rinsate-to-waste": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.calorimetry-solution-to-drain": [
+      "instrument"
+    ],
+    "atom.transfer.charge-developing-chamber": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.charge-extraction-funnel": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.deliver-pipette-to-line": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.discard-practice-mixture": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.discard-titrated-mixture": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.dispose-to-waste-stream": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.drain-separated-phase": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.draw-into-transfer-pipette": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.dropwise-to-graduation": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.equilibrium-mixture-portion": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.fill-below-graduation": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.fill-burette": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.fill-cuvette": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.fill-pipette-to-zero-mark": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.filtrate-to-drain": [
+      "instrument"
+    ],
+    "atom.transfer.filtrate-to-waste-container": [
+      "equipment"
+    ],
+    "atom.transfer.fraction-collect-residue": [
+      "equipment"
+    ],
+    "atom.transfer.fraction-remove-drying-agent": [
+      "equipment"
+    ],
+    "atom.transfer.heated-product-to-labeled-recovery": [
+      "equipment"
+    ],
+    "atom.transfer.initiate-timed-reaction": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.load-solid-onto-weighing-support": [
+      "equipment"
+    ],
+    "atom.transfer.load-spotting-tool": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.measured-liquid": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.measured-liquid-to-precipitation-vessel": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.microsample-portion": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.route-solvent-waste": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.solid-portion": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.titration-deliver": [
+      "equipment",
+      "evidence"
+    ],
+    "atom.transfer.titration-practice-deliver": [
+      "equipment",
+      "evidence"
+    ],
+    "atom.transfer.unheated-mixture-to-labeled-recovery": [
+      "equipment"
+    ],
+    "atom.transfer.unmeasured-solvent": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.weighed-sample-to-vessel": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.weighed-solid-through-funnel": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.transfer.working-portion": [
+      "equipment",
+      "instrument"
+    ],
+    "atom.vent.extraction-funnel": [
+      "equipment",
+      "evidence"
+    ],
+    "atom.weigh.dry-assembly": [
+      "evidence",
+      "instrument"
+    ],
+    "atom.weigh.filter-medium-tare": [
+      "evidence",
+      "instrument"
+    ],
+    "atom.weigh.tare-vessel": [
+      "evidence",
+      "instrument"
+    ],
+    "atom.weigh.vessel-supported-balance-display": [
+      "evidence",
+      "instrument"
+    ]
+  },
+  "unreachedBranches": [
+    "source inventory",
+    "material transition",
+    "material transition, confirmed",
+    "observe: timer",
+    "observe: visual state",
+    "observe: photometer configuration"
+  ],
+  "widerDisagreements": [],
+  "widerRuns": {
+    "hand-warmer-calorimetry": "needs-answer at hand-warmer--p1-09-node",
+    "brass-colorimetry": "refused at scan-configure-salt-a-inventory-action-node",
+    "blue1-spectroscopy": "refused at i1-record-stock-concentration-node"
+  }
+}
