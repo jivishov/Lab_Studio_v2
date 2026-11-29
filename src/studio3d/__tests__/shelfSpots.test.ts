@@ -176,8 +176,9 @@ describe("the shelf's spots (option B, approved 2026-10-11)", () => {
   });
 
   it("deals a shelf that start order would overfill longest first, each tier still in start order (C26)", () => {
-    // The fruit juice titration's bench, in the teacher's order: the burette comes after the practices' items, and in
-    // start order it would find both tiers already too full for it.
+    // The fruit juice titration's bench as it was until M11's pipette pump (33aa6c7, when the 10 mL graduated pipette
+    // moved to the bench), in the teacher's order: the burette comes after the practices' items, and in start order it
+    // would find both tiers already too full for it.
     const kinds = ["test-tube", "reagent-bottle", "reagent-bottle", "graduated-pipette-10ml", "phenolphthalein-dropper", "wash-bottle", "waste-beaker",
       "reagent-bottle", "ring-stand-clamp", "burette-50ml", "erlenmeyer-flask-250ml", "sample-bottle", "ph-meter", "funnel", "sample-bottle"];
     const members = kinds.map((definitionId, i) => ({ instanceId: `${definitionId}-${i}`, definitionId }));

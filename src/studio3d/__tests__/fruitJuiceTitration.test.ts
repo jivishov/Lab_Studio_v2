@@ -255,9 +255,13 @@ describe("The fruit juice titration, from the titration pack's parts", () => {
     expect(errors(result.diagnostics)).toEqual([]);
     const built = builtOf(result);
     expect(built.lab.process.nodes).toHaveLength(216);
-    // The shelf: in the teacher's order the burette would overfill a tier, so the items are dealt longest first (C26).
+    // The shelf fits in the teacher's order, so it is dealt in start order, as before C26. Until M11's pipette pump
+    // (the fidelity review of S00-S20, 33aa6c7) the 10 mL graduated pipette started on the shelf, lying along a tier
+    // (330 mm), and the burette (750 mm) then overfilled the upper tier (1160.8 mm of 1132), so the shelf was dealt
+    // longest first. The pipette now starts on the bench with its pump; in start order the tiers hold 680.1 mm and
+    // 1104.5 mm (test triage, 2026-11-28, group 10).
     expect(shelfDealtLongestFirst(document.bench.filter((item) => item.location === "shelf")
-      .map((item) => ({ instanceId: item.id, definitionId: item.definitionId })))).toBe(true);
+      .map((item) => ({ instanceId: item.id, definitionId: item.definitionId })))).toBe(false);
     // The 3D check plays every step with every item on the shelf (no "does not fit" error); what it leaves are the
     // branches no default answer takes, as in every practice and trial.
     const verdict = checkExperiment({ lab: built.lab, parts: built.parts }, { answers: document.modelAnswers ?? {} });
