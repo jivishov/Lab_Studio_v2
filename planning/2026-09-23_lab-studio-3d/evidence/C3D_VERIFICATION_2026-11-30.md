@@ -79,7 +79,8 @@ Faults and observations seen on the way:
   only from an input field on the step that took the reading; "Read the initial/final burette level" has a Record
   button and no field, so the 2D formatter's one place is used. H5's fix covered the balance, not the burette.
   Proposed fix (3D only): when no field sets it, take the places from the reading instrument's catalogue precision
-  (the burette's 0.05 mL gives two).
+  (the burette's 0.05 mL gives two). Emil approved it the same day ("Yes, fix F2"); it is in `readingText.ts`, with
+  a case in `readingText.test.ts` that was written and not run, and it has not been seen in a browser.
 - **F3. A vessel's contents name grows by one part for every addition.** At the faint pink the flask reads "...
   Phenolphthalein indicator + 0.10 M NaOH + 0.10 M NaOH + ..." (14 times, 2a), and the waste receiver lists
   "0.10 M NaOH" about 190 times in the Bench list. The name is built by `src/runtime/reducer.ts:641`

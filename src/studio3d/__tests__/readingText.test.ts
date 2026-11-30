@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ActionDefinition } from "../../domain/types";
 import { formatEvidenceValue } from "../../player/evidenceFormatting";
 import { measurementPlaces, placesOfStep, readingText, recordedPlaces } from "../player/readingText";
+import { readRepoJson } from "./support/publicFiles";
 
 /**
  * The 3D notebook keeps the places a reading was taken to (the fidelity review of S00-S20, H5). The shipped sulfate
@@ -50,6 +51,20 @@ describe("3D reading text", () => {
     // A step whose field has another unit sets nothing, nor does a measurement no step takes.
     expect(measurementPlaces(source, { id: "s--filter-paper-mass", nodeId: "s--weigh-paper-node", unit: "mg" })).toBeUndefined();
     expect(measurementPlaces(source, { id: "nothing-takes-this", unit: "g" })).toBeUndefined();
+  });
+
+  it("keeps a burette level read with no field to the burette's 0.05 mL, from its catalogue precision", () => {
+    // The pH curve titration reads the burette with a Record button; the notebook showed 10.12 mL as "10.1 mL"
+    // (the verification of 2026-11-30, F2).
+    const curve = readRepoJson("public/techniques-3d/ph-curve-titration-3d.json") as typeof source;
+    const initial = measurementPlaces(curve, { id: "initial-reading", nodeId: "read-initial-burette-node", unit: "mL" });
+    const final = measurementPlaces(curve, { id: "final-reading", nodeId: "record-final-burette-node", unit: "mL" });
+    expect([initial, final]).toEqual([2, 2]);
+    expect([readingText(0.2, "mL", initial), readingText(10.12, "mL", final)]).toEqual(["0.20 mL", "10.12 mL"]);
+    // Only a precision in the item's own capacity unit counts (decision U9): the catalogue keeps a beaker's in grams.
+    const fromBeaker = { ...record, parameters: { measurementId: "poured", sourceDefinitionId: "beaker-250ml" } } as unknown as ActionDefinition;
+    const beaker = { actions: [fromBeaker], process: { nodes: [] } };
+    expect([measurementPlaces(beaker, { id: "poured", unit: "mL" }), measurementPlaces(beaker, { id: "poured", unit: "g" })]).toEqual([undefined, undefined]);
   });
 
   it("gives the sulfate masses the student needs, so the notebook's numbers make the right answer", () => {
