@@ -28,8 +28,10 @@ import { readRepoJson } from "./support/publicFiles";
  *
  * This plays every shipped 3D experiment and every experiment saved in the plan's evidence folder to the end with
  * the automatic player, and for each step compares what the step changed with what the checker allows. Items the
- * player puts on the bench before a step are not counted against it (`beforeStep`); where an item stands on the
- * bench is not counted at all, since the contract's "equipment" means fittings and states, not places.
+ * player puts on the bench before a step are not counted against it (`beforeStep`). Where an item stands, its
+ * `location` and place on the bench, counts as equipment, and so do the oven's hold on an item (instrument) and the
+ * titration trial record (evidence): the golden review (C3D_EFFECT_AGREEMENT_GOLDEN_REVIEW_2026-11-29.md, §1 and G3)
+ * found these written by steps whose effect the test could not see.
  *
  * Besides its contract, a step that names the measurement it produces (`measurementId` or `outputMeasurementId`, in
  * its parameters or its volume) may keep that value as a measurement (`namedMeasurement`). That rule lives here, not
@@ -91,6 +93,14 @@ const changedDomains = (before: RuntimeState, after: RuntimeState): Set<string> 
   for (const now of after.equipmentInstances) {
     const old = was.get(now.id);
     if (!old || old.snapZoneId !== now.snapZoneId || old.interactionStatus !== now.interactionStatus) changed.add("equipment");
+    // Where an item stands is equipment too: pours, measurements, spots, filtrations, development and stress write the
+    // receiver's `location` (the golden review's G3d, 2026-11-29), and a placement writes its place and stacking.
+    if (old && !same([old.location, old.x, old.y, old.zIndex, old.rotation], [now.location, now.x, now.y, now.zIndex, now.rotation])) {
+      changed.add("equipment");
+    }
+    // An instrument holding a load: the oven keeps a drying assembly by `instrumentInstanceId`, set on the way in and
+    // dropped by the placement that takes it out (G3c).
+    if (old && old.instrumentInstanceId !== now.instrumentInstanceId) changed.add("instrument");
     if (old && !same(old.contents, now.contents)) changed.add("material");
   }
   if (!same(before.attachments, after.attachments) || !same(before.apparatusStates, after.apparatusStates)) changed.add("equipment");
@@ -101,12 +111,24 @@ const changedDomains = (before: RuntimeState, after: RuntimeState): Set<string> 
   }
   const entries = (state: RuntimeState) => state.notebook.map(({ timestamp: _clock, ...entry }) => entry);
   if (!same(entries(before), entries(after))) changed.add("evidence");
+  // The titration trial record is evidence, as the notebook is: the readings recorded, the accepted endpoint and the
+  // archive of rejected trials, written by `save` in `src/runtime/titrationProcedure.ts` (G3a).
+  if (!same([before.titrationTrials, before.titrationRejectedTrials], [after.titrationTrials, after.titrationRejectedTrials])) {
+    changed.add("evidence");
+  }
   if (!same(before.calculations, after.calculations)) changed.add("calculation");
   return changed;
 };
 
-/** A step that names the measurement it produces may keep it as a measurement. */
+/**
+ * A step that names the measurement it produces may keep it as a measurement. A titration record operation's
+ * `measurementId` names a reading taken earlier, which it records in the trial and the notebook; it produces none
+ * (`titrationProcedure.ts`, record-initial and record-final; record-point writes no measurement either), so it gets
+ * no allowance (G3b).
+ */
 const namedMeasurement = (action: ActionDefinition): string[] => {
+  const operation = action.parameters.titrationOperation;
+  if (typeof operation === "string" && titrationOperations[operation] && operation.startsWith("record-")) return [];
   const named = (key: string) => {
     const value = action.parameters[key];
     return typeof value === "string" && value.trim() !== "";

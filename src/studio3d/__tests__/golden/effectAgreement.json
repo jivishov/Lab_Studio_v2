@@ -51,11 +51,9 @@
       "instrument"
     ],
     "atom.measure.photometric-aliquot": [
-      "equipment",
       "instrument"
     ],
     "atom.measure.variable-volume": [
-      "equipment",
       "evidence",
       "instrument"
     ],
@@ -72,12 +70,10 @@
       "material"
     ],
     "atom.mix.titration-mix": [
-      "equipment",
-      "evidence"
+      "equipment"
     ],
     "atom.mix.titration-practice-mix": [
-      "equipment",
-      "evidence"
+      "equipment"
     ],
     "atom.observe.blank-photometer": [
       "instrument",
@@ -173,29 +169,16 @@
       "instrument",
       "measurement-observation"
     ],
-    "atom.observe.titration-decide": [
-      "evidence"
-    ],
     "atom.observe.titration-observe": [
       "measurement-observation"
-    ],
-    "atom.observe.titration-practice-decide": [
-      "evidence"
     ],
     "atom.observe.titration-practice-observe": [
       "measurement-observation"
     ],
     "atom.observe.titration-practice-read-initial": [
-      "evidence",
       "measurement-observation"
     ],
     "atom.observe.titration-read-final": [
-      "evidence"
-    ],
-    "atom.observe.titration-read-initial": [
-      "evidence"
-    ],
-    "atom.observe.titration-read-ph": [
       "evidence"
     ],
     "atom.place.assemble-calorimeter": [
@@ -225,7 +208,6 @@
       "material"
     ],
     "atom.place.drying-assembly-into-oven": [
-      "instrument",
       "material"
     ],
     "atom.place.equilibrium-bath-thermometer": [
@@ -269,7 +251,6 @@
       "material"
     ],
     "atom.place.hot-assembly-onto-pad": [
-      "instrument",
       "material"
     ],
     "atom.place.immersed-ph-probe": [
@@ -396,12 +377,6 @@
     "atom.record.modelled-gas-volume-series": [
       "instrument"
     ],
-    "atom.record.titration-record-final": [
-      "measurement-observation"
-    ],
-    "atom.record.titration-record-initial": [
-      "measurement-observation"
-    ],
     "atom.rinse.clean-titration-receiver": [
       "equipment",
       "instrument"
@@ -449,7 +424,6 @@
       "instrument"
     ],
     "atom.transfer.add-drying-agent": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.add-indicator": [
@@ -469,7 +443,6 @@
       "instrument"
     ],
     "atom.transfer.burette-rinsate-to-waste": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.calorimetry-solution-to-drain": [
@@ -488,7 +461,6 @@
       "instrument"
     ],
     "atom.transfer.discard-practice-mixture": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.discard-titrated-mixture": [
@@ -504,7 +476,6 @@
       "instrument"
     ],
     "atom.transfer.draw-into-transfer-pipette": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.dropwise-to-graduation": [
@@ -512,7 +483,6 @@
       "instrument"
     ],
     "atom.transfer.equilibrium-mixture-portion": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.fill-below-graduation": [
@@ -520,11 +490,9 @@
       "instrument"
     ],
     "atom.transfer.fill-burette": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.fill-cuvette": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.fill-pipette-to-zero-mark": [
@@ -543,22 +511,14 @@
     "atom.transfer.fraction-remove-drying-agent": [
       "equipment"
     ],
-    "atom.transfer.heated-product-to-labeled-recovery": [
-      "equipment"
-    ],
     "atom.transfer.initiate-timed-reaction": [
       "equipment",
       "instrument"
     ],
-    "atom.transfer.load-solid-onto-weighing-support": [
-      "equipment"
-    ],
     "atom.transfer.load-spotting-tool": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.measured-liquid": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.measured-liquid-to-precipitation-vessel": [
@@ -566,7 +526,6 @@
       "instrument"
     ],
     "atom.transfer.microsample-portion": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.route-solvent-waste": [
@@ -574,18 +533,12 @@
       "instrument"
     ],
     "atom.transfer.solid-portion": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.titration-deliver": [
-      "equipment",
-      "evidence"
+      "equipment"
     ],
     "atom.transfer.titration-practice-deliver": [
-      "equipment",
-      "evidence"
-    ],
-    "atom.transfer.unheated-mixture-to-labeled-recovery": [
       "equipment"
     ],
     "atom.transfer.unmeasured-solvent": [
@@ -593,7 +546,6 @@
       "instrument"
     ],
     "atom.transfer.weighed-sample-to-vessel": [
-      "equipment",
       "instrument"
     ],
     "atom.transfer.weighed-solid-through-funnel": [
@@ -601,7 +553,6 @@
       "instrument"
     ],
     "atom.transfer.working-portion": [
-      "equipment",
       "instrument"
     ],
     "atom.vent.extraction-funnel": [

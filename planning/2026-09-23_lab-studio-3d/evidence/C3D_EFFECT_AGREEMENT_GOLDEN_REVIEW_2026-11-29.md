@@ -2,7 +2,7 @@
 
 Subject: `src/studio3d/__tests__/golden/effectAgreement.json`, as committed in `1ad84d2`.
 This is a report with recommendations. Nothing in the product, the shared code or 2D was changed.
-Validation was source reading and static checks only. Under the repository's validation policy, no Vitest or other detailed test was run.
+Validation for §1-§6 was source reading and static checks only. §0 records the one bounded run of this test file that the user later approved; no other Vitest or detailed test was run.
 
 **Amended after the orchestrator's review of `e9c9418`.** A pair now belongs in G1 or G2 only if the branch the step takes writes **no** field of that domain, watched or unwatched. §1 maps every unwatched field to its domain, and every G1/G2 row was rechecked against that map. Result:
 - 6 titration evidence pairs move from G2 to G3, because the trial record is written.
@@ -13,6 +13,94 @@ Validation was source reading and static checks only. Under the repository's val
 The orchestrator also named `observe.titration-read-final`, but it stays in G2. Its branch only acquires a measurement; it never calls `save(trial)` and writes no note (`titrationProcedure.ts:268-271`).
 
 §5 now orders the decisions: the 3D test's observer is fixed first, then the golden is regenerated, and only then is any shared contract narrowed.
+
+## 0. Regenerated after the observer fix (2026-11-29, evening)
+
+The user approved §5's first step ("Fix and regenerate"), relayed by the orchestrator. That approval covered the observer fix and one bounded run of this test file. It did not cover the numeric-answers change (decision 2) or any shared code, and neither was done.
+
+**What changed in the test.** Only `src/studio3d/__tests__/effectAgreement.test.ts` was edited, following §1's map:
+- `changedDomains` now counts these fields:
+  - an instance's `location`, `x`, `y`, `zIndex` and `rotation` as equipment;
+  - an instance's `instrumentInstanceId` as instrument;
+  - `titrationTrials` and `titrationRejectedTrials` as evidence.
+- `namedMeasurement` no longer gives an allowance to titration record operations (`record-initial`, `record-final` and `record-point`). Those operations record a reading taken earlier and produce none. `record-point` is included for the same reason: its branch (`titrationProcedure.ts:201-207`) writes no measurement. It had no pair in the golden, and removing an allowance cannot add one.
+- The file's header comment no longer says that an item's place is not counted.
+
+**The run.** It was one bounded run, done the way `1ad84d2` wrote the golden, with the file alone:
+- Command: `UPDATE_GOLDEN=1 fnm exec --using=24.18.0 node node_modules/vitest/vitest.mjs run --config vite.config.ts src/studio3d/__tests__/effectAgreement.test.ts`
+- Started 21:43 CST; took 39.8 s.
+- Result: 1 file and 2 tests passed. No other test file and no full suite was run.
+- Static check before the run: `tsc -p tsconfig.app.json --noEmit` was clean.
+
+**No new disagreements.** The first test (KNOWN) still passes. So no step's newly watched `location`, oven hold or trial-record write lands on a domain its contract lacks. KNOWN was not changed.
+
+**The golden's diff, entry by entry.**
+- `unusedDomains` went from 288 pairs (168 kinds) to 257 pairs (159 kinds).
+- 31 pairs left the list, and none were added.
+- `unreachedBranches`, `widerDisagreements` and `widerRuns` are unchanged.
+
+### 0.1 G3 pairs that left `unusedDomains` (31)
+
+| Sub-group | Pairs | Why it left |
+|---|---|---|
+| G3a, the titration trial record | all 9 evidence pairs: `mix.titration-mix`, `mix.titration-practice-mix`, `observe.titration-decide`, `observe.titration-practice-decide`, `observe.titration-practice-read-initial`, `observe.titration-read-initial`, `observe.titration-read-ph`, `transfer.titration-deliver`, `transfer.titration-practice-deliver` | `save(trial)` writes `titrationTrials`, and the test now sees it |
+| G3b, the test's own measurement rule | `record.titration-record-initial`, `record.titration-record-final`, measurement-observation | the allowance is gone, so there is nothing left to be unused |
+| G3c, the oven | `place.drying-assembly-into-oven`, `place.hot-assembly-onto-pad`, instrument | the step sets `instrumentInstanceId` (`reducer.ts:2841`) or drops it (`:2940`) |
+| G3d, the receiver's `location` | 18 equipment pairs, listed below | the receiver's `location` changed in at least one run |
+
+The 18 G3d pairs:
+- `measure.photometric-aliquot` and `measure.variable-volume`;
+- 16 `transfer.*` kinds: `add-drying-agent`, `burette-rinsate-to-waste`, `discard-practice-mixture`, `draw-into-transfer-pipette`, `equilibrium-mixture-portion`, `fill-burette`, `fill-cuvette`, `heated-product-to-labeled-recovery`, `load-solid-onto-weighing-support`, `load-spotting-tool`, `measured-liquid`, `microsample-portion`, `solid-portion`, `unheated-mixture-to-labeled-recovery`, `weighed-sample-to-vessel`, `working-portion`.
+
+**What the 18 G3d pairs show, which matters for G6.** Those branches write exactly one field the test now watches: `location: "workbench"` on the receiver.
+- The liquid path writes it at `reducer.ts:3872`, the solid path at `:3722`, measureVolume at `:3309`, and the shared solid helper at `solidMaterial.ts:584`, `:727` and `:773`.
+- None of them writes `x`, `y`, `zIndex` or `rotation`.
+
+So in at least one run, each of these receivers was somewhere other than `"workbench"` when the liquid or solid arrived. Seated items carry `location: "snapZone"` (`reducer.ts:2942`, `:2947`). The kind names suggest seated receivers: a burette on its stand, a cuvette, a weighing support on a balance, a loaded transfer pipette or spotting tool.
+
+The most likely reading is therefore G6's observation: a pour into a **seated** vessel overwrites its `location` with `"workbench"` and leaves `snapZoneId` and `interactionStatus: "snapped"` in place. The alternative is a receiver still on the shelf. This run cannot tell the two apart, because the test records which domain changed, not the field's old value. Nothing was run to separate them.
+
+Consequence: these 18 equipment pairs left the list on a write that may itself be the runtime inconsistency. If decision 7 confirms it and fixes it so a seated receiver keeps `location: "snapZone"`, the receivers that were seated will return to `unusedDomains`.
+
+### 0.2 G3 pairs that stayed in `unusedDomains` (22)
+
+None returned as a *new* entry; these 22 never left. The test now sees every field their branches write, so each is either a write that changed nothing in any run, or a real over-promise.
+
+- **No-op writes (21 equipment pairs).** The branch writes an equipment field, but in every run the value was already what it wrote:
+  - receiver already `"workbench"`: 15 `transfer.*` pour kinds (`add-indicator`, `add-practice-indicator`, `apply-test-solvent`, `brass-digest-to-volumetric-flask`, `charge-developing-chamber`, `charge-extraction-funnel`, `discard-titrated-mixture`, `dispose-to-waste-stream`, `fill-below-graduation`, `fill-pipette-to-zero-mark`, `initiate-timed-reaction`, `measured-liquid-to-precipitation-vessel`, `route-solvent-waste`, `unmeasured-solvent`, `weighed-solid-through-funnel`);
+  - strip already on the bench: `spotSample.apply-baseline-spot` (`:3977`);
+  - receiver already seated: `filter.pour-through-medium` (`:1722`, `:4567` write `"snapZone"`);
+  - paper re-seated in the same zone, chamber already on the bench: `developChromatogram.develop-strip` (`:4413-4427`);
+  - target never on the shelf: `stressEquilibrium.reagent-stress`, `.syringe-manipulation`, `.thermal-stress` (`:1419` is conditional).
+- **A real over-promise (1 pair).** `observe.titration-practice-read-initial`, measurement-observation. The practice form only saves the trial (`titrationProcedure.ts:121`), and the titration handler gives every `read-initial`, practice or not, measurement-observation (`titrationOperations.ts:4`, copied to `practice-read-initial` at `:28`). It moves to **G2**.
+
+Recommendation for the 21 no-op writes: **keep equipment** and treat them like G5. Each branch *can* change the field: from the shelf to the bench, or by re-seating. The same generic transfer branch did change it for 16 other kinds in these runs. Narrowing them on the evidence of runs alone would remove a domain the branch writes. Revisit the 15 pour kinds only together with decision 7, because the pour's `location` write is the thing in question there.
+
+### 0.3 Corrected counts, and decisions 3-5 rechecked
+
+| Group | Pairs (was) | Kinds (was) | Change |
+|---|---|---|---|
+| G1, the atom alone over-promises | 122 (122) | 99 (99) | none: no G1 pair moved |
+| G2, the handler over-promises | **100** (99) | **90** (89) | + `observe.titration-practice-read-initial` measurement-observation |
+| G3 residual, no-op writes, keep | **21** (53) | **21** (52) | 31 left the list; 1 moved to G2 |
+| G4, kept in another domain | 10 (10) | 10 (10) | none |
+| G5, unexercised, keep | 4 (4) | 4 (4) | none |
+| Total | **257** (288) | 159 distinct kinds (168) | |
+
+Rechecked against the new list:
+- **Decision 3 (G1 narrowing) stands unchanged.** All 122 pairs are still listed.
+  - The observer now watches `location`, `instrumentInstanceId` and the trial record, so G1's claims are now borne out by a run as well as by source reading.
+  - In particular, no drag placement but the oven's two lost an instrument pair, which confirms that the `:2940` drop matters only for an item leaving an oven.
+- **Decision 4 (G2) stands, with two refinements to option (c) for titration:**
+  - deliver and mix: material and evidence, with no equipment. The trial record counts as evidence, so evidence stays.
+  - read-initial and read-ph: measurement and evidence. read-final: measurement only.
+  - **`practice-read-initial`: evidence only.** It needs its own entry, not the copy of `read-initial` at `titrationOperations.ts:28`.
+  - Equipment on generic pours is **not** a G2 candidate. It is either used (18 kinds) or a no-op write to keep (15 kinds), pending decision 7.
+- **Decision 5 (G4) stands unchanged.** The same 10 pairs remain.
+  - The instrument pair of `place.immersed-ph-probe` is still listed, as expected: the immersion writes the meter's contents, not `instrumentInstanceId`.
+- **Decision 7 (the `location` write on a seated receiver) carries more weight than before.**
+  - The 18 G3d pairs that left are the run-level sign of it. They are not proof, because which old value they had was not recorded.
+  - Deciding it changes the list. So any narrowing of equipment on transfer kinds waits for it.
 
 ## 1. Where the contracts are defined, and who shares them
 
@@ -338,6 +426,8 @@ All three stops come from **the test harness's answers, not from the 2D labs**. 
 If wanted, the fix is a 3D test-only change: give `writtenEntries` a numeric answer per field. No 2D change is involved.
 
 ## 5. Decisions for you, in order
+
+**Update, 2026-11-29 evening:** decision 1 (the observer fix) and the regeneration are done, as §0 records. Decisions 3-5 now act on §0.3's counts, not on §2's.
 
 **Decisions 1, 2 and 4 change shared code that 2D runs:**
 - the atom JSON in `src/domain/registry-src/atoms/`, with the generated `atomRegistry.json`;
