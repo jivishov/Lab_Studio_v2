@@ -140,6 +140,18 @@ export const seatNeededLater = (
   });
 };
 
+/**
+ * Whether an accepted pour's source is set down on the bench afterwards (usePlayer3D.parkAfterPour,
+ * 2026-11-29): only when it stands free on the bench. A pour into a seated vessel can leave its
+ * `location` reading "workbench" (reducer.ts:3872 and the other receiver writes,
+ * evidence/C3D_SEATED_POUR_LOCATION_2026-11-29.md §1), so a seat is read from the stored attachments,
+ * as the scene draws it (runtimeToScene.ts:361). Parking a seated vessel would lift it out of its
+ * seat, and a free move never re-seats it.
+ */
+export const parksAfterPour = (state: Pick<RuntimeState, "equipmentInstances" | "attachments">, sourceId: string): boolean =>
+  state.equipmentInstances.some((instance) => instance.id === sourceId && instance.location === "workbench")
+  && !state.attachments.some((relation) => relation.childInstanceId === sourceId);
+
 /** ProcessSidebar.stationLabel: what an optional target shows when the step names no equipment. */
 export const stationLabel = (stationId?: string): string => {
   if (!stationId) return "No target required";

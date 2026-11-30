@@ -4,6 +4,8 @@ Follow-up to `C3D_EFFECT_AGREEMENT_GOLDEN_REVIEW_2026-11-29.md` §2 (G6 observat
 This is an investigation only. No product, shared or 2D code was changed.
 Validation was source reading plus a read-only static scan of `public/techniques-3d/*.json` (§2). No Vitest, browser or other detailed test was run (repository validation policy).
 
+**Update, 2026-11-29: fix A (§6) is applied; see §7.** Fix B is not approved and not done.
+
 ## Verdict: a real 3D defect
 
 **The runtime write is inconsistent, but on its own it does no visible harm in 3D.** A pour into a seated vessel sets `location: "workbench"`. The vessel keeps `snapZoneId`, `interactionStatus` and its stored attachment. Player3D draws seats from the attachment, so the vessel still appears in its seat.
@@ -125,7 +127,7 @@ This is not a runtime trace. Every flagged case in §4 was rechecked by reading 
   - `src/runtime/solidMaterial.ts`: `:584`, `:727`, `:773`.
 - **What the write still does.** It still brings a shelf target onto the bench, which is its purpose (`benchCoordinates.ts:25-27`). Nothing else changes.
 - **2D.** It reads the same persisted relation and parks regardless (§5).
-- **The golden.** `effectAgreement.json`'s text is unchanged, because `location` is unwatched there. If the observer later watches `location`, the G3d rows for seated receivers would drop out.
+- **The golden.** Since `af76320` the effect-agreement observer watches `location`. So fix B would change `effectAgreement.json`: the seated receivers' G3d equipment pairs would go back into `unusedDomains`, because their `location` would no longer change. `C3D_EFFECT_AGREEMENT_GOLDEN_REVIEW_2026-11-29.md` §0.1 makes the same point. (An earlier version of this bullet said the golden would not change, because `location` was unwatched. That was out of date.)
 - **Test (write it, do not run it).** One reducer test: a pour into the seated titration flask keeps `location: "snapZone"`.
 
 **A alone removes the 3D defect.** B removes the inconsistency for both players and for any future reader of `location`. Do B only if you approve a shared-runtime change.
@@ -135,3 +137,32 @@ Not done, and intentionally not run under the validation policy:
 - any Vitest file.
 
 The chain is established from the source alone.
+
+## 7. Fix A applied (2026-11-29)
+
+The user approved fix A on 2026-11-29 ("Yes, apply fix A"). It covers fix A only. Fix B, and any change to `src/runtime`, `src/domain` or a 2D path, is not approved.
+
+The fix landed in the same commit as this section, "[S20 follow-up] Seated pour location: fix A, a seated source is not parked after a pour".
+
+- **The helper.** `parksAfterPour(state, sourceId)` in `src/studio3d/player/stepRules.ts:151`. A pour's source is set down afterwards only if it has `location === "workbench"` **and** no stored relation in `state.attachments` names it as `childInstanceId`.
+- **Where it is used.** `src/studio3d/player/usePlayer3D.ts:547`, `parkAfterPour`. There is no other change.
+- **Coverage.** `parkAfterPour` has one caller, `release()` (`useBenchCarry.ts:788`), which every carried release goes through:
+  - pointer up (`:1007`);
+  - the keyboard's Enter (`:846`);
+  - the hand's release (`releaseGesture`, `:1104`).
+
+  The guard therefore covers:
+  - the burette at `purge-tip`;
+  - the flask at `deliver-retry-dispose`, a carried pour from `titration-flask-1`, which stays in `ring-stand-burette-receiver`.
+- **Behaviour otherwise.** Unchanged for every consistent state. A source free on the bench has no child relation, so it is parked as before. A source in a snap zone was never parked.
+- **The golden.** `effectAgreement.json` is unchanged, because the auto-player never parks after a pour (§3).
+- **The test.** `src/studio3d/__tests__/stepRules.test.ts`, "the source a pour sets down afterwards". It has three cases:
+  - a `"workbench"` source held as a child is not parked;
+  - a free bench source is parked;
+  - a `"snapZone"` source is not parked.
+
+  It is written, **not run**.
+- **Validation.**
+  - `npx tsc -p tsconfig.app.json --noEmit` exits 0. Its `include: ["src"]` covers `__tests__`.
+  - The repository has no ESLint configuration, so no lint was run.
+  - No Vitest, browser or live Player3D run was done (repository validation policy).

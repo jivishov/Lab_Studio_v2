@@ -15,7 +15,7 @@ import { nearestClearPoint, stablePlacementPoint } from "../adapters/stableBench
 import { parkPointAfterInteraction } from "../adapters/twoDPlacement";
 import { hasAbility } from "../equipment3d/modelAbilities";
 import { equipment3dEntry } from "../equipment3d/readiness";
-import { stepFlow, type StepFlow, placedInstanceId } from "./stepRules";
+import { stepFlow, type StepFlow, parksAfterPour, placedInstanceId } from "./stepRules";
 import { usePlayerRuntime } from "../../player/usePlayerRuntime";
 
 /**
@@ -539,12 +539,12 @@ export const usePlayer3D = (definition: RuntimeDefinition, initialMode: RuntimeS
   /**
    * After an accepted pour released at `releasePoint` (runtime units), the source is parked where
    * the 2D workbench would park it (Workbench.parkAfterInteraction), then slid clear of every footprint (decided
-   * 2026-10-22), sent as a plain move.
+   * 2026-10-22), sent as a plain move. A source still in its seat stays there (parksAfterPour, 2026-11-29).
    */
   const parkAfterPour = useCallback((sourceId: string, releasePoint: { x: number; y: number }) => {
     const state = runtime.getState();
     const source = state.equipmentInstances.find((i) => i.id === sourceId);
-    if (!source || source.location !== "workbench") return;
+    if (!source || !parksAfterPour(state, sourceId)) return;
     const parked = parkPointAfterInteraction(state, sourceId, releasePoint);
     const point = nearestClearPoint(source.definitionId, toBench(source.definitionId, parked), occupiedFootprints(sourceId));
     const next = runtime.performAction(benchMoveRequest(sourceId, point, nextZIndex()));
