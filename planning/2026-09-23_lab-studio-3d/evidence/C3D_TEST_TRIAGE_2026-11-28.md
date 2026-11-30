@@ -27,11 +27,18 @@ stale assertions in the fruit juice titration's test, fixed in `0c74355` (group 
 in run 2 and confirmed in run 3, and are **left uncommitted** for that review. Every 3D group is now settled. See
 "Status after the follow-up" and "The runs".
 
+**Third follow-up, 2026-11-29 (records only).** The two goldens were committed on 2026-11-28 at 21:41, in `1ad84d2`:
+`golden/labs.json` (the sulfate entry) and `golden/effectAgreement.json`. That was one minute after this note's last
+commit (`793aa09`), so the note went on calling them uncommitted. The five places that said so are corrected below,
+each to name its commit. Group 1's fix is in `322d5b3`. The branch is in sync with `origin/claude/lab-studio-3d` at
+`1ad84d2` (checked 2026-11-29). No test was run for this follow-up, and no code, test or content file was changed.
+What is still open after the triage is listed in the plan's `NEXT_SESSION.md`, items 9 to 18.
+
 ## Summary (3D only)
 
 | # | Group | Tests | Kind | Shared with 2D? | Action |
 |---|---|---|---|---|---|
-| 1 | Titrate an Acid and Record its pH Curve stops at a refused addition | 4 | real bug, pinned: `fd0e610` made the deliveries 0.05 mL steps, which jump over the faint pink | no: 3D generator and part content only | **Fixed, uncommitted** (your decision): deliveries back to 0.01 mL, readings still 0.05 mL. Record it in `DECISIONS.md` |
+| 1 | Titrate an Acid and Record its pH Curve stops at a refused addition | 4 | real bug, pinned: `fd0e610` made the deliveries 0.05 mL steps, which jump over the faint pink | no: 3D generator and part content only | **Fixed** (your decision), committed in `322d5b3`: deliveries back to 0.01 mL, readings still 0.05 mL. Recorded in `DECISIONS.md` (`9eaaee7`) |
 | 2 | The denser-solvent test of Separate Two Layers never plays the part | 1 | test bug (`e4bebd0`); the reducer change works | no fix needed in shared code | Build the part in the test the way `judgeParts` does |
 | 3 | The equilibrium rainbow's chloride trial now has a conservation error | 1 | real bug, or a gap to record (`e4bebd0`, M13) | no | Your decision: fix the part or the check, or record it as a known gap (M14's rule) |
 | 4 | Removing a part leaves a rule that names a vessel no longer on the bench | 1 | real bug (`fd0e610`, M7) | no | Fix `removePart` in `experimentEdits.ts` |
@@ -53,7 +60,7 @@ in run 2 and confirmed in run 3, and are **left uncommitted** for that review. E
 | 4 | Fixed (3D Studio code and test) | `1e995c0` | `removePart` (`experimentEdits.ts:283-325`) drops a rule whose vessel leaves the bench; `experimentEdits.test.ts:234-237` pins which rule goes |
 | 5 | Fixed (tests), then the Studio helper | `0a45c8f`, `0f9bbce` | `share.test.ts` and `experimentDocument.test.ts` pass `declared`; `experimentEdits.test.ts`'s `studioCheck` builds with it, as the draft hook does. `share` and `experimentEdits` passed in run 1, `experimentDocument` in run 3, once the sulfate golden was rewritten |
 | 6 | Fixed (tests); report corrected | `979b6f3` | Played counts +2 each; the step list's slice is 8..42 |
-| 7 | Regenerated (the user: "Run both (Recommended)"); **not committed**, for the orchestrator's review | none | Run 2 rewrote the sulfate entry of `golden/labs.json` and wrote `golden/effectAgreement.json`; run 3 passed against both. See group 7 |
+| 7 | Regenerated (the user: "Run both (Recommended)") and committed | `1ad84d2` | Run 2 rewrote the sulfate entry of `golden/labs.json` and wrote `golden/effectAgreement.json`; run 3 passed against both. See group 7 |
 | 8 | Fixed (test) | `e38bf3d` | `milestoneA.test.ts:235-248` lists the two differences; the saved record is unchanged |
 | 9 | Fixed (tests); report corrected | `c7dd365` | 288 jobs (114 with a choice), 80 techniques |
 | 10 | Fixed (tests), settled by reading | `ed68024` | The shelf fits in start order; `fruitJuiceTitration.test.ts`, `shelfRoutes.test.ts`, and a comment in `shelfSpots.test.ts` |
@@ -114,7 +121,7 @@ Action, your decision, because M11 is a recorded decision: it says burette **rea
 Recommended: set the two delivery steps back to 0.01 mL, as split drops are on a real bench, and keep the readings
 and the equivalence pick at 0.05 mL. A 0.02 mL `endpointWindowMl` would also stop the autoplay depending on the grid.
 
-**Fixed (2026-11-28, the user: "Yes, 0.01 mL deliveries"), not committed.**
+**Fixed (2026-11-28, the user: "Yes, 0.01 mL deliveries"), committed in `322d5b3`.**
 
 - `scripts/practice3d/parts/titrationSteps.mjs`: `titrationTrial` takes `deliveryStepMl`, 0.05 mL by default, for the
   delivery field's step. The other four titration parts keep 0.05 mL, and their files are unchanged.
@@ -314,7 +321,7 @@ entry is rewritten, even with group 5's fix. The effect golden walks every evide
 them, so write it after group 3 is settled.
 
 **Regenerated in run 2, after group 3's option A (`718b0ec`) and with the user's OK ("Run both (Recommended)").
-Confirmed in run 3. Not committed: the orchestrator reviews the two files and commits them.**
+Confirmed in run 3. Committed in `1ad84d2`.**
 
 - `golden/labs.json`: only `determine-sulfate-in-water` changes, in four values. Its `sha256` (the fingerprint)
   `2cfe950a…` becomes `5eb3c56e…`, and `steps` 59 becomes 60. Two more follow from the added step: `completedSteps` 59
@@ -432,7 +439,7 @@ records it. That is a question for M11, not for this triage.
   its `DECISIONS.md` row. D, the root fix in `src/runtime`, was not taken; it would also change 2D and still needs
   your yes if wanted.
 - **The goldens** (group 7) were regenerated and confirmed in the runs you allowed ("Run both (Recommended)"). They
-  are **uncommitted**: the orchestrator reviews the two files and commits them. Committing `effectAgreement.json`
+  were committed in `1ad84d2`. Committing `effectAgreement.json`
   also accepts its `widerRuns`, three 2D labs that do not complete (see group 7).
 
 Everything else is 3D only and needs no decision: groups 2, 4 to 6 and 8 to 12. No group needs a change to code
@@ -496,3 +503,9 @@ layout tests in `home.test.ts` (the camera) and `labRoom.test.ts` (the shelf sna
 - Not run: no third whole-suite run, no watch mode, no `c3d:check`, no Playwright, e2e or browser. After the whole-suite
   run, only the narrow scratchpad runs and runs 1 to 3 above.
 - The raw JSON report, the 3D failure messages and the narrow runs' output are in the session's shared notes folder.
+  That folder was the triage session's scratchpad, a temporary folder. On 2026-11-29 the Node 24 run's report
+  (`vitest24-results.json`), the list of all 150 failures and 10 load failures (`failures.tsv`), the 3D failure
+  messages (`fail3d.txt`) and the narrow runs' test file and output (`diag/`) were copied to the plan folder,
+  `tmp/lab-studio-3d-plan/reference/test-triage-2026-11-28/`. The plan folder is outside this repository and on this
+  computer only. `failures.tsv` is where a triage of the non-3D failures would start. No output file from runs 1
+  to 3 was in that scratchpad; their counts are above.
