@@ -30,8 +30,10 @@ in run 2 and confirmed in run 3, and are **left uncommitted** for that review. E
 **Third follow-up, 2026-11-29 (records only).** The two goldens were committed on 2026-11-28 at 21:41, in `1ad84d2`:
 `golden/labs.json` (the sulfate entry) and `golden/effectAgreement.json`. That was one minute after this note's last
 commit (`793aa09`), so the note went on calling them uncommitted. The five places that said so are corrected below,
-each to name its commit. Group 1's fix is in `322d5b3`. The branch is in sync with `origin/claude/lab-studio-3d` at
-`1ad84d2` (checked 2026-11-29). No test was run for this follow-up, and no code, test or content file was changed.
+each to name its commit. Group 1's fix is in `322d5b3`. Everything up to `1ad84d2` is pushed
+(`origin/claude/lab-studio-3d`, checked 2026-11-29); the commits after it are local. The committed effect golden is
+read entry by entry in `C3D_EFFECT_AGREEMENT_GOLDEN_REVIEW_2026-11-29.md`, another session's report of the same day.
+No test was run for this follow-up, and no code, test or content file was changed.
 What is still open after the triage is listed in the plan's `NEXT_SESSION.md`, items 9 to 18.
 
 ## Summary (3D only)
