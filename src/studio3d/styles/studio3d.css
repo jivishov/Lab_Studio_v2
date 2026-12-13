@@ -134,11 +134,14 @@
 .s3d-step__line { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
 .s3d-step__badge { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--guide); color: var(--on-accent); font-weight: 600; font-size: 13px; }
 .s3d-step__badge.is-assess { background: var(--assess); }
-.s3d-step__body { display: grid; gap: 10px; padding: 0 14px 12px; min-height: 0; overflow-x: hidden; overflow-y: auto; }
+/* One column no wider than the card: a wide child can no longer widen every row and have the card clip them (F4). */
+.s3d-step__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 0 14px 12px; min-height: 0; overflow-x: hidden; overflow-y: auto; }
 .s3d-step__title { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600; }
 /* The HUD theme's scan line on a new step (stepHud.css); the Light theme has none. */
 .s3d-step__scan { display: none; }
-.s3d-progress { display: flex; gap: 3px; margin: 0; padding: 0; list-style: none; }
+/* One segment a step. The gaps shrink as steps are added (--s3d-steps, set by StepCard), so together they never take more
+   than a quarter of the bar: 216 fixed gaps were 430 px, wider than the card (F4, 2026-12-13). */
+.s3d-progress { display: flex; gap: min(3px, calc(25% / var(--s3d-steps, 1))); min-width: 0; margin: 0; padding: 0; list-style: none; }
 .s3d-progress li { flex: 1; height: 5px; border-radius: 3px; background: var(--track); transition: background var(--dur-step) var(--ease-standard); }
 .s3d-progress li.is-done { background: var(--guide); }
 .s3d-progress li.is-current { background: linear-gradient(90deg, var(--guide) 0 35%, var(--track-current) 35%); }

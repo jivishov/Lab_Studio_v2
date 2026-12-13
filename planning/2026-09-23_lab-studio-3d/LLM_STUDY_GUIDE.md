@@ -164,10 +164,10 @@ skip it at first.
   and a tidy-up.
 - **Since then:** a fidelity review of every stage, a triage of the whole test suite, and a verification run on
   2026-11-30. The 3D tests (`src/studio3d/__tests__/`) passed on Node 24.18.0: 88 files and 784 tests, none failed.
-  Browser spot checks found four faults. F1 (the Studio preview's Examine card), F2 (the Notebook's burette
-  decimals) and F3 (contents names that repeat a part on every addition) were fixed by 2026-12-13; F1 and F3 were
-  spot-checked in a browser that day, F2 was not. F4 (a step card clipped at its left edge in the fruit-juice
-  experiment) is open.
+  Browser spot checks found four faults, all fixed by 2026-12-13: F1 (the Studio preview's Examine card), F2 (the
+  Notebook's burette decimals), F3 (contents names that repeat a part on every addition) and F4 (a step card
+  clipped in the fruit-juice experiment: the progress bar's fixed gaps, 216 of them, made every row wider than the
+  card). F1, F3 and F4 were spot-checked in a browser that day, F2 was not.
 - **Not done yet:** 3D is still behind its flag; the S19 packs have not shipped and have not been looked at on
   screen; hosting for shared experiments is undecided; the bench budget was never measured on a student laptop; the
   real-webcam run has not happened; several runtime fixes wait for the owner's yes because they change 2D too.

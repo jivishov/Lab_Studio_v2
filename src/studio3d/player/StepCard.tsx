@@ -54,7 +54,7 @@ export const StepCard = ({ player, controls, onShowMe, onHoldOver, holdOverReady
       <div className="s3d-step__body" data-gesture-scroll-region="vertical">
         <span key={runtime.currentNode.id} className="s3d-step__scan" aria-hidden="true" />
         <h2 className={`s3d-step__title${echoed ? " is-echo" : ""}`}>{runtime.currentNode.title}</h2>
-        <ol className="s3d-progress" aria-label={`${runtime.state.completedNodes.length} of ${N} steps complete`}>
+        <ol className="s3d-progress" style={{ "--s3d-steps": N } as CSSProperties} aria-label={`${runtime.state.completedNodes.length} of ${N} steps complete`}>
           {nodes.map((node) => (
             <li key={node.id} className={runtime.state.completedNodes.includes(node.id) ? "is-done" : node.id === runtime.currentNode.id ? "is-current" : ""} />
           ))}

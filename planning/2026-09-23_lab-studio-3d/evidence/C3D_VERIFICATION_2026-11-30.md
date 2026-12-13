@@ -98,7 +98,22 @@ Faults and observations seen on the way:
   "0.10 M NaOH" 232 times (3,526 characters), and the Bench list and Examine card show it once.
 - **F4. The step card's text is cut off at its left edge** in the fruit-juice experiment (steps 60 and 72,
   screenshots 2a and 2b), not in looks 1 and 3. The cause was not established; content wider than the card's 340 px
-  is likely.
+  is likely. Emil asked for the fix on 2026-12-13 ("Now fix F4, the clipped step card"). Measured that day in the
+  Studio preview of the S19 fruit-juice experiment (built-in browser, 1536x864), there were two causes. First, the
+  progress bar has one segment a step with a fixed 2 px gap (3 px outside the HUD look); 216 steps made 430 px of
+  gaps, and the card body's one grid column grew to 430 px, so every row was wider than the 338 px body and was
+  clipped, at any step, step 1 included. A row this wide shows only part of its text, and the body can be scrolled
+  sideways to a focused field, which is the likely reason the text looked cut at the left; that exact look was not
+  reproduced. Second, in the Studio preview only, the Studio's button rule (`studio3d-studio.css`,
+  `.s3d-studio .s3d-button`, `white-space: nowrap`) reached the player's buttons, as F1's rule did: a long button
+  label (tried with "Submit acid concentration from the recorded curve calculation") stayed on one line at 420 px
+  and widened the body to 475 px. The fixes, 3D only: the body's column is `minmax(0, 1fr)` and the bar's gap is
+  `min(3px, 25% / steps)` (2 px in the HUD look, `stepHud.css`), with the step count passed by `StepCard.tsx` as
+  `--s3d-steps`; and the Studio's nowrap now stops at the player (`:not(.s3d-player .s3d-button)`). Typecheck
+  passes. Spot-checked the same day: the column is 314 px, the body's scroll width equals its width (338 px), the
+  216 segments fit, and the long label wraps to two lines inside the card (249 px wide); Studio buttons outside
+  the preview still keep to one line. No console errors. No test was written: the fault is layout, which the 3D
+  tests (jsdom) do not measure.
 - The burette in look 1 is carried out of its clamp to drain, because its pour style is "pour"
   (`tools/blender/equipment/burette_50ml.py:94`). The separatory funnel's "stopcock" style
   (`separatory_funnel.py:96`) brings the receiver under the tip instead.
@@ -139,6 +154,7 @@ Most important first. Nothing below has been changed; each needs your yes.
    Recommendation: give `burette_50ml` the "stopcock" pour style the separatory funnel uses, through the Blender
    pipeline, and look at the drain again.
 6. **F4, the step card clipped at its left edge** in the fruit-juice experiment. Recommendation: a short look at
-   the card's widest content at steps 60 and 72 before choosing a fix.
+   the card's widest content at steps 60 and 72 before choosing a fix. Fixed on 2026-12-13 at Emil's request; see
+   F4 above.
 7. **The instructions file.** Its route `#/3d/technique/<id>` does not open library parts, and `src/studio3d` has
    88 test files, not 89. Recommendation: correct both before the instructions are reused.

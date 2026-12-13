@@ -124,7 +124,7 @@
 .s3d[data-theme="hud"] .s3d-step .s3d-step__title { font-size: 13.5px; line-height: 1.35; font-weight: 600; letter-spacing: .2px; color: var(--hud-ink-2); }
 /* A title the instruction already begins with is said once: hidden on the card, kept as the heading for screen readers. */
 .s3d[data-theme="hud"] .s3d-step .s3d-step__title.is-echo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.s3d[data-theme="hud"] .s3d-step .s3d-progress { gap: 2px; }
+.s3d[data-theme="hud"] .s3d-step .s3d-progress { gap: min(2px, calc(25% / var(--s3d-steps, 1))); }
 .s3d[data-theme="hud"] .s3d-step .s3d-progress li { height: 3px; border-radius: 0; background: var(--hud-track); }
 .s3d[data-theme="hud"] .s3d-step .s3d-progress li.is-done { background: var(--hud-edge); box-shadow: 0 0 4px var(--hud-glow-strong); }
 .s3d[data-theme="hud"] .s3d-step .s3d-progress li.is-current { background: linear-gradient(90deg, var(--hud-edge) 0 40%, var(--hud-track) 40%); }

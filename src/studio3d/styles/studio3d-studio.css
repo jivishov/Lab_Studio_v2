@@ -47,7 +47,9 @@
 .s3d-studio .s3d-chip.s3d-prov { background: var(--prov-bench-bg); }
 .s3d-studio .s3d-prov--teacher { background: var(--prov-teacher-bg) !important; color: var(--prov-teacher-ink) !important; }
 .s3d-studio .s3d-prov--entry { background: var(--prov-entry-bg) !important; color: var(--prov-entry-ink) !important; }
-.s3d-studio .s3d-button { border: 1px solid var(--line-strong); background: var(--panel-solid); color: var(--ink); font: 500 13px/1 var(--font-sans); white-space: nowrap; cursor: pointer; text-decoration: none; }
+.s3d-studio .s3d-button { border: 1px solid var(--line-strong); background: var(--panel-solid); color: var(--ink); font: 500 13px/1 var(--font-sans); cursor: pointer; text-decoration: none; }
+/* Studio buttons keep to one line; the player in the preview wraps a long one, as a student's does (F4, 2026-12-13). */
+.s3d-studio .s3d-button:not(.s3d-player .s3d-button) { white-space: nowrap; }
 .s3d-studio .s3d-button--primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 .s3d-studio .s3d-button--primary:hover { background: var(--brand-hover); }
 .s3d-studio .s3d-button--quiet { background: transparent; border-color: transparent; }
