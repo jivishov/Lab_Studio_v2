@@ -91,6 +91,16 @@ describe("runtimeToScene: contents and scenery", () => {
     expect(item.contentsText).toBe("50 mL water sample");
   });
 
+  it("names each part of a mix once, where it first came, and leaves the runtime's name alone (F3, 2026-12-13)", () => {
+    const label = "Fruit juice sample + Phenolphthalein indicator + 0.10 M NaOH + 0.10 M NaOH + 0.10 M NaOH";
+    const contents = { kind: "solution" as const, label, volumeMl: 30, solutes: [], contamination: [], wetState: "wet" as const, visualState: "clear-liquid" };
+    const state = stateWith([instance({ contents })]);
+    expect(runtimeToScene(state, { actions: [] }).bench[0].contentsText).toBe("30 mL fruit juice sample + Phenolphthalein indicator + 0.10 M NaOH");
+    expect(state.equipmentInstances[0].contents.label).toBe(label);
+    const once = { ...contents, label: "Water sample + Buffer" };
+    expect(runtimeToScene(stateWith([instance({ contents: once })]), { actions: [] }).bench[0].contentsText).toBe("30 mL water sample + Buffer");
+  });
+
   it("draws nothing for empty contents", () => {
     expect(runtimeToScene(stateWith([instance({})]), { actions: [] }).bench[0].contents).toEqual({ kind: "none" });
   });

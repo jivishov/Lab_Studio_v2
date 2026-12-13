@@ -250,9 +250,11 @@
 .s3d-studio .s3d-field input:disabled, .s3d-studio .s3d-field textarea:disabled, .s3d-studio .s3d-field select:disabled { background: var(--bg); color: var(--ink-2); }
 .s3d-studio .s3d-input { min-height: 34px; }
 .s3d-studio .s3d-input input { border: 0; padding: 0; min-height: 32px; }
-.s3d-studio .s3d-kv { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 10px; font-size: 12px; margin: 0; }
-.s3d-studio .s3d-kv dt { color: var(--muted); }
-.s3d-studio .s3d-kv dd { margin: 0; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+/* The Studio's lists put dt and dd straight in the dl. The player's Examine card (in the preview) wraps each pair in a
+   div and has its own rules in studio3d.css, so these stop at the player (F1, 2026-12-13). */
+.s3d-studio .s3d-kv:not(.s3d-player .s3d-kv) { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 10px; font-size: 12px; margin: 0; }
+.s3d-studio .s3d-kv:not(.s3d-player .s3d-kv) dt { color: var(--muted); }
+.s3d-studio .s3d-kv:not(.s3d-player .s3d-kv) dd { margin: 0; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
 .s3d-inline-icon { display: inline-flex; vertical-align: -3px; margin-right: 4px; color: var(--brand); }
 .s3d-roles { display: grid; gap: 6px; }
 .s3d-role { display: flex; align-items: center; gap: 8px; font-size: 12px; }

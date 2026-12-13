@@ -200,6 +200,18 @@ const volumeOf = (contents: ContentState): number | undefined =>
   typeof contents.volumeMl === "number" ? contents.volumeMl
     : typeof contents.finalVolumeMl === "number" ? contents.finalVolumeMl : undefined;
 
+/**
+ * The contents text the player shows (F3, 2026-12-13). The runtime names a mix by adding " + " and the added
+ * part's name on every addition (`src/runtime/reducer.ts`, shared with 2D), so a titrated flask reads
+ * "... + 0.10 M NaOH + 0.10 M NaOH + ...". Here each part is named once, where it first came; the runtime's
+ * state is not changed. The shared reducer does the same for water added to a vessel that already lists it.
+ */
+export const contentsTextOf = (contents: ContentState): string => {
+  const parts = typeof contents.label === "string" ? contents.label.split(" + ") : [];
+  const named = [...new Set(parts)];
+  return named.length === parts.length ? formatContentLabel(contents) : formatContentLabel({ ...contents, label: named.join(" + ") });
+};
+
 /** The form an item with forms is drawn in: its seat's, else the runtime's, else the default. */
 export const sceneForm = (model: Equipment3DEntry | undefined, zoneId: string | undefined, recorded: unknown): string | undefined => {
   if (!model?.forms) return undefined;
@@ -428,7 +440,7 @@ export const runtimeToScene = (state: RuntimeState, definition: SceneDefinition)
       ...(strip ? { strip } : {}),
       ...(tapeLabel ? { tapeLabel } : {}),
       contents: sceneContents(instance, model, form),
-      contentsText: formatContentLabel(instance.contents),
+      contentsText: contentsTextOf(instance.contents),
       ...(model ? { model } : {}),
     };
     const policy = model?.displays[0]?.policy;
@@ -463,7 +475,7 @@ const shelfItem = (instance: EquipmentInstance, model: Equipment3DEntry | undefi
     ...(form ? { form } : {}),
     ...(model?.wetLook && instance.contents.wetState !== "dry" ? { wet: true } : {}),
     contents: sceneContents(instance, model, form),
-    contentsText: formatContentLabel(instance.contents),
+    contentsText: contentsTextOf(instance.contents),
     ...(model ? { model } : {}),
   };
   const support = model?.requiresSupport ? sceneryEntry(model.requiresSupport) : undefined;
@@ -497,7 +509,7 @@ export const pourStagingScene = (
   const withBefore = <T extends SceneItem>(item: T): T => {
     const instance = item.instanceId === pour.sourceId || item.instanceId === pour.targetId ? prior.get(item.instanceId) : undefined;
     return instance
-      ? { ...item, contents: sceneContents(instance, item.model, item.form), contentsText: formatContentLabel(instance.contents) }
+      ? { ...item, contents: sceneContents(instance, item.model, item.form), contentsText: contentsTextOf(instance.contents) }
       : item;
   };
   return { ...scene, bench: scene.bench.map(withBefore), tray: scene.tray.map(withBefore) };
