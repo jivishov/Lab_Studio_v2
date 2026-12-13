@@ -17,33 +17,36 @@ nothing.
   ```
 
 - **Not in the repository:** the owner keeps a working plan folder (`tmp/lab-studio-3d-plan`: `PLAN.md`,
-  `NEXT_SESSION.md`, `DECISIONS_FOR_EMIL.md` with decisions C1 to C65, stage briefs) on his own computer only. Notes
+  `NEXT_SESSION.md`, `DECISIONS_FOR_EMIL.md` with decisions C1 to C65, stage briefs) on their own computer only. Notes
   in the repo sometimes name it or a "C" number. You cannot read it; the in-repo record of every decision is
   `planning/2026-09-23_lab-studio-3d/DECISIONS.md`, and sections 2 and 6 below summarise what the plan folder says.
 
 ## 2. The idea
 
-Lab Studio is a client-side React and TypeScript app (Vite, hash routes, no backend) for chemistry lab practice. It
+Lab Studio is a client-side React and TypeScript app (Vite, hash routes; it needs no backend) for chemistry lab practice. It
 began as a 2D simulator: teachers author labs, and students play them in a 2D Student Player. The 3D work on this
 branch is a separate, additive app under `#/3d`.
 
-The owner's goal for 3D, in his words (2026-11-09):
+The owner's goal for 3D, in their own words:
 
 > "I want to build atomic techniques/actions which later can be recombined in a process flow diagram (2D canvas,
 > nodes, etc) to build any other high school level (or higher) 3D experiment and the studio will compile it into
 > the interactive experiment. The idea is that a teacher builds a process flow diagram of an experiment, let's the
 > studio compile it into executable interactive 3D experiment which can be shared with students to interact with."
 
-And: "3D is the main goal, and 2D never should be considered."
+And, on 2026-11-09: "3D is the main goal, and 2D never should be considered."
 
 So the product is a **compiler from a teacher's flow of parts to a playable 3D experiment**:
 
 1. A teacher opens Studio 3D, drags **parts** (generic techniques such as "Transfer Liquid", "Filter a
-   Precipitate", "Titrate") onto a flow canvas, connects them, picks equipment, materials and wording for each, and
-   presses Compile.
-2. Compile answers either "students can complete this" or "it stops at this part, for this reason". It knows this
-   because an **automatic player** plays the whole experiment through the same runtime a student uses.
-3. The teacher shares the experiment as a file or a link that carries the experiment inside it.
+   Precipitate" or "Titrate an Acid to an Indicator Endpoint"; the parts library has 50) onto a flow canvas,
+   connects them, and picks equipment, materials and wording for each.
+2. There is no Compile button. Shortly after each edit the Studio builds the experiment, and an **automatic
+   player** plays it through the same runtime a student uses. The verdict reads "Students can complete this", or
+   says where and why it stops ("Stops at ...", "Does not build", "Not ready for students"). The plan documents
+   still call this step Compile.
+3. Only an experiment the check says students can complete can be shared: as a file, or as a link that carries the
+   experiment inside it.
 4. A student opens it and plays it on a 3D bench, with mouse, keyboard or optional webcam hand control, and can hand
    in a results file.
 
@@ -51,11 +54,14 @@ Design rules that explain much of the code:
 
 - **One experiment document, one build function, one check.** The document is small JSON (the bench, the parts in
   order, which bench item does which job, values, wording, the fields a teacher may change before class). One
-  function turns it into a playable experiment; one checker decides whether it can be finished. The Studio, the
-  player, the tests and the build script all use the same ones.
-- **The shared compiler and runtime are not rewritten.** They are also used by 2D. Instead, just before compiling,
-  a part is **specialised** for the equipment the teacher chose, so the compiler receives a part that looks as if it
-  had been written for that equipment.
+  function turns it into a playable experiment, and one checker decides whether it can be finished. The Studio, a
+  shared link, the shipped experiments and the tests all build through that function. The build script composes the
+  shipped documents with the same part and compose code, and `npm run c3d:check` judges them with the same checker.
+- **The shared compiler and runtime are not rewritten.** They are also used by 2D. Instead, before compiling, a
+  part is **specialised** for the equipment the teacher chose, so the compiler receives a part that reads as if it
+  had been written for that equipment (`specialise.ts`; the build script and the browser run the same code). The
+  branch did change shared code in a few places, mostly as opt-in parameters that change nothing unless a step sets
+  them; two of the changes can alter what a 2D lab does. `evidence/C3D_SHARED_CODE_REVIEW_PACKET.md` lists each.
 - **Results flow between parts by connection**, not by typed internal names. A calculation the student answers can
   be declared as data (inputs, constants, arithmetic, tolerance), so a new quantitative experiment needs no new code.
 - **Scientific fidelity over decoration.** 3D models are generated from real dimensions, carry no baked contents or
@@ -63,22 +69,33 @@ Design rules that explain much of the code:
 
 ## 3. How a document becomes a playable experiment
 
+Paths are under `src/studio3d/` unless they start with `src/` or `scripts/`.
+
 ```
-experiment document  (JSON; the Studio edits it; teachers share it)
+experiment document  (JSON; the Studio edits it; a shared link carries it)            experiment/document.ts
         |
-   buildExperiment(document, catalogue, teacher's values)       src/studio3d/experiment/build.ts
-        |   1. resolve each part: generic part + choices -> specialised part   (specialise.ts, partChoices.ts)
-        |   2. compose: bench, parts, connections -> the compiler's input      (compose.ts, connections.ts)
-        |   3. apply the teacher's values                                      (../labs3dSetup.ts)
-        |   4. compile with the shared compiler, unchanged                     (src/data/compileLabComposition.ts)
-        |   5. the loader's repairs: stop distances, step text, run order      (repairs.ts, ../prepared3d.ts)
+   buildFromDocument({ document, resolvePart, values, authority })                    experiment/build.ts
+        |   1. resolve each part through the parts library with the document's
+        |      choices, specialising it for them           resolveDocumentParts: experiment/compose.ts,
+        |                                                   catalogue.ts, specialise.ts
+        |   2. check the document against those parts and compose it: bench,
+        |      parts, connections -> one composition source  checkDocument: experiment/compose.ts, connections.ts
         v
-   built experiment  { lab, parts, diagnostics }
+   buildExperiment({ source, summary, values, resolveTechnique, authority })           experiment/build.ts
+        |   3. apply the teacher's values                                              labs3dSetup.ts
+        |   4. compile with the shared compiler                                        src/data/compileLabComposition.ts
+        |   5. the loader's repairs: stop distances, step text, run order              experiment/repairs.ts, prepared3d.ts
+        v
+   { ok: true, built: { lab, authored, parts, techniques, ... }, diagnostics }   or   { ok: false, diagnostics }
         |
-   checkExperiment(built) -> "completes" or "stops at this node, because"   src/studio3d/check/
+   checkExperiment(built, { answers }) -> a verdict                         check/checkExperiment.ts, check/autoPlay.ts
         |
-   Player3D  (the Studio's preview, and the student's play route)            src/studio3d/player/
+   Player3D  (the Studio's preview, a shared link, a shipped experiment)               player/
 ```
+
+The shipped experiments take a shortcut: `scripts/practice3d/build.mjs` runs steps 1 and 2 when the content is
+built and ships the composition source (`public/labs-3d/<id>.json`); the app runs `buildExperiment` on it when the
+experiment opens (`labs3d.ts`).
 
 ## 4. Map of the code
 
@@ -88,11 +105,11 @@ and role registries), `src/data/` (the compiler).
 
 | Area | Where | What to look at |
 |---|---|---|
-| Routes and flag | `src/studio3d/routes3d.ts`, `src/platform/featureFlags.ts` | `#/3d`, `#/3d/studio`, `#/3d/technique/<id>`, `#/3d/play/<labId>`, `#/3d/open/<shared>`. Built only when `VITE_STUDIO_3D_V1=true`; off by default. |
+| Routes and flag | `src/studio3d/routes3d.ts`, `src/platform/featureFlags.ts` | `#/3d` (home), `#/3d/studio`, `#/3d/play/<labId>` (a shipped experiment), `#/3d/open/<shared>` (a shared link), `#/3d/technique/<id>` (one 2D-catalogue technique or a 3D practice version, never a library part). On only when `VITE_STUDIO_3D_V1=true`; off by default. |
 | Experiment document and build | `src/studio3d/experiment/` | `document.ts` (shape), `build.ts`, `compose.ts`, `specialise.ts`, `connections.ts`, `results.ts`, `share.ts`, `catalogue.ts` |
-| Parts (generic techniques) | `scripts/practice3d/parts/*.mjs` | Each part's jobs, which equipment may do each job, values, wording, presets |
+| Parts (generic techniques) | `scripts/practice3d/parts/*.mjs` | Each part's jobs (called roles in the code), which kinds of equipment may do each job, values, wording, presets |
 | Build script | `scripts/practice3d/build.mjs` | Writes `public/techniques-3d/` (including `catalogue.json`, the parts library the Studio reads) and `public/labs-3d/` |
-| Shipped experiments | `scripts/practice3d/experiments/*.json` and its `README.md` | Four documents: filtration of calcium carbonate, water hardness, paper chromatography, sulfate in water |
+| Experiments | `scripts/practice3d/experiments/*.json` and its `README.md`; `planning/2026-09-23_lab-studio-3d/evidence/S1*_*.experiment.json` | Four shipped documents: filtration of calcium carbonate, water hardness, paper chromatography, sulfate in water. The evidence files are experiments built in the Studio during S11 to S19 (fruit-juice titration, brass colorimetry and others). They are not shipped; Studio 3D opens them from its Checks tab (Save and open, Open…) |
 | Check (automatic player) | `src/studio3d/check/` | `autoPlay.ts`, `checkExperiment.ts`, `checkPart.ts`, `benchBudget.ts`, `conservation.ts`, `sameExperiment.ts` |
 | Player3D | `src/studio3d/player/` | `Player3D.tsx`, `usePlayer3D.ts`, `StepCard.tsx`, `readingText.ts` (how the Notebook prints readings) |
 | 3D bench | `src/studio3d/bench/` (three.js) | `BenchEngine.ts`, `BenchView.tsx`, `scene/`, `camera/`, `input/` |
@@ -105,12 +122,15 @@ and role registries), `src/data/` (the compiler).
 
 ## 5. Reading order
 
-Read in this order. Each item says why.
+Read in this order. Each item says why. The root `README.md` describes the 2D app and its WebMCP composer, not 3D;
+skip it at first.
 
 1. **`AGENTS.md`** (repo root). The rules every change follows: the validation policy (static checks only unless
    the owner asks for tests), the 3D equipment asset rules, the Player3D hand-control rules.
-2. **`planning/2026-09-23_lab-studio-3d/proposals/COMPOSABLE_3D_EVALUATION.md`**. The 2026-11-09 review of the
-   app as it was then, which led to the composable plan (stages S00 to S20 in section 6).
+2. **`planning/2026-09-23_lab-studio-3d/evidence/C3D_S00_OPENING_EVIDENCE.md`**, then the rows of `DECISIONS.md`
+   dated 2026-11-09 (search for "3D only"). The start of the composable plan and the owner's ground rules for it.
+   The plan itself, and the 2026-11-09 evaluation it came from, are kept outside the repository.
+   `proposals/D8_EXPERIMENT_ASSEMBLY.md` (2026-10-10) shows how experiments were assembled before it.
 3. **`planning/2026-09-23_lab-studio-3d/proposals/C3D_GENERIC_PARTS_DESIGN.md`**. How a part accepts the
    teacher's equipment, materials and wording while shipped files stay byte for byte the same.
 4. **`scripts/practice3d/experiments/README.md`**, then one document, `hard-water-demo.json`, then
@@ -145,12 +165,14 @@ Read in this order. Each item says why.
 - **Since then:** a fidelity review of every stage, a triage of the whole test suite, and a verification run on
   2026-11-30. The 3D tests (`src/studio3d/__tests__/`) passed on Node 24.18.0: 88 files and 784 tests, none failed.
   Browser spot checks found four faults. F1 (the Studio preview's Examine card), F2 (the Notebook's burette
-  decimals) and F3 (contents names that repeat a part on every addition) were fixed by 2026-12-13 and have not been
-  seen in a browser since; F4 (a step card clipped at its left edge in the fruit-juice experiment) is open.
+  decimals) and F3 (contents names that repeat a part on every addition) were fixed by 2026-12-13; F1 and F3 were
+  spot-checked in a browser that day, F2 was not. F4 (a step card clipped at its left edge in the fruit-juice
+  experiment) is open.
 - **Not done yet:** 3D is still behind its flag; the S19 packs have not shipped and have not been looked at on
   screen; hosting for shared experiments is undecided; the bench budget was never measured on a student laptop; the
   real-webcam run has not happened; several runtime fixes wait for the owner's yes because they change 2D too.
-- **Out of scope by the owner's ruling:** 2D. Its 126 failing tests are left alone. Do not judge the 3D work by them.
+- **Out of scope by the owner's ruling:** 2D. Its 126 failing tests (counted on 2026-11-28) are left alone. Do not
+  judge the 3D work by them.
 
 ## 7. Running it (only if your environment can)
 
@@ -165,7 +187,8 @@ Read in this order. Each item says why.
   ```
 
   Then open `http://127.0.0.1:5175/#/3d` (home), `#/3d/studio` (the editor) or `#/3d/play/hard-water-demo`
-  (a student's run). On Windows, `launch-lab-studio-3d.bat` does the same on port 5182.
+  (a student's run). On Windows, `launch-lab-studio-3d.bat` does the same on port 5182. In the Studio, "Preview
+  from here" on a part lets the automatic player do the earlier steps, and "Open full player" plays from there.
 - **Static checks** (the ones the repository's policy allows by default):
   `npx tsc -p tsconfig.app.json --noEmit`, `npm run practice3d:check`, `npm run registries:check`,
   `npm run capabilities:check`, `npm run c3d:costs:check`. `npm run c3d:check` is the experiment checker.
@@ -179,7 +202,7 @@ When you are done you should be able to answer these from the code, with file re
    specialising change besides the equipment id?
 3. How does a part receive a mass measured by an earlier part, and what stops a connection to a part that comes
    later?
-4. What exactly does Compile's verdict prove, and what does it not prove?
+4. What exactly does the Studio's verdict prove, and what does it not prove?
 5. Where does a student's drag on the bench turn into a runtime action, and where is it refused?
 6. Why does the 3D code keep its hands off `src/runtime`, `src/domain` and `src/player`, and which changes to
    shared code did the 3D work make anyway?

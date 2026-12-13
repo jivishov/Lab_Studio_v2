@@ -75,8 +75,10 @@ Faults and observations seen on the way:
   whose own layout is `studio3d.css:91-94`. Student routes are not under `.s3d-studio`. Proposed fix: scope the rule
   to the inspector, for example `.s3d-studio .s3d-inspector .s3d-kv`. Emil approved a fix on 2026-12-13 ("Fix F1 and
   F3 per your recommendations"). It stops the rule at the player instead (`:not(.s3d-player .s3d-kv)`), because the
-  Studio's Equipment dialog also uses the rule and is not in the inspector. Typecheck passes; it has not been seen
-  in a browser.
+  Studio's Equipment dialog also uses the rule and is not in the inspector. Typecheck passes. Spot-checked on
+  2026-12-13 (built-in browser, 1536x864, Studio preview of Precipitate and Filter Calcium Carbonate and of the
+  S19 fruit-juice experiment): the Examine card's rows use the player's 96 px column and "250 mL" sits on one line;
+  the Studio inspector's own list keeps its 110 px column. The Equipment dialog was not opened.
 - **F2. The Notebook shows a burette reading with fewer decimals than it was read to**: 0.2 mL and 10.1 mL, beside
   entries of 0.20 mL and 10.12 mL. `measurementPlaces` (`src/studio3d/player/readingText.ts:44-58`) takes the places
   only from an input field on the step that took the reading; "Read the initial/final burette level" has a Record
@@ -91,7 +93,9 @@ Faults and observations seen on the way:
   `src/studio3d/adapters/runtimeToScene.ts:431`, `466` and `500`. Proposed fix: name each part once for display in
   the 3D adapter; changing the runtime's merge would also change 2D. Emil approved it on 2026-12-13. It is
   `contentsTextOf` in `runtimeToScene.ts`, used at the three places, and the runtime's name is not changed. A case
-  in `adapters.test.ts` was written and not run; typecheck passes; it has not been seen in a browser.
+  in `adapters.test.ts` was written and not run; typecheck passes. Spot-checked on 2026-12-13 in the Studio
+  preview of the S19 fruit-juice experiment from Beverage A trial 2: the waste receiver's stored name holds
+  "0.10 M NaOH" 232 times (3,526 characters), and the Bench list and Examine card show it once.
 - **F4. The step card's text is cut off at its left edge** in the fruit-juice experiment (steps 60 and 72,
   screenshots 2a and 2b), not in looks 1 and 3. The cause was not established; content wider than the card's 340 px
   is likely.
