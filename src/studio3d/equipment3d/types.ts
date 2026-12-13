@@ -20,7 +20,8 @@ export interface Equipment3DPour {
   tiltDeg: number;
   /**
    * "pour" tips from a lip; "squeeze-jet" is a wash bottle's delivery tube; "stopcock" drains through a stopcock at
-   * the lip while the source stands where it is, the receiver carried under it (a separatory funnel, S19 pack 7).
+   * the lip while the source stands where it is, the receiver carried under it (a separatory funnel, S19 pack 7; a
+   * burette in its clamp, 2026-12-13).
    */
   style?: "pour" | "squeeze-jet" | "stopcock";
   tipDirection?: Vec3Mm;

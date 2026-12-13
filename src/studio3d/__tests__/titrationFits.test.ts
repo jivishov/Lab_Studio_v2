@@ -26,8 +26,9 @@ describe("titration models fit together", () => {
   it("clamps the burette so its tip drains 10 mm inside the neck of a 250 mL flask on the stand's base", () => {
     const burette = equipment3dEntry("burette-50ml");
     const flask = equipment3dEntry("erlenmeyer-flask-250ml");
-    // Titrant leaves through the tip, straight down: the burette's pour lip is its origin and it is never tipped.
-    expect(burette?.pour).toMatchObject({ lipMm: [0, 0, 0], tiltDeg: 0 });
+    // Titrant leaves through the tip, straight down: the burette's pour lip is its origin and it is never tipped. It
+    // drains through its stopcock where it is clamped, the receiver brought under it (2026-12-13).
+    expect(burette?.pour).toMatchObject({ lipMm: [0, 0, 0], tiltDeg: 0, style: "stopcock" });
     const tipZ = anchorZ("ring-stand-clamp", "ring-stand-burette-clamp") + (burette?.pour?.lipMm[2] ?? NaN);
     const rimZ = anchorZ("ring-stand-clamp", "ring-stand-burette-receiver") + (flask?.boundsMm?.max[2] ?? NaN);
     expect(rimZ - tipZ).toBeCloseTo(10, 0);

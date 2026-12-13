@@ -40,7 +40,7 @@
         0.0
       ],
       "tiltDeg": 0.0,
-      "style": "pour"
+      "style": "stopcock"
     },
     "benchRest": {
       "rollDeg": -90.0,
@@ -87,7 +87,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/burette_50ml.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "afecff8d36f2a7c64496d15666a445b7c414c8090933a282bc7b4ba064810796",
+    "sourceHash": "ea7fd989847b179861c6a42ad349bffb6dae0ee60c2d0cf208a095981602c6c4",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

@@ -1616,10 +1616,13 @@ export class BenchEngine {
   private drainRun?: SetOnRun;
 
   /**
-   * A layer drained through a separatory funnel's stopcock (`pour.style` "stopcock", S19 pack 7, 2026-11-26): the
-   * funnel stands where it is in its ring. The receiver is lifted just clear of where it stands, carried under the
-   * stem's tip with its mouth 8 mm below it, held there while the funnel's level falls and its own rises, and carried
-   * back. Its path stays low, so its neck passes under the tip. Presentation only: the runtime has already moved the
+   * A layer drained through a separatory funnel's stopcock (`pour.style` "stopcock", S19 pack 7, 2026-11-26), or
+   * liquid run from a burette in its clamp (2026-12-13): the source stands where it is. The receiver is lifted just
+   * clear of where it stands, carried under the tip with its mouth 8 mm below it, held there while the source's level
+   * falls and its own rises, and carried back. Its path stays low, so its neck passes under the tip. A receiver
+   * already under the tip (a titration's flask on the stand's base, the burette's tip in its neck) is not moved; only
+   * the levels change. Whatever stands where the receiver is held (that flask, while the burette drains to waste) is
+   * set aside first and put back last (`stopcockOccupants`). Presentation only: the runtime has already moved the
    * volume, and the next sync draws the committed scene.
    */
   private animateStopcockDrain(source: ItemView, target: ItemView, args: Parameters<BenchEngine["animatePour"]>[0]): Promise<void> {
@@ -1634,16 +1637,31 @@ export class BenchEngine {
     const low = Math.max(start.y, end.y) + 0.004;
     const liquidOf = (c: SceneContents) => (c.kind === "liquid" ? c.volumeMl : 0);
     const [sFrom, sTo, tFrom, tTo] = [liquidOf(args.sourceBefore), liquidOf(args.sourceAfter), liquidOf(args.targetBefore), liquidOf(args.targetAfter)];
-    const carry = 1.0;
+    // Within 2 mm of where it would be held, the receiver stays put, and no time is spent carrying it.
+    const carried = start.distanceTo(end) > 0.002;
+    const carry = carried ? 1.0 : 0;
     const flow = Math.min(4, Math.max(1.5, 1.2 + Math.abs(tTo - tFrom) / 25));
+    const aside = carried ? this.stopcockOccupants(source, target, start, end) : [];
+    const shift = aside.length ? 0.8 : 0;
     const ease = (u: number): number => (u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u));
     // Up (a fifth of the carry), across (three fifths), down (a fifth); `u` runs from 0 where it stood to 1 under the tip.
     const placeAt = (u: number) => {
+      if (!carried) return;
       const up = Math.min(1, u / 0.2);
       const across = ease(Math.min(1, Math.max(0, (u - 0.2) / 0.6)));
       const down = Math.min(1, Math.max(0, (u - 0.8) / 0.2));
       target.root.position.set(start.x + (end.x - start.x) * across,
         down > 0 ? low + (end.y - low) * down : start.y + (low - start.y) * up, start.z + (end.z - start.z) * across);
+      this.poseSeatedChildren(target.instanceId);
+      this.shadowsDirty = true;
+    };
+    // What stood there, `u` from 0 where it stood to 1 set aside, lifted a little on the way, with what is seated on it.
+    const setAside = (u: number) => {
+      const k = ease(Math.min(1, Math.max(0, u)));
+      for (const { view, from, to } of aside) {
+        view.root.position.lerpVectors(from, to, k).setY(from.y + 0.006 * Math.sin(Math.PI * k));
+        this.poseSeatedChildren(view.instanceId);
+      }
       this.shadowsDirty = true;
     };
     const levels = (u: number) => {
@@ -1665,35 +1683,90 @@ export class BenchEngine {
     return new Promise((resolve) => {
       const finish = () => {
         target.root.position.copy(start);
+        this.poseSeatedChildren(target.instanceId);
+        for (const { view, from } of aside) {
+          view.root.position.copy(from);
+          this.poseSeatedChildren(view.instanceId);
+        }
         source.contentsKey = "animating";
         target.contentsKey = "animating";
         if (this.lastScene) void this.sync(this.lastScene);
         resolve();
       };
+      const drained = () => {
+        if (lastKey === "done") return;
+        lastKey = "done";
+        levels(1);
+      };
+      // Set aside (`shift`), carried in (`carry`), drained (`flow`), carried back, put back.
       const tick = (dt: number): boolean => {
-        if (this.items.get(target.instanceId) !== target || this.items.get(source.instanceId) !== source) return false;
+        if (this.items.get(target.instanceId) !== target || this.items.get(source.instanceId) !== source
+          || aside.some(({ view }) => this.items.get(view.instanceId) !== view)) return false;
         elapsed += dt;
-        if (elapsed < carry) placeAt(elapsed / carry);
-        else if (elapsed < carry + flow) {
+        const t = elapsed;
+        if (t < shift) setAside(t / shift);
+        else if (t < shift + carry) {
+          if (shift) setAside(1);
+          placeAt((t - shift) / carry);
+        } else if (t < shift + carry + flow) {
           placeAt(1);
-          const u = (elapsed - carry) / flow;
+          const u = (t - shift - carry) / flow;
           const key = `${Math.round(u * 40)}`;
           if (key !== lastKey) {
             lastKey = key;
             levels(u);
           }
+        } else if (t < shift + carry * 2 + flow) {
+          drained();
+          placeAt(1 - (t - shift - carry - flow) / carry);
         } else {
-          if (lastKey !== "done") {
-            lastKey = "done";
-            levels(1);
-          }
-          placeAt(Math.max(0, 1 - (elapsed - carry - flow) / carry));
+          drained();
+          placeAt(0);
+          if (shift) setAside(1 - (t - shift - carry * 2 - flow) / shift);
         }
-        return elapsed < carry * 2 + flow;
+        return t < shift * 2 + carry * 2 + flow;
       };
       this.drainRun = { tick, finish };
       this.requestRender();
     });
+  }
+
+  /**
+   * What stands where a stopcock drain holds its receiver (2026-12-13): a titration's flask on the stand's base while
+   * the burette drains to waste, as a student lifts the flask away first. Each is set aside beside where it stood, to
+   * the left or right as the camera sees it, on the side away from where the receiver comes from, so it neither
+   * blocks the receiver's way nor hides the drain. What is seated on it goes with it; what holds the source, and what
+   * is seated on the source or the receiver, stays.
+   */
+  private stopcockOccupants(source: ItemView, target: ItemView, start: THREE.Vector3, end: THREE.Vector3): Array<{ view: ItemView; from: THREE.Vector3; to: THREE.Vector3 }> {
+    const bench = this.lastScene?.bench ?? [];
+    const parentOf = (id: string) => {
+      const item = bench.find((i) => i.instanceId === id);
+      return item?.placement.kind === "seated" ? item.placement.parentInstanceId : undefined;
+    };
+    const holders = new Set<string>();
+    for (let id = parentOf(source.instanceId); id && !holders.has(id); id = parentOf(id)) holders.add(id);
+    const extent = (view: ItemView) => {
+      const box = new THREE.Box3().setFromObject(view.model ?? view.root);
+      return { box, radius: Math.max(box.max.x - box.min.x, box.max.z - box.min.z) / 2 };
+    };
+    const held = extent(target);
+    const [bottom, top] = [end.y + held.box.min.y - start.y, end.y + held.box.max.y - start.y];
+    const found = bench.map((item) => this.items.get(item.instanceId)).filter((view): view is ItemView => {
+      if (!view || view === source || view === target || holders.has(view.instanceId)) return false;
+      if (this.seatedWithin(view.instanceId, source.instanceId) || this.seatedWithin(view.instanceId, target.instanceId)) return false;
+      const { box, radius } = extent(view);
+      const centre = box.getCenter(new THREE.Vector3());
+      return Math.hypot(centre.x - end.x, centre.z - end.z) < held.radius + radius && box.max.y > bottom && box.min.y < top;
+    });
+    const side = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0).setY(0).normalize();
+    if (side.dot(new THREE.Vector3(start.x - end.x, 0, start.z - end.z)) > 0) side.negate();
+    return found
+      .filter((view) => !found.some((other) => other !== view && this.seatedWithin(view.instanceId, other.instanceId)))
+      .map((view) => {
+        const from = view.root.position.clone();
+        return { view, from, to: from.clone().addScaledVector(side, held.radius + extent(view).radius + 0.02) };
+      });
   }
 
   private stopDrainRun(): void {

@@ -90,8 +90,9 @@ def build(coll, M):
         'grip': {'heightMm': round((ZERO_Z + FIFTY_Z) / 2, 1)},
         'fill': {'innerProfileMm': fill, 'capacityMl': CAPACITY_ML, 'meniscus': 'concave'},
         'graduations': {'unit': 'mL', 'minor': 0.1, 'major': 1, 'maxMl': CAPACITY_ML, 'direction': 'delivered-from-top'},
-        # Liquid leaves through the tip, straight down; the burette is never tipped.
-        'pour': {'lipMm': [0.0, 0.0, 0.0], 'tiltDeg': 0.0, 'style': 'pour'},
+        # Liquid leaves through the stopcock at the tip, straight down, while the burette stays in its clamp: the
+        # receiver is brought under the tip, as for the separatory funnel (2026-12-13). The burette is never tipped.
+        'pour': {'lipMm': [0.0, 0.0, 0.0], 'tiltDeg': 0.0, 'style': 'stopcock'},
         'benchRest': {'rollDeg': -90.0, 'liftMm': HANDLE_HALF_SPAN, 'shiftMm': [0.0, -HEIGHT / 2]},
         'anchors': {'burette-funnel-seat': {'positionMm': [0.0, 0.0, round(funnel_tip_z, 2)]}},
         'displays': [],

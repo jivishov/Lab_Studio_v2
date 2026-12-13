@@ -116,7 +116,9 @@ Faults and observations seen on the way:
   tests (jsdom) do not measure.
 - The burette in look 1 is carried out of its clamp to drain, because its pour style is "pour"
   (`tools/blender/equipment/burette_50ml.py:94`). The separatory funnel's "stopcock" style
-  (`separatory_funnel.py:96`) brings the receiver under the tip instead.
+  (`separatory_funnel.py:96`) brings the receiver under the tip instead. Changed on 2026-12-13 at Emil's request
+  ("Fix the burette pour style next"): the burette's style is now "stopcock", and the titration flask standing under
+  its tip is set aside while the waste beaker is held there (`DECISIONS.md`, row of that date).
 - Neither the step card nor the runtime uses an authored `inputStep`: the fields are free decimal text boxes, and
   `resolveActionInput` (`src/runtime/actionInputs.ts`, lines 147-182) checks only minimum and maximum.
 
@@ -152,7 +154,7 @@ Most important first. Nothing below has been changed; each needs your yes.
    2D shares it.
 5. **The burette is carried out of its clamp to drain.** A real burette drains through its stopcock while clamped.
    Recommendation: give `burette_50ml` the "stopcock" pour style the separatory funnel uses, through the Blender
-   pipeline, and look at the drain again.
+   pipeline, and look at the drain again. Done on 2026-12-13 at Emil's request; see the observation above.
 6. **F4, the step card clipped at its left edge** in the fruit-juice experiment. Recommendation: a short look at
    the card's widest content at steps 60 and 72 before choosing a fix. Fixed on 2026-12-13 at Emil's request; see
    F4 above.
