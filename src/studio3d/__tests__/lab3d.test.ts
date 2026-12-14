@@ -169,6 +169,13 @@ describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
     expect(readRepoJson("public/labs/index.json").some((entry: { id: string }) => entry.id === demo.id)).toBe(true);
   });
 
+  it("offers the 2D version only for an experiment with a 2D lab of its own id (S21, 2026-12-14)", async () => {
+    const twoD = new Set((readRepoJson("public/labs/index.json") as Array<{ id: string }>).map((entry) => entry.id));
+    for (const entry of labIndex) expect(await labs3d.has2DLab(entry.id), entry.id).toBe(twoD.has(entry.id));
+    expect(await labs3d.has2DLab("intro-filtration-demo")).toBe(true);
+    expect(await labs3d.has2DLab("determine-sulfate-in-water")).toBe(false);
+  });
+
   it("compiles with the defaults through the policy seam, every step labelled with its part", async () => {
     const loaded = await labs3d.loadLab3D(demo, defaults);
     expect(loaded.lab.compositionManifest?.status).toBeDefined();
