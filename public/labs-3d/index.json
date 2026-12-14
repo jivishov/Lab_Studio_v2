@@ -3895,5 +3895,74 @@
     "topic": "Stoichiometry and gravimetry",
     "minutes": 30,
     "level": "Standard"
+  },
+  {
+    "id": "le-chatelier-cobalt-chloride",
+    "title": "Le Chatelier's Principle with Cobalt Chloride",
+    "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, and warming in a hot water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
+    "file": "le-chatelier-cobalt-chloride.json",
+    "parts": [
+      {
+        "instanceId": "safety",
+        "title": "Safety and predictions",
+        "nodeIds": [
+          "confirm-safety-node",
+          "write-equilibrium-node",
+          "predict-cobalt-stresses-node",
+          "approve-cobalt-stresses-node"
+        ]
+      },
+      {
+        "instanceId": "cobalt-stock",
+        "techniqueId": "solid-equilibrium-mixture-3d",
+        "title": "Make the cobalt-chloride stock",
+        "techniqueTitle": "Dissolve a Solid for an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "cobalt-portion",
+        "techniqueId": "equilibrium-portion-3d",
+        "title": "Keep a portion of the stock to compare",
+        "techniqueTitle": "Keep a Portion of an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "cobalt-water",
+        "techniqueId": "equilibrium-trial-3d_4fd72ebc",
+        "title": "Add water",
+        "techniqueTitle": "Stress an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "cobalt-chloride",
+        "techniqueId": "equilibrium-trial-3d_b4fe5900",
+        "title": "Add chloride as 12 M hydrochloric acid",
+        "techniqueTitle": "Stress an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "cobalt-hot",
+        "techniqueId": "heat-trial-3d",
+        "title": "Warm a portion in the hot bath",
+        "techniqueTitle": "Heat an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "bath-conditions",
+        "title": "The hot bath",
+        "nodeIds": [
+          "check-bath-conditions-node"
+        ]
+      },
+      {
+        "instanceId": "cobalt-evidence",
+        "title": "Explain the evidence",
+        "nodeIds": [
+          "cobalt-record-stress-observation-node",
+          "cobalt-record-explanation-node",
+          "cobalt-heat-direction-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Equilibrium",
+    "minutes": 40,
+    "level": "Standard"
   }
 ]

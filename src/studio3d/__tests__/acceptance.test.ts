@@ -124,6 +124,11 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     findings: unchecked(18),
   },
   "molar-volume-of-hydrogen": { line: "ok   Molar Volume of Hydrogen (molar-volume-of-hydrogen): completes in 21 steps", findings: [] },
+  // The rainbow display's cobalt parts, with the same known "appears" gap (M14) where each portion is poured.
+  "le-chatelier-cobalt-chloride": {
+    line: "ok   Le Chatelier's Principle with Cobalt Chloride (le-chatelier-cobalt-chloride): completes in 20 steps; 4 warnings",
+    findings: ["cobalt-portion", "cobalt-water", "cobalt-chloride", "cobalt-hot"].map((trial) => `warning appears ${trial}--take-portion-node`),
+  },
 };
 
 /** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */
