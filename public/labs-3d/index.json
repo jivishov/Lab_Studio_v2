@@ -3517,7 +3517,7 @@
         "defaultValue": 2.037,
         "min": 0.5,
         "max": 10,
-        "help": "The practice preparation's figure (public/techniques/hard-water-practice-preparation.json).",
+        "help": "The figure from the practice preparation of the hard water lab.",
         "targets": [
           {
             "instanceId": "weigh-carbonate",
