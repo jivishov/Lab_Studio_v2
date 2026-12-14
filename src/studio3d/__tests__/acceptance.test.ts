@@ -709,6 +709,8 @@ const PARTS: Record<string, ExpectedPart> = {
     "heated-product-recovery-1 as erlenmeyer-flask-125ml",
     "heated-product-recovery-1 as erlenmeyer-flask-250ml",
   ], "completes in 35 steps", []),
+  // S24-parts-2 (2026-12-14): Cool an Equilibrium Mixture, Heat an Equilibrium Mixture's trial in an ice-water bath.
+  ...eachKind("ok", "Cool an Equilibrium Mixture", "cool-trial-3d", [], "completes in 3 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

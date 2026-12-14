@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-ac110eeb",
+  "version": "catalogue-fnv1a-0bc1f578",
   "parts": [
     {
       "schemaVersion": 1,
@@ -11718,6 +11718,180 @@
         "process/nodes/#heat-mixture-node/feedback/success": "Heat the {{word.solid}} complete.",
         "process/nodes/#heat-mixture-node/feedback/retry": "Review Heat the {{word.solid}} and try again.",
         "process/nodes/#recover-product-node/description": "Tip the cool product into the {{noun.heated-product-recovery-1}} labelled \"{{label.heated-product-recovery-1}}\"."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "cool-trial",
+      "generic": true,
+      "title": "Cool an Equilibrium Mixture",
+      "description": "A small portion of a stock in a test tube, stood in an ice-water bath as a stress.",
+      "family": "equilibrium",
+      "basedOn": "equilibrium-rainbow-inquiry",
+      "techniqueId": "cool-trial-3d",
+      "file": "cool-trial-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "stock-beaker-1",
+          "label": "the beaker of stock",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "trial-tube-1",
+          "label": "the trial's test tube",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "cold-bath-1",
+          "label": "the cold bath",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "thermometer-1",
+          "label": "the thermometer",
+          "kind": "thermometer",
+          "allowedKinds": [
+            "thermometer"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "bath",
+          "label": "the cold bath, as the steps name it",
+          "defaultValue": "ice-water bath"
+        },
+        {
+          "id": "resultLabel",
+          "label": "what the mixture is called after the stress",
+          "defaultValue": "cooled cobalt-chloride trial"
+        },
+        {
+          "id": "stressNote",
+          "label": "what the stress does, in the notebook",
+          "defaultValue": "Cooling the stated endothermic equilibrium qualitatively favors the pink hydrated cobalt complex; no temperature threshold or equilibrium constant is assigned."
+        }
+      ],
+      "materials": [
+        {
+          "id": "mixture",
+          "label": "the stock",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "Cobalt chloride in ethanol",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "equilibrium-violet",
+            "volumeMl": 25
+          },
+          "items": [
+            "stock-beaker-1"
+          ]
+        },
+        {
+          "id": "bath",
+          "label": "the cold water",
+          "type": "contents",
+          "accepts": [
+            "liquid"
+          ],
+          "defaultValue": {
+            "kind": "liquid",
+            "label": "Ice-water bath",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-liquid",
+            "volumeMl": 180
+          },
+          "items": [
+            "cold-bath-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "portionVolumeMl",
+          "label": "Stock in the trial tube",
+          "unit": "mL",
+          "min": 0,
+          "help": "The shipped lab says a small portion and names no volume; 3 mL is the 3D default (C39).",
+          "valueType": "number",
+          "defaultValue": 3
+        },
+        {
+          "slot": "systemId",
+          "label": "Which equilibrium system this is",
+          "help": "As the shipped lab names it, such as bromothymol-blue or iron-thiocyanate.",
+          "valueType": "string",
+          "defaultValue": "cobalt-chloride"
+        },
+        {
+          "slot": "stressType",
+          "label": "The kind of stress",
+          "help": "concentration, temperature or stock-preparation, as the shipped lab names it.",
+          "valueType": "string",
+          "defaultValue": "temperature"
+        },
+        {
+          "slot": "resultLook",
+          "label": "How the mixture looks after the stress",
+          "help": "The shipped lab's colour state, such as equilibrium-yellow.",
+          "valueType": "string",
+          "defaultValue": "equilibrium-pink"
+        },
+        {
+          "slot": "resultColour",
+          "label": "The colour's name",
+          "help": "The plain colour the display counts, such as yellow.",
+          "valueType": "string",
+          "defaultValue": "pink"
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "trial-tube-1",
+          "slots": [
+            "portionVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#stock-beaker-1/label": "{{material.mixture}}",
+        "initialState/equipment/#cold-bath-1/label": "{{material.bath}}",
+        "actions/#cool-in-bath/label": "Stand the test tube in the {{word.bath}}",
+        "actions/#cool-in-bath/parameters/resultLabel": "{{word.resultLabel}}",
+        "actions/#cool-in-bath/parameters/note": "{{word.stressNote}}",
+        "actions/#cool-in-bath/stateChanges/0": "Stand the test tube in the {{word.bath}}: changes the named equipment and contents only.",
+        "actions/#cool-in-bath/feedback/success": "The tube is in the {{word.bath}} and the colour is seen.",
+        "actions/#cool-in-bath/interaction/accessibleLabel": "Stand the test tube in the {{word.bath}}",
+        "process/nodes/#place-thermometer-node/description": "Set the {{item.thermometer-1}} on the bench by the {{item.cold-bath-1}} so you can check the bath's temperature.",
+        "process/nodes/#take-portion-node/description": "Pour about {{config.portionVolumeMl}} mL of the {{item.stock-beaker-1}} into the clean {{item.trial-tube-1}}. Keep the rest of the stock for the other trials.",
+        "process/nodes/#cool-in-bath-node/title": "Stand the test tube in the {{word.bath}}",
+        "process/nodes/#cool-in-bath-node/description": "Stand the {{item.trial-tube-1}} in the {{item.cold-bath-1}} and watch its colour. {{word.stressNote}}",
+        "process/nodes/#cool-in-bath-node/feedback/success": "Stand the test tube in the {{word.bath}} complete.",
+        "process/nodes/#cool-in-bath-node/feedback/retry": "Review Stand the test tube in the {{word.bath}} and try again."
       }
     }
   ]

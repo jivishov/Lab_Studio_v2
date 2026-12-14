@@ -109,6 +109,8 @@ const TWINS = [
   { module: "./parts/gasVolume.mjs", basedOn: "marble-gas-syringe-kinetics" },
   // S24-parts-2 (2026-12-14): Heat a Solid to Constant Mass (gap G6 of the second design batch).
   { module: "./parts/heatToConstantMass.mjs", basedOn: "thermal-decomposition-mass-loss" },
+  // S24-parts-2 (2026-12-14): Cool an Equilibrium Mixture (gap G8 of the second design batch).
+  { module: "./parts/coolTrial.mjs", basedOn: "equilibrium-rainbow-inquiry" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */
