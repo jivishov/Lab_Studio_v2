@@ -1,13 +1,9 @@
 # Board
 
-Generated 2026-12-14 12:22 by tools/board.mjs. Do not edit; edit the status files and run the script again.
+Generated 2026-12-14 12:23 by tools/board.mjs. Do not edit; edit the status files and run the script again.
 
 ## In hand
 
-- **S21-prep-board Plan briefs and recipes**: in progress. Owner: cloud session (Opus 5.5), started 2026-12-14 11:40. Updated: 2026-12-14 12:25.
-  - Seat: cloud  branch claude/c3d-s21-prep-board, made from claude/charming-goldberg-z0j7tc (the growth plan, pull request #1)
-  - Last commit: see the log
-  - Next step: Write reference/RECIPES.md (package S21-prep-recipe), then open the pull request into claude/lab-studio-3d
 - **S21 Prepare parallel work, then ship the 18 saved experiments**: in progress. Owner: its packages, one cloud session each; see status/S21-*.md. Updated: 2026-12-14 12:21.
   - Seat: cloud, one branch and pull request per package
   - Last commit: none
@@ -70,6 +66,7 @@ None.
 - S19 More parts, one pack at a time (last commit e3b6722)
 - S20-agreement Agreement test leftovers (last commit f8bb27c)
 - S20 Tidy-up: one table for what each action does, and the last duplicated test code (last commit 4bdad9c  [S20] Record C61: one attachment per item; the first-oven bug stays)
+- S21-prep-board Plan briefs and recipes (last commit see the branch; the pull request into claude/lab-studio-3d carries all of it)
 
 ## Emil's answers
 
