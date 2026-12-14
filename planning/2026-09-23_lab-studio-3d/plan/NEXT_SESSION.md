@@ -159,7 +159,9 @@ before you build it.
    - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 9: fields on the "Before you
      start" page keep the order they were ticked in; no move up or down. Each field now has up and down buttons
      (`moveSetupField`).
-   - S11 11: no button puts a shelf item on the bench (item inspector, beside "Return to shelf").
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 11: no button puts a shelf
+     item on the bench (item inspector, beside "Return to shelf"). A shelf item now shows "Put on the bench", which
+     leaves its spot to the bench's plan (`shelfItemToBench`).
    - S11 12: making two values follow one field needs a trick (a part's Values section: "Same as a field").
    - S11 13: a part's cards show only in the Flow view (cosmetic).
    - S11 15: an unshared item seated on a holder lands on another part's holder (the composition,
