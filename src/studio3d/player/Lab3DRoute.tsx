@@ -8,6 +8,7 @@ import { ProvenanceChip } from "../ui/ProvenanceChip";
 import { PartJourney } from "./PartJourney";
 import { Player3D } from "./Player3D";
 import { SimulationSwitcher } from "./SimulationSwitcher";
+import { TeacherNotes } from "./TeacherNotes";
 
 /**
  * `#/3d/play/:labId` (D8, decided 2026-10-10; `proposals/D8_EXPERIMENT_ASSEMBLY.md`, "E0 design" §4–§5):
@@ -95,6 +96,7 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
           <p className="s3d-eyebrow">Before you start · {summary.parts.length} parts, {nodes.length} steps</p>
           <h1 id="s3d-gate-title">{summary.title}</h1>
           <p>{summary.description}</p>
+          <TeacherNotes summary={summary} />
           <PartJourney parts={summary.parts} nodes={nodes} partOf={preview.parts} />
           {!readiness.ready ? (
             <>
