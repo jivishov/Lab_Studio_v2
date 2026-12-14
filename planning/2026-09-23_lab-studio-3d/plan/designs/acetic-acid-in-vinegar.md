@@ -8,6 +8,17 @@ Draft document: `acetic-acid-in-vinegar.experiment.json`. **It composes with 0 p
 Verdict: **can be built now**, from parts that exist, with one new titration model in the document. It needs Emil's
 word on the vinegar's strength (decision 1).
 
+## Update (S24-parts-1, 2026-12-14)
+
+The grams of acetic acid per 100 mL are now marked. The draft adds a fifth part after the third trial, Calculate from
+Earlier Results (`result-calculation-3d`, gap G1), which reads the three trials' molarities through connections and
+works out mean × 60.05 ÷ 10, judged within 0.01 g per 100 mL of the figure the student's own trials give (0.0005 M on
+the mean, times 6.005, is 0.003; 0.01 is a proposal for Emil). The mean molarity stays a lab step, as before, and the
+label comparison becomes free text after the new part. The draft composes with 0 problems, and the automatic player
+finishes it in 825 steps; its only findings are the titration branches it did not take, as in the shipped titrations.
+60.05 g/mol is worked out from the IUPAC 2007 atomic weights; hydrogen is not yet in `atomicMasses.json`, so the
+constant names the IUPAC table directly.
+
 ## What students find out
 
 How much acetic acid a bottle of white vinegar holds, by titrating it with sodium hydroxide of known strength, and
@@ -73,7 +84,8 @@ plainer words. Vinegar itself needs no note beyond eye protection.
 - **No dilution.** Most wet labs pipette 10.00 mL of vinegar into a 100 mL volumetric flask first, then titrate
   25.00 mL. The titration part measures its acid with a graduated cylinder from a bottle; it cannot take it from a
   volumetric flask. So the student measures 5.0 mL of neat vinegar with the 10 mL cylinder, which is less precise.
-- The grams per 100 mL figure is not marked (gap G1 in `limiting-reactant-calcium-carbonate.md`).
+- The grams per 100 mL figure is not marked (gap G1 in `limiting-reactant-calcium-carbonate.md`). *Marked since
+  S24-parts-1; see the update above.*
 - The vinegar's density is not used: the label's percent is taken as grams per 100 mL, as US labels mean it.
 - The titration model's numbers are fixed: they do not follow the setup field if a teacher changes the 5.0 mL.
 

@@ -880,7 +880,7 @@ export const setFormula = (document: ExperimentDocument, instanceId: string, for
     for (const [name, input] of Object.entries(formula.inputs)) {
       if (!needs.some((need) => need.slot === input.need)) refuse(`The formula's “${name}” reads “${input.need}”, which ${partName(part)} does not read.`);
     }
-    const unread = needs.filter((need) => !Object.values(formula.inputs).some((input) => input.need === need.slot));
+    const unread = needs.filter((need) => !need.optional && !Object.values(formula.inputs).some((input) => input.need === need.slot));
     if (unread.length) refuse(`The formula does not read ${unread.map((need) => need.label).join(" or ")}, which the part's own calculation reads.`);
   }
   return withPart(document, instanceId, (entry) => {

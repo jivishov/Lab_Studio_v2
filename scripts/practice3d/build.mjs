@@ -101,6 +101,8 @@ const TWINS = [
   { module: "./parts/gasCollection.mjs", basedOn: "marble-gas-syringe-kinetics" },
   { module: "./parts/calorimeterCalibration.mjs", basedOn: "hand-warmer-calorimetry" },
   { module: "./parts/temperatureChange.mjs", basedOn: "hand-warmer-calorimetry" },
+  // S24-parts-1 (2026-12-14): Calculate from Earlier Results, Calculate made general (gap G1 of the first design batch).
+  { module: "./parts/resultCalculation.mjs", basedOn: "hard-water-calculation" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */

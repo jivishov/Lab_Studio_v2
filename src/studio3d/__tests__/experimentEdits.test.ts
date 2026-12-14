@@ -370,7 +370,9 @@ describe("The parts library in experiment mode", () => {
     expect(families.map((family) => [family.label, family.cards.map((card) => card.id)])).toEqual([
       ["Measurement", ["transfer-3d", "measuring-volume-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d",
         // The brass pack (S19 pack 8, 2026-11-26).
-        "measured-dilution-molar-3d", "measured-portion-3d", "quantitative-transfer-3d", "dissolving-in-acid-3d"]],
+        "measured-dilution-molar-3d", "measured-portion-3d", "quantitative-transfer-3d", "dissolving-in-acid-3d",
+        // S24-parts-1 (2026-12-14): Calculate from Earlier Results.
+        "result-calculation-3d"]],
       ["Gravimetry", ["hard-water-precipitation-3d", "drying-3d", "hard-water-calculation-3d", "constant-mass-drying-3d"]],
       ["Filtration", ["filtration-3d", "vacuum-filtration-3d"]],
       ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d"]],

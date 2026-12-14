@@ -425,6 +425,101 @@
           ]
         }
       }
+    },
+    {
+      "instanceId": "acidity",
+      "part": "result-calculation-3d",
+      "title": "Work out the vinegar's acidity",
+      "items": {},
+      "values": {
+        "firstCalculationId": {
+          "from": {
+            "part": "trial-1",
+            "output": "acid-molarity"
+          }
+        },
+        "secondCalculationId": {
+          "from": {
+            "part": "trial-2",
+            "output": "acid-molarity"
+          }
+        },
+        "thirdCalculationId": {
+          "from": {
+            "part": "trial-3",
+            "output": "acid-molarity"
+          }
+        },
+        "calculationTolerance": 0.01
+      },
+      "words": {
+        "step": "Work out the grams of acetic acid per 100 mL",
+        "question": "Turn the vinegar's mean molarity into grams of acetic acid per 100 mL: the mean of the three trials' molarities × 60.05 g/mol ÷ 10. (60.05 g/mol is acetic acid's molar mass; 100 mL is a tenth of a litre.) Enter it.",
+        "inputLabel": "Acetic acid (g per 100 mL)",
+        "done": "The vinegar's acidity is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "add",
+                      "args": [
+                        {
+                          "input": "trial1"
+                        },
+                        {
+                          "input": "trial2"
+                        },
+                        {
+                          "input": "trial3"
+                        }
+                      ]
+                    },
+                    {
+                      "number": 3
+                    }
+                  ]
+                },
+                {
+                  "constant": "aceticAcidMolarMass"
+                }
+              ]
+            },
+            {
+              "number": 10
+            }
+          ]
+        },
+        "inputs": {
+          "trial1": {
+            "need": "firstCalculationId",
+            "label": "the first trial's acetic acid molarity"
+          },
+          "trial2": {
+            "need": "secondCalculationId",
+            "label": "the second trial's acetic acid molarity"
+          },
+          "trial3": {
+            "need": "thirdCalculationId",
+            "label": "the third trial's acetic acid molarity"
+          }
+        },
+        "constants": {
+          "aceticAcidMolarMass": {
+            "value": 60.05,
+            "label": "Molar mass of acetic acid, CH3COOH (g/mol)",
+            "source": "IUPAC atomic weights of the elements 2007 (C 12.0107 and O 15.9994 as src/studio3d/chemistry/atomicMasses.json gives them; H 1.00794 from the same IUPAC table): 2 × 12.0107 + 4 × 1.00794 + 2 × 15.9994 = 60.052, rounded to 60.05"
+          }
+        },
+        "unit": "g per 100 mL"
+      }
     }
   ],
   "steps": [
@@ -480,15 +575,22 @@
             "inputLabel": "Mean acetic acid molarity (M)",
             "requireStudentValue": true
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare with the label",
+      "after": "acidity",
+      "steps": [
         {
           "kind": "record",
           "id": "percent-acidity",
           "title": "Compare with the label",
-          "description": "Turn your mean molarity into grams of acetic acid per 100 mL: the molarity × 60.05 g/mol ÷ 10. (60.05 g/mol is acetic acid's molar mass.) The label says 5% acidity. Write your figure and how close it is.",
+          "description": "The label says 5% acidity, which means 5 g of acetic acid per 100 mL. Write how close your figure is, and one reason it might differ.",
           "input": {
             "inputMode": "text",
-            "inputLabel": "Grams of acetic acid per 100 mL, and how it compares with the label"
+            "inputLabel": "How your figure compares with the label"
           }
         },
         {

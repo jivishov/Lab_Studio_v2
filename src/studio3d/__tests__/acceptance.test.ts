@@ -664,6 +664,9 @@ const PARTS: Record<string, ExpectedPart> = {
     "weigh-boat-1 as sample-bottle",
     "weigh-boat-1 as small-vial",
   ], "completes in 17 steps", []),
+  // S24-parts-1 (2026-12-14): Calculate from Earlier Results, played alone as a KHP standardization's mean. It has
+  // no bench items, so no other kinds.
+  ...eachKind("ok", "Calculate from Earlier Results", "result-calculation-practice", [], "completes in 7 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

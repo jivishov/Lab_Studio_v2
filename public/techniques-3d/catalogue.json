@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-bc5ee6a5",
+  "version": "catalogue-fnv1a-f1b95678",
   "parts": [
     {
       "schemaVersion": 1,
@@ -10606,6 +10606,195 @@
         "process/nodes/#calculate-change-node/description": "Work out the temperature change: the {{word.extreme}} temperature minus the starting temperature, in °C. It is negative when the water cooled.",
         "process/nodes/#thermometer-out-node/description": "Pull the {{noun.probe-thermometer-1}} out of the cover, rinse its tip, and lay it on the bench.",
         "process/nodes/#empty-calorimeter-node/description": "Lift the {{noun.calorimeter-1}} off the stirrer, take out the stir bar, and pour the solution down the sink with plenty of water, as your teacher directs. Rinse and dry the inner cup."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "result-calculation",
+      "generic": true,
+      "title": "Calculate from Earlier Results",
+      "description": "Work out an answer from up to three earlier measurements and three earlier calculations, in any unit, with the experiment's formula.",
+      "family": "measurement",
+      "basedOn": "hard-water-calculation",
+      "techniqueId": "result-calculation-practice",
+      "file": "result-calculation-practice.json",
+      "composable": false,
+      "jobs": [],
+      "words": [
+        {
+          "id": "step",
+          "label": "the step's name",
+          "defaultValue": "Calculate the sodium hydroxide's mean molarity"
+        },
+        {
+          "id": "question",
+          "label": "what the student is asked to work out",
+          "defaultValue": "Work out this trial's molarity: the KHP's mass ÷ 204.22 g/mol ÷ (the volume delivered in mL ÷ 1000), where the volume delivered is the final reading minus the initial one. Then average it with the three earlier trials and enter the mean."
+        },
+        {
+          "id": "inputLabel",
+          "label": "the answer box's label",
+          "defaultValue": "Mean NaOH molarity (M)"
+        },
+        {
+          "id": "done",
+          "label": "what the student reads when the answer is right",
+          "defaultValue": "The answer is within tolerance."
+        }
+      ],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "firstMeasurementValue",
+          "label": "The first reading, played alone",
+          "unit": "g",
+          "min": 0,
+          "help": "Only when the part is played alone (the KHP mass); in an experiment an earlier part records it.",
+          "valueType": "number",
+          "defaultValue": 0.5106
+        },
+        {
+          "slot": "secondMeasurementValue",
+          "label": "The second reading, played alone",
+          "unit": "mL",
+          "min": 0,
+          "help": "Only when the part is played alone (the initial burette reading); in an experiment an earlier part records it.",
+          "valueType": "number",
+          "defaultValue": 0.5
+        },
+        {
+          "slot": "thirdMeasurementValue",
+          "label": "The third reading, played alone",
+          "unit": "mL",
+          "min": 0,
+          "help": "Only when the part is played alone (the final burette reading); in an experiment an earlier part records it.",
+          "valueType": "number",
+          "defaultValue": 25.5
+        },
+        {
+          "slot": "calculationTolerance",
+          "label": "How far the student's answer may be from the formula's",
+          "unit": "the answer's unit",
+          "min": 0,
+          "valueType": "number",
+          "defaultValue": 0.0005
+        }
+      ],
+      "needs": [
+        {
+          "slot": "firstMeasurementId",
+          "kind": "measurement",
+          "label": "the first measurement",
+          "standIn": "note-first-measurement",
+          "optional": true,
+          "defaultValue": "first-measurement"
+        },
+        {
+          "slot": "secondMeasurementId",
+          "kind": "measurement",
+          "label": "the second measurement",
+          "standIn": "note-second-measurement",
+          "optional": true,
+          "defaultValue": "second-measurement"
+        },
+        {
+          "slot": "thirdMeasurementId",
+          "kind": "measurement",
+          "label": "the third measurement",
+          "standIn": "note-third-measurement",
+          "optional": true,
+          "defaultValue": "third-measurement"
+        },
+        {
+          "slot": "firstCalculationId",
+          "kind": "calculation",
+          "label": "the first calculation",
+          "standIn": "take-first-calculation",
+          "optional": true,
+          "defaultValue": "first-calculation"
+        },
+        {
+          "slot": "secondCalculationId",
+          "kind": "calculation",
+          "label": "the second calculation",
+          "standIn": "take-second-calculation",
+          "optional": true,
+          "defaultValue": "second-calculation"
+        },
+        {
+          "slot": "thirdCalculationId",
+          "kind": "calculation",
+          "label": "the third calculation",
+          "standIn": "take-third-calculation",
+          "optional": true,
+          "defaultValue": "third-calculation"
+        }
+      ],
+      "results": [
+        {
+          "name": "calculated-result",
+          "kind": "calculation",
+          "unit": "M",
+          "label": "the answer",
+          "actionId": "calculate-result"
+        }
+      ],
+      "formula": {
+        "actionId": "calculate-result",
+        "label": "the calculation the student answers",
+        "tolerance": "calculationTolerance"
+      },
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [
+        {
+          "id": "result-calculation-3d",
+          "composable": true,
+          "choices": {
+            "dropSteps": [
+              "note-first-measurement",
+              "note-second-measurement",
+              "note-third-measurement",
+              "take-first-calculation",
+              "take-second-calculation",
+              "take-third-calculation"
+            ],
+            "dropSlots": [
+              "firstMeasurementValue",
+              "secondMeasurementValue",
+              "thirdMeasurementValue"
+            ]
+          },
+          "file": "result-calculation-3d.json",
+          "settings": [
+            "calculationTolerance"
+          ],
+          "needs": [
+            "firstMeasurementId",
+            "secondMeasurementId",
+            "thirdMeasurementId",
+            "firstCalculationId",
+            "secondCalculationId",
+            "thirdCalculationId"
+          ],
+          "results": [
+            "calculated-result"
+          ]
+        }
+      ],
+      "templates": {
+        "actions/#calculate-result/label": "{{word.step}}",
+        "actions/#calculate-result/parameters/inputLabel": "{{word.inputLabel}}",
+        "actions/#calculate-result/stateChanges/0": "{{word.step}}: changes the named equipment and contents only.",
+        "actions/#calculate-result/feedback/success": "{{word.done}}",
+        "actions/#calculate-result/interaction/accessibleLabel": "{{word.step}}",
+        "process/nodes/#calculate-result-node/title": "{{word.step}}",
+        "process/nodes/#calculate-result-node/description": "{{word.question}}",
+        "process/nodes/#calculate-result-node/validation/#calculate-result-node-done/label": "{{word.step}} was submitted.",
+        "process/nodes/#calculate-result-node/feedback/success": "{{word.step}} complete.",
+        "process/nodes/#calculate-result-node/feedback/retry": "Review {{word.step}} and try again.",
+        "successCriteria/#result-calculation-practice-success/label": "{{word.done}}"
       }
     }
   ]

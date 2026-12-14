@@ -96,6 +96,8 @@ describe("the parts library", () => {
       "gas-collection generic",
       "calorimeter-calibration generic",
       "temperature-change generic",
+      // S24-parts-1 (2026-12-14): Calculate from Earlier Results.
+      "result-calculation generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -167,8 +169,9 @@ describe("the parts library", () => {
     // metal dissolved in acid. The temperature and time pack (2026-11-26) four: Collect a Gas in a Syringe and Find a
     // Calorimeter's Heat Capacity one each, their defaults; Measure a Temperature Change on Dissolving two: its default
     // and its preset. The fidelity review of S00-S20 (M13, 2026-11-27) one: Keep a Portion of an Equilibrium Mixture's
-    // default (test triage, 2026-11-28, group 9).
-    expect(techniques).toHaveLength(80);
+    // default (test triage, 2026-11-28, group 9). S24-parts-1 (2026-12-14) two: Calculate from Earlier Results' default
+    // and its preset.
+    expect(techniques).toHaveLength(82);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

@@ -268,9 +268,10 @@ describe("the calculating part's formula input", () => {
     unit: "mg/L as CaCO3",
   };
 
-  it("is listed in the parts library for the calculating part only, with the step's wording", async () => {
+  it("is listed in the parts library for the calculating parts only, with the step's wording", async () => {
     const catalogue = await library();
-    expect(catalogue.parts.filter((part) => part.formula).map((part) => part.id)).toEqual(["calculation"]);
+    // Calculate, and since S24-parts-1 Calculate from Earlier Results.
+    expect(catalogue.parts.filter((part) => part.formula).map((part) => part.id)).toEqual(["calculation", "result-calculation"]);
     const part = catalogue.parts.find((entry) => entry.id === "calculation")!;
     expect(part.formula).toEqual({ actionId: "calculate-hardness", label: "the calculation the student answers", tolerance: "calculationTolerance" });
     expect(part.words.map((word) => word.id)).toEqual(["step", "question", "done"]);
@@ -309,5 +310,38 @@ describe("the calculating part's formula input", () => {
     const massOnly: FormulaChoice = { tree: { op: "mul", args: [input("mass"), n(1000)] }, inputs: { mass: HARDNESS.inputs.mass }, unit: "mg" };
     await expect(resolvePart(catalogue, "hard-water-calculation-3d", { formula: massOnly }))
       .rejects.toThrow("calculation: the formula does not read the sample's volume, as measured, which the step read; a formula here reads every one.");
+  });
+});
+
+describe("Calculate from Earlier Results, the general formula part (S24-parts-1)", () => {
+  const library = (): Promise<Catalogue> => loadCatalogue(async (folder, file) => readRepoJson(`public/${folder}/${file}`));
+  // The molar volume of hydrogen: the gas's volume in mL ÷ 1000 ÷ (the magnesium's mass in g ÷ 24.305).
+  const MOLAR_VOLUME: FormulaChoice = {
+    tree: { op: "div", args: [{ op: "div", args: [input("volume"), n(1000)] }, { op: "div", args: [input("mass"), constant("magnesium")] }] },
+    inputs: { mass: { need: "firstMeasurementId", label: "the magnesium's mass" }, volume: { need: "secondMeasurementId", label: "the gas's volume" } },
+    constants: { magnesium: { value: 24.305, label: "Molar mass of magnesium (g/mol)", source: "IUPAC 2007" } },
+    unit: "L/mol",
+  };
+
+  it("keeps only the inputs the formula reads, in any unit", async () => {
+    const technique = await resolvePart(await library(), "result-calculation-3d", { formula: MOLAR_VOLUME });
+    expect(technique.composition!.configurationSlots.map((slot) => slot.id)).toEqual(["firstMeasurementId", "secondMeasurementId", "calculationTolerance"]);
+    const step = technique.actions.find((action) => action.id === "calculate-result")!;
+    expect(step.parameters.unit).toBe("L/mol");
+    expect(step.formula!.inputs).toEqual({
+      mass: { sourceMeasurementId: "{{config.firstMeasurementId}}", label: "the magnesium's mass" },
+      volume: { sourceMeasurementId: "{{config.secondMeasurementId}}", label: "the gas's volume" },
+    });
+    expect(validateTechniqueDefinition(technique).errors ?? []).toEqual([]);
+  });
+
+  it("drops the unread inputs' stand-ins when played alone, and plays to the formula's answer", async () => {
+    const technique = applyTechniqueConfiguration(await resolvePart(await library(), "result-calculation", { formula: MOLAR_VOLUME }), {});
+    expect(technique.actions.map((action) => action.id)).toEqual(["note-first-measurement", "note-second-measurement", "calculate-result"]);
+    const played = autoPlay(technique);
+    expect(played.stop).toBeUndefined();
+    // The stand-ins' defaults: 0.5106 g and 0.50 mL.
+    const expected = (0.5 / 1000) / (0.5106 / 24.305);
+    expect(played.state.calculations.find((entry) => entry.id === "calculated-result")?.expected).toBeCloseTo(expected, 12);
   });
 });
