@@ -51,8 +51,53 @@ All six drafts compose with 0 problems. Three compose only in part, and say so i
 Each draft's note has its own "Update (S24-parts-1)" paragraph. The vinegar, limiting-reactant, KHP and molar-volume
 drafts compose and the automatic player finishes them; the enthalpy draft composes but stops at its mixing step.
 
+## Batch 2 (S24-designs-2, 2026-12-14)
+
+All six drafts compose with 0 problems. Two compose only in part, and three compose but read wrong in a way the check
+cannot see; each note says which and why.
+
+| # | Design | Draft | Verdict |
+|---|---|---|---|
+| 18 | `le-chatelier-cobalt-chloride` | whole experiment | build now (the rainbow display's cobalt parts); the ice bath waits for G8 |
+| 15 | `heating-sodium-hydrogen-carbonate` | whole, but the heating part's words and calculation are wrong | wave 4 with G6 (parts library) |
+| 2 | `percent-water-in-a-hydrate` | whole, but the heating part's words and calculation are wrong | wave 4 with G6 and G1; the blue colour needs G11 |
+| 12 | `hess-law-sodium-hydroxide` | first two of three reactions; the second's words say water | wave 4 with G4 (batch 1), G9 and G1; wave 5 if G4 needs an atom |
+| 3 | `empirical-formula-magnesium-oxide` | composes, but the runtime refuses its heating | wave 5 (G7) |
+| 21 | `separate-sand-salt-iron` | first two parts | wave 5 (G10) |
+
+Every draft fills in `topic`, `minutes` and `level` (decision 6 of the growth plan's questions). No vocabulary for
+`level` is fixed yet (S22-library owns it); these drafts use "introductory" and "general chemistry", the second
+being the level of AP Chemistry, as the fidelity review of S00-S20 (M12) puts it.
+
+### The gaps batch 2 found
+
+Batch 1's G1 (a calculating part that reads any earlier results) is needed by four of the six, and G4 (mix a measured
+second solution into the calorimeter) by Hess's law as well as neutralization. The new gaps:
+
+- **G6, heat and reweigh any solid** (hydrate, baking soda; magnesium oxide later). The heating part has no words, so
+  its steps always say "the mixture", and its calculation is the carbonate composition, which assumes the equation
+  candidate 15 asks the students to choose. The runtime already takes a product label and a formula, so this is
+  parts-library work. The second most useful piece of work after G1: it unlocks two designs.
+- **G7, a heating that gains mass, with the lid lifted for air** (magnesium oxide): runtime, wave 5.
+- **G8, a cold-bath trial** (cobalt chloride): the heat trial's text says "hot water bath". Parts library.
+- **G9, the dissolving calorimetry part names its liquid** (Hess's law, reaction 2). Parts library; could be built
+  with G4.
+- **G10, separating a solid mixture**: a magnet that removes iron, filtering a solid that is not a precipitate, and
+  boiling water off a solution (sand, salt and iron): runtime, wave 5.
+- **G11, a blue crystalline solid look** (hydrate): data in the shared visual-state registry, asked on its own.
+
+No candidate in batch 2 needs a new reaction rule to play: every model value is a setup value worked out in its note.
+The new materials and rules each note describes are only for working those values out from amounts later.
+
 ## Sources cited from memory
 
 These notes cite some handbook values that were not read in the session that wrote them (no web reading was done):
 the CRC Handbook densities and pKa, the CODATA thermodynamic key values, and the FDA vinegar guide. Each note marks
 them. The build package checks each against the source before a student sees the number.
+
+Batch 2 adds, also from memory and also marked in its notes: the IUPAC 2007 atomic masses of copper (63.546),
+magnesium (24.3050) and hydrogen (1.00794), which `atomicMasses.json` does not hold; the CRC Handbook's enthalpy of
+solution of sodium hydroxide (−44.51 kJ/mol) and sodium chloride's solubility; and the hazards of copper(II)
+sulfate, cobalt(II) chloride, sodium hydroxide and burning magnesium. Values taken from the repository (the runtime's
+molar masses of water and sodium hydrogen carbonate, the rainbow display's cobalt amounts, the heating experiment's
+settings) are named where used.
