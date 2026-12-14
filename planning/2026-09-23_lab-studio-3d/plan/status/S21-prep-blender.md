@@ -1,12 +1,12 @@
 # S21-prep-blender The 3D model pipeline in the cloud
-State: in progress
+State: done
 Owner: cloud (Opus 5.5), started 2026-12-14 12:00
-Updated: 2026-12-14 12:45
+Updated: 2026-12-14 12:50
 Seat: cloud clone  branch claude/c3d-s21-prep-blender
 Base commit: 18378a7
-Last commit: none yet
-Next step: commit the evidence note, this file and the START_HERE paragraph; open the pull request.
-In flight: the watch-glass review render, in a scratch worktree outside the repository.
+Last commit: see the pull request (this file's commit)
+Next step: none; Emil reviews the pull request.
+In flight: nothing
 Waiting on: nothing
 
 ## Done so far
@@ -36,3 +36,6 @@ None.
 - 2026-12-14 12:20 Moved to branch `claude/c3d-s21-prep-blender`, as the parent session asked, so that pull request
   #1's branch is not pushed to.
 - 2026-12-14 12:40 Both models rebuilt, packed and compared; pack 1 validates.
+- 2026-12-14 12:42 4255e38: evidence note, this file and the START_HERE paragraph, pushed.
+- 2026-12-14 12:50 The review render finished (8 min 53 s) and looks right; timing added to the note. Package done.
+  The scratch worktree, venv, npm folders and pip cache were deleted.

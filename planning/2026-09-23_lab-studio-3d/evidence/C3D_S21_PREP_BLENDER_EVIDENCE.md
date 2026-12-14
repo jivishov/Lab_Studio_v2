@@ -102,7 +102,10 @@ Notes on these commands:
 - Building and exporting one small model with `--no-render`: about 1.3 seconds.
 - The 256 by 256 Cycles thumbnail: about 11 seconds, on the CPU. Cycles reports that CUDA and HIP are not there,
   which is expected.
-- The 1200 by 1500 `--review` render: still running when this note was first committed; the time follows in the next commit.
+- The 1200 by 1500 `--review` render (384 samples): about 8 minutes 53 seconds, with all 4 CPUs busy (35 CPU-minutes);
+  other checks ran beside it, so it may be a little faster alone. The whole watch-glass run with `--review` took
+  9 minutes 22 seconds. The review render shows the watch glass correctly: a clear shallow dish resting on its
+  convex underside, with the thick rim edge. Use `--preview` (64 samples) for quick looks.
 - gltfpack: under a second per model.
 
 ## What did not work, or needs care
