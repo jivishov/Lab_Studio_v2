@@ -134,3 +134,25 @@ hydroxide, from memory; no data sheet was read in this session.
 
 `compose-check.mjs` on the draft: 0 problems, for the five parts it holds. Nothing was played. The atom registry was
 not searched for a pour into the foam cup during logging; that stays the first job of the G4 build, as batch 1 said.
+
+## Update (S24-parts-2, 2026-12-14)
+
+G9 is built. Measure a Temperature Change on Dissolving (`temperature-change-3d`) now has a wording input for the
+liquid in the cup, `liquid`, "water" by default, and names the bottle the cylinder is filled from by its own label.
+With the default the part's files and the shipped hand warmer are byte for byte as they were; only its entry in the
+parts library gains the input.
+
+The draft's reaction 2 sets the word to "hydrochloric acid". The student now reads "Measure the hydrochloric acid",
+"Pour 0.500 M hydrochloric acid into the cylinder up to the 100 mL line", "Drop the stir bar into the hydrochloric
+acid", and "Heat the hydrochloric acid and cup took in". The heat is still worked out as for water (1.00 g/mL,
+4.184 J/(g·°C)), as this note already says; the step says so in the formula's words ("the hydrochloric acid's mass,
+1.00 g per mL").
+
+Not done: a material input for the bottle. The experiment's bench already sets what the bottle holds, so the part
+does not need one; the job's teacher-facing label still says "the bottle of distilled water". G4 is unchanged (it
+waits for Emil's answer on the runtime addition), so reaction 3 is still a placeholder, and ΔH and the Hess check
+are still unmarked; G1 can mark ΔH1 and ΔH2 now, from each heat and each weighing, when the build package builds
+this design. The draft's level now uses the library's word ("Standard" for "general chemistry").
+
+`compose-check.mjs`: 0 problems. The automatic player plays the calibration and reactions 1 and 2 (66 steps) and
+stops at the Hess check, a numeric placeholder for reaction 3, as expected.

@@ -1,7 +1,7 @@
 import { applyPreset, asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
 import { action, emptyContents, item, node, technique } from "../common.mjs";
 import {
-  CAL, CAL_KIND, CYLINDER, PLATE, WATER_CONSTANTS, calculationEffect, formulaStep, measureWater,
+  CAL, CAL_KIND, CYLINDER, PLATE, WATER, WATER_CONSTANTS, calculationEffect, formulaStep, measureWater,
   pourMeasured, readTemperature, recordTemperature, recordTemperatureNode, sharedEquipment, sharedJobs, thermometerIn,
   thermometerInNode, thermometerOut, thermometerOutNode, toSink, waterSettings, waterSlots,
 } from "./calorimetrySteps.mjs";
@@ -24,6 +24,12 @@ import {
  * heat capacity found in Find a Calorimeter's Heat Capacity: a need. Played alone, the teacher's value stands in.
  */
 const BOAT = "weigh-boat-1";
+// The liquid in the cup, as the steps name it (S24-parts-2, 2026-12-14; gap G9 of the second design batch,
+// `plan/designs/hess-law-sodium-hydroxide.md`): "water" by default, so the part's files are as they shipped, and
+// "hydrochloric acid" when an experiment dissolves the solid in an acid. The bottle the cylinder is filled from is
+// named by its own label (`{{item.water-bottle-1}}`). The heat is still worked out with water's density and specific
+// heat, as the shipped Hand Warmer does for its solutions.
+const LIQUID = "{{word.liquid}}";
 
 // Played alone: the shipped lab's 5.00 g of anhydrous magnesium sulfate on the boat (P1-17, P1-18).
 const MAGNESIUM_SULFATE = {
@@ -55,9 +61,9 @@ const temperatureChange = formulaStep("calculate-change", "The temperature chang
     extreme: { sourceMeasurementId: "extreme-temperature", label: "the highest or lowest temperature" },
     start: { sourceMeasurementId: "start-temperature", label: "the starting temperature" },
   },
-}, "Work out the temperature change: the {{word.extreme}} temperature minus the starting temperature, in °C. It is negative when the water cooled.");
+}, `Work out the temperature change: the {{word.extreme}} temperature minus the starting temperature, in °C. It is negative when the ${LIQUID} cooled.`);
 
-const heat = formulaStep("calculate-heat", "Heat the water and cup took in", "dissolving-heat", "J", 5, {
+const heat = formulaStep("calculate-heat", `Heat the ${LIQUID} and cup took in`, "dissolving-heat", "J", 5, {
   tree: {
     op: "mul",
     args: [
@@ -66,12 +72,12 @@ const heat = formulaStep("calculate-heat", "Heat the water and cup took in", "di
     ],
   },
   inputs: {
-    volume: { sourceMeasurementId: "water-volume", label: "the water's volume" },
+    volume: { sourceMeasurementId: "water-volume", label: `the ${LIQUID}'s volume` },
     calorimeter: { sourceCalculationId: "{{config.calorimeterConstantCalculationId}}", label: "the calorimeter's heat capacity" },
     change: { sourceCalculationId: "temperature-change", label: "the temperature change" },
   },
   constants: WATER_CONSTANTS,
-}, "Work out the heat the water and the cup took in: (the water's mass, 1.00 g per mL, × 4.184 J/(g·°C) + the calorimeter's heat capacity) × the temperature change, in J. The dissolving gave out that much heat; when it is negative, the dissolving took heat in from the water.");
+}, `Work out the heat the ${LIQUID} and the cup took in: (the ${LIQUID}'s mass, 1.00 g per mL, × 4.184 J/(g·°C) + the calorimeter's heat capacity) × the temperature change, in J. The dissolving gave out that much heat; when it is negative, the dissolving took heat in from the ${LIQUID}.`);
 
 // Played alone: the calorimeter's heat capacity the teacher gives, noted, then taken as the calibration's result.
 const standIn = [
@@ -116,11 +122,11 @@ const actions = [
     roles: { "calorimeter-vessel": CAL_KIND, "stirring-device": "hot-plate-stirrer" },
     success: "The calorimeter stands on the stirrer, the heat off.",
   }),
-  measureWater("measure-water", "Measure the water", "water-volume"),
-  pourMeasured("pour-water", "Pour the water into the calorimeter", CYLINDER, "graduated-cylinder", CAL, CAL_KIND, "water-volume",
-    "The water is in the calorimeter."),
-  stirrer("stir", "Stir gently", 3, "The water is stirring gently, without splashing."),
-  thermometerIn(),
+  measureWater("measure-water", `Measure the ${LIQUID}`, "water-volume", LIQUID),
+  pourMeasured("pour-water", `Pour the ${LIQUID} into the calorimeter`, CYLINDER, "graduated-cylinder", CAL, CAL_KIND, "water-volume",
+    `The ${LIQUID} is in the calorimeter.`),
+  stirrer("stir", "Stir gently", 3, `The ${LIQUID} is stirring gently, without splashing.`),
+  thermometerIn(undefined, LIQUID),
   readTemperature("read-start", "Read the starting temperature", CAL, CAL_KIND, "start-temperature", "stable"),
   recordTemperature("record-start", "The starting temperature", "start-temperature", "start-temperature"),
   {
@@ -169,17 +175,17 @@ const nodes = [
     { calculationId: "{{config.calorimeterConstantCalculationId}}" }, "calculation"),
   node("calorimeter-on-stirrer", "Stand the calorimeter on the stirrer",
     `With the heat off, stand the {{noun.${CAL}}} on the {{noun.${PLATE}}}'s top.`),
-  node("measure-water", "Measure the water",
-    `Pour distilled water into the {{noun.${CYLINDER}}} up to the {{config.waterVolumeMl}} mL line.`, { measurementId: "water-volume" }),
-  node("pour-water", "Pour in the water", `Pour all of it into the {{noun.${CAL}}}'s inner cup.`),
+  node("measure-water", `Measure the ${LIQUID}`,
+    `Pour {{item.${WATER}}} into the {{noun.${CYLINDER}}} up to the {{config.waterVolumeMl}} mL line.`, { measurementId: "water-volume" }),
+  node("pour-water", `Pour in the ${LIQUID}`, `Pour all of it into the {{noun.${CAL}}}'s inner cup.`),
   node("stir", "Stir gently",
-    "Drop the stir bar into the water, put the cover on, and set the stirrer to a gentle speed that does not splash. The heat stays off."),
-  thermometerInNode(),
+    `Drop the stir bar into the ${LIQUID}, put the cover on, and set the stirrer to a gentle speed that does not splash. The heat stays off.`),
+  thermometerInNode(undefined, LIQUID),
   node("read-start", "Read the starting temperature", "Read the probe once its reading stops changing.", { action: "read-start" }, "observation"),
   recordTemperatureNode("record-start", "Record the starting temperature",
     "Write down the temperature the probe shows, to 0.1 °C.", "start-temperature"),
   node("add-solid", "Tip the solid in",
-    "Lift the cover a little and tip all of the {{word.solid}} from the weighing boat into the water at once, then put the cover back. Keep stirring."),
+    `Lift the cover a little and tip all of the {{word.solid}} from the weighing boat into the ${LIQUID} at once, then put the cover back. Keep stirring.`),
   node("read-extreme", "Find the highest or lowest temperature",
     "Watch the probe's window: the temperature changes, turns, and drifts back. Find the {{word.extreme}} temperature it reached.",
     { action: "read-extreme" }, "observation"),
@@ -239,6 +245,8 @@ const built = partFrom(template, {
   words: [
     { id: "solid", label: "the solid, as the steps name it", defaultValue: "magnesium sulfate" },
     { id: "extreme", label: "which temperature is read: highest, or lowest for a solid that cools the water", defaultValue: "highest" },
+    // S24-parts-2 (2026-12-14), G9.
+    { id: "liquid", label: "the liquid in the cup, as the steps name it (\"hydrochloric acid\")", defaultValue: "water" },
   ],
   materials: [],
   capacity: [

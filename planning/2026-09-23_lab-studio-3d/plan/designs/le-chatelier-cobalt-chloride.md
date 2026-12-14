@@ -110,3 +110,33 @@ colours. No rule in `src/studio3d/chemistry/` is needed: the trials are qualitat
 
 `compose-check.mjs` on the draft: 0 problems. Nothing was played; the rainbow display, whose parts this reuses with
 the same values, is shipped.
+
+## Update (S24-parts-2, 2026-12-14)
+
+G8 is built: **Cool an Equilibrium Mixture** (`cool-trial-3d`), from the same steps as Heat an Equilibrium Mixture,
+whose file does not change.
+
+First, as the package asked, whether an ice bath exists. No catalogue item or 3D model is called an ice bath or a cold
+bath, and none is needed: the hot bath is not an item either, but a 250 mL beaker holding hot water
+(`heat-trial-3d`, and the shipped rainbow display's "Teacher-configured hot-water bath"). The shipped 2D Equilibrium
+Rainbow Inquiry's bench has its ice bath the same way: a 250 mL beaker labelled "Ice-water bath", holding 180 mL of
+"ice-water bath; temperature recorded by student" (`public/techniques/equilibrium-rainbow-inquiry.json`). So the cold
+bath is a 250 mL beaker, which has a model, and no new item is needed for wave 5.
+
+The part: the thermometer set by the bath, a 3 mL portion of the stock into a test tube, and the tube stood in the
+bath, where it turns the colour the settings name (pink by default). The bath is named by a wording input, `bath`
+("ice-water bath" by default), so a teacher who uses cold tap water can say so. The runtime's stress sets no
+temperature, as for the hot bath; the teacher gives it. The notebook line is the hot trial's turned round: "Cooling
+the stated endothermic equilibrium qualitatively favors the pink hydrated cobalt complex".
+
+The draft now has the cold trial after the hot one: two more bench items (the ice-water bath and a fifth test tube,
+"Cobalt-chloride ice-bath trial"), the prediction and the heat-direction question name cooling too, and the bath
+conditions step asks for both baths' temperatures. The draft's level uses the library's word ("general chemistry"
+became "Standard"). This changes the draft that S24-build-2 is building from; that package ships
+the experiment without the cold trial, as decided, and a later build can add it from here.
+
+What is still missing is the look: the bath draws as clear water, with no ice in it, because the shared visual-state
+registry has no ice-water look. That is shared data, like G11, and is asked in `gap-blue-solid-look.md`.
+
+`compose-check.mjs`: 0 problems. The automatic player finishes the draft in 23 steps; its five warnings are the
+runtime's known accounting gap (M14) at each portion, which the shipped rainbow display has too.

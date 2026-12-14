@@ -3,11 +3,11 @@
   "formatVersion": 1,
   "id": "heating-sodium-hydrogen-carbonate",
   "title": "Which Equation Describes Heating Sodium Hydrogen Carbonate?",
-  "description": "Heat a weighed sample of sodium hydrogen carbonate (baking soda) to constant mass, and use the mass of solid left to decide which of three balanced equations describes the reaction. Draft: the heating part still calls the solid a mixture and its calculation assumes equation A (gap G6).",
+  "description": "Heat a weighed sample of sodium hydrogen carbonate (baking soda) to constant mass, and use the mass of solid left to decide which of three balanced equations describes the reaction.",
   "audience": "Introductory chemistry students",
-  "topic": "Stoichiometry",
+  "topic": "Stoichiometry and gravimetry",
   "minutes": 45,
-  "level": "introductory",
+  "level": "Introductory",
   "learningGoals": [
     "Heat a solid to constant mass safely, with the lid askew and tongs for the hot crucible",
     "Predict the mass of solid each balanced equation would leave from a given sample",
@@ -187,7 +187,7 @@
     {
       "instanceId": "heat-bicarbonate",
       "title": "Heat the sodium hydrogen carbonate to constant mass",
-      "part": "thermal-decomposition-mass-loss-3d",
+      "part": "heat-to-constant-mass-3d",
       "items": {
         "heat-safe-pad-1": "heat-safe-pad-1",
         "analytical-balance-a": "analytical-balance-a",
@@ -218,6 +218,95 @@
           "setup": "heatingMinutes"
         },
         "heatingIntensity": "strong"
+      },
+      "words": {
+        "solid": "sodium hydrogen carbonate",
+        "product": "White solid left after heating"
+      }
+    },
+    {
+      "instanceId": "percent-left",
+      "part": "result-calculation-3d",
+      "title": "Work out the percent of solid left",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "heat-bicarbonate",
+            "output": "empty-crucible-mass"
+          }
+        },
+        "secondMeasurementId": {
+          "from": {
+            "part": "heat-bicarbonate",
+            "output": "loaded-crucible-mass"
+          }
+        },
+        "thirdMeasurementId": {
+          "from": {
+            "part": "heat-bicarbonate",
+            "output": "final-cooled-crucible-mass"
+          }
+        },
+        "calculationTolerance": 0.1
+      },
+      "words": {
+        "step": "Work out the percent of solid left",
+        "question": "Percent left = (crucible after heating − empty crucible) ÷ (loaded crucible − empty crucible) × 100. Enter it.",
+        "inputLabel": "Percent of the sample left (%)",
+        "done": "The percent left is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "input": "final"
+                    },
+                    {
+                      "input": "empty"
+                    }
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "input": "loaded"
+                    },
+                    {
+                      "input": "empty"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "number": 100
+            }
+          ]
+        },
+        "inputs": {
+          "empty": {
+            "need": "firstMeasurementId",
+            "label": "the empty crucible and lid's mass"
+          },
+          "loaded": {
+            "need": "secondMeasurementId",
+            "label": "the loaded crucible and lid's mass"
+          },
+          "final": {
+            "need": "thirdMeasurementId",
+            "label": "the crucible, lid and residue's mass at constant mass"
+          }
+        },
+        "unit": "%"
       }
     }
   ],
@@ -269,18 +358,8 @@
     {
       "id": "decide",
       "title": "Decide from the evidence",
-      "after": "heat-bicarbonate",
+      "after": "percent-left",
       "steps": [
-        {
-          "kind": "record",
-          "id": "percent-left",
-          "title": "Work out the percent of solid left",
-          "description": "Percent left = (crucible after heating − empty crucible) ÷ (loaded crucible − empty crucible) × 100. Draft: unmarked until the heating part works out a plain mass loss (G6).",
-          "input": {
-            "inputMode": "numeric",
-            "inputLabel": "Percent of the sample left (%)"
-          }
-        },
         {
           "kind": "record",
           "id": "choose-equation",
@@ -368,5 +447,9 @@
       "atMost": "sampleMassG",
       "message": "The residue cannot weigh more than the sample it came from."
     }
-  ]
+  ],
+  "modelAnswers": {
+    "predict-masses": "From 2.000 g: A leaves 1.262 g, B leaves 0.952 g and C leaves 0.738 g.",
+    "explain": "My percent left is within a tenth of a percent of equation A's 63.1 %. It is not exactly the same because each weighing is read to 0.0001 g."
+  }
 }

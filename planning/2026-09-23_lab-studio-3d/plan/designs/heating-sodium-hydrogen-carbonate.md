@@ -104,3 +104,19 @@ rule (equation A) in `reactions.json`. Equations B and C are wrong answers and a
 
 `compose-check.mjs` on the draft: 0 problems. Nothing was played. The calculation's notebook line was read in
 `src/runtime/reducer.ts`, not run.
+
+## Update (S24-parts-2, 2026-12-14)
+
+G6 is built: **Heat a Solid to Constant Mass** (`heat-to-constant-mass-3d`; see the hydrate's note). The draft now
+uses it: the steps say "the sodium hydrogen carbonate", the heated crucible is labelled "White solid left after
+heating" (a label that does not name the answer), and nothing in the notebook assumes equation A, since the part has
+no calculation of its own.
+
+The percent of the sample left is marked with Calculate from Earlier Results (G1): (final − empty) ÷ (loaded − empty)
+× 100, tolerance 0.1 %. The automatic player's answer is 63.08 %. The choice of equation and the explanation follow it
+as before, unmarked. The draft's topic and level use the library's words, and it has model answers for its two
+free-text steps.
+
+`compose-check.mjs`: 0 problems. The automatic player finishes it in 41 steps with no finding. Here the residue's
+hidden contents are right (sodium carbonate), because equation A is what the runtime's heating assumes; that is also
+why `gap-heated-residue-contents.md` matters only for other solids.
