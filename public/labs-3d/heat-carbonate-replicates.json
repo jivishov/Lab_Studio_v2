@@ -1,0 +1,705 @@
+{
+  "id": "heat-carbonate-replicates",
+  "title": "Heat a Carbonate Mixture in Replicate",
+  "description": "After the teacher approves the plan, heat two portions of a carbonate mixture to constant mass, one after the other on the same stand and burner, each on its own balance, and compare the two mass losses.",
+  "audience": "Chemistry students preparing for or reflecting on Mixture Purification",
+  "learningGoals": [
+    "Use lid-askew heating, tongs, cooling, and one balance to establish constant mass safely.",
+    "Determine mixture composition from the balanced decomposition stoichiometry and recorded mass loss.",
+    "Compare the mass losses of two replicates."
+  ],
+  "safetyNotes": [
+    "Never ignite a burner under a fully covered crucible; keep the lid askew with a visible vent gap.",
+    "Move a hot or warm crucible with crucible tongs and cool it on the heat-safe pad.",
+    "Never place a hot crucible on a balance; heat can damage the instrument and convection can bias the reading.",
+    "Use the same balance for the empty, loaded, and every cooled-cycle mass.",
+    "Keep unheated mixture and heated product in separately labeled recovery containers."
+  ],
+  "equipment": [
+    "heat-safe-pad",
+    "analytical-balance",
+    "crucible-with-lid",
+    "small-vial",
+    "ring-stand",
+    "clay-triangle",
+    "bunsen-burner",
+    "crucible-tongs",
+    "beaker-250ml"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "heat-safe-pad-1",
+        "definitionId": "heat-safe-pad",
+        "label": "Heat-safe pad",
+        "location": "workbench",
+        "x": 212,
+        "y": 300,
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analytical-balance-a",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance A",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analytical-balance-b",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance B",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "crucible-1",
+        "definitionId": "crucible-with-lid",
+        "label": "Crucible with lid, replicate 1",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "crucible-2",
+        "definitionId": "crucible-with-lid",
+        "label": "Crucible with lid, replicate 2",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "mixture-1",
+        "definitionId": "small-vial",
+        "label": "Mixture issued to you, replicate 1",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "NaHCO3 / Na2CO3 mixture",
+          "massG": 2.5,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder"
+        }
+      },
+      {
+        "id": "mixture-2",
+        "definitionId": "small-vial",
+        "label": "Mixture issued to you, replicate 2",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "NaHCO3 / Na2CO3 mixture",
+          "massG": 2.5,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder"
+        }
+      },
+      {
+        "id": "ring-stand-1",
+        "definitionId": "ring-stand",
+        "label": "Ring stand",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "clay-triangle-1",
+        "definitionId": "clay-triangle",
+        "label": "Clay triangle",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "bunsen-burner-1",
+        "definitionId": "bunsen-burner",
+        "label": "Bunsen burner",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "crucible-tongs-1",
+        "definitionId": "crucible-tongs",
+        "label": "Crucible tongs",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "unused-sample-recovery-1",
+        "definitionId": "beaker-250ml",
+        "label": "Unused Sample — unheated",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "heated-product-recovery-1",
+        "definitionId": "beaker-250ml",
+        "label": "Product Made from Heating Samples",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "approve-heating-plan",
+      "verb": "observe",
+      "label": "Teacher's approval",
+      "parameters": {
+        "note": "Your teacher checks your plan before you light a burner: the sample mass, the lid askew, the burner off before the crucible moves, and one balance for every weighing of a portion.",
+        "tag": "heating-plan-approved",
+        "inputMode": "choice",
+        "inputLabel": "Teacher's approval",
+        "inputOptions": [
+          "Approved by the teacher"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Teacher's approval: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Teacher's approval: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "heating-plan-approved"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "heating-plan-approved"
+          },
+          {
+            "domain": "approval",
+            "reference": "heating-plan-approved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare-replicates",
+      "verb": "calculate",
+      "label": "Compare the two replicates",
+      "parameters": {
+        "calculationId": "replicate-mass-loss-difference",
+        "template": "percentDifferenceCalculations",
+        "firstCalculationId": "replicate-1--composition-analysis",
+        "secondCalculationId": "replicate-2--composition-analysis",
+        "unit": "%"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Compare the two replicates: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Compare the two replicates worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "replicate-mass-loss-difference"
+          },
+          {
+            "domain": "evidence",
+            "reference": "replicate-1--composition-analysis"
+          },
+          {
+            "domain": "evidence",
+            "reference": "replicate-2--composition-analysis"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "approve-heating-plan-node",
+    "nodes": [
+      {
+        "id": "approve-heating-plan-node",
+        "type": "observation",
+        "title": "Teacher's approval",
+        "description": "Your teacher checks your plan before you light a burner: the sample mass, the lid askew, the burner off before the crucible moves, and one balance for every weighing of a portion.",
+        "actionId": "approve-heating-plan",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-heating-plan-node-done",
+            "type": "notebookEntry",
+            "label": "Teacher's approval was completed.",
+            "notebookTag": "heating-plan-approved"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Teacher's approval complete.",
+          "retry": "Review Teacher's approval and try again."
+        }
+      },
+      {
+        "id": "compare-replicates-node",
+        "type": "calculation",
+        "title": "Compare the two replicates",
+        "description": "Work out the percent difference between the two replicates' mass losses: their difference over their mean, times 100.",
+        "actionId": "compare-replicates",
+        "config": {},
+        "validation": [
+          {
+            "id": "compare-replicates-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Compare the two replicates was submitted.",
+            "calculationId": "replicate-mass-loss-difference"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Compare the two replicates complete.",
+          "retry": "Review Compare the two replicates and try again."
+        }
+      }
+    ],
+    "edges": []
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "replicate-1",
+      "techniqueId": "thermal-decomposition-mass-loss-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-a",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-a"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "working-sample-portion-1",
+                "definitionId": "small-vial",
+                "instanceId": "mixture-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-1"
+              }
+            ]
+          },
+          "recovery-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "unused-sample-recovery-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "unused-sample-recovery-1"
+              },
+              {
+                "sourceInstanceId": "heated-product-recovery-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "heated-product-recovery-1"
+              }
+            ]
+          },
+          "thermal-support": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ring-stand-1",
+                "definitionId": "ring-stand",
+                "instanceId": "ring-stand-1"
+              },
+              {
+                "sourceInstanceId": "clay-triangle-1",
+                "definitionId": "clay-triangle",
+                "instanceId": "clay-triangle-1"
+              }
+            ]
+          },
+          "thermal-heating-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "bunsen-burner-1",
+                "definitionId": "bunsen-burner",
+                "instanceId": "bunsen-burner-1"
+              }
+            ]
+          },
+          "dried-assembly": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-1"
+              }
+            ]
+          },
+          "cooling-surface": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "heat-safe-pad-1",
+                "definitionId": "heat-safe-pad",
+                "instanceId": "heat-safe-pad-1"
+              }
+            ]
+          },
+          "cooling-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-tongs-1",
+                "definitionId": "crucible-tongs",
+                "instanceId": "crucible-tongs-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "crucibleMassG": 25,
+          "sampleMassG": 2,
+          "residueMassG": 1.557,
+          "warmMinutes": 2,
+          "heatingMinutes": 10,
+          "heatingIntensity": "strong"
+        }
+      }
+    },
+    {
+      "instanceId": "replicate-2",
+      "techniqueId": "thermal-decomposition-mass-loss-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-a",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-b"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-2"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "working-sample-portion-1",
+                "definitionId": "small-vial",
+                "instanceId": "mixture-2"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-2"
+              }
+            ]
+          },
+          "recovery-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "unused-sample-recovery-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "unused-sample-recovery-1"
+              },
+              {
+                "sourceInstanceId": "heated-product-recovery-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "heated-product-recovery-1"
+              }
+            ]
+          },
+          "thermal-support": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ring-stand-1",
+                "definitionId": "ring-stand",
+                "instanceId": "ring-stand-1"
+              },
+              {
+                "sourceInstanceId": "clay-triangle-1",
+                "definitionId": "clay-triangle",
+                "instanceId": "clay-triangle-1"
+              }
+            ]
+          },
+          "thermal-heating-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "bunsen-burner-1",
+                "definitionId": "bunsen-burner",
+                "instanceId": "bunsen-burner-1"
+              }
+            ]
+          },
+          "dried-assembly": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-2"
+              }
+            ]
+          },
+          "cooling-surface": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "heat-safe-pad-1",
+                "definitionId": "heat-safe-pad",
+                "instanceId": "heat-safe-pad-1"
+              }
+            ]
+          },
+          "cooling-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-tongs-1",
+                "definitionId": "crucible-tongs",
+                "instanceId": "crucible-tongs-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "crucibleMassG": 25,
+          "sampleMassG": 2,
+          "residueMassG": 1.557,
+          "warmMinutes": 2,
+          "heatingMinutes": 10,
+          "heatingIntensity": "strong"
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "approve-heating-plan-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "approve-heating-plan-node-to-replicate-1",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-heating-plan-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "replicate-1",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "replicate-1-to-replicate-2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "replicate-1",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "replicate-2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "replicate-2-to-compare-replicates-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "replicate-2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "compare-replicates-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

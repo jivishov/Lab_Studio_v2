@@ -32,6 +32,11 @@ const chromatographyMaterial = (instanceId: string) => [
   `warning vanishes ${instanceId}--spot-3-node`,
 ];
 
+// The experiments the growth plan ships (S21, 2026-12-14), saved during S19. Their only findings are branches the
+// automatic player did not take (a trial restarted, a tip refilled), which it cannot check by playing straight through:
+// these are pinned by kind and number, and any other kind, or a different number, fails the test.
+const unchecked = (count: number) => Array.from({ length: count }, () => "warning unchecked-path");
+
 const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   "intro-filtration-demo": {
     line: "ok   Precipitate and Filter Calcium Carbonate (intro-filtration-demo): completes in 33 steps",
@@ -51,7 +56,65 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Determine Sulfate in Water (determine-sulfate-in-water): completes in 60 steps",
     findings: [],
   },
+  // S21-titration.
+  "acid-base-endpoint-titration": {
+    line: "ok   Acid-Base Titration (acid-base-endpoint-titration): completes in 210 steps; 6 warnings",
+    findings: unchecked(6),
+  },
+  "beverage-acidity-titration": {
+    line: "ok   How Much Acid Is in Fruit Juice and Soft Drinks? (beverage-acidity-titration): completes in 1548 steps; 38 warnings",
+    findings: unchecked(38),
+  },
+  "hydrogen-peroxide-titration": {
+    line: "ok   Determine Hydrogen Peroxide by Redox Titration (hydrogen-peroxide-titration): completes in 1226 steps; 42 warnings",
+    findings: unchecked(42),
+  },
+  "acid-base-titration-curves": {
+    line: "ok   Exploring Acid-Base Titration Curves (acid-base-titration-curves): completes in 187 steps; 6 warnings",
+    findings: unchecked(6),
+  },
+  // S21-colour.
+  "blue1-calibration": { line: "ok   Blue #1 Calibration (blue1-calibration): completes in 107 steps", findings: [] },
+  "crystal-violet-calibration": { line: "ok   Crystal Violet Calibration (crystal-violet-calibration): completes in 66 steps", findings: [] },
+  "crystal-violet-standards": { line: "ok   Four Crystal Violet Standards (crystal-violet-standards): completes in 36 steps", findings: [] },
+  "crystal-violet-fading": { line: "ok   Crystal Violet Fading (crystal-violet-fading): completes in 108 steps", findings: [] },
+  "brass-colorimetry-3d": { line: "ok   Copper in Brass by Colorimetry (brass-colorimetry-3d): completes in 120 steps", findings: [] },
+  // S21-inquiry. "appears" and "vanishes" are the shared runtime's known accounting gaps (M14, `KNOWN_GAPS`), as in
+  // paper chromatography: a transfer that copies instead of sharing out, and a pour into a holding container that
+  // drops the pour's solid. "heavy-bench" is S18's provisional line, a warning that waits for the device measurement.
+  "hard-water-analysis-3d": {
+    line: "ok   What Makes Hard Water Hard? (hard-water-analysis-3d): completes in 240 steps; 1 warning",
+    findings: ["warning appears precipitate-practice--fill-dropping-pipette-node"],
+  },
+  "bonding-unknown-solids-3d": {
+    line: "ok   What's in That Bottle? Bonding in Unknown Solids (bonding-unknown-solids-3d): completes in 117 steps; 14 warnings",
+    findings: ["k2", "k3", "k4", "u1", "u2", "u3", "u4"].flatMap((sample) =>
+      [`warning vanishes water-${sample}--dispose-node`, `warning vanishes hexanes-${sample}--dispose-node`]),
+  },
+  "equilibrium-rainbow-display-3d": {
+    line: "ok   Equilibrium Rainbow Display (equilibrium-rainbow-display-3d): completes in 87 steps; 5 warnings",
+    findings: [
+      ...["cobalt-portion", "cobalt-hot", "cobalt-water", "cobalt-chloride"].map((trial) => `warning appears ${trial}--take-portion-node`),
+      "warning heavy-bench -",
+    ],
+  },
+  "quick-ache-relief-3d": {
+    line: "ok   Separating the Components of Quick Ache Relief (quick-ache-relief-3d): completes in 122 steps; 1 warning",
+    findings: ["warning heavy-bench -"],
+  },
+  // S21-other.
+  "heat-carbonate-replicates": { line: "ok   Heat a Carbonate Mixture in Replicate (heat-carbonate-replicates): completes in 74 steps", findings: [] },
+  "weigh-dissolve-sodium-carbonate": { line: "ok   Weigh and Dissolve Sodium Carbonate (weigh-dissolve-sodium-carbonate): completes in 15 steps", findings: [] },
+  "weigh-make-dilute-sodium-carbonate": { line: "ok   Make and Dilute a Sodium Carbonate Solution (weigh-make-dilute-sodium-carbonate): completes in 33 steps", findings: [] },
+  "marble-statue-3d": { line: "ok   How Long Will That Marble Statue Last? (marble-statue-3d): completes in 54 steps", findings: [] },
+  "hand-warmer-3d": { line: "ok   Designing an Effective Hand Warmer (hand-warmer-3d): completes in 128 steps", findings: [] },
 };
+
+/** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */
+const listedFor = (subject: JudgedSubject, expected: string[]): string[] =>
+  expected.length > 0 && expected.every((entry) => entry === "warning unchecked-path")
+    ? subject.verdict.findings.map((finding) => `${finding.severity} ${finding.kind}`)
+    : listed(subject);
 
 interface ExpectedPart {
   line: string;
@@ -187,11 +250,13 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-beaker-1 as beaker-100ml",
     "stock-beaker-1 as beaker-250ml",
     "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as distilled-water-bottle-2l",
     "wash-bottle-1 as sample-bottle-1l",
     "water-beaker-1 as beaker-100ml",
     "water-beaker-1 as beaker-250ml",
   ], "completes in 12 steps", []),
   ...eachKind("ok", "Dissolve a Solid", "dissolving-practice", [
+    "water-bottle-1 as distilled-water-bottle-2l",
     "water-bottle-1 as naoh-bottle",
     "water-bottle-1 as reagent-bottle",
     "water-bottle-1 as sample-bottle",
@@ -212,6 +277,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-bottle-1 as volumetric-flask",
     "stock-bottle-1 as wash-bottle",
     "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as distilled-water-bottle-2l",
     "wash-bottle-1 as sample-bottle-1l",
   ], "completes in 9 steps", []),
   // The brass pack (S19 pack 8, 2026-11-26): the same dilution worked out in mol/L, a measured portion poured into a
@@ -226,6 +292,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-bottle-1 as volumetric-flask",
     "stock-bottle-1 as wash-bottle",
     "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as distilled-water-bottle-2l",
     "wash-bottle-1 as sample-bottle-1l",
   ], "completes in 9 steps", []),
   ...eachKind("ok", "Pour a Measured Portion into a Test Tube", "measured-portion-practice", [
@@ -342,7 +409,7 @@ const PARTS: Record<string, ExpectedPart> = {
   // 25 mL of acid, a setting the teacher can lower, so it is offered and the Studio warns of it.
   ...eachKind("ok", "Titrate an Acid to an Indicator Endpoint", "indicator-titration-3d", [
     "titrant-bottle-1 as naoh-bottle",
-    ...["naoh-bottle", "reagent-bottle", "sample-bottle-1l"]
+    ...["naoh-bottle", "reagent-bottle", "sample-bottle-1l", "unknown-acid-bottle"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
     "analyte-bottle-1 as wash-bottle",
     { choice: TEN_ML_CYLINDER, status: "FAIL", result: "stops after 7 steps; 2 errors, 2 warnings", findings: [
@@ -503,6 +570,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "beaker-250ml-1 as waste-beaker",
   ], "completes in 16 steps", []),
   ...eachKind("ok", "Make an Equilibrium Mixture", "equilibrium-mixture-3d", [
+    "first-liquid-1 as distilled-water-bottle-2l",
     "first-liquid-1 as naoh-bottle",
     "first-liquid-1 as reagent-bottle",
     "first-liquid-1 as sample-bottle",
@@ -583,6 +651,7 @@ const PARTS: Record<string, ExpectedPart> = {
       findings: ["error stops part--measure-cool-water-node", "error overfull -"] },
     { choice: "graduated-cylinder-1 as graduated-cylinder-25ml", status: "FAIL", result: "stops after 0 steps; 2 errors",
       findings: ["error stops part--measure-cool-water-node", "error overfull -"] },
+    "water-bottle-1 as distilled-water-bottle-2l",
     "water-bottle-1 as naoh-bottle",
     "water-bottle-1 as reagent-bottle",
     "water-bottle-1 as sample-bottle-1l",
@@ -593,6 +662,7 @@ const PARTS: Record<string, ExpectedPart> = {
       findings: ["error stops part--measure-water-node", "error overfull -"] },
     { choice: "graduated-cylinder-1 as graduated-cylinder-25ml", status: "FAIL", result: "stops after 3 steps; 2 errors",
       findings: ["error stops part--measure-water-node", "error overfull -"] },
+    "water-bottle-1 as distilled-water-bottle-2l",
     "water-bottle-1 as naoh-bottle",
     "water-bottle-1 as reagent-bottle",
     "water-bottle-1 as sample-bottle-1l",
@@ -612,7 +682,7 @@ describe("S03 acceptance checks on the shipped 3D content", () => {
     for (const subject of subjects) {
       const expected = EXPERIMENTS[idOf(subject)];
       expect(formatVerdict(subject.name, subject.verdict)[0], subject.name).toBe(expected.line);
-      expect(listed(subject), subject.name).toEqual(expected.findings);
+      expect(listedFor(subject, expected.findings), subject.name).toEqual(expected.findings);
     }
     const printed = report(subjects);
     expect(printed.failed).toBe(false);

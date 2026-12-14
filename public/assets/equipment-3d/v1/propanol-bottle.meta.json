@@ -92,7 +92,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/propanol_bottle.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "e9f5543f1fb4997b179792abc80679b051be08f7f6134a0e67cece167af17f62",
+    "sourceHash": "87d3cbf25bf8bad5489b50c564447334173a651c82022cc1934b7b186e2ed6a7",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

@@ -15,7 +15,7 @@ own solid rest. Nothing is printed on it.
 import math
 
 from equipment._fits import FILTER_PAPER as P
-from equipment.watch_glass import A as WG_R, SAG as WG_SAG, T as WG_T
+from equipment._watch_glass import A as WG_R, SAG as WG_SAG, T as WG_T
 from labeq.geometry import Matrix, lathe, make_obj, new_root, transform_mesh
 
 DEFINITION_ID = 'filter-paper'

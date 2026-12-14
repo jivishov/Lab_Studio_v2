@@ -1,0 +1,84 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "weigh-dissolve-sodium-carbonate",
+  "title": "Weigh and Dissolve Sodium Carbonate",
+  "description": "Weigh about 2 g of sodium carbonate onto a weighing boat, tip it into a beaker, add about 20 mL of distilled water and stir with a rod until it dissolves: the first half of the hard-water practice preparation.",
+  "audience": "Chemistry students preparing the reagent solutions for What Makes Hard Water Hard?",
+  "learningGoals": [
+    "Weigh a solid on an analytical balance, zeroed with the empty weighing boat on the pan.",
+    "Transfer the weighed solid to a beaker without losing any, rinsing the boat in.",
+    "Measure about 20 mL of water in a graduated cylinder and stir the solid until it has dissolved."
+  ],
+  "safetyNotes": [
+    "Wear eye protection: sodium carbonate is an eye irritant."
+  ],
+  "bench": [
+    { "id": "analytical-balance-1", "definitionId": "analytical-balance", "label": "Analytical balance", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "weigh-boat-1", "definitionId": "weigh-boat", "label": "Weighing boat", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "reagent-bottle-1", "definitionId": "reagent-bottle", "label": "Sodium carbonate", "location": "shelf",
+      "contents": { "kind": "solid", "label": "Sodium carbonate", "massG": 10,
+        "solutes": [{ "id": "sodium-carbonate", "label": "Sodium carbonate", "amount": 10, "unit": "g" }],
+        "contamination": [], "wetState": "dry", "visualState": "powder" } },
+    { "id": "spatula-1", "definitionId": "spatula", "label": "Spatula", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "carbonate-beaker-1", "definitionId": "beaker-250ml", "label": "Sodium carbonate beaker", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "water-bottle-1", "definitionId": "distilled-water-bottle", "label": "Distilled water", "location": "shelf",
+      "contents": { "kind": "liquid", "label": "Distilled water", "volumeMl": 100, "solutes": [], "contamination": [], "wetState": "wet", "visualState": "clear-liquid" } },
+    { "id": "graduated-cylinder-1", "definitionId": "graduated-cylinder-25ml", "label": "25 mL graduated cylinder", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "stirring-rod-1", "definitionId": "stirring-rod", "label": "Stirring rod", "location": "shelf",
+      "contents": { "kind": "empty", "label": "empty", "solutes": [], "contamination": [], "wetState": "dry", "visualState": "empty" } },
+    { "id": "wash-bottle-1", "definitionId": "wash-bottle", "label": "Wash bottle", "location": "shelf",
+      "contents": { "kind": "liquid", "label": "Deionized water", "volumeMl": 500, "solutes": [], "contamination": [], "wetState": "wet", "visualState": "clear-liquid" } }
+  ],
+  "parts": [
+    {
+      "instanceId": "weigh",
+      "title": "Weigh the sodium carbonate",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "reagent-bottle-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": { "solidMassG": { "setup": "solidMassG" } }
+    },
+    {
+      "instanceId": "dissolve",
+      "title": "Dissolve it in about 20 mL of water",
+      "part": "dissolving-3d",
+      "items": {
+        "beaker-250ml-1": "carbonate-beaker-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "water-bottle-1": "water-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "soluteId": "sodium-carbonate",
+        "solventVolumeMl": 20,
+        "solutionObservation": "Clear, with no solid left"
+      }
+    }
+  ],
+  "steps": [],
+  "setup": [
+    {
+      "id": "solidMassG",
+      "label": "Sodium carbonate to weigh (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 2.037,
+      "help": "About 2 g; 2.037 g is the practice preparation's figure (public/techniques/hard-water-practice-preparation.json)."
+    }
+  ],
+  "rules": [
+    { "fields": ["solidMassG"], "plus": 0, "atMost": 10, "message": "The reagent bottle holds 10 g." }
+  ]
+}

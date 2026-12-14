@@ -1,5 +1,5 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { emptyContents, item, printedLabel, technique, tooSmall } from "../common.mjs";
+import { emptyContents, item, printedLabel, printedLabels, technique, tooSmall } from "../common.mjs";
 import {
   ANALYTE_BOTTLE, BEVERAGE_A, BEVERAGE_NAOH, BURETTE, ENDPOINT_SETTINGS, ENDPOINT_SLOTS, FLASK, FUNNEL, INDICATOR, INDICATOR_PH_SETTINGS,
   INDICATOR_PH_SLOTS, PH_METER, PIPETTE, PUMP, STAND, TITRANT_BOTTLE, WASH, WASTE, curveTrialBench, materialOf, titrationTrial,
@@ -109,7 +109,8 @@ const built = partFrom(template, {
     { itemId: TITRANT_BOTTLE, label: "the bottle of titrant" },
     // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
     { itemId: ANALYTE_BOTTLE, label: "the bottle of acid",
-      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle of acid starts with 100 mL")] },
+      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"),
+        ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle", "distilled-water-bottle-2l"), tooSmall("dropper-bottle", 30, "the bottle of acid starts with 100 mL")] },
     { itemId: PIPETTE, label: "the pipette the acid is measured with" },
     { itemId: PUMP, label: "the pump on the pipette" },
     { itemId: INDICATOR, label: "the indicator's dropper bottle" },

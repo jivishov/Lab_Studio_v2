@@ -1,0 +1,57 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "wooden-calorimeter-cover",
+  "model": "wooden-calorimeter-cover.glb",
+  "thumbnail": "thumbs/wooden-calorimeter-cover.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "circle",
+      "radius": 44.0
+    },
+    "grip": {
+      "heightMm": 2.5
+    },
+    "graduations": null,
+    "anchors": {
+      "wooden-cover-probe-hole": {
+        "positionMm": [
+          16.0,
+          0.0,
+          -71.5
+        ]
+      }
+    },
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -44.0,
+        -44.0,
+        0.0
+      ],
+      "max": [
+        44.0,
+        44.0,
+        5.0
+      ]
+    },
+    "triangles": 2996,
+    "materials": [
+      "Hardboard cover"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/wooden_calorimeter_cover.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "fac149db9c05b8d508e6aecae96909825e1b18c3f1942f9735374c98207d2e5b",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

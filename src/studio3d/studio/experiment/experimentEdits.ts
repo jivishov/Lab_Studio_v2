@@ -474,6 +474,20 @@ export const setFieldWords = (document: ExperimentDocument, fieldId: string, wor
   return { ...document, setup: document.setup.map((entry) => (entry === field ? next : entry)) };
 };
 
+/**
+ * Moves a field to `index` on the "Before you start" page, so the page can follow the worksheet's order whatever order
+ * the values were ticked in (S11 friction 9). The fields keep their words, limits and values, and the rules are left
+ * as they are: a rule names its fields by id.
+ */
+export const moveSetupField = (document: ExperimentDocument, fieldId: string, index: number): ExperimentDocument => {
+  const field = document.setup.find((entry) => entry.id === fieldId) ?? refuse(`The "Before you start" page has no field "${fieldId}".`);
+  const setup = document.setup.filter((entry) => entry !== field);
+  const at = Math.max(0, Math.min(index, setup.length));
+  if (document.setup.indexOf(field) === at) return document;
+  setup.splice(at, 0, field);
+  return { ...document, setup };
+};
+
 /** Changes a field on the "Before you start" page: its label, unit, limits, help or starting value. */
 export const setSetupField = (document: ExperimentDocument, fieldId: string, patch: Partial<Omit<DocumentSetupField, "id" | "kind">>): ExperimentDocument => {
   const field = document.setup.find((entry) => entry.id === fieldId) ?? refuse(`The "Before you start" page has no field "${fieldId}".`);
@@ -593,6 +607,20 @@ export type ExperimentInfo = Pick<ExperimentDocument, "title" | "description" | 
 export const setExperimentInfo = (document: ExperimentDocument, patch: Partial<ExperimentInfo>): ExperimentDocument => {
   if (patch.title !== undefined && !patch.title.trim()) refuse("The experiment needs a title.");
   return { ...document, ...patch };
+};
+
+/**
+ * The experiment's id (S12 friction 10, decided 2026-12-14): the name the build ships it under, `<id>.json`, which
+ * the build refuses unless the document's id is its file's name. A new experiment has an id of its own (M1), not one
+ * to ship under, so S12 set the shipped id by hand. Lower-case letters and digits in words joined by single hyphens,
+ * as the Studio makes a name from a title (`slugOf`). Students never see it.
+ */
+export const setExperimentId = (document: ExperimentDocument, id: string): ExperimentDocument => {
+  const next = id.trim();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(next)) {
+    refuse(`An experiment's id is lower-case letters and digits, in words joined by single hyphens, such as “determine-sulfate-in-water”.`);
+  }
+  return next === document.id ? document : { ...document, id: next };
 };
 
 /** Where the canvas draws a part or a group; the build never reads it. */
@@ -727,6 +755,32 @@ export const liquidLooks = (): string[] => [...liquidStyleKeys()];
 const sameMaterial = (a: ContentsMaterial, b: ContentsMaterial) =>
   a.label === b.label && a.kind === b.kind && a.visualState === b.visualState && JSON.stringify(a.solutes ?? []) === JSON.stringify(b.solutes ?? []);
 
+/** A part's contents material now: the teacher's choice over the parts library's default. */
+const materialNow = (part: DocumentPart, input: PartContentsMaterial): ContentsMaterial =>
+  ({ ...input.defaultValue, ...((part.materials ?? {}) as Record<string, Partial<ContentsMaterial> | undefined>)[input.id] });
+
+/**
+ * The later parts' contents materials that are the same liquid as this one (S12 friction 3, decided 2026-12-14): the
+ * sample was named three times, in the measuring, the transfer and the precipitation. One is the same liquid when
+ * the part receives it in a bench item this part uses, or one a part already found uses, and it is exactly what this
+ * material is now (name, kind, look and solutes). So a material the teacher has named otherwise is never one.
+ */
+export const sameLiquidLater = (document: ExperimentDocument, instanceId: string, input: PartContentsMaterial, library: CatalogueFile): Array<{ part: DocumentPart; input: PartContentsMaterial }> => {
+  const part = partOf(document, instanceId);
+  const now = materialNow(part, input);
+  const carrying = new Set(Object.values(part.items));
+  const found: Array<{ part: DocumentPart; input: PartContentsMaterial }> = [];
+  for (const later of document.parts.slice(document.parts.indexOf(part) + 1)) {
+    const inputs = (catalogueTechnique(library, later.part)?.part.materials ?? [])
+      .filter((material): material is PartContentsMaterial => material.type === "contents")
+      .filter((material) => sameMaterial(materialNow(later, material), now) && material.items.some((itemId) => carrying.has(later.items[itemId])));
+    if (!inputs.length) continue;
+    inputs.forEach((material) => found.push({ part: later, input: material }));
+    Object.values(later.items).forEach((benchId) => carrying.add(benchId));
+  }
+  return found;
+};
+
 /**
  * What a part's vessel starts holding (a contents material input): its name, kind and look. The part's text then
  * names it, and every bench item the part starts it in that holds something is written with it (not an empty one,
@@ -734,8 +788,18 @@ const sameMaterial = (a: ContentsMaterial, b: ContentsMaterial) =>
  * not. Only a kind the input accepts and a look
  * the liquid colour resolver draws can be chosen; a new look is content, not a choice here. The default again takes
  * the choice away.
+ *
+ * With the parts library, the later parts' materials that are the same liquid (`sameLiquidLater`) take the change
+ * too, each where its input accepts the kind (S12 friction 3).
  */
-export const setContentsMaterial = (document: ExperimentDocument, instanceId: string, input: PartContentsMaterial, value: ContentsMaterial): ExperimentDocument => {
+export const setContentsMaterial = (document: ExperimentDocument, instanceId: string, input: PartContentsMaterial, value: ContentsMaterial, library?: CatalogueFile): ExperimentDocument => {
+  if (library) {
+    const along = sameLiquidLater(document, instanceId, input, library);
+    const changed = setContentsMaterial(document, instanceId, input, value);
+    const merged = materialNow(partOf(changed, instanceId), input);
+    return along.reduce((current, later) => (merged.kind && !later.input.accepts.includes(merged.kind) ? current
+      : setContentsMaterial(current, later.part.instanceId, later.input, merged)), changed);
+  }
   const part = partOf(document, instanceId);
   const label = value.label.trim();
   if (!label) refuse(`${capital(input.label)} needs a name.`);
@@ -840,6 +904,27 @@ export const workOutFrom = (document: ExperimentDocument, instanceId: string, sl
     || (isSetupValue(before) && document.setup.find((entry) => entry.id === before.setup)?.kind === "number");
   if (!numeric) refuse(`${partName(part)}'s "${slotId}" is not a number.`);
   const next = withPart(document, instanceId, (entry) => holdIn(entry, place, slotId, offset ? { setup: fieldId, offset } : { setup: fieldId }));
+  return isSetupValue(before) && before.setup !== fieldId ? dropUnusedFields(next, [before.setup]) : next;
+};
+
+/**
+ * Sets a value from a field already on the "Before you start" page, as the field holds it, so two parts' values follow
+ * one field (S11 friction 12: the filtration and drying parts both read the dry filter paper's mass). Ticking "The
+ * teacher can change this before class" in the second part made a second field, so the S11 rebuild had used "Work it
+ * out from" with an amount of 0. A number value follows a number field (`workOutFrom` with no offset), a text value a
+ * text field. A value with none yet has nothing to compare, so it is given one first. A field the value followed
+ * before goes when nothing else uses it.
+ */
+export const followField = (document: ExperimentDocument, instanceId: string, slotId: string, fieldId: string, place: ValuePlace = "values"): ExperimentDocument => {
+  const part = partOf(document, instanceId);
+  const field = document.setup.find((entry) => entry.id === fieldId) ?? refuse(`The "Before you start" page has no field "${fieldId}".`);
+  if (field.kind === "number") return workOutFrom(document, instanceId, slotId, fieldId, 0, place);
+  const before = heldIn(part, place)[slotId];
+  if (before === undefined) refuse(`${partName(part)} has no value for "${slotId}" yet.`);
+  const text = typeof before === "string" || (isSetupValue(before) && document.setup.find((entry) => entry.id === before.setup)?.kind === "text");
+  if (!text) refuse(`${partName(part)}'s "${slotId}" is not text, so it cannot follow "${field.label}".`);
+  if (isSetupValue(before) && before.setup === fieldId && before.offset === undefined) return document;
+  const next = withPart(document, instanceId, (entry) => holdIn(entry, place, slotId, { setup: fieldId }));
   return isSetupValue(before) && before.setup !== fieldId ? dropUnusedFields(next, [before.setup]) : next;
 };
 

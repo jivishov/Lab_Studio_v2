@@ -4,6 +4,7 @@ Used by reagent-bottle (wide neck, 250 mL), sample-bottle (125 mL) and sample-bo
 the same real object at three sizes (plan §6.1, "parametric where only sizes differ"). Since S19
 (2026-11-25) also by reagent-bottle-1l (wide neck, 1000 mL), naoh-bottle (the shape in polyethylene)
 and dropper-bottle (a 30 mL glass bottle under a dropper cap).
+`write_name` writes the reagent's name on the bottles whose definition always holds one reagent (S23-models-1).
 
 Bottles are shown open. The runtime has no closure state for these definitions, and their
 Pack 1 roles (a pour source, or the solid poured in dissolve) need an open mouth, so a cap would
@@ -68,3 +69,11 @@ def build_lab_bottle(coll, M, spec):
         'states': {'closure': 'open'},
     }
     return root, registry, inner
+
+
+def write_name(name, spec, lines, size, coll, M, root, offset=0.12):
+    """A stock bottle's reagent name in blue, as a teacher labels it, for a definition that always holds that reagent:
+    `lines` of (text, height as a fraction of the body's height H), each centred on the front (S23-models-1,
+    2026-12-14, shared by the stock bottles that write their name)."""
+    markings(name, [('text', text, size, 0.0, spec['H'] * frac, 'CENTER') for text, frac in lines],
+             lambda z: spec['R'], FRONT, offset, coll, M['Blue print ink'], root)

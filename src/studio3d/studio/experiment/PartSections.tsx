@@ -6,7 +6,7 @@ import { Icon } from "../../ui/Icon";
 import { ProvenanceChip } from "../../ui/ProvenanceChip";
 import { CommitField, Section } from "../Inspector";
 import { Thumbnail } from "../LibraryPanel";
-import { capital, confirmConnection, connectResult, disconnectResult, kindName, liquidLooks, setContentsMaterial, setProductMaterial, setWord } from "./experimentEdits";
+import { capital, confirmConnection, connectResult, disconnectResult, kindName, liquidLooks, sameLiquidLater, setContentsMaterial, setProductMaterial, setWord } from "./experimentEdits";
 import { plural } from "./experimentFlowModel";
 import {
   choicesFor, connectionRowText, needPoints, needText, resultFor, resultPoints, resultProvenance, type NeedPoint, type ResultChoice,
@@ -88,7 +88,11 @@ const MaterialView = ({ experiment, part, row, titleOf }: { experiment: Experime
   const looks = useMemo(liquidLooks, []);
   const { input, value } = row;
   const id = `xmat-${part.instanceId}-${input.id}`;
-  const set = (label: string, next: ContentsMaterial) => experiment.edit(label, (document) => setContentsMaterial(document, part.instanceId, input, next));
+  const { catalogue } = experiment;
+  // The later parts that hold the same liquid take a change too (S12 friction 3), so the sample is named once.
+  const along = catalogue ? [...new Set(sameLiquidLater(experiment.document, part.instanceId, input, catalogue).map((later) => titleOf(later.part.instanceId)))] : [];
+  const set = (label: string, next: ContentsMaterial) =>
+    experiment.edit(along.length ? `${label}, here and in ${listText(along)}` : label, (document) => setContentsMaterial(document, part.instanceId, input, next, catalogue));
   return (
     <div className="s3d-material">
       <div className="s3d-material__head"><span className="s3d-swatch" style={{ background: lookFill(value) }} aria-hidden="true" />{capital(input.label)}</div>
@@ -127,6 +131,7 @@ const MaterialView = ({ experiment, part, row, titleOf }: { experiment: Experime
           );
         })}
       </ul>
+      {along.length ? <p className="s3d-small">The same liquid in {listText(along)} changes with it.</p> : null}
       {row.changed ? (
         <button type="button" className="s3d-link" onClick={() => set(`Give ${input.label} the part's own material back`, input.defaultValue)}>
           Use the part's own: {input.defaultValue.label}

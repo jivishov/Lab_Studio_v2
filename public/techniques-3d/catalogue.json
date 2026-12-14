@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-bc5ee6a5",
+  "version": "catalogue-fnv1a-070b2b43",
   "parts": [
     {
       "schemaVersion": 1,
@@ -1462,6 +1462,18 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
               "kind": "volumetric-flask",
               "reason": "it holds 100 mL, and the sample bottle starts with 120 mL"
             },
@@ -1892,6 +1904,18 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of stock starts with 100 mL"
             }
@@ -1941,6 +1965,14 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
               "kind": "reagent-bottle",
               "reason": "it holds 250 mL, and the wash bottle starts with 500 mL of water"
             },
@@ -1964,6 +1996,7 @@
           "kind": "wash-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "distilled-water-bottle-2l",
             "sample-bottle-1l",
             "wash-bottle"
           ]
@@ -2249,6 +2282,14 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the water bottle starts with 100 mL"
             }
@@ -2256,6 +2297,7 @@
           "kind": "distilled-water-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "distilled-water-bottle-2l",
             "naoh-bottle",
             "reagent-bottle",
             "sample-bottle",
@@ -2532,6 +2574,18 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of stock starts with 40 mL"
             }
@@ -2553,6 +2607,14 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
             },
             {
               "kind": "reagent-bottle",
@@ -2578,6 +2640,7 @@
           "kind": "wash-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "distilled-water-bottle-2l",
             "sample-bottle-1l",
             "wash-bottle"
           ]
@@ -2889,6 +2952,18 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of stock starts with 40 mL"
             }
@@ -2910,6 +2985,14 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
             },
             {
               "kind": "reagent-bottle",
@@ -2935,6 +3018,7 @@
           "kind": "wash-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "distilled-water-bottle-2l",
             "sample-bottle-1l",
             "wash-bottle"
           ]
@@ -3244,6 +3328,18 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             },
             {
               "kind": "dropper-bottle",
@@ -3661,6 +3757,18 @@
             },
             {
               "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
               "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             },
             {
@@ -4655,6 +4763,18 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 40 mL"
             }
@@ -4680,6 +4800,18 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             },
             {
               "kind": "dropper-bottle",
@@ -5284,6 +5416,18 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of iron(II) standard starts with 100 mL"
             }
@@ -5309,6 +5453,18 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             },
             {
               "kind": "dropper-bottle",
@@ -5585,6 +5741,18 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             }
           ],
           "kind": "sample-bottle",
@@ -5609,6 +5777,18 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             },
             {
               "kind": "dropper-bottle",
@@ -6131,6 +6311,14 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of acid starts with 120 mL"
             },
@@ -6145,6 +6333,7 @@
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
+            "unknown-acid-bottle",
             "wash-bottle"
           ]
         },
@@ -6434,6 +6623,18 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of acid starts with 100 mL"
             }
@@ -6699,6 +6900,18 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             },
             {
               "kind": "dropper-bottle",
@@ -6969,6 +7182,18 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             },
             {
               "kind": "dropper-bottle",
@@ -7651,6 +7876,14 @@
             {
               "kind": "distilled-water-bottle",
               "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-1l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             }
           ],
           "kind": "small-vial",
@@ -7851,6 +8084,14 @@
             {
               "kind": "distilled-water-bottle",
               "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-1l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             }
           ],
           "kind": "small-vial",
@@ -8016,6 +8257,14 @@
             {
               "kind": "distilled-water-bottle",
               "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-1l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             }
           ],
           "kind": "small-vial",
@@ -8139,6 +8388,14 @@
           "excludes": [
             {
               "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-1l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
               "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             }
           ],
@@ -8832,6 +9089,14 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 100 mL"
             }
@@ -8839,6 +9104,7 @@
           "kind": "distilled-water-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "distilled-water-bottle-2l",
             "naoh-bottle",
             "reagent-bottle",
             "sample-bottle",
@@ -8854,6 +9120,18 @@
             {
               "kind": "propanol-bottle",
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
             }
           ],
           "kind": "dropper-bottle",
@@ -8890,6 +9168,14 @@
             {
               "kind": "funnel-stand",
               "reason": "a funnel holds no stock"
+            },
+            {
+              "kind": "polystyrene-cup-8oz",
+              "reason": "a foam cup is a calorimeter's, not a vessel to make up and keep a stock in"
+            },
+            {
+              "kind": "hand-warmer-calorimeter",
+              "reason": "the calorimeter stand is fixed apparatus, not a beaker"
             }
           ],
           "kind": "beaker-250ml",
@@ -9043,6 +9329,18 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 100 mL"
             }
@@ -9090,6 +9388,14 @@
             {
               "kind": "funnel-stand",
               "reason": "a funnel holds no stock"
+            },
+            {
+              "kind": "polystyrene-cup-8oz",
+              "reason": "a foam cup is a calorimeter's, not a vessel to make up and keep a stock in"
+            },
+            {
+              "kind": "hand-warmer-calorimeter",
+              "reason": "the calorimeter stand is fixed apparatus, not a beaker"
             }
           ],
           "kind": "beaker-250ml",
@@ -9241,6 +9547,12 @@
         {
           "itemId": "stress-reagent-1",
           "label": "the reagent added",
+          "excludes": [
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            }
+          ],
           "kind": "dropper-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
@@ -9383,6 +9695,12 @@
         {
           "itemId": "stress-reagent-1",
           "label": "the reagent added as the stress",
+          "excludes": [
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            }
+          ],
           "kind": "dropper-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
@@ -9997,6 +10315,18 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of acid starts with 100 mL"
             }
@@ -10209,6 +10539,14 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 250 mL of water"
             },
@@ -10224,6 +10562,7 @@
           "kind": "distilled-water-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "distilled-water-bottle-2l",
             "naoh-bottle",
             "reagent-bottle",
             "sample-bottle-1l",
@@ -10376,6 +10715,14 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 250 mL of water"
             },
@@ -10391,6 +10738,7 @@
           "kind": "distilled-water-bottle",
           "allowedKinds": [
             "distilled-water-bottle",
+            "distilled-water-bottle-2l",
             "naoh-bottle",
             "reagent-bottle",
             "sample-bottle-1l",

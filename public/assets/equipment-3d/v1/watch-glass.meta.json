@@ -57,7 +57,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/watch_glass.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "c3b8fab9100aba4e4296bc67b99747b5ad15de741d44d5aa14bf6076a6b738f7",
+    "sourceHash": "2c9cadd06e9fc4f1b6186937ffa9db29d23498e6c55f62765533e0921c331f85",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

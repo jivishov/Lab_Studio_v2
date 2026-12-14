@@ -1,0 +1,2080 @@
+{
+  "id": "beverage-acidity-titration",
+  "title": "How Much Acid Is in Fruit Juice and Soft Drinks?",
+  "description": "Count drops of base to the indicator's colour change in a strong and a weak practice acid, plan the investigation and have it approved, prepare the burette with 0.10 M NaOH, then titrate two beverages twice each, reading the pH after every addition, and compare the endpoint with the curve's equivalence.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Compare strong-acid and weak-acid indicator behavior using separate uncalibrated drop-count practice trials.",
+    "Design and obtain approval for a beverage-acidity investigation with a research question, hypothesis, equipment plan, safety precautions, indicator justification, and balanced acid-base model.",
+    "Collect beverage-specific quantitative titration evidence as cumulative NaOH volume, pH, and indicator color, then distinguish endpoint from equivalence.",
+    "Calculate model-dependent beverage acid concentration and compare source-labeled replicate and class results without overstating the evidence."
+  ],
+  "safetyNotes": [
+    "Review the relevant teacher-provided SDS or MSDS information for every selected chemical before beginning.",
+    "Record at least three specific precautions supported by the reviewed safety information.",
+    "Wear instructor-required PPE and follow the instructor-approved handling protocol.",
+    "Treat sodium hydroxide as corrosive and avoid skin and eye contact according to the approved SDS.",
+    "Use only the instructor-provided disposal protocol for titrated beverage and sodium hydroxide mixtures."
+  ],
+  "equipment": [
+    "test-tube",
+    "reagent-bottle",
+    "graduated-pipette-10ml",
+    "pipette-pump",
+    "phenolphthalein-dropper",
+    "wash-bottle",
+    "waste-beaker",
+    "ring-stand-clamp",
+    "burette-50ml",
+    "erlenmeyer-flask-250ml",
+    "funnel",
+    "sample-bottle",
+    "ph-meter"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "test-tube-1",
+        "definitionId": "test-tube",
+        "label": "Fresh practice test tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analyte-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "0.10 M HCl practice solution",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.10 M HCl",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 50,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "titrant-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Standardized 0.10 M NaOH option",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.10 M NaOH",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 250,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "graduated-pipette-1",
+        "definitionId": "graduated-pipette-10ml",
+        "label": "10 mL graduated quantitative pipette",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "pipette-pump-1",
+        "definitionId": "pipette-pump",
+        "label": "Pipette pump",
+        "location": "snapZone",
+        "snapZoneId": "graduated-pipette-pump-seat",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "indicator-dropper-1",
+        "definitionId": "phenolphthalein-dropper",
+        "label": "Phenolphthalein indicator",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Phenolphthalein indicator",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "indicator-solution",
+          "volumeMl": 10
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Deionized-water wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      },
+      {
+        "id": "waste-beaker-1",
+        "definitionId": "waste-beaker",
+        "label": "Teacher-directed titration waste receiver",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analyte-bottle-2",
+        "definitionId": "reagent-bottle",
+        "label": "0.10 M acetic acid practice solution",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.10 M acetic acid",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 50,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "ring-stand-1",
+        "definitionId": "ring-stand-clamp",
+        "label": "Ring stand and burette clamp",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "burette-1",
+        "definitionId": "burette-50ml",
+        "label": "Quantitative NaOH burette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "titration-flask-1",
+        "definitionId": "erlenmeyer-flask-250ml",
+        "label": "Beverage titration flask",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "funnel-1",
+        "definitionId": "funnel",
+        "label": "Burette filling funnel",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analyte-bottle-3",
+        "definitionId": "sample-bottle",
+        "label": "Teacher-assigned beverage A",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Teacher-assigned beverage A; identity and state required",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "teacher-configured-beverage",
+          "volumeMl": 100
+        }
+      },
+      {
+        "id": "ph-meter-1",
+        "definitionId": "ph-meter",
+        "label": "pH meter and probe",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analyte-bottle-4",
+        "definitionId": "sample-bottle",
+        "label": "Teacher-assigned beverage B",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Teacher-assigned beverage B; identity and state required",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "teacher-configured-beverage",
+          "volumeMl": 100
+        }
+      }
+    ]
+  },
+  "titrationModels": [
+    {
+      "id": "practice-hcl",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "HCl",
+        "role": "acid",
+        "strength": "strong"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.1,
+      "analyteVolumeMl": 5,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    },
+    {
+      "id": "beverage-a-sample",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.0992,
+      "analyteVolumeMl": 10,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    },
+    {
+      "id": "practice-acetic",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.1,
+      "analyteVolumeMl": 5,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    },
+    {
+      "id": "beverage-b-sample",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.0992,
+      "analyteVolumeMl": 10,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ],
+  "actions": [
+    {
+      "id": "submit-research-question-hypothesis",
+      "verb": "observe",
+      "label": "Submit a beverage-acidity research question and hypothesis",
+      "parameters": {
+        "note": "State a testable beverage-acid question and a hypothesis that predicts a measurable comparison before viewing quantitative results.",
+        "tag": "question-hypothesis",
+        "inputMode": "text",
+        "inputLabel": "Research question and testable hypothesis"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Submit a beverage-acidity research question and hypothesis: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Submit a beverage-acidity research question and hypothesis recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "question-hypothesis"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "question-hypothesis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "submit-variables-equipment-plan",
+      "verb": "observe",
+      "label": "Submit variables, equipment, and labeled setup plan",
+      "parameters": {
+        "note": "Identify independent, dependent, and controlled variables; select the beverage or beverages, choose 0.10 M or 0.25 M NaOH, propose the aliquot, increments, measurements, and apparatus; and label analyte, titrant, burette, flask, quantitative pipette, indicator, and pH probe in the setup plan.",
+        "tag": "equipment-plan",
+        "inputMode": "text",
+        "inputLabel": "Variables, equipment, and labeled setup plan"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Submit variables, equipment, and labeled setup plan: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Submit variables, equipment, and labeled setup plan recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "equipment-plan"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "equipment-plan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "record-three-safety-precautions",
+      "verb": "observe",
+      "label": "Record at least three SDS-supported safety precautions",
+      "parameters": {
+        "note": "Preserve at least three specific precautions connected to the reviewed teacher-provided SDS or MSDS information for the selected chemicals.",
+        "tag": "three-safety-precautions",
+        "inputMode": "text",
+        "inputLabel": "Three or more source-supported safety precautions"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record at least three SDS-supported safety precautions: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record at least three SDS-supported safety precautions recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "three-safety-precautions"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "three-safety-precautions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "submit-acid-models-indicator-justification",
+      "verb": "observe",
+      "label": "Submit balanced acid models and indicator justification",
+      "parameters": {
+        "note": "For every proposed beverage acid model, write the balanced neutralization equation, identify the analyte-to-NaOH ratio, and justify the indicator transition range relative to expected equivalence behavior and sample color.",
+        "tag": "stoichiometry-indicator",
+        "inputMode": "text",
+        "inputLabel": "Balanced acid models, ratios, and indicator justification"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Submit balanced acid models and indicator justification: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Submit balanced acid models and indicator justification recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "stoichiometry-indicator"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "stoichiometry-indicator"
+          }
+        ]
+      }
+    },
+    {
+      "id": "record-teacher-approval",
+      "verb": "observe",
+      "label": "Obtain and record teacher approval",
+      "parameters": {
+        "note": "Only after the instructor has approved the plan, preserve the approval and the configured beverage identities, acid models, stoichiometry, degassing, aliquots, selected NaOH concentration, indicators, increments, replicates, endpoint, tolerances, instrument protocols, and disposal.",
+        "tag": "teacher-approval",
+        "inputMode": "choice",
+        "inputLabel": "Obtain and record teacher approval",
+        "inputOptions": [
+          "Teacher approved"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Obtain and record teacher approval: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Obtain and record teacher approval: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "teacher-approval"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "teacher-approval"
+          },
+          {
+            "domain": "approval",
+            "reference": "teacher-approval"
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare-class-data-with-provenance",
+      "verb": "observe",
+      "label": "Compare source-labeled class data",
+      "parameters": {
+        "note": "Append results from three groups or the instructor as required. Preserve group, beverage, sample state, replicate, NaOH molarity, aliquot, indicator, acid model, and calculation basis before comparing trends.",
+        "tag": "class-data",
+        "inputMode": "text",
+        "inputLabel": "Source-labeled class data and comparison"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Compare source-labeled class data: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Compare source-labeled class data recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "class-data"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "class-data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "submit-postlab-reasoning",
+      "verb": "observe",
+      "label": "Submit postlab reasoning and evidence limits",
+      "parameters": {
+        "note": "Address degassing for cola, strong-versus-weak acid practice, indicator choice and color interference, endpoint versus equivalence, stoichiometric calculation, replicate uncertainty, class comparison, procedural improvement, and unsupported health or product claims.",
+        "tag": "postlab",
+        "inputMode": "text",
+        "inputLabel": "Postlab reasoning, uncertainty, and evidence limits"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Submit postlab reasoning and evidence limits: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Submit postlab reasoning and evidence limits recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "postlab"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "postlab"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "drop-count-practice--start",
+    "nodes": [
+      {
+        "id": "submit-research-question-hypothesis-node",
+        "type": "observation",
+        "title": "Submit a beverage-acidity research question and hypothesis",
+        "description": "State a testable beverage-acid question and a hypothesis that predicts a measurable comparison before viewing quantitative results.",
+        "actionId": "submit-research-question-hypothesis",
+        "config": {},
+        "validation": [
+          {
+            "id": "submit-research-question-hypothesis-node-done",
+            "type": "notebookEntry",
+            "label": "Submit a beverage-acidity research question and hypothesis was completed.",
+            "notebookTag": "question-hypothesis"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Submit a beverage-acidity research question and hypothesis complete.",
+          "retry": "Review Submit a beverage-acidity research question and hypothesis and try again."
+        }
+      },
+      {
+        "id": "submit-variables-equipment-plan-node",
+        "type": "observation",
+        "title": "Submit variables, equipment, and labeled setup plan",
+        "description": "Identify independent, dependent, and controlled variables; select the beverage or beverages, choose 0.10 M or 0.25 M NaOH, propose the aliquot, increments, measurements, and apparatus; and label analyte, titrant, burette, flask, quantitative pipette, indicator, and pH probe in the setup plan.",
+        "actionId": "submit-variables-equipment-plan",
+        "config": {},
+        "validation": [
+          {
+            "id": "submit-variables-equipment-plan-node-done",
+            "type": "notebookEntry",
+            "label": "Submit variables, equipment, and labeled setup plan was completed.",
+            "notebookTag": "equipment-plan"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Submit variables, equipment, and labeled setup plan complete.",
+          "retry": "Review Submit variables, equipment, and labeled setup plan and try again."
+        }
+      },
+      {
+        "id": "record-three-safety-precautions-node",
+        "type": "observation",
+        "title": "Record at least three SDS-supported safety precautions",
+        "description": "Preserve at least three specific precautions connected to the reviewed teacher-provided SDS or MSDS information for the selected chemicals.",
+        "actionId": "record-three-safety-precautions",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-three-safety-precautions-node-done",
+            "type": "notebookEntry",
+            "label": "Record at least three SDS-supported safety precautions was completed.",
+            "notebookTag": "three-safety-precautions"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record at least three SDS-supported safety precautions complete.",
+          "retry": "Review Record at least three SDS-supported safety precautions and try again."
+        }
+      },
+      {
+        "id": "submit-acid-models-indicator-justification-node",
+        "type": "observation",
+        "title": "Submit balanced acid models and indicator justification",
+        "description": "For every proposed beverage acid model, write the balanced neutralization equation, identify the analyte-to-NaOH ratio, and justify the indicator transition range relative to expected equivalence behavior and sample color.",
+        "actionId": "submit-acid-models-indicator-justification",
+        "config": {},
+        "validation": [
+          {
+            "id": "submit-acid-models-indicator-justification-node-done",
+            "type": "notebookEntry",
+            "label": "Submit balanced acid models and indicator justification was completed.",
+            "notebookTag": "stoichiometry-indicator"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Submit balanced acid models and indicator justification complete.",
+          "retry": "Review Submit balanced acid models and indicator justification and try again."
+        }
+      },
+      {
+        "id": "record-teacher-approval-node",
+        "type": "observation",
+        "title": "Obtain and record teacher approval",
+        "description": "Only after the instructor has approved the plan, preserve the approval and the configured beverage identities, acid models, stoichiometry, degassing, aliquots, selected NaOH concentration, indicators, increments, replicates, endpoint, tolerances, instrument protocols, and disposal.",
+        "actionId": "record-teacher-approval",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-teacher-approval-node-done",
+            "type": "notebookEntry",
+            "label": "Obtain and record teacher approval was completed.",
+            "notebookTag": "teacher-approval"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Obtain and record teacher approval complete.",
+          "retry": "Review Obtain and record teacher approval and try again."
+        }
+      },
+      {
+        "id": "compare-class-data-with-provenance-node",
+        "type": "observation",
+        "title": "Compare source-labeled class data",
+        "description": "Append results from three groups or the instructor as required. Preserve group, beverage, sample state, replicate, NaOH molarity, aliquot, indicator, acid model, and calculation basis before comparing trends.",
+        "actionId": "compare-class-data-with-provenance",
+        "config": {},
+        "validation": [
+          {
+            "id": "compare-class-data-with-provenance-node-done",
+            "type": "notebookEntry",
+            "label": "Compare source-labeled class data was completed.",
+            "notebookTag": "class-data"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Compare source-labeled class data complete.",
+          "retry": "Review Compare source-labeled class data and try again."
+        }
+      },
+      {
+        "id": "submit-postlab-reasoning-node",
+        "type": "observation",
+        "title": "Submit postlab reasoning and evidence limits",
+        "description": "Address degassing for cola, strong-versus-weak acid practice, indicator choice and color interference, endpoint versus equivalence, stoichiometric calculation, replicate uncertainty, class comparison, procedural improvement, and unsupported health or product claims.",
+        "actionId": "submit-postlab-reasoning",
+        "config": {},
+        "validation": [
+          {
+            "id": "submit-postlab-reasoning-node-done",
+            "type": "notebookEntry",
+            "label": "Submit postlab reasoning and evidence limits was completed.",
+            "notebookTag": "postlab"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Submit postlab reasoning and evidence limits complete.",
+          "retry": "Review Submit postlab reasoning and evidence limits and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "submit-research-question-hypothesis-node",
+        "to": "submit-variables-equipment-plan-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "submit-variables-equipment-plan-node",
+        "to": "record-three-safety-precautions-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "record-three-safety-precautions-node",
+        "to": "submit-acid-models-indicator-justification-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "submit-acid-models-indicator-justification-node",
+        "to": "record-teacher-approval-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "compare-class-data-with-provenance-node",
+        "to": "submit-postlab-reasoning-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "drop-count-practice",
+      "techniqueId": "drop-count-practice-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "analyte-bottle-1"
+              },
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "test-tube-1"
+              }
+            ]
+          },
+          "indicator-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "indicator-dropper-1",
+                "definitionId": "phenolphthalein-dropper",
+                "instanceId": "indicator-dropper-1"
+              }
+            ]
+          },
+          "reaction-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "test-tube-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "test-tube-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "practice-hcl": "practice-hcl"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 5,
+          "indicatorVolumeMl": 0.1,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2,
+          "indicatorStartPh": 8.2,
+          "indicatorStrongPh": 10
+        }
+      }
+    },
+    {
+      "instanceId": "drop-count-practice-2",
+      "techniqueId": "drop-count-practice-3d_f32aad62",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "analyte-bottle-2"
+              },
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "test-tube-1"
+              }
+            ]
+          },
+          "indicator-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "indicator-dropper-1",
+                "definitionId": "phenolphthalein-dropper",
+                "instanceId": "indicator-dropper-1"
+              }
+            ]
+          },
+          "reaction-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "test-tube-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "test-tube-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "practice-hcl": "practice-acetic"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 5,
+          "indicatorVolumeMl": 0.1,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2,
+          "indicatorStartPh": 8.2,
+          "indicatorStrongPh": 10
+        }
+      }
+    },
+    {
+      "instanceId": "burette-preparation",
+      "techniqueId": "burette-preparation-3d_4b9f1ea4",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "burette-support": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ring-stand-1",
+                "definitionId": "ring-stand-clamp",
+                "instanceId": "ring-stand-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "conditioningVolumeMl": 1
+        }
+      }
+    },
+    {
+      "instanceId": "ph-curve-titration",
+      "techniqueId": "ph-curve-titration-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "analyte-bottle-3"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "indicator-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "indicator-dropper-1",
+                "definitionId": "phenolphthalein-dropper",
+                "instanceId": "indicator-dropper-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-meter-1",
+                "definitionId": "ph-meter",
+                "instanceId": "ph-meter-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "beverage-a-sample": "beverage-a-sample"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 10,
+          "indicatorVolumeMl": 0.1,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2,
+          "indicatorStartPh": 8.2,
+          "indicatorStrongPh": 10
+        }
+      }
+    },
+    {
+      "instanceId": "ph-curve-titration-2",
+      "techniqueId": "ph-curve-titration-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "analyte-bottle-3"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "indicator-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "indicator-dropper-1",
+                "definitionId": "phenolphthalein-dropper",
+                "instanceId": "indicator-dropper-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-meter-1",
+                "definitionId": "ph-meter",
+                "instanceId": "ph-meter-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "beverage-a-sample": "beverage-a-sample"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 10,
+          "indicatorVolumeMl": 0.1,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2,
+          "indicatorStartPh": 8.2,
+          "indicatorStrongPh": 10
+        }
+      }
+    },
+    {
+      "instanceId": "ph-curve-titration-3",
+      "techniqueId": "ph-curve-titration-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "analyte-bottle-4"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "indicator-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "indicator-dropper-1",
+                "definitionId": "phenolphthalein-dropper",
+                "instanceId": "indicator-dropper-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-meter-1",
+                "definitionId": "ph-meter",
+                "instanceId": "ph-meter-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "beverage-a-sample": "beverage-b-sample"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 10,
+          "indicatorVolumeMl": 0.1,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2,
+          "indicatorStartPh": 8.2,
+          "indicatorStrongPh": 10
+        }
+      }
+    },
+    {
+      "instanceId": "ph-curve-titration-4",
+      "techniqueId": "ph-curve-titration-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "analyte-bottle-4"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "indicator-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "indicator-dropper-1",
+                "definitionId": "phenolphthalein-dropper",
+                "instanceId": "indicator-dropper-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-meter-1",
+                "definitionId": "ph-meter",
+                "instanceId": "ph-meter-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "beverage-a-sample": "beverage-b-sample"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 10,
+          "indicatorVolumeMl": 0.1,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2,
+          "indicatorStartPh": 8.2,
+          "indicatorStrongPh": 10
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "technique-port",
+    "instanceId": "drop-count-practice",
+    "portId": "entry"
+  },
+  "compositionConnections": [
+    {
+      "id": "drop-count-practice-to-drop-count-practice-2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "drop-count-practice",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "drop-count-practice-2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "drop-count-practice-2-to-submit-research-question-hypothesis-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "drop-count-practice-2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "submit-research-question-hypothesis-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "record-teacher-approval-node-to-burette-preparation",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "record-teacher-approval-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "burette-preparation",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "burette-preparation-to-ph-curve-titration",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "burette-preparation",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "ph-curve-titration",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "ph-curve-titration-to-ph-curve-titration-2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "ph-curve-titration",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "ph-curve-titration-2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "ph-curve-titration-2-to-ph-curve-titration-3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "ph-curve-titration-2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "ph-curve-titration-3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "ph-curve-titration-3-to-ph-curve-titration-4",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "ph-curve-titration-3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "ph-curve-titration-4",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "ph-curve-titration-4-to-compare-class-data-with-provenance-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "ph-curve-titration-4",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "compare-class-data-with-provenance-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}
