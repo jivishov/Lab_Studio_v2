@@ -46,7 +46,16 @@ before you build it.
        only Emil can add). None of these checks needs it, and `.env.development.local` covers the dev server.
      - Not tried: Blender (not installed) and a browser look. Chrome is at `/usr/bin/google-chrome`, as
        `START_HERE.md` says.
-  2. For Emil item 7 of `../evidence/C3D_VERIFICATION_2026-11-30.md`: correct
+  2. **DONE 2026-12-14 by the first cloud session (same branch and pull request as item 1).** The instructions
+     file has a dated note at its top saying what changed and why. Section 6 opens each part from its S19
+     experiment with "Preview from here", with a table of the four experiment files and part titles, and says how to
+     open the Notebook in the preview (the N key, since the preview hides the Notebook button). The two counts of
+     test files say 88. The file was also out of date in three expectations, now corrected in looks 1 and 2: the
+     burette drains through its stopcock in its clamp (`ffbd437`), the pH curve part reads the burette and picks the
+     equivalence volume to 0.01 mL (`ec2031e`), and the Notebook keeps two decimal places for a burette reading (F2,
+     `d083de6`). Every button name and part title in the new steps was checked against the code and the
+     experiment files. Nothing was run in a browser. The verification note's item 7 is marked corrected.
+     For Emil item 7 of `../evidence/C3D_VERIFICATION_2026-11-30.md`: correct
      `OPUS_VERIFICATION_INSTRUCTIONS_2026-11-29.md` in this folder (its route `#/3d/technique/<id>` does not open
      library parts, and `src/studio3d` has 88 test files, not 89). Open a library part as that note's Part B did:
      Studio 3D, "Open…", "Open a file…", the experiment file from `../evidence/` (`S19_*.experiment.json`), then
