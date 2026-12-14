@@ -192,11 +192,11 @@ const READINGS = [...PRACTICES.map((part) => [`${part}--aliquot`, 5]), ...TRIALS
   [`${part}--aliquot`, 10], [`${part}--final-reading`, 10.12], [`${part}--ph-reading`, 10.4]])];
 /**
  * Each trial's acid concentration, worked back from its equivalence volume. The equivalence volume is picked from the
- * curve to the field's 0.05 mL step (M11, `fd0e610`; kept at 0.05 mL by the 0.01 mL deliveries' decision, `322d5b3`):
- * the 9.92 mL endpoint is picked as 9.90 mL, so 0.10 M × 9.90 mL ÷ 10 mL = 0.0990 M, 0.2% under the lab's 0.0992 M,
- * and the calculation still passes (test triage, 2026-11-28).
+ * curve to the field's step, 0.01 mL since the burette in this part is read to its 0.01 mL additions (2026-12-13; it
+ * was 0.05 mL, which picked 9.90 mL and gave 0.0990 M): the 9.92 mL endpoint is picked as 9.92 mL, so
+ * 0.10 M × 9.92 mL ÷ 10 mL = 0.0992 M, the lab's own concentration.
  */
-const RESULTS = TRIALS.map((part) => [`${part}--acid-concentration`, 0.099, true]);
+const RESULTS = TRIALS.map((part) => [`${part}--acid-concentration`, 0.0992, true]);
 /** The branches no default answer takes, in every practice and trial, as the 3D check reports them. */
 const UNCHECKED = [
   ...PRACTICES.map((part) => `${part}--deliver-decide`),

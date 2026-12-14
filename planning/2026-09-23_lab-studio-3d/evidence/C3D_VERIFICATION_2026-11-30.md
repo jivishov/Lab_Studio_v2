@@ -136,22 +136,24 @@ finish, and anything in 2D.
 
 ## For Emil
 
-Most important first. Nothing below has been changed; each needs your yes.
+Most important first. Each needed your yes; what has been done since is noted on the item.
 
 1. **F2, the Notebook's burette decimals.** A student who copies the Notebook's Measurements gets 10.1 mL for a
    reading made to 10.12 mL. Recommendation: the 3D-only fix in `readingText.ts` (fall back to the instrument's
-   catalogue precision), with one narrow test for the burette.
+   catalogue precision), with one narrow test for the burette. Fixed on 2026-11-30 at Emil's request; see F2 above.
 2. **Item 9, the burette-reading rule (facts only, not judged).** The final reading recorded is 10.12 mL, not on
    the 0.05 mL grid of the `DECISIONS.md` row. The equivalence field accepted 9.92 mL although its authored step is
    0.05 mL, because no step is drawn or checked anywhere (`actionInputs.ts`, lines 147-182). Recommendation: decide
    item 9 knowing that today the step is only a hint to the author; if a grid matters, checking it belongs in the
-   runtime, which 2D shares.
+   runtime, which 2D shares. Decided on 2026-12-13 by Emil ("0.01 mL in that part"): in Titrate an Acid and Record
+   its pH Curve, which adds 0.01 mL at a time, the burette is read and the equivalence volume picked to 0.01 mL; the
+   other titration parts keep 0.05 mL, and the runtime is unchanged (`DECISIONS.md`, row of that date).
 3. **F1, the Examine card in the Studio preview.** Teachers previewing see values one letter per line.
    Recommendation: scope the rule in `studio3d-studio.css`, line 253, to the inspector. One CSS selector, no 2D
-   effect.
+   effect. Fixed on 2026-12-13 at Emil's request; see F1 above.
 4. **F3, contents names that repeat "+ 0.10 M NaOH".** Recommendation: collapse repeated parts for display in
    `runtimeToScene.ts`'s `formatContentLabel`, and leave the runtime's merge (`reducer.ts`, line 641) alone, since
-   2D shares it.
+   2D shares it. Fixed on 2026-12-13 at Emil's request; see F3 above.
 5. **The burette is carried out of its clamp to drain.** A real burette drains through its stopcock while clamped.
    Recommendation: give `burette_50ml` the "stopcock" pour style the separatory funnel uses, through the Blender
    pipeline, and look at the drain again. Done on 2026-12-13 at Emil's request; see the observation above.

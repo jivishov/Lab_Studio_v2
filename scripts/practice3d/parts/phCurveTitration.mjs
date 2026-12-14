@@ -30,8 +30,9 @@ const MODEL = "beverage-a-sample";
 const trial = titrationTrial({
   modelId: MODEL,
   mode: "curve",
-  // Additions in 0.01 mL steps, as split drops; the readings stay at 0.05 mL (M11). On a 0.05 mL grid the curve jumps
-  // from pH 7.45 at 9.90 mL to 10.18 at 9.95 mL, past the faint pink, so no trial could stop at it (you, 2026-11-28).
+  // Additions in 0.01 mL steps, as split drops. On a 0.05 mL grid the curve jumps from pH 7.45 at 9.90 mL to 10.18 at
+  // 9.95 mL, past the faint pink, so no trial could stop at it (you, 2026-11-28). The burette is read, and the
+  // equivalence volume picked, to 0.01 mL too, since the trial ends between 0.05 mL marks (you, 2026-12-13).
   deliveryStepMl: 0.01,
   aliquot: {
     label: "Measure the acid aliquot",

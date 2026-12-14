@@ -597,7 +597,8 @@ export const pourMeasured = (id, label, tool, toolKind, measurementId, evidence,
  * `aliquot` says how the aliquot is measured: the item it comes from, the glassware that measures it, their kinds,
  * the slot holding its volume and the step's words. `calculate` is the trial's own result, as an action and its node.
  * `deliveryStepMl` is the step of each addition the student types: one drop, 0.05 mL, unless a trial needs split
- * drops (the pH curve, 2026-11-28).
+ * drops (the pH curve, 2026-11-28). The burette is read, and an equivalence volume picked, to the same step, never
+ * coarser than 0.05 mL: a trial that adds 0.01 mL at a time ends between the 0.05 mL marks (you, 2026-12-13).
  * Returns the steps, their nodes in order (the retry path last), the branching edges and the atomless steps' effects;
  * the trial ends at the last rinse's pour, `exitNodeId`.
  */
@@ -608,6 +609,8 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", de
   /** Whether the pH is read and noted after every addition, from before the first one. */
   const readsPh = curve || formal;
   const meter = formal ? FORMAL_METER : curve ? CURVE_METER : acidBase ? ACID_BASE_METER : undefined;
+  /** What the burette is read to: its 0.05 mL catalogue precision (C24, M11), or a finer delivery step. */
+  const readingStepMl = Math.min(0.05, deliveryStepMl);
   const op = (id, label, o, extra, roles, success) => operation(id, label, modelId, o, extra, roles, success, meter);
 
   const loop = ["deliver", "deliver-mix", "deliver-observe", ...(readsPh ? ["deliver-read-ph"] : []), "deliver-record-point", "deliver-decide"];
@@ -786,7 +789,7 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", de
   node("read-initial-burette", "Read the initial burette level", "Read the burette at the bottom of the meniscus, with your eye level with it."));
   add({ ...op("record-initial-burette", "Record the initial burette reading", "record-initial", { measurementId: INITIAL },
     BURETTE_AND_FLASK, "Initial burette reading recorded."), atomId: "atom.record.titration-record-initial", verb: "record" },
-  node("record-initial-burette", "Record the initial burette reading", "Record the initial reading to 0.05 mL."));
+  node("record-initial-burette", "Record the initial burette reading", `Record the initial reading to ${readingStepMl} mL.`));
   /** One addition of titrant, in an amount the student types; `extra` is the step's own. */
   const deliver = (id, description, extra = {}) => add({ ...op(id, "Deliver one student-selected titrant increment", "deliver", {
     inputMode: "numeric",
@@ -796,7 +799,7 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", de
     inputMinExclusive: true,
     inputMax: "{{config.maximumIncrementMl}}",
     // The burette reads to 0.05 mL, its catalogue precision (C24); one drop is about that much (M11, 2026-11-27).
-    // A trial may deliver in finer steps, as split drops (`deliveryStepMl`); its readings stay at 0.05 mL.
+    // A trial may deliver in finer steps, as split drops (`deliveryStepMl`), and is then read to that step too.
     inputStep: deliveryStepMl,
     inputLabel: "Addition in mL (smaller drops near endpoint)",
     ...extra,
@@ -1010,7 +1013,7 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", de
   }
   add({ ...op("record-final-burette", "Record the final burette reading", "record-final", { measurementId: FINAL },
     BURETTE_AND_FLASK, "Final burette reading recorded."), atomId: "atom.record.titration-record-final", verb: "record" },
-  node("record-final-burette", "Record the final burette reading", "Record the final reading to 0.05 mL."));
+  node("record-final-burette", "Record the final burette reading", `Record the final reading to ${readingStepMl} mL.`));
   if (curve) {
     deliver("deliver-post", "Keep adding titrant past the endpoint, in amounts you choose, to record the rest of the curve.", { allowPostEndpoint: true });
     mix("deliver-mix-post");
@@ -1035,7 +1038,8 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", de
       inputMin: 0,
       inputMinExclusive: true,
       inputMax: 45,
-      inputStep: 0.05,
+      // To what the burette is read: 0.01 mL in the pH curve, whose 9.92 mL endpoint has no 0.05 mL mark (2026-12-13).
+      inputStep: readingStepMl,
       inputLabel: "Equivalence volume selected from the recorded pH curve (mL)",
       calculationId: CONCENTRATION,
     }, BURETTE_AND_FLASK, "Equivalence volume selected."),
