@@ -125,10 +125,17 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     findings: unchecked(18),
   },
   "molar-volume-of-hydrogen": { line: "ok   Molar Volume of Hydrogen (molar-volume-of-hydrogen): completes in 21 steps", findings: [] },
-  // The rainbow display's cobalt parts, with the same known "appears" gap (M14) where each portion is poured.
+  // The rainbow display's cobalt parts, with the same known "appears" gap (M14) where each portion is poured; the cold
+  // trial (G8) added by S24-build-3.
   "le-chatelier-cobalt-chloride": {
-    line: "ok   Le Chatelier's Principle with Cobalt Chloride (le-chatelier-cobalt-chloride): completes in 20 steps; 4 warnings",
-    findings: ["cobalt-portion", "cobalt-water", "cobalt-chloride", "cobalt-hot"].map((trial) => `warning appears ${trial}--take-portion-node`),
+    line: "ok   Le Chatelier's Principle with Cobalt Chloride (le-chatelier-cobalt-chloride): completes in 23 steps; 5 warnings",
+    findings: ["cobalt-portion", "cobalt-water", "cobalt-chloride", "cobalt-hot", "cobalt-cold"].map((trial) => `warning appears ${trial}--take-portion-node`),
+  },
+  // S24-build-3, design batch 2, with Heat a Solid to Constant Mass (G6) and Calculate from Earlier Results (G1).
+  "percent-water-in-a-hydrate": { line: "ok   Percent Water in a Hydrate (percent-water-in-a-hydrate): completes in 41 steps", findings: [] },
+  "heating-sodium-hydrogen-carbonate": {
+    line: "ok   Which Equation Describes Heating Sodium Hydrogen Carbonate? (heating-sodium-hydrogen-carbonate): completes in 41 steps",
+    findings: [],
   },
 };
 

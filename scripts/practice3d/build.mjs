@@ -126,7 +126,9 @@ const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromato
   // S24-build-1 (2026-12-14): design batch 1 (plan/designs/).
   "limiting-reactant-calcium-carbonate", "acetic-acid-in-vinegar",
   // S24-build-2 (2026-12-14): design batches 1 and 2, with the parts S24-parts-1 built.
-  "standardize-naoh-with-khp", "molar-volume-of-hydrogen", "le-chatelier-cobalt-chloride"];
+  "standardize-naoh-with-khp", "molar-volume-of-hydrogen", "le-chatelier-cobalt-chloride",
+  // S24-build-3 (2026-12-14): design batch 2, with the parts S24-parts-2 built.
+  "percent-water-in-a-hydrate", "heating-sodium-hydrogen-carbonate"];
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const check = process.argv.includes("--check");

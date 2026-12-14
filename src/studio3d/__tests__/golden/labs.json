@@ -182,10 +182,24 @@
     "endState": "75b2559abe944cfab7086784fc1b402bc6eabc45ba87d7cc9f45c5e6b17ade03"
   },
   "le-chatelier-cobalt-chloride": {
-    "sha256": "acf61d2b3e01a5cd873a60917f62d9cae5d6caaee73e9101561a16fe64086de3",
-    "steps": 20,
-    "benchItems": 12,
-    "completedSteps": 20,
-    "endState": "5613acfd999da9ef54684b697ed6a58472ee30a41c6309dc35b4ef9ccedd356b"
+    "sha256": "4bd71ffed1f07e2c6f3a5dd3891c8588da1f6ad8da640d49b39274757ca4cbcc",
+    "steps": 23,
+    "benchItems": 14,
+    "completedSteps": 23,
+    "endState": "e04ac11eb1c08fcfa63caa36eb25a81bfcc2ff2258d60bcb6bc1104bd3ba78a0"
+  },
+  "percent-water-in-a-hydrate": {
+    "sha256": "10f9b9f6ff7f5c3e7e5c760474a3096efa01fba3ccae4afde92cbc5e1218d78e",
+    "steps": 41,
+    "benchItems": 11,
+    "completedSteps": 41,
+    "endState": "f4ed780ba9c4e758b64caa229defc362a87e9fe1207b7af11dc0df574e2df445"
+  },
+  "heating-sodium-hydrogen-carbonate": {
+    "sha256": "0f34b97a9d5d84d3dae2ca00f9dde1628c69c52d9f0c9f93cd97ceaf72f88220",
+    "steps": 41,
+    "benchItems": 11,
+    "completedSteps": 41,
+    "endState": "613bafc666c0819504cbdb0a8c64d6f4edb26e76fcf6275bd3435bdb94f25141"
   }
 }

@@ -18,6 +18,7 @@
     { "symbol": "Cl", "name": "chlorine", "atomicMass": 35.453, "printed": "35.453(2)", "source": "iupac-2007" },
     { "symbol": "K", "name": "potassium", "atomicMass": 39.0983, "printed": "39.0983(1)", "source": "iupac-2007" },
     { "symbol": "Ca", "name": "calcium", "atomicMass": 40.078, "printed": "40.078(4)", "source": "iupac-2007" },
+    { "symbol": "Cu", "name": "copper", "atomicMass": 63.546, "printed": "63.546(3)", "source": "iupac-2007" },
     { "symbol": "Ba", "name": "barium", "atomicMass": 137.327, "printed": "137.327(7)", "source": "iupac-2007" }
   ]
 }

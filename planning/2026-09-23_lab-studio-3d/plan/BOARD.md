@@ -30,6 +30,12 @@ Generated 2026-12-14 23:11 by tools/board.mjs. Do not edit; edit the status file
   - Next step: Emil reviews the pull request and answers the two questions in `plan/designs/gap-mix-solutions-calorimeter.md`. A build package (S24-acids-bases and the rest) ships the experiments from the updated drafts.
   - Waiting on: Emil, for G4 (a runtime addition)
   - Merge it into the main line from seat A at a commit point (WORKING_RULES.md, "The two seats").
+- **S24-parts-2 Parts library for the second design batch's gaps**: ready to merge. Owner: cloud session (branch claude/c3d-s24-parts-2), started 2026-12-14 18:00 UTC. Updated: 2026-12-14 19:15 UTC.
+  - Seat: cloud  branch claude/c3d-s24-parts-2
+  - Last commit: see git log, "[S24-parts-2] Status and evidence"
+  - Next step: Emil reviews the pull request and answers the questions below and in `plan/designs/gap-blue-solid-look.md` and `plan/designs/gap-heated-residue-contents.md`. A build package ships the hydrate, sodium hydrogen carbonate and (later) Hess's law experiments from the updated drafts, and adds the cold trial to Le Chatelier.
+  - Waiting on: Emil, for G11 (shared visual-state data) and the heated residue's contents (a runtime addition)
+  - Merge it into the main line from seat A at a commit point (WORKING_RULES.md, "The two seats").
 - **S24 New experiments from parts that exist**: in progress. Owner: its packages, one cloud session each; see status/S24-*.md. Updated: 2026-12-14 12:21.
   - Seat: cloud, one branch and pull request per package
   - Last commit: none
@@ -112,3 +118,4 @@ None.
 
 - status/S24-build-1.md has an unknown State: "done, waiting for emil's review".
 - status/S24-build-2.md has an unknown State: "done, waiting for emil's review".
+- status/S24-build-3.md has an unknown State: "done, waiting for emil's review".

@@ -3911,7 +3911,7 @@
   {
     "id": "le-chatelier-cobalt-chloride",
     "title": "Le Chatelier's Principle with Cobalt Chloride",
-    "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, and warming in a hot water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
+    "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, warming in a hot water bath, and cooling in an ice-water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
     "file": "le-chatelier-cobalt-chloride.json",
     "parts": [
       {
@@ -3955,8 +3955,14 @@
         "techniqueTitle": "Heat an Equilibrium Mixture"
       },
       {
+        "instanceId": "cobalt-cold",
+        "techniqueId": "cool-trial-3d",
+        "title": "Cobalt chloride in the ice-water bath",
+        "techniqueTitle": "Cool an Equilibrium Mixture"
+      },
+      {
         "instanceId": "bath-conditions",
-        "title": "The hot bath",
+        "title": "The baths",
         "nodeIds": [
           "check-bath-conditions-node"
         ]
@@ -3976,5 +3982,276 @@
     "topic": "Equilibrium",
     "minutes": 40,
     "level": "Standard"
+  },
+  {
+    "id": "percent-water-in-a-hydrate",
+    "title": "Percent Water in a Hydrate",
+    "description": "Heat a weighed sample of copper(II) sulfate pentahydrate, blue in the lab, to constant mass as its water leaves, and work out the percent of water and the number of waters per formula unit.",
+    "file": "percent-water-in-a-hydrate.json",
+    "parts": [
+      {
+        "instanceId": "before",
+        "title": "Before you heat",
+        "nodeIds": [
+          "put-on-goggles-node",
+          "predict-colour-node"
+        ]
+      },
+      {
+        "instanceId": "heat-hydrate",
+        "techniqueId": "heat-to-constant-mass-3d_7065c37a",
+        "title": "Heat the hydrate to constant mass",
+        "techniqueTitle": "Heat a Solid to Constant Mass"
+      },
+      {
+        "instanceId": "after-heating",
+        "title": "After heating",
+        "nodeIds": [
+          "colour-after-node"
+        ]
+      },
+      {
+        "instanceId": "percent-water",
+        "techniqueId": "result-calculation-3d_02b98add",
+        "title": "Work out the percent of water",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "waters-per-formula",
+        "techniqueId": "result-calculation-3d_21d0a544",
+        "title": "Work out the waters per formula unit",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "formula",
+        "title": "Write the formula",
+        "nodeIds": [
+          "write-formula-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "crucibleMassG",
+        "label": "Empty crucible and lid's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 25,
+        "help": "What the balance shows for the clean, dry, cool crucible with its lid (the heating part's default).",
+        "targets": [
+          {
+            "instanceId": "heat-hydrate",
+            "slotId": "crucibleMassG"
+          }
+        ]
+      },
+      {
+        "id": "sampleMassG",
+        "label": "Planned sample mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 2,
+        "help": "About this much hydrate is tapped into the crucible; the vial holds 2.5 g.",
+        "targets": [
+          {
+            "instanceId": "heat-hydrate",
+            "slotId": "sampleMassG"
+          }
+        ]
+      },
+      {
+        "id": "residueMassG",
+        "label": "Mass after heating (the model's value)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 1.2785,
+        "help": "What the sample weighs once all its water is gone. 2.000 g of CuSO4·5H2O (249.685 g/mol) leaves 2.000 × 159.6086 ÷ 249.685 = 1.2785 g of CuSO4. Change it with the planned sample.",
+        "targets": [
+          {
+            "instanceId": "heat-hydrate",
+            "slotId": "residueMassG"
+          }
+        ]
+      },
+      {
+        "id": "warmMinutes",
+        "label": "Gentle warming",
+        "unit": "min",
+        "kind": "number",
+        "defaultValue": 2,
+        "help": "How long the crucible is warmed gently, lid askew, before the heating.",
+        "targets": [
+          {
+            "instanceId": "heat-hydrate",
+            "slotId": "warmMinutes"
+          }
+        ]
+      },
+      {
+        "id": "heatingMinutes",
+        "label": "Each heating",
+        "unit": "min",
+        "kind": "number",
+        "defaultValue": 10,
+        "help": "The two heatings last the same time.",
+        "targets": [
+          {
+            "instanceId": "heat-hydrate",
+            "slotId": "heatingMinutes"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "fields": [
+          "sampleMassG"
+        ],
+        "plus": 0,
+        "atMost": 2.5,
+        "message": "The vial holds 2.5 g of hydrate: plan a smaller sample."
+      },
+      {
+        "fields": [
+          "residueMassG"
+        ],
+        "plus": 0,
+        "atMost": "sampleMassG",
+        "message": "The solid cannot weigh more after heating than before: its water only leaves."
+      }
+    ],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 45,
+    "level": "Introductory"
+  },
+  {
+    "id": "heating-sodium-hydrogen-carbonate",
+    "title": "Which Equation Describes Heating Sodium Hydrogen Carbonate?",
+    "description": "Heat a weighed sample of sodium hydrogen carbonate (baking soda) to constant mass, and use the mass of solid left to decide which of three balanced equations describes the reaction.",
+    "file": "heating-sodium-hydrogen-carbonate.json",
+    "parts": [
+      {
+        "instanceId": "predict",
+        "title": "Three possible equations",
+        "nodeIds": [
+          "put-on-goggles-node",
+          "predict-masses-node",
+          "predict-equation-node"
+        ]
+      },
+      {
+        "instanceId": "heat-bicarbonate",
+        "techniqueId": "heat-to-constant-mass-3d_b1ff7379",
+        "title": "Heat the sodium hydrogen carbonate to constant mass",
+        "techniqueTitle": "Heat a Solid to Constant Mass"
+      },
+      {
+        "instanceId": "percent-left",
+        "techniqueId": "result-calculation-3d_1551e285",
+        "title": "Work out the percent of solid left",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "decide",
+        "title": "Decide from the evidence",
+        "nodeIds": [
+          "choose-equation-node",
+          "explain-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "crucibleMassG",
+        "label": "Empty crucible and lid's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 25,
+        "help": "What the balance shows for the clean, dry, cool crucible with its lid (the heating part's default).",
+        "targets": [
+          {
+            "instanceId": "heat-bicarbonate",
+            "slotId": "crucibleMassG"
+          }
+        ]
+      },
+      {
+        "id": "sampleMassG",
+        "label": "Planned sample mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 2,
+        "help": "About this much sodium hydrogen carbonate is tapped into the crucible; the vial holds 2.5 g.",
+        "targets": [
+          {
+            "instanceId": "heat-bicarbonate",
+            "slotId": "sampleMassG"
+          }
+        ]
+      },
+      {
+        "id": "residueMassG",
+        "label": "Mass after heating (the model's value)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 1.2617,
+        "help": "What 2.000 g leaves at constant mass in this model: 2.000 × 105.9884 ÷ (2 × 84.0066) = 1.2617 g. Scale it with the planned sample. It is the answer the students reason towards, so do not show it to them.",
+        "targets": [
+          {
+            "instanceId": "heat-bicarbonate",
+            "slotId": "residueMassG"
+          }
+        ]
+      },
+      {
+        "id": "warmMinutes",
+        "label": "Gentle warming",
+        "unit": "min",
+        "kind": "number",
+        "defaultValue": 2,
+        "help": "How long the crucible is warmed gently, lid askew, before the heating.",
+        "targets": [
+          {
+            "instanceId": "heat-bicarbonate",
+            "slotId": "warmMinutes"
+          }
+        ]
+      },
+      {
+        "id": "heatingMinutes",
+        "label": "Each heating",
+        "unit": "min",
+        "kind": "number",
+        "defaultValue": 10,
+        "help": "The two heatings last the same time.",
+        "targets": [
+          {
+            "instanceId": "heat-bicarbonate",
+            "slotId": "heatingMinutes"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "fields": [
+          "sampleMassG"
+        ],
+        "plus": 0,
+        "atMost": 2.5,
+        "message": "The vial holds 2.5 g of sodium hydrogen carbonate: plan a smaller sample."
+      },
+      {
+        "fields": [
+          "residueMassG"
+        ],
+        "plus": 0,
+        "atMost": "sampleMassG",
+        "message": "The residue cannot weigh more than the sample it came from."
+      }
+    ],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 45,
+    "level": "Introductory"
   }
 ]

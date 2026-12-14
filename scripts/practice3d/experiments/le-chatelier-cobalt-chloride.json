@@ -3,14 +3,14 @@
   "formatVersion": 1,
   "id": "le-chatelier-cobalt-chloride",
   "title": "Le Chatelier's Principle with Cobalt Chloride",
-  "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, and warming in a hot water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
+  "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, warming in a hot water bath, and cooling in an ice-water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
   "audience": "General chemistry students studying dynamic equilibrium and Le Chatelier's principle",
   "topic": "Equilibrium",
   "minutes": 40,
   "level": "Standard",
   "learningGoals": [
     "Write the cobalt(II) chloride equilibrium and say which side is pink and which is blue",
-    "Predict, then observe, how adding water, adding chloride and warming shift the equilibrium",
+    "Predict, then observe, how adding water, adding chloride, warming and cooling shift the equilibrium",
     "Use the colour change to decide whether the forward reaction takes in or gives out heat",
     "Keep an unstressed portion to compare each trial against"
   ],
@@ -130,6 +130,21 @@
       }
     },
     {
+      "id": "ice-water-bath",
+      "definitionId": "beaker-250ml",
+      "label": "Ice-water bath",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "ice-water bath; temperature recorded by student",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 180
+      }
+    },
+    {
       "id": "thermometer",
       "definitionId": "thermometer",
       "label": "Bath thermometer",
@@ -189,6 +204,20 @@
       "id": "tube-cobalt-hot",
       "definitionId": "test-tube",
       "label": "Cobalt-chloride hot-bath trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-cobalt-cold",
+      "definitionId": "test-tube",
+      "label": "Cobalt-chloride ice-bath trial",
       "location": "shelf",
       "contents": {
         "kind": "empty",
@@ -296,6 +325,29 @@
         "resultLabel": "heated cobalt-chloride trial",
         "stressNote": "Heating the stated endothermic equilibrium qualitatively favors the blue chloride complex; no temperature threshold or equilibrium constant is assigned."
       }
+    },
+    {
+      "instanceId": "cobalt-cold",
+      "title": "Cobalt chloride in the ice-water bath",
+      "part": "cool-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-cobalt-stock",
+        "trial-tube-1": "tube-cobalt-cold",
+        "cold-bath-1": "ice-water-bath",
+        "thermometer-1": "thermometer"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "cobalt-chloride",
+        "stressType": "temperature",
+        "resultLook": "equilibrium-pink",
+        "resultColour": "pink"
+      },
+      "words": {
+        "bath": "ice-water bath",
+        "resultLabel": "cooled cobalt-chloride trial",
+        "stressNote": "Cooling the stated endothermic equilibrium qualitatively favors the pink hydrated cobalt complex; no temperature threshold or equilibrium constant is assigned."
+      }
     }
   ],
   "steps": [
@@ -330,7 +382,7 @@
           "kind": "record",
           "id": "predict-cobalt-stresses",
           "title": "Predict the cobalt-chloride responses",
-          "description": "Predict which way the equilibrium shifts, and the colour you expect, when you add water, add chloride, and warm a portion.",
+          "description": "Predict which way the equilibrium shifts, and the colour you expect, when you add water, add chloride, warm a portion, and cool one.",
           "input": {
             "inputMode": "text",
             "inputLabel": "Your predictions"
@@ -348,14 +400,14 @@
     },
     {
       "id": "bath-conditions",
-      "title": "The hot bath",
-      "after": "cobalt-hot",
+      "title": "The baths",
+      "after": "cobalt-cold",
       "steps": [
         {
           "kind": "record",
           "id": "check-bath-conditions",
           "title": "Record the teacher-configured bath conditions",
-          "description": "Record the bath temperature your teacher gives and its uncertainty. The glass thermometer in the bath has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
+          "description": "Record the temperatures of the hot and the ice-water baths your teacher gives, and their uncertainty. The glass thermometer by the baths has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
           "input": {
             "inputMode": "text",
             "inputLabel": "The bath temperature your teacher gives and its uncertainty"
@@ -366,7 +418,7 @@
     {
       "id": "cobalt-evidence",
       "title": "Explain the evidence",
-      "after": "cobalt-hot",
+      "after": "cobalt-cold",
       "steps": [
         {
           "kind": "record",
@@ -392,7 +444,7 @@
           "kind": "record",
           "id": "cobalt-heat-direction",
           "title": "Decide which way heat flows",
-          "description": "Warming turned the mixture blue. Is the forward reaction (pink to blue) endothermic or exothermic?",
+          "description": "Warming turned the mixture blue and cooling turned it pink. Is the forward reaction (pink to blue) endothermic or exothermic?",
           "input": {
             "inputMode": "choice",
             "inputLabel": "The forward reaction is",
@@ -410,10 +462,10 @@
   "modelAnswers": {
     "confirm-safety": "Required safety conditions reviewed",
     "write-equilibrium": "[Co(H2O)6]2+ + 4 Cl− ⇌ [CoCl4]2− + 6 H2O. The left side, the hydrated cobalt ion, is pink; the right side, the tetrachlorocobaltate(II) ion, is blue.",
-    "predict-cobalt-stresses": "Water is a product, so adding water shifts the equilibrium to the left: pink. Chloride is a reactant, so adding 12 M HCl shifts it to the right: blue. If the forward reaction takes in heat, warming shifts it to the right: blue.",
-    "check-bath-conditions": "I recorded the hot bath's temperature and its uncertainty as my teacher gave them. The glass thermometer stands in the bath, but its scale cannot be read on screen, so I did not read it myself.",
-    "cobalt-record-stress-observation": "Stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol, violet. Water (concentration): pink. 12 M HCl dropwise (concentration): blue. Hot bath (temperature): blue. A 3 mL portion kept unstressed stayed violet.",
-    "cobalt-record-explanation": "Added water speeds the reverse reaction: pink. Added Cl− from the acid speeds the forward reaction: blue. Heat favours the endothermic forward reaction: blue. The unstressed stock is violet, with both complexes present.",
+    "predict-cobalt-stresses": "Water is a product, so adding water shifts the equilibrium to the left: pink. Chloride is a reactant, so adding 12 M HCl shifts it to the right: blue. If the forward reaction takes in heat, warming shifts it to the right, blue, and cooling shifts it to the left, pink.",
+    "check-bath-conditions": "I recorded the hot and the ice-water baths' temperatures and their uncertainty as my teacher gave them. The glass thermometer stands by the baths, but its scale cannot be read on screen, so I did not read it myself.",
+    "cobalt-record-stress-observation": "Stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol, violet. Water (concentration): pink. 12 M HCl dropwise (concentration): blue. Hot bath (temperature): blue. Ice-water bath (temperature): pink. A 3 mL portion kept unstressed stayed violet.",
+    "cobalt-record-explanation": "Added water speeds the reverse reaction: pink. Added Cl− from the acid speeds the forward reaction: blue. Heat favours the endothermic forward reaction: blue; cooling favours the exothermic reverse reaction: pink. The unstressed stock is violet, with both complexes present.",
     "cobalt-heat-direction": "Endothermic: it takes in heat"
   }
 }
