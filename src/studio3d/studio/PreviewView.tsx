@@ -5,7 +5,7 @@ import { isRunnableReadiness } from "../../studio/studioReadiness";
 import { collectStudioEquipmentIds } from "../../studio/studioValidation";
 import { equipment3dReadiness } from "../equipment3d/readiness";
 import type { Lab3DPartLabel } from "../labs3d";
-import { Player3D } from "../player/Player3D";
+import { Player3D, type PreviewPanels } from "../player/Player3D";
 import type { Player3DController } from "../player/usePlayer3D";
 import { Icon } from "../ui/Icon";
 import type { Studio3DController } from "./useStudio3DDraft";
@@ -26,7 +26,7 @@ export const hasIncompleteInboundStep = (process: LabDefinition["process"], node
 
 /**
  * The player in preview chrome, with the preview toolbar: Restart, Guided or Assessment, which step
- * the run is on, and the full player. `children` are notices, stacked with the preview's own above the player.
+ * the run is on, the notebook and the controls help, and the full player. `children` are notices, stacked with the preview's own above the player.
  */
 export const PreviewPlayer = ({ definition, authoredDefinition, parts, fallbackHash, focusNodeId, focusVersion, startState, onFocus, expanded, onExpand, children }: {
   definition: LabDefinition;
@@ -49,12 +49,15 @@ export const PreviewPlayer = ({ definition, authoredDefinition, parts, fallbackH
   // The controller is a new object on every render, so it is kept in a ref; the toolbar re-renders
   // only when the step, the mode or the progress changes.
   const playerRef = useRef<Player3DController | undefined>(undefined);
+  const panelsRef = useRef<PreviewPanels | undefined>(undefined);
   const keyRef = useRef("");
   const [, setTick] = useState(0);
   const player = playerRef.current;
-  const onPlayer = (p: Player3DController) => {
+  const panels = panelsRef.current;
+  const onPlayer = (p: Player3DController, nextPanels: PreviewPanels) => {
     playerRef.current = p;
-    const key = `${p.runtime.currentNode.id}|${p.showGuidance}|${p.runtime.state.completedNodes.length}`;
+    panelsRef.current = nextPanels;
+    const key = `${p.runtime.currentNode.id}|${p.showGuidance}|${p.runtime.state.completedNodes.length}|${nextPanels.notebookOpen}|${nextPanels.notebookDue}`;
     if (key !== keyRef.current) { keyRef.current = key; setTick((t) => t + 1); }
   };
   const nodes = definition.process.nodes;
@@ -82,6 +85,11 @@ export const PreviewPlayer = ({ definition, authoredDefinition, parts, fallbackH
         {onFocus ? <button type="button" aria-label="Previous step" disabled={index <= 0} onClick={() => onFocus(nodes[index - 1].id)}>◂</button> : null}
         <span className="s3d-tbar__text">Step {index + 1} of {nodes.length}</span>
         {onFocus ? <button type="button" aria-label="Next step" disabled={index >= nodes.length - 1} onClick={() => onFocus(nodes[index + 1].id)}>▸</button> : null}
+        <i />
+        {/* The player's own top bar is hidden here, so its Notebook and controls help are here (S12 friction 6). */}
+        <button type="button" className={`${panels?.notebookOpen ? "is-on" : ""}${panels?.notebookDue ? " has-dot" : ""}`} aria-pressed={Boolean(panels?.notebookOpen)}
+          onClick={() => panels?.toggleNotebook()}><Icon name="book" />Notebook</button>
+        <button type="button" aria-label="Controls and model" title="Controls & model" onClick={() => panels?.openHelp()}><Icon name="help" /></button>
         <i />
         <button type="button" onClick={() => onExpand(!expanded)}><Icon name="expand" />{expanded ? "Back to the Studio" : "Open full player"}</button>
       </div>

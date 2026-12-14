@@ -1,0 +1,2500 @@
+{
+  "id": "crystal-violet-fading",
+  "title": "Crystal Violet Fading",
+  "description": "Make four crystal violet standards and fit the calibration line, then start the fading with sodium hydroxide, read the absorbance every 30 s from 15 s to 225 s, and compare the integrated rate-law plots to find the order and k*. The spectrophotometer shows your teacher's simulator calibration profile, read at 590 nm, crystal violet's peak. Real crystal violet absorbs two to three times as strongly there, so the profile keeps every reading at or under 1.",
+  "audience": "Chemistry students working through Rate Law of Crystal Violet Fading Using Beer's Law.",
+  "learningGoals": [
+    "Prepare four independent 10. mL crystal violet standards from 25.0 micromolar stock.",
+    "Measure stock and water in a graduated cylinder, mix each standard by inverting its stoppered tube, and work out its concentration with M1V1 = M2V2.",
+    "Zero the spectrophotometer on the blank at the chosen wavelength, read each standard's absorbance in its own cuvette, and fit absorbance against concentration.",
+    "Start the fading with 5 mL of crystal violet and 5 mL of 0.200 M sodium hydroxide, and read the absorbance of one cuvette of the mixture at eight set times.",
+    "Determine w by comparing zero-, first-, and second-order integrated plots and calculate k* with correct sign and units."
+  ],
+  "safetyNotes": [
+    "Wear a lab apron, splash-proof goggles, and disposable gloves while handling crystal violet and sodium hydroxide.",
+    "Crystal violet stains and 0.200 M sodium hydroxide is corrosive; wash skin contact with copious water."
+  ],
+  "equipment": [
+    "sample-bottle",
+    "distilled-water-bottle",
+    "graduated-cylinder-10ml",
+    "test-tube",
+    "rubber-stopper-set",
+    "spectrophotometer",
+    "cuvette",
+    "reagent-bottle",
+    "beral-pipette"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "cv-stock-bottle-1",
+        "definitionId": "sample-bottle",
+        "label": "25.0 micromolar crystal violet stock",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Crystal violet solution",
+          "volumeMl": 40,
+          "solutes": [
+            {
+              "id": "crystal-violet",
+              "label": "Crystal violet",
+              "amount": 0.000001,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "purple-solution"
+        }
+      },
+      {
+        "id": "water-bottle-1",
+        "definitionId": "distilled-water-bottle",
+        "label": "Distilled water",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "volumeMl": 50,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid"
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-10ml",
+        "label": "10 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-05-tube",
+        "definitionId": "test-tube",
+        "label": "5 micromolar standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-05-stopper",
+        "definitionId": "rubber-stopper-set",
+        "label": "5 micromolar tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-10-tube",
+        "definitionId": "test-tube",
+        "label": "10 micromolar standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-10-stopper",
+        "definitionId": "rubber-stopper-set",
+        "label": "10 micromolar tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-15-tube",
+        "definitionId": "test-tube",
+        "label": "15 micromolar standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-15-stopper",
+        "definitionId": "rubber-stopper-set",
+        "label": "15 micromolar tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-20-tube",
+        "definitionId": "test-tube",
+        "label": "20 micromolar standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-20-stopper",
+        "definitionId": "rubber-stopper-set",
+        "label": "20 micromolar tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "spectrophotometer-1",
+        "definitionId": "spectrophotometer",
+        "label": "Spectrophotometer",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "blank-cuvette-1",
+        "definitionId": "cuvette",
+        "label": "Teacher-approved blank",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Teacher-approved blank",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 3
+        }
+      },
+      {
+        "id": "standard-05-cuvette",
+        "definitionId": "cuvette",
+        "label": "5 micromolar cuvette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-10-cuvette",
+        "definitionId": "cuvette",
+        "label": "10 micromolar cuvette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-15-cuvette",
+        "definitionId": "cuvette",
+        "label": "15 micromolar cuvette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-20-cuvette",
+        "definitionId": "cuvette",
+        "label": "20 micromolar cuvette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "naoh-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "0.200 M sodium hydroxide",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.200 M sodium hydroxide",
+          "volumeMl": 40,
+          "solutes": [],
+          "concentration": {
+            "value": 0.2,
+            "unit": "M"
+          },
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid"
+        }
+      },
+      {
+        "id": "reaction-tube-1",
+        "definitionId": "test-tube",
+        "label": "Reaction tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "cv-cylinder-1",
+        "definitionId": "graduated-cylinder-10ml",
+        "label": "Crystal violet cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "naoh-cylinder-1",
+        "definitionId": "graduated-cylinder-10ml",
+        "label": "Sodium hydroxide cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "transfer-pipette-1",
+        "definitionId": "beral-pipette",
+        "label": "Transfer pipette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "reaction-cuvette-1",
+        "definitionId": "cuvette",
+        "label": "Reaction cuvette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "fit-calibration",
+      "verb": "calculate",
+      "label": "Fit absorbance against crystal violet concentration",
+      "parameters": {
+        "calculationId": "calibration-regression",
+        "template": "linearRegressionMeasurements",
+        "expected": 0.03802,
+        "tolerance": 0.002,
+        "unit": "absorbance/uM",
+        "xQuantity": "[CV+]",
+        "xUnit": "micromolar",
+        "yQuantity": "absorbance",
+        "equation": "A=m[CV+]+b",
+        "sourceMeasurements": [
+          "read-05--absorbance",
+          "read-10--absorbance",
+          "read-15--absorbance",
+          "read-20--absorbance"
+        ],
+        "sourceValues": [
+          "5",
+          "10",
+          "15",
+          "20"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Fit absorbance against crystal violet concentration: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Fit absorbance against crystal violet concentration worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "calibration-regression"
+          },
+          {
+            "domain": "evidence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "concentration-series",
+      "verb": "calculate",
+      "label": "Turn each absorbance into a concentration",
+      "parameters": {
+        "calculationId": "concentration-series",
+        "template": "concentrationSeriesFromCalibration",
+        "tolerance": 0.2,
+        "unit": "micromolar at first recorded time",
+        "equation": "[CV+]=(A-b)/m",
+        "sourceMeasurements": [
+          "reading-1--absorbance",
+          "reading-2--absorbance",
+          "reading-3--absorbance",
+          "reading-4--absorbance",
+          "reading-5--absorbance",
+          "reading-6--absorbance",
+          "reading-7--absorbance",
+          "reading-8--absorbance"
+        ],
+        "timeMeasurements": [
+          "reading-1--elapsed-time",
+          "reading-2--elapsed-time",
+          "reading-3--elapsed-time",
+          "reading-4--elapsed-time",
+          "reading-5--elapsed-time",
+          "reading-6--elapsed-time",
+          "reading-7--elapsed-time",
+          "reading-8--elapsed-time"
+        ],
+        "calibrationCalculationId": "calibration-regression"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Turn each absorbance into a concentration: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Turn each absorbance into a concentration worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "concentration-series"
+          },
+          {
+            "domain": "evidence",
+            "reference": "calibration-regression"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zero-order",
+      "verb": "calculate",
+      "label": "Plot [CV+] against time",
+      "parameters": {
+        "calculationId": "zero-order-fit",
+        "template": "regressionFromCalculationSeries",
+        "transformTemplate": "identity",
+        "tolerance": 0.02,
+        "unit": "R^2",
+        "transform": "[CV+]",
+        "slopeUnit": "micromolar/s",
+        "fitRole": "candidate-zero-order",
+        "sourceCalculationId": "concentration-series"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Plot [CV+] against time: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Plot [CV+] against time worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "zero-order-fit"
+          },
+          {
+            "domain": "evidence",
+            "reference": "concentration-series"
+          }
+        ]
+      }
+    },
+    {
+      "id": "first-order",
+      "verb": "calculate",
+      "label": "Plot ln[CV+] against time",
+      "parameters": {
+        "calculationId": "first-order-fit",
+        "template": "regressionFromCalculationSeries",
+        "transformTemplate": "ln",
+        "tolerance": 0.001,
+        "unit": "R^2",
+        "transform": "ln[CV+]",
+        "slopeUnit": "s^-1",
+        "fitRole": "candidate-first-order",
+        "sourceCalculationId": "concentration-series"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Plot ln[CV+] against time: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Plot ln[CV+] against time worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "first-order-fit"
+          },
+          {
+            "domain": "evidence",
+            "reference": "concentration-series"
+          }
+        ]
+      }
+    },
+    {
+      "id": "second-order",
+      "verb": "calculate",
+      "label": "Plot 1/[CV+] against time",
+      "parameters": {
+        "calculationId": "second-order-fit",
+        "template": "regressionFromCalculationSeries",
+        "transformTemplate": "reciprocal",
+        "tolerance": 0.02,
+        "unit": "R^2",
+        "transform": "1/[CV+]",
+        "slopeUnit": "micromolar^-1 s^-1",
+        "fitRole": "candidate-second-order",
+        "sourceCalculationId": "concentration-series"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Plot 1/[CV+] against time: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Plot 1/[CV+] against time worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "second-order-fit"
+          },
+          {
+            "domain": "evidence",
+            "reference": "concentration-series"
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare-fits",
+      "verb": "observe",
+      "label": "Compare the three plots",
+      "parameters": {
+        "note": "Record a comparison of equations, residual patterns, and fit metrics already calculated for [CV+], ln[CV+], and 1/[CV+] versus time before selecting w. This evidence action does not perform the regressions.",
+        "tag": "integrated-rate-law-comparison"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Compare the three plots: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Compare the three plots recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "integrated-rate-law-comparison"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "integrated-rate-law-comparison"
+          }
+        ]
+      }
+    },
+    {
+      "id": "order-w",
+      "verb": "calculate",
+      "label": "Choose the order w",
+      "parameters": {
+        "calculationId": "order-w",
+        "template": "bestRegressionOrder",
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Selected crystal-violet order w",
+        "inputMin": 0,
+        "inputMax": 2,
+        "inputStep": 1,
+        "requireStudentValue": true,
+        "unit": "order",
+        "basis": "linearity of the three integrated-rate-law plots",
+        "sourceCalculationIds": [
+          "zero-order-fit",
+          "first-order-fit",
+          "second-order-fit"
+        ],
+        "sourceOrders": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Choose the order w: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Choose the order w worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "order-w"
+          },
+          {
+            "domain": "evidence",
+            "reference": "zero-order-fit"
+          },
+          {
+            "domain": "evidence",
+            "reference": "first-order-fit"
+          },
+          {
+            "domain": "evidence",
+            "reference": "second-order-fit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k-star",
+      "verb": "calculate",
+      "label": "Work out k*",
+      "parameters": {
+        "calculationId": "k-star",
+        "template": "rateConstantFromRegression",
+        "unit": "s^-1",
+        "equation": "rate=k*[CV+]^w",
+        "relationship": "k*=k[OH-]^z",
+        "slopeRule": "For w=1, k* is the negative of the ln[CV+] versus time slope.",
+        "sign": "positive rate constant from negative integrated-plot slope",
+        "sourceRegressionCalculationId": "first-order-fit",
+        "orderCalculationId": "order-w"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Work out k*: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Work out k* worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "k-star"
+          },
+          {
+            "domain": "evidence",
+            "reference": "first-order-fit"
+          },
+          {
+            "domain": "evidence",
+            "reference": "order-w"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "standard-05--start",
+    "nodes": [
+      {
+        "id": "fit-calibration-node",
+        "type": "calculation",
+        "title": "Fit absorbance against crystal violet concentration",
+        "description": "Fit a straight line to the four standards' absorbance against their concentration; its slope is the calibration.",
+        "actionId": "fit-calibration",
+        "config": {},
+        "validation": [
+          {
+            "id": "fit-calibration-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Fit absorbance against crystal violet concentration was submitted.",
+            "calculationId": "calibration-regression"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Fit absorbance against crystal violet concentration complete.",
+          "retry": "Review Fit absorbance against crystal violet concentration and try again."
+        }
+      },
+      {
+        "id": "concentration-series-node",
+        "type": "calculation",
+        "title": "Turn each absorbance into a concentration",
+        "description": "Use the calibration line to turn each recorded absorbance into the crystal violet concentration at its time.",
+        "actionId": "concentration-series",
+        "config": {},
+        "validation": [
+          {
+            "id": "concentration-series-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Turn each absorbance into a concentration was submitted.",
+            "calculationId": "concentration-series"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Turn each absorbance into a concentration complete.",
+          "retry": "Review Turn each absorbance into a concentration and try again."
+        }
+      },
+      {
+        "id": "zero-order-node",
+        "type": "calculation",
+        "title": "Plot [CV+] against time",
+        "description": "Fit a straight line to the concentration against time: the zero-order plot.",
+        "actionId": "zero-order",
+        "config": {},
+        "validation": [
+          {
+            "id": "zero-order-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Plot [CV+] against time was submitted.",
+            "calculationId": "zero-order-fit"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Plot [CV+] against time complete.",
+          "retry": "Review Plot [CV+] against time and try again."
+        }
+      },
+      {
+        "id": "first-order-node",
+        "type": "calculation",
+        "title": "Plot ln[CV+] against time",
+        "description": "Fit a straight line to the natural log of the concentration against time: the first-order plot.",
+        "actionId": "first-order",
+        "config": {},
+        "validation": [
+          {
+            "id": "first-order-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Plot ln[CV+] against time was submitted.",
+            "calculationId": "first-order-fit"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Plot ln[CV+] against time complete.",
+          "retry": "Review Plot ln[CV+] against time and try again."
+        }
+      },
+      {
+        "id": "second-order-node",
+        "type": "calculation",
+        "title": "Plot 1/[CV+] against time",
+        "description": "Fit a straight line to one over the concentration against time: the second-order plot.",
+        "actionId": "second-order",
+        "config": {},
+        "validation": [
+          {
+            "id": "second-order-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Plot 1/[CV+] against time was submitted.",
+            "calculationId": "second-order-fit"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Plot 1/[CV+] against time complete.",
+          "retry": "Review Plot 1/[CV+] against time and try again."
+        }
+      },
+      {
+        "id": "compare-fits-node",
+        "type": "observation",
+        "title": "Compare the three plots",
+        "description": "Record a comparison of equations, residual patterns, and fit metrics already calculated for [CV+], ln[CV+], and 1/[CV+] versus time before selecting w. This evidence action does not perform the regressions.",
+        "actionId": "compare-fits",
+        "config": {},
+        "validation": [
+          {
+            "id": "compare-fits-node-done",
+            "type": "notebookEntry",
+            "label": "Compare the three plots was completed.",
+            "notebookTag": "integrated-rate-law-comparison"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Compare the three plots complete.",
+          "retry": "Review Compare the three plots and try again."
+        }
+      },
+      {
+        "id": "order-w-node",
+        "type": "calculation",
+        "title": "Choose the order w",
+        "description": "Choose the order of the reaction in crystal violet from the plot that is the straightest line.",
+        "actionId": "order-w",
+        "config": {},
+        "validation": [
+          {
+            "id": "order-w-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Choose the order w was submitted.",
+            "calculationId": "order-w"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Choose the order w complete.",
+          "retry": "Review Choose the order w and try again."
+        }
+      },
+      {
+        "id": "k-star-node",
+        "type": "calculation",
+        "title": "Work out k*",
+        "description": "Work out the pseudo rate constant k* from the slope of the first-order plot.",
+        "actionId": "k-star",
+        "config": {},
+        "validation": [
+          {
+            "id": "k-star-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Work out k* was submitted.",
+            "calculationId": "k-star"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Work out k* complete.",
+          "retry": "Review Work out k* and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "concentration-series-node",
+        "to": "zero-order-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "zero-order-node",
+        "to": "first-order-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "first-order-node",
+        "to": "second-order-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "second-order-node",
+        "to": "compare-fits-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "compare-fits-node",
+        "to": "order-w-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "order-w-node",
+        "to": "k-star-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "standard-05",
+      "techniqueId": "measured-dilution-3d_dabd31a8",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-05-tube"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "cv-stock-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-05-stopper"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-05-tube"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 2,
+          "waterVolumeMl": 8,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.000025
+        }
+      }
+    },
+    {
+      "instanceId": "standard-10",
+      "techniqueId": "measured-dilution-3d_dabd31a8",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-10-tube"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "cv-stock-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-10-stopper"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-10-tube"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 4,
+          "waterVolumeMl": 6,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.000025
+        }
+      }
+    },
+    {
+      "instanceId": "standard-15",
+      "techniqueId": "measured-dilution-3d_dabd31a8",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-15-tube"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "cv-stock-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-15-stopper"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-15-tube"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 6,
+          "waterVolumeMl": 4,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.000025
+        }
+      }
+    },
+    {
+      "instanceId": "standard-20",
+      "techniqueId": "measured-dilution-3d_dabd31a8",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-20-tube"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "cv-stock-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-20-stopper"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-20-tube"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 8,
+          "waterVolumeMl": 2,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.000025
+        }
+      }
+    },
+    {
+      "instanceId": "blank",
+      "techniqueId": "photometer-blank-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthNm": 590,
+          "zeroNotebookTag": "photometer-blanked"
+        }
+      }
+    },
+    {
+      "instanceId": "read-05",
+      "techniqueId": "photometer-reading-3d_93dd8162",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "sample-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "standard-05-cuvette"
+              }
+            ]
+          },
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-05-tube"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-05-tube"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-05-stopper"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "absorbanceReading": 0.19
+        }
+      }
+    },
+    {
+      "instanceId": "read-10",
+      "techniqueId": "photometer-reading-3d_e6334b44",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "sample-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "standard-10-cuvette"
+              }
+            ]
+          },
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-10-tube"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-10-tube"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-10-stopper"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "absorbanceReading": 0.381
+        }
+      }
+    },
+    {
+      "instanceId": "read-15",
+      "techniqueId": "photometer-reading-3d_e5bb1689",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "sample-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "standard-15-cuvette"
+              }
+            ]
+          },
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-15-tube"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-15-tube"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-15-stopper"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "absorbanceReading": 0.57
+        }
+      }
+    },
+    {
+      "instanceId": "read-20",
+      "techniqueId": "photometer-reading-3d_58cc6c7d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "sample-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "standard-20-cuvette"
+              }
+            ]
+          },
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-20-tube"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-20-tube"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-20-stopper"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "absorbanceReading": 0.762
+        }
+      }
+    },
+    {
+      "instanceId": "start-fading",
+      "techniqueId": "timed-reaction-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reaction-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "reaction-tube-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "first-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "cv-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "second-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "naoh-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "first-solution-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "cv-stock-bottle-1"
+              },
+              {
+                "sourceInstanceId": "second-solution-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "naoh-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "first-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "cv-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "second-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "naoh-cylinder-1"
+              }
+            ]
+          },
+          "reaction-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reaction-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "reaction-tube-1"
+              }
+            ]
+          },
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reaction-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "reaction-tube-1"
+              },
+              {
+                "sourceInstanceId": "transfer-pipette-1",
+                "definitionId": "beral-pipette",
+                "instanceId": "transfer-pipette-1"
+              }
+            ]
+          },
+          "photometric-aliquot-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "transfer-pipette-1",
+                "definitionId": "beral-pipette",
+                "instanceId": "transfer-pipette-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reaction-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "reaction-cuvette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "firstVolumeMl": 5,
+          "secondVolumeMl": 5,
+          "portionVolumeMl": 3
+        }
+      }
+    },
+    {
+      "instanceId": "reading-1",
+      "techniqueId": "timed-reading-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "reaction-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "reaction-cuvette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "elapsedTimeS": 15,
+          "absorbanceReading": 0.397
+        }
+      }
+    },
+    {
+      "instanceId": "reading-2",
+      "techniqueId": "timed-reading-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "reaction-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "reaction-cuvette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "elapsedTimeS": 45,
+          "absorbanceReading": 0.277
+        }
+      }
+    },
+    {
+      "instanceId": "reading-3",
+      "techniqueId": "timed-reading-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "reaction-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "reaction-cuvette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "elapsedTimeS": 75,
+          "absorbanceReading": 0.193
+        }
+      }
+    },
+    {
+      "instanceId": "reading-4",
+      "techniqueId": "timed-reading-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "reaction-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "reaction-cuvette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "elapsedTimeS": 105,
+          "absorbanceReading": 0.134
+        }
+      }
+    },
+    {
+      "instanceId": "reading-5",
+      "techniqueId": "timed-reading-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "reaction-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "reaction-cuvette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "elapsedTimeS": 135,
+          "absorbanceReading": 0.094
+        }
+      }
+    },
+    {
+      "instanceId": "reading-6",
+      "techniqueId": "timed-reading-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "reaction-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "reaction-cuvette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "elapsedTimeS": 165,
+          "absorbanceReading": 0.065
+        }
+      }
+    },
+    {
+      "instanceId": "reading-7",
+      "techniqueId": "timed-reading-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "reaction-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "reaction-cuvette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "elapsedTimeS": 195,
+          "absorbanceReading": 0.046
+        }
+      }
+    },
+    {
+      "instanceId": "reading-8",
+      "techniqueId": "timed-reading-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "reaction-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "reaction-cuvette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "elapsedTimeS": 225,
+          "absorbanceReading": 0.032
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "technique-port",
+    "instanceId": "standard-05",
+    "portId": "entry"
+  },
+  "compositionConnections": [
+    {
+      "id": "standard-05-to-standard-10",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-05",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standard-10",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "standard-10-to-standard-15",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-10",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standard-15",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "standard-15-to-standard-20",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-15",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standard-20",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "standard-20-to-blank",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-20",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "blank",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "blank-to-read-05",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "blank",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "read-05",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "read-05-to-read-10",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "read-05",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "read-10",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "read-10-to-read-15",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "read-10",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "read-15",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "read-15-to-read-20",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "read-15",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "read-20",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "read-20-to-fit-calibration-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "read-20",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "fit-calibration-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "fit-calibration-node-to-start-fading",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "fit-calibration-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "start-fading",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "start-fading-to-reading-1",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "start-fading",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "reading-1",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "reading-1-to-reading-2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "reading-1",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "reading-2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "reading-2-to-reading-3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "reading-2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "reading-3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "reading-3-to-reading-4",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "reading-3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "reading-4",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "reading-4-to-reading-5",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "reading-4",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "reading-5",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "reading-5-to-reading-6",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "reading-5",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "reading-6",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "reading-6-to-reading-7",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "reading-6",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "reading-7",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "reading-7-to-reading-8",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "reading-7",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "reading-8",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "reading-8-to-concentration-series-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "reading-8",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "concentration-series-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

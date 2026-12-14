@@ -6,6 +6,11 @@ Each JSON file here is one 3D experiment, written as a document (stage S07, 2026
 `public/labs-3d/documents/<id>.json`. After editing a document, run `npm run practice3d:build`; `npm run
 practice3d:check` fails while a shipped file is out of date.
 
+Each document also names its `topic`, about how many `minutes` it takes and its `level`, for the 3D home page's
+library (S22-library, 2026-12-14). The topic and level come from the fixed lists in `document.ts`. The minutes are
+about 20 seconds for each different step the automatic player takes and about 3 seconds for each repeat (such as one
+more burette addition), rounded up to the next 5 minutes. They never reach the compiled lab.
+
 JSON has no comments, so the notes the old lab modules kept beside their values are kept here. Where a number was
 worked out from others, it is written in the document as the result. If one of the others changes, work the number
 out again by hand.

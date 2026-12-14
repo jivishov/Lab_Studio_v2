@@ -1,0 +1,236 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "density-solid-and-liquid",
+  "title": "Density of a Solid and a Liquid",
+  "description": "Find the density of aluminium by weighing it and measuring the water it displaces, and the density of water by weighing a measured volume. Draft: only the weighing and the first volume reading compose today.",
+  "audience": "Introductory chemistry students",
+  "learningGoals": [
+    "Weigh a solid to 0.01 g",
+    "Read a graduated cylinder to 0.1 mL",
+    "Find a solid's volume by displacement",
+    "Weigh a measured volume of a liquid by difference",
+    "Work out density as mass ÷ volume and compare with a handbook value"
+  ],
+  "safetyNotes": [
+    "Wear eye protection.",
+    "Slide the metal down the tilted cylinder; dropping it can crack the glass.",
+    "Wipe up spills at once.",
+    "Dry the aluminium and return it to its jar; the water goes down the sink."
+  ],
+  "bench": [
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "weigh-boat-1",
+      "definitionId": "weigh-boat",
+      "label": "Weighing boat",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "metal-jar-1",
+      "definitionId": "reagent-bottle",
+      "label": "Aluminium shot",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Aluminium shot",
+        "solutes": [
+          {
+            "id": "aluminium",
+            "label": "Aluminium shot",
+            "amount": 50,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granules",
+        "massG": 50
+      }
+    },
+    {
+      "id": "spatula-1",
+      "definitionId": "spatula",
+      "label": "Spatula",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "water-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Wash bottle of water",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    },
+    {
+      "id": "water-portion-1",
+      "definitionId": "beaker-150ml",
+      "label": "Water for the dropper",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 30
+      }
+    },
+    {
+      "id": "beral-pipette-1",
+      "definitionId": "beral-pipette",
+      "label": "Dropping pipette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "weigh-metal",
+      "part": "weighing-3d",
+      "title": "Weigh the aluminium",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "metal-jar-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "metalMassG"
+        }
+      },
+      "words": {
+        "solid": "aluminium shot"
+      }
+    },
+    {
+      "instanceId": "measure-water",
+      "part": "measuring-volume-3d",
+      "title": "Measure the starting water",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "sample-bottle-1": "water-bottle-1",
+        "sample-portion-1": "water-portion-1",
+        "beral-pipette-1": "beral-pipette-1"
+      },
+      "values": {
+        "targetVolumeMl": {
+          "setup": "waterVolumeMl"
+        },
+        "pourVolumeMl": {
+          "setup": "waterVolumeMl",
+          "offset": -1
+        }
+      },
+      "words": {
+        "sample": "water",
+        "sampleName": "distilled water"
+      },
+      "materials": {
+        "sampleLiquid": {
+          "label": "Distilled water",
+          "kind": "liquid",
+          "visualState": "clear-liquid",
+          "solutes": []
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "not-yet",
+      "title": "What this draft cannot do yet",
+      "after": "measure-water",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "displacement-missing",
+          "title": "Slide the aluminium into the water (not yet possible)",
+          "description": "Placeholder in the draft: no step lowers a weighed solid into a graduated cylinder and reads the new level, and the calculating part cannot read a balance reading. See plan/designs/density-solid-and-liquid.md."
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "metalMassG",
+      "label": "Aluminium to weigh (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 13.5,
+      "min": 5,
+      "max": 20,
+      "help": "13.5 g of aluminium (2.70 g/cm³) takes up 5.00 mL."
+    },
+    {
+      "id": "waterVolumeMl",
+      "label": "Starting water",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 15,
+      "min": 10,
+      "max": 18,
+      "help": "The line the 25 mL cylinder is filled to before the metal goes in; the metal raises it by about 5 mL."
+    }
+  ],
+  "rules": []
+}

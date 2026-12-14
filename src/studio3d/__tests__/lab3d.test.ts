@@ -64,10 +64,14 @@ const OUT_OF_PRACTICE_LIST = ["weighing", "making-solution", "dilution", "dissol
   // The brass pack (S19 pack 8, 2026-11-26): built on Brass Spectrophotometry, which plays in 2D.
   "measured-dilution-molar", "measured-portion", "quantitative-transfer", "dissolving-in-acid",
   // The temperature and time pack (S19 pack 9, 2026-11-26): built on the Hand Warmer lab, which plays in 2D.
-  "temperature-change"];
+  "temperature-change",
+  // S24-parts-1 (2026-12-14): built on Calculate Hardness, the endpoint titration and the marble lab, which play in 2D.
+  "result-calculation", "weighed-standard-titration", "gas-volume",
+  // S24-parts-2 (2026-12-14): built on the carbonate heating lab, which plays in 2D.
+  "heat-to-constant-mass"];
 
 describe("D8 twins", () => {
-  it("lists the fifty-five twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
+  it("lists the sixty twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
     // Pack 3a adds Dry and Weigh's and Calculate Hardness's, in the practice list's order (2026-10-10), and Paper
     // Chromatography's two trials, water then 2-propanol, both from its one module (2026-10-11). Stage S19 adds Heat and
     // Reweigh's, in the practice list's order, and the weighing and solutions pack's four after Measure Liquid Volume;
@@ -81,7 +85,9 @@ describe("D8 twins", () => {
     // qualitative tests pack (2026-11-25) its eleven parts after them. The brass pack (2026-11-26) adds its four after
     // Mix a Dilution from Measured Volumes's. The temperature and time pack (2026-11-26) adds its gas collection part
     // and the hand warmer's three parts last. The fidelity review of S00-S20 (2026-11-27) adds Keep a Portion of an
-    // Equilibrium Mixture's after Stress an Equilibrium Mixture's.
+    // Equilibrium Mixture's after Stress an Equilibrium Mixture's. S24-parts-1 (2026-12-14) adds Calculate from Earlier
+    // Results', Standardize a Titrant against a Weighed Solid's and Collect a Gas and Read its Volume's last, and
+    // S24-parts-2 (2026-12-14) Heat a Solid to Constant Mass's and Cool an Equilibrium Mixture's after them.
     expect(twins.map((twin) => twin.id)).toEqual(["transfer-3d","hard-water-precipitation-3d", "filtration-3d", "drying-3d",
       "thermal-decomposition-mass-loss-3d", "paper-chromatography-water-3d", "paper-chromatography-propanol-3d", "hard-water-calculation-3d",
       "measuring-volume-3d", "weighing-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d",
@@ -93,7 +99,8 @@ describe("D8 twins", () => {
       "formal-ph-curve-3d", "vacuum-filtration-3d", "constant-mass-drying-3d", "water-test-3d", "solvent-test-3d", "dry-test-3d",
       "property-test-3d", "liquid-extraction-3d", "solvent-recovery-3d", "equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
       "equilibrium-portion-3d", "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d", "gas-collection-3d", "calorimeter-calibration-3d",
-      "temperature-change-practice", "temperature-change-3d"]);
+      "temperature-change-practice", "temperature-change-3d", "result-calculation-3d", "weighed-standard-titration-3d", "gas-volume-3d",
+      "heat-to-constant-mass-3d", "cool-trial-3d"]);
     for (const twin of twins) {
       const raw = readRepoJson(`public/techniques-3d/${twin.file}`) as TechniqueDefinition;
       expect(validateTechniqueDefinition(raw).errors ?? []).toEqual([]);
@@ -161,11 +168,19 @@ describe("D8 twins", () => {
 
 describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
   it("is listed with its four parts under short titles, and its 2D fallback exists", () => {
-    expect(labIndex.map((entry) => entry.id)).toEqual(["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"]);
+    // The first four, in their order; the experiments the growth plan ships (S21, 2026-12-14) follow them.
+    expect(labIndex.slice(0, 4).map((entry) => entry.id)).toEqual(["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"]);
     expect(demo.parts.map((part) => part.techniqueId)).toEqual(["measuring-volume-3d", "transfer-3d", "hard-water-precipitation-3d", "filtration-3d"]);
     expect(demo.parts.map((part) => part.title)).toEqual(["Measure the sample", "Transfer the sample", "Precipitate the calcium", "Filter the precipitate"]);
     expect(demo.parts.map((part) => part.techniqueTitle)).toEqual(["Measure Liquid Volume", "Transfer Liquid", "Hard-Water Calcium Carbonate Precipitation", "Filter a Precipitate"]);
     expect(readRepoJson("public/labs/index.json").some((entry: { id: string }) => entry.id === demo.id)).toBe(true);
+  });
+
+  it("offers the 2D version only for an experiment with a 2D lab of its own id (S21, 2026-12-14)", async () => {
+    const twoD = new Set((readRepoJson("public/labs/index.json") as Array<{ id: string }>).map((entry) => entry.id));
+    for (const entry of labIndex) expect(await labs3d.has2DLab(entry.id), entry.id).toBe(twoD.has(entry.id));
+    expect(await labs3d.has2DLab("intro-filtration-demo")).toBe(true);
+    expect(await labs3d.has2DLab("determine-sulfate-in-water")).toBe(false);
   });
 
   it("compiles with the defaults through the policy seam, every step labelled with its part", async () => {

@@ -1,0 +1,781 @@
+{
+  "id": "percent-water-in-a-hydrate",
+  "title": "Percent Water in a Hydrate",
+  "description": "Heat a weighed sample of copper(II) sulfate pentahydrate, blue in the lab, to constant mass as its water leaves, and work out the percent of water and the number of waters per formula unit.",
+  "audience": "Introductory chemistry students",
+  "learningGoals": [
+    "Heat a hydrate to constant mass safely, with the lid askew and tongs for the hot crucible",
+    "Find the mass of water lost by difference, on one balance",
+    "Work out the percent of water in the hydrate",
+    "Work out the moles of water per mole of anhydrous salt, and write the hydrate's formula"
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles.",
+    "Copper(II) sulfate is harmful if swallowed and can damage the eyes and irritate the skin: handle it with the spatula and wash your hands afterwards.",
+    "Heat gently, with the lid askew. Strong heating breaks the white solid down further and gives off choking fumes.",
+    "Move the hot crucible only with crucible tongs, cool it on the heat-safe pad, and never put it on the balance warm.",
+    "Copper compounds harm water life: put the white solid and any leftover hydrate in their labelled beakers, never down the sink."
+  ],
+  "equipment": [
+    "heat-safe-pad",
+    "analytical-balance",
+    "crucible-with-lid",
+    "small-vial",
+    "ring-stand",
+    "clay-triangle",
+    "bunsen-burner",
+    "crucible-tongs",
+    "beaker-250ml"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "heat-safe-pad-1",
+        "definitionId": "heat-safe-pad",
+        "label": "Heat-safe pad",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analytical-balance-a",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance A",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analytical-balance-b",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance B",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "crucible-1",
+        "definitionId": "crucible-with-lid",
+        "label": "Crucible with lid",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "sample-vial-1",
+        "definitionId": "small-vial",
+        "label": "Copper(II) sulfate pentahydrate",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Copper(II) sulfate pentahydrate",
+          "solutes": [
+            {
+              "id": "copper-sulfate-pentahydrate",
+              "label": "Copper(II) sulfate pentahydrate",
+              "amount": 2.5,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid",
+          "massG": 2.5
+        }
+      },
+      {
+        "id": "ring-stand-1",
+        "definitionId": "ring-stand",
+        "label": "Ring stand",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "clay-triangle-1",
+        "definitionId": "clay-triangle",
+        "label": "Clay triangle",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "bunsen-burner-1",
+        "definitionId": "bunsen-burner",
+        "label": "Bunsen burner",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "crucible-tongs-1",
+        "definitionId": "crucible-tongs",
+        "label": "Crucible tongs",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "unused-sample-recovery-1",
+        "definitionId": "beaker-250ml",
+        "label": "Unused hydrate — unheated",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "heated-product-recovery-1",
+        "definitionId": "beaker-250ml",
+        "label": "Anhydrous copper(II) sulfate",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "put-on-goggles",
+      "verb": "observe",
+      "label": "Put on your eye protection",
+      "parameters": {
+        "note": "Put on splash-proof goggles before you start.",
+        "tag": "put-on-goggles-recorded",
+        "inputMode": "choice",
+        "inputLabel": "Eye protection",
+        "inputOptions": [
+          "Goggles on"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put on your eye protection: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Put on your eye protection recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "put-on-goggles-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "put-on-goggles-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "predict-colour",
+      "verb": "observe",
+      "label": "Predict what you will see",
+      "parameters": {
+        "note": "Copper(II) sulfate pentahydrate is blue. Predict what will happen to its colour and its mass as the water leaves. On screen every solid draws in the same pale granular look, so its colour comes from the step text, not the picture.",
+        "tag": "predict-colour-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your prediction"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Predict what you will see: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Predict what you will see recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "predict-colour-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "predict-colour-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "colour-after",
+      "verb": "observe",
+      "label": "Record the colour after heating",
+      "parameters": {
+        "note": "What colour is the solid left in the crucible?",
+        "tag": "colour-after-recorded",
+        "inputMode": "choice",
+        "inputLabel": "Colour of the solid",
+        "inputOptions": [
+          "Blue",
+          "Pale blue",
+          "White or grey-white",
+          "Black"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the colour after heating: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the colour after heating recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "colour-after-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "colour-after-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "write-formula",
+      "verb": "observe",
+      "label": "Write the hydrate's formula",
+      "parameters": {
+        "note": "Write the formula, CuSO4·xH2O, with your whole number for x, and one reason a real result might come out low or high.",
+        "tag": "write-formula-recorded",
+        "inputMode": "text",
+        "inputLabel": "The formula, and one source of error"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Write the hydrate's formula: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Write the hydrate's formula recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "write-formula-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "write-formula-recorded"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "put-on-goggles-node",
+    "nodes": [
+      {
+        "id": "put-on-goggles-node",
+        "type": "observation",
+        "title": "Put on your eye protection",
+        "description": "Put on splash-proof goggles before you start.",
+        "actionId": "put-on-goggles",
+        "config": {},
+        "validation": [
+          {
+            "id": "put-on-goggles-node-done",
+            "type": "notebookEntry",
+            "label": "Put on your eye protection was completed.",
+            "notebookTag": "put-on-goggles-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put on your eye protection complete.",
+          "retry": "Review Put on your eye protection and try again."
+        }
+      },
+      {
+        "id": "predict-colour-node",
+        "type": "observation",
+        "title": "Predict what you will see",
+        "description": "Copper(II) sulfate pentahydrate is blue. Predict what will happen to its colour and its mass as the water leaves. On screen every solid draws in the same pale granular look, so its colour comes from the step text, not the picture.",
+        "actionId": "predict-colour",
+        "config": {},
+        "validation": [
+          {
+            "id": "predict-colour-node-done",
+            "type": "notebookEntry",
+            "label": "Predict what you will see was completed.",
+            "notebookTag": "predict-colour-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Predict what you will see complete.",
+          "retry": "Review Predict what you will see and try again."
+        }
+      },
+      {
+        "id": "colour-after-node",
+        "type": "observation",
+        "title": "Record the colour after heating",
+        "description": "What colour is the solid left in the crucible?",
+        "actionId": "colour-after",
+        "config": {},
+        "validation": [
+          {
+            "id": "colour-after-node-done",
+            "type": "notebookEntry",
+            "label": "Record the colour after heating was completed.",
+            "notebookTag": "colour-after-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the colour after heating complete.",
+          "retry": "Review Record the colour after heating and try again."
+        }
+      },
+      {
+        "id": "write-formula-node",
+        "type": "observation",
+        "title": "Write the hydrate's formula",
+        "description": "Write the formula, CuSO4·xH2O, with your whole number for x, and one reason a real result might come out low or high.",
+        "actionId": "write-formula",
+        "config": {},
+        "validation": [
+          {
+            "id": "write-formula-node-done",
+            "type": "notebookEntry",
+            "label": "Write the hydrate's formula was completed.",
+            "notebookTag": "write-formula-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Write the hydrate's formula complete.",
+          "retry": "Review Write the hydrate's formula and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "put-on-goggles-node",
+        "to": "predict-colour-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "heat-hydrate",
+      "techniqueId": "heat-to-constant-mass-3d_7065c37a",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-a",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-a"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "working-sample-portion-1",
+                "definitionId": "small-vial",
+                "instanceId": "sample-vial-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-1"
+              }
+            ]
+          },
+          "recovery-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "unused-sample-recovery-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "unused-sample-recovery-1"
+              },
+              {
+                "sourceInstanceId": "heated-product-recovery-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "heated-product-recovery-1"
+              }
+            ]
+          },
+          "thermal-support": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ring-stand-1",
+                "definitionId": "ring-stand",
+                "instanceId": "ring-stand-1"
+              },
+              {
+                "sourceInstanceId": "clay-triangle-1",
+                "definitionId": "clay-triangle",
+                "instanceId": "clay-triangle-1"
+              }
+            ]
+          },
+          "thermal-heating-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "bunsen-burner-1",
+                "definitionId": "bunsen-burner",
+                "instanceId": "bunsen-burner-1"
+              }
+            ]
+          },
+          "dried-assembly": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-1"
+              }
+            ]
+          },
+          "cooling-surface": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "heat-safe-pad-1",
+                "definitionId": "heat-safe-pad",
+                "instanceId": "heat-safe-pad-1"
+              }
+            ]
+          },
+          "cooling-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-tongs-1",
+                "definitionId": "crucible-tongs",
+                "instanceId": "crucible-tongs-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "crucibleMassG": 25,
+          "sampleMassG": 2,
+          "residueMassG": 1.2785,
+          "warmMinutes": 2,
+          "heatingMinutes": 10,
+          "heatingIntensity": "moderate"
+        }
+      }
+    },
+    {
+      "instanceId": "percent-water",
+      "techniqueId": "result-calculation-3d_02b98add",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "firstMeasurementId": "heat-hydrate--empty-crucible-mass",
+          "secondMeasurementId": "heat-hydrate--loaded-crucible-mass",
+          "thirdMeasurementId": "heat-hydrate--final-cooled-crucible-mass",
+          "calculationTolerance": 0.1
+        }
+      }
+    },
+    {
+      "instanceId": "waters-per-formula",
+      "techniqueId": "result-calculation-3d_21d0a544",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "firstMeasurementId": "heat-hydrate--empty-crucible-mass",
+          "secondMeasurementId": "heat-hydrate--loaded-crucible-mass",
+          "thirdMeasurementId": "heat-hydrate--final-cooled-crucible-mass",
+          "calculationTolerance": 0.05
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "put-on-goggles-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "predict-colour-node-to-heat-hydrate",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "predict-colour-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "heat-hydrate",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "heat-hydrate-to-colour-after-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "heat-hydrate",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "colour-after-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "colour-after-node-to-percent-water",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "colour-after-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "percent-water",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "percent-water-to-waters-per-formula",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "percent-water",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "waters-per-formula",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "waters-per-formula-to-write-formula-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "waters-per-formula",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "write-formula-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}
