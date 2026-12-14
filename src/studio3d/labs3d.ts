@@ -74,6 +74,25 @@ export const loadLab3DSummaries = cachedList(async () => {
   return Array.isArray(entries) ? entries.filter(isSummary).map((e) => ({ ...e, description: e.description ?? "" })) : [];
 });
 
+/**
+ * The 2D labs' ids, read once from the 2D lab list (`public/labs/index.json`). Only the list is read, never the 2D
+ * player (plan D3).
+ */
+const load2DLabIds = cachedList(async () => {
+  const entries = await fetchJson("labs", "index.json");
+  return new Set(Array.isArray(entries)
+    ? entries.map((entry) => (entry as { id?: unknown } | null)?.id).filter((id): id is string => typeof id === "string")
+    : []);
+});
+
+/**
+ * Whether the 2D player has a lab with this id, so that "Open the 2D version" leads somewhere. Most experiments
+ * shipped since S12 have no 2D lab of their own id (growth plan, S21, 2026-12-14). A list that cannot be read
+ * counts as no.
+ */
+export const has2DLab = async (id: string): Promise<boolean> =>
+  (await load2DLabIds().catch(() => new Set<string>())).has(id);
+
 /** The parts library, read once; a library that cannot be read is not kept, so the next call asks again. */
 export const load3DCatalogue = cachedList(() => loadCatalogue(fetchJson));
 
