@@ -89,6 +89,24 @@ second solution into the calorimeter) by Hess's law as well as neutralization. T
 No candidate in batch 2 needs a new reaction rule to play: every model value is a setup value worked out in its note.
 The new materials and rules each note describes are only for working those values out from amounts later.
 
+### Update (S24-parts-2, 2026-12-14)
+
+- **G6 built:** Heat a Solid to Constant Mass (`heat-to-constant-mass-3d`). The experiment names the solid and what
+  heating leaves; the part has no calculation and hands on its weighings. The hydrate draft marks its percent of water
+  and its waters per formula unit with G1, the sodium hydrogen carbonate draft its percent left; both compose and the
+  automatic player finishes them. The runtime still lists sodium carbonate in any heated residue's hidden contents:
+  `gap-heated-residue-contents.md`, for Emil.
+- **G9 built:** Measure a Temperature Change on Dissolving names its liquid (`{{word.liquid}}`, "water" by default, so
+  the shipped hand warmer is unchanged). The Hess's law draft's reaction 2 says "hydrochloric acid"; reaction 3 still
+  waits for G4.
+- **G8 built:** Cool an Equilibrium Mixture (`cool-trial-3d`). No ice bath item is needed: a bath is a 250 mL beaker,
+  as the hot bath is. The Le Chatelier draft has the cold trial and the automatic player finishes it.
+- **G11 written up only:** `gap-blue-solid-look.md`, with the ice-water look G8 would like, for Emil.
+
+The four drafts' topic and level now use the library's words (S22-library fixed them after batch 2 was written);
+`empirical-formula-magnesium-oxide` and `separate-sand-salt-iron`, not touched here, still fail `compose-check.mjs` on
+those two fields only.
+
 ## Sources cited from memory
 
 These notes cite some handbook values that were not read in the session that wrote them (no web reading was done):
