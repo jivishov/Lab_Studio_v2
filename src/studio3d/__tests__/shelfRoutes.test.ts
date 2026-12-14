@@ -74,11 +74,12 @@ const play = (technique: TechniqueDefinition, answers?: Record<string, string>):
 const EMPTY_SHELVES = ["hard-water-calculation-practice.json", "standardization-mean-3d.json", "sample-mean-3d.json"];
 
 describe("every 3D technique and lab, with the shelf in place of the tray", () => {
-  it("covers the seven practice versions, the four 2D techniques that open in 3D, and the four labs", () => {
+  it("covers the seven practice versions, the four 2D techniques that open in 3D, and the four first labs", () => {
     expect(practice).toHaveLength(7);
     // A technique that comes to open in 3D needs its play here.
     expect(opensIn3D.map((technique) => technique.id)).toEqual(Object.keys(PLAYS));
-    expect(labs.map((entry) => entry.id)).toEqual(["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"]);
+    // The experiments the growth plan ships (S21, 2026-12-14) follow the first four; each is laid out below.
+    expect(labs.slice(0, 4).map((entry) => entry.id)).toEqual(["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"]);
   });
 
   it.each(practice.map((entry) => entry.id))("%s starts with its items on the shelf or at the side station, each on its own spot", (id) => {
@@ -120,7 +121,8 @@ describe("every 3D technique and lab, with the shelf in place of the tray", () =
     // Quick Ache Relief (S19 pack 7, 2026-11-26) starts with 20 items on its shelf, too many for its tiers in start order (C26).
     // The fruit juice titration's shelf fits in start order since its 10 mL graduated pipette starts on the bench with
     // its pump (M11, the fidelity review of S00-S20, 33aa6c7; test triage, 2026-11-28, group 10).
+    // Since S21-inquiry (2026-12-14) it also ships, so it is here twice: as a shipped lab and as its saved evidence.
     expect(starts.filter(({ order }) => shelfDealtLongestFirst(order)).map(({ id }) => id)).toEqual([
-      "S19_quick_ache_relief.experiment.json"]);
+      "quick-ache-relief-3d", "S19_quick_ache_relief.experiment.json"]);
   });
 });
