@@ -5,6 +5,9 @@
   "title": "Precipitate and Filter Calcium Carbonate",
   "description": "Measure a hard-water sample, pour it into a beaker, precipitate its calcium as calcium carbonate, and collect the solid by gravity filtration.",
   "audience": "Introductory chemistry students",
+  "topic": "Separation",
+  "minutes": 15,
+  "level": "Introductory",
   "learningGoals": [
     "Measure a liquid sample with a graduated cylinder",
     "Transfer it completely into a beaker",

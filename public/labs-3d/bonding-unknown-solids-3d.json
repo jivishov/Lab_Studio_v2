@@ -1,0 +1,3583 @@
+{
+  "id": "bonding-unknown-solids-3d",
+  "title": "What's in That Bottle? Bonding in Unknown Solids",
+  "description": "Test four known solids, one for each bond type, in water, in hexanes and dry; build a classifier from them; then classify four blind unknowns and match their identities once the teacher releases them.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Design and obtain approval for a safe microscale panel of at least four qualitative and quantitative property tests.",
+    "Use 4-6 known solids to build and validate an evidence-based flowchart for ionic, metallic, polar covalent, and nonpolar covalent solids.",
+    "Classify 4-6 blind unknowns, quantify confidence and uncertainty, then match identities and SDS/MSDS only after instructor release."
+  ],
+  "safetyNotes": [
+    "Wear splash goggles at all times and review the relevant SDS/MSDS for every assigned known and unknown.",
+    "Treat 0.1 M hydrochloric acid and 0.1 M sodium hydroxide as skin and eye hazards; use only teacher-approved microscale quantities.",
+    "Use hexanes or iodine only under teacher control in the hood when selected; keep organic-solvent work and waste in the approved hood workflow.",
+    "Use the conductivity tester only for metals and aqueous solutions; do not imply valid conductivity measurements for arbitrary dry nonmetal powders.",
+    "Place every solid and liquid in the teacher-labeled SDS-defined waste stream and reset or rinse the test station between fresh microsamples."
+  ],
+  "equipment": [
+    "spatula",
+    "distilled-water-bottle",
+    "reagent-bottle",
+    "test-tube",
+    "conductivity-tester",
+    "ph-paper",
+    "magnet",
+    "melting-point-apparatus",
+    "waste-beaker",
+    "small-vial"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "spatula-1",
+        "definitionId": "spatula",
+        "label": "Spatula",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "distilled-water-bottle-1",
+        "definitionId": "distilled-water-bottle",
+        "label": "Distilled water",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 250
+        }
+      },
+      {
+        "id": "hexanes-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Hexanes test solvent - hood only",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Hexanes",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 250
+        }
+      },
+      {
+        "id": "water-tube-1",
+        "definitionId": "test-tube",
+        "label": "Water test tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "hexanes-tube-1",
+        "definitionId": "test-tube",
+        "label": "Hexanes test tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "conductivity-tester-1",
+        "definitionId": "conductivity-tester",
+        "label": "Conductivity tester",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "ph-paper-1",
+        "definitionId": "ph-paper",
+        "label": "pH paper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "magnet-1",
+        "definitionId": "magnet",
+        "label": "Magnet",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "melting-point-apparatus-1",
+        "definitionId": "melting-point-apparatus",
+        "label": "Melting point apparatus",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "waste-beaker-aqueous",
+        "definitionId": "waste-beaker",
+        "label": "Aqueous waste",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "waste-beaker-organic",
+        "definitionId": "waste-beaker",
+        "label": "Organic waste - hood",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vial-k1",
+        "definitionId": "small-vial",
+        "label": "Known K1: sodium chloride",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Sodium chloride",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "dry-tube-k1",
+        "definitionId": "test-tube",
+        "label": "Dry test tube K1",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vial-k2",
+        "definitionId": "small-vial",
+        "label": "Known K2: sucrose",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Sucrose",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "dry-tube-k2",
+        "definitionId": "test-tube",
+        "label": "Dry test tube K2",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vial-k3",
+        "definitionId": "small-vial",
+        "label": "Known K3: paraffin wax",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Paraffin wax",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "dry-tube-k3",
+        "definitionId": "test-tube",
+        "label": "Dry test tube K3",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vial-k4",
+        "definitionId": "small-vial",
+        "label": "Known K4: iron filings",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Iron filings",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "dry-tube-k4",
+        "definitionId": "test-tube",
+        "label": "Dry test tube K4",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vial-u1",
+        "definitionId": "small-vial",
+        "label": "Blind unknown U1",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Blind unknown U1",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "dry-tube-u1",
+        "definitionId": "test-tube",
+        "label": "Dry test tube U1",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vial-u2",
+        "definitionId": "small-vial",
+        "label": "Blind unknown U2",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Blind unknown U2",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "dry-tube-u2",
+        "definitionId": "test-tube",
+        "label": "Dry test tube U2",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vial-u3",
+        "definitionId": "small-vial",
+        "label": "Blind unknown U3",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Blind unknown U3",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "dry-tube-u3",
+        "definitionId": "test-tube",
+        "label": "Dry test tube U3",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vial-u4",
+        "definitionId": "small-vial",
+        "label": "Blind unknown U4",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Blind unknown U4",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "dry-tube-u4",
+        "definitionId": "test-tube",
+        "label": "Dry test tube U4",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "review-safety",
+      "verb": "observe",
+      "label": "Review investigation safety and available SDS",
+      "parameters": {
+        "note": "Confirm splash goggles, corrosive acid/base precautions, teacher control of hood solvents or iodine, microscale handling, labeled waste, and SDS access for every assigned material.",
+        "tag": "review-safety-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Review investigation safety and available SDS: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Review investigation safety and available SDS recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "review-safety-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "review-safety-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "assigned-samples",
+      "verb": "observe",
+      "label": "Note the samples and the test panel",
+      "parameters": {
+        "note": "Your teacher assigned four known solids, K1 to K4, one for each bond type, and four blind unknowns, U1 to U4. The test panel: solubility in water, the solution's conductivity and pH, solubility in hexanes, a magnet, and whether the solid melts in the melting point apparatus. That is six tests, with qualitative evidence and a number (the pH).",
+        "tag": "assigned-samples-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Note the samples and the test panel: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Note the samples and the test panel recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "assigned-samples-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "assigned-samples-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "author-protocol",
+      "verb": "observe",
+      "label": "Author the microscale protocol and data table",
+      "parameters": {
+        "note": "For each selected test define fresh-sample amount, solvent or reagent volume and concentration, controls, units, observation threshold, time or temperature limit, order, labeled waste stream, reset/rinse steps, anomalies field, and a matrix for 4-6 knowns plus 4-6 unknowns.",
+        "tag": "author-protocol-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your protocol and data table"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Author the microscale protocol and data table: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Author the microscale protocol and data table recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "author-protocol-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "author-protocol-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-protocol",
+      "verb": "observe",
+      "label": "Obtain teacher protocol approval",
+      "parameters": {
+        "note": "Your teacher checks the protocol before any sample is tested.",
+        "tag": "approve-protocol-approved",
+        "inputMode": "choice",
+        "inputLabel": "Obtain teacher protocol approval",
+        "inputOptions": [
+          "Teacher approved the protocol"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Obtain teacher protocol approval: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Obtain teacher protocol approval: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "approve-protocol-approved"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "approve-protocol-approved"
+          },
+          {
+            "domain": "approval",
+            "reference": "approve-protocol-approved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive-criteria",
+      "verb": "observe",
+      "label": "Derive classification criteria from the known-sample matrix",
+      "parameters": {
+        "note": "From the four knowns' results, write which results go with each bond type.",
+        "tag": "derive-criteria-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your criteria for each bond type"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Derive classification criteria from the known-sample matrix: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Derive classification criteria from the known-sample matrix recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "derive-criteria-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "derive-criteria-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build-flowchart",
+      "verb": "observe",
+      "label": "Build the evidence-based classification flowchart",
+      "parameters": {
+        "note": "Turn the criteria into a flowchart of yes-or-no questions that ends at a bond type.",
+        "tag": "build-flowchart-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your flowchart, question by question"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Build the evidence-based classification flowchart: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Build the evidence-based classification flowchart recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "build-flowchart-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "build-flowchart-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "validate-classifier",
+      "verb": "observe",
+      "label": "Validate the classifier against the known matrix and hypothetical blue crystalline solid",
+      "parameters": {
+        "note": "Run each known through your flowchart and check it lands on its bond type; then say where a blue crystalline solid that dissolves in water would land.",
+        "tag": "validate-classifier-recorded",
+        "inputMode": "text",
+        "inputLabel": "How the knowns and the blue crystalline solid come out"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Validate the classifier against the known matrix and hypothetical blue crystalline solid: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Validate the classifier against the known matrix and hypothetical blue crystalline solid recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "validate-classifier-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "validate-classifier-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "classify-unknowns",
+      "verb": "observe",
+      "label": "Classify each unknown by bond type",
+      "parameters": {
+        "note": "For each blind ID, assign ionic, metallic, polar covalent, or nonpolar covalent; cite multiple results; state confidence; identify conflicting or missing evidence; and request only teacher-approved retests or additional tests.",
+        "tag": "classify-unknowns-recorded",
+        "inputMode": "text",
+        "inputLabel": "Each unknown's bond type, evidence and confidence"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Classify each unknown by bond type: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Classify each unknown by bond type recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "classify-unknowns-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "classify-unknowns-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "evaluate-reliability",
+      "verb": "observe",
+      "label": "Evaluate classifier and identity reliability",
+      "parameters": {
+        "note": "Explain which tests were most discriminating, how known-sample variation and thresholds affect confidence, whether the evidence supports only a bond type or a unique identity, and what additional evidence would reduce uncertainty.",
+        "tag": "evaluate-reliability-recorded",
+        "inputMode": "text",
+        "inputLabel": "Which tests decided it, and how sure you are"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Evaluate classifier and identity reliability: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Evaluate classifier and identity reliability recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "evaluate-reliability-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "evaluate-reliability-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "release-identities",
+      "verb": "observe",
+      "label": "Obtain the instructor identity list and matching SDS",
+      "parameters": {
+        "note": "Only after your bond-type claims are recorded, your teacher releases the unknowns' identities and their SDS.",
+        "tag": "release-identities-approved",
+        "inputMode": "choice",
+        "inputLabel": "Obtain the instructor identity list and matching SDS",
+        "inputOptions": [
+          "Identities and SDS released"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Obtain the instructor identity list and matching SDS: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Obtain the instructor identity list and matching SDS: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "release-identities-approved"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "release-identities-approved"
+          },
+          {
+            "domain": "approval",
+            "reference": "release-identities-approved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "match-identities",
+      "verb": "observe",
+      "label": "Match identities and summarize hazards and disposal",
+      "parameters": {
+        "note": "For each blind ID, compare the released candidate list and SDS/MSDS with the full evidence matrix; state the best-supported identity or unresolved alternatives; summarize toxicity, handling, and the SDS-defined disposal route.",
+        "tag": "match-identities-recorded",
+        "inputMode": "text",
+        "inputLabel": "Each unknown's identity, hazards and disposal"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Match identities and summarize hazards and disposal: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Match identities and summarize hazards and disposal recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "match-identities-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "match-identities-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "instructor-check",
+      "verb": "observe",
+      "label": "Check conclusions with the instructor and revise transparently",
+      "parameters": {
+        "note": "Your teacher reviews your conclusions and any revisions with you.",
+        "tag": "instructor-check-approved",
+        "inputMode": "choice",
+        "inputLabel": "Check conclusions with the instructor and revise transparently",
+        "inputOptions": [
+          "Conclusions reviewed"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Check conclusions with the instructor and revise transparently: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Check conclusions with the instructor and revise transparently: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "instructor-check-approved"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "instructor-check-approved"
+          },
+          {
+            "domain": "approval",
+            "reference": "instructor-check-approved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "postlab",
+      "verb": "observe",
+      "label": "Complete postlab bonding reasoning",
+      "parameters": {
+        "note": "Explain the structure-property reasoning behind the classifier, distinguish bond-type evidence from identity proof, discuss uncertainty and sources of error, and defend the reliability limits of every final claim.",
+        "tag": "postlab-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your postlab reasoning"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Complete postlab bonding reasoning: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Complete postlab bonding reasoning recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "postlab-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "postlab-recorded"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "review-safety-node",
+    "nodes": [
+      {
+        "id": "review-safety-node",
+        "type": "observation",
+        "title": "Review investigation safety and available SDS",
+        "description": "Confirm splash goggles, corrosive acid/base precautions, teacher control of hood solvents or iodine, microscale handling, labeled waste, and SDS access for every assigned material.",
+        "actionId": "review-safety",
+        "config": {},
+        "validation": [
+          {
+            "id": "review-safety-node-done",
+            "type": "notebookEntry",
+            "label": "Review investigation safety and available SDS was completed.",
+            "notebookTag": "review-safety-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Review investigation safety and available SDS complete.",
+          "retry": "Review Review investigation safety and available SDS and try again."
+        }
+      },
+      {
+        "id": "assigned-samples-node",
+        "type": "observation",
+        "title": "Note the samples and the test panel",
+        "description": "Your teacher assigned four known solids, K1 to K4, one for each bond type, and four blind unknowns, U1 to U4. The test panel: solubility in water, the solution's conductivity and pH, solubility in hexanes, a magnet, and whether the solid melts in the melting point apparatus. That is six tests, with qualitative evidence and a number (the pH).",
+        "actionId": "assigned-samples",
+        "config": {},
+        "validation": [
+          {
+            "id": "assigned-samples-node-done",
+            "type": "notebookEntry",
+            "label": "Note the samples and the test panel was completed.",
+            "notebookTag": "assigned-samples-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Note the samples and the test panel complete.",
+          "retry": "Review Note the samples and the test panel and try again."
+        }
+      },
+      {
+        "id": "author-protocol-node",
+        "type": "observation",
+        "title": "Author the microscale protocol and data table",
+        "description": "For each selected test define fresh-sample amount, solvent or reagent volume and concentration, controls, units, observation threshold, time or temperature limit, order, labeled waste stream, reset/rinse steps, anomalies field, and a matrix for 4-6 knowns plus 4-6 unknowns.",
+        "actionId": "author-protocol",
+        "config": {},
+        "validation": [
+          {
+            "id": "author-protocol-node-done",
+            "type": "notebookEntry",
+            "label": "Author the microscale protocol and data table was completed.",
+            "notebookTag": "author-protocol-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Author the microscale protocol and data table complete.",
+          "retry": "Review Author the microscale protocol and data table and try again."
+        }
+      },
+      {
+        "id": "approve-protocol-node",
+        "type": "observation",
+        "title": "Obtain teacher protocol approval",
+        "description": "Your teacher checks the protocol before any sample is tested.",
+        "actionId": "approve-protocol",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-protocol-node-done",
+            "type": "notebookEntry",
+            "label": "Obtain teacher protocol approval was completed.",
+            "notebookTag": "approve-protocol-approved"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Obtain teacher protocol approval complete.",
+          "retry": "Review Obtain teacher protocol approval and try again."
+        }
+      },
+      {
+        "id": "derive-criteria-node",
+        "type": "observation",
+        "title": "Derive classification criteria from the known-sample matrix",
+        "description": "From the four knowns' results, write which results go with each bond type.",
+        "actionId": "derive-criteria",
+        "config": {},
+        "validation": [
+          {
+            "id": "derive-criteria-node-done",
+            "type": "notebookEntry",
+            "label": "Derive classification criteria from the known-sample matrix was completed.",
+            "notebookTag": "derive-criteria-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Derive classification criteria from the known-sample matrix complete.",
+          "retry": "Review Derive classification criteria from the known-sample matrix and try again."
+        }
+      },
+      {
+        "id": "build-flowchart-node",
+        "type": "observation",
+        "title": "Build the evidence-based classification flowchart",
+        "description": "Turn the criteria into a flowchart of yes-or-no questions that ends at a bond type.",
+        "actionId": "build-flowchart",
+        "config": {},
+        "validation": [
+          {
+            "id": "build-flowchart-node-done",
+            "type": "notebookEntry",
+            "label": "Build the evidence-based classification flowchart was completed.",
+            "notebookTag": "build-flowchart-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Build the evidence-based classification flowchart complete.",
+          "retry": "Review Build the evidence-based classification flowchart and try again."
+        }
+      },
+      {
+        "id": "validate-classifier-node",
+        "type": "observation",
+        "title": "Validate the classifier against the known matrix and hypothetical blue crystalline solid",
+        "description": "Run each known through your flowchart and check it lands on its bond type; then say where a blue crystalline solid that dissolves in water would land.",
+        "actionId": "validate-classifier",
+        "config": {},
+        "validation": [
+          {
+            "id": "validate-classifier-node-done",
+            "type": "notebookEntry",
+            "label": "Validate the classifier against the known matrix and hypothetical blue crystalline solid was completed.",
+            "notebookTag": "validate-classifier-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Validate the classifier against the known matrix and hypothetical blue crystalline solid complete.",
+          "retry": "Review Validate the classifier against the known matrix and hypothetical blue crystalline solid and try again."
+        }
+      },
+      {
+        "id": "classify-unknowns-node",
+        "type": "observation",
+        "title": "Classify each unknown by bond type",
+        "description": "For each blind ID, assign ionic, metallic, polar covalent, or nonpolar covalent; cite multiple results; state confidence; identify conflicting or missing evidence; and request only teacher-approved retests or additional tests.",
+        "actionId": "classify-unknowns",
+        "config": {},
+        "validation": [
+          {
+            "id": "classify-unknowns-node-done",
+            "type": "notebookEntry",
+            "label": "Classify each unknown by bond type was completed.",
+            "notebookTag": "classify-unknowns-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Classify each unknown by bond type complete.",
+          "retry": "Review Classify each unknown by bond type and try again."
+        }
+      },
+      {
+        "id": "evaluate-reliability-node",
+        "type": "observation",
+        "title": "Evaluate classifier and identity reliability",
+        "description": "Explain which tests were most discriminating, how known-sample variation and thresholds affect confidence, whether the evidence supports only a bond type or a unique identity, and what additional evidence would reduce uncertainty.",
+        "actionId": "evaluate-reliability",
+        "config": {},
+        "validation": [
+          {
+            "id": "evaluate-reliability-node-done",
+            "type": "notebookEntry",
+            "label": "Evaluate classifier and identity reliability was completed.",
+            "notebookTag": "evaluate-reliability-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Evaluate classifier and identity reliability complete.",
+          "retry": "Review Evaluate classifier and identity reliability and try again."
+        }
+      },
+      {
+        "id": "release-identities-node",
+        "type": "observation",
+        "title": "Obtain the instructor identity list and matching SDS",
+        "description": "Only after your bond-type claims are recorded, your teacher releases the unknowns' identities and their SDS.",
+        "actionId": "release-identities",
+        "config": {},
+        "validation": [
+          {
+            "id": "release-identities-node-done",
+            "type": "notebookEntry",
+            "label": "Obtain the instructor identity list and matching SDS was completed.",
+            "notebookTag": "release-identities-approved"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Obtain the instructor identity list and matching SDS complete.",
+          "retry": "Review Obtain the instructor identity list and matching SDS and try again."
+        }
+      },
+      {
+        "id": "match-identities-node",
+        "type": "observation",
+        "title": "Match identities and summarize hazards and disposal",
+        "description": "For each blind ID, compare the released candidate list and SDS/MSDS with the full evidence matrix; state the best-supported identity or unresolved alternatives; summarize toxicity, handling, and the SDS-defined disposal route.",
+        "actionId": "match-identities",
+        "config": {},
+        "validation": [
+          {
+            "id": "match-identities-node-done",
+            "type": "notebookEntry",
+            "label": "Match identities and summarize hazards and disposal was completed.",
+            "notebookTag": "match-identities-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Match identities and summarize hazards and disposal complete.",
+          "retry": "Review Match identities and summarize hazards and disposal and try again."
+        }
+      },
+      {
+        "id": "instructor-check-node",
+        "type": "observation",
+        "title": "Check conclusions with the instructor and revise transparently",
+        "description": "Your teacher reviews your conclusions and any revisions with you.",
+        "actionId": "instructor-check",
+        "config": {},
+        "validation": [
+          {
+            "id": "instructor-check-node-done",
+            "type": "notebookEntry",
+            "label": "Check conclusions with the instructor and revise transparently was completed.",
+            "notebookTag": "instructor-check-approved"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Check conclusions with the instructor and revise transparently complete.",
+          "retry": "Review Check conclusions with the instructor and revise transparently and try again."
+        }
+      },
+      {
+        "id": "postlab-node",
+        "type": "observation",
+        "title": "Complete postlab bonding reasoning",
+        "description": "Explain the structure-property reasoning behind the classifier, distinguish bond-type evidence from identity proof, discuss uncertainty and sources of error, and defend the reliability limits of every final claim.",
+        "actionId": "postlab",
+        "config": {},
+        "validation": [
+          {
+            "id": "postlab-node-done",
+            "type": "notebookEntry",
+            "label": "Complete postlab bonding reasoning was completed.",
+            "notebookTag": "postlab-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Complete postlab bonding reasoning complete.",
+          "retry": "Review Complete postlab bonding reasoning and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "review-safety-node",
+        "to": "assigned-samples-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "assigned-samples-node",
+        "to": "author-protocol-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "author-protocol-node",
+        "to": "approve-protocol-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "derive-criteria-node",
+        "to": "build-flowchart-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "build-flowchart-node",
+        "to": "validate-classifier-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "classify-unknowns-node",
+        "to": "evaluate-reliability-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "evaluate-reliability-node",
+        "to": "release-identities-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "release-identities-node",
+        "to": "match-identities-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "match-identities-node",
+        "to": "instructor-check-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "instructor-check-node",
+        "to": "postlab-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "water-k1",
+      "techniqueId": "water-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k1"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "water-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "distilled-water-bottle-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "conductivity-tester-1",
+                "definitionId": "conductivity-tester",
+                "instanceId": "conductivity-tester-1"
+              }
+            ]
+          },
+          "ph-indicator-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-paper-1",
+                "definitionId": "ph-paper",
+                "instanceId": "ph-paper-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-aqueous"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "clear-solution",
+          "conductivityReading": "Lamp lights",
+          "phReading": 7
+        }
+      }
+    },
+    {
+      "instanceId": "hexanes-k1",
+      "techniqueId": "solvent-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k1"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "hexanes-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "hexanes-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-organic"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "dissolving-solid"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-k1",
+      "techniqueId": "dry-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k1"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "dry-tube-k1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "magnetic-response-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "magnet-1",
+                "definitionId": "magnet",
+                "instanceId": "magnet-1"
+              }
+            ]
+          },
+          "melting-point-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "melting-point-apparatus-1",
+                "definitionId": "melting-point-apparatus",
+                "instanceId": "melting-point-apparatus-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "magnetReading": "Not attracted",
+          "meltingReading": "Does not melt"
+        }
+      }
+    },
+    {
+      "instanceId": "water-k2",
+      "techniqueId": "water-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k2"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "water-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "distilled-water-bottle-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "conductivity-tester-1",
+                "definitionId": "conductivity-tester",
+                "instanceId": "conductivity-tester-1"
+              }
+            ]
+          },
+          "ph-indicator-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-paper-1",
+                "definitionId": "ph-paper",
+                "instanceId": "ph-paper-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-aqueous"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "clear-solution",
+          "conductivityReading": "Lamp stays dark",
+          "phReading": 7
+        }
+      }
+    },
+    {
+      "instanceId": "hexanes-k2",
+      "techniqueId": "solvent-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k2"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "hexanes-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "hexanes-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-organic"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "dissolving-solid"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-k2",
+      "techniqueId": "dry-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k2"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "dry-tube-k2"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "magnetic-response-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "magnet-1",
+                "definitionId": "magnet",
+                "instanceId": "magnet-1"
+              }
+            ]
+          },
+          "melting-point-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "melting-point-apparatus-1",
+                "definitionId": "melting-point-apparatus",
+                "instanceId": "melting-point-apparatus-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "magnetReading": "Not attracted",
+          "meltingReading": "Melts"
+        }
+      }
+    },
+    {
+      "instanceId": "water-k3",
+      "techniqueId": "water-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k3"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "water-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "distilled-water-bottle-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "conductivity-tester-1",
+                "definitionId": "conductivity-tester",
+                "instanceId": "conductivity-tester-1"
+              }
+            ]
+          },
+          "ph-indicator-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-paper-1",
+                "definitionId": "ph-paper",
+                "instanceId": "ph-paper-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-aqueous"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "dissolving-solid",
+          "conductivityReading": "Lamp stays dark",
+          "phReading": 7
+        }
+      }
+    },
+    {
+      "instanceId": "hexanes-k3",
+      "techniqueId": "solvent-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k3"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "hexanes-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "hexanes-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-organic"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "clear-solution"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-k3",
+      "techniqueId": "dry-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k3"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "dry-tube-k3"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "magnetic-response-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "magnet-1",
+                "definitionId": "magnet",
+                "instanceId": "magnet-1"
+              }
+            ]
+          },
+          "melting-point-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "melting-point-apparatus-1",
+                "definitionId": "melting-point-apparatus",
+                "instanceId": "melting-point-apparatus-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "magnetReading": "Not attracted",
+          "meltingReading": "Melts"
+        }
+      }
+    },
+    {
+      "instanceId": "water-k4",
+      "techniqueId": "water-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k4"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "water-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "distilled-water-bottle-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "conductivity-tester-1",
+                "definitionId": "conductivity-tester",
+                "instanceId": "conductivity-tester-1"
+              }
+            ]
+          },
+          "ph-indicator-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-paper-1",
+                "definitionId": "ph-paper",
+                "instanceId": "ph-paper-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-aqueous"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "dissolving-solid",
+          "conductivityReading": "Lamp lights",
+          "phReading": 7
+        }
+      }
+    },
+    {
+      "instanceId": "hexanes-k4",
+      "techniqueId": "solvent-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k4"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "hexanes-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "hexanes-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-organic"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "dissolving-solid"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-k4",
+      "techniqueId": "dry-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-k4"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "dry-tube-k4"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "magnetic-response-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "magnet-1",
+                "definitionId": "magnet",
+                "instanceId": "magnet-1"
+              }
+            ]
+          },
+          "melting-point-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "melting-point-apparatus-1",
+                "definitionId": "melting-point-apparatus",
+                "instanceId": "melting-point-apparatus-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "magnetReading": "Attracted",
+          "meltingReading": "Does not melt"
+        }
+      }
+    },
+    {
+      "instanceId": "water-u1",
+      "techniqueId": "water-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u1"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "water-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "distilled-water-bottle-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "conductivity-tester-1",
+                "definitionId": "conductivity-tester",
+                "instanceId": "conductivity-tester-1"
+              }
+            ]
+          },
+          "ph-indicator-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-paper-1",
+                "definitionId": "ph-paper",
+                "instanceId": "ph-paper-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-aqueous"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "clear-solution",
+          "conductivityReading": "Lamp lights",
+          "phReading": 7
+        }
+      }
+    },
+    {
+      "instanceId": "hexanes-u1",
+      "techniqueId": "solvent-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u1"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "hexanes-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "hexanes-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-organic"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "dissolving-solid"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-u1",
+      "techniqueId": "dry-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u1"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "dry-tube-u1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "magnetic-response-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "magnet-1",
+                "definitionId": "magnet",
+                "instanceId": "magnet-1"
+              }
+            ]
+          },
+          "melting-point-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "melting-point-apparatus-1",
+                "definitionId": "melting-point-apparatus",
+                "instanceId": "melting-point-apparatus-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "magnetReading": "Not attracted",
+          "meltingReading": "Does not melt"
+        }
+      }
+    },
+    {
+      "instanceId": "water-u2",
+      "techniqueId": "water-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u2"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "water-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "distilled-water-bottle-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "conductivity-tester-1",
+                "definitionId": "conductivity-tester",
+                "instanceId": "conductivity-tester-1"
+              }
+            ]
+          },
+          "ph-indicator-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-paper-1",
+                "definitionId": "ph-paper",
+                "instanceId": "ph-paper-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-aqueous"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "dissolving-solid",
+          "conductivityReading": "Lamp lights",
+          "phReading": 7
+        }
+      }
+    },
+    {
+      "instanceId": "hexanes-u2",
+      "techniqueId": "solvent-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u2"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "hexanes-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "hexanes-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-organic"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "dissolving-solid"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-u2",
+      "techniqueId": "dry-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u2"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "dry-tube-u2"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "magnetic-response-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "magnet-1",
+                "definitionId": "magnet",
+                "instanceId": "magnet-1"
+              }
+            ]
+          },
+          "melting-point-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "melting-point-apparatus-1",
+                "definitionId": "melting-point-apparatus",
+                "instanceId": "melting-point-apparatus-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "magnetReading": "Not attracted",
+          "meltingReading": "Does not melt"
+        }
+      }
+    },
+    {
+      "instanceId": "water-u3",
+      "techniqueId": "water-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u3"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "water-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "distilled-water-bottle-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "conductivity-tester-1",
+                "definitionId": "conductivity-tester",
+                "instanceId": "conductivity-tester-1"
+              }
+            ]
+          },
+          "ph-indicator-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-paper-1",
+                "definitionId": "ph-paper",
+                "instanceId": "ph-paper-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-aqueous"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "clear-solution",
+          "conductivityReading": "Lamp stays dark",
+          "phReading": 7
+        }
+      }
+    },
+    {
+      "instanceId": "hexanes-u3",
+      "techniqueId": "solvent-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u3"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "hexanes-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "hexanes-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-organic"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "dissolving-solid"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-u3",
+      "techniqueId": "dry-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u3"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "dry-tube-u3"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "magnetic-response-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "magnet-1",
+                "definitionId": "magnet",
+                "instanceId": "magnet-1"
+              }
+            ]
+          },
+          "melting-point-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "melting-point-apparatus-1",
+                "definitionId": "melting-point-apparatus",
+                "instanceId": "melting-point-apparatus-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "magnetReading": "Not attracted",
+          "meltingReading": "Melts"
+        }
+      }
+    },
+    {
+      "instanceId": "water-u4",
+      "techniqueId": "water-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u4"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "water-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "distilled-water-bottle-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "conductivity-tester-1",
+                "definitionId": "conductivity-tester",
+                "instanceId": "conductivity-tester-1"
+              }
+            ]
+          },
+          "ph-indicator-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-paper-1",
+                "definitionId": "ph-paper",
+                "instanceId": "ph-paper-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-aqueous"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "dissolving-solid",
+          "conductivityReading": "Lamp stays dark",
+          "phReading": 7
+        }
+      }
+    },
+    {
+      "instanceId": "hexanes-u4",
+      "techniqueId": "solvent-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u4"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "hexanes-tube-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "hexanes-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-organic"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "clear-solution"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-u4",
+      "techniqueId": "dry-test-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-u4"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "dry-tube-u4"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "magnetic-response-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "magnet-1",
+                "definitionId": "magnet",
+                "instanceId": "magnet-1"
+              }
+            ]
+          },
+          "melting-point-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "melting-point-apparatus-1",
+                "definitionId": "melting-point-apparatus",
+                "instanceId": "melting-point-apparatus-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "magnetReading": "Not attracted",
+          "meltingReading": "Melts"
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "review-safety-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "approve-protocol-node-to-water-k1",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-protocol-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "water-k1",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "water-k1-to-hexanes-k1",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "water-k1",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-k1",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "hexanes-k1-to-dry-k1",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-k1",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-k1",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-k1-to-water-k2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-k1",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "water-k2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "water-k2-to-hexanes-k2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "water-k2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-k2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "hexanes-k2-to-dry-k2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-k2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-k2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-k2-to-water-k3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-k2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "water-k3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "water-k3-to-hexanes-k3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "water-k3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-k3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "hexanes-k3-to-dry-k3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-k3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-k3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-k3-to-water-k4",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-k3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "water-k4",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "water-k4-to-hexanes-k4",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "water-k4",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-k4",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "hexanes-k4-to-dry-k4",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-k4",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-k4",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-k4-to-derive-criteria-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-k4",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "derive-criteria-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "validate-classifier-node-to-water-u1",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "validate-classifier-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "water-u1",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "water-u1-to-hexanes-u1",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "water-u1",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-u1",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "hexanes-u1-to-dry-u1",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-u1",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-u1",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-u1-to-water-u2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-u1",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "water-u2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "water-u2-to-hexanes-u2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "water-u2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-u2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "hexanes-u2-to-dry-u2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-u2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-u2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-u2-to-water-u3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-u2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "water-u3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "water-u3-to-hexanes-u3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "water-u3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-u3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "hexanes-u3-to-dry-u3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-u3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-u3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-u3-to-water-u4",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-u3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "water-u4",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "water-u4-to-hexanes-u4",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "water-u4",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-u4",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "hexanes-u4-to-dry-u4",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "hexanes-u4",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-u4",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-u4-to-classify-unknowns-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-u4",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "classify-unknowns-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

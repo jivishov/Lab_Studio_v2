@@ -1,0 +1,572 @@
+{
+  "id": "crystal-violet-standards",
+  "title": "Four Crystal Violet Standards",
+  "description": "Make the four crystal violet standards of the shipped dilution series, 5, 10, 15 and 20 micromolar, each from measured volumes of 25.0 micromolar stock and distilled water, 10. mL in its own test tube.",
+  "audience": "Chemistry students preparing the standards for Rate Law of Crystal Violet Fading Using Beer's Law.",
+  "learningGoals": [
+    "Prepare four independent 10. mL crystal violet standards from 25.0 micromolar stock.",
+    "Measure stock and water in a graduated cylinder, mix each standard by inverting its stoppered tube, and work out its concentration with M1V1 = M2V2."
+  ],
+  "safetyNotes": [
+    "Wear a lab apron, splash-proof goggles, and disposable gloves while handling crystal violet.",
+    "Crystal violet stains; wash skin contact with copious water."
+  ],
+  "equipment": [
+    "sample-bottle",
+    "distilled-water-bottle",
+    "graduated-cylinder-10ml",
+    "test-tube",
+    "rubber-stopper-set"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "cv-stock-bottle-1",
+        "definitionId": "sample-bottle",
+        "label": "25.0 micromolar crystal violet stock",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Crystal violet solution",
+          "volumeMl": 40,
+          "solutes": [
+            {
+              "id": "crystal-violet",
+              "label": "Crystal violet",
+              "amount": 0.000001,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "purple-solution"
+        }
+      },
+      {
+        "id": "water-bottle-1",
+        "definitionId": "distilled-water-bottle",
+        "label": "Distilled water",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "volumeMl": 50,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid"
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-10ml",
+        "label": "10 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-05-tube",
+        "definitionId": "test-tube",
+        "label": "5 micromolar standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-05-stopper",
+        "definitionId": "rubber-stopper-set",
+        "label": "5 micromolar tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-10-tube",
+        "definitionId": "test-tube",
+        "label": "10 micromolar standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-10-stopper",
+        "definitionId": "rubber-stopper-set",
+        "label": "10 micromolar tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-15-tube",
+        "definitionId": "test-tube",
+        "label": "15 micromolar standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-15-stopper",
+        "definitionId": "rubber-stopper-set",
+        "label": "15 micromolar tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-20-tube",
+        "definitionId": "test-tube",
+        "label": "20 micromolar standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-20-stopper",
+        "definitionId": "rubber-stopper-set",
+        "label": "20 micromolar tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [],
+  "process": {
+    "startNodeId": "standard-05--start",
+    "nodes": [],
+    "edges": []
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "standard-05",
+      "techniqueId": "measured-dilution-3d_dabd31a8",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-05-tube"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "cv-stock-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-05-stopper"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-05-tube"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 2,
+          "waterVolumeMl": 8,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.000025
+        }
+      }
+    },
+    {
+      "instanceId": "standard-10",
+      "techniqueId": "measured-dilution-3d_dabd31a8",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-10-tube"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "cv-stock-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-10-stopper"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-10-tube"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 4,
+          "waterVolumeMl": 6,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.000025
+        }
+      }
+    },
+    {
+      "instanceId": "standard-15",
+      "techniqueId": "measured-dilution-3d_dabd31a8",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-15-tube"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "cv-stock-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-15-stopper"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-15-tube"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 6,
+          "waterVolumeMl": 4,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.000025
+        }
+      }
+    },
+    {
+      "instanceId": "standard-20",
+      "techniqueId": "measured-dilution-3d_dabd31a8",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-20-tube"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "cv-stock-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "standard-20-stopper"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "standard-20-tube"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 8,
+          "waterVolumeMl": 2,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.000025
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "technique-port",
+    "instanceId": "standard-05",
+    "portId": "entry"
+  },
+  "compositionConnections": [
+    {
+      "id": "standard-05-to-standard-10",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-05",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standard-10",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "standard-10-to-standard-15",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-10",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standard-15",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "standard-15-to-standard-20",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-15",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standard-20",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

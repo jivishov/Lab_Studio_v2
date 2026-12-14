@@ -173,6 +173,17 @@ const itemToBenchPlan = (source: StartingBenchSource, instance: EquipmentInstanc
   return source.write(`Let the bench place ${instance.label}`, next);
 };
 
+/**
+ * Puts a shelf item on the bench with no place of its own, so the bench's plan stands it in a free spot. Until S11's
+ * friction 11 the only way was to switch to the Starting bench view, drag its shelf card onto the bench, and then let
+ * the bench place it.
+ */
+export const shelfItemToBench = (instance: EquipmentInstance): EquipmentInstance => {
+  const next: EquipmentInstance = { ...instance, location: "workbench" };
+  delete next.x; delete next.y; delete next.snapZoneId;
+  return next;
+};
+
 const itemToShelf = (source: StartingBenchSource, instance: EquipmentInstance) => {
   const next: EquipmentInstance = { ...instance, location: "shelf" };
   delete next.x; delete next.y; delete next.snapZoneId;
@@ -608,7 +619,10 @@ export const StartingItemInspector = ({ source, instanceId, about }: {
         <button type="button" className="s3d-button" disabled={disabled || instance.location !== "workbench" || !placedByHand} onClick={() => itemToBenchPlan(source, authored!)}>
           <Icon name="reset" />Let the bench place it
         </button>
-        <button type="button" className="s3d-button" disabled={disabled || instance.location === "shelf"} onClick={() => itemToShelf(source, authored ?? instance)}><Icon name="tray" />Return to shelf</button>
+        {instance.location === "shelf" ? (
+          <button type="button" className="s3d-button" disabled={disabled}
+            onClick={() => source.write(`Put ${instance.label} on the bench`, shelfItemToBench(authored ?? instance))}><Icon name="move" />Put on the bench</button>
+        ) : <button type="button" className="s3d-button" disabled={disabled} onClick={() => itemToShelf(source, authored ?? instance)}><Icon name="tray" />Return to shelf</button>}
         {source.remove ? <button type="button" className="s3d-button s3d-button--danger-quiet" disabled={disabled} onClick={() => source.remove!(instanceId)}>Remove</button> : null}
       </div>
       {source.footnote}

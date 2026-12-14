@@ -32,6 +32,11 @@ const chromatographyMaterial = (instanceId: string) => [
   `warning vanishes ${instanceId}--spot-3-node`,
 ];
 
+// The experiments the growth plan ships (S21, 2026-12-14), saved during S19. Their only findings are branches the
+// automatic player did not take (a trial restarted, a tip refilled), which it cannot check by playing straight through:
+// these are pinned by kind and number, and any other kind, or a different number, fails the test.
+const unchecked = (count: number) => Array.from({ length: count }, () => "warning unchecked-path");
+
 const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   "intro-filtration-demo": {
     line: "ok   Precipitate and Filter Calcium Carbonate (intro-filtration-demo): completes in 33 steps",
@@ -51,7 +56,75 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Determine Sulfate in Water (determine-sulfate-in-water): completes in 60 steps",
     findings: [],
   },
+  // S21-titration.
+  "acid-base-endpoint-titration": {
+    line: "ok   Acid-Base Titration (acid-base-endpoint-titration): completes in 210 steps; 6 warnings",
+    findings: unchecked(6),
+  },
+  "beverage-acidity-titration": {
+    line: "ok   How Much Acid Is in Fruit Juice and Soft Drinks? (beverage-acidity-titration): completes in 1548 steps; 38 warnings",
+    findings: unchecked(38),
+  },
+  "hydrogen-peroxide-titration": {
+    line: "ok   Determine Hydrogen Peroxide by Redox Titration (hydrogen-peroxide-titration): completes in 1226 steps; 42 warnings",
+    findings: unchecked(42),
+  },
+  "acid-base-titration-curves": {
+    line: "ok   Exploring Acid-Base Titration Curves (acid-base-titration-curves): completes in 187 steps; 6 warnings",
+    findings: unchecked(6),
+  },
+  // S21-colour.
+  "blue1-calibration": { line: "ok   Blue #1 Calibration (blue1-calibration): completes in 107 steps", findings: [] },
+  "crystal-violet-calibration": { line: "ok   Crystal Violet Calibration (crystal-violet-calibration): completes in 66 steps", findings: [] },
+  "crystal-violet-standards": { line: "ok   Four Crystal Violet Standards (crystal-violet-standards): completes in 36 steps", findings: [] },
+  "crystal-violet-fading": { line: "ok   Crystal Violet Fading (crystal-violet-fading): completes in 108 steps", findings: [] },
+  "brass-colorimetry-3d": { line: "ok   Copper in Brass by Colorimetry (brass-colorimetry-3d): completes in 120 steps", findings: [] },
+  // S21-inquiry. "appears" and "vanishes" are the shared runtime's known accounting gaps (M14, `KNOWN_GAPS`), as in
+  // paper chromatography: a transfer that copies instead of sharing out, and a pour into a holding container that
+  // drops the pour's solid. "heavy-bench" is S18's provisional line, a warning that waits for the device measurement.
+  "hard-water-analysis-3d": {
+    line: "ok   What Makes Hard Water Hard? (hard-water-analysis-3d): completes in 240 steps; 1 warning",
+    findings: ["warning appears precipitate-practice--fill-dropping-pipette-node"],
+  },
+  "bonding-unknown-solids-3d": {
+    line: "ok   What's in That Bottle? Bonding in Unknown Solids (bonding-unknown-solids-3d): completes in 117 steps; 14 warnings",
+    findings: ["k2", "k3", "k4", "u1", "u2", "u3", "u4"].flatMap((sample) =>
+      [`warning vanishes water-${sample}--dispose-node`, `warning vanishes hexanes-${sample}--dispose-node`]),
+  },
+  "equilibrium-rainbow-display-3d": {
+    line: "ok   Equilibrium Rainbow Display (equilibrium-rainbow-display-3d): completes in 87 steps; 5 warnings",
+    findings: [
+      ...["cobalt-portion", "cobalt-hot", "cobalt-water", "cobalt-chloride"].map((trial) => `warning appears ${trial}--take-portion-node`),
+      "warning heavy-bench -",
+    ],
+  },
+  "quick-ache-relief-3d": {
+    line: "ok   Separating the Components of Quick Ache Relief (quick-ache-relief-3d): completes in 122 steps; 1 warning",
+    findings: ["warning heavy-bench -"],
+  },
+  // S21-other.
+  "heat-carbonate-replicates": { line: "ok   Heat a Carbonate Mixture in Replicate (heat-carbonate-replicates): completes in 74 steps", findings: [] },
+  "weigh-dissolve-sodium-carbonate": { line: "ok   Weigh and Dissolve Sodium Carbonate (weigh-dissolve-sodium-carbonate): completes in 15 steps", findings: [] },
+  "weigh-make-dilute-sodium-carbonate": { line: "ok   Make and Dilute a Sodium Carbonate Solution (weigh-make-dilute-sodium-carbonate): completes in 33 steps", findings: [] },
+  "marble-statue-3d": { line: "ok   How Long Will That Marble Statue Last? (marble-statue-3d): completes in 54 steps", findings: [] },
+  "hand-warmer-3d": { line: "ok   Designing an Effective Hand Warmer (hand-warmer-3d): completes in 128 steps", findings: [] },
+  // S24-build-1, design batch 1. The limiting reactant's precipitation is hard water's practice half, with its
+  // known "appears" gap (M14) at the same step; the vinegar's are the titration part's untaken branches.
+  "limiting-reactant-calcium-carbonate": {
+    line: "ok   Limiting Reactant: Calcium Chloride and Sodium Carbonate (limiting-reactant-calcium-carbonate): completes in 96 steps; 1 warning",
+    findings: ["warning appears precipitate--fill-dropping-pipette-node"],
+  },
+  "acetic-acid-in-vinegar": {
+    line: "ok   Acetic Acid in Vinegar (acetic-acid-in-vinegar): completes in 824 steps; 18 warnings",
+    findings: unchecked(18),
+  },
 };
+
+/** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */
+const listedFor = (subject: JudgedSubject, expected: string[]): string[] =>
+  expected.length > 0 && expected.every((entry) => entry === "warning unchecked-path")
+    ? subject.verdict.findings.map((finding) => `${finding.severity} ${finding.kind}`)
+    : listed(subject);
 
 interface ExpectedPart {
   line: string;
@@ -612,7 +685,7 @@ describe("S03 acceptance checks on the shipped 3D content", () => {
     for (const subject of subjects) {
       const expected = EXPERIMENTS[idOf(subject)];
       expect(formatVerdict(subject.name, subject.verdict)[0], subject.name).toBe(expected.line);
-      expect(listed(subject), subject.name).toEqual(expected.findings);
+      expect(listedFor(subject, expected.findings), subject.name).toEqual(expected.findings);
     }
     const printed = report(subjects);
     expect(printed.failed).toBe(false);

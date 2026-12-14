@@ -1,0 +1,104 @@
+# Design: Enthalpy of Neutralization
+
+Candidate 11 of `GROWTH_PLAN.md` section 8. Written 2026-12-14 by package S24-designs-1, on the model of the sulfate
+design (C3 in `DECISIONS_FOR_EMIL.md`).
+
+Draft document: `enthalpy-of-neutralization.experiment.json`. **It composes with 0 problems, but it is not right as
+it stands:** the base is poured in through the job meant for a weighed solid, and the part's heat step counts only
+the acid's 50 g of water. The note says why and what would fix it.
+
+Verdict: **not buildable from today's parts.** It needs a new part, "Mix two solutions in a calorimeter" (G4), and
+G1. If G4 needs a new atom (pouring a measured solution into the foam cup while the temperature is logged), it moves
+to wave 5. That has to be checked against the atom registry before building.
+
+## What students find out
+
+The heat given out when a strong acid neutralizes a strong base, per mole of water formed:
+H⁺(aq) + OH⁻(aq) → H2O(l). They calibrate the calorimeter, mix 50.0 mL of 1.00 M hydrochloric acid with 50.0 mL of
+1.00 M sodium hydroxide, read the temperature rise, and work out ΔH in kJ/mol.
+
+## The bench, and the parts in order
+
+9 items: foam cup calorimeter, hot plate stirrer, sink, probe thermometer, graduated cylinder, 150 mL beaker, distilled
+water bottle, bottle of 1.00 M hydrochloric acid, bottle of 1.00 M sodium hydroxide. It is the saved hand-warmer
+bench (`evidence/S19_hand_warmer.experiment.json`) without the balance and the solids, plus the two solutions. Every
+item has a 3D model.
+
+| # | Part (preset) | What the student does | Bench items | Today |
+|---|---|---|---|---|
+| 1 | Find a Calorimeter's Heat Capacity (`calorimeter-calibration-3d`) | mixes 50 mL of hot water into 50 mL of cool water in the cup, reads three temperatures, works out the cup's heat capacity | cup, stirrer, thermometer, cylinder, sink, water bottle, 150 mL beaker | composes, right |
+| 2 | Measure a Temperature Change (`temperature-change-3d`) | measures 50 mL of acid into the cup, adds the base, records the start and highest temperatures, works out the heat | cup, stirrer, thermometer, cylinder, sink, acid bottle (as "water"), base bottle (in the job meant for the weighing boat) | composes, but wrong (G4) |
+| 3 | ΔH per mole of water | free text in the draft; needs G1 to be marked | | |
+
+## Every number a student sees, and its source
+
+- **ΔH of neutralization, −55.82 kJ/mol** (used to set where the temperature heads): from the CODATA Key Values for
+  Thermodynamics (Cox, Wagman and Medvedev, 1989): ΔfH° of H2O(l) −285.830 kJ/mol and of OH⁻(aq) −230.015 kJ/mol, with
+  H⁺(aq) 0 by convention, so −285.830 − (−230.015) = −55.815 kJ/mol at 25 °C. Cited from memory, not read in this
+  session: the build package checks both values.
+- 1.00 M acid and base, 50.0 mL each, 20 °C: the usual general-chemistry amounts; they are the teacher's choice and do
+  not need a chemistry source. 0.0500 mol of water forms.
+- Water's specific heat 4.184 J/(g·°C) and 1.00 g/mL: the calorimetry parts' own values
+  (`scripts/practice3d/parts/calorimetrySteps.mjs`). The design treats the salt solution as water, as most wet labs do.
+- **The cup's heat capacity, 25 J/°C:** the hand-warmer experiment's figure, which that document itself says is
+  "drawn, not from a source". See decision 2.
+- **The rise:** 0.0500 mol × 55,815 J/mol ÷ (100 g × 4.184 + 25) = **6.29 °C**, so the temperature heads to 26.3 °C
+  (`idealExtremeC`, the part's setting). Worked out from the numbers above.
+
+## The expected answer and its tolerance
+
+- Heat taken in: (100 g × 4.184 + 25) × 6.3 °C = 2,793 J with the thermometer's 0.1 °C reading.
+- **ΔH = −2,793 J ÷ 0.0500 mol = −55.9 kJ/mol.** Proposed tolerance: 0.5 kJ/mol on the student's own arithmetic,
+  which G1's formula would mark from the student's own readings, as the sulfate experiment marks its answer.
+- With today's part, the heat step would say (50 g × 4.184 + 25) × 6.3 = 1,475 J, about half: it counts only the
+  acid's 50 mL. That is why the draft is not right.
+
+## Safety text (the students' words, for Emil to approve)
+
+1. Wear eye protection and gloves.
+2. Hydrochloric acid and sodium hydroxide at 1.00 M irritate skin and can damage eyes: rinse any splash with plenty of
+   water and tell your teacher.
+3. The hot plate and the hot water burn: touch only the knobs, and lift the hot beaker with a beaker holder. (The
+   hand-warmer experiment's note.)
+4. Wipe up spills at once.
+5. The mixture is salt water: pour it down the sink with plenty of water, as your teacher directs.
+
+I did not read a safety data sheet in this session; note 2 should be checked against the solutions the school buys.
+
+## What is left out compared with the wet lab
+
+- Measuring the base's starting temperature separately and averaging it with the acid's: both start at 20 °C.
+- Extrapolating the cooling curve back to the moment of mixing: the reading is the highest temperature.
+- The solution's own density and specific heat: taken as water's.
+- A second acid (a weak one) for comparison: one pair only.
+
+## Gaps, and where they go
+
+- **G4: mix a measured second solution into the calorimeter.** `temperature-change-3d` adds a weighed solid from a
+  boat (its handsOn receives the boat), and its heat step uses only the water it measured itself. The draft puts the
+  base bottle in the boat's job, which composes, but the step's words ("Tap the ... onto") and its heat are wrong. A new
+  part should measure the second solution with the cylinder, pour it into the cup at the start of logging, and count
+  both volumes in the heat. Parts library, 3D-only, **if** an existing atom pours a liquid into the foam cup during
+  logging; if not, a new atom is needed and the design moves to wave 5.
+- **G1: a calculating part that reads any earlier results**, here a heat in J, to give kJ/mol (see
+  `limiting-reactant-calcium-carbonate.md`).
+
+## New materials or rules
+
+- Hydrochloric acid and sodium hydroxide solutions as materials in the document only.
+- A reaction rule HCl + NaOH → NaCl + H2O in `reactions.json`, with ΔH −55.815 kJ/mol from CODATA, only if the build
+  wants the rise worked out from amounts instead of typed into `idealExtremeC`. Needs H in `atomicMasses.json`. Not
+  needed to play.
+
+## Decisions for Emil
+
+1. Approve ΔH = −55.82 kJ/mol from the CODATA key values as the number behind the rise.
+2. Keep the cup's 25 J/°C, which has no source (the hand-warmer experiment's figure), or give one? Recommended: keep it,
+   and say so in the teacher's notes; the students measure it anyway.
+3. Build the new mixing part (G4) in wave 4 if no atom is needed, otherwise move to wave 5? Recommended: yes.
+4. Approve the safety text.
+
+## What was checked
+
+`compose-check.mjs` on the draft: 0 problems. Nothing was played. The atom registry was not searched for a pour into
+the foam cup during logging; that is the first job of the build package.
