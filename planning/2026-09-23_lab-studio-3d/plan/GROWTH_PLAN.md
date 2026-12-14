@@ -222,7 +222,7 @@ equipment that already has models. Some need a new material, a reaction rule in 
 preset. None needs runtime code; if one turns out to, it moves to wave 5.
 
 **Designs first, approved in batches.** Before any building, a design package writes one short design note per
-experiment in `designs/<id>.md`. The sulfate experiment's design (C4 in `DECISIONS_FOR_EMIL.md`) is the model. Each
+experiment in `designs/<id>.md`. The sulfate experiment's design (C3 in `DECISIONS_FOR_EMIL.md`) is the model. Each
 note gives:
 
 - what students find out;

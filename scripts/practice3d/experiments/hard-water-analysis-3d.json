@@ -1,0 +1,1338 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "hard-water-analysis-3d",
+  "title": "What Makes Hard Water Hard?",
+  "description": "Practise on a known mixture, then analyse two concentrated water samples by gravimetry: precipitate their calcium as calcium carbonate, filter by suction, dry to constant mass, weigh, and work out each source's hardness in mg/L as CaCO3.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Use limiting-reactant and Ksp reasoning to precipitate calcium completely as calcium carbonate.",
+    "Collect a precipitate by suction filtration and dry it to constant mass.",
+    "Correct a 20 mL concentrated aliquot's result by the 200 times concentration and report the source water's hardness in mg/L as CaCO3.",
+    "Rank the class's six samples, weigh up the uncertainty, and write a qualified recommendation."
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles; the solutions can irritate the eyes and are harmful if swallowed.",
+    "Check the filter flask is held under the funnel before you pour, and pull the hose off before you switch the pump off.",
+    "The oven runs at 110 to 120 °C: handle the watch glass with crucible tongs, and never weigh it warm.",
+    "Pour the filtrates down the sink with plenty of water, and put the papers and solids in the solid waste."
+  ],
+  "bench": [
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Wash bottle",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    },
+    {
+      "id": "stirring-rod-1",
+      "definitionId": "stirring-rod",
+      "label": "Stirring rod",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "beral-pipette-1",
+      "definitionId": "beral-pipette",
+      "label": "Dropping pipette (carbonate)",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vacuum-source-1",
+      "definitionId": "vacuum-source",
+      "label": "Vacuum pump",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "drying-oven-1",
+      "definitionId": "drying-oven",
+      "label": "Drying oven",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "heat-safe-pad-1",
+      "definitionId": "heat-safe-pad",
+      "label": "Heat-safe pad",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "lab-sink-1",
+      "definitionId": "lab-sink",
+      "label": "Sink",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "crucible-tongs-1",
+      "definitionId": "crucible-tongs",
+      "label": "Crucible tongs",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "carbonate-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Sodium carbonate",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Sodium carbonate",
+        "massG": 10,
+        "solutes": [
+          {
+            "id": "sodium-carbonate",
+            "label": "Sodium carbonate",
+            "amount": 10,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder"
+      }
+    },
+    {
+      "id": "chloride-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Calcium chloride",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Calcium chloride",
+        "massG": 10,
+        "solutes": [
+          {
+            "id": "calcium-chloride",
+            "label": "Calcium chloride",
+            "amount": 10,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder"
+      }
+    },
+    {
+      "id": "spatula-1",
+      "definitionId": "spatula",
+      "label": "Spatula",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "weigh-boat-1",
+      "definitionId": "weigh-boat",
+      "label": "Weighing boat",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "water-bottle-1",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 100
+      }
+    },
+    {
+      "id": "carbonate-beaker-1",
+      "definitionId": "beaker-250ml",
+      "label": "Sodium carbonate beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "practice-beaker-1",
+      "definitionId": "beaker-250ml",
+      "label": "Calcium chloride beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "buchner-funnel-1",
+      "definitionId": "buchner-funnel",
+      "label": "Buchner funnel",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "filter-flask-1",
+      "definitionId": "side-arm-filter-flask",
+      "label": "Side-arm filter flask",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "filter-paper-p",
+      "definitionId": "filter-paper",
+      "label": "Filter paper (practice)",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "watch-glass-p",
+      "definitionId": "watch-glass",
+      "label": "Watch glass labelled practice",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "filter-paper-c",
+      "definitionId": "filter-paper",
+      "label": "Filter paper (Sample C)",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "watch-glass-c",
+      "definitionId": "watch-glass",
+      "label": "Watch glass labelled Sample C",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "filter-paper-d",
+      "definitionId": "filter-paper",
+      "label": "Filter paper (Sample D)",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "watch-glass-d",
+      "definitionId": "watch-glass",
+      "label": "Watch glass labelled Sample D",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "sample-bottle-c",
+      "definitionId": "sample-bottle",
+      "label": "Sample C",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Sample C (concentrated)",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 120
+      }
+    },
+    {
+      "id": "sample-portion-c",
+      "definitionId": "beaker-150ml",
+      "label": "Sample C for the dropper",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Sample C (concentrated)",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 10
+      }
+    },
+    {
+      "id": "sample-beaker-c",
+      "definitionId": "beaker-250ml",
+      "label": "Sample C beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "sample-bottle-d",
+      "definitionId": "sample-bottle",
+      "label": "Sample D",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Sample D (concentrated)",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 120
+      }
+    },
+    {
+      "id": "sample-portion-d",
+      "definitionId": "beaker-150ml",
+      "label": "Sample D for the dropper",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Sample D (concentrated)",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 10
+      }
+    },
+    {
+      "id": "sample-beaker-d",
+      "definitionId": "beaker-250ml",
+      "label": "Sample D beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "sample-pipette-1",
+      "definitionId": "beral-pipette",
+      "label": "Dropping pipette (samples)",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "reagent-beaker-1",
+      "definitionId": "beaker-150ml",
+      "label": "Sodium carbonate solution, 0.50 M",
+      "location": "workbench",
+      "contents": {
+        "kind": "solution",
+        "label": "Sodium carbonate solution, 0.50 M",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": {
+          "setup": "workingPortionMl"
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "weigh-carbonate",
+      "title": "Weigh the sodium carbonate",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "carbonate-bottle-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "carbonateMassG"
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-carbonate",
+      "title": "Dissolve it in 20 mL of water",
+      "part": "dissolving-3d",
+      "items": {
+        "beaker-250ml-1": "carbonate-beaker-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "water-bottle-1": "water-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "soluteId": "sodium-carbonate",
+        "solventVolumeMl": 20,
+        "solutionObservation": "Clear and colourless, with no solid left"
+      }
+    },
+    {
+      "instanceId": "weigh-chloride",
+      "title": "Weigh the calcium chloride",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "chloride-bottle-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "chlorideMassG"
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-chloride",
+      "title": "Dissolve it in 20 mL of water",
+      "part": "dissolving-3d",
+      "items": {
+        "beaker-250ml-1": "practice-beaker-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "water-bottle-1": "water-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "soluteId": "calcium-chloride",
+        "solventVolumeMl": 20,
+        "solutionObservation": "Clear and colourless, with no solid left"
+      }
+    },
+    {
+      "instanceId": "precipitate-practice",
+      "title": "Mix the two solutions",
+      "part": "hard-water-precipitation-3d",
+      "items": {
+        "beaker-250ml-1": "practice-beaker-1",
+        "reagent-beaker-1": "carbonate-beaker-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "beral-pipette-1": "beral-pipette-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "reagentVolumeMl": {
+          "setup": "practiceReagentMl"
+        },
+        "precipitateMassG": {
+          "setup": "practicePrecipitateMassG"
+        },
+        "precipitateObservation": {
+          "setup": "precipitateObservation"
+        },
+        "completenessObservation": {
+          "setup": "completenessObservation"
+        }
+      }
+    },
+    {
+      "instanceId": "filter-practice",
+      "title": "Filter the practice precipitate by suction",
+      "part": "vacuum-filtration-3d",
+      "items": {
+        "beaker-250ml-1": "practice-beaker-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "buchner-funnel-1": "buchner-funnel-1",
+        "side-arm-filter-flask-1": "filter-flask-1",
+        "filter-paper-1": "filter-paper-p",
+        "vacuum-source-1": "vacuum-source-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-practice",
+      "title": "Dry it to constant mass",
+      "part": "constant-mass-drying-3d",
+      "items": {
+        "drying-oven-1": "drying-oven-1",
+        "buchner-funnel-1": "buchner-funnel-1",
+        "filter-paper-1": "filter-paper-p",
+        "side-arm-filter-flask-1": "filter-flask-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "lab-sink-1": "lab-sink-1",
+        "watch-glass-1": "watch-glass-p",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "scoopula-1": "spatula-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        },
+        "watchGlassMassG": {
+          "setup": "glassPracticeMassG"
+        },
+        "firstDryingMinutes": {
+          "setup": "firstDryingMinutes"
+        },
+        "filterPaperMassMeasurementId": {
+          "from": {
+            "part": "filter-practice",
+            "output": "filter-paper-mass"
+          }
+        }
+      }
+    },
+    {
+      "instanceId": "measure-c",
+      "title": "Measure Sample C",
+      "part": "measuring-volume-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "sample-bottle-1": "sample-bottle-c",
+        "sample-portion-1": "sample-portion-c",
+        "beral-pipette-1": "sample-pipette-1"
+      },
+      "values": {
+        "targetVolumeMl": {
+          "setup": "sampleVolumeMl"
+        },
+        "pourVolumeMl": {
+          "setup": "sampleVolumeMl",
+          "offset": -1
+        }
+      }
+    },
+    {
+      "instanceId": "transfer-c",
+      "title": "Transfer Sample C",
+      "part": "transfer-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "beaker-250ml-1": "sample-beaker-c",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "transferObservation": {
+          "setup": "transferObservation"
+        }
+      }
+    },
+    {
+      "instanceId": "precipitate-c",
+      "title": "Precipitate Sample C's calcium",
+      "part": "hard-water-precipitation-3d",
+      "items": {
+        "beaker-250ml-1": "sample-beaker-c",
+        "reagent-beaker-1": "reagent-beaker-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "beral-pipette-1": "beral-pipette-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "reagentVolumeMl": {
+          "setup": "sampleReagentMl"
+        },
+        "precipitateMassG": {
+          "setup": "sampleCPrecipitateMassG"
+        },
+        "precipitateObservation": {
+          "setup": "precipitateObservation"
+        },
+        "completenessObservation": {
+          "setup": "completenessObservation"
+        }
+      }
+    },
+    {
+      "instanceId": "filter-c",
+      "title": "Filter Sample C by suction",
+      "part": "vacuum-filtration-3d",
+      "items": {
+        "beaker-250ml-1": "sample-beaker-c",
+        "stirring-rod-1": "stirring-rod-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "buchner-funnel-1": "buchner-funnel-1",
+        "side-arm-filter-flask-1": "filter-flask-1",
+        "filter-paper-1": "filter-paper-c",
+        "vacuum-source-1": "vacuum-source-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-c",
+      "title": "Dry Sample C to constant mass",
+      "part": "constant-mass-drying-3d",
+      "items": {
+        "drying-oven-1": "drying-oven-1",
+        "buchner-funnel-1": "buchner-funnel-1",
+        "filter-paper-1": "filter-paper-c",
+        "side-arm-filter-flask-1": "filter-flask-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "lab-sink-1": "lab-sink-1",
+        "watch-glass-1": "watch-glass-c",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "scoopula-1": "spatula-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        },
+        "watchGlassMassG": {
+          "setup": "glassCMassG"
+        },
+        "firstDryingMinutes": {
+          "setup": "firstDryingMinutes"
+        },
+        "filterPaperMassMeasurementId": {
+          "from": {
+            "part": "filter-c",
+            "output": "filter-paper-mass"
+          }
+        }
+      }
+    },
+    {
+      "instanceId": "hardness-c",
+      "title": "Calculate Sample C's hardness",
+      "part": "hard-water-calculation-3d",
+      "items": {},
+      "values": {
+        "sampleVolumeMeasurementId": {
+          "from": {
+            "part": "measure-c",
+            "output": "sample-volume"
+          }
+        },
+        "precipitateMassCalculationId": {
+          "from": {
+            "part": "dry-c",
+            "output": "precipitate-mass"
+          }
+        },
+        "calculationTolerance": 0.5
+      },
+      "words": {
+        "step": "Calculate Sample C's hardness",
+        "question": "Calculate the hardness of the water Sample C came from, in mg/L as CaCO3: the dry solid's mass in grams × 1,000,000 ÷ the aliquot's volume in millilitres gives the concentrated aliquot's hardness, and the sample was concentrated 200 times, so divide by 200. Enter it.",
+        "done": "The hardness is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "input": "mass"
+                    },
+                    {
+                      "number": 1000000
+                    }
+                  ]
+                },
+                {
+                  "input": "volume"
+                }
+              ]
+            },
+            {
+              "constant": "concentrationFactor"
+            }
+          ]
+        },
+        "inputs": {
+          "volume": {
+            "need": "sampleVolumeMeasurementId",
+            "label": "the aliquot's volume, as measured"
+          },
+          "mass": {
+            "need": "precipitateMassCalculationId",
+            "label": "the dry solid's mass at constant mass, by difference"
+          }
+        },
+        "constants": {
+          "concentrationFactor": {
+            "value": 200,
+            "label": "How many times the samples were concentrated",
+            "source": "The investigation's samples are preconcentrated 200 times (public/techniques/hard-water-two-sample-inquiry.json, preconcentrationFactor 200)"
+          }
+        },
+        "decimalPlaces": 0,
+        "unit": "mg/L as CaCO3"
+      }
+    },
+    {
+      "instanceId": "measure-d",
+      "title": "Measure Sample D",
+      "part": "measuring-volume-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "sample-bottle-1": "sample-bottle-d",
+        "sample-portion-1": "sample-portion-d",
+        "beral-pipette-1": "sample-pipette-1"
+      },
+      "values": {
+        "targetVolumeMl": {
+          "setup": "sampleVolumeMl"
+        },
+        "pourVolumeMl": {
+          "setup": "sampleVolumeMl",
+          "offset": -1
+        }
+      }
+    },
+    {
+      "instanceId": "transfer-d",
+      "title": "Transfer Sample D",
+      "part": "transfer-3d",
+      "items": {
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "beaker-250ml-1": "sample-beaker-d",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "transferObservation": {
+          "setup": "transferObservation"
+        }
+      }
+    },
+    {
+      "instanceId": "precipitate-d",
+      "title": "Precipitate Sample D's calcium",
+      "part": "hard-water-precipitation-3d",
+      "items": {
+        "beaker-250ml-1": "sample-beaker-d",
+        "reagent-beaker-1": "reagent-beaker-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "beral-pipette-1": "beral-pipette-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "reagentVolumeMl": {
+          "setup": "sampleReagentMl"
+        },
+        "precipitateMassG": {
+          "setup": "sampleDPrecipitateMassG"
+        },
+        "precipitateObservation": {
+          "setup": "precipitateObservation"
+        },
+        "completenessObservation": {
+          "setup": "completenessObservation"
+        }
+      }
+    },
+    {
+      "instanceId": "filter-d",
+      "title": "Filter Sample D by suction",
+      "part": "vacuum-filtration-3d",
+      "items": {
+        "beaker-250ml-1": "sample-beaker-d",
+        "stirring-rod-1": "stirring-rod-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "buchner-funnel-1": "buchner-funnel-1",
+        "side-arm-filter-flask-1": "filter-flask-1",
+        "filter-paper-1": "filter-paper-d",
+        "vacuum-source-1": "vacuum-source-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        }
+      }
+    },
+    {
+      "instanceId": "dry-d",
+      "title": "Dry Sample D to constant mass",
+      "part": "constant-mass-drying-3d",
+      "items": {
+        "drying-oven-1": "drying-oven-1",
+        "buchner-funnel-1": "buchner-funnel-1",
+        "filter-paper-1": "filter-paper-d",
+        "side-arm-filter-flask-1": "filter-flask-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "lab-sink-1": "lab-sink-1",
+        "watch-glass-1": "watch-glass-d",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "scoopula-1": "spatula-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        },
+        "watchGlassMassG": {
+          "setup": "glassDMassG"
+        },
+        "firstDryingMinutes": {
+          "setup": "firstDryingMinutes"
+        },
+        "filterPaperMassMeasurementId": {
+          "from": {
+            "part": "filter-d",
+            "output": "filter-paper-mass"
+          }
+        }
+      }
+    },
+    {
+      "instanceId": "hardness-d",
+      "title": "Calculate Sample D's hardness",
+      "part": "hard-water-calculation-3d",
+      "items": {},
+      "values": {
+        "sampleVolumeMeasurementId": {
+          "from": {
+            "part": "measure-d",
+            "output": "sample-volume"
+          }
+        },
+        "precipitateMassCalculationId": {
+          "from": {
+            "part": "dry-d",
+            "output": "precipitate-mass"
+          }
+        },
+        "calculationTolerance": 0.5
+      },
+      "words": {
+        "step": "Calculate Sample D's hardness",
+        "question": "Calculate the hardness of the water Sample D came from, in mg/L as CaCO3: the dry solid's mass in grams × 1,000,000 ÷ the aliquot's volume in millilitres gives the concentrated aliquot's hardness, and the sample was concentrated 200 times, so divide by 200. Enter it.",
+        "done": "The hardness is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "input": "mass"
+                    },
+                    {
+                      "number": 1000000
+                    }
+                  ]
+                },
+                {
+                  "input": "volume"
+                }
+              ]
+            },
+            {
+              "constant": "concentrationFactor"
+            }
+          ]
+        },
+        "inputs": {
+          "volume": {
+            "need": "sampleVolumeMeasurementId",
+            "label": "the aliquot's volume, as measured"
+          },
+          "mass": {
+            "need": "precipitateMassCalculationId",
+            "label": "the dry solid's mass at constant mass, by difference"
+          }
+        },
+        "constants": {
+          "concentrationFactor": {
+            "value": 200,
+            "label": "How many times the samples were concentrated",
+            "source": "The investigation's samples are preconcentrated 200 times (public/techniques/hard-water-two-sample-inquiry.json, preconcentrationFactor 200)"
+          }
+        },
+        "decimalPlaces": 0,
+        "unit": "mg/L as CaCO3"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "plan",
+      "title": "Plan the samples' analysis",
+      "after": "dry-practice",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "plan-reasoning",
+          "title": "Explain why the calcium comes out completely",
+          "description": "Use the prelab Ksp evidence to explain why calcium carbonate precipitates, and why an excess of carbonate takes nearly all the calcium out.",
+          "tag": "ksp-reasoning",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Why calcium carbonate precipitates, and why the carbonate is in excess"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "plan-procedure",
+          "title": "Write your procedure for Samples C and D",
+          "description": "Write the step-by-step procedure for the two samples: the 20 mL aliquots, the 12 mL of 0.50 M sodium carbonate, suction filtration, drying to constant mass, a data table and the calculations, kept separate for each sample.",
+          "tag": "inquiry-procedure",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your procedure, data table and calculations for both samples"
+          }
+        },
+        {
+          "kind": "approval",
+          "id": "approve-plan",
+          "title": "Teacher's approval",
+          "description": "Your teacher checks your plan before you start on the samples.",
+          "tag": "inquiry-plan-approved"
+        }
+      ]
+    },
+    {
+      "id": "sample-c-uncertainty",
+      "title": "Sample C's uncertainty",
+      "after": "hardness-c",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "uncertainty-c",
+          "title": "Weigh up Sample C's uncertainty",
+          "description": "Separate the balance's readability from what the method loses or keeps: solid left in the beaker, solid washed through, soluble salts and water left in the solid, and that this is one trial.",
+          "tag": "sample-c-uncertainty",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Sample C: the uncertainty in your result and where it comes from"
+          }
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "title": "Weigh up, compare and recommend",
+      "after": "hardness-d",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "uncertainty-d",
+          "title": "Weigh up Sample D's uncertainty",
+          "description": "Separate the balance's readability from what the method loses or keeps: solid left in the beaker, solid washed through, soluble salts and water left in the solid, and that this is one trial.",
+          "tag": "sample-d-uncertainty",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Sample D: the uncertainty in your result and where it comes from"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "class-results",
+          "title": "Read the class's other results",
+          "description": "Your teacher's class table gives the other groups' Samples A, B, E and F at 35, 70, 160 and 210 mg/L as CaCO3. These are simulated class results, not measurements you made.",
+          "tag": "class-results-read"
+        },
+        {
+          "kind": "record",
+          "id": "rank-samples",
+          "title": "Rank all six samples",
+          "description": "Order all six samples, your C and D with the class's four, from softest to hardest, keeping ties and uncertainty rather than inventing precision.",
+          "tag": "class-ranking",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The six samples, softest to hardest"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "remaining-ions",
+          "title": "Say which ions are left",
+          "description": "Name the ions left in the water after the calcium carbonate is removed, and explain why softening by precipitation is not the same as ion exchange.",
+          "tag": "remaining-ions",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The ions left, and precipitation softening versus ion exchange"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "client-letter",
+          "title": "Write the client letter",
+          "description": "Write to the client: the method, your two results with their uncertainty, which area's water is softest, and a cautious recommendation about a softener.",
+          "tag": "client-letter",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your letter to the client"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "clean-up",
+          "title": "Clean up",
+          "description": "Pour the filtrates down the sink with plenty of water, put the papers and solids in the solid waste, and wash and dry the watch glasses.",
+          "tag": "cleanup"
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "carbonateMassG",
+      "label": "Sodium carbonate to weigh (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 2.037,
+      "min": 0.5,
+      "max": 10,
+      "help": "The practice preparation's figure (public/techniques/hard-water-practice-preparation.json)."
+    },
+    {
+      "id": "chlorideMassG",
+      "label": "Calcium chloride to weigh (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 2.006,
+      "min": 0.5,
+      "max": 10,
+      "help": "The practice preparation's figure: a little less than the carbonate's moles, so all the calcium precipitates."
+    },
+    {
+      "id": "practiceReagentMl",
+      "label": "Carbonate solution poured into the chloride",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 19,
+      "min": 5,
+      "max": 19,
+      "help": "All of the 20 mL but the last millilitre, which the dropping pipette takes for the test for completeness."
+    },
+    {
+      "id": "practicePrecipitateMassG",
+      "label": "Practice precipitate (the model's value)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 1.71,
+      "min": 0.1,
+      "max": 2,
+      "help": "The calcium carbonate the practice mixture gives. It is never shown to the student as a measurement."
+    },
+    {
+      "id": "paperMassG",
+      "label": "Dry filter paper's mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 0.553,
+      "min": 0.1,
+      "max": 2,
+      "help": "What the balance shows for each dry 9 cm paper."
+    },
+    {
+      "id": "glassPracticeMassG",
+      "label": "Practice watch glass's mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 30.214,
+      "min": 1,
+      "max": 100,
+      "help": "What the balance shows for the clean, dry practice watch glass."
+    },
+    {
+      "id": "glassCMassG",
+      "label": "Sample C watch glass's mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 29.876,
+      "min": 1,
+      "max": 100,
+      "help": "What the balance shows for the clean, dry watch glass labelled Sample C."
+    },
+    {
+      "id": "glassDMassG",
+      "label": "Sample D watch glass's mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 30.531,
+      "min": 1,
+      "max": 100,
+      "help": "What the balance shows for the clean, dry watch glass labelled Sample D."
+    },
+    {
+      "id": "firstDryingMinutes",
+      "label": "First drying stage",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 12,
+      "min": 10,
+      "max": 15,
+      "help": "Dry within 10 to 15 minutes; the second stage is 5 minutes, and so is the constant-mass check."
+    },
+    {
+      "id": "sampleVolumeMl",
+      "label": "Aliquot of each sample",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 20,
+      "min": 5,
+      "max": 25,
+      "help": "The line the student fills the 25 mL cylinder to: poured to 1 mL below it, then drop by drop."
+    },
+    {
+      "id": "transferObservation",
+      "label": "Observation after each transfer",
+      "kind": "text",
+      "defaultValue": "The sample is clear and colourless, and none was spilled."
+    },
+    {
+      "id": "workingPortionMl",
+      "label": "0.50 M sodium carbonate working portion",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 30,
+      "min": 5,
+      "max": 150,
+      "help": "Poured from the stock into the 150 mL beaker before class, for both samples."
+    },
+    {
+      "id": "sampleReagentMl",
+      "label": "0.50 M sodium carbonate added to each sample",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 12,
+      "min": 3,
+      "max": 70,
+      "help": "The investigation's 12.0 mL: a slight excess over each sample's calcium, added in three equal portions while stirring."
+    },
+    {
+      "id": "sampleCPrecipitateMassG",
+      "label": "Sample C precipitate (the model's value)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 0.32,
+      "min": 0.0001,
+      "max": 5,
+      "help": "The calcium carbonate Sample C's aliquot gives: 80 mg/L as CaCO3 in the source water. Never shown as a measurement."
+    },
+    {
+      "id": "sampleDPrecipitateMassG",
+      "label": "Sample D precipitate (the model's value)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 0.56,
+      "min": 0.0001,
+      "max": 5,
+      "help": "The calcium carbonate Sample D's aliquot gives: 140 mg/L as CaCO3 in the source water. Never shown as a measurement."
+    },
+    {
+      "id": "precipitateObservation",
+      "label": "Observation after the first portion",
+      "kind": "text",
+      "defaultValue": "A white precipitate forms where the carbonate meets the calcium."
+    },
+    {
+      "id": "completenessObservation",
+      "label": "Observation at the drop test",
+      "kind": "text",
+      "defaultValue": "No new cloudiness where the drop meets the clear liquid."
+    }
+  ],
+  "rules": [
+    {
+      "fields": [
+        "sampleReagentMl",
+        "sampleReagentMl"
+      ],
+      "plus": 2,
+      "atMost": "workingPortionMl",
+      "message": "The working portion must hold both samples' carbonate and a little more for the dropping pipette."
+    }
+  ],
+  "modelAnswers": {
+    "plan-reasoning": "Calcium carbonate's Ksp is very small, so once carbonate is in excess the product of the ions' concentrations is far above it and nearly all the calcium comes out as solid.",
+    "plan-procedure": "For each sample: measure 20 mL into its labelled beaker, add 12 mL of 0.50 M sodium carbonate in three portions while stirring, test for completeness, filter by suction through a weighed paper, rinse and wash, dry on a weighed labelled watch glass to constant mass, and work out the hardness divided by 200. A separate data table for C and D.",
+    "uncertainty-c": "The balance reads to 0.0001 g, far smaller than the losses: a little solid left in the beaker or washed through, salts or water left in the solid. One trial, so no spread to judge.",
+    "uncertainty-d": "The balance reads to 0.0001 g, far smaller than the losses: a little solid left in the beaker or washed through, salts or water left in the solid. One trial, so no spread to judge.",
+    "rank-samples": "A 35, B 70, C 80, D 140, E 160, F 210 mg/L as CaCO3, softest to hardest.",
+    "remaining-ions": "Sodium and chloride stay dissolved, with any magnesium. Precipitation softening removes calcium as a solid; ion exchange swaps it for sodium on a resin, so they are different processes.",
+    "client-letter": "We measured the hardness by precipitating the calcium as calcium carbonate and weighing it. Area A's water is the softest. Our two samples were 80 and 140 mg/L as CaCO3, each from one trial. A softener is worth considering where the water is hard, but the choice depends on your needs."
+  }
+}

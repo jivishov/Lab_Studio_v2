@@ -74,7 +74,9 @@ before you build it.
      Take its packages in the order of its section 10, one package per session, each named in the session's pull
      request title. Before taking one, check `status/S2*.md` and the open pull requests: a package that has a status
      file or a pull request is taken. Wave 1 (S21, shipping the 18 saved S19 experiments) was started on 2026-12-14
-     by the first cloud session.
+     by the first cloud session, and shipped the same day in four commits: 22 experiments now ship, each complete
+     under the automatic player, with its fingerprint and no other shipped file changed (`status/S21-*.md`). Left of
+     wave 1: one browser look per package, which waits for S21-prep-look.
 
   When this list is empty, stop and ask Emil for the next item.
 - **Open, but waiting on Emil or parked:** item 8's S12 1 and S12 4 (shipped-file changes; questions under item 8),
