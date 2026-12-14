@@ -521,7 +521,7 @@
       "unit": "mL",
       "min": 3,
       "max": 5,
-      "help": "Measured in the 10 mL cylinder. At 5 mL the endpoint comes near 41.6 mL of 0.100 M NaOH; more would not fit in the 50 mL burette."
+      "help": "Measured in the 10 mL cylinder. The sodium hydroxide that more than 5 mL takes would not fit in the 50 mL burette."
     }
   ],
   "rules": [],

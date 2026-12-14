@@ -205,12 +205,8 @@
         "crucibleMassG": {
           "setup": "crucibleMassG"
         },
-        "sampleMassG": {
-          "setup": "sampleMassG"
-        },
-        "residueMassG": {
-          "setup": "residueMassG"
-        },
+        "sampleMassG": 2,
+        "residueMassG": 1.2617,
         "warmMinutes": {
           "setup": "warmMinutes"
         },
@@ -398,22 +394,6 @@
       "help": "What the balance shows for the clean, dry, cool crucible with its lid (the heating part's default)."
     },
     {
-      "id": "sampleMassG",
-      "label": "Planned sample mass",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 2,
-      "help": "About this much sodium hydrogen carbonate is tapped into the crucible; the vial holds 2.5 g."
-    },
-    {
-      "id": "residueMassG",
-      "label": "Mass after heating (the model's value)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 1.2617,
-      "help": "What 2.000 g leaves at constant mass in this model: 2.000 × 105.9884 ÷ (2 × 84.0066) = 1.2617 g. Scale it with the planned sample. It is the answer the students reason towards, so do not show it to them."
-    },
-    {
       "id": "warmMinutes",
       "label": "Gentle warming",
       "unit": "min",
@@ -430,24 +410,7 @@
       "help": "The two heatings last the same time."
     }
   ],
-  "rules": [
-    {
-      "fields": [
-        "sampleMassG"
-      ],
-      "plus": 0,
-      "atMost": 2.5,
-      "message": "The vial holds 2.5 g of sodium hydrogen carbonate: plan a smaller sample."
-    },
-    {
-      "fields": [
-        "residueMassG"
-      ],
-      "plus": 0,
-      "atMost": "sampleMassG",
-      "message": "The residue cannot weigh more than the sample it came from."
-    }
-  ],
+  "rules": [],
   "modelAnswers": {
     "predict-masses": "From 2.000 g: A leaves 1.262 g, B leaves 0.952 g and C leaves 0.738 g.",
     "explain": "My percent left is within a tenth of a percent of equation A's 63.1 %. It is not exactly the same because each weighing is read to 0.0001 g."

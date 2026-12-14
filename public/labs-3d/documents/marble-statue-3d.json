@@ -248,9 +248,7 @@
         "spatula-1": "spatula-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "marbleMassG"
-        }
+        "solidMassG": 0.29
       },
       "words": {
         "solid": "marble chips"
@@ -310,9 +308,7 @@
         "spatula-1": "spatula-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "marbleMassG"
-        }
+        "solidMassG": 0.29
       },
       "words": {
         "solid": "marble chips"
@@ -372,9 +368,7 @@
         "spatula-1": "spatula-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "marbleMassG"
-        }
+        "solidMassG": 0.29
       },
       "words": {
         "solid": "marble chips"
@@ -466,16 +460,6 @@
     }
   ],
   "setup": [
-    {
-      "id": "marbleMassG",
-      "label": "Marble to weigh (planned)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 0.29,
-      "min": 0.1,
-      "max": 0.4,
-      "help": "About this much is tapped onto the boat for each run. 0.29 g of calcium carbonate gives the rate models' 70.9 mL of gas at 25 °C; 0.4 g would nearly fill the 100 mL syringe. The shipped 2D lab's 1.3 g would give about 318 mL."
-    },
     {
       "id": "acidVolumeMl",
       "label": "Acid measured for each run",

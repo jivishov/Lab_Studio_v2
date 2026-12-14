@@ -348,9 +348,7 @@
         "spatula-1": "spatula-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "carbonateMassG"
-        }
+        "solidMassG": 2.037
       }
     },
     {
@@ -382,9 +380,7 @@
         "spatula-1": "spatula-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "chlorideMassG"
-        }
+        "solidMassG": 2.006
       }
     },
     {
@@ -417,12 +413,8 @@
         "wash-bottle-1": "wash-bottle-1"
       },
       "values": {
-        "reagentVolumeMl": {
-          "setup": "practiceReagentMl"
-        },
-        "precipitateMassG": {
-          "setup": "practicePrecipitateMassG"
-        },
+        "reagentVolumeMl": 19,
+        "precipitateMassG": 1.71,
         "precipitateObservation": {
           "setup": "precipitateObservation"
         },
@@ -675,46 +667,6 @@
     }
   ],
   "setup": [
-    {
-      "id": "carbonateMassG",
-      "label": "Sodium carbonate to weigh (planned)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 2.037,
-      "min": 0.5,
-      "max": 10,
-      "help": "The figure from the practice preparation of the hard water lab."
-    },
-    {
-      "id": "chlorideMassG",
-      "label": "Calcium chloride to weigh (planned)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 2.006,
-      "min": 0.5,
-      "max": 10,
-      "help": "The practice preparation's figure: a little less than the carbonate's moles, so all the calcium precipitates."
-    },
-    {
-      "id": "practiceReagentMl",
-      "label": "Carbonate solution poured into the chloride",
-      "unit": "mL",
-      "kind": "number",
-      "defaultValue": 19,
-      "min": 5,
-      "max": 19,
-      "help": "All of the 20 mL but the last millilitre, which the dropping pipette takes for the test for completeness."
-    },
-    {
-      "id": "practicePrecipitateMassG",
-      "label": "Calcium carbonate formed (the model's value)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 1.71,
-      "min": 0.1,
-      "max": 2,
-      "help": "The calcium carbonate the practice mixture gives. It is never shown to the student as a measurement."
-    },
     {
       "id": "paperMassG",
       "label": "Dry filter paper's mass",

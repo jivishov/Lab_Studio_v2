@@ -64,7 +64,7 @@
         "reagent-bottle-1": "reagent-bottle-1",
         "spatula-1": "spatula-1"
       },
-      "values": { "solidMassG": { "setup": "solidMassG" } }
+      "values": { "solidMassG": 1.06 }
     },
     {
       "instanceId": "make",
@@ -100,20 +100,12 @@
       "receivesStoppered": true,
       "values": {
         "aliquotVolumeMl": { "setup": "aliquotVolumeMl" },
-        "stockConcentrationM": { "setup": "stockConcentrationM" }
+        "stockConcentrationM": 0.1
       }
     }
   ],
   "steps": [],
   "setup": [
-    {
-      "id": "solidMassG",
-      "label": "Sodium carbonate to weigh (planned)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 1.06,
-      "help": "0.0100 mol of sodium carbonate (105.9884 g/mol) is 1.060 g: made up to 100 mL, a 0.100 mol/L solution."
-    },
     {
       "id": "aliquotVolumeMl",
       "label": "Aliquot of stock delivered",
@@ -123,18 +115,9 @@
       "min": 0.05,
       "max": 10,
       "help": "The line the 10 mL graduated pipette delivers to, from its zero mark: 10 mL in 100 mL is a tenfold dilution."
-    },
-    {
-      "id": "stockConcentrationM",
-      "label": "The stock's concentration",
-      "unit": "M",
-      "kind": "number",
-      "defaultValue": 0.1,
-      "help": "The concentration of the solution made up in the first flask, as planned: 1.060 g in 100 mL. It is not worked out from the mass the student weighed."
     }
   ],
   "rules": [
-    { "fields": ["solidMassG"], "plus": 0, "atMost": 10, "message": "At most 10 g, so it dissolves in the half-full flask." },
     { "fields": ["aliquotVolumeMl"], "plus": 0, "atMost": 10, "message": "The 10 mL pipette delivers at most 10 mL." }
   ]
 }

@@ -230,12 +230,8 @@
         "crucibleMassG": {
           "setup": "crucibleMassG"
         },
-        "sampleMassG": {
-          "setup": "sampleMassG"
-        },
-        "residueMassG": {
-          "setup": "residueMassG"
-        },
+        "sampleMassG": 2,
+        "residueMassG": 1.557,
         "warmMinutes": {
           "setup": "warmMinutes"
         },
@@ -266,12 +262,8 @@
         "crucibleMassG": {
           "setup": "crucibleMassG"
         },
-        "sampleMassG": {
-          "setup": "sampleMassG"
-        },
-        "residueMassG": {
-          "setup": "residueMassG"
-        },
+        "sampleMassG": 2,
+        "residueMassG": 1.557,
         "warmMinutes": {
           "setup": "warmMinutes"
         },
@@ -337,22 +329,6 @@
       "help": "What the balance shows for a clean, dry, cool crucible with its lid."
     },
     {
-      "id": "sampleMassG",
-      "label": "Planned sample mass",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 2,
-      "help": "About this much mixture is tapped into each crucible; each vial holds 2.5 g."
-    },
-    {
-      "id": "residueMassG",
-      "label": "Residue after heating (the model's value)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 1.557,
-      "help": "What each sample leaves once its sodium hydrogen carbonate has decomposed. 1.557 g from 2.000 g is a mixture of 60 % sodium hydrogen carbonate."
-    },
-    {
       "id": "warmMinutes",
       "label": "Gentle warming",
       "unit": "min",
@@ -369,22 +345,5 @@
       "help": "Every heating lasts the same time."
     }
   ],
-  "rules": [
-    {
-      "fields": [
-        "sampleMassG"
-      ],
-      "plus": 0,
-      "atMost": 2.5,
-      "message": "Each vial holds 2.5 g of mixture: plan a smaller sample."
-    },
-    {
-      "fields": [
-        "residueMassG"
-      ],
-      "plus": 0,
-      "atMost": "sampleMassG",
-      "message": "The residue cannot weigh more than the sample it came from."
-    }
-  ]
+  "rules": []
 }

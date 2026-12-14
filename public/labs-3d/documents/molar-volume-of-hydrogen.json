@@ -181,9 +181,7 @@
         "spatula-1": "spatula-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "magnesiumMassG"
-        }
+        "solidMassG": 0.04
       },
       "words": {
         "solid": "magnesium ribbon"
@@ -340,18 +338,7 @@
       ]
     }
   ],
-  "setup": [
-    {
-      "id": "magnesiumMassG",
-      "label": "Magnesium to weigh (planned)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 0.04,
-      "min": 0.02,
-      "max": 0.08,
-      "help": "0.0400 g of magnesium gives 40.3 mL of hydrogen at 25 °C and 101.325 kPa; 0.0800 g would give 80.5 mL, close to the 100 mL syringe's limit."
-    }
-  ],
+  "setup": [],
   "rules": [],
   "kineticsModels": [
     {

@@ -1737,40 +1737,7 @@
         ]
       }
     ],
-    "setup": [
-      {
-        "id": "brassMassG",
-        "label": "Brass to weigh (planned)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 1.5,
-        "min": 0.5,
-        "max": 2,
-        "help": "About this much is tapped onto the boat. Emil's copperinbrass app and the 2D lab use 1.500 g of 70% brass.",
-        "targets": [
-          {
-            "instanceId": "weigh-brass",
-            "slotId": "solidMassG"
-          }
-        ]
-      },
-      {
-        "id": "wavelengthNm",
-        "label": "Approved wavelength",
-        "unit": "nm",
-        "kind": "number",
-        "defaultValue": 635,
-        "min": 400,
-        "max": 700,
-        "help": "Copper(II)'s band peaks near 800 nm, where these standards would read far above 1.00; at 635 nm, on the side of the band, the 0.400 M standard reads 0.887.",
-        "targets": [
-          {
-            "instanceId": "blank",
-            "slotId": "wavelengthNm"
-          }
-        ]
-      }
-    ],
+    "setup": [],
     "rules": [],
     "topic": "Solutions and colour",
     "minutes": 40,
@@ -1927,70 +1894,6 @@
     ],
     "setup": [
       {
-        "id": "carbonateMassG",
-        "label": "Sodium carbonate to weigh (planned)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 2.037,
-        "min": 0.5,
-        "max": 10,
-        "help": "The practice preparation's figure (public/techniques/hard-water-practice-preparation.json).",
-        "targets": [
-          {
-            "instanceId": "weigh-carbonate",
-            "slotId": "solidMassG"
-          }
-        ]
-      },
-      {
-        "id": "chlorideMassG",
-        "label": "Calcium chloride to weigh (planned)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 2.006,
-        "min": 0.5,
-        "max": 10,
-        "help": "The practice preparation's figure: a little less than the carbonate's moles, so all the calcium precipitates.",
-        "targets": [
-          {
-            "instanceId": "weigh-chloride",
-            "slotId": "solidMassG"
-          }
-        ]
-      },
-      {
-        "id": "practiceReagentMl",
-        "label": "Carbonate solution poured into the chloride",
-        "unit": "mL",
-        "kind": "number",
-        "defaultValue": 19,
-        "min": 5,
-        "max": 19,
-        "help": "All of the 20 mL but the last millilitre, which the dropping pipette takes for the test for completeness.",
-        "targets": [
-          {
-            "instanceId": "precipitate-practice",
-            "slotId": "reagentVolumeMl"
-          }
-        ]
-      },
-      {
-        "id": "practicePrecipitateMassG",
-        "label": "Practice precipitate (the model's value)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 1.71,
-        "min": 0.1,
-        "max": 2,
-        "help": "The calcium carbonate the practice mixture gives. It is never shown to the student as a measurement.",
-        "targets": [
-          {
-            "instanceId": "precipitate-practice",
-            "slotId": "precipitateMassG"
-          }
-        ]
-      },
-      {
         "id": "paperMassG",
         "label": "Dry filter paper's mass",
         "unit": "g",
@@ -2099,36 +2002,6 @@
         ]
       },
       {
-        "id": "sampleVolumeMl",
-        "label": "Aliquot of each sample",
-        "unit": "mL",
-        "kind": "number",
-        "defaultValue": 20,
-        "min": 5,
-        "max": 25,
-        "help": "The line the student fills the 25 mL cylinder to: poured to 1 mL below it, then drop by drop.",
-        "targets": [
-          {
-            "instanceId": "measure-c",
-            "slotId": "targetVolumeMl"
-          },
-          {
-            "instanceId": "measure-c",
-            "slotId": "pourVolumeMl",
-            "offset": -1
-          },
-          {
-            "instanceId": "measure-d",
-            "slotId": "targetVolumeMl"
-          },
-          {
-            "instanceId": "measure-d",
-            "slotId": "pourVolumeMl",
-            "offset": -1
-          }
-        ]
-      },
-      {
         "id": "transferObservation",
         "label": "Observation after each transfer",
         "kind": "text",
@@ -2166,9 +2039,9 @@
         "unit": "mL",
         "kind": "number",
         "defaultValue": 12,
-        "min": 3,
+        "min": 12,
         "max": 70,
-        "help": "The investigation's 12.0 mL: a slight excess over each sample's calcium, added in three equal portions while stirring.",
+        "help": "The investigation's 12.0 mL: a slight excess over each sample's calcium, added in three equal portions while stirring. Less would leave calcium in solution, which the model's precipitate does not follow.",
         "targets": [
           {
             "instanceId": "precipitate-c",
@@ -2177,38 +2050,6 @@
           {
             "instanceId": "precipitate-d",
             "slotId": "reagentVolumeMl"
-          }
-        ]
-      },
-      {
-        "id": "sampleCPrecipitateMassG",
-        "label": "Sample C precipitate (the model's value)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 0.32,
-        "min": 0.0001,
-        "max": 5,
-        "help": "The calcium carbonate Sample C's aliquot gives: 80 mg/L as CaCO3 in the source water. Never shown as a measurement.",
-        "targets": [
-          {
-            "instanceId": "precipitate-c",
-            "slotId": "precipitateMassG"
-          }
-        ]
-      },
-      {
-        "id": "sampleDPrecipitateMassG",
-        "label": "Sample D precipitate (the model's value)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 0.56,
-        "min": 0.0001,
-        "max": 5,
-        "help": "The calcium carbonate Sample D's aliquot gives: 140 mg/L as CaCO3 in the source water. Never shown as a measurement.",
-        "targets": [
-          {
-            "instanceId": "precipitate-d",
-            "slotId": "precipitateMassG"
           }
         ]
       },
@@ -2738,22 +2579,6 @@
     ],
     "setup": [
       {
-        "id": "sampleMassG",
-        "label": "Quick Ache sample to weigh (planned)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 0.25,
-        "min": 0.1,
-        "max": 0.25,
-        "help": "About this much is tapped onto the boat. Acetaminophen, 80% of the powder, dissolves to 9.45 g per kg of ethyl acetate at 25 °C (Granberg and Rasmuson, J. Chem. Eng. Data 1999, 44, 1391), so 0.25 g of powder, 0.20 g of acetaminophen, needs 21.2 g (23.5 mL) of ethyl acetate. The 2D lab's sample is 3.0 g (public/techniques/quick-ache-extraction-recovery.json); 1.5 g, used here until the fidelity review of S00-S20 (M13, 2026-11-27), was about six times what 20 mL dissolves.",
-        "targets": [
-          {
-            "instanceId": "weigh-sample",
-            "slotId": "solidMassG"
-          }
-        ]
-      },
-      {
         "id": "organicVolumeMl",
         "label": "Ethyl acetate measured",
         "unit": "mL",
@@ -2776,8 +2601,8 @@
         "kind": "number",
         "defaultValue": 20,
         "min": 10,
-        "max": 50,
-        "help": "Poured into the funnel from the bottle. It is denser than ethyl acetate, so all of it drains as the lower layer.",
+        "max": 40,
+        "help": "Poured into the funnel from the bottle. It is denser than ethyl acetate, so all of it drains as the lower layer. At most 40 mL, so that the least acid allowed, 9 mL of 6 M, still leaves the layer acidic.",
         "targets": [
           {
             "instanceId": "extract",
@@ -2811,29 +2636,13 @@
         "unit": "mL",
         "kind": "number",
         "defaultValue": 9,
-        "min": 3,
+        "min": 9,
         "max": 30,
-        "help": "In three portions. 9 mL of 6 M acid is more than the 20 mL of 10% bicarbonate uses up, so the layer ends up acidic.",
+        "help": "In three portions. 9 mL of 6 M acid is more than 40 mL of 10% bicarbonate uses up, so the layer ends up acidic.",
         "targets": [
           {
             "instanceId": "acidify",
             "slotId": "reagentVolumeMl"
-          }
-        ]
-      },
-      {
-        "id": "acidicMassG",
-        "label": "Acidic component that comes out (the model's value)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 0.0125,
-        "min": 0.001,
-        "max": 1,
-        "help": "What the sample's acidic component gives: 5% of 0.25 g. It is never shown to the student as a measurement.",
-        "targets": [
-          {
-            "instanceId": "acidify",
-            "slotId": "precipitateMassG"
           }
         ]
       },
@@ -2957,42 +2766,6 @@
         ]
       },
       {
-        "id": "sampleMassG",
-        "label": "Planned sample mass",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 2,
-        "help": "About this much mixture is tapped into each crucible; each vial holds 2.5 g.",
-        "targets": [
-          {
-            "instanceId": "replicate-1",
-            "slotId": "sampleMassG"
-          },
-          {
-            "instanceId": "replicate-2",
-            "slotId": "sampleMassG"
-          }
-        ]
-      },
-      {
-        "id": "residueMassG",
-        "label": "Residue after heating (the model's value)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 1.557,
-        "help": "What each sample leaves once its sodium hydrogen carbonate has decomposed. 1.557 g from 2.000 g is a mixture of 60 % sodium hydrogen carbonate.",
-        "targets": [
-          {
-            "instanceId": "replicate-1",
-            "slotId": "residueMassG"
-          },
-          {
-            "instanceId": "replicate-2",
-            "slotId": "residueMassG"
-          }
-        ]
-      },
-      {
         "id": "warmMinutes",
         "label": "Gentle warming",
         "unit": "min",
@@ -3029,24 +2802,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "fields": [
-          "sampleMassG"
-        ],
-        "plus": 0,
-        "atMost": 2.5,
-        "message": "Each vial holds 2.5 g of mixture: plan a smaller sample."
-      },
-      {
-        "fields": [
-          "residueMassG"
-        ],
-        "plus": 0,
-        "atMost": "sampleMassG",
-        "message": "The residue cannot weigh more than the sample it came from."
-      }
-    ],
+    "rules": [],
     "topic": "Stoichiometry and gravimetry",
     "minutes": 25,
     "level": "Standard"
@@ -3127,20 +2883,6 @@
     ],
     "setup": [
       {
-        "id": "solidMassG",
-        "label": "Sodium carbonate to weigh (planned)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 1.06,
-        "help": "0.0100 mol of sodium carbonate (105.9884 g/mol) is 1.060 g: made up to 100 mL, a 0.100 mol/L solution.",
-        "targets": [
-          {
-            "instanceId": "weigh",
-            "slotId": "solidMassG"
-          }
-        ]
-      },
-      {
         "id": "aliquotVolumeMl",
         "label": "Aliquot of stock delivered",
         "unit": "mL",
@@ -3155,31 +2897,9 @@
             "slotId": "aliquotVolumeMl"
           }
         ]
-      },
-      {
-        "id": "stockConcentrationM",
-        "label": "The stock's concentration",
-        "unit": "M",
-        "kind": "number",
-        "defaultValue": 0.1,
-        "help": "The concentration of the solution made up in the first flask, as planned: 1.060 g in 100 mL. It is not worked out from the mass the student weighed.",
-        "targets": [
-          {
-            "instanceId": "dilute",
-            "slotId": "stockConcentrationM"
-          }
-        ]
       }
     ],
     "rules": [
-      {
-        "fields": [
-          "solidMassG"
-        ],
-        "plus": 0,
-        "atMost": 10,
-        "message": "At most 10 g, so it dissolves in the half-full flask."
-      },
       {
         "fields": [
           "aliquotVolumeMl"
@@ -3252,30 +2972,6 @@
       }
     ],
     "setup": [
-      {
-        "id": "marbleMassG",
-        "label": "Marble to weigh (planned)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 0.29,
-        "min": 0.1,
-        "max": 0.4,
-        "help": "About this much is tapped onto the boat for each run. 0.29 g of calcium carbonate gives the rate models' 70.9 mL of gas at 25 °C; 0.4 g would nearly fill the 100 mL syringe. The shipped 2D lab's 1.3 g would give about 318 mL.",
-        "targets": [
-          {
-            "instanceId": "weigh-2m",
-            "slotId": "solidMassG"
-          },
-          {
-            "instanceId": "weigh-4m",
-            "slotId": "solidMassG"
-          },
-          {
-            "instanceId": "weigh-6m",
-            "slotId": "solidMassG"
-          }
-        ]
-      },
       {
         "id": "acidVolumeMl",
         "label": "Acid measured for each run",
@@ -3418,24 +3114,7 @@
         ]
       }
     ],
-    "setup": [
-      {
-        "id": "calorimeterConstantJPerC",
-        "label": "The cup's true heat capacity",
-        "unit": "J/°C",
-        "kind": "number",
-        "defaultValue": 25,
-        "min": 0,
-        "max": 100,
-        "help": "How much heat the simulator's foam cup takes up per °C, which the students work out in the calibration. 25 J/°C is drawn, not from a source; the dissolving temperatures were worked out with it, so they move only a little with another value.",
-        "targets": [
-          {
-            "instanceId": "calibrate",
-            "slotId": "calorimeterConstantJPerC"
-          }
-        ]
-      }
-    ],
+    "setup": [],
     "rules": [],
     "topic": "Thermochemistry",
     "minutes": 45,
@@ -3521,70 +3200,6 @@
       }
     ],
     "setup": [
-      {
-        "id": "carbonateMassG",
-        "label": "Sodium carbonate to weigh (planned)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 2.037,
-        "min": 0.5,
-        "max": 10,
-        "help": "The figure from the practice preparation of the hard water lab.",
-        "targets": [
-          {
-            "instanceId": "weigh-carbonate",
-            "slotId": "solidMassG"
-          }
-        ]
-      },
-      {
-        "id": "chlorideMassG",
-        "label": "Calcium chloride to weigh (planned)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 2.006,
-        "min": 0.5,
-        "max": 10,
-        "help": "The practice preparation's figure: a little less than the carbonate's moles, so all the calcium precipitates.",
-        "targets": [
-          {
-            "instanceId": "weigh-chloride",
-            "slotId": "solidMassG"
-          }
-        ]
-      },
-      {
-        "id": "practiceReagentMl",
-        "label": "Carbonate solution poured into the chloride",
-        "unit": "mL",
-        "kind": "number",
-        "defaultValue": 19,
-        "min": 5,
-        "max": 19,
-        "help": "All of the 20 mL but the last millilitre, which the dropping pipette takes for the test for completeness.",
-        "targets": [
-          {
-            "instanceId": "precipitate",
-            "slotId": "reagentVolumeMl"
-          }
-        ]
-      },
-      {
-        "id": "practicePrecipitateMassG",
-        "label": "Calcium carbonate formed (the model's value)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 1.71,
-        "min": 0.1,
-        "max": 2,
-        "help": "The calcium carbonate the practice mixture gives. It is never shown to the student as a measurement.",
-        "targets": [
-          {
-            "instanceId": "precipitate",
-            "slotId": "precipitateMassG"
-          }
-        ]
-      },
       {
         "id": "paperMassG",
         "label": "Dry filter paper's mass",
@@ -3723,7 +3338,7 @@
         "unit": "mL",
         "min": 3,
         "max": 5,
-        "help": "Measured in the 10 mL cylinder. At 5 mL the endpoint comes near 41.6 mL of 0.100 M NaOH; more would not fit in the 50 mL burette.",
+        "help": "Measured in the 10 mL cylinder. The sodium hydroxide that more than 5 mL takes would not fit in the 50 mL burette.",
         "targets": [
           {
             "instanceId": "trial-1",
@@ -3814,32 +3429,7 @@
         ]
       }
     ],
-    "setup": [
-      {
-        "id": "khpMassG",
-        "label": "KHP to weigh (planned)",
-        "kind": "number",
-        "defaultValue": 0.5106,
-        "unit": "g",
-        "min": 0.4,
-        "max": 0.6,
-        "help": "0.5106 g is 2.500 mmol of KHP (204.22 g/mol), which takes 25.00 mL of 0.1000 M sodium hydroxide. The titration model is set for 0.5106 g: a teacher who changes this changes the model's analyte molarity too (mass ÷ 204.2212 ÷ 0.030 L).",
-        "targets": [
-          {
-            "instanceId": "trial-1",
-            "slotId": "solidMassG"
-          },
-          {
-            "instanceId": "trial-2",
-            "slotId": "solidMassG"
-          },
-          {
-            "instanceId": "trial-3",
-            "slotId": "solidMassG"
-          }
-        ]
-      }
-    ],
+    "setup": [],
     "rules": [],
     "topic": "Acids and bases",
     "minutes": 75,
@@ -3885,24 +3475,7 @@
         ]
       }
     ],
-    "setup": [
-      {
-        "id": "magnesiumMassG",
-        "label": "Magnesium to weigh (planned)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 0.04,
-        "min": 0.02,
-        "max": 0.08,
-        "help": "0.0400 g of magnesium gives 40.3 mL of hydrogen at 25 °C and 101.325 kPa; 0.0800 g would give 80.5 mL, close to the 100 mL syringe's limit.",
-        "targets": [
-          {
-            "instanceId": "weigh-magnesium",
-            "slotId": "solidMassG"
-          }
-        ]
-      }
-    ],
+    "setup": [],
     "rules": [],
     "topic": "Stoichiometry and gravimetry",
     "minutes": 30,
@@ -4046,34 +3619,6 @@
         ]
       },
       {
-        "id": "sampleMassG",
-        "label": "Planned sample mass",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 2,
-        "help": "About this much hydrate is tapped into the crucible; the vial holds 2.5 g.",
-        "targets": [
-          {
-            "instanceId": "heat-hydrate",
-            "slotId": "sampleMassG"
-          }
-        ]
-      },
-      {
-        "id": "residueMassG",
-        "label": "Mass after heating (the model's value)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 1.2785,
-        "help": "What the sample weighs once all its water is gone. 2.000 g of CuSO4·5H2O (249.685 g/mol) leaves 2.000 × 159.6086 ÷ 249.685 = 1.2785 g of CuSO4. Change it with the planned sample.",
-        "targets": [
-          {
-            "instanceId": "heat-hydrate",
-            "slotId": "residueMassG"
-          }
-        ]
-      },
-      {
         "id": "warmMinutes",
         "label": "Gentle warming",
         "unit": "min",
@@ -4102,24 +3647,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "fields": [
-          "sampleMassG"
-        ],
-        "plus": 0,
-        "atMost": 2.5,
-        "message": "The vial holds 2.5 g of hydrate: plan a smaller sample."
-      },
-      {
-        "fields": [
-          "residueMassG"
-        ],
-        "plus": 0,
-        "atMost": "sampleMassG",
-        "message": "The solid cannot weigh more after heating than before: its water only leaves."
-      }
-    ],
+    "rules": [],
     "topic": "Stoichiometry and gravimetry",
     "minutes": 45,
     "level": "Introductory"
@@ -4176,34 +3704,6 @@
         ]
       },
       {
-        "id": "sampleMassG",
-        "label": "Planned sample mass",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 2,
-        "help": "About this much sodium hydrogen carbonate is tapped into the crucible; the vial holds 2.5 g.",
-        "targets": [
-          {
-            "instanceId": "heat-bicarbonate",
-            "slotId": "sampleMassG"
-          }
-        ]
-      },
-      {
-        "id": "residueMassG",
-        "label": "Mass after heating (the model's value)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 1.2617,
-        "help": "What 2.000 g leaves at constant mass in this model: 2.000 × 105.9884 ÷ (2 × 84.0066) = 1.2617 g. Scale it with the planned sample. It is the answer the students reason towards, so do not show it to them.",
-        "targets": [
-          {
-            "instanceId": "heat-bicarbonate",
-            "slotId": "residueMassG"
-          }
-        ]
-      },
-      {
         "id": "warmMinutes",
         "label": "Gentle warming",
         "unit": "min",
@@ -4232,24 +3732,7 @@
         ]
       }
     ],
-    "rules": [
-      {
-        "fields": [
-          "sampleMassG"
-        ],
-        "plus": 0,
-        "atMost": 2.5,
-        "message": "The vial holds 2.5 g of sodium hydrogen carbonate: plan a smaller sample."
-      },
-      {
-        "fields": [
-          "residueMassG"
-        ],
-        "plus": 0,
-        "atMost": "sampleMassG",
-        "message": "The residue cannot weigh more than the sample it came from."
-      }
-    ],
+    "rules": [],
     "topic": "Stoichiometry and gravimetry",
     "minutes": 45,
     "level": "Introductory"

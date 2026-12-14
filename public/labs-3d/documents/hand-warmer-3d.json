@@ -288,9 +288,7 @@
       "values": {
         "waterVolumeMl": 100,
         "waterTemperatureC": 20,
-        "calorimeterConstantJPerC": {
-          "setup": "calorimeterConstantJPerC"
-        }
+        "calorimeterConstantJPerC": 25
       }
     },
     {
@@ -585,18 +583,7 @@
       ]
     }
   ],
-  "setup": [
-    {
-      "id": "calorimeterConstantJPerC",
-      "label": "The cup's true heat capacity",
-      "unit": "J/°C",
-      "kind": "number",
-      "defaultValue": 25,
-      "min": 0,
-      "max": 100,
-      "help": "How much heat the simulator's foam cup takes up per °C, which the students work out in the calibration. 25 J/°C is drawn, not from a source; the dissolving temperatures were worked out with it, so they move only a little with another value."
-    }
-  ],
+  "setup": [],
   "rules": [],
   "modelAnswers": {
     "safety-hot": "The hot plate's top and the heated water. I touch only the knobs and lift the hot beaker with a beaker holder.",

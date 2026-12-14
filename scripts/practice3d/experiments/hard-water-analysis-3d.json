@@ -521,9 +521,7 @@
         "spatula-1": "spatula-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "carbonateMassG"
-        }
+        "solidMassG": 2.037
       }
     },
     {
@@ -555,9 +553,7 @@
         "spatula-1": "spatula-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "chlorideMassG"
-        }
+        "solidMassG": 2.006
       }
     },
     {
@@ -590,12 +586,8 @@
         "wash-bottle-1": "wash-bottle-1"
       },
       "values": {
-        "reagentVolumeMl": {
-          "setup": "practiceReagentMl"
-        },
-        "precipitateMassG": {
-          "setup": "practicePrecipitateMassG"
-        },
+        "reagentVolumeMl": 19,
+        "precipitateMassG": 1.71,
         "precipitateObservation": {
           "setup": "precipitateObservation"
         },
@@ -669,13 +661,8 @@
         "beral-pipette-1": "sample-pipette-1"
       },
       "values": {
-        "targetVolumeMl": {
-          "setup": "sampleVolumeMl"
-        },
-        "pourVolumeMl": {
-          "setup": "sampleVolumeMl",
-          "offset": -1
-        }
+        "targetVolumeMl": 20,
+        "pourVolumeMl": 19
       }
     },
     {
@@ -708,9 +695,7 @@
         "reagentVolumeMl": {
           "setup": "sampleReagentMl"
         },
-        "precipitateMassG": {
-          "setup": "sampleCPrecipitateMassG"
-        },
+        "precipitateMassG": 0.32,
         "precipitateObservation": {
           "setup": "precipitateObservation"
         },
@@ -858,13 +843,8 @@
         "beral-pipette-1": "sample-pipette-1"
       },
       "values": {
-        "targetVolumeMl": {
-          "setup": "sampleVolumeMl"
-        },
-        "pourVolumeMl": {
-          "setup": "sampleVolumeMl",
-          "offset": -1
-        }
+        "targetVolumeMl": 20,
+        "pourVolumeMl": 19
       }
     },
     {
@@ -897,9 +877,7 @@
         "reagentVolumeMl": {
           "setup": "sampleReagentMl"
         },
-        "precipitateMassG": {
-          "setup": "sampleDPrecipitateMassG"
-        },
+        "precipitateMassG": 0.56,
         "precipitateObservation": {
           "setup": "precipitateObservation"
         },
@@ -1160,46 +1138,6 @@
   ],
   "setup": [
     {
-      "id": "carbonateMassG",
-      "label": "Sodium carbonate to weigh (planned)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 2.037,
-      "min": 0.5,
-      "max": 10,
-      "help": "The practice preparation's figure (public/techniques/hard-water-practice-preparation.json)."
-    },
-    {
-      "id": "chlorideMassG",
-      "label": "Calcium chloride to weigh (planned)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 2.006,
-      "min": 0.5,
-      "max": 10,
-      "help": "The practice preparation's figure: a little less than the carbonate's moles, so all the calcium precipitates."
-    },
-    {
-      "id": "practiceReagentMl",
-      "label": "Carbonate solution poured into the chloride",
-      "unit": "mL",
-      "kind": "number",
-      "defaultValue": 19,
-      "min": 5,
-      "max": 19,
-      "help": "All of the 20 mL but the last millilitre, which the dropping pipette takes for the test for completeness."
-    },
-    {
-      "id": "practicePrecipitateMassG",
-      "label": "Practice precipitate (the model's value)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 1.71,
-      "min": 0.1,
-      "max": 2,
-      "help": "The calcium carbonate the practice mixture gives. It is never shown to the student as a measurement."
-    },
-    {
       "id": "paperMassG",
       "label": "Dry filter paper's mass",
       "unit": "g",
@@ -1250,16 +1188,6 @@
       "help": "Dry within 10 to 15 minutes; the second stage is 5 minutes, and so is the constant-mass check."
     },
     {
-      "id": "sampleVolumeMl",
-      "label": "Aliquot of each sample",
-      "unit": "mL",
-      "kind": "number",
-      "defaultValue": 20,
-      "min": 5,
-      "max": 25,
-      "help": "The line the student fills the 25 mL cylinder to: poured to 1 mL below it, then drop by drop."
-    },
-    {
       "id": "transferObservation",
       "label": "Observation after each transfer",
       "kind": "text",
@@ -1281,29 +1209,9 @@
       "unit": "mL",
       "kind": "number",
       "defaultValue": 12,
-      "min": 3,
+      "min": 12,
       "max": 70,
-      "help": "The investigation's 12.0 mL: a slight excess over each sample's calcium, added in three equal portions while stirring."
-    },
-    {
-      "id": "sampleCPrecipitateMassG",
-      "label": "Sample C precipitate (the model's value)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 0.32,
-      "min": 0.0001,
-      "max": 5,
-      "help": "The calcium carbonate Sample C's aliquot gives: 80 mg/L as CaCO3 in the source water. Never shown as a measurement."
-    },
-    {
-      "id": "sampleDPrecipitateMassG",
-      "label": "Sample D precipitate (the model's value)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 0.56,
-      "min": 0.0001,
-      "max": 5,
-      "help": "The calcium carbonate Sample D's aliquot gives: 140 mg/L as CaCO3 in the source water. Never shown as a measurement."
+      "help": "The investigation's 12.0 mL: a slight excess over each sample's calcium, added in three equal portions while stirring. Less would leave calcium in solution, which the model's precipitate does not follow."
     },
     {
       "id": "precipitateObservation",

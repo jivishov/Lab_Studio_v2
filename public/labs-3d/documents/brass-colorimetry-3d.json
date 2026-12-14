@@ -496,9 +496,7 @@
         "spatula-1": "spatula-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "brassMassG"
-        }
+        "solidMassG": 1.5
       },
       "words": {
         "solid": "brass"
@@ -636,9 +634,7 @@
         "blank-cuvette-1": "blank-cuvette-1"
       },
       "values": {
-        "wavelengthNm": {
-          "setup": "wavelengthNm"
-        },
+        "wavelengthNm": 635,
         "zeroNotebookTag": "photometer-blanked"
       }
     },
@@ -1069,28 +1065,7 @@
       ]
     }
   ],
-  "setup": [
-    {
-      "id": "brassMassG",
-      "label": "Brass to weigh (planned)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 1.5,
-      "min": 0.5,
-      "max": 2,
-      "help": "About this much is tapped onto the boat. Emil's copperinbrass app and the 2D lab use 1.500 g of 70% brass."
-    },
-    {
-      "id": "wavelengthNm",
-      "label": "Approved wavelength",
-      "unit": "nm",
-      "kind": "number",
-      "defaultValue": 635,
-      "min": 400,
-      "max": 700,
-      "help": "Copper(II)'s band peaks near 800 nm, where these standards would read far above 1.00; at 635 nm, on the side of the band, the 0.400 M standard reads 0.887."
-    }
-  ],
+  "setup": [],
   "rules": [],
   "modelAnswers": {
     "safety-hazards": "Rinse skin with plenty of water for 15 minutes and tell the teacher; cover a spill with baking soda, then wash it away with plenty of water.",

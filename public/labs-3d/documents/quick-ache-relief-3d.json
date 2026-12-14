@@ -654,9 +654,7 @@
         "spatula-1": "spatula-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "sampleMassG"
-        }
+        "solidMassG": 0.25
       },
       "words": {
         "solid": "Quick Ache Relief powder"
@@ -753,9 +751,7 @@
         "reagentVolumeMl": {
           "setup": "acidVolumeMl"
         },
-        "precipitateMassG": {
-          "setup": "acidicMassG"
-        },
+        "precipitateMassG": 0.0125,
         "precipitateObservation": "Fizzing as the acid goes in, then a white solid comes out of the clear layer.",
         "completenessObservation": "No fizzing and no new cloudiness where the drop meets the liquid."
       },
@@ -1019,16 +1015,6 @@
   ],
   "setup": [
     {
-      "id": "sampleMassG",
-      "label": "Quick Ache sample to weigh (planned)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 0.25,
-      "min": 0.1,
-      "max": 0.25,
-      "help": "About this much is tapped onto the boat. Acetaminophen, 80% of the powder, dissolves to 9.45 g per kg of ethyl acetate at 25 °C (Granberg and Rasmuson, J. Chem. Eng. Data 1999, 44, 1391), so 0.25 g of powder, 0.20 g of acetaminophen, needs 21.2 g (23.5 mL) of ethyl acetate. The 2D lab's sample is 3.0 g (public/techniques/quick-ache-extraction-recovery.json); 1.5 g, used here until the fidelity review of S00-S20 (M13, 2026-11-27), was about six times what 20 mL dissolves."
-    },
-    {
       "id": "organicVolumeMl",
       "label": "Ethyl acetate measured",
       "unit": "mL",
@@ -1045,8 +1031,8 @@
       "kind": "number",
       "defaultValue": 20,
       "min": 10,
-      "max": 50,
-      "help": "Poured into the funnel from the bottle. It is denser than ethyl acetate, so all of it drains as the lower layer."
+      "max": 40,
+      "help": "Poured into the funnel from the bottle. It is denser than ethyl acetate, so all of it drains as the lower layer. At most 40 mL, so that the least acid allowed, 9 mL of 6 M, still leaves the layer acidic."
     },
     {
       "id": "acidPortionMl",
@@ -1064,19 +1050,9 @@
       "unit": "mL",
       "kind": "number",
       "defaultValue": 9,
-      "min": 3,
+      "min": 9,
       "max": 30,
-      "help": "In three portions. 9 mL of 6 M acid is more than the 20 mL of 10% bicarbonate uses up, so the layer ends up acidic."
-    },
-    {
-      "id": "acidicMassG",
-      "label": "Acidic component that comes out (the model's value)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 0.0125,
-      "min": 0.001,
-      "max": 1,
-      "help": "What the sample's acidic component gives: 5% of 0.25 g. It is never shown to the student as a measurement."
+      "help": "In three portions. 9 mL of 6 M acid is more than 40 mL of 10% bicarbonate uses up, so the layer ends up acidic."
     },
     {
       "id": "paperMassG",

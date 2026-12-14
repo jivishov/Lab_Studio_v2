@@ -314,9 +314,7 @@
         "waste-beaker-1": "waste-beaker-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "khpMassG"
-        },
+        "solidMassG": 0.5106,
         "soluteId": "potassium-hydrogen-phthalate",
         "waterVolumeMl": 30,
         "indicatorVolumeMl": 0.1,
@@ -464,9 +462,7 @@
         "waste-beaker-1": "waste-beaker-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "khpMassG"
-        },
+        "solidMassG": 0.5106,
         "soluteId": "potassium-hydrogen-phthalate",
         "waterVolumeMl": 30,
         "indicatorVolumeMl": 0.1,
@@ -614,9 +610,7 @@
         "waste-beaker-1": "waste-beaker-1"
       },
       "values": {
-        "solidMassG": {
-          "setup": "khpMassG"
-        },
+        "solidMassG": 0.5106,
         "soluteId": "potassium-hydrogen-phthalate",
         "waterVolumeMl": 30,
         "indicatorVolumeMl": 0.1,
@@ -842,18 +836,7 @@
       ]
     }
   ],
-  "setup": [
-    {
-      "id": "khpMassG",
-      "label": "KHP to weigh (planned)",
-      "kind": "number",
-      "defaultValue": 0.5106,
-      "unit": "g",
-      "min": 0.4,
-      "max": 0.6,
-      "help": "0.5106 g is 2.500 mmol of KHP (204.22 g/mol), which takes 25.00 mL of 0.1000 M sodium hydroxide. The titration model is set for 0.5106 g: a teacher who changes this changes the model's analyte molarity too (mass ÷ 204.2212 ÷ 0.030 L)."
-    }
-  ],
+  "setup": [],
   "rules": [],
   "titrationModels": [
     {

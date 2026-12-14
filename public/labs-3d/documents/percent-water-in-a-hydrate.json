@@ -207,12 +207,8 @@
         "crucibleMassG": {
           "setup": "crucibleMassG"
         },
-        "sampleMassG": {
-          "setup": "sampleMassG"
-        },
-        "residueMassG": {
-          "setup": "residueMassG"
-        },
+        "sampleMassG": 2,
+        "residueMassG": 1.2785,
         "warmMinutes": {
           "setup": "warmMinutes"
         },
@@ -498,22 +494,6 @@
       "help": "What the balance shows for the clean, dry, cool crucible with its lid (the heating part's default)."
     },
     {
-      "id": "sampleMassG",
-      "label": "Planned sample mass",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 2,
-      "help": "About this much hydrate is tapped into the crucible; the vial holds 2.5 g."
-    },
-    {
-      "id": "residueMassG",
-      "label": "Mass after heating (the model's value)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 1.2785,
-      "help": "What the sample weighs once all its water is gone. 2.000 g of CuSO4·5H2O (249.685 g/mol) leaves 2.000 × 159.6086 ÷ 249.685 = 1.2785 g of CuSO4. Change it with the planned sample."
-    },
-    {
       "id": "warmMinutes",
       "label": "Gentle warming",
       "unit": "min",
@@ -530,24 +510,7 @@
       "help": "The two heatings last the same time."
     }
   ],
-  "rules": [
-    {
-      "fields": [
-        "sampleMassG"
-      ],
-      "plus": 0,
-      "atMost": 2.5,
-      "message": "The vial holds 2.5 g of hydrate: plan a smaller sample."
-    },
-    {
-      "fields": [
-        "residueMassG"
-      ],
-      "plus": 0,
-      "atMost": "sampleMassG",
-      "message": "The solid cannot weigh more after heating than before: its water only leaves."
-    }
-  ],
+  "rules": [],
   "modelAnswers": {
     "predict-colour": "The blue solid will turn white, and its mass will go down as the water leaves.",
     "write-formula": "CuSO4·5H2O. A result comes out low if some water is still in the solid because it was not heated to constant mass."
