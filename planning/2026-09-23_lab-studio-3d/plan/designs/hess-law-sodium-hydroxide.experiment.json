@@ -7,7 +7,7 @@
   "audience": "General chemistry students",
   "topic": "Thermochemistry",
   "minutes": 60,
-  "level": "general chemistry",
+  "level": "Standard",
   "learningGoals": [
     "Work out a calorimeter's heat capacity from the temperatures of hot and cool water mixed in it",
     "Measure the heat given out by three reactions of sodium hydroxide",
@@ -336,7 +336,8 @@
       },
       "words": {
         "solid": "sodium hydroxide",
-        "extreme": "highest"
+        "extreme": "highest",
+        "liquid": "hydrochloric acid"
       }
     }
   ],

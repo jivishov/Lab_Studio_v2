@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-688b69a5",
+  "version": "catalogue-fnv1a-ac110eeb",
   "parts": [
     {
       "schemaVersion": 1,
@@ -10427,6 +10427,11 @@
           "id": "extreme",
           "label": "which temperature is read: highest, or lowest for a solid that cools the water",
           "defaultValue": "highest"
+        },
+        {
+          "id": "liquid",
+          "label": "the liquid in the cup, as the steps name it (\"hydrochloric acid\")",
+          "defaultValue": "water"
         }
       ],
       "materials": [],
@@ -10596,14 +10601,42 @@
         }
       ],
       "templates": {
+        "actions/#measure-water/label": "Measure the {{word.liquid}}",
+        "actions/#measure-water/stateChanges/0": "Measure the {{word.liquid}}: changes the named equipment and contents only.",
+        "actions/#measure-water/feedback/success": "The {{word.liquid}} is measured.",
+        "actions/#measure-water/interaction/accessibleLabel": "Measure the {{word.liquid}}",
+        "actions/#pour-water/label": "Pour the {{word.liquid}} into the calorimeter",
+        "actions/#pour-water/stateChanges/0": "Pour the {{word.liquid}} into the calorimeter: changes the named equipment and contents only.",
+        "actions/#pour-water/feedback/success": "The {{word.liquid}} is in the calorimeter.",
+        "actions/#pour-water/interaction/accessibleLabel": "Pour the {{word.liquid}} into the calorimeter",
+        "actions/#stir/feedback/success": "The {{word.liquid}} is stirring gently, without splashing.",
+        "actions/#thermometer-in/feedback/success": "The probe's tip is in the {{word.liquid}}, clear of the cup's wall and floor.",
+        "actions/#calculate-heat/label": "Heat the {{word.liquid}} and cup took in",
+        "actions/#calculate-heat/parameters/inputLabel": "Heat the {{word.liquid}} and cup took in (J)",
+        "actions/#calculate-heat/stateChanges/0": "Heat the {{word.liquid}} and cup took in: changes the named equipment and contents only.",
+        "actions/#calculate-heat/interaction/accessibleLabel": "Heat the {{word.liquid}} and cup took in",
+        "actions/#calculate-heat/formula/inputs/volume/label": "the {{word.liquid}}'s volume",
         "process/nodes/#calorimeter-on-stirrer-node/description": "With the heat off, stand the {{noun.calorimeter-1}} on the {{noun.hot-plate-stirrer-1}}'s top.",
-        "process/nodes/#measure-water-node/description": "Pour distilled water into the {{noun.graduated-cylinder-1}} up to the {{config.waterVolumeMl}} mL line.",
+        "process/nodes/#measure-water-node/title": "Measure the {{word.liquid}}",
+        "process/nodes/#measure-water-node/description": "Pour {{item.water-bottle-1}} into the {{noun.graduated-cylinder-1}} up to the {{config.waterVolumeMl}} mL line.",
+        "process/nodes/#measure-water-node/validation/#measure-water-node-done/label": "Measure the {{word.liquid}} was recorded.",
+        "process/nodes/#measure-water-node/feedback/success": "Measure the {{word.liquid}} complete.",
+        "process/nodes/#measure-water-node/feedback/retry": "Review Measure the {{word.liquid}} and try again.",
+        "process/nodes/#pour-water-node/title": "Pour in the {{word.liquid}}",
         "process/nodes/#pour-water-node/description": "Pour all of it into the {{noun.calorimeter-1}}'s inner cup.",
-        "process/nodes/#thermometer-in-node/description": "Push the {{noun.probe-thermometer-1}} through the hole in the cover until its tip is in the water, clear of the cup's wall and floor.",
-        "process/nodes/#add-solid-node/description": "Lift the cover a little and tip all of the {{word.solid}} from the weighing boat into the water at once, then put the cover back. Keep stirring.",
+        "process/nodes/#pour-water-node/feedback/success": "Pour in the {{word.liquid}} complete.",
+        "process/nodes/#pour-water-node/feedback/retry": "Review Pour in the {{word.liquid}} and try again.",
+        "process/nodes/#stir-node/description": "Drop the stir bar into the {{word.liquid}}, put the cover on, and set the stirrer to a gentle speed that does not splash. The heat stays off.",
+        "process/nodes/#thermometer-in-node/description": "Push the {{noun.probe-thermometer-1}} through the hole in the cover until its tip is in the {{word.liquid}}, clear of the cup's wall and floor.",
+        "process/nodes/#add-solid-node/description": "Lift the cover a little and tip all of the {{word.solid}} from the weighing boat into the {{word.liquid}} at once, then put the cover back. Keep stirring.",
         "process/nodes/#read-extreme-node/description": "Watch the probe's window: the temperature changes, turns, and drifts back. Find the {{word.extreme}} temperature it reached.",
         "process/nodes/#record-extreme-node/description": "Write down the {{word.extreme}} temperature, to 0.1 °C.",
-        "process/nodes/#calculate-change-node/description": "Work out the temperature change: the {{word.extreme}} temperature minus the starting temperature, in °C. It is negative when the water cooled.",
+        "process/nodes/#calculate-change-node/description": "Work out the temperature change: the {{word.extreme}} temperature minus the starting temperature, in °C. It is negative when the {{word.liquid}} cooled.",
+        "process/nodes/#calculate-heat-node/title": "Heat the {{word.liquid}} and cup took in",
+        "process/nodes/#calculate-heat-node/description": "Work out the heat the {{word.liquid}} and the cup took in: (the {{word.liquid}}'s mass, 1.00 g per mL, × 4.184 J/(g·°C) + the calorimeter's heat capacity) × the temperature change, in J. The dissolving gave out that much heat; when it is negative, the dissolving took heat in from the {{word.liquid}}.",
+        "process/nodes/#calculate-heat-node/validation/#calculate-heat-node-done/label": "Heat the {{word.liquid}} and cup took in was submitted.",
+        "process/nodes/#calculate-heat-node/feedback/success": "Heat the {{word.liquid}} and cup took in complete.",
+        "process/nodes/#calculate-heat-node/feedback/retry": "Review Heat the {{word.liquid}} and cup took in and try again.",
         "process/nodes/#thermometer-out-node/description": "Pull the {{noun.probe-thermometer-1}} out of the cover, rinse its tip, and lay it on the bench.",
         "process/nodes/#empty-calorimeter-node/description": "Lift the {{noun.calorimeter-1}} off the stirrer, take out the stir bar, and pour the solution down the sink with plenty of water, as your teacher directs. Rinse and dry the inner cup."
       }

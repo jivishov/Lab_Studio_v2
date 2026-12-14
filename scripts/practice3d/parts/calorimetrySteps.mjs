@@ -63,8 +63,11 @@ export const waterSlots = [
   { id: "waterTemperatureC", valueType: "number", required: true },
 ];
 
-/** Measure the water in the cylinder (`measurementId` keeps the volume for the calculations). */
-export const measureWater = (id, label, measurementId) => ({
+/**
+ * Measure the water in the cylinder (`measurementId` keeps the volume for the calculations). `liquid` names what is
+ * measured (S24-parts-2, G9: Measure a Temperature Change on Dissolving names its liquid); the calibration's is water.
+ */
+export const measureWater = (id, label, measurementId, liquid = "water") => ({
   ...action(id, "measureVolume", label, {
     sourceInstanceId: WATER,
     targetInstanceId: CYLINDER,
@@ -73,7 +76,7 @@ export const measureWater = (id, label, measurementId) => ({
     atomId: "atom.measure.variable-volume",
     interaction: { type: "pourInto", sourceDefinitionId: "distilled-water-bottle", targetDefinitionId: "graduated-cylinder" },
     roles: { "variable-volume-measuring-device": "graduated-cylinder", "liquid-source": "distilled-water-bottle" },
-    success: "The water is measured.",
+    success: `The ${liquid} is measured.`,
   }),
   volume: { source: "literal", valueMl: "{{config.waterVolumeMl}}" },
 });
@@ -93,7 +96,7 @@ export const pourMeasured = (id, label, source, sourceKind, target, targetKind, 
   volume: { source: "measurement", referenceId: measurementId },
 });
 
-export const thermometerIn = (id = "thermometer-in") => action(id, "place", "Put the probe in through the cover", {
+export const thermometerIn = (id = "thermometer-in", liquid = "water") => action(id, "place", "Put the probe in through the cover", {
   equipmentDefinitionId: PROBE_KIND,
   equipmentInstanceId: THERMOMETER,
   targetDefinitionId: CAL_KIND,
@@ -104,11 +107,11 @@ export const thermometerIn = (id = "thermometer-in") => action(id, "place", "Put
   atomId: "atom.place.assemble-calorimeter",
   interaction: { type: "snapIntoTarget", sourceDefinitionId: PROBE_KIND, targetDefinitionId: CAL_KIND, snapZoneId: "foam-cup-calorimeter-probe-hole" },
   roles: { "calorimeter-vessel": CAL_KIND, "immersed-probe-instrument": PROBE_KIND },
-  success: "The probe's tip is in the water, clear of the cup's wall and floor.",
+  success: `The probe's tip is in the ${liquid}, clear of the cup's wall and floor.`,
 });
 
-export const thermometerInNode = (id = "thermometer-in") => node(id, "Put the probe in",
-  `Push the {{noun.${THERMOMETER}}} through the hole in the cover until its tip is in the water, clear of the cup's wall and floor.`);
+export const thermometerInNode = (id = "thermometer-in", liquid = "water") => node(id, "Put the probe in",
+  `Push the {{noun.${THERMOMETER}}} through the hole in the cover until its tip is in the ${liquid}, clear of the cup's wall and floor.`);
 
 /** Read the probe in `vessel` and keep what it shows, as `kind` evidence (stable, or the extreme of a curve). */
 export const readTemperature = (id, label, vessel, vesselKind, evidenceId, kind, extra = {}, atomId = "atom.observe.read-immersed-probe") =>
