@@ -1,4 +1,5 @@
 import type { BundledLabSourceDefinition } from "../domain/types";
+import type { ExperimentLevel, ExperimentTopic } from "./experiment/document";
 import { reactionWithAnalysis, workOutSolidMass, type AmountId, type AmountValues } from "./chemistry/workedOut";
 
 /**
@@ -88,6 +89,10 @@ export interface Lab3DSummary {
   rules: Lab3DRule[];
   /** Left out when nothing is worked out, as in every shipped experiment, so their list entries are as before. */
   workedOut?: Lab3DWorkedOut[];
+  /** The document's library fields (S22-library, 2026-12-14), each left out when the document has none. */
+  topic?: ExperimentTopic;
+  minutes?: number;
+  level?: ExperimentLevel;
 }
 
 const formatNumber = (value: number, unit?: string): string => `${value}${unit ? ` ${unit}` : ""}`;

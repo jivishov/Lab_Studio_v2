@@ -523,6 +523,10 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     setup: [...fields.values()],
     rules: document.rules,
     ...(workedOut.length ? { workedOut } : {}),
+    // The library's fields (S22-library), only where the document has them; they never reach the compiled lab.
+    ...(document.topic !== undefined ? { topic: document.topic } : {}),
+    ...(document.minutes !== undefined ? { minutes: document.minutes } : {}),
+    ...(document.level !== undefined ? { level: document.level } : {}),
   };
   return { problems, composed: { source, summary } };
 };

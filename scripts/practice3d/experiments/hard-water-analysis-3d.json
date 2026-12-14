@@ -5,6 +5,9 @@
   "title": "What Makes Hard Water Hard?",
   "description": "Practise on a known mixture, then analyse two concentrated water samples by gravimetry: precipitate their calcium as calcium carbonate, filter by suction, dry to constant mass, weigh, and work out each source's hardness in mg/L as CaCO3.",
   "audience": "Chemistry students",
+  "topic": "Stoichiometry and gravimetry",
+  "minutes": 80,
+  "level": "Advanced",
   "learningGoals": [
     "Use limiting-reactant and Ksp reasoning to precipitate calcium completely as calcium carbonate.",
     "Collect a precipitate by suction filtration and dry it to constant mass.",

@@ -5,6 +5,9 @@
   "title": "Blue #1 Calibration",
   "description": "Make six Blue #1 standards from 2.31 micromolar stock, zero the spectrophotometer on the blank at 630 nm, read each standard's percent transmittance, and turn each reading into decimal transmittance and absorbance.",
   "audience": "Chemistry students building the Blue #1 calibration for Spectroscopy of Blue #1 Dye in a Sports Drink.",
+  "topic": "Solutions and colour",
+  "minutes": 40,
+  "level": "Standard",
   "learningGoals": [
     "Prepare six 10 mL Blue #1 standards from 2.31 micromolar stock.",
     "Measure stock and water in a graduated cylinder, mix each standard by inverting its stoppered tube, and work out its concentration with M1V1 = M2V2.",

@@ -5,6 +5,9 @@
   "title": "Copper in Brass by Colorimetry",
   "description": "Weigh a brass sample for your teacher to dissolve in nitric acid in the fume hood, rinse the diluted solution into a 100 mL volumetric flask, make five copper(II) standards, read them and the unknown at 635 nm, and work out the brass's percent copper from the calibration line.",
   "audience": "Chemistry students",
+  "topic": "Solutions and colour",
+  "minutes": 40,
+  "level": "Advanced",
   "learningGoals": [
     "Work out the nitric acid your teacher needs to dissolve a brass sample in the fume hood.",
     "Rinse a solution into a volumetric flask without losing any, and make a five-standard dilution series.",

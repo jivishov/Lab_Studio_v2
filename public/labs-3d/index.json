@@ -172,7 +172,10 @@
         "atMost": "workingPortionMl",
         "message": "The working portion must hold the reagent added and 1 mL more for the dropping pipette."
       }
-    ]
+    ],
+    "topic": "Separation",
+    "minutes": 15,
+    "level": "Introductory"
   },
   {
     "id": "hard-water-demo",
@@ -395,7 +398,10 @@
         "atMost": "workingPortionMl",
         "message": "The working portion must hold the reagent added and 1 mL more for the dropping pipette."
       }
-    ]
+    ],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 20,
+    "level": "Introductory"
   },
   {
     "id": "paper-chromatography",
@@ -757,7 +763,10 @@
         "atMost": "frontMm",
         "message": "Each band's centre must lie below the solvent front, at least 1 mm under it."
       }
-    ]
+    ],
+    "topic": "Separation",
+    "minutes": 30,
+    "level": "Standard"
   },
   {
     "id": "determine-sulfate-in-water",
@@ -1004,7 +1013,10 @@
         "min": 0.0001,
         "max": 5
       }
-    ]
+    ],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 20,
+    "level": "Introductory"
   },
   {
     "id": "acid-base-endpoint-titration",
@@ -1026,7 +1038,10 @@
       }
     ],
     "setup": [],
-    "rules": []
+    "rules": [],
+    "topic": "Acids and bases",
+    "minutes": 25,
+    "level": "Standard"
   },
   {
     "id": "beverage-acidity-titration",
@@ -1097,7 +1112,10 @@
       }
     ],
     "setup": [],
-    "rules": []
+    "rules": [],
+    "topic": "Acids and bases",
+    "minutes": 135,
+    "level": "Advanced"
   },
   {
     "id": "hydrogen-peroxide-titration",
@@ -1173,7 +1191,10 @@
       }
     ],
     "setup": [],
-    "rules": []
+    "rules": [],
+    "topic": "Redox",
+    "minutes": 115,
+    "level": "Advanced"
   },
   {
     "id": "acid-base-titration-curves",
@@ -1211,7 +1232,10 @@
       }
     ],
     "setup": [],
-    "rules": []
+    "rules": [],
+    "topic": "Acids and bases",
+    "minutes": 20,
+    "level": "Advanced"
   },
   {
     "id": "blue1-calibration",
@@ -1317,7 +1341,10 @@
       }
     ],
     "setup": [],
-    "rules": []
+    "rules": [],
+    "topic": "Solutions and colour",
+    "minutes": 40,
+    "level": "Standard"
   },
   {
     "id": "crystal-violet-calibration",
@@ -1388,7 +1415,10 @@
       }
     ],
     "setup": [],
-    "rules": []
+    "rules": [],
+    "topic": "Solutions and colour",
+    "minutes": 25,
+    "level": "Standard"
   },
   {
     "id": "crystal-violet-standards",
@@ -1422,7 +1452,10 @@
       }
     ],
     "setup": [],
-    "rules": []
+    "rules": [],
+    "topic": "Solutions and colour",
+    "minutes": 15,
+    "level": "Introductory"
   },
   {
     "id": "crystal-violet-fading",
@@ -1560,7 +1593,10 @@
       }
     ],
     "setup": [],
-    "rules": []
+    "rules": [],
+    "topic": "Kinetics",
+    "minutes": 40,
+    "level": "Advanced"
   },
   {
     "id": "brass-colorimetry-3d",
@@ -1735,7 +1771,10 @@
         ]
       }
     ],
-    "rules": []
+    "rules": [],
+    "topic": "Solutions and colour",
+    "minutes": 40,
+    "level": "Advanced"
   },
   {
     "id": "hard-water-analysis-3d",
@@ -2224,7 +2263,10 @@
         "atMost": "workingPortionMl",
         "message": "The working portion must hold both samples' carbonate and a little more for the dropping pipette."
       }
-    ]
+    ],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 80,
+    "level": "Advanced"
   },
   {
     "id": "bonding-unknown-solids-3d",
@@ -2409,7 +2451,10 @@
       }
     ],
     "setup": [],
-    "rules": []
+    "rules": [],
+    "topic": "Analysis and identification",
+    "minutes": 40,
+    "level": "Standard"
   },
   {
     "id": "equilibrium-rainbow-display-3d",
@@ -2589,7 +2634,10 @@
       }
     ],
     "setup": [],
-    "rules": []
+    "rules": [],
+    "topic": "Equilibrium",
+    "minutes": 30,
+    "level": "Advanced"
   },
   {
     "id": "quick-ache-relief-3d",
@@ -2851,7 +2899,10 @@
         "atMost": "acidPortionMl",
         "message": "The working beaker must hold the acid added and 1 mL more for the dropping pipette."
       }
-    ]
+    ],
+    "topic": "Separation",
+    "minutes": 45,
+    "level": "Advanced"
   },
   {
     "id": "heat-carbonate-replicates",
@@ -2995,7 +3046,10 @@
         "atMost": "sampleMassG",
         "message": "The residue cannot weigh more than the sample it came from."
       }
-    ]
+    ],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 25,
+    "level": "Standard"
   },
   {
     "id": "weigh-dissolve-sodium-carbonate",
@@ -3041,7 +3095,10 @@
         "atMost": 10,
         "message": "The reagent bottle holds 10 g."
       }
-    ]
+    ],
+    "topic": "Measurement",
+    "minutes": 5,
+    "level": "Introductory"
   },
   {
     "id": "weigh-make-dilute-sodium-carbonate",
@@ -3131,7 +3188,10 @@
         "atMost": 10,
         "message": "The 10 mL pipette delivers at most 10 mL."
       }
-    ]
+    ],
+    "topic": "Solutions and colour",
+    "minutes": 15,
+    "level": "Introductory"
   },
   {
     "id": "marble-statue-3d",
@@ -3265,7 +3325,10 @@
         ]
       }
     ],
-    "rules": []
+    "rules": [],
+    "topic": "Kinetics",
+    "minutes": 20,
+    "level": "Standard"
   },
   {
     "id": "hand-warmer-3d",
@@ -3373,6 +3436,9 @@
         ]
       }
     ],
-    "rules": []
+    "rules": [],
+    "topic": "Thermochemistry",
+    "minutes": 45,
+    "level": "Standard"
   }
 ]

@@ -5,6 +5,9 @@
   "title": "Heat a Carbonate Mixture in Replicate",
   "description": "After the teacher approves the plan, heat two portions of a carbonate mixture to constant mass, one after the other on the same stand and burner, each on its own balance, and compare the two mass losses.",
   "audience": "Chemistry students preparing for or reflecting on Mixture Purification",
+  "topic": "Stoichiometry and gravimetry",
+  "minutes": 25,
+  "level": "Standard",
   "learningGoals": [
     "Use lid-askew heating, tongs, cooling, and one balance to establish constant mass safely.",
     "Determine mixture composition from the balanced decomposition stoichiometry and recorded mass loss.",

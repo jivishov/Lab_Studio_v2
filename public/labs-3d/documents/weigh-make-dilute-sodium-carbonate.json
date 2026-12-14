@@ -5,6 +5,9 @@
   "title": "Make and Dilute a Sodium Carbonate Solution",
   "description": "Weigh sodium carbonate onto a weighing boat, make it up to 100 mL in a volumetric flask, then take some of that solution as the stock, dilute it tenfold and work out its concentration.",
   "audience": "Chemistry students learning to prepare solutions of known concentration",
+  "topic": "Solutions and colour",
+  "minutes": 15,
+  "level": "Introductory",
   "learningGoals": [
     "Weigh a solid by difference on an analytical balance, zeroed with the empty weighing boat on the pan.",
     "Make up a solution in a volumetric flask: transfer the solid quantitatively, dissolve it, bring it to the mark and mix.",

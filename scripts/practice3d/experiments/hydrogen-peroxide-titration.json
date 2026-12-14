@@ -5,6 +5,9 @@
   "title": "Determine Hydrogen Peroxide by Redox Titration",
   "description": "Prepare the burette, standardize the permanganate three times against the iron(II) standard, then titrate two hydrogen peroxide samples twice each and report each sample's percent H2O2 by mass.",
   "audience": "Chemistry students preparing for or reflecting on a wet-lab permanganate titration",
+  "topic": "Redox",
+  "minutes": 115,
+  "level": "Advanced",
   "learningGoals": [
     "Standardize KMnO4 solution against acidified 0.100 M Fe2+ using fresh burette readings and the 1:5 permanganate-to-iron stoichiometry.",
     "Distinguish a colorless pre-endpoint mixture, a persistent faint-pink endpoint, and a dark red-purple overshoot that invalidates a quantitative trial.",

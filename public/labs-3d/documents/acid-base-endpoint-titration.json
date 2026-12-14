@@ -5,6 +5,9 @@
   "title": "Acid-Base Titration",
   "description": "Prepare the burette with 0.100 M NaOH, then titrate 25 mL of an unknown acetic acid to the first lasting pink of phenolphthalein, read the pH at that endpoint, and calculate the acid's molarity.",
   "audience": "General chemistry students",
+  "topic": "Acids and bases",
+  "minutes": 25,
+  "level": "Standard",
   "learningGoals": [
     "Take burette readings off the instrument and record them as separate steps.",
     "Calculate acid molarity from the volume delivered between two recorded readings.",
