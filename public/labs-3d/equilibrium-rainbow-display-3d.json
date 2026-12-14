@@ -10,10 +10,11 @@
     "Design and defend a six-color display that uses red, orange, yellow, green, blue, and violet while maximizing distinct approved stress types."
   ],
   "safetyNotes": [
-    "Splash-proof goggles are mandatory; glove use is optional in the source procedure.",
+    "Splash-proof goggles are mandatory. Wear gloves whenever you handle cobalt(II) chloride; for the other solutions the source procedure makes gloves optional.",
     "Some solutions can cause skin burns and eye damage. Wash skin contact with copious water.",
     "Turn off all flames before handling 95% ethanol.",
     "12 M HCl requires teacher approval and small, dropwise additions while stirring. It causes severe skin burns and eye damage and may irritate the airways.",
+    "Cobalt(II) chloride may cause cancer, may damage fertility and is suspected of causing genetic damage. It may cause an allergic skin reaction, and asthma or breathing difficulty if its dust is breathed in. Wear gloves whenever you handle it, as the solid or in the stock, and tip the solid in gently so that no dust rises.",
     "Direct the syringe away from people and toward a wall or floor before changing pressure.",
     "Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
   ],
@@ -3748,7 +3749,7 @@
     },
     {
       "instanceId": "cobalt-hot",
-      "techniqueId": "heat-trial-3d_048b2410",
+      "techniqueId": "heat-trial-3d_878f33cd",
       "version": "1.0.0",
       "bindings": {
         "equipment": {

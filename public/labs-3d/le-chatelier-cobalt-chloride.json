@@ -10,11 +10,11 @@
     "Keep an unstressed portion to compare each trial against"
   ],
   "safetyNotes": [
-    "Splash-proof goggles are mandatory; glove use is optional in the source procedure.",
+    "Splash-proof goggles are mandatory. Wear gloves whenever you handle cobalt(II) chloride; for the other solutions the source procedure makes gloves optional.",
     "Some solutions can cause skin burns and eye damage. Wash skin contact with copious water.",
     "Turn off all flames before handling 95% ethanol. The hot water bath is heated on a hot plate, never over a flame.",
     "12 M HCl requires teacher approval and small, dropwise additions while stirring. It causes severe skin burns and eye damage and may irritate the airways.",
-    "Cobalt(II) chloride may cause cancer and an allergic skin reaction: avoid skin contact and do not breathe its dust. Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
+    "Cobalt(II) chloride may cause cancer, may damage fertility and is suspected of causing genetic damage. It may cause an allergic skin reaction, and asthma or breathing difficulty if its dust is breathed in. Wear gloves whenever you handle it, as the solid or in the stock, and tip the solid in gently so that no dust rises. Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
   ],
   "equipment": [
     "graduated-cylinder-25ml",
@@ -1126,7 +1126,7 @@
     },
     {
       "instanceId": "cobalt-hot",
-      "techniqueId": "heat-trial-3d_048b2410",
+      "techniqueId": "heat-trial-3d_84df2996",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1202,7 +1202,7 @@
     },
     {
       "instanceId": "cobalt-cold",
-      "techniqueId": "cool-trial-3d_048b2410",
+      "techniqueId": "cool-trial-3d_18a87afc",
       "version": "1.0.0",
       "bindings": {
         "equipment": {

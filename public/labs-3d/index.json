@@ -2399,7 +2399,7 @@
       },
       {
         "instanceId": "cobalt-hot",
-        "techniqueId": "heat-trial-3d_048b2410",
+        "techniqueId": "heat-trial-3d_878f33cd",
         "title": "Cobalt chloride in the hot bath",
         "techniqueTitle": "Heat an Equilibrium Mixture"
       },
@@ -3523,13 +3523,13 @@
       },
       {
         "instanceId": "cobalt-hot",
-        "techniqueId": "heat-trial-3d_048b2410",
+        "techniqueId": "heat-trial-3d_84df2996",
         "title": "Warm a portion in the hot bath",
         "techniqueTitle": "Heat an Equilibrium Mixture"
       },
       {
         "instanceId": "cobalt-cold",
-        "techniqueId": "cool-trial-3d_048b2410",
+        "techniqueId": "cool-trial-3d_18a87afc",
         "title": "Cobalt chloride in the ice-water bath",
         "techniqueTitle": "Cool an Equilibrium Mixture"
       },

@@ -46,8 +46,9 @@ const built = equilibriumPart({
   ],
   words: [
     { id: "bath", label: "the cold bath, as the steps name it", defaultValue: "ice-water bath" },
+    // Observation only, as Heat an Equilibrium Mixture's (the fidelity review of 2026-12-14, F8).
     ...stressWords("cooled cobalt-chloride trial",
-      "Cooling the stated endothermic equilibrium qualitatively favors the pink hydrated cobalt complex; no temperature threshold or equilibrium constant is assigned."),
+      "The colour in the cold bath is qualitative evidence; no temperature threshold or equilibrium constant is assigned."),
   ],
   materials: [
     { id: "mixture", label: "the stock", type: "contents", accepts: ["liquid", "solution"],

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-df4cc336",
+  "version": "catalogue-fnv1a-fc750b1b",
   "parts": [
     {
       "schemaVersion": 1,
@@ -9979,7 +9979,7 @@
         {
           "id": "stressNote",
           "label": "what the stress does, in the notebook",
-          "defaultValue": "Heating the stated endothermic equilibrium qualitatively favors the blue chloride complex; no temperature threshold or equilibrium constant is assigned."
+          "defaultValue": "The colour in the hot water bath is qualitative evidence; no temperature threshold or equilibrium constant is assigned."
         }
       ],
       "materials": [
@@ -12162,7 +12162,7 @@
         {
           "id": "stressNote",
           "label": "what the stress does, in the notebook",
-          "defaultValue": "Cooling the stated endothermic equilibrium qualitatively favors the pink hydrated cobalt complex; no temperature threshold or equilibrium constant is assigned."
+          "defaultValue": "The colour in the cold bath is qualitative evidence; no temperature threshold or equilibrium constant is assigned."
         }
       ],
       "materials": [
