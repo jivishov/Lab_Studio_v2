@@ -24,6 +24,7 @@ Older text in this folder still names laptop paths, the two "seats" and the lapt
 
    ```
    export PATH=/opt/node24/bin:$PATH
+   mkdir -p "$(git rev-parse --git-path info)"
    echo "* -text" >> "$(git rev-parse --git-path info/attributes)"
    printf 'VITE_STUDIO_3D_V1=true\n' > .env.development.local
    npm install
@@ -31,24 +32,26 @@ Older text in this folder still names laptop paths, the two "seats" and the lapt
    npm run practice3d:check
    ```
 
-   - The cloud's default Node is 22. Node 24 is installed at `/opt/node24`, and Vitest here needs 24 (the laptop's default 23.3 cannot start it). Put it first on `PATH` in every shell command, since the shell does not keep it.
-   - `* -text` makes git keep every file's line endings byte for byte, as on the laptop, whose checkout has the same line in its local git settings. The repository's own `.gitattributes` says `* text=auto eol=lf`, but files with Windows line endings are committed throughout (see "Line endings" in `WORKING_RULES.md`). If the folder `info` is missing, make it first with `mkdir -p "$(git rev-parse --git-path info)"`.
-   - `.env.development.local` is ignored by git, so every new clone needs it for the dev server. Vite also reads the variable from the environment.
+   - The cloud's default Node is 22, and Node 24 is installed at `/opt/node24`. Use 24 for everything: the 3D tests have only ever been run on Node 24 (24.18.0), and the laptop's default Node, 23.3, cannot start them (jsdom 31 needs zstd support). Put `/opt/node24/bin` first on `PATH` in every shell command, since the shell does not keep it from one command to the next.
+   - `* -text` makes git keep every file's line endings byte for byte, as on the laptop, whose checkout has the same line in its local git settings (`.git/info/attributes`). The repository's own `.gitattributes` says `* text=auto eol=lf`, but files with Windows line endings are committed throughout (see "Line endings" in `WORKING_RULES.md`).
+   - `.env.development.local` is ignored by git, so every new clone needs it for the dev server. Vite also takes the variable from the environment settings of step 2.
    - The repository has no lockfile and asks for `latest` of most packages, so `npm install` may get newer major versions than the laptop has. If something breaks, compare with `reference/LAPTOP_PACKAGES_2026-12-13.txt`.
-   - The code has only run on Windows so far. Linux file names are case-sensitive, and paths use `/`. The first cloud session confirms that the type-check and the content check pass, before it changes anything, and writes the result in `NEXT_SESSION.md`.
+   - As far as the records show, the code has only been built and checked on Windows; the repository has no CI. Linux file names are case-sensitive, and paths use `/`. The first cloud session confirms that the type-check and the content check pass, before it changes anything, and writes the result, with the Node and npm versions, in `NEXT_SESSION.md`.
 
 ### Landing work
 
-- Work on a branch of your own, made from `claude/lab-studio-3d` (the cloud session makes one). Commit as `WORKING_RULES.md` says.
-- When a piece of work is done and checked, push the branch and open a pull request into `claude/lab-studio-3d`, never into `main`. If the pull request button offers only `main` as the base, change the base to `claude/lab-studio-3d` on GitHub before anything is merged, or give Emil the branch name and let him open it. Emil reviews and merges.
+- Work on a branch of your own, made from `claude/lab-studio-3d`. If `git branch --show-current` prints `claude/lab-studio-3d` itself, make one before your first commit: `git switch -c claude/c3d-<short-name>`. Never commit to `claude/lab-studio-3d` or `main` directly. Commit as `WORKING_RULES.md` says.
+- Push your branch after every commit. A session can be cut off by a usage limit without warning, and work that is only in its clone is lost with it.
+- When a piece of work is done and checked, open a pull request from your branch into `claude/lab-studio-3d`, never into `main`. If the pull request button offers only `main` as the base, change the base to `claude/lab-studio-3d` on GitHub before anything is merged, or give Emil the branch name and let him open it. Emil reviews and merges.
 - Put the record in the same pull request as the work: the status file or `NEXT_SESSION.md`, and a `DECISIONS.md` row for anything Emil decided.
-- Each cloud session has its own clone and branch, so the two seats of `WORKING_RULES.md` do not apply. Emil names the item for each session. A session started without one takes the first open item in `NEXT_SESSION.md` and names it in its pull request's title. Two sessions at once must not take the same item.
+- Each cloud session has its own clone and branch, so the two seats of `WORKING_RULES.md` do not apply. Emil names the item for each session. A session started without one takes the first item of the list "Work a session may take without Emil" in `NEXT_SESSION.md`, under "Where things stand", and names it in its pull request's title. Most other open items are parked or wait on Emil's decision. Two sessions must not take the same item. A session sees only what is merged into `claude/lab-studio-3d`, so a session started before the previous one's pull request is merged would take the same item: until that merge, start the next session with a named item.
+- A scheduled cloud task can start sessions with the same prompt. Such a session has nobody to ask: it takes only work from that list, and where it needs Emil's answer it stops, writes the question in its pull request and in `NEXT_SESSION.md`, and opens the pull request with the work it has.
 
 ### Tools in the cloud
 
-- **Python** is `python3` (3.12 on Ubuntu 24.04) where this plan says `py -3.13`. Not yet tried with the Blender scripts.
+- **Python** is `python3` where this plan says `py -3.13` (the laptop has 3.13; check the cloud's with `python3 --version`). Not yet tried with the Blender scripts.
 - **Blender** 5.2 or later is needed only for model work (`tools/blender/`). It is not in the cloud image, and Ubuntu's own package is too old. Add `download.blender.org` to the environment's allowed domains and install the Linux build of Blender 5.2 from there. Not yet tried; until it is, leave model changes for the laptop or ask Emil.
-- **A browser look:** Chrome is at `/usr/bin/google-chrome` (also in `CHROME_PATH`), and Playwright can use it through `executablePath`. There is no graphics card, so the 3D bench draws in software, slowly: judge text and layout there, never speed. Not yet tried. The desktop app's browser pane and the webcam do not exist in the cloud.
+- **A browser look:** Chrome is at `/usr/bin/google-chrome` (also in `CHROME_PATH`), and Playwright can use it through `executablePath`. A cloud machine probably has no graphics card, so expect the 3D bench to draw in software, slowly: judge text and layout there, never speed. Not yet tried. A browser look still needs the brief's or Emil's word (`WORKING_RULES.md`, section 2). The desktop app's browser pane and the webcam do not exist in the cloud.
 
 ## The goal, in Emil's words
 
@@ -112,9 +115,9 @@ You are continuing the Lab Studio composable 3D build on branch claude/lab-studi
 
 Read planning/2026-09-23_lab-studio-3d/plan/START_HERE.md and follow it exactly.
 
-Item: the next open item in NEXT_SESSION.md   <- or name one, e.g. "For Emil item 7 of the 2026-11-30 verification note"
+Item: the first of "Work a session may take without Emil" in NEXT_SESSION.md   <- or name one, e.g. "item 8, the S11 frictions"
 
-Keep the plan's records current as you go, because this session may be cut off without warning. When the work is done and checked, push your branch and open a pull request into claude/lab-studio-3d, never main. Stop and ask me only where a stage brief or WORKING_RULES.md says to.
+Keep the plan's records current and push your own branch after every commit, because this session may be cut off without warning. When the work is done and checked, open a pull request into claude/lab-studio-3d, never main. Stop and ask me only where a stage brief or WORKING_RULES.md says to.
 ```
 
 ## The prompt Emil pasted to start a session on the laptop (until 2026-12-13)

@@ -16,10 +16,12 @@ nothing.
   git clone --branch claude/lab-studio-3d --single-branch https://github.com/jivishov/Lab_Studio_v2.git
   ```
 
-- **Not in the repository:** the owner keeps a working plan folder (`tmp/lab-studio-3d-plan`: `PLAN.md`,
-  `NEXT_SESSION.md`, `DECISIONS_FOR_EMIL.md` with decisions C1 to C65, stage briefs) on their own computer only. Notes
-  in the repo sometimes name it or a "C" number. You cannot read it; the in-repo record of every decision is
-  `planning/2026-09-23_lab-studio-3d/DECISIONS.md`, and sections 2 and 6 below summarise what the plan folder says.
+- **The working plan** (`PLAN.md`, `NEXT_SESSION.md` with the open to-do list, `DECISIONS_FOR_EMIL.md` with
+  decisions C1 to C65, the stage briefs and status files) was kept on the owner's computer only, in
+  `tmp/lab-studio-3d-plan`, until 2026-12-13. Since then its working documents are in the repository at
+  `planning/2026-09-23_lab-studio-3d/plan/` (start with its `START_HERE.md`); notes in the repo that name the old
+  folder or a "C" number refer to them. Its raw test output and screenshots stay on that computer. The in-repo record
+  of every decision is `planning/2026-09-23_lab-studio-3d/DECISIONS.md`.
 
 ## 2. The idea
 
@@ -129,7 +131,8 @@ skip it at first.
    the owner asks for tests), the 3D equipment asset rules, the Player3D hand-control rules.
 2. **`planning/2026-09-23_lab-studio-3d/evidence/C3D_S00_OPENING_EVIDENCE.md`**, then the rows of `DECISIONS.md`
    dated 2026-11-09 (search for "3D only"). The start of the composable plan and the owner's ground rules for it.
-   The plan itself, and the 2026-11-09 evaluation it came from, are kept outside the repository.
+   The plan itself is in `planning/2026-09-23_lab-studio-3d/plan/` (since 2026-12-13); the 2026-11-09 evaluation it
+   came from is kept outside the repository.
    `proposals/D8_EXPERIMENT_ASSEMBLY.md` (2026-10-10) shows how experiments were assembled before it.
 3. **`planning/2026-09-23_lab-studio-3d/proposals/C3D_GENERIC_PARTS_DESIGN.md`**. How a part accepts the
    teacher's equipment, materials and wording while shipped files stay byte for byte the same.
@@ -168,6 +171,10 @@ skip it at first.
   Notebook's burette decimals), F3 (contents names that repeat a part on every addition) and F4 (a step card
   clipped in the fruit-juice experiment: the progress bar's fixed gaps, 216 of them, made every row wider than the
   card). F1, F3 and F4 were spot-checked in a browser that day, F2 was not.
+- **Also on 2026-12-13:** the clamped burette now drains through its stopcock without leaving its clamp, with the
+  receiver brought under its tip (`ffbd437`); the pH curve titration reads the burette, and picks the equivalence
+  volume, to 0.01 mL, the step it adds in (`ec2031e`); and the plan moved into the repository, for Claude Code cloud
+  sessions that land their work as pull requests into `claude/lab-studio-3d` (`planning/2026-09-23_lab-studio-3d/plan/`).
 - **Not done yet:** 3D is still behind its flag; the S19 packs have not shipped and have not been looked at on
   screen; hosting for shared experiments is undecided; the bench budget was never measured on a student laptop; the
   real-webcam run has not happened; several runtime fixes wait for the owner's yes because they change 2D too.
@@ -176,6 +183,8 @@ skip it at first.
 
 ## 7. Running it (only if your environment can)
 
+- **A Claude Code cloud session** follows `planning/2026-09-23_lab-studio-3d/plan/START_HERE.md`, "In the cloud,
+  from 2026-12-13", which has the setup commands.
 - **Node 24.** Vitest does not start on Node 23.3 (`jsdom` needs zstd).
 - **No lockfile.** Most dependencies are `latest`, so a fresh `npm install` can pick up a breaking major version.
   If the build fails on a library's API, check that library's version first.

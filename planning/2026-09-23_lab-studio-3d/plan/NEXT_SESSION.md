@@ -14,13 +14,24 @@ before you build it.
   pushes its own branch and opens a pull request into `claude/lab-studio-3d`; Emil merges). How to start a cloud
   session: `START_HERE.md`, "In the cloud, from 2026-12-13". The laptop copy of this folder is no longer kept up
   to date. Below, "this computer", "Seat A" and laptop paths describe the laptop as it was.
-- **First cloud session, before anything else:** run the setup in `START_HERE.md` and confirm that
-  `npx tsc -p tsconfig.app.json --noEmit` and `npm run practice3d:check` pass on Linux. The code has only run on
-  Windows. Write the result here, with the Node and npm versions and anything `npm install` changed.
-- Open work: every item below not marked DONE (some have notes of partial progress, such as 10, 11 and 20), and
-  For Emil item 7 of `../evidence/C3D_VERIFICATION_2026-11-30.md`: correct
-  `OPUS_VERIFICATION_INSTRUCTIONS_2026-11-29.md` in this folder (its route `#/3d/technique/<id>` does not open
-  library parts, and `src/studio3d` has 88 test files, not 89).
+- **Work a session may take without Emil**, in this order (a session he names an item for does that item instead):
+  1. Once, by the first cloud session, before anything else: run the setup in `START_HERE.md` and confirm that
+     `npx tsc -p tsconfig.app.json --noEmit` and `npm run practice3d:check` pass on Linux. As far as the records
+     show, the code has only been built and checked on Windows. Write the result here, with the Node and npm
+     versions and anything `npm install` changed.
+  2. For Emil item 7 of `../evidence/C3D_VERIFICATION_2026-11-30.md`: correct
+     `OPUS_VERIFICATION_INSTRUCTIONS_2026-11-29.md` in this folder (its route `#/3d/technique/<id>` does not open
+     library parts, and `src/studio3d` has 88 test files, not 89). Open a library part as that note's Part B did:
+     Studio 3D, "Open…", "Open a file…", the experiment file from `../evidence/` (`S19_*.experiment.json`), then
+     "Preview from here" on the part (`../evidence/C3D_SPOT_CHECK_2026-11-30.mjs`, around line 185).
+  3. Item 8 below, the S11 and S12 frictions, one at a time. Each is a 3D change under the standing instruction of
+     2026-11-24 (take the best recommendation and record it as a `DECISIONS.md` row). A fix that needs code shared
+     with 2D (`src/runtime`, `src/domain`, `src/player`) waits for Emil.
+
+  When this list is empty, stop and ask Emil for the next item.
+- **Open, but waiting on Emil or parked:** 5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20
+  (a browser look needs his word), 11 (a test run needs his request), 12 and 13 (deferred), 14, 15, 17 and 19 (his
+  decisions), 16 (the webcam run) and 18 (2D, left by his ruling).
 - Seat A: `C:\Users\EmilJivishov\Projects\Lab_studio\tmp\lab-studio-3d`, branch `claude/lab-studio-3d`, clean. On
   2026-11-29 its HEAD was `707944e`, pushed that day with Emil's word and in sync with
   `origin/claude/lab-studio-3d` (a fast-forward, `1ad84d2..707944e`: two commits for the effect golden's review and
@@ -44,6 +55,9 @@ before you build it.
   2026-12-13, then: For Emil item 2, the pH curve part reads the burette to 0.01 mL (`ec2031e`), pushed with Emil's
   word ("Push it"), `ffbd437..ec2031e`. HEAD `ec2031e` is in sync with origin, 500 commits ahead of `main`, still
   with no pull request.
+  2026-12-13, last on the laptop: the plan moved into the repository (`7357e89`) and the handoff's fidelity review
+  that followed it, both pushed with Emil's word ("Then push to repo."). From here on, work lands through pull
+  requests into `claude/lab-studio-3d` (first bullet).
 - More than one session may be working in this checkout at once (two did on 2026-11-29). Run `git log -5` and
   `git status` before you stage, and stage explicit paths only.
 - Seat B is gone: its worktree `tmp/lab-studio-3d-b` was removed and the branch `claude/c3d-C1-oven` deleted on
