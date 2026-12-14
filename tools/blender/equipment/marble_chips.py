@@ -32,11 +32,11 @@ def chip_points(rng, size):
     r = size / 2
     squash = rng.uniform(0.45, 0.65)
     pts = []
-    for _ in range(20):
+    for _ in range(28):
         z = rng.uniform(-1.0, 1.0)
         a = rng.uniform(0.0, 2 * math.pi)
         s = math.sqrt(1 - z * z)
-        k = rng.uniform(0.7, 1.05)
+        k = rng.uniform(0.65, 1.05)
         pts.append((r * k * s * math.cos(a), r * k * s * math.sin(a) * rng.uniform(0.7, 1.0), r * k * z * squash))
     return pts
 

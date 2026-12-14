@@ -75,7 +75,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/foam_cup_calorimeter.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "4cf883ba7b13156ebc0703ecfdbdbc9f33f96b265f30e1442af482fe5a3472bf",
+    "sourceHash": "fa72e5c215fd062a98777d7922170308e13a34489c07186e124cfc15e7b86b88",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

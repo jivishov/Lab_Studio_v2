@@ -199,9 +199,9 @@ _FACTORIES = {
 
 
 def _marble(name):
-    m = principled(name, **{'Base Color': (0.8, 0.79, 0.76, 1), 'Roughness': 0.62, 'Subsurface Weight': 0.25,
+    m = principled(name, **{'Base Color': (0.6, 0.585, 0.55, 1), 'Roughness': 0.78, 'Subsurface Weight': 0.2,
                             'Subsurface Radius': (1.0, 0.95, 0.9), 'Subsurface Scale': 0.002})
-    add_noise(m, 'Normal', scale=(1200, 1200, 1200), bump=0.2)
+    add_noise(m, 'Normal', scale=(700, 700, 700), bump=0.5)
     return m
 
 

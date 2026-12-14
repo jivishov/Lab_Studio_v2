@@ -92,7 +92,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/distilled_water_bottle.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "70382511dd3e348dff206a84171662a2458c1416c7127625f64a0d5ceec16736",
+    "sourceHash": "4c1b4da246db8c864954354b8c47dac2f7a43d430a273ce076d28bac235f97e8",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

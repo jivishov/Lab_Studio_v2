@@ -1,0 +1,65 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "permanent-marker",
+  "model": "permanent-marker.glb",
+  "thumbnail": "thumbs/permanent-marker.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 13.0,
+      "depth": 136.0
+    },
+    "grip": {
+      "heightMm": 70.0
+    },
+    "graduations": null,
+    "tipMm": [
+      0.0,
+      -1.3,
+      0.0
+    ],
+    "benchRest": {
+      "rollDeg": -90.0,
+      "liftMm": 6.5,
+      "shiftMm": [
+        0.0,
+        -68.0
+      ]
+    },
+    "anchors": {},
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -6.5,
+        -6.55,
+        0.0
+      ],
+      "max": [
+        6.5,
+        6.5,
+        136.0
+      ]
+    },
+    "triangles": 1948,
+    "materials": [
+      "Black phenolic knob",
+      "Black rubber",
+      "White enamel print"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/permanent_marker.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "d315ff1b5c5b7591e7c12103b78d4563306ba7c1a551ef4121f5767f48539814",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

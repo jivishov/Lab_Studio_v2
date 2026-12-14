@@ -381,6 +381,78 @@
       }
     },
     {
+      "definitionId": "brass-color-depth-comparison",
+      "model": "brass-color-depth-comparison.glb",
+      "thumbnail": "thumbs/brass-color-depth-comparison.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 150.0,
+        "depth": 80.0
+      },
+      "grip": {
+        "heightMm": 60.0
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -75.0,
+          -40.0,
+          0.0
+        ],
+        "max": [
+          75.0,
+          40.0,
+          208.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/brass_color_depth_comparison.py",
+        "sourceHash": "989b2e636d869ecee5c40397968fb430da9a0486c500dfe8600662a3d5f1f145"
+      }
+    },
+    {
+      "definitionId": "brass-fume-hood-digestion",
+      "model": "brass-fume-hood-digestion.glb",
+      "thumbnail": "thumbs/brass-fume-hood-digestion.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 610.0,
+        "depth": 560.0
+      },
+      "grip": {
+        "heightMm": 450.0
+      },
+      "graduations": null,
+      "abilities": [
+        "side-station",
+        "back-of-bench"
+      ],
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -305.0,
+          -280.0,
+          0.0
+        ],
+        "max": [
+          305.0,
+          280.0,
+          980.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/brass_fume_hood_digestion.py",
+        "sourceHash": "c19a278e4fe08fe1cdf99e6adef43c73a1ac3bd1f5e597f912250a2dca57b955"
+      }
+    },
+    {
       "definitionId": "buchner-funnel",
       "model": "buchner-funnel.glb",
       "thumbnail": "thumbs/buchner-funnel.png",
@@ -1077,6 +1149,59 @@
       }
     },
     {
+      "definitionId": "data-collection-interface",
+      "model": "data-collection-interface.glb",
+      "thumbnail": "thumbs/data-collection-interface.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 190.0,
+        "depth": 125.0
+      },
+      "grip": {
+        "heightMm": 13.0
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [
+        {
+          "id": "main",
+          "policy": "teacher-prepared-reading",
+          "centreMm": [
+            0.0,
+            12.0,
+            27.0
+          ],
+          "sizeMm": [
+            130.0,
+            76.0
+          ],
+          "normalMm": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -95.0,
+          -62.5,
+          0.0
+        ],
+        "max": [
+          96.5,
+          63.6,
+          28.4
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/data_collection_interface.py",
+        "sourceHash": "25479966105d2686036a9b674bf2b2a394cf732efdb9d6388a917ae1de605ab0"
+      }
+    },
+    {
       "definitionId": "distilled-water-bottle",
       "model": "distilled-water-bottle.glb",
       "thumbnail": "thumbs/distilled-water-bottle.png",
@@ -1155,7 +1280,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/distilled_water_bottle.py",
-        "sourceHash": "70382511dd3e348dff206a84171662a2458c1416c7127625f64a0d5ceec16736"
+        "sourceHash": "4c1b4da246db8c864954354b8c47dac2f7a43d430a273ce076d28bac235f97e8"
       }
     },
     {
@@ -1599,7 +1724,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/filter_paper.py",
-        "sourceHash": "9a058e687b474dcf25fad6fa3184ef7dd0e09f5be3f737cb6ee3f53380410ae4"
+        "sourceHash": "5cd9de35591b651539825ffa6f297d5814a221942ff055259fbedc049bb68e9f"
       }
     },
     {
@@ -1667,7 +1792,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/foam_cup_calorimeter.py",
-        "sourceHash": "4cf883ba7b13156ebc0703ecfdbdbc9f33f96b265f30e1442af482fe5a3472bf"
+        "sourceHash": "fa72e5c215fd062a98777d7922170308e13a34489c07186e124cfc15e7b86b88"
       }
     },
     {
@@ -2196,7 +2321,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/hot_plate_stirrer.py",
-        "sourceHash": "643fa04a6ada4bdb71a5369f9215c67b356388d3c255c269486ee299200507ac"
+        "sourceHash": "20da7ecb4be5796cc257f6452f7f368cf34a00da56dbf8e15ddeef6d69f7b3de"
       }
     },
     {
@@ -2282,7 +2407,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/locking_nail.py",
-        "sourceHash": "c1312d65e2f7e37fcbb821c643d8f40eaee82d81c65f05038fbc7a301a555a97"
+        "sourceHash": "e8bbdf87bfd977fb2ffdc918edaf70455ac5882c3e33dbfe9450c006c98eac20"
       }
     },
     {
@@ -2362,7 +2487,77 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/luer_lock_syringe.py",
-        "sourceHash": "2fe776482c2b749ded87f443feeba18c8d2b8d345104debe865ef9104b1a3aa7"
+        "sourceHash": "d4209d1273eff6b0c28db2573d1cd60061ca95ccef76144d9348ca564eb72281"
+      }
+    },
+    {
+      "definitionId": "luer-lock-syringe-locked",
+      "model": "luer-lock-syringe-locked.glb",
+      "thumbnail": "thumbs/luer-lock-syringe-locked.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 63.5,
+        "depth": 273.07
+      },
+      "grip": {
+        "heightMm": 90.0
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            19.0
+          ],
+          [
+            1.0,
+            19.0
+          ],
+          [
+            13.3,
+            21.5
+          ],
+          [
+            13.3,
+            129.568
+          ]
+        ],
+        "capacityMl": 60,
+        "meniscus": "flat"
+      },
+      "graduations": {
+        "unit": "mL",
+        "minor": 1,
+        "major": 10,
+        "maxMl": 60
+      },
+      "carriedByTip": true,
+      "benchRest": {
+        "rollDeg": -90.0,
+        "liftMm": 17.0,
+        "shiftMm": [
+          0.0,
+          -136.53
+        ]
+      },
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -31.75,
+          -17.0,
+          0.0
+        ],
+        "max": [
+          31.75,
+          17.0,
+          273.07
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/luer_lock_syringe_locked.py",
+        "sourceHash": "c5bcd15c0ba691b9492e1abbc81e7a84925730e129576084bc8b617551001c14"
       }
     },
     {
@@ -2416,6 +2611,73 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/magnet.py",
         "sourceHash": "ca20ea309c61fdf86c3b3b9fd55402e0b11a33104cf2e528ff7f3dacaf2c2f4d"
+      }
+    },
+    {
+      "definitionId": "magnetic-stir-bar",
+      "model": "magnetic-stir-bar.glb",
+      "thumbnail": "thumbs/magnetic-stir-bar.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 25.4,
+        "depth": 8.6
+      },
+      "grip": {
+        "heightMm": 3.95
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -12.7,
+          -4.3,
+          0.0
+        ],
+        "max": [
+          12.7,
+          4.3,
+          8.6
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/magnetic_stir_bar.py",
+        "sourceHash": "e23f1fbcc7e17ebdf7d451a169af35c146a9a3f26395f8d665dc523f4458da75"
+      }
+    },
+    {
+      "definitionId": "marble-chips",
+      "model": "marble-chips.glb",
+      "thumbnail": "thumbs/marble-chips.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 25.8
+      },
+      "grip": {
+        "heightMm": 8.0
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -19.79,
+          -20.09,
+          0.0
+        ],
+        "max": [
+          23.76,
+          17.12,
+          15.15
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/marble_chips.py",
+        "sourceHash": "ced65d102b208f0290ea7d816b3d4328e76c3f401541b4576479fcd5bfbd92ad"
       }
     },
     {
@@ -2638,6 +2900,53 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/pencil.py",
         "sourceHash": "35a1cc39a167dfc4588049fc42e4abb4ad388e98eca95c677be2621fff8a207d"
+      }
+    },
+    {
+      "definitionId": "permanent-marker",
+      "model": "permanent-marker.glb",
+      "thumbnail": "thumbs/permanent-marker.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 13.0,
+        "depth": 136.0
+      },
+      "grip": {
+        "heightMm": 70.0
+      },
+      "graduations": null,
+      "tipMm": [
+        0.0,
+        -1.3,
+        0.0
+      ],
+      "benchRest": {
+        "rollDeg": -90.0,
+        "liftMm": 6.5,
+        "shiftMm": [
+          0.0,
+          -68.0
+        ]
+      },
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -6.5,
+          -6.55,
+          0.0
+        ],
+        "max": [
+          6.5,
+          6.5,
+          136.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/permanent_marker.py",
+        "sourceHash": "d315ff1b5c5b7591e7c12103b78d4563306ba7c1a551ef4121f5767f48539814"
       }
     },
     {
@@ -3008,7 +3317,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/propanol_bottle.py",
-        "sourceHash": "e9f5543f1fb4997b179792abc80679b051be08f7f6134a0e67cece167af17f62"
+        "sourceHash": "87d3cbf25bf8bad5489b50c564447334173a651c82022cc1934b7b186e2ed6a7"
       }
     },
     {
@@ -4159,6 +4468,59 @@
       }
     },
     {
+      "definitionId": "stopwatch",
+      "model": "stopwatch.glb",
+      "thumbnail": "thumbs/stopwatch.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 68.0,
+        "depth": 108.0
+      },
+      "grip": {
+        "heightMm": 9.0
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [
+        {
+          "id": "main",
+          "policy": "teacher-prepared-reading",
+          "centreMm": [
+            0.0,
+            25.0,
+            19.2
+          ],
+          "sizeMm": [
+            42.0,
+            17.0
+          ],
+          "normalMm": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -34.0,
+          -55.4,
+          0.0
+        ],
+        "max": [
+          34.0,
+          58.0,
+          19.2
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/stopwatch.py",
+        "sourceHash": "64e5a42eb338913b58fbccf05d275c104c4419560340e411dbc0810115c50636"
+      }
+    },
+    {
       "definitionId": "test-tube",
       "model": "test-tube.glb",
       "thumbnail": "thumbs/test-tube.png",
@@ -4802,7 +5164,7 @@
       "provenance": {
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/watch_glass.py",
-        "sourceHash": "c3b8fab9100aba4e4296bc67b99747b5ad15de741d44d5aa14bf6076a6b738f7"
+        "sourceHash": "2c9cadd06e9fc4f1b6186937ffa9db29d23498e6c55f62765533e0921c331f85"
       }
     },
     {
@@ -4901,6 +5263,81 @@
         "sourceHash": "eade5d4c0b154a96795dd2be73ce0c6a223682b984529ead43feb7a274eac622"
       },
       "scenery": true
+    },
+    {
+      "definitionId": "wire-gauze",
+      "model": "wire-gauze.glb",
+      "thumbnail": "thumbs/wire-gauze.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 125.0,
+        "depth": 125.0
+      },
+      "grip": {
+        "heightMm": 1.0
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -62.5,
+          -62.5,
+          -0.0
+        ],
+        "max": [
+          62.24,
+          62.24,
+          1.8
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/wire_gauze.py",
+        "sourceHash": "3f896b752a35ac6623b61cd329359d41a44b2216f3a3fee71e2a95fe6a516ae3"
+      }
+    },
+    {
+      "definitionId": "wooden-calorimeter-cover",
+      "model": "wooden-calorimeter-cover.glb",
+      "thumbnail": "thumbs/wooden-calorimeter-cover.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 44.0
+      },
+      "grip": {
+        "heightMm": 2.5
+      },
+      "graduations": null,
+      "anchors": {
+        "wooden-cover-probe-hole": {
+          "positionMm": [
+            16.0,
+            0.0,
+            -71.5
+          ]
+        }
+      },
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -44.0,
+          -44.0,
+          0.0
+        ],
+        "max": [
+          44.0,
+          44.0,
+          5.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/wooden_calorimeter_cover.py",
+        "sourceHash": "fac149db9c05b8d508e6aecae96909825e1b18c3f1942f9735374c98207d2e5b"
+      }
     }
   ]
 }

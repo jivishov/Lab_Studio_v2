@@ -1,0 +1,51 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "wire-gauze",
+  "model": "wire-gauze.glb",
+  "thumbnail": "thumbs/wire-gauze.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 125.0,
+      "depth": 125.0
+    },
+    "grip": {
+      "heightMm": 1.0
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -62.5,
+        -62.5,
+        -0.0
+      ],
+      "max": [
+        62.24,
+        62.24,
+        1.8
+      ]
+    },
+    "triangles": 2852,
+    "materials": [
+      "Cast clamp chrome",
+      "Ceramic fibre board"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/wire_gauze.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "3f896b752a35ac6623b61cd329359d41a44b2216f3a3fee71e2a95fe6a516ae3",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}
