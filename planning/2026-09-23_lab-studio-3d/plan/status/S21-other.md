@@ -1,11 +1,11 @@
 # S21-other Ship the last five saved experiments
-State: in progress
+State: done
 Owner: first cloud session (branch claude/charming-goldberg-z0j7tc), started 2026-12-14 09:40 UTC
-Updated: 2026-12-14 09:50 UTC
+Updated: 2026-12-14 13:15 UTC
 Seat: cloud  branch claude/charming-goldberg-z0j7tc
 Base commit: 9d03fbd
 Last commit: see git log, "[S21-other] Ship the last five saved experiments"
-Next step: one browser look at 1536 by 864, once S21-prep-look has found how to look in the cloud; then the evidence note.
+Next step: none; Emil reviews jivishov/Lab_Studio_v2#1.
 In flight: nothing
 Waiting on: nothing
 
@@ -25,3 +25,4 @@ None.
 
 - 2026-12-14 09:40 UTC: started.
 - 2026-12-14 09:50 UTC: five experiments shipped and checked; browser look not yet done. Wave 1 is now shipped in full, apart from its four browser looks.
+- 2026-12-14 13:15 UTC: browser look done (hand-warmer-3d, 1536 by 864, no page errors); see `../../evidence/C3D_S21_PREP_LOOK_EVIDENCE.md`. Its two layout fixes (the empty setup page, the squeezed step card) are in the same commit. Package done.

@@ -43,4 +43,10 @@ node "<plan>\tools\scan4.mjs" "<worktree>"
 node --no-warnings --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs planning/2026-09-23_lab-studio-3d/plan/tools/compose-check.mjs <file or folder> [...]
 ```
 
+**`look.cjs`** takes one browser look at shipped 3D experiments in a cloud session: the intro page, the setup page and the bench, at 1536 by 864, with any page or console error. Start the dev server first (`VITE_STUDIO_3D_V1=true npx vite --host 127.0.0.1 --port 5182 --strictPort`). Judge text and layout only. See `../evidence/C3D_S21_PREP_LOOK_EVIDENCE.md`.
+
+```
+node planning/2026-09-23_lab-studio-3d/plan/tools/look.cjs <out-folder> <experiment-id> [...]
+```
+
 If you write a new helper that a later session will want, put it here and add it to this list.
