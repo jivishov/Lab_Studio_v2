@@ -1284,6 +1284,170 @@
       }
     },
     {
+      "definitionId": "distilled-water-bottle-1l",
+      "model": "distilled-water-bottle-1l.glb",
+      "thumbnail": "thumbs/distilled-water-bottle-1l.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 50.5
+      },
+      "grip": {
+        "heightMm": 83.6
+      },
+      "pour": {
+        "lipMm": [
+          -22.3,
+          0.0,
+          204.0
+        ],
+        "tiltDeg": 105.0,
+        "style": "pour"
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            3.5
+          ],
+          [
+            44.9,
+            3.5
+          ],
+          [
+            47.9,
+            5.5
+          ],
+          [
+            47.9,
+            153.2
+          ],
+          [
+            19.9,
+            186.8
+          ],
+          [
+            19.9,
+            204.0
+          ]
+        ],
+        "capacityMl": 1000,
+        "meniscus": "concave"
+      },
+      "graduations": null,
+      "solidRest": {
+        "centreMm": [
+          0.0,
+          0.0,
+          3.5
+        ],
+        "radiusMm": 38.3
+      },
+      "anchors": {},
+      "displays": [],
+      "states": {
+        "closure": "open"
+      },
+      "boundsMm": {
+        "min": [
+          -50.5,
+          -50.62,
+          0.02
+        ],
+        "max": [
+          50.5,
+          50.5,
+          204.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/distilled_water_bottle_1l.py",
+        "sourceHash": "5d42496d3de86b17953aa50e778ac143e7b536df8fa92a3769064ef2330cbfe1"
+      }
+    },
+    {
+      "definitionId": "distilled-water-bottle-2l",
+      "model": "distilled-water-bottle-2l.glb",
+      "thumbnail": "thumbs/distilled-water-bottle-2l.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 68.0
+      },
+      "grip": {
+        "heightMm": 101.2
+      },
+      "pour": {
+        "lipMm": [
+          -22.3,
+          0.0,
+          248.0
+        ],
+        "tiltDeg": 105.0,
+        "style": "pour"
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            4.0
+          ],
+          [
+            62.0,
+            4.0
+          ],
+          [
+            65.0,
+            6.0
+          ],
+          [
+            65.0,
+            185.2
+          ],
+          [
+            19.5,
+            230.8
+          ],
+          [
+            19.5,
+            248.0
+          ]
+        ],
+        "capacityMl": 2000,
+        "meniscus": "concave"
+      },
+      "graduations": null,
+      "solidRest": {
+        "centreMm": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "radiusMm": 52.0
+      },
+      "anchors": {},
+      "displays": [],
+      "states": {
+        "closure": "open"
+      },
+      "boundsMm": {
+        "min": [
+          -68.0,
+          -68.12,
+          0.01
+        ],
+        "max": [
+          68.0,
+          68.0,
+          248.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/distilled_water_bottle_2l.py",
+        "sourceHash": "095c67e7e8d92dd37b8477ace985597019e6e2432309147beba2e9ff973dc020"
+      }
+    },
+    {
       "definitionId": "dropper-bottle",
       "model": "dropper-bottle.glb",
       "thumbnail": "thumbs/dropper-bottle.png",
@@ -2241,6 +2405,104 @@
       }
     },
     {
+      "definitionId": "hand-warmer-calorimeter",
+      "model": "hand-warmer-calorimeter.glb",
+      "thumbnail": "thumbs/hand-warmer-calorimeter.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 210.0,
+        "depth": 380.0
+      },
+      "grip": {
+        "heightMm": 260.0
+      },
+      "graduations": null,
+      "displays": [],
+      "states": {},
+      "abilities": [
+        "side-station"
+      ],
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            136.12
+          ],
+          [
+            25.4,
+            136.12
+          ],
+          [
+            37.84,
+            214.62
+          ]
+        ],
+        "capacityMl": 237,
+        "meniscus": "concave"
+      },
+      "anchors": {
+        "hand-warmer-stirrer-base": {
+          "positionMm": [
+            0.0,
+            -45.0,
+            12.0
+          ]
+        },
+        "hand-warmer-cup-support-ring": {
+          "positionMm": [
+            0.0,
+            0.0,
+            121.0
+          ]
+        },
+        "hand-warmer-inner-cup-nest": {
+          "positionMm": [
+            0.0,
+            0.0,
+            133.62
+          ]
+        },
+        "hand-warmer-cover-seat": {
+          "positionMm": [
+            0.0,
+            0.0,
+            215.62
+          ]
+        },
+        "hand-warmer-probe-hole": {
+          "positionMm": [
+            16.0,
+            0.0,
+            144.12
+          ]
+        },
+        "hand-warmer-stir-bar-well": {
+          "positionMm": [
+            0.0,
+            0.0,
+            136.12
+          ]
+        }
+      },
+      "boundsMm": {
+        "min": [
+          -105.0,
+          -190.0,
+          0.0
+        ],
+        "max": [
+          105.0,
+          190.0,
+          512.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/hand_warmer_calorimeter.py",
+        "sourceHash": "5a535f39a96811a534fffd73965eab4ed5a29676cd3ea50219122ff496197ddc"
+      }
+    },
+    {
       "definitionId": "heat-safe-pad",
       "model": "heat-safe-pad.glb",
       "thumbnail": "thumbs/heat-safe-pad.png",
@@ -3178,6 +3440,88 @@
       }
     },
     {
+      "definitionId": "polystyrene-cup-8oz",
+      "model": "polystyrene-cup-8oz.glb",
+      "thumbnail": "thumbs/polystyrene-cup-8oz.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 41.2
+      },
+      "grip": {
+        "heightMm": 49.2
+      },
+      "pour": {
+        "lipMm": [
+          -41.2,
+          0.0,
+          82.0
+        ],
+        "tiltDeg": 110.0,
+        "style": "pour"
+      },
+      "graduations": null,
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            2.5
+          ],
+          [
+            25.4,
+            2.5
+          ],
+          [
+            37.84,
+            81.0
+          ]
+        ],
+        "capacityMl": 237,
+        "meniscus": "concave"
+      },
+      "anchors": {
+        "polystyrene-cup-inner-nest": {
+          "positionMm": [
+            0.0,
+            0.0,
+            12.62
+          ]
+        },
+        "polystyrene-cup-cover-seat": {
+          "positionMm": [
+            0.0,
+            0.0,
+            82.0
+          ]
+        },
+        "polystyrene-cup-stir-bar-zone": {
+          "positionMm": [
+            0.0,
+            0.0,
+            2.5
+          ]
+        }
+      },
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -41.0,
+          -41.0,
+          0.0
+        ],
+        "max": [
+          41.0,
+          41.0,
+          82.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/polystyrene_cup_8oz.py",
+        "sourceHash": "42f9f6e46c0716e0d90bbcf8bd48e845e784e63cb723608d76b1bc278dab9003"
+      }
+    },
+    {
       "definitionId": "probe-thermometer",
       "model": "probe-thermometer.glb",
       "thumbnail": "thumbs/probe-thermometer.png",
@@ -3768,6 +4112,80 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/rubber_stopper_set.py",
         "sourceHash": "66edd5edf8206cd9a525aacd08cc83ab5cdf12ec72b0c97f62463707cdd97eb2"
+      }
+    },
+    {
+      "definitionId": "rubbing-alcohol-bottle",
+      "model": "rubbing-alcohol-bottle.glb",
+      "thumbnail": "thumbs/rubbing-alcohol-bottle.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 32.0
+      },
+      "grip": {
+        "heightMm": 48.4
+      },
+      "pour": {
+        "lipMm": [
+          -13.8,
+          0.0,
+          118.0
+        ],
+        "tiltDeg": 110.0,
+        "style": "pour"
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            1.5
+          ],
+          [
+            27.8,
+            1.5
+          ],
+          [
+            30.8,
+            3.5
+          ],
+          [
+            30.8,
+            89.2
+          ],
+          [
+            12.8,
+            104.8
+          ],
+          [
+            12.8,
+            118.0
+          ]
+        ],
+        "capacityMl": 250,
+        "meniscus": "concave"
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {
+        "closure": "open"
+      },
+      "boundsMm": {
+        "min": [
+          -32.0,
+          -32.1,
+          0.03
+        ],
+        "max": [
+          32.0,
+          32.0,
+          118.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/rubbing_alcohol_bottle.py",
+        "sourceHash": "afe405f5acc1a4efd289de5431e3fe9bced70cc96d600546071724a286a35917"
       }
     },
     {
@@ -4733,6 +5151,80 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/thermometer.py",
         "sourceHash": "b8c24a2b8e7f4bce67f6f211516aeb412840ec1d0e67073960e8056c6e7e3f72"
+      }
+    },
+    {
+      "definitionId": "unknown-acid-bottle",
+      "model": "unknown-acid-bottle.glb",
+      "thumbnail": "thumbs/unknown-acid-bottle.png",
+      "footprintMm": {
+        "shape": "circle",
+        "radius": 35.0
+      },
+      "grip": {
+        "heightMm": 44.0
+      },
+      "pour": {
+        "lipMm": [
+          -28.3,
+          0.0,
+          110.0
+        ],
+        "tiltDeg": 110.0,
+        "style": "pour"
+      },
+      "fill": {
+        "innerProfileMm": [
+          [
+            0.0,
+            3.0
+          ],
+          [
+            30.0,
+            3.0
+          ],
+          [
+            33.0,
+            5.0
+          ],
+          [
+            33.0,
+            81.2
+          ],
+          [
+            26.5,
+            94.8
+          ],
+          [
+            26.5,
+            110.0
+          ]
+        ],
+        "capacityMl": 250,
+        "meniscus": "concave"
+      },
+      "graduations": null,
+      "anchors": {},
+      "displays": [],
+      "states": {
+        "closure": "open"
+      },
+      "boundsMm": {
+        "min": [
+          -35.0,
+          -35.12,
+          0.03
+        ],
+        "max": [
+          35.0,
+          35.0,
+          110.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/unknown_acid_bottle.py",
+        "sourceHash": "375100088911877f02140c401f7e37a4c315efbbe97ee2c7be80c89fd56d29fe"
       }
     },
     {

@@ -5,9 +5,10 @@ branch `claude/c3d-s23-models-1` (built on pull request #1 and the S21-prep-blen
 
 ## In short
 
-Ten of the fourteen items now have a 3D model in the registry. The other four, and two more items found missing on
-the way, are built and reviewed but held back, because giving them a model changes what the Studio's parts library
-offers teachers, which is a shipped file. That needs Emil's word (below).
+All fourteen items, and two more found missing on the way, now have a 3D model in the registry. Ten landed first.
+The last six were held back for a while, because giving them a model widens what the Studio's parts library offers
+teachers, which is a shipped file; they landed once the decision came (below), with the part sheets leaving out the
+offers that would be wrong.
 
 ## What was checked first
 
@@ -38,14 +39,14 @@ figure; every module says which of its sizes are which.
 | luer-lock-syringe-locked | the existing 60 mL syringe with the existing 8d nail through its plunger rod | 127,064 | 250,000 | landed |
 | brass-color-depth-comparison | a white comparator stand: base, backboard, a rack for two 16 mm tubes, a 0 to 150 mm scale | 51,372 | 250,000 | landed |
 | brass-fume-hood-digestion | a two-foot benchtop fume hood (610 x 560 x 900 mm) with an empty 250 mL beaker under a watch glass | 170,928 | 250,000 | landed |
-| polystyrene-cup-8oz | the foam cup calorimeter's own 8 oz cup | 37,228 | 250,000 | held back |
-| hand-warmer-calorimeter | a support stand with a 380 mm base for the hot plate stirrer and a 70 mm ring for the cup | 42,760 | 250,000 | held back |
-| rubbing-alcohol-bottle | a 250 mL white polyethylene bottle, "RUBBING ALCOHOL" printed | 109,936 | 250,000 | held back |
-| unknown-acid-bottle | the 250 mL reagent bottle, as the 2D lab draws it, "Unknown acid" on the spot | 115,976 | 250,000 | held back |
-| distilled-water-bottle-1l | the 1000 mL sample bottle's size, "Distilled water" on the spot | 134,236 | 250,000 | held back |
-| distilled-water-bottle-2l | a 2000 mL GL 45 bottle, 136 mm across, "Distilled water" on the spot | 146,968 | 250,000 | held back |
+| polystyrene-cup-8oz | the foam cup calorimeter's own 8 oz cup | 37,228 | 250,000 | landed (second step) |
+| hand-warmer-calorimeter | a support stand with a 380 mm base for the hot plate stirrer and a 70 mm ring for the cup | 42,760 | 250,000 | landed (second step) |
+| rubbing-alcohol-bottle | a 250 mL white polyethylene bottle, "RUBBING ALCOHOL" printed | 109,936 | 250,000 | landed (second step) |
+| unknown-acid-bottle | the 250 mL reagent bottle, as the 2D lab draws it, "Unknown acid" on the spot | 115,976 | 250,000 | landed (second step) |
+| distilled-water-bottle-1l | the 1000 mL sample bottle's size, "Distilled water" on the spot | 134,236 | 250,000 | landed (second step) |
+| distilled-water-bottle-2l | a 2000 mL GL 45 bottle, 136 mm across, "Distilled water" on the spot | 146,968 | 250,000 | landed (second step) |
 
-The pack totals with the ten in place are all under 4 MB (the largest, pack 4, 2,492,860 bytes).
+The pack totals are all under 4 MB (the largest, pack 4, 2,608,836 bytes).
 
 Choices worth knowing:
 
@@ -77,24 +78,45 @@ watch-glass) was rebuilt and its `meta.json` compared with the committed one: id
 that line is committed for them; their GLBs and thumbnails are untouched. As the S21 note says, every other model's
 hash was already stale and is more so now (any helper or `labeq` change moves them all); they were not rebuilt.
 
-## Why six are held back
+## The six that changed the parts library
 
 The Studio's parts library offers, for each job, every kind whose model passes its checks (`specialise.ts`,
-`kindsPassing`), so a new model can widen what a teacher may choose with no code change. Built into the registry,
-the six held models make `npm run practice3d:check` fail:
+`kindsPassing`), so a new model can widen what a teacher may choose with no code change. With the six in the
+registry, `public/techniques-3d/catalogue.json` would have offered the rubbing alcohol bottle, the unknown acid bottle
+and the 2 L water bottle for about 30 bottle jobs, the 1 L and 2 L water bottles for the qualitative tests' vial of
+solid, and the 8 oz cup and the hand-warmer stand as the equilibrium parts' stock beaker; and three dilution parts
+would have offered a 250 mL bottle for a 500 mL wash bottle, which the build refuses. So the ten that change nothing
+landed first and the six were held back with a question.
 
-- `public/techniques-3d/catalogue.json` would change (fingerprint `catalogue-fnv1a-bc5ee6a5` to `-d3e525cf`). The
-  rubbing alcohol bottle, the unknown acid bottle and the 2 L water bottle would be offered for about 30 bottle jobs
-  (titration analytes, dilution stock and wash bottles, calorimeter water, equilibrium liquids), the 1 L and 2 L
-  bottles for the four qualitative tests' sample vial, and the 8 oz cup and the hand-warmer stand as the equilibrium
-  parts' stock beaker.
-- Three parts (dilution, measured-dilution, measured-dilution-molar) would offer a 250 mL bottle for a wash bottle
-  that starts with 500 mL, which the build refuses until the sheets leave them out (`tooSmall`).
+The answer (passed on 2026-12-14 by the session that started this package, under Emil's standing instruction of
+2026-11-24, "Do not ask questions for new 3d model, go ahead with it"): land the six, and have the part sheets leave
+out the wrong offers and keep the physically right ones. The sheets already had the rule for it: a kind is left out
+where its model has a contents name written on it that is not what the job's item holds (`printedLabel`). A helper,
+`printedLabels` in `scripts/practice3d/common.mjs`, names what the new bottles have written on them.
 
-Some of those offers are wrong (a calorimeter stand is not a stock beaker), and every shipped file must stay byte for
-byte the same unless Emil approves. So this package lands the ten that change nothing and leaves the six for a
-decision. Their modules are committed; building them again takes a minute (the commands below), and their review
-renders were looked at.
+**Added (eight offers), each a bottle of the liquid the model's label names:**
+
+- the 2 L distilled water bottle for the water in dilution (wash bottle), measured-dilution (wash bottle),
+  measured-dilution-molar (wash bottle), dissolving (water bottle), equilibrium-mixture (first liquid, distilled
+  water), calorimeter-calibration and temperature-change (water bottle). Each of those jobs already offered the 500 mL
+  distilled water bottle;
+- the unknown acid bottle for the indicator titration's bottle of acid, which holds "acetic acid of unknown
+  learner-facing concentration": "Unknown acid" is true of it.
+
+**Left out, with the reason the Studio shows:**
+
+- the rubbing alcohol bottle from every job it would have joined (26 jobs in the catalogue): none holds rubbing alcohol;
+- the unknown acid bottle from every other job (27), including the pH-curve titration (a teacher-assigned beverage),
+  the drop-count practice (0.10 M HCl, a known acid), the equilibrium stress reagents (iron(III) nitrate, 0.10 M HCl)
+  and every water, sample, stock and standard bottle;
+- the 2 L water bottle from every job whose item is not water (23: samples, stocks, standards, acids, the indicator,
+  95 % ethanol, the titration analytes, and the four qualitative tests' vial of solid sample), and the 1 L water
+  bottle from those four vials;
+- the 8 oz cup as the equilibrium mixtures' stock beaker ("a foam cup is a calorimeter's, not a vessel to make up and
+  keep a stock in") and the hand-warmer stand ("the calorimeter stand is fixed apparatus, not a beaker").
+
+The catalogue changes only by those offers, the new exclusions and its version stamp (`catalogue-fnv1a-bc5ee6a5` to
+`-070b2b43`). The 1 L water bottle is offered nowhere: the jobs that offer the 500 mL bottle do not pass it.
 
 ## Commands
 
@@ -120,16 +142,19 @@ stopwatch's case made black with a dark grey face (it read as a pale tag).
 
 ## Checks
 
-- `validate_equipment3d.py`: packs 1, 2, 3, 8 and 9 pass whole. Packs 4, 5 and 6 fail only on the six held items
-  ("no registry entry", as before this work); with `--only` the landed items in them pass (pack 4: stopwatch; pack 5:
-  data-collection-interface, magnetic-stir-bar, permanent-marker, wooden-calorimeter-cover, hot-plate-stirrer; pack 6:
-  permanent-marker, stopwatch). With all sixteen in place every one of these packs passed, pack 5 included.
+- `validate_equipment3d.py`: packs 1, 2, 3, 4, 5, 6, 8 and 9 pass in full (pack 5 failed before this work, on the two
+  water bottles).
 - `npx tsc -p tsconfig.app.json --noEmit`: clean.
-- `npm run practice3d:check`: exit 0 with the ten; exit 1 with all sixteen (above).
+- `npm run practice3d:build`, then `npm run practice3d:check`: exit 0.
+- `npm run c3d:check`: exit 0, every shipped experiment completing as before.
+- The golden update (`UPDATE_GOLDEN=1 npx vitest run ... goldenLabs.test.ts`): `golden/labs.json` unchanged, so no
+  shipped experiment's fingerprint moved.
+- Tests run at the starting session's request: catalogue, connections, acceptance and goldenLabs, 42 passed. The
+  acceptance test pins every part-and-kind pairing it judges; it now names the eight new offers, each of which plays to
+  the end.
 - `npm run c3d:costs:check`: current.
 - `git diff --stat fe7e6dd -- src/player src/studio src/styles/app.css public/techniques public/labs src/runtime
   src/domain src/equipment`: empty.
-- Not run, under the repository's policy and the brief: the registry test (`equipment3dRegistry.test.ts`, updated to
-  name the ten) and every other test.
+- Not run: the registry test (`equipment3dRegistry.test.ts`, updated to name the sixteen) and every other test.
 - No browser look: no shipped 3D lab uses any of these items, so no bench shows them, and the brief forbids wiring
   them into an experiment.

@@ -250,11 +250,13 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-beaker-1 as beaker-100ml",
     "stock-beaker-1 as beaker-250ml",
     "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as distilled-water-bottle-2l",
     "wash-bottle-1 as sample-bottle-1l",
     "water-beaker-1 as beaker-100ml",
     "water-beaker-1 as beaker-250ml",
   ], "completes in 12 steps", []),
   ...eachKind("ok", "Dissolve a Solid", "dissolving-practice", [
+    "water-bottle-1 as distilled-water-bottle-2l",
     "water-bottle-1 as naoh-bottle",
     "water-bottle-1 as reagent-bottle",
     "water-bottle-1 as sample-bottle",
@@ -275,6 +277,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-bottle-1 as volumetric-flask",
     "stock-bottle-1 as wash-bottle",
     "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as distilled-water-bottle-2l",
     "wash-bottle-1 as sample-bottle-1l",
   ], "completes in 9 steps", []),
   // The brass pack (S19 pack 8, 2026-11-26): the same dilution worked out in mol/L, a measured portion poured into a
@@ -289,6 +292,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-bottle-1 as volumetric-flask",
     "stock-bottle-1 as wash-bottle",
     "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as distilled-water-bottle-2l",
     "wash-bottle-1 as sample-bottle-1l",
   ], "completes in 9 steps", []),
   ...eachKind("ok", "Pour a Measured Portion into a Test Tube", "measured-portion-practice", [
@@ -405,7 +409,7 @@ const PARTS: Record<string, ExpectedPart> = {
   // 25 mL of acid, a setting the teacher can lower, so it is offered and the Studio warns of it.
   ...eachKind("ok", "Titrate an Acid to an Indicator Endpoint", "indicator-titration-3d", [
     "titrant-bottle-1 as naoh-bottle",
-    ...["naoh-bottle", "reagent-bottle", "sample-bottle-1l"]
+    ...["naoh-bottle", "reagent-bottle", "sample-bottle-1l", "unknown-acid-bottle"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
     "analyte-bottle-1 as wash-bottle",
     { choice: TEN_ML_CYLINDER, status: "FAIL", result: "stops after 7 steps; 2 errors, 2 warnings", findings: [
@@ -566,6 +570,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "beaker-250ml-1 as waste-beaker",
   ], "completes in 16 steps", []),
   ...eachKind("ok", "Make an Equilibrium Mixture", "equilibrium-mixture-3d", [
+    "first-liquid-1 as distilled-water-bottle-2l",
     "first-liquid-1 as naoh-bottle",
     "first-liquid-1 as reagent-bottle",
     "first-liquid-1 as sample-bottle",
@@ -646,6 +651,7 @@ const PARTS: Record<string, ExpectedPart> = {
       findings: ["error stops part--measure-cool-water-node", "error overfull -"] },
     { choice: "graduated-cylinder-1 as graduated-cylinder-25ml", status: "FAIL", result: "stops after 0 steps; 2 errors",
       findings: ["error stops part--measure-cool-water-node", "error overfull -"] },
+    "water-bottle-1 as distilled-water-bottle-2l",
     "water-bottle-1 as naoh-bottle",
     "water-bottle-1 as reagent-bottle",
     "water-bottle-1 as sample-bottle-1l",
@@ -656,6 +662,7 @@ const PARTS: Record<string, ExpectedPart> = {
       findings: ["error stops part--measure-water-node", "error overfull -"] },
     { choice: "graduated-cylinder-1 as graduated-cylinder-25ml", status: "FAIL", result: "stops after 3 steps; 2 errors",
       findings: ["error stops part--measure-water-node", "error overfull -"] },
+    "water-bottle-1 as distilled-water-bottle-2l",
     "water-bottle-1 as naoh-bottle",
     "water-bottle-1 as reagent-bottle",
     "water-bottle-1 as sample-bottle-1l",

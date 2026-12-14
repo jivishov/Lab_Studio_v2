@@ -278,6 +278,26 @@
       "bytes": 129112
     },
     {
+      "id": "distilled-water-bottle-1l",
+      "file": "distilled-water-bottle-1l.glb",
+      "triangles": 20678,
+      "draws": 6,
+      "vertices": 13785,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 134236
+    },
+    {
+      "id": "distilled-water-bottle-2l",
+      "file": "distilled-water-bottle-2l.glb",
+      "triangles": 23448,
+      "draws": 6,
+      "vertices": 15403,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 146968
+    },
+    {
       "id": "dropper-bottle",
       "file": "dropper-bottle.glb",
       "triangles": 15152,
@@ -424,6 +444,16 @@
       "materials": 3,
       "textures": 0,
       "bytes": 39016
+    },
+    {
+      "id": "hand-warmer-calorimeter",
+      "file": "hand-warmer-calorimeter.glb",
+      "triangles": 5292,
+      "draws": 6,
+      "vertices": 3394,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 42760
     },
     {
       "id": "heat-safe-pad",
@@ -606,6 +636,16 @@
       "bytes": 51276
     },
     {
+      "id": "polystyrene-cup-8oz",
+      "file": "polystyrene-cup-8oz.glb",
+      "triangles": 5984,
+      "draws": 1,
+      "vertices": 3368,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 37228
+    },
+    {
       "id": "probe-thermometer",
       "file": "probe-thermometer.glb",
       "triangles": 1200,
@@ -704,6 +744,16 @@
       "materials": 1,
       "textures": 0,
       "bytes": 10548
+    },
+    {
+      "id": "rubbing-alcohol-bottle",
+      "file": "rubbing-alcohol-bottle.glb",
+      "triangles": 17063,
+      "draws": 4,
+      "vertices": 11320,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 109936
     },
     {
       "id": "sample-bottle",
@@ -854,6 +904,16 @@
       "materials": 4,
       "textures": 0,
       "bytes": 77124
+    },
+    {
+      "id": "unknown-acid-bottle",
+      "file": "unknown-acid-bottle.glb",
+      "triangles": 17310,
+      "draws": 6,
+      "vertices": 11727,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 115976
     },
     {
       "id": "vacuum-source",
