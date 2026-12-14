@@ -848,7 +848,7 @@
       "unit": "g",
       "min": 0.4,
       "max": 0.6,
-      "help": "0.5106 g is 2.500 mmol of KHP (204.22 g/mol), which takes 25.00 mL of 0.1000 M sodium hydroxide. The titration model is set for 0.5106 g: a teacher who changes this changes the model's analyte molarity too (mass ÷ 204.2212 ÷ 0.050 L)."
+      "help": "0.5106 g is 2.500 mmol of KHP (204.22 g/mol), which takes 25.00 mL of 0.1000 M sodium hydroxide. The titration model is set for 0.5106 g and does not follow another mass, so the shipped experiment has no such field (the fidelity review of 2026-12-14, F2)."
     }
   ],
   "rules": [],

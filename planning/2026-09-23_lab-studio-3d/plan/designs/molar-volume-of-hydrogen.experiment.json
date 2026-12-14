@@ -346,7 +346,7 @@
       "defaultValue": 0.04,
       "min": 0.02,
       "max": 0.08,
-      "help": "0.0400 g of magnesium gives 40.3 mL of hydrogen at 25 °C and 101.325 kPa; 0.0800 g would give 80.5 mL, close to the 100 mL syringe's limit."
+      "help": "0.0400 g of magnesium gives 40.3 mL of hydrogen at 25 °C and 101.325 kPa. The readings come from a model made for 0.0400 g and do not follow another mass, so the shipped experiment has no such field (the fidelity review of 2026-12-14, F2)."
     }
   ],
   "rules": [],
