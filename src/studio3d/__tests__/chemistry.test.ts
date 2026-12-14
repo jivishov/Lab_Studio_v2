@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   CALCIUM_CARBONATE_MOLAR_MASS_G_MOL,
   CALCIUM_CHLORIDE_MOLAR_MASS_G_MOL,
+  SODIUM_BICARBONATE_MOLAR_MASS_G_MOL,
   SODIUM_CARBONATE_MOLAR_MASS_G_MOL,
+  WATER_MOLAR_MASS_G_MOL,
   calculateCalciumCarbonateTheoreticalMassG,
 } from "../../runtime/calculations";
 import { settle, type Amounts } from "../chemistry/settle";
@@ -95,16 +97,18 @@ const atomsIn = (amounts: Amounts) => {
   return { atoms, charge };
 };
 
-/** The reactions that form a solid: the two precipitations. */
-const PRECIPITATIONS = REACTIONS.filter((reaction) => reaction.products.some((term) => term.state === "solid"));
+/** The reactions that form a solid from no solid: the two precipitations. Heating a solid (S24-build-3) is not one. */
+const PRECIPITATIONS = REACTIONS.filter((reaction) =>
+  reaction.products.some((term) => term.state === "solid") && !reaction.reactants.some((term) => term.state === "solid"));
 
 const sideCount = (terms: ReactionTerm[]) =>
   atomsIn(Object.fromEntries(terms.map((term) => [term.substance, term.coefficient])));
 
 describe("reactions", () => {
-  it("has the two precipitations, then the KHP neutralization and magnesium in acid (S24-build-2), each once", () => {
+  it("has the two precipitations, the KHP neutralization and magnesium in acid (S24-build-2), and two heatings (S24-build-3), each once", () => {
     const ids = REACTIONS.map((reaction) => reaction.id);
-    expect(ids).toEqual(["calcium-carbonate-precipitation", "barium-sulfate-precipitation", "khp-neutralization", "magnesium-hydrochloric-acid"]);
+    expect(ids).toEqual(["calcium-carbonate-precipitation", "barium-sulfate-precipitation", "khp-neutralization", "magnesium-hydrochloric-acid",
+      "copper-sulfate-pentahydrate-dehydration", "sodium-hydrogen-carbonate-decomposition"]);
     expect(PRECIPITATIONS.map((reaction) => reaction.id)).toEqual(ids.slice(0, 2));
   });
 
@@ -343,5 +347,30 @@ describe("the KHP neutralization and magnesium in acid (S24-build-2)", () => {
     expect(substanceOf("magnesium")!.molarMassGPerMol).toBe(24.305);
     // Acetic Acid in Vinegar's 60.05 g/mol, which had no source in the repository before hydrogen was added.
     expect(substanceOf("acetic-acid")!.molarMassGPerMol.toFixed(2)).toBe("60.05");
+  });
+});
+
+describe("heating a hydrate and sodium hydrogen carbonate (S24-build-3)", () => {
+  it("leaves five waters per copper(II) sulfate, or one sodium carbonate per two sodium hydrogen carbonate, and conserves every element", () => {
+    const hydrate = molesFromGrams("copper-sulfate-pentahydrate", 2);
+    const dried = settle({ "copper-sulfate-pentahydrate": hydrate }, REACTIONS);
+    expect(dried.reaction).toBe("copper-sulfate-pentahydrate-dehydration");
+    expect(dried.formed["copper-sulfate"]).toBe(hydrate);
+    expect(dried.formed.water).toBe(5 * hydrate);
+    expectConserved({ "copper-sulfate-pentahydrate": hydrate }, dried.after, "hydrate");
+
+    const soda = molesFromGrams("sodium-hydrogen-carbonate", 2);
+    const heated = settle({ "sodium-hydrogen-carbonate": soda }, REACTIONS);
+    expect(heated.reaction).toBe("sodium-hydrogen-carbonate-decomposition");
+    expect(heated.formed["sodium-carbonate"]).toBe(soda / 2);
+    expectConserved({ "sodium-hydrogen-carbonate": soda }, heated.after, "sodium hydrogen carbonate");
+  });
+
+  it("gives the masses left that the two experiments' setups use, and the runtime's molar masses", () => {
+    expect(toBalance(gramsFromMoles("copper-sulfate", molesFromGrams("copper-sulfate-pentahydrate", 2)))).toBe(1.2785);
+    expect(toBalance(gramsFromMoles("sodium-carbonate", molesFromGrams("sodium-hydrogen-carbonate", 2) / 2))).toBe(1.2617);
+    expect(substanceOf("copper-sulfate")!.molarMassGPerMol.toFixed(2)).toBe("159.61");
+    expect(substanceOf("sodium-hydrogen-carbonate")!.molarMassGPerMol).toBe(SODIUM_BICARBONATE_MOLAR_MASS_G_MOL);
+    expect(substanceOf("water")!.molarMassGPerMol).toBe(WATER_MOLAR_MASS_G_MOL);
   });
 });
