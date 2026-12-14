@@ -159,10 +159,19 @@ export interface PartResult {
 export interface PartNeed {
   slot: string;
   kind: Exclude<PartRecordKind, "notebook">;
-  unit: string;
+  /**
+   * The unit the result must be in. Left out, a result in any unit fits (S24-parts-1, 2026-12-14): the inputs of
+   * Calculate from Earlier Results, whose formula says what each one is.
+   */
+  unit?: string;
   label: string;
   /** The step that records the value when the part is played alone. A preset composed after the real part drops it. */
   standIn?: string;
+  /**
+   * A teacher's formula may leave it unread (S24-parts-1, 2026-12-14). Its slot and its stand-in then go, and nothing
+   * connects to it. Without a formula the part's own calculation reads it. Only a part with a formula input has one.
+   */
+  optional?: true;
 }
 
 /**

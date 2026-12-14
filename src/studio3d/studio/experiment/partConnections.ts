@@ -1,5 +1,5 @@
 import type { CatalogueFile, CatalogueNeed } from "../../experiment/catalogue";
-import { declaredIn, fits, recordText, resultsOf } from "../../experiment/connections";
+import { declaredIn, fits, needsRead, recordText, resultsOf } from "../../experiment/connections";
 import { isResultReference, type ExperimentDocument, type ResultReference } from "../../experiment/document";
 import type { PartNeed, PartRecordKind, PartResult } from "../../experiment/partSheet";
 import type { ProvenanceKind } from "../../ui/ProvenanceChip";
@@ -42,7 +42,7 @@ const readable = (kind: PartRecordKind) => kind !== "notebook";
 export const needPoints = (document: ExperimentDocument, instanceId: string, catalogue: Pick<CatalogueFile, "parts">): NeedPoint[] => {
   const part = document.parts.find((candidate) => candidate.instanceId === instanceId);
   if (!part) return [];
-  return (declaredIn(catalogue)(part.part)?.needs ?? []).map((need) => {
+  return needsRead(declaredIn(catalogue)(part.part)?.needs ?? [], part.formula).map((need) => {
     const value = part.values[need.slot];
     if (isResultReference(value)) return { need, from: value.from, guess: value.guess === true, standIn: false };
     const typed = typeof value === "string" && value.trim() ? value : undefined;

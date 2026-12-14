@@ -674,6 +674,41 @@ const PARTS: Record<string, ExpectedPart> = {
     "weigh-boat-1 as sample-bottle",
     "weigh-boat-1 as small-vial",
   ], "completes in 17 steps", []),
+  // S24-parts-1 (2026-12-14): Calculate from Earlier Results, played alone as a KHP standardization's mean. It has
+  // no bench items, so no other kinds.
+  ...eachKind("ok", "Calculate from Earlier Results", "result-calculation-practice", [], "completes in 7 steps", []),
+  // S24-parts-1 (2026-12-14): Standardize a Titrant against a Weighed Solid, one KHP trial: weighed, dissolved in the
+  // flask and titrated to the first lasting pink. The ways a titration trial does not take go unchecked, as in
+  // Titrate an Acid to an Indicator Endpoint. The 10 and 25 mL cylinders are left out, since 50 mL of water is measured.
+  ...eachKind("ok", "Standardize a Titrant against a Weighed Solid", "weighed-standard-titration-3d", [
+    "titrant-bottle-1 as naoh-bottle",
+    "reagent-bottle-1 as sample-bottle",
+    "reagent-bottle-1 as small-vial",
+    "spatula-1 as scoopula",
+    ...["naoh-bottle", "reagent-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+      .map((kind) => `water-bottle-1 as ${kind}`),
+    "indicator-dropper-1 as dropper-bottle",
+    "wash-bottle-1 as distilled-water-bottle",
+  ], "completes in 207 steps; 6 warnings", [
+    "warning unchecked-path part--check-tip-node",
+    "warning unchecked-path part--deliver-decide-node",
+    "warning unchecked-path part--deliver-retry-dispose-node",
+    "warning unchecked-path part--deliver-retry-dispose-rinse-node",
+    "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
+    "warning unchecked-path part--deliver-retry-reset-node",
+  ]),
+  // S24-parts-1 (2026-12-14): Collect a Gas and Read its Volume, Collect a Gas in a Syringe's run with the last gas
+  // volume read from the table in place of the rate; the same bottles and boats, read the same.
+  ...eachKind("ok", "Collect a Gas and Read its Volume", "gas-volume-3d", [
+    "acid-bottle-1 as naoh-bottle",
+    "acid-bottle-1 as sample-bottle",
+    "acid-bottle-1 as sample-bottle-1l",
+    "acid-bottle-1 as volumetric-flask",
+    "acid-bottle-1 as wash-bottle",
+    "weigh-boat-1 as reagent-bottle",
+    "weigh-boat-1 as sample-bottle",
+    "weigh-boat-1 as small-vial",
+  ], "completes in 11 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

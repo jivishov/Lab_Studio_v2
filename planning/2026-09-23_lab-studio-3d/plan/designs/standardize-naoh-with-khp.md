@@ -11,6 +11,35 @@ Verdict: **not buildable from today's parts.** It needs two pieces of parts-libr
 should need runtime code, so it can stay in wave 4 as a build package that also adds parts. If G3 turns out to need
 a runtime change, it moves to wave 5.
 
+## Update (S24-parts-1, 2026-12-14)
+
+The whole experiment now composes and plays. G3 is built as a new part, Standardize a Titrant against a Weighed
+Solid (`weighed-standard-titration-3d`), and G1 as Calculate from Earlier Results (`result-calculation-3d`). The draft
+is: prepare the burette; then three times, a trial of the new part followed by a Calculate from Earlier Results that
+works out the base's molarity (mass ÷ 204.22 ÷ ((final − initial) ÷ 1000), within 0.0005 M); then a fourth Calculate
+from Earlier Results that averages the three, within 0.0005 M. It composes with 0 problems, and the automatic player
+finishes it in 634 steps, each trial at 0.1000 M; its only findings are the titration branches it did not take.
+
+G3 came out differently from the shape this note proposed, for one reason: a trial the student rejects (overshot)
+starts again from the trial's first step. A part that received a solution dissolved by an earlier part would then
+have nothing to titrate, because the rejected sample is in the waste. So the new part weighs its own portion of KHP,
+tips it into the titration flask, rinses the boat in, adds measured water and swirls it to dissolve, then titrates.
+That is also how the wet lab does it ("weighed straight into the titration flask", above). A test that rejected the
+first trial once confirmed the student weighs a fresh portion and the experiment still finishes. The KHP is dissolved
+in the flask itself, swirled, because Dissolve a Solid's beaker has a seat for the stirring rod that the flask does
+not; so the 250 mL beaker and the stirring rod leave the bench, and the phenolphthalein dropper and pH meter join it
+(the titration trial reads the pH at the endpoint, as Titrate an Acid to an Indicator Endpoint does).
+
+Two things to know:
+
+- The runtime's titration model works out the endpoint from a molarity and the water the student measured, not from
+  the weighed mass. The draft dissolves the KHP in 30 mL (0.5106 g in 30 mL is 0.083341 M, so 25.00 mL of 0.1000 M
+  base), measured within 0.5 mL, so the endpoint can move by up to about 1.7% with the water. The student's answer is
+  still marked from the student's own readings. 30 mL rather than 50 mL, so three trials' waste fits the 250 mL waste
+  beaker. A model that takes its moles from the weighed mass would be a runtime addition; it is not needed to ship.
+- The boat is rinsed into the flask in one squirt, not three: the runtime counts a rinse's squirts by step and does
+  not reset the count when a trial is rejected, so a three-squirt rinse could not be repeated.
+
 ## What students find out
 
 The exact molarity of a sodium hydroxide solution labelled "about 0.1 M", by titrating a weighed amount of a primary

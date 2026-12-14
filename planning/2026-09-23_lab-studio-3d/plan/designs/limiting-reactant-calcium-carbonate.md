@@ -7,6 +7,18 @@ Draft document: `limiting-reactant-calcium-carbonate.experiment.json`. **It comp
 
 Verdict: **can be built now**, from parts that exist. The percent yield is asked but not marked (see "Gaps").
 
+## Update (S24-parts-1, 2026-12-14)
+
+The percent yield is now marked. The draft adds an eighth part after the drying, Calculate from Earlier Results
+(`result-calculation-3d`, G1), which reads the calcium chloride's weighed mass and the dry solid's mass by difference
+and works out dry mass ÷ (calcium chloride's mass ÷ 110.984 × 100.0869) × 100, within 0.5 percentage points (a
+proposal for Emil). The theoretical yield stays the lab step it was. A part cannot yet read a lab step's result, so the
+formula works the theoretical yield out again from the calcium chloride's mass; that is right only because calcium
+chloride is always the limiting reactant here ("left out", below). The draft composes with 0 problems, and the
+automatic player finishes it in 97 steps with the percent yield at 94.5%. Its one warning is the runtime's known
+accounting gap at the dropping pipette (M14), which the saved hard-water analysis also has. The reason the yield is
+below 100% stays free text.
+
 ## What students find out
 
 Which of two reactants runs out first, how much calcium carbonate the limiting one should give (the theoretical

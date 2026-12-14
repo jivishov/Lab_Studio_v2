@@ -9,6 +9,21 @@ the magnesium and collect and read the gas. The molar volume is asked as free te
 Verdict: **buildable in wave 4 with parts-library work** (G2, G1), no runtime code expected. Without them it could
 ship with the answer unmarked, which I do not recommend for the main result of the experiment.
 
+## Update (S24-parts-1, 2026-12-14)
+
+The molar volume is now marked. G2 is built as a new part, Collect a Gas and Read its Volume (`gas-volume-3d`): the
+same run as Collect a Gas in a Syringe, from the same code, but in place of the initial rate the student reads the
+last gas volume from the recorded table and records it, and the readings' unit names the gas (here H2, not CO2). G1,
+Calculate from Earlier Results (`result-calculation-3d`), then reads the balance's mass and that volume and works out
+volume ÷ 1000 ÷ (mass ÷ 24.305), within 0.05 L/mol. The draft composes with 0 problems, and the automatic player
+finishes it in 21 steps: the table ends at 40 mL and the answer is 24.3 L/mol, as worked out below.
+
+The final reading is the student's, as Measure Liquid Volume's reading of a cylinder is: nothing checks it against
+the table, so a misread value carries into the molar volume, which is marked from the student's own readings.
+Checking it would need the runtime to record the table's last value as a measurement (a small addition to the
+`record` step in `src/runtime/reducer.ts`); it is not needed to ship and is left for Emil to ask for. The magnesium's
+molar mass is a constant in the formula, with its IUPAC 2007 source; Mg is still not in `atomicMasses.json`.
+
 ## What students find out
 
 The volume one mole of hydrogen takes up at the room's temperature and pressure, from Mg + 2 HCl → MgCl2 + H2: one

@@ -370,7 +370,9 @@ describe("The parts library in experiment mode", () => {
     expect(families.map((family) => [family.label, family.cards.map((card) => card.id)])).toEqual([
       ["Measurement", ["transfer-3d", "measuring-volume-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d",
         // The brass pack (S19 pack 8, 2026-11-26).
-        "measured-dilution-molar-3d", "measured-portion-3d", "quantitative-transfer-3d", "dissolving-in-acid-3d"]],
+        "measured-dilution-molar-3d", "measured-portion-3d", "quantitative-transfer-3d", "dissolving-in-acid-3d",
+        // S24-parts-1 (2026-12-14): Calculate from Earlier Results.
+        "result-calculation-3d"]],
       ["Gravimetry", ["hard-water-precipitation-3d", "drying-3d", "hard-water-calculation-3d", "constant-mass-drying-3d"]],
       ["Filtration", ["filtration-3d", "vacuum-filtration-3d"]],
       ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d"]],
@@ -381,7 +383,9 @@ describe("The parts library in experiment mode", () => {
       ["Titration", ["burette-preparation-3d", "permanganate-standardization-3d", "peroxide-sample-3d",
         "peroxide-sample-standardized-3d", "standardization-mean-3d", "standardization-mean-of-trials-3d", "sample-mean-3d",
         "sample-mean-of-trials-3d", "indicator-titration-3d", "ph-curve-titration-3d", "drop-count-practice-3d",
-        "formal-ph-curve-3d"]],
+        "formal-ph-curve-3d",
+        // S24-parts-1 (2026-12-14): Standardize a Titrant against a Weighed Solid.
+        "weighed-standard-titration-3d"]],
       // The qualitative tests pack (S19, 2026-11-25).
       ["Qualitative analysis", ["water-test-3d", "solvent-test-3d", "dry-test-3d", "property-test-3d"]],
       // The extraction and recovery pack (S19 pack 7, 2026-11-26).
@@ -389,7 +393,8 @@ describe("The parts library in experiment mode", () => {
       ["Equilibrium", ["equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
         "equilibrium-portion-3d", "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d"]],
       // The temperature and time pack (S19 pack 9, 2026-11-26).
-      ["Kinetics", ["gas-collection-3d"]],
+      // S24-parts-1 (2026-12-14): Collect a Gas and Read its Volume.
+      ["Kinetics", ["gas-collection-3d", "gas-volume-3d"]],
       ["Calorimetry", ["calorimeter-calibration-3d", "temperature-change-practice", "temperature-change-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
@@ -959,8 +964,11 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // review of S00-S20 added 7, none with a choice: Prepare a Burette's filling funnel (M11, 2026-11-27); Keep a
     // Portion of an Equilibrium Mixture's stock beaker and comparison test tube (M13, 2026-11-27); and the pump on the
     // pipette of Count Drops, Standardize the Permanganate, Titrate a Hydrogen Peroxide Sample and Titrate an Acid and
-    // Record its pH Curve (M11, 2026-11-28) (test triage, 2026-11-28, group 9).
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 114, all: 288 });
+    // Record its pH Curve (M11, 2026-11-28) (test triage, 2026-11-28, group 9). S24-parts-1 (2026-12-14) added 15, 6
+    // with a choice: Standardize a Titrant against a Weighed Solid's titrant bottle, standard's container, spatula, water
+    // bottle, indicator and wash bottle. Calculate from Earlier Results has no jobs. Collect a Gas and Read its Volume
+    // added 6, 2 with a choice, as Collect a Gas in a Syringe: the acid's bottle and the weighing boat.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 122, all: 309 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

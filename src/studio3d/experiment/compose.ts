@@ -19,6 +19,7 @@ import { kindName, kindText } from "./words";
 import {
   namesRecordedBefore,
   needLandingProblems,
+  needsRead,
   recordText,
   resolveReference,
   workedOutReaction,
@@ -291,7 +292,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     }
     const slots = contract.configurationSlots;
     /** The results the part reads, as the parts library declares them; a need's own sentence says when one is missing. */
-    const needs = new Map((declared?.(part.part)?.needs ?? []).map((need) => [need.slot, need]));
+    const needs = new Map(needsRead(declared?.(part.part)?.needs ?? [], part.formula).map((need) => [need.slot, need]));
     /** The setting the part may work out from amounts (S17); it is worked out when the part holds amounts and no value typed for it. */
     const worked = declared?.(part.part)?.workedOut;
     /** The part's settings that have limits (M7): a value outside them, or a setup field that lets one go outside, is refused. */
