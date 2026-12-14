@@ -194,5 +194,12 @@
     "benchItems": 11,
     "completedSteps": 41,
     "endState": "f4ed780ba9c4e758b64caa229defc362a87e9fe1207b7af11dc0df574e2df445"
+  },
+  "heating-sodium-hydrogen-carbonate": {
+    "sha256": "0f34b97a9d5d84d3dae2ca00f9dde1628c69c52d9f0c9f93cd97ceaf72f88220",
+    "steps": 41,
+    "benchItems": 11,
+    "completedSteps": 41,
+    "endState": "613bafc666c0819504cbdb0a8c64d6f4edb26e76fcf6275bd3435bdb94f25141"
   }
 }

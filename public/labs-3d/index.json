@@ -4117,5 +4117,135 @@
     "topic": "Stoichiometry and gravimetry",
     "minutes": 45,
     "level": "Introductory"
+  },
+  {
+    "id": "heating-sodium-hydrogen-carbonate",
+    "title": "Which Equation Describes Heating Sodium Hydrogen Carbonate?",
+    "description": "Heat a weighed sample of sodium hydrogen carbonate (baking soda) to constant mass, and use the mass of solid left to decide which of three balanced equations describes the reaction.",
+    "file": "heating-sodium-hydrogen-carbonate.json",
+    "parts": [
+      {
+        "instanceId": "predict",
+        "title": "Three possible equations",
+        "nodeIds": [
+          "put-on-goggles-node",
+          "predict-masses-node",
+          "predict-equation-node"
+        ]
+      },
+      {
+        "instanceId": "heat-bicarbonate",
+        "techniqueId": "heat-to-constant-mass-3d_b1ff7379",
+        "title": "Heat the sodium hydrogen carbonate to constant mass",
+        "techniqueTitle": "Heat a Solid to Constant Mass"
+      },
+      {
+        "instanceId": "percent-left",
+        "techniqueId": "result-calculation-3d_1551e285",
+        "title": "Work out the percent of solid left",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "decide",
+        "title": "Decide from the evidence",
+        "nodeIds": [
+          "choose-equation-node",
+          "explain-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "crucibleMassG",
+        "label": "Empty crucible and lid's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 25,
+        "help": "What the balance shows for the clean, dry, cool crucible with its lid (the heating part's default).",
+        "targets": [
+          {
+            "instanceId": "heat-bicarbonate",
+            "slotId": "crucibleMassG"
+          }
+        ]
+      },
+      {
+        "id": "sampleMassG",
+        "label": "Planned sample mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 2,
+        "help": "About this much sodium hydrogen carbonate is tapped into the crucible; the vial holds 2.5 g.",
+        "targets": [
+          {
+            "instanceId": "heat-bicarbonate",
+            "slotId": "sampleMassG"
+          }
+        ]
+      },
+      {
+        "id": "residueMassG",
+        "label": "Mass after heating (the model's value)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 1.2617,
+        "help": "What 2.000 g leaves at constant mass in this model: 2.000 × 105.9884 ÷ (2 × 84.0066) = 1.2617 g. Scale it with the planned sample. It is the answer the students reason towards, so do not show it to them.",
+        "targets": [
+          {
+            "instanceId": "heat-bicarbonate",
+            "slotId": "residueMassG"
+          }
+        ]
+      },
+      {
+        "id": "warmMinutes",
+        "label": "Gentle warming",
+        "unit": "min",
+        "kind": "number",
+        "defaultValue": 2,
+        "help": "How long the crucible is warmed gently, lid askew, before the heating.",
+        "targets": [
+          {
+            "instanceId": "heat-bicarbonate",
+            "slotId": "warmMinutes"
+          }
+        ]
+      },
+      {
+        "id": "heatingMinutes",
+        "label": "Each heating",
+        "unit": "min",
+        "kind": "number",
+        "defaultValue": 10,
+        "help": "The two heatings last the same time.",
+        "targets": [
+          {
+            "instanceId": "heat-bicarbonate",
+            "slotId": "heatingMinutes"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "fields": [
+          "sampleMassG"
+        ],
+        "plus": 0,
+        "atMost": 2.5,
+        "message": "The vial holds 2.5 g of sodium hydrogen carbonate: plan a smaller sample."
+      },
+      {
+        "fields": [
+          "residueMassG"
+        ],
+        "plus": 0,
+        "atMost": "sampleMassG",
+        "message": "The residue cannot weigh more than the sample it came from."
+      }
+    ],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 45,
+    "level": "Introductory"
   }
 ]

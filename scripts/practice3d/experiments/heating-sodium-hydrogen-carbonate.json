@@ -1,0 +1,455 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "heating-sodium-hydrogen-carbonate",
+  "title": "Which Equation Describes Heating Sodium Hydrogen Carbonate?",
+  "description": "Heat a weighed sample of sodium hydrogen carbonate (baking soda) to constant mass, and use the mass of solid left to decide which of three balanced equations describes the reaction.",
+  "audience": "Introductory chemistry students",
+  "topic": "Stoichiometry and gravimetry",
+  "minutes": 45,
+  "level": "Introductory",
+  "learningGoals": [
+    "Heat a solid to constant mass safely, with the lid askew and tongs for the hot crucible",
+    "Predict the mass of solid each balanced equation would leave from a given sample",
+    "Compare the measured mass with the predictions and choose the equation the evidence supports"
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles.",
+    "Heat with the lid askew: the solid gives off carbon dioxide and steam.",
+    "Move the hot crucible only with crucible tongs, cool it on the heat-safe pad, and never put it on the balance warm.",
+    "The white solid left irritates the eyes: keep it in its labelled beaker, as your teacher directs."
+  ],
+  "bench": [
+    {
+      "id": "heat-safe-pad-1",
+      "definitionId": "heat-safe-pad",
+      "label": "Heat-safe pad",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analytical-balance-a",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance A",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analytical-balance-b",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance B",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "crucible-1",
+      "definitionId": "crucible-with-lid",
+      "label": "Crucible with lid",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "sample-vial-1",
+      "definitionId": "small-vial",
+      "label": "Sodium hydrogen carbonate",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Sodium hydrogen carbonate",
+        "solutes": [
+          {
+            "id": "sodium-bicarbonate",
+            "label": "Sodium hydrogen carbonate",
+            "amount": 2.5,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder",
+        "massG": 2.5
+      }
+    },
+    {
+      "id": "ring-stand-1",
+      "definitionId": "ring-stand",
+      "label": "Ring stand",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "clay-triangle-1",
+      "definitionId": "clay-triangle",
+      "label": "Clay triangle",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "bunsen-burner-1",
+      "definitionId": "bunsen-burner",
+      "label": "Bunsen burner",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "crucible-tongs-1",
+      "definitionId": "crucible-tongs",
+      "label": "Crucible tongs",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "unused-sample-recovery-1",
+      "definitionId": "beaker-250ml",
+      "label": "Unused sodium hydrogen carbonate — unheated",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "heated-product-recovery-1",
+      "definitionId": "beaker-250ml",
+      "label": "Product of heating",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "heat-bicarbonate",
+      "title": "Heat the sodium hydrogen carbonate to constant mass",
+      "part": "heat-to-constant-mass-3d",
+      "items": {
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "analytical-balance-a": "analytical-balance-a",
+        "analytical-balance-b": "analytical-balance-b",
+        "crucible-with-lid-1": "crucible-1",
+        "working-sample-portion-1": "sample-vial-1",
+        "ring-stand-1": "ring-stand-1",
+        "clay-triangle-1": "clay-triangle-1",
+        "bunsen-burner-1": "bunsen-burner-1",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "unused-sample-recovery-1": "unused-sample-recovery-1",
+        "heated-product-recovery-1": "heated-product-recovery-1"
+      },
+      "values": {
+        "crucibleMassG": {
+          "setup": "crucibleMassG"
+        },
+        "sampleMassG": {
+          "setup": "sampleMassG"
+        },
+        "residueMassG": {
+          "setup": "residueMassG"
+        },
+        "warmMinutes": {
+          "setup": "warmMinutes"
+        },
+        "heatingMinutes": {
+          "setup": "heatingMinutes"
+        },
+        "heatingIntensity": "strong"
+      },
+      "words": {
+        "solid": "sodium hydrogen carbonate",
+        "product": "White solid left after heating"
+      }
+    },
+    {
+      "instanceId": "percent-left",
+      "part": "result-calculation-3d",
+      "title": "Work out the percent of solid left",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "heat-bicarbonate",
+            "output": "empty-crucible-mass"
+          }
+        },
+        "secondMeasurementId": {
+          "from": {
+            "part": "heat-bicarbonate",
+            "output": "loaded-crucible-mass"
+          }
+        },
+        "thirdMeasurementId": {
+          "from": {
+            "part": "heat-bicarbonate",
+            "output": "final-cooled-crucible-mass"
+          }
+        },
+        "calculationTolerance": 0.1
+      },
+      "words": {
+        "step": "Work out the percent of solid left",
+        "question": "Percent left = (crucible after heating − empty crucible) ÷ (loaded crucible − empty crucible) × 100. Enter it.",
+        "inputLabel": "Percent of the sample left (%)",
+        "done": "The percent left is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "input": "final"
+                    },
+                    {
+                      "input": "empty"
+                    }
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "input": "loaded"
+                    },
+                    {
+                      "input": "empty"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "number": 100
+            }
+          ]
+        },
+        "inputs": {
+          "empty": {
+            "need": "firstMeasurementId",
+            "label": "the empty crucible and lid's mass"
+          },
+          "loaded": {
+            "need": "secondMeasurementId",
+            "label": "the loaded crucible and lid's mass"
+          },
+          "final": {
+            "need": "thirdMeasurementId",
+            "label": "the crucible, lid and residue's mass at constant mass"
+          }
+        },
+        "unit": "%"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "predict",
+      "title": "Three possible equations",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "put-on-goggles",
+          "title": "Put on your eye protection",
+          "description": "Put on splash-proof goggles before you start.",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "Eye protection",
+            "inputOptions": [
+              "Goggles on"
+            ]
+          }
+        },
+        {
+          "kind": "record",
+          "id": "predict-masses",
+          "title": "Predict the mass each equation leaves",
+          "description": "For a 2.000 g sample, work out the mass of solid each equation would leave. NaHCO3 84.007 g/mol, Na2CO3 105.988 g/mol, NaOH 39.997 g/mol, Na2O 61.979 g/mol. A: 2 NaHCO3(s) → Na2CO3(s) + H2O(g) + CO2(g); B: NaHCO3(s) → NaOH(s) + CO2(g); C: 2 NaHCO3(s) → Na2O(s) + H2O(g) + 2 CO2(g).",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The mass each equation predicts"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "predict-equation",
+          "title": "Choose your prediction",
+          "description": "Which equation do you expect the evidence to support?",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "Your prediction",
+            "inputOptions": [
+              "A: 2 NaHCO3(s) → Na2CO3(s) + H2O(g) + CO2(g)",
+              "B: NaHCO3(s) → NaOH(s) + CO2(g)",
+              "C: 2 NaHCO3(s) → Na2O(s) + H2O(g) + 2 CO2(g)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "Decide from the evidence",
+      "after": "percent-left",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "choose-equation",
+          "title": "Choose the equation",
+          "description": "Compare your percent with each equation's prediction: A leaves 63.1 %, B 47.6 % and C 36.9 % of the sample. Which equation does your evidence support?",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "The equation the evidence supports",
+            "inputOptions": [
+              "A: 2 NaHCO3(s) → Na2CO3(s) + H2O(g) + CO2(g)",
+              "B: NaHCO3(s) → NaOH(s) + CO2(g)",
+              "C: 2 NaHCO3(s) → Na2O(s) + H2O(g) + 2 CO2(g)"
+            ]
+          }
+        },
+        {
+          "kind": "record",
+          "id": "explain",
+          "title": "Explain your choice",
+          "description": "Say how far your result is from the equation you chose, and why it is not exactly the same.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your explanation"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "crucibleMassG",
+      "label": "Empty crucible and lid's mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 25,
+      "help": "What the balance shows for the clean, dry, cool crucible with its lid (the heating part's default)."
+    },
+    {
+      "id": "sampleMassG",
+      "label": "Planned sample mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 2,
+      "help": "About this much sodium hydrogen carbonate is tapped into the crucible; the vial holds 2.5 g."
+    },
+    {
+      "id": "residueMassG",
+      "label": "Mass after heating (the model's value)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 1.2617,
+      "help": "What 2.000 g leaves at constant mass in this model: 2.000 × 105.9884 ÷ (2 × 84.0066) = 1.2617 g. Scale it with the planned sample. It is the answer the students reason towards, so do not show it to them."
+    },
+    {
+      "id": "warmMinutes",
+      "label": "Gentle warming",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 2,
+      "help": "How long the crucible is warmed gently, lid askew, before the heating."
+    },
+    {
+      "id": "heatingMinutes",
+      "label": "Each heating",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 10,
+      "help": "The two heatings last the same time."
+    }
+  ],
+  "rules": [
+    {
+      "fields": [
+        "sampleMassG"
+      ],
+      "plus": 0,
+      "atMost": 2.5,
+      "message": "The vial holds 2.5 g of sodium hydrogen carbonate: plan a smaller sample."
+    },
+    {
+      "fields": [
+        "residueMassG"
+      ],
+      "plus": 0,
+      "atMost": "sampleMassG",
+      "message": "The residue cannot weigh more than the sample it came from."
+    }
+  ],
+  "modelAnswers": {
+    "predict-masses": "From 2.000 g: A leaves 1.262 g, B leaves 0.952 g and C leaves 0.738 g.",
+    "explain": "My percent left is within a tenth of a percent of equation A's 63.1 %. It is not exactly the same because each weighing is read to 0.0001 g."
+  }
+}

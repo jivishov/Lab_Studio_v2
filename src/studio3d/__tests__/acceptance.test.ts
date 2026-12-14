@@ -132,6 +132,10 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   },
   // S24-build-3, design batch 2, with Heat a Solid to Constant Mass (G6) and Calculate from Earlier Results (G1).
   "percent-water-in-a-hydrate": { line: "ok   Percent Water in a Hydrate (percent-water-in-a-hydrate): completes in 41 steps", findings: [] },
+  "heating-sodium-hydrogen-carbonate": {
+    line: "ok   Which Equation Describes Heating Sodium Hydrogen Carbonate? (heating-sodium-hydrogen-carbonate): completes in 41 steps",
+    findings: [],
+  },
 };
 
 /** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */

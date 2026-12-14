@@ -372,5 +372,8 @@ describe("heating a hydrate and sodium hydrogen carbonate (S24-build-3)", () => 
     expect(substanceOf("copper-sulfate")!.molarMassGPerMol.toFixed(2)).toBe("159.61");
     expect(substanceOf("sodium-hydrogen-carbonate")!.molarMassGPerMol).toBe(SODIUM_BICARBONATE_MOLAR_MASS_G_MOL);
     expect(substanceOf("water")!.molarMassGPerMol).toBe(WATER_MOLAR_MASS_G_MOL);
+    // The step text's molar masses for the two wrong candidates' products.
+    expect(substanceOf("sodium-hydroxide")!.molarMassGPerMol.toFixed(3)).toBe("39.997");
+    expect(substanceOf("sodium-oxide")!.molarMassGPerMol.toFixed(3)).toBe("61.979");
   });
 });
