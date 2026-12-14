@@ -1604,7 +1604,7 @@
   "techniqueInstances": [
     {
       "instanceId": "property-sucrose",
-      "techniqueId": "property-test-3d_23f4d9de",
+      "techniqueId": "property-test-3d_21ff9231",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1655,7 +1655,7 @@
     },
     {
       "instanceId": "property-acetaminophen",
-      "techniqueId": "property-test-3d_23f4d9de",
+      "techniqueId": "property-test-3d_89a8789d",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1706,7 +1706,7 @@
     },
     {
       "instanceId": "property-aspirin",
-      "techniqueId": "property-test-3d_23f4d9de",
+      "techniqueId": "property-test-3d_900caf8b",
       "version": "1.0.0",
       "bindings": {
         "equipment": {

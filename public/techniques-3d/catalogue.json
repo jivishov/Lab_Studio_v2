@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-756c71eb",
+  "version": "catalogue-fnv1a-4186227b",
   "parts": [
     {
       "schemaVersion": 1,
@@ -4360,7 +4360,7 @@
             "id": "unstopper-tube-node",
             "type": "action",
             "title": "Take the stopper out",
-            "description": "The {{word.sample}} is in the {{item.sample-tube-1}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.",
+            "description": "The {{word.sample}} is in its {{noun.sample-tube-1}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.",
             "actionId": "unstopper-tube",
             "config": {},
             "validation": [
@@ -4654,7 +4654,7 @@
             "id": "unstopper-tube-node",
             "type": "action",
             "title": "Take the stopper out",
-            "description": "The {{word.sample}} is in the {{item.sample-tube-1}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.",
+            "description": "The {{word.sample}} is in its {{noun.sample-tube-1}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.",
             "actionId": "unstopper-tube",
             "config": {},
             "validation": [
@@ -6390,7 +6390,13 @@
           ]
         }
       ],
-      "words": [],
+      "words": [
+        {
+          "id": "analyte",
+          "label": "the name on the bottle of acid, as the steps name it",
+          "defaultValue": "Unknown acid"
+        }
+      ],
       "materials": [
         {
           "id": "titrant",
@@ -6550,6 +6556,7 @@
       "presets": [],
       "templates": {
         "initialState/equipment/#titrant-bottle-1/label": "{{material.titrant}}",
+        "initialState/equipment/#analyte-bottle-1/label": "{{word.analyte}}",
         "process/nodes/#seat-funnel-node/description": "Seat the {{item.funnel-1}} upright in the burette's open top.",
         "process/nodes/#refill-burette-node/description": "Pour the titrant from the {{item.titrant-bottle-1}} through the funnel into the burette.",
         "process/nodes/#purge-tip-node/description": "Open the stopcock and run {{config.tipPurgeMl}} mL of titrant through the tip into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run.",
@@ -6708,7 +6715,13 @@
           ]
         }
       ],
-      "words": [],
+      "words": [
+        {
+          "id": "analyte",
+          "label": "the name on the bottle of acid, as the steps name it",
+          "defaultValue": "Teacher-assigned beverage A"
+        }
+      ],
       "materials": [
         {
           "id": "titrant",
@@ -6854,6 +6867,7 @@
       "presets": [],
       "templates": {
         "initialState/equipment/#titrant-bottle-1/label": "{{material.titrant}}",
+        "initialState/equipment/#analyte-bottle-1/label": "{{word.analyte}}",
         "process/nodes/#seat-funnel-node/description": "Seat the {{item.funnel-1}} upright in the burette's open top.",
         "process/nodes/#refill-burette-node/description": "Pour the titrant from the {{item.titrant-bottle-1}} through the funnel into the burette.",
         "process/nodes/#purge-tip-node/description": "Open the stopcock and run {{config.tipPurgeMl}} mL of titrant through the tip into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run.",

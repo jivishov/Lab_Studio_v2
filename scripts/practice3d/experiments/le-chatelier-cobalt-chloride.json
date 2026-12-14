@@ -260,6 +260,14 @@
       },
       "values": {
         "portionVolumeMl": 3
+      },
+      "materials": {
+        "mixture": {
+          "label": "Cobalt-chloride stock",
+          "kind": "solution",
+          "visualState": "equilibrium-violet",
+          "solutes": []
+        }
       }
     },
     {
@@ -281,6 +289,20 @@
       "words": {
         "resultLabel": "water-stressed cobalt-chloride trial",
         "stressNote": "Adding water qualitatively favors the pink hydrated cobalt complex; color remains qualitative."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Cobalt-chloride stock",
+          "kind": "solution",
+          "visualState": "equilibrium-violet",
+          "solutes": []
+        },
+        "reagent": {
+          "label": "Distilled water",
+          "kind": "liquid",
+          "visualState": "clear-liquid",
+          "solutes": []
+        }
       }
     },
     {
@@ -302,6 +324,20 @@
       "words": {
         "resultLabel": "hydrochloric-acid-stressed cobalt-chloride trial",
         "stressNote": "Concentrated hydrochloric acid adds chloride, which qualitatively favors the blue tetrachlorocobaltate(II) complex; color remains qualitative."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Cobalt-chloride stock",
+          "kind": "solution",
+          "visualState": "equilibrium-violet",
+          "solutes": []
+        },
+        "reagent": {
+          "label": "12 M HCl",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
       }
     },
     {
@@ -324,6 +360,14 @@
       "words": {
         "resultLabel": "heated cobalt-chloride trial",
         "stressNote": "Heating the stated endothermic equilibrium qualitatively favors the blue chloride complex; no temperature threshold or equilibrium constant is assigned."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Cobalt-chloride stock",
+          "kind": "solution",
+          "visualState": "equilibrium-violet",
+          "solutes": []
+        }
       }
     },
     {
@@ -347,6 +391,14 @@
         "bath": "ice-water bath",
         "resultLabel": "cooled cobalt-chloride trial",
         "stressNote": "Cooling the stated endothermic equilibrium qualitatively favors the pink hydrated cobalt complex; no temperature threshold or equilibrium constant is assigned."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Cobalt-chloride stock",
+          "kind": "solution",
+          "visualState": "equilibrium-violet",
+          "solutes": []
+        }
       }
     }
   ],

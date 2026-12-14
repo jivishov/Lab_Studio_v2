@@ -6,6 +6,11 @@ import { checkPart, STAND_IN_ANSWER, standInAnswers } from "../check/checkPart";
 import { isDeclaredChange, KNOWN_GAPS, knownGap, ledgerChanges, ledgerOf } from "../check/conservation";
 import { buildShippedExperiment, judgeExperiments, judgeParts, report, type JudgedSubject } from "../check/shipped";
 import { hasAbility } from "../equipment3d/modelAbilities";
+import { loadCatalogue, resolvePart } from "../experiment/catalogue";
+import { resolveDocumentParts } from "../experiment/compose";
+import type { ExperimentDocument } from "../experiment/document";
+import { kindNoun } from "../experiment/specialise";
+import type { Lab3DSummary } from "../labs3dSetup";
 import { modelAnswers } from "./support/modelAnswers";
 import { readPublic } from "./support/publicFiles";
 
@@ -778,6 +783,54 @@ describe("S03 acceptance checks on the shipped 3D content", () => {
       expect(listed(subject).some((finding) => finding.includes("no-defaults")), subject.name).toBe(false);
     }
     expect(report(subjects).failed).toBe(true);
+  }, 120_000);
+});
+
+/**
+ * Names a step may give a bench item that are neither its bench label, its contents nor its kind, each true of what
+ * it names. Any other name a part brings with it, such as its default reagent, is a name the bench does not have.
+ */
+const TRUE_NAMES: Record<string, string> = {
+  "Approved rinse water": "the wash bottle's water, by its use",
+  "Instructor-designated waste container": "the waste beaker, by its use",
+  "Hot water bath": "the beaker of hot water the teacher set up",
+  "Teacher-approved blank": "the blank cuvette, by its use",
+  "Cobalt(II) chloride hexahydrate": "the vial of solid CoCl2·6H2O, by its name",
+  "Soda water and methyl red": "what the soda-water mixing beaker holds by then",
+};
+
+describe("step texts of the shipped experiments (the fidelity review of 2026-12-14, F1)", () => {
+  // A part names its items by its own labels unless the experiment chooses otherwise; a part's default reagent or
+  // stock left in place made "Add the 0.10 M HCl" of a trial that adds sodium hydroxide. Each item a step names must
+  // be the bench item's label or inside it, what that item holds, a name of its kind, a material the experiment
+  // chose for the part, or one of `TRUE_NAMES`.
+  it("name only what is on the experiment's bench", async () => {
+    const catalogue = await loadCatalogue(readPublic);
+    const summaries = (await readPublic("labs-3d", "index.json")) as Lab3DSummary[];
+    const wrong: string[] = [];
+    for (const { id } of summaries) {
+      const document = (await readPublic("labs-3d/documents", `${id}.json`)) as ExperimentDocument;
+      const bench = new Map(document.bench.map((entry) => [entry.id, entry]));
+      const { techniques, refusals } = await resolveDocumentParts(document, (part, choices) => resolvePart(catalogue, part, choices));
+      expect([...refusals.values()], id).toEqual([]);
+      for (const part of document.parts) {
+        const technique = techniques.get(part.instanceId)!;
+        const text = technique.process.nodes.map((node) => `${node.title}\n${node.description}`).join("\n").toLowerCase();
+        const chosen = new Set(Object.values(part.materials ?? {}).map((material) => String((material as { label?: unknown }).label ?? "").toLowerCase()));
+        for (const item of technique.initialState?.equipment ?? []) {
+          const onBench = bench.get(part.items[item.id]);
+          const name = item.label.trim().toLowerCase();
+          if (!onBench || !name || !text.includes(name)) continue;
+          const named = onBench.label.toLowerCase().includes(name)
+            || name === onBench.contents.label.trim().toLowerCase()
+            || new RegExp(`\\b${kindNoun(onBench.definitionId)}\\b`).test(name)
+            || chosen.has(name)
+            || TRUE_NAMES[item.label] !== undefined;
+          if (!named) wrong.push(`${id}, ${part.instanceId}: "${item.label}" names ${onBench.label}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
   }, 120_000);
 });
 

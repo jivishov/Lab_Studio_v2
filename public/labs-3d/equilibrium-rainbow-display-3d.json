@@ -3355,7 +3355,7 @@
     },
     {
       "instanceId": "btb-base",
-      "techniqueId": "equilibrium-trial-3d_8ba2373d",
+      "techniqueId": "equilibrium-trial-3d_c206980b",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3408,7 +3408,7 @@
     },
     {
       "instanceId": "btb-control",
-      "techniqueId": "equilibrium-trial-3d_09cf18de",
+      "techniqueId": "equilibrium-trial-3d_67b66cf8",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3517,7 +3517,7 @@
     },
     {
       "instanceId": "iron-addition",
-      "techniqueId": "equilibrium-addition-3d",
+      "techniqueId": "equilibrium-addition-3d_af6b1ff5",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3551,7 +3551,7 @@
     },
     {
       "instanceId": "iron-reactant",
-      "techniqueId": "equilibrium-trial-3d_b71fcfb5",
+      "techniqueId": "equilibrium-trial-3d_08f1fe11",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3604,7 +3604,7 @@
     },
     {
       "instanceId": "iron-removal",
-      "techniqueId": "equilibrium-trial-3d_f7700f3e",
+      "techniqueId": "equilibrium-trial-3d_cba6a08d",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3717,7 +3717,7 @@
     },
     {
       "instanceId": "cobalt-portion",
-      "techniqueId": "equilibrium-portion-3d",
+      "techniqueId": "equilibrium-portion-3d_048b2410",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3748,7 +3748,7 @@
     },
     {
       "instanceId": "cobalt-hot",
-      "techniqueId": "heat-trial-3d",
+      "techniqueId": "heat-trial-3d_048b2410",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3824,7 +3824,7 @@
     },
     {
       "instanceId": "cobalt-water",
-      "techniqueId": "equilibrium-trial-3d_4fd72ebc",
+      "techniqueId": "equilibrium-trial-3d_46ee3012",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3877,7 +3877,7 @@
     },
     {
       "instanceId": "cobalt-chloride",
-      "techniqueId": "equilibrium-trial-3d_b4fe5900",
+      "techniqueId": "equilibrium-trial-3d_968f77c4",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3930,7 +3930,7 @@
     },
     {
       "instanceId": "soda-stock",
-      "techniqueId": "equilibrium-mixture-3d_5fee20f2",
+      "techniqueId": "equilibrium-mixture-3d_cb564ca0",
       "version": "1.0.0",
       "bindings": {
         "equipment": {

@@ -677,7 +677,7 @@
     },
     {
       "instanceId": "trial-1",
-      "techniqueId": "indicator-titration-3d_e8c80877",
+      "techniqueId": "indicator-titration-3d_375ab8b4",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -826,7 +826,7 @@
     },
     {
       "instanceId": "trial-2",
-      "techniqueId": "indicator-titration-3d_e8c80877",
+      "techniqueId": "indicator-titration-3d_375ab8b4",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -975,7 +975,7 @@
     },
     {
       "instanceId": "trial-3",
-      "techniqueId": "indicator-titration-3d_e8c80877",
+      "techniqueId": "indicator-titration-3d_375ab8b4",
       "version": "1.0.0",
       "bindings": {
         "equipment": {

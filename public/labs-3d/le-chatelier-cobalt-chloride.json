@@ -989,7 +989,7 @@
     },
     {
       "instanceId": "cobalt-portion",
-      "techniqueId": "equilibrium-portion-3d",
+      "techniqueId": "equilibrium-portion-3d_048b2410",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1020,7 +1020,7 @@
     },
     {
       "instanceId": "cobalt-water",
-      "techniqueId": "equilibrium-trial-3d_4fd72ebc",
+      "techniqueId": "equilibrium-trial-3d_46ee3012",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1073,7 +1073,7 @@
     },
     {
       "instanceId": "cobalt-chloride",
-      "techniqueId": "equilibrium-trial-3d_b4fe5900",
+      "techniqueId": "equilibrium-trial-3d_968f77c4",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1126,7 +1126,7 @@
     },
     {
       "instanceId": "cobalt-hot",
-      "techniqueId": "heat-trial-3d",
+      "techniqueId": "heat-trial-3d_048b2410",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1202,7 +1202,7 @@
     },
     {
       "instanceId": "cobalt-cold",
-      "techniqueId": "cool-trial-3d",
+      "techniqueId": "cool-trial-3d_048b2410",
       "version": "1.0.0",
       "bindings": {
         "equipment": {

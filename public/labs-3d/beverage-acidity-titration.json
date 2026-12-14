@@ -1615,7 +1615,7 @@
     },
     {
       "instanceId": "ph-curve-titration-3",
-      "techniqueId": "ph-curve-titration-3d",
+      "techniqueId": "ph-curve-titration-3d_be709864",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1773,7 +1773,7 @@
     },
     {
       "instanceId": "ph-curve-titration-4",
-      "techniqueId": "ph-curve-titration-3d",
+      "techniqueId": "ph-curve-titration-3d_be709864",
       "version": "1.0.0",
       "bindings": {
         "equipment": {

@@ -574,6 +574,12 @@
           "kind": "solution",
           "visualState": "clear-solution",
           "solutes": []
+        },
+        "sample": {
+          "label": "Sucrose",
+          "kind": "solid",
+          "visualState": "granular-solid",
+          "solutes": []
         }
       }
     },
@@ -598,6 +604,12 @@
           "kind": "solution",
           "visualState": "clear-solution",
           "solutes": []
+        },
+        "sample": {
+          "label": "Acetaminophen",
+          "kind": "solid",
+          "visualState": "granular-solid",
+          "solutes": []
         }
       }
     },
@@ -621,6 +633,12 @@
           "label": "10% sodium hydrogen carbonate solution",
           "kind": "solution",
           "visualState": "clear-solution",
+          "solutes": []
+        },
+        "sample": {
+          "label": "Aspirin",
+          "kind": "solid",
+          "visualState": "granular-solid",
           "solutes": []
         }
       }

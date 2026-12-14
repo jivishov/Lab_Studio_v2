@@ -456,6 +456,9 @@
       "models": {
         "beverage-a-sample": "beverage-b-sample"
       },
+      "words": {
+        "analyte": "Teacher-assigned beverage B"
+      },
       "title": "Beverage B trial 1"
     },
     {
@@ -488,6 +491,9 @@
       },
       "models": {
         "beverage-a-sample": "beverage-b-sample"
+      },
+      "words": {
+        "analyte": "Teacher-assigned beverage B"
       },
       "title": "Beverage B trial 2"
     }

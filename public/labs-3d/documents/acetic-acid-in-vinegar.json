@@ -273,6 +273,9 @@
         "indicatorStartPh": 8.2,
         "indicatorStrongPh": 10
       },
+      "words": {
+        "analyte": "Vinegar"
+      },
       "models": {
         "unknown-acid-naoh": "vinegar-naoh"
       },
@@ -335,6 +338,9 @@
         "indicatorStartPh": 8.2,
         "indicatorStrongPh": 10
       },
+      "words": {
+        "analyte": "Vinegar"
+      },
       "models": {
         "unknown-acid-naoh": "vinegar-naoh"
       },
@@ -396,6 +402,9 @@
         "rinseVolumeMl": 2,
         "indicatorStartPh": 8.2,
         "indicatorStrongPh": 10
+      },
+      "words": {
+        "analyte": "Vinegar"
       },
       "models": {
         "unknown-acid-naoh": "vinegar-naoh"

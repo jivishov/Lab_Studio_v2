@@ -282,6 +282,21 @@
       },
       "words": {
         "solid": "marble chips"
+      },
+      "materials": {
+        "acid": {
+          "label": "2 M hydrochloric acid",
+          "kind": "solution",
+          "visualState": "clear-liquid",
+          "solutes": [
+            {
+              "id": "hydrochloric-acid",
+              "label": "Hydrochloric acid",
+              "amount": 0.5,
+              "unit": "mol"
+            }
+          ]
+        }
       }
     },
     {
@@ -329,6 +344,21 @@
       },
       "words": {
         "solid": "marble chips"
+      },
+      "materials": {
+        "acid": {
+          "label": "4 M hydrochloric acid",
+          "kind": "solution",
+          "visualState": "clear-liquid",
+          "solutes": [
+            {
+              "id": "hydrochloric-acid",
+              "label": "Hydrochloric acid",
+              "amount": 1,
+              "unit": "mol"
+            }
+          ]
+        }
       }
     },
     {
@@ -376,6 +406,21 @@
       },
       "words": {
         "solid": "marble chips"
+      },
+      "materials": {
+        "acid": {
+          "label": "6 M hydrochloric acid",
+          "kind": "solution",
+          "visualState": "clear-liquid",
+          "solutes": [
+            {
+              "id": "hydrochloric-acid",
+              "label": "Hydrochloric acid",
+              "amount": 1.5,
+              "unit": "mol"
+            }
+          ]
+        }
       }
     }
   ],

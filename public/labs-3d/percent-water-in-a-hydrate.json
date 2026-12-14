@@ -167,7 +167,7 @@
       {
         "id": "unused-sample-recovery-1",
         "definitionId": "beaker-250ml",
-        "label": "Unused hydrate — unheated",
+        "label": "Unused Sample — unheated",
         "location": "shelf",
         "contents": {
           "kind": "empty",
@@ -181,7 +181,7 @@
       {
         "id": "heated-product-recovery-1",
         "definitionId": "beaker-250ml",
-        "label": "Anhydrous copper(II) sulfate",
+        "label": "Product Made from Heating Samples",
         "location": "shelf",
         "contents": {
           "kind": "empty",

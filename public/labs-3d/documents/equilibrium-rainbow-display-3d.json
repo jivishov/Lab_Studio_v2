@@ -573,6 +573,20 @@
       "words": {
         "resultLabel": "acid-stressed bromothymol blue trial",
         "stressNote": "The acid trial is recorded as a qualitative indicator-equilibrium shift; the simulator does not assign an endpoint volume or exact species concentration."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Bromothymol blue stock",
+          "kind": "solution",
+          "visualState": "equilibrium-green",
+          "solutes": []
+        },
+        "reagent": {
+          "label": "0.10 M HCl",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
       }
     },
     {
@@ -594,6 +608,20 @@
       "words": {
         "resultLabel": "base-stressed bromothymol blue trial",
         "stressNote": "The base trial is a qualitative indicator-equilibrium shift; no endpoint volume or exact concentration is inferred."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Bromothymol blue stock",
+          "kind": "solution",
+          "visualState": "equilibrium-green",
+          "solutes": []
+        },
+        "reagent": {
+          "label": "0.10 M NaOH",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
       }
     },
     {
@@ -615,6 +643,20 @@
       "words": {
         "resultLabel": "bromothymol blue comparison trial",
         "stressNote": "The sodium chloride comparison preserves the configured green stock appearance; it is evidence for comparison, not proof of an exact neutral pH."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Bromothymol blue stock",
+          "kind": "solution",
+          "visualState": "equilibrium-green",
+          "solutes": []
+        },
+        "reagent": {
+          "label": "0.10 M NaCl",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
       }
     },
     {
@@ -653,6 +695,14 @@
       "words": {
         "resultLabel": "prepared iron-thiocyanate stock",
         "stressNote": "The stock contains about 20 mL 0.10 M KSCN, 20 mL water, and exactly five drops of 0.20 M Fe(NO3)3; no drop volume is invented."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Thiocyanate solution",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
       }
     },
     {
@@ -674,6 +724,20 @@
       "words": {
         "resultLabel": "reactant-stressed iron-thiocyanate trial",
         "stressNote": "Adding an iron(III) source favors more red FeSCN2+ complex qualitatively; color depth is not converted to exact concentration."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Iron-thiocyanate stock",
+          "kind": "solution",
+          "visualState": "equilibrium-orange",
+          "solutes": []
+        },
+        "reagent": {
+          "label": "Solid FeCl3",
+          "kind": "solid",
+          "visualState": "dry-solid",
+          "solutes": []
+        }
       }
     },
     {
@@ -695,6 +759,20 @@
       "words": {
         "resultLabel": "phosphate-stressed iron-thiocyanate trial",
         "stressNote": "The teacher-selected phosphate removes iron(III) from the colored-complex equilibrium qualitatively; its identity and amount remain teacher-configured."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Iron-thiocyanate stock",
+          "kind": "solution",
+          "visualState": "equilibrium-orange",
+          "solutes": []
+        },
+        "reagent": {
+          "label": "Teacher-selected sodium phosphate",
+          "kind": "solid",
+          "visualState": "dry-solid",
+          "solutes": []
+        }
       }
     },
     {
@@ -727,6 +805,14 @@
       },
       "values": {
         "portionVolumeMl": 3
+      },
+      "materials": {
+        "mixture": {
+          "label": "Cobalt-chloride stock",
+          "kind": "solution",
+          "visualState": "equilibrium-violet",
+          "solutes": []
+        }
       }
     },
     {
@@ -749,6 +835,14 @@
       "words": {
         "resultLabel": "heated cobalt-chloride trial",
         "stressNote": "Heating the stated endothermic equilibrium qualitatively favors the blue chloride complex; no temperature threshold or equilibrium constant is assigned."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Cobalt-chloride stock",
+          "kind": "solution",
+          "visualState": "equilibrium-violet",
+          "solutes": []
+        }
       }
     },
     {
@@ -770,6 +864,20 @@
       "words": {
         "resultLabel": "water-stressed cobalt-chloride trial",
         "stressNote": "Adding water qualitatively favors the pink hydrated cobalt complex; color remains qualitative."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Cobalt-chloride stock",
+          "kind": "solution",
+          "visualState": "equilibrium-violet",
+          "solutes": []
+        },
+        "reagent": {
+          "label": "Distilled water",
+          "kind": "liquid",
+          "visualState": "clear-liquid",
+          "solutes": []
+        }
       }
     },
     {
@@ -791,6 +899,20 @@
       "words": {
         "resultLabel": "hydrochloric-acid-stressed cobalt-chloride trial",
         "stressNote": "Concentrated hydrochloric acid adds chloride, which qualitatively favors the blue tetrachlorocobaltate(II) complex; color remains qualitative."
+      },
+      "materials": {
+        "mixture": {
+          "label": "Cobalt-chloride stock",
+          "kind": "solution",
+          "visualState": "equilibrium-violet",
+          "solutes": []
+        },
+        "reagent": {
+          "label": "12 M HCl",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
       }
     },
     {
@@ -810,6 +932,14 @@
       },
       "words": {
         "mixNote": "Mix 20 mL cold soda water with 1 mL methyl red before drawing any liquid into the syringe."
+      },
+      "materials": {
+        "second": {
+          "label": "Methyl red indicator",
+          "kind": "solution",
+          "visualState": "equilibrium-red",
+          "solutes": []
+        }
       }
     },
     {

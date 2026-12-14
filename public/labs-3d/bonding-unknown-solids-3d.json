@@ -1530,7 +1530,7 @@
   "techniqueInstances": [
     {
       "instanceId": "water-k1",
-      "techniqueId": "water-test-3d",
+      "techniqueId": "water-test-3d_20d23fab",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1610,7 +1610,7 @@
     },
     {
       "instanceId": "hexanes-k1",
-      "techniqueId": "solvent-test-3d",
+      "techniqueId": "solvent-test-3d_20d23fab",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1670,7 +1670,7 @@
     },
     {
       "instanceId": "dry-k1",
-      "techniqueId": "dry-test-3d",
+      "techniqueId": "dry-test-3d_20d23fab",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1730,7 +1730,7 @@
     },
     {
       "instanceId": "water-k2",
-      "techniqueId": "water-test-3d",
+      "techniqueId": "water-test-3d_10fdf384",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1810,7 +1810,7 @@
     },
     {
       "instanceId": "hexanes-k2",
-      "techniqueId": "solvent-test-3d",
+      "techniqueId": "solvent-test-3d_10fdf384",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1870,7 +1870,7 @@
     },
     {
       "instanceId": "dry-k2",
-      "techniqueId": "dry-test-3d",
+      "techniqueId": "dry-test-3d_10fdf384",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1930,7 +1930,7 @@
     },
     {
       "instanceId": "water-k3",
-      "techniqueId": "water-test-3d",
+      "techniqueId": "water-test-3d_f875f12d",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2010,7 +2010,7 @@
     },
     {
       "instanceId": "hexanes-k3",
-      "techniqueId": "solvent-test-3d",
+      "techniqueId": "solvent-test-3d_f875f12d",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2070,7 +2070,7 @@
     },
     {
       "instanceId": "dry-k3",
-      "techniqueId": "dry-test-3d",
+      "techniqueId": "dry-test-3d_f875f12d",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2130,7 +2130,7 @@
     },
     {
       "instanceId": "water-k4",
-      "techniqueId": "water-test-3d",
+      "techniqueId": "water-test-3d_8ab81388",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2210,7 +2210,7 @@
     },
     {
       "instanceId": "hexanes-k4",
-      "techniqueId": "solvent-test-3d",
+      "techniqueId": "solvent-test-3d_8ab81388",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2270,7 +2270,7 @@
     },
     {
       "instanceId": "dry-k4",
-      "techniqueId": "dry-test-3d",
+      "techniqueId": "dry-test-3d_8ab81388",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2330,7 +2330,7 @@
     },
     {
       "instanceId": "water-u1",
-      "techniqueId": "water-test-3d",
+      "techniqueId": "water-test-3d_67f46725",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2410,7 +2410,7 @@
     },
     {
       "instanceId": "hexanes-u1",
-      "techniqueId": "solvent-test-3d",
+      "techniqueId": "solvent-test-3d_67f46725",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2470,7 +2470,7 @@
     },
     {
       "instanceId": "dry-u1",
-      "techniqueId": "dry-test-3d",
+      "techniqueId": "dry-test-3d_67f46725",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2530,7 +2530,7 @@
     },
     {
       "instanceId": "water-u2",
-      "techniqueId": "water-test-3d",
+      "techniqueId": "water-test-3d_218ba3b4",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2610,7 +2610,7 @@
     },
     {
       "instanceId": "hexanes-u2",
-      "techniqueId": "solvent-test-3d",
+      "techniqueId": "solvent-test-3d_218ba3b4",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2670,7 +2670,7 @@
     },
     {
       "instanceId": "dry-u2",
-      "techniqueId": "dry-test-3d",
+      "techniqueId": "dry-test-3d_218ba3b4",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2730,7 +2730,7 @@
     },
     {
       "instanceId": "water-u3",
-      "techniqueId": "water-test-3d",
+      "techniqueId": "water-test-3d_4263898b",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2810,7 +2810,7 @@
     },
     {
       "instanceId": "hexanes-u3",
-      "techniqueId": "solvent-test-3d",
+      "techniqueId": "solvent-test-3d_4263898b",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2870,7 +2870,7 @@
     },
     {
       "instanceId": "dry-u3",
-      "techniqueId": "dry-test-3d",
+      "techniqueId": "dry-test-3d_4263898b",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -2930,7 +2930,7 @@
     },
     {
       "instanceId": "water-u4",
-      "techniqueId": "water-test-3d",
+      "techniqueId": "water-test-3d_886b0aea",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3010,7 +3010,7 @@
     },
     {
       "instanceId": "hexanes-u4",
-      "techniqueId": "solvent-test-3d",
+      "techniqueId": "solvent-test-3d_886b0aea",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3070,7 +3070,7 @@
     },
     {
       "instanceId": "dry-u4",
-      "techniqueId": "dry-test-3d",
+      "techniqueId": "dry-test-3d_886b0aea",
       "version": "1.0.0",
       "bindings": {
         "equipment": {

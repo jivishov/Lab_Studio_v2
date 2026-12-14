@@ -35,7 +35,7 @@
     "endState": "b8b478e7facde275cec076d5162895de77524c061b21dc82d6fbc7e5cd42fc97"
   },
   "beverage-acidity-titration": {
-    "sha256": "65789389e6aadbb40676c69fc3cb32e2340bb7f98916134652ba5d034f965bd5",
+    "sha256": "3f2f9761e77539a589328db0457546a4e9b296a06bc2f77c2d2217ba63f2f932",
     "steps": 216,
     "benchItems": 16,
     "completedSteps": 1548,
@@ -56,14 +56,14 @@
     "endState": "8aae82967f322e0de33b9bf13db2401fb91b855df13977e0bd1e0a44ba38964a"
   },
   "blue1-calibration": {
-    "sha256": "60a795ca867dc4904f4d2c1a5b700cac052e15d5b41197a1e1dbbc7a875ce301",
+    "sha256": "f963d66ae3afab9bf2d2b4d4b3ed79778c91aca25c9aab010a1f901a849b1e88",
     "steps": 107,
     "benchItems": 23,
     "completedSteps": 107,
     "endState": "82f2ce96699c0099e4391e445ce162a79309aee95dde3cb60171f942600b06cb"
   },
   "crystal-violet-calibration": {
-    "sha256": "14ecc62c05f427ae61029a6beb734df8459c0086cbf43d7abc22075246afe399",
+    "sha256": "66cad8e99c2e99532be0e77e597e102e2e011a12d34bc835a7f3d39d896ecce9",
     "steps": 66,
     "benchItems": 17,
     "completedSteps": 66,
@@ -77,14 +77,14 @@
     "endState": "7abe457c5adf2cdade67bfb19a255ef3dedba44f14c5117b298bbd63745df380"
   },
   "crystal-violet-fading": {
-    "sha256": "c123dcf057dd907226843c7932c36f20b5749aa91be2a584089c080410e23054",
+    "sha256": "6e35b9105d499150157fd001942560c06a6eac24cd9ebfe285054fff03f6b8fa",
     "steps": 108,
     "benchItems": 23,
     "completedSteps": 108,
     "endState": "9529f612b568dd58d2a8ec4229c838f637d2c2919f16e85cfbd33b45ce539174"
   },
   "brass-colorimetry-3d": {
-    "sha256": "25ecd9e93183ae1ec853ac030f93ecea7059eedbf1ad05a3774b0e04d2a1cd15",
+    "sha256": "b5e070175c53b5b4486968473c22fda0c9427251416369f82496b345ba1f807e",
     "steps": 120,
     "benchItems": 31,
     "completedSteps": 120,
@@ -98,21 +98,21 @@
     "endState": "b55db3cca2b5ff8963c7fda33114da0b778cace09725e7aa6e199f32bbbfc146"
   },
   "bonding-unknown-solids-3d": {
-    "sha256": "d08c8c0e2ea58e561c8a288eb7bb99159dabcfbb02d7f5fc2184642bd4ce6814",
+    "sha256": "393170ebb7dd8806bc9dcf25566a3bcac0cf03bf41556530818c5cf4385deb12",
     "steps": 117,
     "benchItems": 27,
     "completedSteps": 117,
     "endState": "32ab97326869f3a10e1aca2a9d8790a4d2f4397c1d98829d96acb6f244c60bc2"
   },
   "equilibrium-rainbow-display-3d": {
-    "sha256": "cfafdcd9fe8a1b19eca15a6b7f1a43d38c0bf6175a007e70b622ac041c828838",
+    "sha256": "662ad5fd054bba97f90b4f132eb52560718e4bccbb82a11f8285b7f036dd9f8d",
     "steps": 87,
     "benchItems": 35,
     "completedSteps": 87,
     "endState": "1b23e139a751b012961ab2a9e3395cbebd9adfefbdf975bda29bc60c46b9137b"
   },
   "quick-ache-relief-3d": {
-    "sha256": "cd970d01623f429f0bea3c49030b4a779816305f8ed189a879b3964a4a252236",
+    "sha256": "3f202b48efac433df25c02b0f055b1541af6716fb8edb534ca44106121c0fe7a",
     "steps": 122,
     "benchItems": 35,
     "completedSteps": 122,
@@ -140,7 +140,7 @@
     "endState": "aca5a4850a294d5a3995dc02f10da3360270c2b85f1af81f2ffa2546460a68ac"
   },
   "marble-statue-3d": {
-    "sha256": "6fb35ba075385fd057178f4208930dbcfd2c49b4421062ec5cfeb9c0221bb9f3",
+    "sha256": "235cab68ec0198d4cc34cf957617ed6f8f94e32fe6b61a982bbdaf9ae6da811a",
     "steps": 54,
     "benchItems": 13,
     "completedSteps": 54,
@@ -161,7 +161,7 @@
     "endState": "5af8c43f8b11e804a762ba2e99dbe5280164ac1df824c863e789b621c423e5a2"
   },
   "acetic-acid-in-vinegar": {
-    "sha256": "7fdc3274d23da490f78ac4e71b23b8db222390e9cf10d9118010c105889fc603",
+    "sha256": "ce2adfcc2442bddf2a1413b29fdf29169a1feb9f33313e8ca1ad492dba2dfb3f",
     "steps": 104,
     "benchItems": 11,
     "completedSteps": 824,
@@ -182,21 +182,21 @@
     "endState": "75b2559abe944cfab7086784fc1b402bc6eabc45ba87d7cc9f45c5e6b17ade03"
   },
   "le-chatelier-cobalt-chloride": {
-    "sha256": "4bd71ffed1f07e2c6f3a5dd3891c8588da1f6ad8da640d49b39274757ca4cbcc",
+    "sha256": "c9664e705cf60a299a0125398ccf9569b2c561cf59ca41e4a5fae5cb5c152ff9",
     "steps": 23,
     "benchItems": 14,
     "completedSteps": 23,
     "endState": "e04ac11eb1c08fcfa63caa36eb25a81bfcc2ff2258d60bcb6bc1104bd3ba78a0"
   },
   "percent-water-in-a-hydrate": {
-    "sha256": "10f9b9f6ff7f5c3e7e5c760474a3096efa01fba3ccae4afde92cbc5e1218d78e",
+    "sha256": "0f354287e865959085cc89a6b322a53a670be4afd20c0716db9ffadab434c850",
     "steps": 41,
     "benchItems": 11,
     "completedSteps": 41,
     "endState": "f4ed780ba9c4e758b64caa229defc362a87e9fe1207b7af11dc0df574e2df445"
   },
   "heating-sodium-hydrogen-carbonate": {
-    "sha256": "0f34b97a9d5d84d3dae2ca00f9dde1628c69c52d9f0c9f93cd97ceaf72f88220",
+    "sha256": "3a374a409bbc5d1577a8f66fed390a13b42118b49492ebc9c3a452db5600fd0c",
     "steps": 41,
     "benchItems": 11,
     "completedSteps": 41,

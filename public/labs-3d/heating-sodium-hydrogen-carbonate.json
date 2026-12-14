@@ -165,7 +165,7 @@
       {
         "id": "unused-sample-recovery-1",
         "definitionId": "beaker-250ml",
-        "label": "Unused sodium hydrogen carbonate — unheated",
+        "label": "Unused Sample — unheated",
         "location": "shelf",
         "contents": {
           "kind": "empty",
@@ -179,7 +179,7 @@
       {
         "id": "heated-product-recovery-1",
         "definitionId": "beaker-250ml",
-        "label": "Product of heating",
+        "label": "Product Made from Heating Samples",
         "location": "shelf",
         "contents": {
           "kind": "empty",

@@ -1092,13 +1092,13 @@
       },
       {
         "instanceId": "ph-curve-titration-3",
-        "techniqueId": "ph-curve-titration-3d",
+        "techniqueId": "ph-curve-titration-3d_be709864",
         "title": "Beverage B trial 1",
         "techniqueTitle": "Titrate an Acid and Record its pH Curve"
       },
       {
         "instanceId": "ph-curve-titration-4",
-        "techniqueId": "ph-curve-titration-3d",
+        "techniqueId": "ph-curve-titration-3d_be709864",
         "title": "Beverage B trial 2",
         "techniqueTitle": "Titrate an Acid and Record its pH Curve"
       },
@@ -2286,73 +2286,73 @@
       },
       {
         "instanceId": "water-k1",
-        "techniqueId": "water-test-3d",
+        "techniqueId": "water-test-3d_20d23fab",
         "title": "Known K1 in water",
         "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
       },
       {
         "instanceId": "hexanes-k1",
-        "techniqueId": "solvent-test-3d",
+        "techniqueId": "solvent-test-3d_20d23fab",
         "title": "Known K1 in hexanes",
         "techniqueTitle": "Test a Solid in a Liquid"
       },
       {
         "instanceId": "dry-k1",
-        "techniqueId": "dry-test-3d",
+        "techniqueId": "dry-test-3d_20d23fab",
         "title": "Known K1: magnet and melting",
         "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
       },
       {
         "instanceId": "water-k2",
-        "techniqueId": "water-test-3d",
+        "techniqueId": "water-test-3d_10fdf384",
         "title": "Known K2 in water",
         "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
       },
       {
         "instanceId": "hexanes-k2",
-        "techniqueId": "solvent-test-3d",
+        "techniqueId": "solvent-test-3d_10fdf384",
         "title": "Known K2 in hexanes",
         "techniqueTitle": "Test a Solid in a Liquid"
       },
       {
         "instanceId": "dry-k2",
-        "techniqueId": "dry-test-3d",
+        "techniqueId": "dry-test-3d_10fdf384",
         "title": "Known K2: magnet and melting",
         "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
       },
       {
         "instanceId": "water-k3",
-        "techniqueId": "water-test-3d",
+        "techniqueId": "water-test-3d_f875f12d",
         "title": "Known K3 in water",
         "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
       },
       {
         "instanceId": "hexanes-k3",
-        "techniqueId": "solvent-test-3d",
+        "techniqueId": "solvent-test-3d_f875f12d",
         "title": "Known K3 in hexanes",
         "techniqueTitle": "Test a Solid in a Liquid"
       },
       {
         "instanceId": "dry-k3",
-        "techniqueId": "dry-test-3d",
+        "techniqueId": "dry-test-3d_f875f12d",
         "title": "Known K3: magnet and melting",
         "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
       },
       {
         "instanceId": "water-k4",
-        "techniqueId": "water-test-3d",
+        "techniqueId": "water-test-3d_8ab81388",
         "title": "Known K4 in water",
         "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
       },
       {
         "instanceId": "hexanes-k4",
-        "techniqueId": "solvent-test-3d",
+        "techniqueId": "solvent-test-3d_8ab81388",
         "title": "Known K4 in hexanes",
         "techniqueTitle": "Test a Solid in a Liquid"
       },
       {
         "instanceId": "dry-k4",
-        "techniqueId": "dry-test-3d",
+        "techniqueId": "dry-test-3d_8ab81388",
         "title": "Known K4: magnet and melting",
         "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
       },
@@ -2367,73 +2367,73 @@
       },
       {
         "instanceId": "water-u1",
-        "techniqueId": "water-test-3d",
+        "techniqueId": "water-test-3d_67f46725",
         "title": "Blind unknown U1 in water",
         "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
       },
       {
         "instanceId": "hexanes-u1",
-        "techniqueId": "solvent-test-3d",
+        "techniqueId": "solvent-test-3d_67f46725",
         "title": "Blind unknown U1 in hexanes",
         "techniqueTitle": "Test a Solid in a Liquid"
       },
       {
         "instanceId": "dry-u1",
-        "techniqueId": "dry-test-3d",
+        "techniqueId": "dry-test-3d_67f46725",
         "title": "Blind unknown U1: magnet and melting",
         "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
       },
       {
         "instanceId": "water-u2",
-        "techniqueId": "water-test-3d",
+        "techniqueId": "water-test-3d_218ba3b4",
         "title": "Blind unknown U2 in water",
         "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
       },
       {
         "instanceId": "hexanes-u2",
-        "techniqueId": "solvent-test-3d",
+        "techniqueId": "solvent-test-3d_218ba3b4",
         "title": "Blind unknown U2 in hexanes",
         "techniqueTitle": "Test a Solid in a Liquid"
       },
       {
         "instanceId": "dry-u2",
-        "techniqueId": "dry-test-3d",
+        "techniqueId": "dry-test-3d_218ba3b4",
         "title": "Blind unknown U2: magnet and melting",
         "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
       },
       {
         "instanceId": "water-u3",
-        "techniqueId": "water-test-3d",
+        "techniqueId": "water-test-3d_4263898b",
         "title": "Blind unknown U3 in water",
         "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
       },
       {
         "instanceId": "hexanes-u3",
-        "techniqueId": "solvent-test-3d",
+        "techniqueId": "solvent-test-3d_4263898b",
         "title": "Blind unknown U3 in hexanes",
         "techniqueTitle": "Test a Solid in a Liquid"
       },
       {
         "instanceId": "dry-u3",
-        "techniqueId": "dry-test-3d",
+        "techniqueId": "dry-test-3d_4263898b",
         "title": "Blind unknown U3: magnet and melting",
         "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
       },
       {
         "instanceId": "water-u4",
-        "techniqueId": "water-test-3d",
+        "techniqueId": "water-test-3d_886b0aea",
         "title": "Blind unknown U4 in water",
         "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
       },
       {
         "instanceId": "hexanes-u4",
-        "techniqueId": "solvent-test-3d",
+        "techniqueId": "solvent-test-3d_886b0aea",
         "title": "Blind unknown U4 in hexanes",
         "techniqueTitle": "Test a Solid in a Liquid"
       },
       {
         "instanceId": "dry-u4",
-        "techniqueId": "dry-test-3d",
+        "techniqueId": "dry-test-3d_886b0aea",
         "title": "Blind unknown U4: magnet and melting",
         "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
       },
@@ -2486,13 +2486,13 @@
       },
       {
         "instanceId": "btb-base",
-        "techniqueId": "equilibrium-trial-3d_8ba2373d",
+        "techniqueId": "equilibrium-trial-3d_c206980b",
         "title": "Bromothymol blue with base",
         "techniqueTitle": "Stress an Equilibrium Mixture"
       },
       {
         "instanceId": "btb-control",
-        "techniqueId": "equilibrium-trial-3d_09cf18de",
+        "techniqueId": "equilibrium-trial-3d_67b66cf8",
         "title": "Bromothymol blue with sodium chloride",
         "techniqueTitle": "Stress an Equilibrium Mixture"
       },
@@ -2516,19 +2516,19 @@
       },
       {
         "instanceId": "iron-addition",
-        "techniqueId": "equilibrium-addition-3d",
+        "techniqueId": "equilibrium-addition-3d_af6b1ff5",
         "title": "Add five drops of iron(III) nitrate",
         "techniqueTitle": "Add a Reagent to an Equilibrium Mixture"
       },
       {
         "instanceId": "iron-reactant",
-        "techniqueId": "equilibrium-trial-3d_b71fcfb5",
+        "techniqueId": "equilibrium-trial-3d_08f1fe11",
         "title": "Iron-thiocyanate with more iron(III)",
         "techniqueTitle": "Stress an Equilibrium Mixture"
       },
       {
         "instanceId": "iron-removal",
-        "techniqueId": "equilibrium-trial-3d_f7700f3e",
+        "techniqueId": "equilibrium-trial-3d_cba6a08d",
         "title": "Iron-thiocyanate with phosphate",
         "techniqueTitle": "Stress an Equilibrium Mixture"
       },
@@ -2552,13 +2552,13 @@
       },
       {
         "instanceId": "cobalt-portion",
-        "techniqueId": "equilibrium-portion-3d",
+        "techniqueId": "equilibrium-portion-3d_048b2410",
         "title": "Keep a portion of the cobalt-chloride stock",
         "techniqueTitle": "Keep a Portion of an Equilibrium Mixture"
       },
       {
         "instanceId": "cobalt-hot",
-        "techniqueId": "heat-trial-3d",
+        "techniqueId": "heat-trial-3d_048b2410",
         "title": "Cobalt chloride in the hot bath",
         "techniqueTitle": "Heat an Equilibrium Mixture"
       },
@@ -2571,13 +2571,13 @@
       },
       {
         "instanceId": "cobalt-water",
-        "techniqueId": "equilibrium-trial-3d_4fd72ebc",
+        "techniqueId": "equilibrium-trial-3d_46ee3012",
         "title": "Cobalt chloride with water",
         "techniqueTitle": "Stress an Equilibrium Mixture"
       },
       {
         "instanceId": "cobalt-chloride",
-        "techniqueId": "equilibrium-trial-3d_b4fe5900",
+        "techniqueId": "equilibrium-trial-3d_968f77c4",
         "title": "Cobalt chloride with 12 M hydrochloric acid",
         "techniqueTitle": "Stress an Equilibrium Mixture"
       },
@@ -2595,7 +2595,7 @@
       },
       {
         "instanceId": "soda-stock",
-        "techniqueId": "equilibrium-mixture-3d_5fee20f2",
+        "techniqueId": "equilibrium-mixture-3d_cb564ca0",
         "title": "Make the soda water and methyl red mixture",
         "techniqueTitle": "Make an Equilibrium Mixture"
       },
@@ -2655,19 +2655,19 @@
       },
       {
         "instanceId": "property-sucrose",
-        "techniqueId": "property-test-3d_23f4d9de",
+        "techniqueId": "property-test-3d_21ff9231",
         "title": "Test pure sucrose with the bicarbonate solution",
         "techniqueTitle": "Test a Solid with a Reagent"
       },
       {
         "instanceId": "property-acetaminophen",
-        "techniqueId": "property-test-3d_23f4d9de",
+        "techniqueId": "property-test-3d_89a8789d",
         "title": "Test pure acetaminophen with the bicarbonate solution",
         "techniqueTitle": "Test a Solid with a Reagent"
       },
       {
         "instanceId": "property-aspirin",
-        "techniqueId": "property-test-3d_23f4d9de",
+        "techniqueId": "property-test-3d_900caf8b",
         "title": "Test pure aspirin with the bicarbonate solution",
         "techniqueTitle": "Test a Solid with a Reagent"
       },
@@ -3215,7 +3215,7 @@
       },
       {
         "instanceId": "run-2m",
-        "techniqueId": "gas-collection-3d",
+        "techniqueId": "gas-collection-3d_6f6b7050",
         "title": "Collect the gas in 2 M acid",
         "techniqueTitle": "Collect a Gas in a Syringe"
       },
@@ -3227,7 +3227,7 @@
       },
       {
         "instanceId": "run-4m",
-        "techniqueId": "gas-collection-3d",
+        "techniqueId": "gas-collection-3d_c192a030",
         "title": "Collect the gas in 4 M acid",
         "techniqueTitle": "Collect a Gas in a Syringe"
       },
@@ -3239,7 +3239,7 @@
       },
       {
         "instanceId": "run-6m",
-        "techniqueId": "gas-collection-3d",
+        "techniqueId": "gas-collection-3d_13d74aab",
         "title": "Collect the gas in 6 M acid",
         "techniqueTitle": "Collect a Gas in a Syringe"
       },
@@ -3688,19 +3688,19 @@
       },
       {
         "instanceId": "trial-1",
-        "techniqueId": "indicator-titration-3d_e8c80877",
+        "techniqueId": "indicator-titration-3d_375ab8b4",
         "title": "Titrate the vinegar, trial 1",
         "techniqueTitle": "Titrate an Acid to an Indicator Endpoint"
       },
       {
         "instanceId": "trial-2",
-        "techniqueId": "indicator-titration-3d_e8c80877",
+        "techniqueId": "indicator-titration-3d_375ab8b4",
         "title": "Titrate the vinegar, trial 2",
         "techniqueTitle": "Titrate an Acid to an Indicator Endpoint"
       },
       {
         "instanceId": "trial-3",
-        "techniqueId": "indicator-titration-3d_e8c80877",
+        "techniqueId": "indicator-titration-3d_375ab8b4",
         "title": "Titrate the vinegar, trial 3",
         "techniqueTitle": "Titrate an Acid to an Indicator Endpoint"
       },
@@ -3932,31 +3932,31 @@
       },
       {
         "instanceId": "cobalt-portion",
-        "techniqueId": "equilibrium-portion-3d",
+        "techniqueId": "equilibrium-portion-3d_048b2410",
         "title": "Keep a portion of the stock to compare",
         "techniqueTitle": "Keep a Portion of an Equilibrium Mixture"
       },
       {
         "instanceId": "cobalt-water",
-        "techniqueId": "equilibrium-trial-3d_4fd72ebc",
+        "techniqueId": "equilibrium-trial-3d_46ee3012",
         "title": "Add water",
         "techniqueTitle": "Stress an Equilibrium Mixture"
       },
       {
         "instanceId": "cobalt-chloride",
-        "techniqueId": "equilibrium-trial-3d_b4fe5900",
+        "techniqueId": "equilibrium-trial-3d_968f77c4",
         "title": "Add chloride as 12 M hydrochloric acid",
         "techniqueTitle": "Stress an Equilibrium Mixture"
       },
       {
         "instanceId": "cobalt-hot",
-        "techniqueId": "heat-trial-3d",
+        "techniqueId": "heat-trial-3d_048b2410",
         "title": "Warm a portion in the hot bath",
         "techniqueTitle": "Heat an Equilibrium Mixture"
       },
       {
         "instanceId": "cobalt-cold",
-        "techniqueId": "cool-trial-3d",
+        "techniqueId": "cool-trial-3d_048b2410",
         "title": "Cobalt chloride in the ice-water bath",
         "techniqueTitle": "Cool an Equilibrium Mixture"
       },

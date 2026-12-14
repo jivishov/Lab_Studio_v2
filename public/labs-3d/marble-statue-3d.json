@@ -665,7 +665,7 @@
     },
     {
       "instanceId": "run-2m",
-      "techniqueId": "gas-collection-3d",
+      "techniqueId": "gas-collection-3d_6f6b7050",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -803,7 +803,7 @@
     },
     {
       "instanceId": "run-4m",
-      "techniqueId": "gas-collection-3d",
+      "techniqueId": "gas-collection-3d_c192a030",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -941,7 +941,7 @@
     },
     {
       "instanceId": "run-6m",
-      "techniqueId": "gas-collection-3d",
+      "techniqueId": "gas-collection-3d_13d74aab",
       "version": "1.0.0",
       "bindings": {
         "equipment": {

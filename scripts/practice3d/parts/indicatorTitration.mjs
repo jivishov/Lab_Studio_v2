@@ -68,7 +68,9 @@ const definition = technique({
   id: "indicator-titration-3d",
   title: "Titrate an Acid to an Indicator Endpoint",
   learningGoal: "Titrate a measured acid with the base in the burette to the first lasting faint pink, read the pH at that endpoint, and work out the acid's molarity.",
-  equipment: acidBaseTrialBench(item(ANALYTE_BOTTLE, "sample-bottle", "Unknown acid", { ...emptyContents(), ...UNKNOWN_ACID })),
+  // The bottle's name is a wording input: the vinegar's trials said "the unknown acid" (the fidelity review of
+  // 2026-12-14, F1). Its default is the name the part always had, so an experiment that leaves it is made as before.
+  equipment: acidBaseTrialBench(item(ANALYTE_BOTTLE, "sample-bottle", "{{word.analyte}}", { ...emptyContents(), ...UNKNOWN_ACID })),
   actions: trial.actions,
   nodes: trial.nodes,
   edges: trial.edges,
@@ -134,7 +136,7 @@ const built = partFrom(template, {
     { itemId: WASH, label: "the wash bottle" },
     { itemId: WASTE, label: "the waste beaker" },
   ],
-  words: [],
+  words: [{ id: "analyte", label: "the name on the bottle of acid, as the steps name it", defaultValue: "Unknown acid" }],
   materials: [
     { id: "titrant", label: "the titrant", type: "contents", accepts: ["solution"], defaultValue: materialOf(SODIUM_HYDROXIDE), items: [TITRANT_BOTTLE] },
     { id: "acid", label: "the acid", type: "contents", accepts: ["solution"], defaultValue: materialOf(UNKNOWN_ACID), items: [ANALYTE_BOTTLE] },

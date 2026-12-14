@@ -53,7 +53,9 @@ const definition = technique({
   id: "ph-curve-titration-3d",
   title: "Titrate an Acid and Record its pH Curve",
   learningGoal: "Titrate a measured acid with the base in the burette, reading the pH after every addition and on past the endpoint, then pick the equivalence volume from the curve and work out the acid's concentration.",
-  equipment: curveTrialBench(item(ANALYTE_BOTTLE, "sample-bottle", "Teacher-assigned beverage A", { ...emptyContents(), ...BEVERAGE_A })),
+  // The bottle's name is a wording input: a second beverage's trials said "beverage A" (the fidelity review of
+  // 2026-12-14, F1). Its default is the name the part always had, so an experiment that leaves it is made as before.
+  equipment: curveTrialBench(item(ANALYTE_BOTTLE, "sample-bottle", "{{word.analyte}}", { ...emptyContents(), ...BEVERAGE_A })),
   actions: trial.actions,
   nodes: trial.nodes,
   edges: trial.edges,
@@ -119,7 +121,7 @@ const built = partFrom(template, {
     { itemId: WASH, label: "the wash bottle" },
     { itemId: WASTE, label: "the waste beaker" },
   ],
-  words: [],
+  words: [{ id: "analyte", label: "the name on the bottle of acid, as the steps name it", defaultValue: "Teacher-assigned beverage A" }],
   materials: [
     { id: "titrant", label: "the titrant", type: "contents", accepts: ["solution"], defaultValue: materialOf(BEVERAGE_NAOH), items: [TITRANT_BOTTLE] },
     { id: "acid", label: "the acid", type: "contents", accepts: ["solution"], defaultValue: materialOf(BEVERAGE_A), items: [ANALYTE_BOTTLE] },
