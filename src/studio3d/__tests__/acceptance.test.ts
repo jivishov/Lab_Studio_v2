@@ -73,6 +73,12 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Exploring Acid-Base Titration Curves (acid-base-titration-curves): completes in 187 steps; 6 warnings",
     findings: unchecked(6),
   },
+  // S21-colour.
+  "blue1-calibration": { line: "ok   Blue #1 Calibration (blue1-calibration): completes in 107 steps", findings: [] },
+  "crystal-violet-calibration": { line: "ok   Crystal Violet Calibration (crystal-violet-calibration): completes in 66 steps", findings: [] },
+  "crystal-violet-standards": { line: "ok   Four Crystal Violet Standards (crystal-violet-standards): completes in 36 steps", findings: [] },
+  "crystal-violet-fading": { line: "ok   Crystal Violet Fading (crystal-violet-fading): completes in 108 steps", findings: [] },
+  "brass-colorimetry-3d": { line: "ok   Copper in Brass by Colorimetry (brass-colorimetry-3d): completes in 120 steps", findings: [] },
 };
 
 /** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */

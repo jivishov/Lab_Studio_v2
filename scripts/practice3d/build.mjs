@@ -106,7 +106,9 @@ const TWINS = [
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */
 const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water",
   // S21-titration (2026-12-14): saved during S19, shipped by the growth plan.
-  "acid-base-endpoint-titration", "beverage-acidity-titration", "hydrogen-peroxide-titration", "acid-base-titration-curves"];
+  "acid-base-endpoint-titration", "beverage-acidity-titration", "hydrogen-peroxide-titration", "acid-base-titration-curves",
+  // S21-colour (2026-12-14).
+  "blue1-calibration", "crystal-violet-calibration", "crystal-violet-standards", "crystal-violet-fading", "brass-colorimetry-3d"];
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const check = process.argv.includes("--check");

@@ -1,0 +1,881 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "blue1-calibration",
+  "title": "Blue #1 Calibration",
+  "description": "Make six Blue #1 standards from 2.31 micromolar stock, zero the spectrophotometer on the blank at 630 nm, read each standard's percent transmittance, and turn each reading into decimal transmittance and absorbance.",
+  "audience": "Chemistry students building the Blue #1 calibration for Spectroscopy of Blue #1 Dye in a Sports Drink.",
+  "learningGoals": [
+    "Prepare six 10 mL Blue #1 standards from 2.31 micromolar stock.",
+    "Measure stock and water in a graduated cylinder, mix each standard by inverting its stoppered tube, and work out its concentration with M1V1 = M2V2.",
+    "Zero the spectrophotometer on the blank at 630 nm, read each standard's percent transmittance in its own cuvette, and convert it to decimal transmittance and absorbance."
+  ],
+  "safetyNotes": [
+    "Treat food dye and sports drink as laboratory samples; do not consume them.",
+    "Follow instructor-provided baseline PPE, instrument, cuvette, and cleanup directions."
+  ],
+  "bench": [
+    {
+      "id": "blue1-stock-bottle-1",
+      "definitionId": "sample-bottle",
+      "label": "2.31 micromolar Blue #1 stock",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Blue #1 solution",
+        "volumeMl": 34,
+        "solutes": [
+          {
+            "id": "blue-1",
+            "label": "Blue #1",
+            "amount": 7.854e-8,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "blue-dye-solution"
+      }
+    },
+    {
+      "id": "water-bottle-1",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "volumeMl": 50,
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid"
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-10ml",
+      "label": "10 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-8-2-tube",
+      "definitionId": "test-tube",
+      "label": "8 mL stock / 2 mL water standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-8-2-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "8 mL stock / 2 mL water tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-6-4-tube",
+      "definitionId": "test-tube",
+      "label": "6 mL stock / 4 mL water standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-6-4-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "6 mL stock / 4 mL water tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-4-6-tube",
+      "definitionId": "test-tube",
+      "label": "4 mL stock / 6 mL water standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-4-6-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "4 mL stock / 6 mL water tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-3-7-tube",
+      "definitionId": "test-tube",
+      "label": "3 mL stock / 7 mL water standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-3-7-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "3 mL stock / 7 mL water tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-2-8-tube",
+      "definitionId": "test-tube",
+      "label": "2 mL stock / 8 mL water standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-2-8-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "2 mL stock / 8 mL water tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-1-9-tube",
+      "definitionId": "test-tube",
+      "label": "1 mL stock / 9 mL water standard tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-1-9-stopper",
+      "definitionId": "rubber-stopper-set",
+      "label": "1 mL stock / 9 mL water tube stopper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "spectrophotometer-1",
+      "definitionId": "spectrophotometer",
+      "label": "Spectrophotometer",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "blank-cuvette-1",
+      "definitionId": "cuvette",
+      "label": "Teacher-approved blank",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Teacher-approved blank",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 3
+      }
+    },
+    {
+      "id": "standard-8-2-cuvette",
+      "definitionId": "cuvette",
+      "label": "8 mL stock / 2 mL water cuvette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-6-4-cuvette",
+      "definitionId": "cuvette",
+      "label": "6 mL stock / 4 mL water cuvette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-4-6-cuvette",
+      "definitionId": "cuvette",
+      "label": "4 mL stock / 6 mL water cuvette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-3-7-cuvette",
+      "definitionId": "cuvette",
+      "label": "3 mL stock / 7 mL water cuvette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-2-8-cuvette",
+      "definitionId": "cuvette",
+      "label": "2 mL stock / 8 mL water cuvette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "standard-1-9-cuvette",
+      "definitionId": "cuvette",
+      "label": "1 mL stock / 9 mL water cuvette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "standard-8-2",
+      "title": "Make the 8 mL stock / 2 mL water standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-8-2-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "blue1-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-8-2-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 8,
+        "waterVolumeMl": 2,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.00000231
+      },
+      "words": {
+        "stock": "Blue #1 solution"
+      }
+    },
+    {
+      "instanceId": "standard-6-4",
+      "title": "Make the 6 mL stock / 4 mL water standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-6-4-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "blue1-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-6-4-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 6,
+        "waterVolumeMl": 4,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.00000231
+      },
+      "words": {
+        "stock": "Blue #1 solution"
+      }
+    },
+    {
+      "instanceId": "standard-4-6",
+      "title": "Make the 4 mL stock / 6 mL water standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-4-6-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "blue1-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-4-6-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 4,
+        "waterVolumeMl": 6,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.00000231
+      },
+      "words": {
+        "stock": "Blue #1 solution"
+      }
+    },
+    {
+      "instanceId": "standard-3-7",
+      "title": "Make the 3 mL stock / 7 mL water standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-3-7-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "blue1-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-3-7-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 3,
+        "waterVolumeMl": 7,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.00000231
+      },
+      "words": {
+        "stock": "Blue #1 solution"
+      }
+    },
+    {
+      "instanceId": "standard-2-8",
+      "title": "Make the 2 mL stock / 8 mL water standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-2-8-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "blue1-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-2-8-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 2,
+        "waterVolumeMl": 8,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.00000231
+      },
+      "words": {
+        "stock": "Blue #1 solution"
+      }
+    },
+    {
+      "instanceId": "standard-1-9",
+      "title": "Make the 1 mL stock / 9 mL water standard",
+      "part": "measured-dilution-3d",
+      "items": {
+        "standard-tube-1": "standard-1-9-tube",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stock-bottle-1": "blue1-stock-bottle-1",
+        "wash-bottle-1": "water-bottle-1",
+        "tube-stopper-1": "standard-1-9-stopper"
+      },
+      "values": {
+        "stockVolumeMl": 1,
+        "waterVolumeMl": 9,
+        "finalVolumeMl": 10,
+        "stockConcentrationM": 0.00000231
+      },
+      "words": {
+        "stock": "Blue #1 solution"
+      }
+    },
+    {
+      "instanceId": "blank",
+      "title": "Zero the spectrophotometer on the blank",
+      "part": "photometer-blank-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1"
+      },
+      "values": {
+        "wavelengthNm": 630,
+        "zeroNotebookTag": "photometer-blanked"
+      }
+    },
+    {
+      "instanceId": "read-8-2",
+      "title": "Read the 8 mL stock / 2 mL water standard",
+      "part": "photometer-transmittance-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "sample-tube-1": "standard-8-2-tube",
+        "sample-cuvette-1": "standard-8-2-cuvette",
+        "sample-stopper-1": "standard-8-2-stopper"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "percentTransmittanceReading": 58
+      },
+      "words": {
+        "sample": "1.848 micromolar standard"
+      },
+      "receivesStoppered": true
+    },
+    {
+      "instanceId": "read-6-4",
+      "title": "Read the 6 mL stock / 4 mL water standard",
+      "part": "photometer-transmittance-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "sample-tube-1": "standard-6-4-tube",
+        "sample-cuvette-1": "standard-6-4-cuvette",
+        "sample-stopper-1": "standard-6-4-stopper"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "percentTransmittanceReading": 65.1
+      },
+      "words": {
+        "sample": "1.386 micromolar standard"
+      },
+      "receivesStoppered": true
+    },
+    {
+      "instanceId": "read-4-6",
+      "title": "Read the 4 mL stock / 6 mL water standard",
+      "part": "photometer-transmittance-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "sample-tube-1": "standard-4-6-tube",
+        "sample-cuvette-1": "standard-4-6-cuvette",
+        "sample-stopper-1": "standard-4-6-stopper"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "percentTransmittanceReading": 77
+      },
+      "words": {
+        "sample": "0.924 micromolar standard"
+      },
+      "receivesStoppered": true
+    },
+    {
+      "instanceId": "read-3-7",
+      "title": "Read the 3 mL stock / 7 mL water standard",
+      "part": "photometer-transmittance-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "sample-tube-1": "standard-3-7-tube",
+        "sample-cuvette-1": "standard-3-7-cuvette",
+        "sample-stopper-1": "standard-3-7-stopper"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "percentTransmittanceReading": 81
+      },
+      "words": {
+        "sample": "0.693 micromolar standard"
+      },
+      "receivesStoppered": true
+    },
+    {
+      "instanceId": "read-2-8",
+      "title": "Read the 2 mL stock / 8 mL water standard",
+      "part": "photometer-transmittance-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "sample-tube-1": "standard-2-8-tube",
+        "sample-cuvette-1": "standard-2-8-cuvette",
+        "sample-stopper-1": "standard-2-8-stopper"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "percentTransmittanceReading": 87
+      },
+      "words": {
+        "sample": "0.462 micromolar standard"
+      },
+      "receivesStoppered": true
+    },
+    {
+      "instanceId": "read-1-9",
+      "title": "Read the 1 mL stock / 9 mL water standard",
+      "part": "photometer-transmittance-3d",
+      "items": {
+        "spectrophotometer-1": "spectrophotometer-1",
+        "blank-cuvette-1": "blank-cuvette-1",
+        "sample-tube-1": "standard-1-9-tube",
+        "sample-cuvette-1": "standard-1-9-cuvette",
+        "sample-stopper-1": "standard-1-9-stopper"
+      },
+      "values": {
+        "wavelengthMeasurementId": {
+          "from": {
+            "part": "blank",
+            "output": "wavelength"
+          }
+        },
+        "zeroNotebookTag": "photometer-blanked",
+        "percentTransmittanceReading": 95
+      },
+      "words": {
+        "sample": "0.231 micromolar standard"
+      },
+      "receivesStoppered": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "conversions",
+      "title": "Turn each reading into decimal transmittance and absorbance",
+      "after": "read-1-9",
+      "steps": [
+        {
+          "kind": "calculation",
+          "id": "decimal-t-8-2",
+          "title": "Turn the 8 mL stock / 2 mL water standard's %T into decimal transmittance",
+          "description": "Divide the recorded percent transmittance by 100: T = (%T)/100.",
+          "parameters": {
+            "calculationId": "decimal-t-8-2",
+            "template": "decimalTransmittance",
+            "percentTransmittanceMeasurementId": {
+              "from": {
+                "part": "read-8-2",
+                "output": "percent-transmittance"
+              }
+            },
+            "unit": "T",
+            "tolerance": 0,
+            "formula": "T=(%T)/100",
+            "sourceQuantity": "percentTransmittance",
+            "resultQuantity": "decimalTransmittance"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "absorbance-8-2",
+          "title": "Work out the 8 mL stock / 2 mL water standard's absorbance",
+          "description": "Take the negative base-10 logarithm of the decimal transmittance: A = -log T.",
+          "parameters": {
+            "calculationId": "absorbance-8-2",
+            "template": "absorbanceFromDecimalT",
+            "decimalTransmittanceCalculationId": "decimal-t-8-2",
+            "unit": "absorbance",
+            "tolerance": 0.0001,
+            "formula": "A=-log10(T)",
+            "sourceQuantity": "decimalTransmittance",
+            "resultQuantity": "absorbance"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "decimal-t-6-4",
+          "title": "Turn the 6 mL stock / 4 mL water standard's %T into decimal transmittance",
+          "description": "Divide the recorded percent transmittance by 100: T = (%T)/100.",
+          "parameters": {
+            "calculationId": "decimal-t-6-4",
+            "template": "decimalTransmittance",
+            "percentTransmittanceMeasurementId": {
+              "from": {
+                "part": "read-6-4",
+                "output": "percent-transmittance"
+              }
+            },
+            "unit": "T",
+            "tolerance": 0,
+            "formula": "T=(%T)/100",
+            "sourceQuantity": "percentTransmittance",
+            "resultQuantity": "decimalTransmittance"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "absorbance-6-4",
+          "title": "Work out the 6 mL stock / 4 mL water standard's absorbance",
+          "description": "Take the negative base-10 logarithm of the decimal transmittance: A = -log T.",
+          "parameters": {
+            "calculationId": "absorbance-6-4",
+            "template": "absorbanceFromDecimalT",
+            "decimalTransmittanceCalculationId": "decimal-t-6-4",
+            "unit": "absorbance",
+            "tolerance": 0.0001,
+            "formula": "A=-log10(T)",
+            "sourceQuantity": "decimalTransmittance",
+            "resultQuantity": "absorbance"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "decimal-t-4-6",
+          "title": "Turn the 4 mL stock / 6 mL water standard's %T into decimal transmittance",
+          "description": "Divide the recorded percent transmittance by 100: T = (%T)/100.",
+          "parameters": {
+            "calculationId": "decimal-t-4-6",
+            "template": "decimalTransmittance",
+            "percentTransmittanceMeasurementId": {
+              "from": {
+                "part": "read-4-6",
+                "output": "percent-transmittance"
+              }
+            },
+            "unit": "T",
+            "tolerance": 0,
+            "formula": "T=(%T)/100",
+            "sourceQuantity": "percentTransmittance",
+            "resultQuantity": "decimalTransmittance"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "absorbance-4-6",
+          "title": "Work out the 4 mL stock / 6 mL water standard's absorbance",
+          "description": "Take the negative base-10 logarithm of the decimal transmittance: A = -log T.",
+          "parameters": {
+            "calculationId": "absorbance-4-6",
+            "template": "absorbanceFromDecimalT",
+            "decimalTransmittanceCalculationId": "decimal-t-4-6",
+            "unit": "absorbance",
+            "tolerance": 0.0001,
+            "formula": "A=-log10(T)",
+            "sourceQuantity": "decimalTransmittance",
+            "resultQuantity": "absorbance"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "decimal-t-3-7",
+          "title": "Turn the 3 mL stock / 7 mL water standard's %T into decimal transmittance",
+          "description": "Divide the recorded percent transmittance by 100: T = (%T)/100.",
+          "parameters": {
+            "calculationId": "decimal-t-3-7",
+            "template": "decimalTransmittance",
+            "percentTransmittanceMeasurementId": {
+              "from": {
+                "part": "read-3-7",
+                "output": "percent-transmittance"
+              }
+            },
+            "unit": "T",
+            "tolerance": 0,
+            "formula": "T=(%T)/100",
+            "sourceQuantity": "percentTransmittance",
+            "resultQuantity": "decimalTransmittance"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "absorbance-3-7",
+          "title": "Work out the 3 mL stock / 7 mL water standard's absorbance",
+          "description": "Take the negative base-10 logarithm of the decimal transmittance: A = -log T.",
+          "parameters": {
+            "calculationId": "absorbance-3-7",
+            "template": "absorbanceFromDecimalT",
+            "decimalTransmittanceCalculationId": "decimal-t-3-7",
+            "unit": "absorbance",
+            "tolerance": 0.0001,
+            "formula": "A=-log10(T)",
+            "sourceQuantity": "decimalTransmittance",
+            "resultQuantity": "absorbance"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "decimal-t-2-8",
+          "title": "Turn the 2 mL stock / 8 mL water standard's %T into decimal transmittance",
+          "description": "Divide the recorded percent transmittance by 100: T = (%T)/100.",
+          "parameters": {
+            "calculationId": "decimal-t-2-8",
+            "template": "decimalTransmittance",
+            "percentTransmittanceMeasurementId": {
+              "from": {
+                "part": "read-2-8",
+                "output": "percent-transmittance"
+              }
+            },
+            "unit": "T",
+            "tolerance": 0,
+            "formula": "T=(%T)/100",
+            "sourceQuantity": "percentTransmittance",
+            "resultQuantity": "decimalTransmittance"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "absorbance-2-8",
+          "title": "Work out the 2 mL stock / 8 mL water standard's absorbance",
+          "description": "Take the negative base-10 logarithm of the decimal transmittance: A = -log T.",
+          "parameters": {
+            "calculationId": "absorbance-2-8",
+            "template": "absorbanceFromDecimalT",
+            "decimalTransmittanceCalculationId": "decimal-t-2-8",
+            "unit": "absorbance",
+            "tolerance": 0.0001,
+            "formula": "A=-log10(T)",
+            "sourceQuantity": "decimalTransmittance",
+            "resultQuantity": "absorbance"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "decimal-t-1-9",
+          "title": "Turn the 1 mL stock / 9 mL water standard's %T into decimal transmittance",
+          "description": "Divide the recorded percent transmittance by 100: T = (%T)/100.",
+          "parameters": {
+            "calculationId": "decimal-t-1-9",
+            "template": "decimalTransmittance",
+            "percentTransmittanceMeasurementId": {
+              "from": {
+                "part": "read-1-9",
+                "output": "percent-transmittance"
+              }
+            },
+            "unit": "T",
+            "tolerance": 0,
+            "formula": "T=(%T)/100",
+            "sourceQuantity": "percentTransmittance",
+            "resultQuantity": "decimalTransmittance"
+          }
+        },
+        {
+          "kind": "calculation",
+          "id": "absorbance-1-9",
+          "title": "Work out the 1 mL stock / 9 mL water standard's absorbance",
+          "description": "Take the negative base-10 logarithm of the decimal transmittance: A = -log T.",
+          "parameters": {
+            "calculationId": "absorbance-1-9",
+            "template": "absorbanceFromDecimalT",
+            "decimalTransmittanceCalculationId": "decimal-t-1-9",
+            "unit": "absorbance",
+            "tolerance": 0.0001,
+            "formula": "A=-log10(T)",
+            "sourceQuantity": "decimalTransmittance",
+            "resultQuantity": "absorbance"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [],
+  "rules": []
+}

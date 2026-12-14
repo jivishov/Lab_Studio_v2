@@ -1212,5 +1212,529 @@
     ],
     "setup": [],
     "rules": []
+  },
+  {
+    "id": "blue1-calibration",
+    "title": "Blue #1 Calibration",
+    "description": "Make six Blue #1 standards from 2.31 micromolar stock, zero the spectrophotometer on the blank at 630 nm, read each standard's percent transmittance, and turn each reading into decimal transmittance and absorbance.",
+    "file": "blue1-calibration.json",
+    "parts": [
+      {
+        "instanceId": "standard-8-2",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 8 mL stock / 2 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-6-4",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 6 mL stock / 4 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-4-6",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 4 mL stock / 6 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-3-7",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 3 mL stock / 7 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-2-8",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 2 mL stock / 8 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-1-9",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 1 mL stock / 9 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "blank",
+        "techniqueId": "photometer-blank-3d",
+        "title": "Zero the spectrophotometer on the blank",
+        "techniqueTitle": "Blank the Spectrophotometer"
+      },
+      {
+        "instanceId": "read-8-2",
+        "techniqueId": "photometer-transmittance-3d_0e5fbd4e",
+        "title": "Read the 8 mL stock / 2 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "read-6-4",
+        "techniqueId": "photometer-transmittance-3d_a23d1f27",
+        "title": "Read the 6 mL stock / 4 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "read-4-6",
+        "techniqueId": "photometer-transmittance-3d_93dd8162",
+        "title": "Read the 4 mL stock / 6 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "read-3-7",
+        "techniqueId": "photometer-transmittance-3d_f9613f91",
+        "title": "Read the 3 mL stock / 7 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "read-2-8",
+        "techniqueId": "photometer-transmittance-3d_340055df",
+        "title": "Read the 2 mL stock / 8 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "read-1-9",
+        "techniqueId": "photometer-transmittance-3d_8db47321",
+        "title": "Read the 1 mL stock / 9 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "conversions",
+        "title": "Turn each reading into decimal transmittance and absorbance",
+        "nodeIds": [
+          "decimal-t-8-2-node",
+          "absorbance-8-2-node",
+          "decimal-t-6-4-node",
+          "absorbance-6-4-node",
+          "decimal-t-4-6-node",
+          "absorbance-4-6-node",
+          "decimal-t-3-7-node",
+          "absorbance-3-7-node",
+          "decimal-t-2-8-node",
+          "absorbance-2-8-node",
+          "decimal-t-1-9-node",
+          "absorbance-1-9-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": []
+  },
+  {
+    "id": "crystal-violet-calibration",
+    "title": "Crystal Violet Calibration",
+    "description": "Make the four crystal violet standards of the shipped dilution series, 5, 10, 15 and 20 micromolar, zero the spectrophotometer on the blank, read each standard's absorbance, and fit absorbance against concentration. The spectrophotometer shows your teacher's simulator calibration profile, read at 590 nm, crystal violet's peak. Real crystal violet absorbs two to three times as strongly there, so the profile keeps every reading at or under 1.",
+    "file": "crystal-violet-calibration.json",
+    "parts": [
+      {
+        "instanceId": "standard-05",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 5 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-10",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 10 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-15",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 15 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-20",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 20 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "blank",
+        "techniqueId": "photometer-blank-3d",
+        "title": "Zero the spectrophotometer on the blank",
+        "techniqueTitle": "Blank the Spectrophotometer"
+      },
+      {
+        "instanceId": "read-05",
+        "techniqueId": "photometer-reading-3d_93dd8162",
+        "title": "Read the 5 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-10",
+        "techniqueId": "photometer-reading-3d_e6334b44",
+        "title": "Read the 10 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-15",
+        "techniqueId": "photometer-reading-3d_e5bb1689",
+        "title": "Read the 15 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-20",
+        "techniqueId": "photometer-reading-3d_58cc6c7d",
+        "title": "Read the 20 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "calibration",
+        "title": "Fit the calibration line",
+        "nodeIds": [
+          "fit-calibration-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": []
+  },
+  {
+    "id": "crystal-violet-standards",
+    "title": "Four Crystal Violet Standards",
+    "description": "Make the four crystal violet standards of the shipped dilution series, 5, 10, 15 and 20 micromolar, each from measured volumes of 25.0 micromolar stock and distilled water, 10. mL in its own test tube.",
+    "file": "crystal-violet-standards.json",
+    "parts": [
+      {
+        "instanceId": "standard-05",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 5 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-10",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 10 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-15",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 15 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-20",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 20 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      }
+    ],
+    "setup": [],
+    "rules": []
+  },
+  {
+    "id": "crystal-violet-fading",
+    "title": "Crystal Violet Fading",
+    "description": "Make four crystal violet standards and fit the calibration line, then start the fading with sodium hydroxide, read the absorbance every 30 s from 15 s to 225 s, and compare the integrated rate-law plots to find the order and k*. The spectrophotometer shows your teacher's simulator calibration profile, read at 590 nm, crystal violet's peak. Real crystal violet absorbs two to three times as strongly there, so the profile keeps every reading at or under 1.",
+    "file": "crystal-violet-fading.json",
+    "parts": [
+      {
+        "instanceId": "standard-05",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 5 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-10",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 10 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-15",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 15 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-20",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 20 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "blank",
+        "techniqueId": "photometer-blank-3d",
+        "title": "Zero the spectrophotometer on the blank",
+        "techniqueTitle": "Blank the Spectrophotometer"
+      },
+      {
+        "instanceId": "read-05",
+        "techniqueId": "photometer-reading-3d_93dd8162",
+        "title": "Read the 5 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-10",
+        "techniqueId": "photometer-reading-3d_e6334b44",
+        "title": "Read the 10 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-15",
+        "techniqueId": "photometer-reading-3d_e5bb1689",
+        "title": "Read the 15 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-20",
+        "techniqueId": "photometer-reading-3d_58cc6c7d",
+        "title": "Read the 20 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "calibration",
+        "title": "Fit the calibration line",
+        "nodeIds": [
+          "fit-calibration-node"
+        ]
+      },
+      {
+        "instanceId": "start-fading",
+        "techniqueId": "timed-reaction-3d",
+        "title": "Start the fading",
+        "techniqueTitle": "Start a Timed Reaction"
+      },
+      {
+        "instanceId": "reading-1",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 15 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-2",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 45 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-3",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 75 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-4",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 105 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-5",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 135 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-6",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 165 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-7",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 195 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-8",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 225 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "rate-law",
+        "title": "Find the rate law",
+        "nodeIds": [
+          "concentration-series-node",
+          "zero-order-node",
+          "first-order-node",
+          "second-order-node",
+          "compare-fits-node",
+          "order-w-node",
+          "k-star-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": []
+  },
+  {
+    "id": "brass-colorimetry-3d",
+    "title": "Copper in Brass by Colorimetry",
+    "description": "Weigh a brass sample for your teacher to dissolve in nitric acid in the fume hood, rinse the diluted solution into a 100 mL volumetric flask, make five copper(II) standards, read them and the unknown at 635 nm, and work out the brass's percent copper from the calibration line.",
+    "file": "brass-colorimetry-3d.json",
+    "parts": [
+      {
+        "instanceId": "safety",
+        "title": "Safety first",
+        "nodeIds": [
+          "safety-ppe-node",
+          "safety-hazards-node",
+          "safety-hood-node",
+          "propose-wavelength-node",
+          "approve-wavelength-node"
+        ]
+      },
+      {
+        "instanceId": "weigh-brass",
+        "techniqueId": "weighing-3d_0bd624bf",
+        "title": "Weigh the brass",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "acid",
+        "title": "Plan the acid",
+        "nodeIds": [
+          "minimum-acid-volume-node",
+          "approve-acid-node"
+        ]
+      },
+      {
+        "instanceId": "transfer",
+        "techniqueId": "quantitative-transfer-3d_5628695f",
+        "title": "Rinse the copper solution into the volumetric flask",
+        "techniqueTitle": "Rinse a Solution into a Volumetric Flask"
+      },
+      {
+        "instanceId": "portion-unknown",
+        "techniqueId": "measured-portion-3d_81ccc76a",
+        "title": "Pour 10 mL of the unknown into its tube",
+        "techniqueTitle": "Pour a Measured Portion into a Test Tube"
+      },
+      {
+        "instanceId": "standards",
+        "title": "Plan the standards",
+        "nodeIds": [
+          "plan-standards-node",
+          "approve-standards-node"
+        ]
+      },
+      {
+        "instanceId": "standard-0400",
+        "techniqueId": "measured-portion-3d",
+        "title": "Pour 10 mL of the 0.400 M standard into its tube",
+        "techniqueTitle": "Pour a Measured Portion into a Test Tube"
+      },
+      {
+        "instanceId": "standard-0320",
+        "techniqueId": "measured-dilution-molar-3d",
+        "title": "Make the 0.320 M standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes (mol/L)"
+      },
+      {
+        "instanceId": "standard-0240",
+        "techniqueId": "measured-dilution-molar-3d",
+        "title": "Make the 0.240 M standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes (mol/L)"
+      },
+      {
+        "instanceId": "standard-0160",
+        "techniqueId": "measured-dilution-molar-3d",
+        "title": "Make the 0.160 M standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes (mol/L)"
+      },
+      {
+        "instanceId": "standard-0080",
+        "techniqueId": "measured-dilution-molar-3d",
+        "title": "Make the 0.0800 M standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes (mol/L)"
+      },
+      {
+        "instanceId": "blank",
+        "techniqueId": "photometer-blank-3d",
+        "title": "Zero the spectrophotometer on the blank",
+        "techniqueTitle": "Blank the Spectrophotometer"
+      },
+      {
+        "instanceId": "read-0080",
+        "techniqueId": "photometer-reading-3d_693f27f3",
+        "title": "Read the 0.0800 M standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-0160",
+        "techniqueId": "photometer-reading-3d_71e6f33c",
+        "title": "Read the 0.160 M standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-0240",
+        "techniqueId": "photometer-reading-3d_c15eca7f",
+        "title": "Read the 0.240 M standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-0320",
+        "techniqueId": "photometer-reading-3d_cc6881ee",
+        "title": "Read the 0.320 M standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-0400",
+        "techniqueId": "photometer-reading-3d_cb58e351",
+        "title": "Read the 0.400 M standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-unknown",
+        "techniqueId": "photometer-reading-3d_761bdd6f",
+        "title": "Read the unknown",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "analysis",
+        "title": "Work out the copper",
+        "nodeIds": [
+          "calibration-slope-node",
+          "calibration-intercept-node",
+          "calibration-r-squared-node",
+          "unknown-molarity-node",
+          "copper-mass-node",
+          "copper-percent-node",
+          "accuracy-node",
+          "waste-node",
+          "approve-disposal-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "brassMassG",
+        "label": "Brass to weigh (planned)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 1.5,
+        "min": 0.5,
+        "max": 2,
+        "help": "About this much is tapped onto the boat. Emil's copperinbrass app and the 2D lab use 1.500 g of 70% brass.",
+        "targets": [
+          {
+            "instanceId": "weigh-brass",
+            "slotId": "solidMassG"
+          }
+        ]
+      },
+      {
+        "id": "wavelengthNm",
+        "label": "Approved wavelength",
+        "unit": "nm",
+        "kind": "number",
+        "defaultValue": 635,
+        "min": 400,
+        "max": 700,
+        "help": "Copper(II)'s band peaks near 800 nm, where these standards would read far above 1.00; at 635 nm, on the side of the band, the 0.400 M standard reads 0.887.",
+        "targets": [
+          {
+            "instanceId": "blank",
+            "slotId": "wavelengthNm"
+          }
+        ]
+      }
+    ],
+    "rules": []
   }
 ]

@@ -54,5 +54,40 @@
     "benchItems": 10,
     "completedSteps": 187,
     "endState": "8aae82967f322e0de33b9bf13db2401fb91b855df13977e0bd1e0a44ba38964a"
+  },
+  "blue1-calibration": {
+    "sha256": "60a795ca867dc4904f4d2c1a5b700cac052e15d5b41197a1e1dbbc7a875ce301",
+    "steps": 107,
+    "benchItems": 23,
+    "completedSteps": 107,
+    "endState": "82f2ce96699c0099e4391e445ce162a79309aee95dde3cb60171f942600b06cb"
+  },
+  "crystal-violet-calibration": {
+    "sha256": "14ecc62c05f427ae61029a6beb734df8459c0086cbf43d7abc22075246afe399",
+    "steps": 66,
+    "benchItems": 17,
+    "completedSteps": 66,
+    "endState": "b7690cb324b2b32532f7f648b80c50f832ab26fcbc5e3ca668ba15f39985310a"
+  },
+  "crystal-violet-standards": {
+    "sha256": "a1b4be28caa11c6458e00cc05921ffe57ccdc1d84d9eae2979521668c489c666",
+    "steps": 36,
+    "benchItems": 11,
+    "completedSteps": 36,
+    "endState": "7abe457c5adf2cdade67bfb19a255ef3dedba44f14c5117b298bbd63745df380"
+  },
+  "crystal-violet-fading": {
+    "sha256": "c123dcf057dd907226843c7932c36f20b5749aa91be2a584089c080410e23054",
+    "steps": 108,
+    "benchItems": 23,
+    "completedSteps": 108,
+    "endState": "9529f612b568dd58d2a8ec4229c838f637d2c2919f16e85cfbd33b45ce539174"
+  },
+  "brass-colorimetry-3d": {
+    "sha256": "25ecd9e93183ae1ec853ac030f93ecea7059eedbf1ad05a3774b0e04d2a1cd15",
+    "steps": 120,
+    "benchItems": 31,
+    "completedSteps": 120,
+    "endState": "e8c694999acb96d03abdf720b6079ce29c5527f350f1595eae9a37fda90d5c7a"
   }
 }
