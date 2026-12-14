@@ -439,6 +439,8 @@
 .s3d-fieldwords > summary { cursor: pointer; width: fit-content; }
 .s3d-fieldwords__body { display: grid; gap: 8px; margin-top: 6px; }
 .s3d-fieldwords__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+/* Up and down the page, so the fields can follow the worksheet's order (S11 friction 9). */
+.s3d-fieldorder { display: flex; justify-content: flex-end; gap: 2px; margin-top: 2px; }
 /* The rules the "Before you start" page checks, each with its sum, and the form that adds one (S11). */
 .s3d-rulelist { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 2px; font-size: 13px; }
 .s3d-rulelist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 6px 0; border-bottom: 1px solid var(--line); }

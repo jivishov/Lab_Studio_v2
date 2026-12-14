@@ -9,7 +9,7 @@ import { CommitField, InspectorShell, Section, type InspectorTab } from "../Insp
 import { Thumbnail } from "../LibraryPanel";
 import { SlotControl, SlotField } from "../SetupSlotsForm";
 import {
-  addRule, exposeValue, movePart, removeBenchItem, removePart, removeRule, removeStepGroup, renamePart, setExperimentInfo, setFieldWords, setSetupField,
+  addRule, exposeValue, movePart, moveSetupField, removeBenchItem, removePart, removeRule, removeStepGroup, renamePart, setExperimentInfo, setFieldWords, setSetupField,
   startingValue, startWorkingOut, stopWorkingOut, unexposeValue, unusedBenchItems, workOutFrom, type FieldWords, type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
@@ -433,7 +433,7 @@ const RunOutline = ({ experiment, cards }: { experiment: ExperimentController; c
   );
 };
 
-const SetupFieldView = ({ experiment, field }: { experiment: ExperimentController; field: DocumentSetupField }) => {
+const SetupFieldView = ({ experiment, field, index, count }: { experiment: ExperimentController; field: DocumentSetupField; index: number; count: number }) => {
   const id = `xsetup-${field.id}`;
   const uses = fieldUses(experiment.document, field.id);
   const text: SetupFieldText = {
@@ -455,6 +455,15 @@ const SetupFieldView = ({ experiment, field }: { experiment: ExperimentControlle
           onCommit={(value) => experiment.edit(`Set ${field.label} to ${String(value)}${field.unit ? ` ${field.unit}` : ""}`,
             (current) => setSetupField(current, field.id, { defaultValue: value as number | string }))} />
       </SlotField>
+      {count > 1 ? (
+        // The page lists its fields in the order they were ticked; these put them in the worksheet's order (S11 friction 9).
+        <div className="s3d-fieldorder">
+          <button type="button" className="s3d-button s3d-button--icon s3d-button--quiet" disabled={index === 0} aria-label={`Move ${field.label} up the page`} title="Up the page"
+            onClick={() => experiment.edit(`Move ${field.label} up the “Before you start” page`, (current) => moveSetupField(current, field.id, index - 1))}><Icon name="chevron-up" /></button>
+          <button type="button" className="s3d-button s3d-button--icon s3d-button--quiet" disabled={index === count - 1} aria-label={`Move ${field.label} down the page`} title="Down the page"
+            onClick={() => experiment.edit(`Move ${field.label} down the “Before you start” page`, (current) => moveSetupField(current, field.id, index + 1))}><Icon name="chevron-down" /></button>
+        </div>
+      ) : null}
       <details className="s3d-fieldwords">
         <summary>Name, unit, limits and help</summary>
         <div className="s3d-fieldwords__body" key={refused}>
@@ -614,7 +623,7 @@ export const ExperimentSetup = ({ experiment }: { experiment: ExperimentControll
           ? <p className="s3d-small">Nothing is set before class yet. Tick “The teacher can change this before class” beside a part's value to put it here.</p>
           : <p className="s3d-small">What the teacher sees before class, with the values the experiment starts from.</p>}
         <div className="s3d-setup-form">
-          {document.setup.map((field) => <SetupFieldView key={field.id} experiment={experiment} field={field} />)}
+          {document.setup.map((field, index) => <SetupFieldView key={field.id} experiment={experiment} field={field} index={index} count={document.setup.length} />)}
         </div>
         {document.setup.length || document.rules.length ? <RulesEditor experiment={experiment} /> : null}
       </Section>

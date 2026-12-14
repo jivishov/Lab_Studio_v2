@@ -27,6 +27,7 @@ import {
   jobRefusal,
   liquidLooks,
   movePart,
+  moveSetupField,
   newItemForJob,
   newPartId,
   placeOnCanvas,
@@ -1255,6 +1256,23 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
     expect(renamed.setup[0]).toMatchObject({ label: "Water sample", min: 5, max: 25, defaultValue: 30 });
     expect(() => setFieldWords(outside, sample.id, { label: "Water sample", unit: "mL", min: 5, max: 28 })).toThrow(/starts at 30, outside the new limits/);
     expect(setFieldWords(outside, sample.id, { label: "Water sample", unit: "mL", min: 5, max: 30 }).setup[0]).toMatchObject({ max: 30 });
+  });
+
+  it("moves a field up or down the \"Before you start\" page, keeping its words, limits and rules (S11 friction 9)", async () => {
+    const document = frozen(await shipped("hard-water-demo"));
+    const ids = document.setup.map((field) => field.id);
+    expect(ids.length).toBeGreaterThan(2);
+    const last = ids.at(-1)!;
+    const moved = frozen(moveSetupField(document, last, 0));
+    expect(moved.setup.map((field) => field.id)).toEqual([last, ...ids.slice(0, -1)]);
+    expect(moved.setup[0]).toEqual(document.setup.at(-1));
+    expect(moved.rules).toEqual(document.rules);
+    expect((await (await library()).check(moved)).diagnostics).toEqual([]);
+    // Down one, past the end, and to where it already is.
+    expect(moveSetupField(document, ids[0]!, 1).setup.map((field) => field.id)).toEqual([ids[1], ids[0], ...ids.slice(2)]);
+    expect(moveSetupField(document, ids[0]!, 99).setup.map((field) => field.id)).toEqual([...ids.slice(1), ids[0]]);
+    expect(moveSetupField(document, ids[1]!, 1)).toBe(document);
+    expect(() => moveSetupField(document, "nothing", 0)).toThrow(/has no field "nothing"/);
   });
 });
 

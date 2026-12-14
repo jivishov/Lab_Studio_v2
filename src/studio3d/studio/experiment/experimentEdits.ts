@@ -474,6 +474,20 @@ export const setFieldWords = (document: ExperimentDocument, fieldId: string, wor
   return { ...document, setup: document.setup.map((entry) => (entry === field ? next : entry)) };
 };
 
+/**
+ * Moves a field to `index` on the "Before you start" page, so the page can follow the worksheet's order whatever order
+ * the values were ticked in (S11 friction 9). The fields keep their words, limits and values, and the rules are left
+ * as they are: a rule names its fields by id.
+ */
+export const moveSetupField = (document: ExperimentDocument, fieldId: string, index: number): ExperimentDocument => {
+  const field = document.setup.find((entry) => entry.id === fieldId) ?? refuse(`The "Before you start" page has no field "${fieldId}".`);
+  const setup = document.setup.filter((entry) => entry !== field);
+  const at = Math.max(0, Math.min(index, setup.length));
+  if (document.setup.indexOf(field) === at) return document;
+  setup.splice(at, 0, field);
+  return { ...document, setup };
+};
+
 /** Changes a field on the "Before you start" page: its label, unit, limits, help or starting value. */
 export const setSetupField = (document: ExperimentDocument, fieldId: string, patch: Partial<Omit<DocumentSetupField, "id" | "kind">>): ExperimentDocument => {
   const field = document.setup.find((entry) => entry.id === fieldId) ?? refuse(`The "Before you start" page has no field "${fieldId}".`);

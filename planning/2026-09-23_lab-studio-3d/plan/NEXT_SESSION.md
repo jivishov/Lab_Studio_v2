@@ -156,7 +156,9 @@ before you build it.
 8. **Frictions carried over from S11 and S12** (fidelity review of S00-S20, section 3 item 9, 2026-11-27). Each slows
    a teacher or a student; none blocks. Details and where each fix belongs are in the repo's
    `evidence/C3D_S11_FRICTION.md` and `evidence/C3D_S12_GAPS.md`.
-   - S11 9: fields on the "Before you start" page keep the order they were ticked in; no move up or down.
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 9: fields on the "Before you
+     start" page keep the order they were ticked in; no move up or down. Each field now has up and down buttons
+     (`moveSetupField`).
    - S11 11: no button puts a shelf item on the bench (item inspector, beside "Return to shelf").
    - S11 12: making two values follow one field needs a trick (a part's Values section: "Same as a field").
    - S11 13: a part's cards show only in the Flow view (cosmetic).
