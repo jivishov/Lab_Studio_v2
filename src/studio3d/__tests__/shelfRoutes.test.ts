@@ -74,11 +74,12 @@ const play = (technique: TechniqueDefinition, answers?: Record<string, string>):
 const EMPTY_SHELVES = ["hard-water-calculation-practice.json", "standardization-mean-3d.json", "sample-mean-3d.json"];
 
 describe("every 3D technique and lab, with the shelf in place of the tray", () => {
-  it("covers the seven practice versions, the four 2D techniques that open in 3D, and the four labs", () => {
+  it("covers the seven practice versions, the four 2D techniques that open in 3D, and the four first labs", () => {
     expect(practice).toHaveLength(7);
     // A technique that comes to open in 3D needs its play here.
     expect(opensIn3D.map((technique) => technique.id)).toEqual(Object.keys(PLAYS));
-    expect(labs.map((entry) => entry.id)).toEqual(["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"]);
+    // The experiments the growth plan ships (S21, 2026-12-14) follow the first four; each is laid out below.
+    expect(labs.slice(0, 4).map((entry) => entry.id)).toEqual(["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"]);
   });
 
   it.each(practice.map((entry) => entry.id))("%s starts with its items on the shelf or at the side station, each on its own spot", (id) => {

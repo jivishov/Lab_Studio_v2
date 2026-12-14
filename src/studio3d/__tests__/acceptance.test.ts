@@ -32,6 +32,11 @@ const chromatographyMaterial = (instanceId: string) => [
   `warning vanishes ${instanceId}--spot-3-node`,
 ];
 
+// The experiments the growth plan ships (S21, 2026-12-14), saved during S19. Their only findings are branches the
+// automatic player did not take (a trial restarted, a tip refilled), which it cannot check by playing straight through:
+// these are pinned by kind and number, and any other kind, or a different number, fails the test.
+const unchecked = (count: number) => Array.from({ length: count }, () => "warning unchecked-path");
+
 const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   "intro-filtration-demo": {
     line: "ok   Precipitate and Filter Calcium Carbonate (intro-filtration-demo): completes in 33 steps",
@@ -51,7 +56,30 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Determine Sulfate in Water (determine-sulfate-in-water): completes in 60 steps",
     findings: [],
   },
+  // S21-titration.
+  "acid-base-endpoint-titration": {
+    line: "ok   Acid-Base Titration (acid-base-endpoint-titration): completes in 210 steps; 6 warnings",
+    findings: unchecked(6),
+  },
+  "beverage-acidity-titration": {
+    line: "ok   How Much Acid Is in Fruit Juice and Soft Drinks? (beverage-acidity-titration): completes in 1548 steps; 38 warnings",
+    findings: unchecked(38),
+  },
+  "hydrogen-peroxide-titration": {
+    line: "ok   Determine Hydrogen Peroxide by Redox Titration (hydrogen-peroxide-titration): completes in 1226 steps; 42 warnings",
+    findings: unchecked(42),
+  },
+  "acid-base-titration-curves": {
+    line: "ok   Exploring Acid-Base Titration Curves (acid-base-titration-curves): completes in 187 steps; 6 warnings",
+    findings: unchecked(6),
+  },
 };
+
+/** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */
+const listedFor = (subject: JudgedSubject, expected: string[]): string[] =>
+  expected.length > 0 && expected.every((entry) => entry === "warning unchecked-path")
+    ? subject.verdict.findings.map((finding) => `${finding.severity} ${finding.kind}`)
+    : listed(subject);
 
 interface ExpectedPart {
   line: string;
@@ -612,7 +640,7 @@ describe("S03 acceptance checks on the shipped 3D content", () => {
     for (const subject of subjects) {
       const expected = EXPERIMENTS[idOf(subject)];
       expect(formatVerdict(subject.name, subject.verdict)[0], subject.name).toBe(expected.line);
-      expect(listed(subject), subject.name).toEqual(expected.findings);
+      expect(listedFor(subject, expected.findings), subject.name).toEqual(expected.findings);
     }
     const printed = report(subjects);
     expect(printed.failed).toBe(false);

@@ -26,5 +26,33 @@
     "benchItems": 21,
     "completedSteps": 60,
     "endState": "c3f9b6ef044cccbb2e4e28c80593133ae5aef0bb7b6817ddff35f7c9f51a26f0"
+  },
+  "acid-base-endpoint-titration": {
+    "sha256": "839dc16997dc9370ba03ec6a6b4e92ad0e50cc047956db892fff10fefd60f19e",
+    "steps": 38,
+    "benchItems": 11,
+    "completedSteps": 210,
+    "endState": "b8b478e7facde275cec076d5162895de77524c061b21dc82d6fbc7e5cd42fc97"
+  },
+  "beverage-acidity-titration": {
+    "sha256": "65789389e6aadbb40676c69fc3cb32e2340bb7f98916134652ba5d034f965bd5",
+    "steps": 216,
+    "benchItems": 16,
+    "completedSteps": 1548,
+    "endState": "92d2645ea3f79d3962a077f005c134218822593b80cbe518f51c162a9c55137d"
+  },
+  "hydrogen-peroxide-titration": {
+    "sha256": "b8aef623c3e3bfd991c589118ba8cd79835eac257499bbf72edd2edc02307c31",
+    "steps": 206,
+    "benchItems": 14,
+    "completedSteps": 1226,
+    "endState": "803f0c51c2204e10d44db027d3e6fcd3b88d21acfeae9c40764d1cf2d3c6dba0"
+  },
+  "acid-base-titration-curves": {
+    "sha256": "efcdfdb463bedbb068931db34a11872c43966d05703c0f7b21b9064b6eab3b73",
+    "steps": 41,
+    "benchItems": 10,
+    "completedSteps": 187,
+    "endState": "8aae82967f322e0de33b9bf13db2401fb91b855df13977e0bd1e0a44ba38964a"
   }
 }
