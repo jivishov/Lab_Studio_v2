@@ -3499,11 +3499,23 @@
       },
       {
         "instanceId": "results",
-        "title": "Theoretical yield and percent yield",
+        "title": "Theoretical yield and the limiting reactant",
         "nodeIds": [
           "theoretical-yield-node",
-          "check-limiting-node",
-          "percent-yield-node",
+          "check-limiting-node"
+        ]
+      },
+      {
+        "instanceId": "percent-yield",
+        "techniqueId": "result-calculation-3d_d7eee163",
+        "title": "Work out the percent yield",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "finish",
+        "title": "Explain and clean up",
+        "nodeIds": [
+          "yield-reason-node",
           "clean-up-node"
         ]
       }

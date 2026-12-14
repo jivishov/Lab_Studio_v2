@@ -484,6 +484,93 @@
           }
         }
       }
+    },
+    {
+      "instanceId": "percent-yield",
+      "part": "result-calculation-3d",
+      "title": "Work out the percent yield",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "weigh-chloride",
+            "output": "solid-mass"
+          }
+        },
+        "firstCalculationId": {
+          "from": {
+            "part": "dry",
+            "output": "precipitate-mass"
+          }
+        },
+        "calculationTolerance": 0.5
+      },
+      "words": {
+        "step": "Work out the percent yield",
+        "question": "Calcium chloride is the limiting reactant, so the theoretical yield is the calcium chloride's mass ÷ 110.98 g/mol × 100.09 g/mol. Percent yield = the dry calcium carbonate's mass ÷ that theoretical yield × 100. Enter it.",
+        "inputLabel": "Percent yield (%)",
+        "done": "The percent yield is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "input": "dry"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "chloride"
+                        },
+                        {
+                          "constant": "calciumChloride"
+                        }
+                      ]
+                    },
+                    {
+                      "constant": "calciumCarbonate"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "number": 100
+            }
+          ]
+        },
+        "inputs": {
+          "dry": {
+            "need": "firstCalculationId",
+            "label": "the dry calcium carbonate's mass"
+          },
+          "chloride": {
+            "need": "firstMeasurementId",
+            "label": "the calcium chloride's mass"
+          }
+        },
+        "constants": {
+          "calciumChloride": {
+            "value": 110.984,
+            "label": "Molar mass of calcium chloride, CaCl2 (g/mol)",
+            "source": "src/studio3d/chemistry/substances.json (IUPAC 2007 atomic weights), the value the theoretical-yield step marks against"
+          },
+          "calciumCarbonate": {
+            "value": 100.0869,
+            "label": "Molar mass of calcium carbonate, CaCO3 (g/mol)",
+            "source": "src/studio3d/chemistry/substances.json (IUPAC 2007 atomic weights), the value the theoretical-yield step marks against"
+          }
+        },
+        "unit": "%"
+      }
     }
   ],
   "steps": [
@@ -516,7 +603,7 @@
     },
     {
       "id": "results",
-      "title": "Theoretical yield and percent yield",
+      "title": "Theoretical yield and the limiting reactant",
       "after": "dry",
       "steps": [
         {
@@ -560,15 +647,22 @@
               "Sodium carbonate"
             ]
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Explain and clean up",
+      "after": "percent-yield",
+      "steps": [
         {
           "kind": "record",
-          "id": "percent-yield",
-          "title": "Work out the percent yield",
-          "description": "Percent yield = the dry calcium carbonate's mass ÷ the theoretical mass × 100. Write it, and one reason it is below 100%.",
+          "id": "yield-reason",
+          "title": "Why is it below 100%?",
+          "description": "Your percent yield is below 100%. Write one reason some calcium carbonate was lost or not formed.",
           "input": {
             "inputMode": "text",
-            "inputLabel": "Your percent yield, and one reason it is below 100%"
+            "inputLabel": "One reason the yield is below 100%"
           }
         },
         {
@@ -666,6 +760,6 @@
   ],
   "rules": [],
   "modelAnswers": {
-    "percent-yield": "1.71 g ÷ 1.809 g × 100 = 94.5%. It is below 100% because a little solid stays in the beaker or on the rod, and some passes through the paper."
+    "yield-reason": "A little calcium carbonate stays in the beaker or on the stirring rod, and some fine solid passes through the filter paper."
   }
 }

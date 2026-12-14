@@ -109,9 +109,10 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   "marble-statue-3d": { line: "ok   How Long Will That Marble Statue Last? (marble-statue-3d): completes in 54 steps", findings: [] },
   "hand-warmer-3d": { line: "ok   Designing an Effective Hand Warmer (hand-warmer-3d): completes in 128 steps", findings: [] },
   // S24-build-1, design batch 1. The limiting reactant's precipitation is hard water's practice half, with its
-  // known "appears" gap (M14) at the same step; the vinegar's are the titration part's untaken branches.
+  // known "appears" gap (M14) at the same step; the vinegar's are the titration part's untaken branches. Since
+  // S24-build-2 the limiting reactant's percent yield is marked by Calculate from Earlier Results: one step more.
   "limiting-reactant-calcium-carbonate": {
-    line: "ok   Limiting Reactant: Calcium Chloride and Sodium Carbonate (limiting-reactant-calcium-carbonate): completes in 96 steps; 1 warning",
+    line: "ok   Limiting Reactant: Calcium Chloride and Sodium Carbonate (limiting-reactant-calcium-carbonate): completes in 97 steps; 1 warning",
     findings: ["warning appears precipitate--fill-dropping-pipette-node"],
   },
   "acetic-acid-in-vinegar": {
