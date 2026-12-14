@@ -741,6 +741,32 @@ export const liquidLooks = (): string[] => [...liquidStyleKeys()];
 const sameMaterial = (a: ContentsMaterial, b: ContentsMaterial) =>
   a.label === b.label && a.kind === b.kind && a.visualState === b.visualState && JSON.stringify(a.solutes ?? []) === JSON.stringify(b.solutes ?? []);
 
+/** A part's contents material now: the teacher's choice over the parts library's default. */
+const materialNow = (part: DocumentPart, input: PartContentsMaterial): ContentsMaterial =>
+  ({ ...input.defaultValue, ...((part.materials ?? {}) as Record<string, Partial<ContentsMaterial> | undefined>)[input.id] });
+
+/**
+ * The later parts' contents materials that are the same liquid as this one (S12 friction 3, decided 2026-12-14): the
+ * sample was named three times, in the measuring, the transfer and the precipitation. One is the same liquid when
+ * the part receives it in a bench item this part uses, or one a part already found uses, and it is exactly what this
+ * material is now (name, kind, look and solutes). So a material the teacher has named otherwise is never one.
+ */
+export const sameLiquidLater = (document: ExperimentDocument, instanceId: string, input: PartContentsMaterial, library: CatalogueFile): Array<{ part: DocumentPart; input: PartContentsMaterial }> => {
+  const part = partOf(document, instanceId);
+  const now = materialNow(part, input);
+  const carrying = new Set(Object.values(part.items));
+  const found: Array<{ part: DocumentPart; input: PartContentsMaterial }> = [];
+  for (const later of document.parts.slice(document.parts.indexOf(part) + 1)) {
+    const inputs = (catalogueTechnique(library, later.part)?.part.materials ?? [])
+      .filter((material): material is PartContentsMaterial => material.type === "contents")
+      .filter((material) => sameMaterial(materialNow(later, material), now) && material.items.some((itemId) => carrying.has(later.items[itemId])));
+    if (!inputs.length) continue;
+    inputs.forEach((material) => found.push({ part: later, input: material }));
+    Object.values(later.items).forEach((benchId) => carrying.add(benchId));
+  }
+  return found;
+};
+
 /**
  * What a part's vessel starts holding (a contents material input): its name, kind and look. The part's text then
  * names it, and every bench item the part starts it in that holds something is written with it (not an empty one,
@@ -748,8 +774,18 @@ const sameMaterial = (a: ContentsMaterial, b: ContentsMaterial) =>
  * not. Only a kind the input accepts and a look
  * the liquid colour resolver draws can be chosen; a new look is content, not a choice here. The default again takes
  * the choice away.
+ *
+ * With the parts library, the later parts' materials that are the same liquid (`sameLiquidLater`) take the change
+ * too, each where its input accepts the kind (S12 friction 3).
  */
-export const setContentsMaterial = (document: ExperimentDocument, instanceId: string, input: PartContentsMaterial, value: ContentsMaterial): ExperimentDocument => {
+export const setContentsMaterial = (document: ExperimentDocument, instanceId: string, input: PartContentsMaterial, value: ContentsMaterial, library?: CatalogueFile): ExperimentDocument => {
+  if (library) {
+    const along = sameLiquidLater(document, instanceId, input, library);
+    const changed = setContentsMaterial(document, instanceId, input, value);
+    const merged = materialNow(partOf(changed, instanceId), input);
+    return along.reduce((current, later) => (merged.kind && !later.input.accepts.includes(merged.kind) ? current
+      : setContentsMaterial(current, later.part.instanceId, later.input, merged)), changed);
+  }
   const part = partOf(document, instanceId);
   const label = value.label.trim();
   if (!label) refuse(`${capital(input.label)} needs a name.`);

@@ -37,6 +37,7 @@ import {
   removeRule,
   removeStepGroup,
   renamePart,
+  sameLiquidLater,
   setContentsMaterial,
   setExperimentInfo,
   setFieldWords,
@@ -996,6 +997,31 @@ describe("Experiment mode's equipment choices and result connections", () => {
     const rinse = materialIn(catalogue, "hard-water-precipitation-3d", "rinseWater");
     expect(() => setContentsMaterial(filled, "hard-water-precipitation", rinse, { label: "Water", kind: "solution" })).toThrow(/^The rinse water can be a liquid, not a solution\.$/);
     expect(() => setContentsMaterial(filled, "hard-water-precipitation", rinse, { label: "  " })).toThrow(/^The rinse water needs a name\.$/);
+  });
+
+  it("names the sample once: the later parts that hold the same liquid follow (S12 friction 3)", async () => {
+    // The sample was named three times, in the measuring, the transfer and the precipitation.
+    const { catalogue } = await library();
+    const document = frozen(await shipped("hard-water-demo"));
+    const sample = (entryId: string) => materialIn(catalogue, entryId, "sampleLiquid");
+    const along = sameLiquidLater(document, "measuring-volume", sample("measuring-volume-3d"), catalogue);
+    expect(along.map((later) => [later.part.instanceId, later.input.id])).toEqual([["transfer", "sampleLiquid"], ["hard-water-precipitation", "sampleLiquid"]]);
+    const named = setContentsMaterial(document, "measuring-volume", sample("measuring-volume-3d"), { label: "Sulfate sample" }, catalogue);
+    const labelIn = (current: ExperimentDocument, instanceId: string) =>
+      (current.parts.find((part) => part.instanceId === instanceId)!.materials as Record<string, { label: string }> | undefined)?.sampleLiquid?.label;
+    expect(["measuring-volume", "transfer", "hard-water-precipitation"].map((id) => labelIn(named, id))).toEqual(["Sulfate sample", "Sulfate sample", "Sulfate sample"]);
+    // The rinse water shares the wash bottle but is another liquid, so it keeps its name.
+    expect(named.parts.find((part) => part.instanceId === "hard-water-precipitation")!.materials).not.toHaveProperty("rinseWater");
+    // Without the parts library, only the part itself.
+    expect(labelIn(setContentsMaterial(document, "measuring-volume", sample("measuring-volume-3d"), { label: "Sulfate sample" }), "transfer")).toBeUndefined();
+    // The default again takes every choice away.
+    const back = setContentsMaterial(named, "measuring-volume", sample("measuring-volume-3d"), sample("measuring-volume-3d").defaultValue, catalogue);
+    expect(back.parts.filter((part) => part.materials)).toEqual([]);
+
+    // A part the teacher named otherwise does not follow, and nor does a part after it that receives only from it.
+    const tap = setContentsMaterial(document, "transfer", sample("transfer-3d"), { label: "Tap water" });
+    const renamed = setContentsMaterial(tap, "measuring-volume", sample("measuring-volume-3d"), { label: "Sulfate sample" }, catalogue);
+    expect(["measuring-volume", "transfer", "hard-water-precipitation"].map((id) => labelIn(renamed, id))).toEqual(["Sulfate sample", "Tap water", undefined]);
   });
 
   it("names what a part's steps make, and the steps and the solid the student collects carry the name (S12)", async () => {
