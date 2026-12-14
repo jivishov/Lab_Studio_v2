@@ -60,6 +60,18 @@ const windowSize = () => ({ width: window.innerWidth, height: window.innerHeight
 /** Under reduced motion, how long a filter's portion takes to drain before the next can go in (the drawn drain's time). */
 const REDUCED_MOTION_DRAIN_MS = 2600;
 
+/**
+ * What the Studio's preview toolbar drives besides the run: the notebook and the controls help, whose buttons are in
+ * the player's top bar, which the preview hides (S12 friction 6, decided 2026-12-14).
+ */
+export interface PreviewPanels {
+  notebookOpen: boolean;
+  /** Guided mode's step is to record in the notebook, so its button shows the dot it shows in the top bar. */
+  notebookDue: boolean;
+  toggleNotebook: () => void;
+  openHelp: () => void;
+}
+
 export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fallbackHash, backHref, variant = "full", focusNodeId, focusVersion, startState, onPlayer, simulationId, parts }: {
   definition: RuntimeDefinition;
   /** The definition before teacher setup, for provenance chips (see usePlayer3D). */
@@ -75,8 +87,8 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
   focusVersion?: number;
   /** Start from this state, and Restart returns to it (S09: "Preview from here" on a part of an experiment). */
   startState?: RuntimeState;
-  /** The Studio's preview toolbar drives restart, mode and step through the controller. */
-  onPlayer?: (player: Player3DController) => void;
+  /** The Studio's preview toolbar drives restart, mode and step through the controller, and the notebook and help through `panels`. */
+  onPlayer?: (player: Player3DController, panels: PreviewPanels) => void;
   /** A standalone technique: its title opens the switcher between the 3D simulations. */
   simulationId?: string;
   /** A 3D experiment (D8): each compiled node's part, which the step card names. */
@@ -84,7 +96,14 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
 }) => {
   const player = usePlayer3D(definition, "guided", authoredDefinition, { nodeId: focusNodeId, version: focusVersion, state: startState });
   // The Studio's preview Restart also stops the camera tracks, as the player's own Restart does.
-  useEffect(() => { onPlayer?.({ ...player, restart: () => { stopHandControl(); player.restart(); } }); });
+  useEffect(() => {
+    onPlayer?.({ ...player, restart: () => { stopHandControl(); player.restart(); } }, {
+      notebookOpen,
+      notebookDue: player.showGuidance && player.flow.interaction?.type === "recordNotebook",
+      toggleNotebook: () => setNotebookOpen((v) => !v),
+      openHelp: () => setHelpOpen(true),
+    });
+  });
   const { runtime, scene, flow, showGuidance } = player;
   const [engine, setEngine] = useState<BenchEngine>();
   const [prefs, setPrefs] = useState(readPrefs);
