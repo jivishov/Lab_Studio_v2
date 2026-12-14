@@ -1,5 +1,5 @@
 {
-  "about": "Teacher notes for the shipped 3D experiments (S22-teacher-notes, 2026-12-14). One entry per experiment id in public/labs-3d/index.json; teacherNotes.test.ts fails when a shipped experiment has none. 'studentsDo' is written from the experiment's parts. 'leftOut' lists what the 3D version leaves out compared with the wet-lab procedure it is based on, each item taken from a file named in 'sources' (COVERAGE.md, the S19 evidence notes, the experiment's own document or README). An experiment with no such record has an empty 'leftOut' and empty 'sources', and the page says so. The time, the level and the classroom values are read from the experiment itself, not written here.",
+  "about": "Teacher notes for the shipped 3D experiments (S22-teacher-notes, 2026-12-14). One entry per experiment id in public/labs-3d/index.json; teacherNotes.test.ts fails when a shipped experiment has none. 'studentsDo' is written from the experiment's parts. 'leftOut' lists what the 3D version leaves out compared with the wet-lab procedure it is based on, each item taken from a file named in 'sources' (COVERAGE.md, the S19 and S24 evidence notes, the experiment's design note in plan/designs, its own document, part or README). The notes of the seven experiments built on 2026-12-14 were written by the fidelity review of that day (F3). An experiment with no such record has an empty 'leftOut' and empty 'sources', and the page says so. The time, the level and the classroom values are read from the experiment itself, not written here.",
   "experiments": {
     "intro-filtration-demo": {
       "studentsDo": "Students measure a hard-water sample in a graduated cylinder, pour it into a beaker, add sodium carbonate solution to precipitate the calcium as calcium carbonate, check with one more drop that no new cloudiness forms, and collect the solid by gravity filtration.",
@@ -199,10 +199,11 @@
     "weigh-make-dilute-sodium-carbonate": {
       "studentsDo": "Students weigh sodium carbonate onto a weighing boat, make it up to 100 mL in a volumetric flask, then take some of that solution as the stock, dilute it tenfold and work out the dilution factor and the new concentration.",
       "leftOut": [
-        "A concentration from the student's own weighing: the stock's concentration is the planned one, a classroom value, not worked out from the mass the student weighed."
+        "A concentration from the student's own weighing: the stock's concentration is the planned 0.100 M (1.06 g made up to 100 mL), not worked out from the mass the student weighed."
       ],
       "sources": [
-        "planning/2026-09-23_lab-studio-3d/evidence/C3D_S19_WEIGHING_EVIDENCE.md"
+        "planning/2026-09-23_lab-studio-3d/evidence/C3D_S19_WEIGHING_EVIDENCE.md",
+        "scripts/practice3d/experiments/weigh-make-dilute-sodium-carbonate.json"
       ]
     },
     "marble-statue-3d": {
@@ -227,11 +228,107 @@
         "The stir bar: stirring is a step on the card, and the bar is not drawn.",
         "Diluting before disposal and the clean-up checklists: a used cup is poured down the bench sink, as the teacher directs.",
         "Moving the probe into the hot water's beaker: the hot water's reading assumes the probe is dipped in.",
-        "Changing the solid's mass, the water's volume or its starting temperature: these stay at 5.00 g, 100 mL and 20 °C; only the cup's heat capacity is a classroom value."
+        "Changing the solid's mass, the water's volume, its starting temperature or the cup's heat capacity: these stay at 5.00 g, 100 mL, 20 °C and the 25 J/°C the students work out in the calibration."
       ],
       "sources": [
         "planning/2026-09-23_lab-studio-3d/evidence/C3D_S19_TEMPERATURE_EVIDENCE.md",
-        "planning/2026-09-23_lab-studio-3d/plan/reference/COVERAGE.md"
+        "planning/2026-09-23_lab-studio-3d/plan/reference/COVERAGE.md",
+        "scripts/practice3d/experiments/hand-warmer-3d.json"
+      ]
+    },
+    "limiting-reactant-calcium-carbonate": {
+      "studentsDo": "Students predict which reactant runs out first, weigh about 2.037 g of sodium carbonate and 2.006 g of calcium chloride and dissolve each in 20 mL of water, pour 19 mL of the carbonate solution into the calcium chloride in three portions while stirring, test with a drop that the precipitation is complete, filter the calcium carbonate by suction and dry it to constant mass, work out the theoretical yield, check their prediction, and work out the percent yield and one reason it is below 100%.",
+      "leftOut": [
+        "More than one ratio of reactants: sodium carbonate is always in excess, as the precipitation's drop test is written for that case, so the class does not see the limiting reactant switch.",
+        "A precipitate that follows the weighed masses: the 1.71 g of calcium carbonate is the model's value, so the planned masses, 2.037 g of sodium carbonate and 2.006 g of calcium chloride, are fixed in the experiment.",
+        "Testing the filtrate with calcium chloride to show the carbonate is in excess: only the drop test with carbonate is done."
+      ],
+      "sources": [
+        "planning/2026-09-23_lab-studio-3d/plan/designs/limiting-reactant-calcium-carbonate.md",
+        "planning/2026-09-23_lab-studio-3d/evidence/C3D_S24_BUILD_1_EVIDENCE.md",
+        "scripts/practice3d/experiments/limiting-reactant-calcium-carbonate.json"
+      ]
+    },
+    "acetic-acid-in-vinegar": {
+      "studentsDo": "Students prepare the burette with 0.100 M sodium hydroxide, then three times measure white vinegar in the 10 mL graduated cylinder, add phenolphthalein, titrate to the first faint pink that lasts, read the pH there and work out the acetic acid's molarity; then they average the three molarities, turn the mean into grams of acetic acid per 100 mL, and compare it with the label's 5% acidity.",
+      "leftOut": [
+        "The tenfold dilution: the wet lab pipettes 10.00 mL of vinegar into a 100 mL volumetric flask and titrates 25.00 mL of it; here undiluted vinegar is measured with the 10 mL cylinder, which is less precise.",
+        "The vinegar's density: the label's 5% is taken as grams per 100 mL."
+      ],
+      "sources": [
+        "planning/2026-09-23_lab-studio-3d/plan/designs/acetic-acid-in-vinegar.md",
+        "planning/2026-09-23_lab-studio-3d/evidence/C3D_S24_BUILD_1_EVIDENCE.md"
+      ]
+    },
+    "standardize-naoh-with-khp": {
+      "studentsDo": "Students prepare the burette with sodium hydroxide of about 0.1 M, then three times weigh about 0.5106 g of KHP, tip it into the titration flask, rinse the boat in, add 30 mL of water and swirl until it dissolves, add phenolphthalein and titrate to the first faint pink that lasts, and work out the base's molarity from the mass and the volume delivered; then they average the three molarities.",
+      "leftOut": [
+        "Drying the KHP in an oven before weighing: the jar is labelled dried.",
+        "Weighing by difference from a weighing bottle: the KHP is tapped onto a weighing boat and tipped into the flask, as in every 3D weighing.",
+        "A titration that follows the weighed mass: the model is set for 0.5106 g of KHP in 30 mL of water, so the mass is fixed in the experiment and the water is taken at exactly 30 mL.",
+        "Rinsing the boat in three squirts: it is rinsed in one, so that a rejected trial can rinse it again."
+      ],
+      "sources": [
+        "planning/2026-09-23_lab-studio-3d/plan/designs/standardize-naoh-with-khp.md",
+        "scripts/practice3d/parts/weighedStandardTitration.mjs",
+        "scripts/practice3d/experiments/standardize-naoh-with-khp.json"
+      ]
+    },
+    "molar-volume-of-hydrogen": {
+      "studentsDo": "Students weigh about 0.0400 g of magnesium ribbon, pour 50 mL of 1.0 M hydrochloric acid into the flask at the gas syringe, tip the magnesium in and stopper the flask at once, record the syringe's readings, read the final volume of hydrogen, work out the volume one mole of hydrogen takes up, and compare it with an ideal gas's 24.47 L/mol at 25 °C and 101.325 kPa.",
+      "leftOut": [
+        "Collecting over water and correcting for water vapour: the gas syringe collects dry hydrogen directly, at 25 °C and 101.325 kPa.",
+        "Correcting to standard temperature and pressure: the answer stays at room conditions.",
+        "The air pushed out by the acid and the stopper: not modelled.",
+        "Cleaning the oxide off the ribbon with sandpaper.",
+        "A gas volume that follows the weighed mass: the readings are the model's for 0.0400 g, so the mass is fixed in the experiment.",
+        "A check of the final reading against the recorded table: the student's reading is taken as typed, and the molar volume is marked from it."
+      ],
+      "sources": [
+        "planning/2026-09-23_lab-studio-3d/plan/designs/molar-volume-of-hydrogen.md",
+        "scripts/practice3d/parts/gasCollection.mjs"
+      ]
+    },
+    "le-chatelier-cobalt-chloride": {
+      "studentsDo": "Students write the cobalt(II) chloride equilibrium and predict how it responds, make a violet stock by dissolving 2 g of cobalt(II) chloride hexahydrate in 25 mL of 95% ethanol, keep a portion to compare, and, once the teacher approves, stress fresh portions by adding water, adding chloride as 12 M hydrochloric acid, warming in a hot water bath and cooling in an ice-water bath; they record what they see, explain each shift with Le Chatelier's principle, and decide whether the forward reaction takes in or gives out heat.",
+      "leftOut": [
+        "Silver nitrate to remove chloride, which turns the mixture pink with a white precipitate: the trial makes no precipitate.",
+        "Solid sodium chloride as a gentler source of chloride than 12 M hydrochloric acid.",
+        "Reversing a stress, such as cooling the warmed tube: each trial is a fresh portion of the stock.",
+        "The baths' temperatures: the trials set none; the teacher gives them, and the students record them.",
+        "The ice in the cold bath: the ice-water bath draws as clear water, like the hot bath; its label says what it is."
+      ],
+      "sources": [
+        "planning/2026-09-23_lab-studio-3d/plan/designs/le-chatelier-cobalt-chloride.md",
+        "planning/2026-09-23_lab-studio-3d/evidence/C3D_S24_BUILD_3_EVIDENCE.md"
+      ]
+    },
+    "percent-water-in-a-hydrate": {
+      "studentsDo": "Students predict what heating will do to blue copper(II) sulfate pentahydrate, weigh an empty crucible and then about 2.000 g of the hydrate in it, warm it gently and then heat it on the stand with the lid askew, cool and weigh it until its mass is constant, record the colour left, work out the percent of water and the waters per formula unit, and write the hydrate's formula and one source of error.",
+      "leftOut": [
+        "The blue colour: the hydrate draws as a pale granular solid, as every solid does, and the students are told in words that it is blue; the residue draws near white.",
+        "Adding a drop of water back to the white solid to see it turn blue and warm up: there is no rehydration step.",
+        "An unknown hydrate: the hydrate is named.",
+        "A third heating: the second heating always reaches constant mass.",
+        "A residue that follows the weighed sample: the masses are fixed at 2.000 g of hydrate leaving 1.2785 g."
+      ],
+      "sources": [
+        "planning/2026-09-23_lab-studio-3d/plan/designs/percent-water-in-a-hydrate.md",
+        "planning/2026-09-23_lab-studio-3d/evidence/C3D_S24_BUILD_3_EVIDENCE.md",
+        "scripts/practice3d/experiments/percent-water-in-a-hydrate.json"
+      ]
+    },
+    "heating-sodium-hydrogen-carbonate": {
+      "studentsDo": "Students predict the mass each of three balanced equations would leave from 2.000 g of sodium hydrogen carbonate and choose one, weigh an empty crucible and about 2.000 g of the solid in it, heat it with the lid askew, cool and weigh it until its mass is constant, work out the percent of the sample left, and choose and explain the equation their result supports.",
+      "leftOut": [
+        "Testing the gases, with limewater for carbon dioxide and cobalt chloride paper for water: there is no gas test on this bench.",
+        "Testing the product, with a pH test or an acid, to tell sodium carbonate from sodium hydroxide or oxide: the mass alone decides.",
+        "A third heating if the mass is not yet constant.",
+        "A residue that follows the weighed sample: the masses are fixed at 2.000 g of sodium hydrogen carbonate leaving 1.2617 g."
+      ],
+      "sources": [
+        "planning/2026-09-23_lab-studio-3d/plan/designs/heating-sodium-hydrogen-carbonate.md",
+        "scripts/practice3d/experiments/heating-sodium-hydrogen-carbonate.json"
       ]
     }
   }
