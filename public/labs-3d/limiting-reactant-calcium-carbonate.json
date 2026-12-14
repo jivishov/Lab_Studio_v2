@@ -1019,7 +1019,7 @@
     },
     {
       "instanceId": "weigh-chloride",
-      "techniqueId": "weighing-3d",
+      "techniqueId": "weighing-3d_20936554",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1068,7 +1068,7 @@
     },
     {
       "instanceId": "dissolve-chloride",
-      "techniqueId": "dissolving-3d",
+      "techniqueId": "dissolving-3d_f593889a",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -1164,7 +1164,7 @@
     },
     {
       "instanceId": "precipitate",
-      "techniqueId": "hard-water-precipitation-3d_5bbf6f2b",
+      "techniqueId": "hard-water-precipitation-3d_66f5f781",
       "version": "1.0.0",
       "bindings": {
         "equipment": {

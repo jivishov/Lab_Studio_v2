@@ -554,6 +554,9 @@
       },
       "values": {
         "solidMassG": 2.006
+      },
+      "words": {
+        "solid": "calcium chloride"
       }
     },
     {
@@ -572,6 +575,9 @@
         "soluteId": "calcium-chloride",
         "solventVolumeMl": 20,
         "solutionObservation": "Clear and colourless, with no solid left"
+      },
+      "words": {
+        "solid": "calcium chloride"
       }
     },
     {
@@ -594,6 +600,9 @@
         "completenessObservation": {
           "setup": "completenessObservation"
         }
+      },
+      "words": {
+        "sample": "calcium chloride solution"
       }
     },
     {
