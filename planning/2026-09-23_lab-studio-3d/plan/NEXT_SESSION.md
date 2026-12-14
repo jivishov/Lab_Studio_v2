@@ -75,8 +75,14 @@ before you build it.
      request title. Before taking one, check `status/S2*.md` and the open pull requests: a package that has a status
      file or a pull request is taken. Wave 1 (S21, shipping the 18 saved S19 experiments) was started on 2026-12-14
      by the first cloud session, and shipped the same day in four commits: 22 experiments now ship, each complete
-     under the automatic player, with its fingerprint and no other shipped file changed (`status/S21-*.md`). Left of
-     wave 1: one browser look per package, which waits for S21-prep-look.
+     under the automatic player, with its fingerprint and no other shipped file changed (`status/S21-*.md`). The
+     browser looks followed (`../evidence/C3D_S21_PREP_LOOK_EVIDENCE.md`, `tools/look.cjs`), with two layout fixes.
+     Wave 1 is done. Package sessions started by the first cloud session, each with its own branch and pull request:
+     - round 1 and 2: S21-prep-board (#2), S21-prep-blender (the model pipeline runs in the cloud with bpy from
+       PyPI), S24-designs-1 (#3) and S22-library (#4);
+     - round 3, started 2026-12-14 13:00 UTC: S24-build-1 (limiting reactant and vinegar), S24-parts-1 (the general
+       calculating part and gaps G2 to G4), S24-designs-2 (candidates 2, 3, 12, 15, 18, 21) and S23-models-1 (the
+       14 catalogue items without a 3D model). Design batch 1 was taken as its notes recommend (last DECISIONS row).
 
   When this list is empty, stop and ask Emil for the next item.
 - **Open, but waiting on Emil or parked:** item 8's S12 1 and S12 4 (shipped-file changes; questions under item 8),

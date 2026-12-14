@@ -1,11 +1,11 @@
 # S21-titration Ship the four saved titration experiments
-State: in progress
+State: done
 Owner: first cloud session (branch claude/charming-goldberg-z0j7tc), started 2026-12-14 05:50 UTC
-Updated: 2026-12-14 06:00 UTC
+Updated: 2026-12-14 13:15 UTC
 Seat: cloud  branch claude/charming-goldberg-z0j7tc
 Base commit: 18378a7
 Last commit: see git log, "[S21-titration] Ship the four saved titration experiments"
-Next step: one browser look at 1536 by 864 (the list, a bench at the start, the end of a run), once S21-prep-look has found how to look in the cloud; then the evidence note. Then S21-colour, S21-inquiry and S21-other by the same recipe (GROWTH_PLAN.md, section 5).
+Next step: none; Emil reviews jivishov/Lab_Studio_v2#1.
 In flight: nothing
 Waiting on: nothing
 
@@ -25,3 +25,4 @@ None.
 
 - 2026-12-14 05:50 UTC: started, under Emil's "Implement the plan with your best judgement."
 - 2026-12-14 06:00 UTC: four experiments shipped and checked; browser look not yet done. Paused for the usage limit, to resume after it resets.
+- 2026-12-14 13:15 UTC: browser look done (acid-base-endpoint-titration, 1536 by 864, no page errors); see `../../evidence/C3D_S21_PREP_LOOK_EVIDENCE.md`. Its two layout fixes (the empty setup page, the squeezed step card) are in the same commit. Package done.
