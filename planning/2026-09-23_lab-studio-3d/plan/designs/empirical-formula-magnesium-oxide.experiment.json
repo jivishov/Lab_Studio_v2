@@ -5,9 +5,9 @@
   "title": "Empirical Formula of Magnesium Oxide",
   "description": "Heat a weighed coil of magnesium ribbon in a crucible, lifting the lid now and then to let air in, until it has all turned to white magnesium oxide; from the mass gained, work out the formula. Draft: the runtime refuses a heating that gains mass (gap G7), so the heating step cannot be played.",
   "audience": "Introductory chemistry students",
-  "topic": "Stoichiometry",
+  "topic": "Stoichiometry and gravimetry",
   "minutes": 50,
-  "level": "introductory",
+  "level": "Introductory",
   "learningGoals": [
     "Weigh a crucible, a metal and its oxide on one balance",
     "Heat a metal in air safely, letting air in without letting smoke out",

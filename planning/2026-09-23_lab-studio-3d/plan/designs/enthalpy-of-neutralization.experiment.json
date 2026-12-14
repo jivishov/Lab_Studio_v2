@@ -5,6 +5,9 @@
   "title": "Enthalpy of Neutralization",
   "description": "Calibrate a foam cup calorimeter, mix 50.0 mL of 1.00 M hydrochloric acid with 50.0 mL of 1.00 M sodium hydroxide in it, record the temperature rise, and work out the enthalpy change per mole of water formed.",
   "audience": "Introductory chemistry students",
+  "topic": "Thermochemistry",
+  "minutes": 15,
+  "level": "Introductory",
   "learningGoals": [
     "Find a calorimeter's heat capacity",
     "Measure a temperature rise on mixing an acid and a base",

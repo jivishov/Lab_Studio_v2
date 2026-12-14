@@ -53,8 +53,10 @@ drafts compose and the automatic player finishes them; the enthalpy draft compos
 
 ## Batch 2 (S24-designs-2, 2026-12-14)
 
-All six drafts compose with 0 problems. Two compose only in part, and three compose but read wrong in a way the check
-cannot see; each note says which and why.
+When written, all six drafts composed with 0 problems. Two compose only in part, and three compose but read wrong in a
+way the check cannot see; each note says which and why. (S22-library's lists for topic and level, merged later, made
+the magnesium oxide and the sand, salt and iron drafts fail the check on those two fields; the fidelity review of
+2026-12-14 put them in the library's words, and all six compose with 0 problems again. See the last update below.)
 
 | # | Design | Draft | Verdict |
 |---|---|---|---|
@@ -106,6 +108,21 @@ The new materials and rules each note describes are only for working those value
 The four drafts' topic and level now use the library's words (S22-library fixed them after batch 2 was written);
 `empirical-formula-magnesium-oxide` and `separate-sand-salt-iron`, not touched here, still fail `compose-check.mjs` on
 those two fields only.
+
+### Update (the fidelity review of 2026-12-14, F13)
+
+- `empirical-formula-magnesium-oxide`: topic "Stoichiometry and gravimetry", level "Introductory".
+- `separate-sand-salt-iron`: level "Introductory" (its topic, "Separation", was already the library's).
+- Batch 1's `density-solid-and-liquid` and `enthalpy-of-neutralization`, which had no topic, minutes or level, now
+  have them: "Measurement" and "Thermochemistry"; "Introductory", from their audience ("Introductory chemistry
+  students"), as S22-library's rule takes it; and 5 and 15 minutes by S22-library's rule (about 20 s a step,
+  `evidence/C3D_S22_LIBRARY_EVIDENCE.md`) applied to the 12 and 38 steps that compose today. Both will grow when
+  their missing steps are built.
+- The other drafts' minutes (magnesium oxide 50, sand, salt and iron 60, Hess's law 60) are their designers'
+  estimates of a wet-lab period, not that rule. A build recomputes them, as the review did for the seven experiments
+  built on 2026-12-14.
+
+All twelve drafts now compose with 0 problems.
 
 ## Sources cited from memory
 

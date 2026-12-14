@@ -5,6 +5,9 @@
   "title": "Density of a Solid and a Liquid",
   "description": "Find the density of aluminium by weighing it and measuring the water it displaces, and the density of water by weighing a measured volume. Draft: only the weighing and the first volume reading compose today.",
   "audience": "Introductory chemistry students",
+  "topic": "Measurement",
+  "minutes": 5,
+  "level": "Introductory",
   "learningGoals": [
     "Weigh a solid to 0.01 g",
     "Read a graduated cylinder to 0.1 mL",
