@@ -12,7 +12,9 @@ import { configurationLockFor, type ConfigurationLock } from "../../runtime/conf
  * file; exporting them would be a 2D refactor outside plan §4.7, so they are copied here with this
  * note. Two differences are intended. In assessment mode an unselected required endpoint reads
  * "Choose…" where 2D reads "Not selected" (handoff §5.5). And a calculation answered wrongly can be
- * submitted again, where 2D's sidebar leaves the step no way through (2026-10-10). The drop-dispense and
+ * submitted again, where 2D's sidebar leaves the step no way through (2026-10-10). (A third since 2026-12-14: in
+ * guided mode an empty Source or Target names the item by its bench label, where 2D names its kind; S12 friction 9.)
+ * The drop-dispense and
  * time-series controls are not copied: no Pack 1 action uses them. The drift risk and a proposal
  * to extract the rules into a shared module are recorded in evidence/M5_EVIDENCE.md.
  */
@@ -214,9 +216,13 @@ const endpoint = (state: RuntimeState, selected: string | undefined, expectedDef
   }
   const expected = showGuidance && expectedDefinitionId ? equipmentById.get(expectedDefinitionId)?.label ?? expectedDefinitionId : undefined;
   if (expected) {
-    const available = state.equipmentInstances.some((i) => i.definitionId === expectedDefinitionId);
-    const named = state.equipmentInstances.find((i) => i.id === namedId && i.definitionId === expectedDefinitionId)?.id;
-    return { definitionId: expectedDefinitionId, ...(named ? { instanceId: named } : {}), label: available ? expected : `${expected} unavailable`, missing: !available };
+    const ofKind = state.equipmentInstances.filter((i) => i.definitionId === expectedDefinitionId);
+    const named = ofKind.find((i) => i.id === namedId);
+    // The item by the label the Bench list gives it (S12 friction 9, decided 2026-12-14): the one the step names, else
+    // the only one of its kind. With several and none named, any of them will do, so the kind is named.
+    const item = named ?? (ofKind.length === 1 ? ofKind[0] : undefined);
+    return { definitionId: expectedDefinitionId, ...(named ? { instanceId: named.id } : {}),
+      label: ofKind.length ? item?.label ?? expected : `${expected} unavailable`, missing: !ofKind.length };
   }
   return required ? { label: showGuidance ? "Not selected" : "Choose…", missing: true } : { label: optionalLabel, missing: false };
 };
