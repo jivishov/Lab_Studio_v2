@@ -192,7 +192,17 @@ _FACTORIES = {
     'Valve handle yellow': lambda n: principled(n, **{'Base Color': (0.85, 0.6, 0.02, 1), 'Roughness': 0.4}),
     'Blue PVC hose': lambda n: principled(n, **{'Base Color': (0.05, 0.22, 0.6, 1), 'Roughness': 0.45}),
     'Socket plate white': lambda n: principled(n, **{'Base Color': (0.86, 0.86, 0.84, 1), 'Roughness': 0.38}),
+    # S23-models-1 (2026-12-14): marble chips, white calcite with a faint warm grey, matte and a little translucent, its
+    # broken faces roughened
+    'Marble calcite': lambda n: _marble(n),
 }
+
+
+def _marble(name):
+    m = principled(name, **{'Base Color': (0.8, 0.79, 0.76, 1), 'Roughness': 0.62, 'Subsurface Weight': 0.25,
+                            'Subsurface Radius': (1.0, 0.95, 0.9), 'Subsurface Scale': 0.002})
+    add_noise(m, 'Normal', scale=(1200, 1200, 1200), bump=0.2)
+    return m
 
 
 def _powder_grey(name):

@@ -40,7 +40,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
  */
 const EXTRA_DEFINITIONS_BY_PACK: Record<number, string[]> = {
   1: ["graduated-cylinder-10ml"],
-  2: ["beaker-100ml", "erlenmeyer-flask-125ml"],
+  // S23-models-1 (2026-12-14): the wire gauze joins the heating parts (clay triangle, Bunsen burner); the brass
+  // lab's two items join pack 3, where brass-spectrophotometry falls in the technique catalogue's order, since pack 3
+  // is evaluated on its practice versions; the locked syringe joins the syringe's pack 9.
+  2: ["beaker-100ml", "erlenmeyer-flask-125ml", "wire-gauze"],
+  3: ["brass-color-depth-comparison", "brass-fume-hood-digestion"],
+  9: ["luer-lock-syringe-locked"],
 };
 
 /** Labs with a custom route in `src/App.tsx` (`customPlayerRoutes`); never flattened (plan E4). */

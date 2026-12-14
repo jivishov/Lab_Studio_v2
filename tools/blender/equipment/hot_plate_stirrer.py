@@ -11,14 +11,15 @@ A vessel stands in the middle of the top (`hot-plate-stirrer-deck`).
 """
 import math
 
+from equipment._fits import HOT_PLATE_STIRRER as HPS
 from labeq.geometry import MM, Matrix, box_mesh, lathe, make_obj, new_root, rounded, transform_mesh
 
 DEFINITION_ID = 'hot-plate-stirrer'
 THUMB_ELEVATION_DEG = 24
 
-W, D, HT = 180.0, 270.0, 100.0          # the housing
-TOP, TOP_T = 175.0, 4.0                  # the ceramic top's side and thickness
-TOP_Y = D / 2 - 2.5 - TOP / 2            # the top sits to the back, the knobs' panel in front
+W, D, HT = HPS['w'], HPS['d'], HPS['ht']   # the housing (sizes in _fits.py, shared with the hand warmer stand)
+TOP, TOP_T = HPS['top'], HPS['top_t']      # the ceramic top's side and thickness
+TOP_Y = HPS['top_y']                       # the top sits to the back, the knobs' panel in front
 KNOB_X, KNOB_Z = 45.0, 52.0
 
 

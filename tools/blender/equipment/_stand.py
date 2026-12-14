@@ -16,8 +16,10 @@ def ring_centre():
     return (0.0, S['ring_y'], S['ring_z'])
 
 
-def build_base_and_rod(coll, M, root, rod_h=S['rod_h']):
-    """The cast base and the rod standing `rod_h` mm above it, at the back."""
+def build_base_and_rod(coll, M, root, rod_h=S['rod_h'], s=S):
+    """The cast base and the rod standing `rod_h` mm above it, at the back. `s` gives another stand's sizes in
+    RING_STAND's keys (the hand warmer's larger base, S23-models-1)."""
+    S = s
     base = box_mesh('Stand_base', S['base_w'], S['base_d'], S['base_h'], bevel=2.0, segs=2, chamfer=4.0)
     transform_mesh(base, Matrix.Translation((0, 0, S['base_h'] / 2 * MM)))
     make_obj('Stand_base', base, coll, M['Black powder coat'], root, uv='box')
@@ -27,8 +29,9 @@ def build_base_and_rod(coll, M, root, rod_h=S['rod_h']):
     make_obj('Stand_rod', rod, coll, M['Cast clamp chrome'], root)
 
 
-def build_boss(coll, M, root, z, boss_name, screw_name):
+def build_boss(coll, M, root, z, boss_name, screw_name, s=S):
     """A boss clamped round the rod at height `z`, its thumbscrew at the back."""
+    S = s
     boss = box_mesh(boss_name, 24.0, 22.0, 26.0, bevel=2.5, segs=2)
     transform_mesh(boss, Matrix.Translation((0, S['rod_y'] * MM, z * MM)))
     make_obj(boss_name, boss, coll, M['Black powder coat'], root, uv='box')

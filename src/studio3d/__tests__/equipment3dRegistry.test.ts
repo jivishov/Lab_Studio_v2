@@ -26,6 +26,25 @@ describe("equipment3d registry", () => {
     expect(equipment3dReadiness(threeDOnly)).toEqual({ ready: true, missing: [] });
   });
 
+  it("has the fourteen models of S23-models-1, containers with fill profiles and displays blank but for prepared readings", () => {
+    const added = [
+      "brass-color-depth-comparison", "brass-fume-hood-digestion", "data-collection-interface", "hand-warmer-calorimeter",
+      "luer-lock-syringe-locked", "magnetic-stir-bar", "marble-chips", "permanent-marker", "polystyrene-cup-8oz",
+      "rubbing-alcohol-bottle", "stopwatch", "unknown-acid-bottle", "wire-gauze", "wooden-calorimeter-cover",
+    ];
+    expect(equipment3dReadiness(added)).toEqual({ ready: true, missing: [] });
+    for (const id of ["hand-warmer-calorimeter", "polystyrene-cup-8oz", "rubbing-alcohol-bottle", "unknown-acid-bottle"]) {
+      expect(equipment3dEntry(id)?.fill?.capacityMl).toBe(v1EquipmentCatalog.find((definition) => definition.id === id)?.capacity.amount);
+    }
+    expect(equipment3dEntry("luer-lock-syringe-locked")?.graduations).toMatchObject({ unit: "mL", minor: 1, maxMl: 60 });
+    for (const id of ["stopwatch", "data-collection-interface"]) {
+      expect(equipment3dEntry(id)?.displays.map((display) => display.policy)).toEqual(["teacher-prepared-reading"]);
+    }
+    expect(Object.keys(equipment3dEntry("polystyrene-cup-8oz")?.anchors ?? {}).sort()).toEqual([
+      "polystyrene-cup-cover-seat", "polystyrene-cup-inner-nest", "polystyrene-cup-stir-bar-zone",
+    ]);
+  });
+
   it("reports missing models without treating readiness as sufficient", () => {
     expect(equipment3dReadiness(["wash-bottle", "wash-bottle"])).toEqual({ ready: true, missing: [] });
     expect(equipment3dReadiness(["wash-bottle", "not-a-definition"])).toEqual({

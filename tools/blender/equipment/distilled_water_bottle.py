@@ -4,9 +4,7 @@ The water trial's mobile phase. The lab bottle of `_bottles.py` at 500 mL with a
 runtime has no closure state). Unlike the general-purpose bottles, this definition always holds the same reagent,
 so its name is written on the frosted writing spot, as a teacher labels a stock bottle.
 """
-from equipment._bottles import build_lab_bottle, check_capacity
-from labeq.geometry import FRONT
-from labeq.markings import markings
+from equipment._bottles import build_lab_bottle, check_capacity, write_name
 
 DEFINITION_ID = 'distilled-water-bottle'
 THUMB_ELEVATION_DEG = 12
@@ -17,8 +15,5 @@ SPEC = dict(name='Distilled_water_bottle_500mL', R=43.0, H=112.0, shoulder=26.0,
 def build(coll, M):
     root, registry, inner = build_lab_bottle(coll, M, SPEC)
     check_capacity(inner, SPEC['capacity_ml'])
-    H = SPEC['H']
-    markings('Distilled_water_bottle_writing', [('text', 'Distilled', 4.4, 0.0, H * 0.445, 'CENTER'),
-                                                 ('text', 'water', 4.4, 0.0, H * 0.38, 'CENTER')],
-             lambda z: SPEC['R'], FRONT, 0.12, coll, M['Blue print ink'], root)
+    write_name('Distilled_water_bottle_writing', SPEC, [('Distilled', 0.445), ('water', 0.38)], 4.4, coll, M, root)
     return root, registry
