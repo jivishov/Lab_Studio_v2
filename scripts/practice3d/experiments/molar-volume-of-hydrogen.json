@@ -384,6 +384,6 @@
     }
   ],
   "modelAnswers": {
-    "compare": "24.3 L/mol is within about 1% of the ideal 24.47 L/mol. It is a little low because the syringe is read only to the nearest 1 mL, so 40.2 mL of hydrogen was read as 40 mL."
+    "compare": "24.3 L/mol is within about 1% of the ideal 24.47 L/mol. It is a little low because the syringe is read only to the nearest 1 mL, so 40.3 mL of hydrogen was read as 40 mL."
   }
 }
