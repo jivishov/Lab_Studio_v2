@@ -168,8 +168,10 @@ before you build it.
    - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 13: a part's cards show only
      in the Flow view (cosmetic). The Starting bench view's inspector now lists the run order above the items
      (`RunList`).
-   - S11 15: an unshared item seated on a holder lands on another part's holder (the composition,
-     `src/studio3d/experiment/`).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 15: an unshared item seated
+     on a holder lands on another part's holder (the composition, `src/studio3d/experiment/`). The composition now
+     orders the holders of a kind so the runtime's guess finds each item's own part's holder (`holders.ts`); no
+     shipped file changes, and the check warns when no order can do it.
    - S12 1-4: the parts library's hard-water titles; ids that keep the library's names; the sample named three
      times; a mass by difference with no unit in the notebook.
    - S12 6-9: no Notebook in the Studio's preview; guided mode does not point to the tongs or the scoop; the
