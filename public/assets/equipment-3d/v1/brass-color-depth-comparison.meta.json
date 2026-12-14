@@ -1,0 +1,51 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "brass-color-depth-comparison",
+  "model": "brass-color-depth-comparison.glb",
+  "thumbnail": "thumbs/brass-color-depth-comparison.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 150.0,
+      "depth": 80.0
+    },
+    "grip": {
+      "heightMm": 60.0
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -75.0,
+        -40.0,
+        0.0
+      ],
+      "max": [
+        75.0,
+        40.0,
+        208.0
+      ]
+    },
+    "triangles": 9546,
+    "materials": [
+      "Black print ink",
+      "Polypropylene rack white"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/brass_color_depth_comparison.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "989b2e636d869ecee5c40397968fb430da9a0486c500dfe8600662a3d5f1f145",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

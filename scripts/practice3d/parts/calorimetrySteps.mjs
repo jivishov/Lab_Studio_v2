@@ -1,4 +1,4 @@
-import { action, emptyContents, item, node, printedLabel, tooSmall } from "../common.mjs";
+import { action, emptyContents, item, node, printedLabel, printedLabels, tooSmall } from "../common.mjs";
 
 /**
  * Steps the two calorimetry parts share (S19 pack 9, temperature and time, 2026-11-26, C57): Find a Calorimeter's
@@ -47,6 +47,7 @@ export const sharedJobs = [
   // The bottle starts with a fixed 250 mL, so the smaller kinds are left out, and a bottle printed with another
   // liquid's name cannot hold the water (the fidelity review of S00-S20, H3).
   { itemId: WATER, label: "the bottle of distilled water", excludes: [printedLabel("propanol-bottle", "2-Propanol"),
+    ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle"),
     ...[["dropper-bottle", 30], ["sample-bottle", 125], ["volumetric-flask", 100]].map(([kind, holdsMl]) => tooSmall(kind, holdsMl, "the bottle starts with 250 mL of water"))] },
   { itemId: SINK, label: "the sink the used water goes down" },
 ];

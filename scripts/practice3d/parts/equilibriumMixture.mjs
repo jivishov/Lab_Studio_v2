@@ -1,5 +1,5 @@
 import { CYLINDER, FIRST, SECOND, STOCK, equilibriumPart, item, liquid, measure, mix, pour } from "./equilibriumSteps.mjs";
-import { printedLabel, tooSmall } from "../common.mjs";
+import { printedLabel, printedLabels, tooSmall } from "../common.mjs";
 
 /**
  * Make an Equilibrium Mixture (stage S19, the qualitative tests pack, 2026-11-25): two liquids measured in turn in the
@@ -42,10 +42,12 @@ const built = equilibriumPart({
   ],
   jobs: [
     { itemId: FIRST, label: "the bottle of the first liquid",
-      excludes: [printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle starts with 100 mL")] },
-    { itemId: SECOND, label: "the bottle of the second liquid", excludes: [printedLabel("propanol-bottle", "2-Propanol")] },
+      excludes: [printedLabel("propanol-bottle", "2-Propanol"), ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle"), tooSmall("dropper-bottle", 30, "the bottle starts with 100 mL")] },
+    { itemId: SECOND, label: "the bottle of the second liquid", excludes: [printedLabel("propanol-bottle", "2-Propanol"), ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle", "distilled-water-bottle-2l")] },
     { itemId: CYLINDER, label: "the 25 mL graduated cylinder", excludes: [{ kind: "graduated-cylinder-10ml", reason: "it holds 10 mL, and the student measures up to 25 mL in one go" }] },
-    { itemId: STOCK, label: "the beaker the stock is made in", excludes: [{ kind: "funnel-stand", reason: "a funnel holds no stock" }] },
+    { itemId: STOCK, label: "the beaker the stock is made in", excludes: [{ kind: "funnel-stand", reason: "a funnel holds no stock" },
+      { kind: "polystyrene-cup-8oz", reason: "a foam cup is a calorimeter's, not a vessel to make up and keep a stock in" },
+      { kind: "hand-warmer-calorimeter", reason: "the calorimeter stand is fixed apparatus, not a beaker" }] },
   ],
   words: [{ id: "mixNote", label: "how to mix the stock", defaultValue: "Stir until visually uniform; this stock is 1 mL bromothymol blue in 25 mL water." }],
   materials: [

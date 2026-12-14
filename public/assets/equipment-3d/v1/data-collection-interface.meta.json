@@ -1,0 +1,73 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "data-collection-interface",
+  "model": "data-collection-interface.glb",
+  "thumbnail": "thumbs/data-collection-interface.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 190.0,
+      "depth": 125.0
+    },
+    "grip": {
+      "heightMm": 13.0
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [
+      {
+        "id": "main",
+        "policy": "teacher-prepared-reading",
+        "centreMm": [
+          0.0,
+          12.0,
+          27.0
+        ],
+        "sizeMm": [
+          130.0,
+          76.0
+        ],
+        "normalMm": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -95.0,
+        -62.5,
+        0.0
+      ],
+      "max": [
+        96.5,
+        63.6,
+        28.4
+      ]
+    },
+    "triangles": 4160,
+    "materials": [
+      "Black phenolic knob",
+      "Black rubber",
+      "Display glass",
+      "Instrument housing dark grey",
+      "Keypad membrane"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/data_collection_interface.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "25479966105d2686036a9b674bf2b2a394cf732efdb9d6388a917ae1de605ab0",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

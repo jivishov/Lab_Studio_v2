@@ -1,0 +1,98 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "polystyrene-cup-8oz",
+  "model": "polystyrene-cup-8oz.glb",
+  "thumbnail": "thumbs/polystyrene-cup-8oz.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "circle",
+      "radius": 41.2
+    },
+    "grip": {
+      "heightMm": 49.2
+    },
+    "pour": {
+      "lipMm": [
+        -41.2,
+        0.0,
+        82.0
+      ],
+      "tiltDeg": 110.0,
+      "style": "pour"
+    },
+    "graduations": null,
+    "fill": {
+      "innerProfileMm": [
+        [
+          0.0,
+          2.5
+        ],
+        [
+          25.4,
+          2.5
+        ],
+        [
+          37.84,
+          81.0
+        ]
+      ],
+      "capacityMl": 237,
+      "meniscus": "concave"
+    },
+    "anchors": {
+      "polystyrene-cup-inner-nest": {
+        "positionMm": [
+          0.0,
+          0.0,
+          12.62
+        ]
+      },
+      "polystyrene-cup-cover-seat": {
+        "positionMm": [
+          0.0,
+          0.0,
+          82.0
+        ]
+      },
+      "polystyrene-cup-stir-bar-zone": {
+        "positionMm": [
+          0.0,
+          0.0,
+          2.5
+        ]
+      }
+    },
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -41.0,
+        -41.0,
+        0.0
+      ],
+      "max": [
+        41.0,
+        41.0,
+        82.0
+      ]
+    },
+    "triangles": 5984,
+    "materials": [
+      "Expanded polystyrene foam"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/polystyrene_cup_8oz.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "42f9f6e46c0716e0d90bbcf8bd48e845e784e63cb723608d76b1bc278dab9003",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

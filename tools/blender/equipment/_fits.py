@@ -55,6 +55,11 @@ def flask_funnel_seat_depth(f=FUNNEL):
 # rests where its outer radius equals the ring's inner radius) and a clay triangle for heating a crucible.
 RING_STAND = dict(base_w=130.0, base_d=210.0, base_h=12.0, rod_d=12.7, rod_h=500.0, rod_y=80.0,
                   ring_y=0.0, ring_z=220.0, ring_id=48.0, ring_wire=6.0)
+# S19 pack 9 (2026-11-26, C56): the bench hot plate stirrer, a 180 by 270 mm housing 100 mm tall with a 175 mm square
+# ceramic top at its back (hot_plate_stirrer.py); moved here for the hand warmer stand, which stands it under its ring
+# (S23-models-1, 2026-12-14). Drawn, not from a catalogue.
+HOT_PLATE_STIRRER = dict(w=180.0, d=270.0, ht=100.0, top=175.0, top_t=4.0)
+HOT_PLATE_STIRRER['top_y'] = HOT_PLATE_STIRRER['d'] / 2 - 2.5 - HOT_PLATE_STIRRER['top'] / 2
 # 250 mL narrow-neck Erlenmeyer flask; its origin is the centre of its base.
 ERLENMEYER_250 = dict(base_r=42.5, height=145.0, neck_od=34.0, neck_id=30.0, neck_h=25.0, wall=1.6, floor=2.2)
 # S19 pack 5 (2026-11-24). The 250 mL side-arm filter flask: the 250 mL Erlenmeyer's shape with the heavy wall a

@@ -9,10 +9,20 @@ Generated 2026-12-14 23:11 by tools/board.mjs. Do not edit; edit the status file
   - Last commit: none
   - Next step: This file tracks only the stage as a whole. Take a package by name (the brief's two tables); a package with a status file or an open pull request is taken. Set this file to done when the last S21 package is merged
   - No status update for 10.8 hours. If no file in its seat has changed for 2 hours either, it may be taken over (WORKING_RULES.md, "Taking over").
+- **S22-examples Examples in the Open dialog, and teacher notes**: ready to merge. Owner: cloud session (branch claude/c3d-s22-examples), started 2026-12-14 14:00 UTC. Updated: 2026-12-14 19:00 UTC.
+  - Seat: cloud  branch claude/c3d-s22-examples
+  - Last commit: see git log, "[S22-examples] Teacher notes above the parts; evidence and browser look"
+  - Next step: Emil reviews the pull request into claude/lab-studio-3d (it builds on jivishov/Lab_Studio_v2#1 and #4). Later, if wanted: a record of what the four experiments without one leave out; expected results and safety text on the teacher page (the S22 brief's wording).
+  - Merge it into the main line from seat A at a commit point (WORKING_RULES.md, "The two seats").
 - **S22-library Library page by topic**: ready to merge. Owner: cloud session (branch claude/c3d-s22-library), started 2026-12-14 12:15 UTC. Updated: 2026-12-14 13:00 UTC.
   - Seat: cloud  branch claude/c3d-s22-library
   - Last commit: see git log, "[S22-library] Minutes, level and search in the top bar's switcher"
   - Next step: Emil reviews the pull request into claude/lab-studio-3d (it builds on jivishov/Lab_Studio_v2#1). Later, if wanted: fields for topic, minutes and level in the Studio's "About this experiment".
+  - Merge it into the main line from seat A at a commit point (WORKING_RULES.md, "The two seats").
+- **S23-models-1 Models for the catalogue items without one**: ready to merge. Owner: cloud session (branch claude/c3d-s23-models-1), started 2026-12-14 12:40 UTC. Updated: 2026-12-14 18:55 UTC.
+  - Seat: cloud  branch claude/c3d-s23-models-1
+  - Last commit: see git log, "[S23-models-1] Land the six held models; the part sheets leave out the offers that are wrong"
+  - Next step: Emil reviews pull request #9
   - Merge it into the main line from seat A at a commit point (WORKING_RULES.md, "The two seats").
 - **S24-designs-1 Designs for the first batch of new experiments**: waiting for emil. Owner: cloud session (Opus 5.5), started 2026-12-14 11:40. Updated: 2026-12-14 13:30.
   - Seat: cloud  branch claude/c3d-s24-designs-1
@@ -98,6 +108,7 @@ None.
 - S21-colour Ship the five saved colour and absorbance experiments (last commit see git log, "[S21-colour] Ship the five saved colour and absorbance experiments")
 - S21-inquiry Ship the four saved inquiry experiments (last commit see git log, "[S21-inquiry] Ship the four saved inquiry experiments")
 - S21-other Ship the last five saved experiments (last commit see git log, "[S21-other] Ship the last five saved experiments")
+- S21-prep-blender The 3D model pipeline in the cloud (last commit see the pull request (this file's commit))
 - S21-prep-board Plan briefs and recipes (last commit see the branch; the pull request into claude/lab-studio-3d carries all of it)
 - S21-titration Ship the four saved titration experiments (last commit see git log, "[S21-titration] Ship the four saved titration experiments")
 

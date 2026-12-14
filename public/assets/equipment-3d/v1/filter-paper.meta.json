@@ -101,7 +101,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/filter_paper.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "9a058e687b474dcf25fad6fa3184ef7dd0e09f5be3f737cb6ee3f53380410ae4",
+    "sourceHash": "5cd9de35591b651539825ffa6f297d5814a221942ff055259fbedc049bb68e9f",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
