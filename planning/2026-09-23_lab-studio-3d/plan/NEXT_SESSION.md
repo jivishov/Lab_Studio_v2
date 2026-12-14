@@ -70,6 +70,12 @@ before you build it.
      S12 4 (the unit of the mass by difference); neither needs shared code. Questions and recommendations are under
      item 8. Nothing was looked at in a browser.
 
+  4. **The growth plan, `GROWTH_PLAN.md`** (Emil, 2026-12-14: "Implement the plan with your best judgement.").
+     Take its packages in the order of its section 10, one package per session, each named in the session's pull
+     request title. Before taking one, check `status/S2*.md` and the open pull requests: a package that has a status
+     file or a pull request is taken. Wave 1 (S21, shipping the 18 saved S19 experiments) was started on 2026-12-14
+     by the first cloud session.
+
   When this list is empty, stop and ask Emil for the next item.
 - **Open, but waiting on Emil or parked:** item 8's S12 1 and S12 4 (shipped-file changes; questions under item 8),
   5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20

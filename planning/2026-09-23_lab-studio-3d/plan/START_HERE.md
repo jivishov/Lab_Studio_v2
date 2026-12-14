@@ -2,7 +2,8 @@
 
 Written 2026-11-09 by Claude Fable 5.2 for Claude Opus 5.5 sessions.
 
-**Since 2026-11-26 every stage is done. Start with `NEXT_SESSION.md` for what is left.**
+**Since 2026-11-26 every stage is done. Start with `NEXT_SESSION.md` for what is left. Since 2026-12-14 the next
+work is `GROWTH_PLAN.md`: more experiments, parts and atoms, built by several cloud sessions at once.**
 
 This folder is the whole plan. Do not rely on memory, on an earlier conversation, or on another session's scratchpad. If something is not written here or in the repository, assume nobody knows it.
 
@@ -75,6 +76,7 @@ Three 3D experiments ship and play. Each was written by hand as a script, by a d
 - `START_HERE.md`: this file. Read it at the start of every session.
 - `WORKING_RULES.md`: the rules for the repository, the checks you may run, and how to hand work over. Read it at the start of every session.
 - `PLAN.md`: the target design, the stages, their order, and which can run side by side.
+- `GROWTH_PLAN.md`: since 2026-12-14, the plan for growing the product: its waves, its packages and how several cloud sessions work at once.
 - `DECISIONS_FOR_EMIL.md`: what Emil has decided, what still needs his yes, and my recommendation for each.
 - `stages/`: one brief per stage. A brief says why the stage exists, what to read first, what to build, which checks to run and what "done" means.
 - `status/`: one status file per stage. This is the live record. Keep yours current as you work.
