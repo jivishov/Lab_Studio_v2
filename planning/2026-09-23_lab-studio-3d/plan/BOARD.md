@@ -1,18 +1,33 @@
 # Board
 
-Generated 2026-12-13 21:13 by tools/board.mjs. Do not edit; edit the status files and run the script again.
+Generated 2026-12-14 12:22 by tools/board.mjs. Do not edit; edit the status files and run the script again.
 
 ## In hand
 
-Nothing is in progress.
+- **S21-prep-board Plan briefs and recipes**: in progress. Owner: cloud session (Opus 5.5), started 2026-12-14 11:40. Updated: 2026-12-14 12:25.
+  - Seat: cloud  branch claude/c3d-s21-prep-board, made from claude/charming-goldberg-z0j7tc (the growth plan, pull request #1)
+  - Last commit: see the log
+  - Next step: Write reference/RECIPES.md (package S21-prep-recipe), then open the pull request into claude/lab-studio-3d
+- **S21 Prepare parallel work, then ship the 18 saved experiments**: in progress. Owner: its packages, one cloud session each; see status/S21-*.md. Updated: 2026-12-14 12:21.
+  - Seat: cloud, one branch and pull request per package
+  - Last commit: none
+  - Next step: This file tracks only the stage as a whole. Take a package by name (the brief's two tables); a package with a status file or an open pull request is taken. Set this file to done when the last S21 package is merged
+- **S24 New experiments from parts that exist**: in progress. Owner: its packages, one cloud session each; see status/S24-*.md. Updated: 2026-12-14 12:21.
+  - Seat: cloud, one branch and pull request per package
+  - Last commit: none
+  - Next step: This file tracks only the stage as a whole and the batches of designs Emil approved. Take a package by name; a package with a status file or an open pull request is taken
 
 ## Take this next
 
-Every stage is done or held.
+**S22 The product around a larger library** (stages/S22-library.md).
+
+A stage is already in progress. A second session must use the other seat and choose a stage that can run beside it (PLAN.md, "Two sessions at a time"; each brief has a "Runs beside" line).
 
 ## Free to take now, in the plan's order
 
-None.
+- **S22 The product around a larger library** (stages/S22-library.md)
+- **S23 Close the last gaps with the 2D labs** (stages/S23-2d-gaps.md)
+- **S25 New abilities** (stages/S25-new-abilities.md)
 
 ## Free once Emil has answered
 
