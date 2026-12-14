@@ -1,0 +1,357 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "empirical-formula-magnesium-oxide",
+  "title": "Empirical Formula of Magnesium Oxide",
+  "description": "Heat a weighed coil of magnesium ribbon in a crucible, lifting the lid now and then to let air in, until it has all turned to white magnesium oxide; from the mass gained, work out the formula. Draft: the runtime refuses a heating that gains mass (gap G7), so the heating step cannot be played.",
+  "audience": "Introductory chemistry students",
+  "topic": "Stoichiometry",
+  "minutes": 50,
+  "level": "introductory",
+  "learningGoals": [
+    "Weigh a crucible, a metal and its oxide on one balance",
+    "Heat a metal in air safely, letting air in without letting smoke out",
+    "Find the mass of oxygen that combined, by difference",
+    "Work out the mole ratio of magnesium to oxygen and write the empirical formula"
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles.",
+    "Do not look straight at burning magnesium: its white light can hurt your eyes. If the ribbon flares, close the lid with the tongs.",
+    "Lift the lid only a little, with the tongs, and only for a moment, so the white smoke stays in the crucible.",
+    "Move the hot crucible only with crucible tongs, cool it on the heat-safe pad, and never put it on the balance warm.",
+    "Put the cooled product in its labelled beaker as your teacher directs."
+  ],
+  "bench": [
+    {
+      "id": "heat-safe-pad-1",
+      "definitionId": "heat-safe-pad",
+      "label": "Heat-safe pad",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analytical-balance-a",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance A",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analytical-balance-b",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance B",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "crucible-1",
+      "definitionId": "crucible-with-lid",
+      "label": "Crucible with lid",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "sample-vial-1",
+      "definitionId": "small-vial",
+      "label": "Magnesium ribbon, cleaned",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Magnesium ribbon, cleaned and coiled",
+        "solutes": [
+          {
+            "id": "magnesium",
+            "label": "Magnesium",
+            "amount": 0.5,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "solid",
+        "massG": 0.5
+      }
+    },
+    {
+      "id": "ring-stand-1",
+      "definitionId": "ring-stand",
+      "label": "Ring stand",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "clay-triangle-1",
+      "definitionId": "clay-triangle",
+      "label": "Clay triangle",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "bunsen-burner-1",
+      "definitionId": "bunsen-burner",
+      "label": "Bunsen burner",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "crucible-tongs-1",
+      "definitionId": "crucible-tongs",
+      "label": "Crucible tongs",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "unused-sample-recovery-1",
+      "definitionId": "beaker-250ml",
+      "label": "Unused magnesium ribbon",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "heated-product-recovery-1",
+      "definitionId": "beaker-250ml",
+      "label": "Magnesium oxide product",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "burn-magnesium",
+      "title": "Heat the magnesium to constant mass",
+      "part": "thermal-decomposition-mass-loss-3d",
+      "items": {
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "analytical-balance-a": "analytical-balance-a",
+        "analytical-balance-b": "analytical-balance-b",
+        "crucible-with-lid-1": "crucible-1",
+        "working-sample-portion-1": "sample-vial-1",
+        "ring-stand-1": "ring-stand-1",
+        "clay-triangle-1": "clay-triangle-1",
+        "bunsen-burner-1": "bunsen-burner-1",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "unused-sample-recovery-1": "unused-sample-recovery-1",
+        "heated-product-recovery-1": "heated-product-recovery-1"
+      },
+      "values": {
+        "crucibleMassG": {
+          "setup": "crucibleMassG"
+        },
+        "sampleMassG": {
+          "setup": "sampleMassG"
+        },
+        "residueMassG": {
+          "setup": "residueMassG"
+        },
+        "warmMinutes": {
+          "setup": "warmMinutes"
+        },
+        "heatingMinutes": {
+          "setup": "heatingMinutes"
+        },
+        "heatingIntensity": "strong"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "before",
+      "title": "Before you heat",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "put-on-goggles",
+          "title": "Put on your eye protection",
+          "description": "Put on splash-proof goggles before you start. Your teacher has cleaned the ribbon with sandpaper so it is shiny.",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "Eye protection",
+            "inputOptions": [
+              "Goggles on"
+            ]
+          }
+        },
+        {
+          "kind": "record",
+          "id": "predict-mass",
+          "title": "Predict the change in mass",
+          "description": "Will the crucible and its contents weigh more, less or the same after the magnesium has burned? Say why.",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "Your prediction",
+            "inputOptions": [
+              "More",
+              "Less",
+              "The same"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "after-heating",
+      "title": "Work out the formula",
+      "after": "burn-magnesium",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "not-yet",
+          "title": "Lifting the lid while heating (not yet possible)",
+          "description": "Placeholder in the draft: the heating part has no step that lifts the lid to let air in, and the runtime refuses a sample that weighs more after heating. See plan/designs/empirical-formula-magnesium-oxide.md, gap G7."
+        },
+        {
+          "kind": "record",
+          "id": "mass-oxygen",
+          "title": "Work out the mass of oxygen",
+          "description": "Mass of magnesium = loaded crucible − empty crucible. Mass of oxygen = crucible after heating − loaded crucible. Draft: unmarked until G7 and G1.",
+          "input": {
+            "inputMode": "numeric",
+            "inputLabel": "Mass of oxygen (g)"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "mole-ratio",
+          "title": "Work out the mole ratio",
+          "description": "Moles of magnesium = its mass ÷ 24.305 g/mol. Moles of oxygen atoms = their mass ÷ 15.9994 g/mol. Divide the moles of oxygen by the moles of magnesium. Draft: unmarked until G1.",
+          "input": {
+            "inputMode": "numeric",
+            "inputLabel": "Moles of O per mole of Mg"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "write-formula",
+          "title": "Write the empirical formula",
+          "description": "Write the formula from the whole-number ratio, and one reason a real result might give less oxygen than the formula says.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The formula, and one source of error"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "crucibleMassG",
+      "label": "Empty crucible and lid's mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 25,
+      "help": "What the balance shows for the clean, dry, cool crucible with its lid (the heating part's default)."
+    },
+    {
+      "id": "sampleMassG",
+      "label": "Planned sample mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 0.25,
+      "help": "About this much magnesium ribbon goes into the crucible; the vial holds 0.5 g."
+    },
+    {
+      "id": "residueMassG",
+      "label": "Mass after heating (the model's value)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 0.4146,
+      "help": "What the product weighs once all the magnesium has become magnesium oxide: 0.2500 g × 40.3044 ÷ 24.3050 = 0.4146 g. More than the sample: magnesium gains oxygen."
+    },
+    {
+      "id": "warmMinutes",
+      "label": "Gentle warming",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 2,
+      "help": "How long the crucible is warmed gently, lid askew, before the heating."
+    },
+    {
+      "id": "heatingMinutes",
+      "label": "Each heating",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 10,
+      "help": "The two heatings last the same time."
+    }
+  ],
+  "rules": [
+    {
+      "fields": [
+        "sampleMassG"
+      ],
+      "plus": 0,
+      "atMost": 0.5,
+      "message": "The vial holds 0.5 g of magnesium ribbon: plan a smaller sample."
+    }
+  ]
+}

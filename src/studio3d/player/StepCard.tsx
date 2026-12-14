@@ -47,12 +47,13 @@ export const StepCard = ({ player, controls, onShowMe, onHoldOver, holdOverReady
       head={<>
         {badge}
         <span className="s3d-eyebrow s3d-grow">{part ? `Part ${part.index} of ${part.count} · ${part.title} · ` : ""}Step {n} of {N}</span>
-        {runtime.currentNode.type !== "action" ? <span className="s3d-chip s3d-chip--neutral">{nodeTypeLabel(runtime.currentNode.type)}</span> : null}
       </>}
       collapsedHead={<>{badge}<span className="s3d-step__line s3d-grow">Step {n} · {runtime.currentNode.title}</span></>}
     >
       <div className="s3d-step__body" data-gesture-scroll-region="vertical">
         <span key={runtime.currentNode.id} className="s3d-step__scan" aria-hidden="true" />
+        {/* The step's kind sits in the body, so the part and step line above keeps the card's whole width. */}
+        {runtime.currentNode.type !== "action" ? <span className="s3d-chip s3d-chip--neutral s3d-step__kind">{nodeTypeLabel(runtime.currentNode.type)}</span> : null}
         <h2 className={`s3d-step__title${echoed ? " is-echo" : ""}`}>{runtime.currentNode.title}</h2>
         <ol className="s3d-progress" style={{ "--s3d-steps": N } as CSSProperties} aria-label={`${runtime.state.completedNodes.length} of ${N} steps complete`}>
           {nodes.map((node) => (

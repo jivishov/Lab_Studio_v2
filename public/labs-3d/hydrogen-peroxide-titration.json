@@ -1,0 +1,1623 @@
+{
+  "id": "hydrogen-peroxide-titration",
+  "title": "Determine Hydrogen Peroxide by Redox Titration",
+  "description": "Prepare the burette, standardize the permanganate three times against the iron(II) standard, then titrate two hydrogen peroxide samples twice each and report each sample's percent H2O2 by mass.",
+  "audience": "Chemistry students preparing for or reflecting on a wet-lab permanganate titration",
+  "learningGoals": [
+    "Standardize KMnO4 solution against acidified 0.100 M Fe2+ using fresh burette readings and the 1:5 permanganate-to-iron stoichiometry.",
+    "Distinguish a colorless pre-endpoint mixture, a persistent faint-pink endpoint, and a dark red-purple overshoot that invalidates a quantitative trial.",
+    "Determine percent H2O2 by mass for two assigned samples using standardized KMnO4, 2:5 permanganate-to-peroxide stoichiometry, and a configured density of 1.00 g/mL."
+  ],
+  "safetyNotes": [
+    "Review the SDS or instructor-provided safety information for KMnO4 solution, H2O2 samples, 6 M H2SO4, and Fe(NH4)2(SO4)2·6H2O before beginning.",
+    "Wear splash-proof goggles and a lab apron; gloves are strongly recommended, and proper ventilation is required.",
+    "Never combine solid KMnO4 with H2SO4. This investigation uses KMnO4 solution only; the solid-acid combination can be explosive.",
+    "Treat sulfuric acid and permanganate as capable of causing skin burns and eye damage. Immediately wash a skin spill with copious water and notify the instructor.",
+    "Use only the teacher-configured local/state/instructor waste procedure. This activity does not invent or assume a drain-disposal route."
+  ],
+  "equipment": [
+    "ring-stand-clamp",
+    "burette-50ml",
+    "erlenmeyer-flask-250ml",
+    "funnel",
+    "reagent-bottle",
+    "waste-beaker",
+    "wash-bottle",
+    "graduated-cylinder",
+    "graduated-pipette-10ml",
+    "pipette-pump",
+    "sample-bottle"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "ring-stand-1",
+        "definitionId": "ring-stand-clamp",
+        "label": "Ring stand and burette clamp",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "burette-1",
+        "definitionId": "burette-50ml",
+        "label": "50 mL burette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "titration-flask-1",
+        "definitionId": "erlenmeyer-flask-250ml",
+        "label": "Titration flask",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "funnel-1",
+        "definitionId": "funnel",
+        "label": "Burette filling funnel",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "titrant-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Potassium permanganate solution",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Potassium permanganate solution",
+          "solutes": [
+            {
+              "id": "potassium-permanganate",
+              "label": "Potassium permanganate",
+              "amount": 0.00489792,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "permanganate-solution",
+          "volumeMl": 240,
+          "concentration": {
+            "value": 0.020408,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "waste-beaker-1",
+        "definitionId": "waste-beaker",
+        "label": "Instructor-designated waste container",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analyte-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "0.100 M Fe(NH4)2(SO4)2 solution",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.100 M Fe(NH4)2(SO4)2 solution",
+          "solutes": [
+            {
+              "id": "iron-ii",
+              "label": "Fe2+",
+              "amount": 0.01,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "redox-colorless-solution",
+          "volumeMl": 100,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "acid-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "6 M H2SO4 solution",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "6 M sulfuric acid",
+          "solutes": [
+            {
+              "id": "sulfuric-acid",
+              "label": "H2SO4",
+              "amount": 0.6,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "redox-colorless-solution",
+          "volumeMl": 100,
+          "concentration": {
+            "value": 6,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Deionized-water wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 250
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder",
+        "label": "Graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "graduated-pipette-1",
+        "definitionId": "graduated-pipette-10ml",
+        "label": "10 mL graduated pipette",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "pipette-pump-1",
+        "definitionId": "pipette-pump",
+        "label": "Pipette pump",
+        "location": "snapZone",
+        "snapZoneId": "graduated-pipette-pump-seat",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analyte-bottle-2",
+        "definitionId": "sample-bottle",
+        "label": "Assigned H2O2 Sample A (label claim 3.0%)",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Assigned H2O2 Sample A (label claim 3.0%)",
+          "solutes": [
+            {
+              "id": "hydrogen-peroxide-a",
+              "label": "H2O2",
+              "amount": 0.0264,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "redox-colorless-solution",
+          "volumeMl": 30,
+          "concentration": {
+            "value": 0.88,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "analyte-bottle-3",
+        "definitionId": "sample-bottle",
+        "label": "Assigned H2O2 Sample B (label claim 6.0%)",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Assigned H2O2 Sample B (label claim 6.0%)",
+          "solutes": [
+            {
+              "id": "hydrogen-peroxide-b",
+              "label": "H2O2",
+              "amount": 0.0528,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "redox-colorless-solution",
+          "volumeMl": 30,
+          "concentration": {
+            "value": 1.76,
+            "unit": "M"
+          }
+        }
+      }
+    ]
+  },
+  "titrationModels": [
+    {
+      "id": "iron-standardization",
+      "type": "redox",
+      "analyteMolarityM": 0.1,
+      "analyteVolumeMl": 10,
+      "titrantMolarityM": 0.02040816326530612,
+      "stoichiometricRatio": {
+        "analyte": 5,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.2,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 1
+    },
+    {
+      "id": "sample-a-peroxide",
+      "type": "redox",
+      "analyteMolarityM": 0.88,
+      "analyteVolumeMl": 1,
+      "titrantMolarityM": 0.02040816326530612,
+      "stoichiometricRatio": {
+        "analyte": 5,
+        "titrant": 2
+      },
+      "dropVolumeMl": 0.2,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 1,
+      "analyteMolarMassGPerMol": 34.0147,
+      "sampleDensityGPerMl": 1
+    },
+    {
+      "id": "sample-b-peroxide",
+      "type": "redox",
+      "analyteMolarityM": 1.76,
+      "analyteVolumeMl": 1,
+      "titrantMolarityM": 0.02040816326530612,
+      "stoichiometricRatio": {
+        "analyte": 5,
+        "titrant": 2
+      },
+      "dropVolumeMl": 0.2,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 1,
+      "analyteMolarMassGPerMol": 34.0147,
+      "sampleDensityGPerMl": 1
+    }
+  ],
+  "actions": [],
+  "process": {
+    "startNodeId": "burette-preparation--start",
+    "nodes": [],
+    "edges": []
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "burette-preparation",
+      "techniqueId": "burette-preparation-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "burette-support": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ring-stand-1",
+                "definitionId": "ring-stand-clamp",
+                "instanceId": "ring-stand-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "conditioningVolumeMl": 1
+        }
+      }
+    },
+    {
+      "instanceId": "permanganate-standardization",
+      "techniqueId": "permanganate-standardization-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "analyte-bottle-1"
+              },
+              {
+                "sourceInstanceId": "acid-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "acid-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "iron-standardization": "iron-standardization"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 10,
+          "acidVolumeMl": 5,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2
+        }
+      }
+    },
+    {
+      "instanceId": "permanganate-standardization-2",
+      "techniqueId": "permanganate-standardization-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "analyte-bottle-1"
+              },
+              {
+                "sourceInstanceId": "acid-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "acid-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "iron-standardization": "iron-standardization"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 10,
+          "acidVolumeMl": 5,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2
+        }
+      }
+    },
+    {
+      "instanceId": "permanganate-standardization-3",
+      "techniqueId": "permanganate-standardization-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "analyte-bottle-1"
+              },
+              {
+                "sourceInstanceId": "acid-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "acid-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "iron-standardization": "iron-standardization"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 10,
+          "acidVolumeMl": 5,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2
+        }
+      }
+    },
+    {
+      "instanceId": "standardization-mean-of-trials",
+      "techniqueId": "standardization-mean-of-trials-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "firstTrialCalculationId": "permanganate-standardization--titrant-molarity",
+          "secondTrialCalculationId": "permanganate-standardization-2--titrant-molarity",
+          "thirdTrialCalculationId": "permanganate-standardization-3--titrant-molarity"
+        }
+      }
+    },
+    {
+      "instanceId": "peroxide-sample-standardized",
+      "techniqueId": "peroxide-sample-standardized-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "analyte-bottle-2"
+              },
+              {
+                "sourceInstanceId": "acid-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "acid-bottle-1"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "peroxide-sample": "sample-a-peroxide"
+        },
+        "configuration": {
+          "permanganateCalculationId": "standardization-mean-of-trials--standardized-kmno4-molarity",
+          "aliquotVolumeMl": 1,
+          "acidVolumeMl": 5,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2
+        }
+      }
+    },
+    {
+      "instanceId": "peroxide-sample-standardized-2",
+      "techniqueId": "peroxide-sample-standardized-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "analyte-bottle-2"
+              },
+              {
+                "sourceInstanceId": "acid-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "acid-bottle-1"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "peroxide-sample": "sample-a-peroxide"
+        },
+        "configuration": {
+          "permanganateCalculationId": "standardization-mean-of-trials--standardized-kmno4-molarity",
+          "aliquotVolumeMl": 1,
+          "acidVolumeMl": 5,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2
+        }
+      }
+    },
+    {
+      "instanceId": "sample-mean-of-trials",
+      "techniqueId": "sample-mean-of-trials-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "firstTrialCalculationId": "peroxide-sample-standardized--sample-percent",
+          "secondTrialCalculationId": "peroxide-sample-standardized-2--sample-percent"
+        }
+      }
+    },
+    {
+      "instanceId": "peroxide-sample-standardized-3",
+      "techniqueId": "peroxide-sample-standardized-3d_9a9f630c",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "analyte-bottle-3"
+              },
+              {
+                "sourceInstanceId": "acid-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "acid-bottle-1"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "peroxide-sample": "sample-b-peroxide"
+        },
+        "configuration": {
+          "permanganateCalculationId": "standardization-mean-of-trials--standardized-kmno4-molarity",
+          "aliquotVolumeMl": 1,
+          "acidVolumeMl": 5,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2
+        }
+      }
+    },
+    {
+      "instanceId": "peroxide-sample-standardized-4",
+      "techniqueId": "peroxide-sample-standardized-3d_9a9f630c",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "analyte-bottle-3"
+              },
+              {
+                "sourceInstanceId": "acid-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "acid-bottle-1"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "peroxide-sample": "sample-b-peroxide"
+        },
+        "configuration": {
+          "permanganateCalculationId": "standardization-mean-of-trials--standardized-kmno4-molarity",
+          "aliquotVolumeMl": 1,
+          "acidVolumeMl": 5,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2
+        }
+      }
+    },
+    {
+      "instanceId": "sample-mean-of-trials-2",
+      "techniqueId": "sample-mean-of-trials-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "firstTrialCalculationId": "peroxide-sample-standardized-3--sample-percent",
+          "secondTrialCalculationId": "peroxide-sample-standardized-4--sample-percent"
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "technique-port",
+    "instanceId": "burette-preparation",
+    "portId": "entry"
+  },
+  "compositionConnections": [
+    {
+      "id": "burette-preparation-to-permanganate-standardization",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "burette-preparation",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "permanganate-standardization",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "permanganate-standardization-to-permanganate-standardization-2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "permanganate-standardization",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "permanganate-standardization-2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "permanganate-standardization-2-to-permanganate-standardization-3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "permanganate-standardization-2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "permanganate-standardization-3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "permanganate-standardization-3-to-standardization-mean-of-trials",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "permanganate-standardization-3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standardization-mean-of-trials",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "standardization-mean-of-trials-to-peroxide-sample-standardized",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standardization-mean-of-trials",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "peroxide-sample-standardized",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "peroxide-sample-standardized-to-peroxide-sample-standardized-2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "peroxide-sample-standardized",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "peroxide-sample-standardized-2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "peroxide-sample-standardized-2-to-sample-mean-of-trials",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "peroxide-sample-standardized-2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "sample-mean-of-trials",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "sample-mean-of-trials-to-peroxide-sample-standardized-3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "sample-mean-of-trials",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "peroxide-sample-standardized-3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "peroxide-sample-standardized-3-to-peroxide-sample-standardized-4",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "peroxide-sample-standardized-3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "peroxide-sample-standardized-4",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "peroxide-sample-standardized-4-to-sample-mean-of-trials-2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "peroxide-sample-standardized-4",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "sample-mean-of-trials-2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

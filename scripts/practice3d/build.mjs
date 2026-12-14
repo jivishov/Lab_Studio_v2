@@ -101,10 +101,28 @@ const TWINS = [
   { module: "./parts/gasCollection.mjs", basedOn: "marble-gas-syringe-kinetics" },
   { module: "./parts/calorimeterCalibration.mjs", basedOn: "hand-warmer-calorimetry" },
   { module: "./parts/temperatureChange.mjs", basedOn: "hand-warmer-calorimetry" },
+  // S24-parts-1 (2026-12-14): Calculate from Earlier Results, Calculate made general (gap G1 of the first design batch).
+  { module: "./parts/resultCalculation.mjs", basedOn: "hard-water-calculation" },
+  // S24-parts-1 (2026-12-14): Standardize a Titrant against a Weighed Solid (gap G3 of the first design batch).
+  { module: "./parts/weighedStandardTitration.mjs", basedOn: "titration-endpoint" },
+  // S24-parts-1 (2026-12-14): Collect a Gas and Read its Volume (gap G2 of the first design batch).
+  { module: "./parts/gasVolume.mjs", basedOn: "marble-gas-syringe-kinetics" },
+  // S24-parts-2 (2026-12-14): Heat a Solid to Constant Mass (gap G6 of the second design batch).
+  { module: "./parts/heatToConstantMass.mjs", basedOn: "thermal-decomposition-mass-loss" },
+  // S24-parts-2 (2026-12-14): Cool an Equilibrium Mixture (gap G8 of the second design batch).
+  { module: "./parts/coolTrial.mjs", basedOn: "equilibrium-rainbow-inquiry" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */
-const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"];
+const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water",
+  // S21-titration (2026-12-14): saved during S19, shipped by the growth plan.
+  "acid-base-endpoint-titration", "beverage-acidity-titration", "hydrogen-peroxide-titration", "acid-base-titration-curves",
+  // S21-colour (2026-12-14).
+  "blue1-calibration", "crystal-violet-calibration", "crystal-violet-standards", "crystal-violet-fading", "brass-colorimetry-3d",
+  // S21-inquiry (2026-12-14).
+  "hard-water-analysis-3d", "bonding-unknown-solids-3d", "equilibrium-rainbow-display-3d", "quick-ache-relief-3d",
+  // S21-other (2026-12-14).
+  "heat-carbonate-replicates", "weigh-dissolve-sodium-carbonate", "weigh-make-dilute-sodium-carbonate", "marble-statue-3d", "hand-warmer-3d"];
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const check = process.argv.includes("--check");

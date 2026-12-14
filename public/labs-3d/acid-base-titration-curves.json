@@ -1,0 +1,885 @@
+{
+  "id": "acid-base-titration-curves",
+  "title": "Exploring Acid-Base Titration Curves",
+  "description": "Record the approved plan, prepare the burette with the titrant, then titrate 25 mL of the sample with no indicator, reading the pH after every addition until the curve has gone well past its steep change at equivalence and levelled off, and interpret the curve.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Compare how strong and weak acid/base structure changes pH-volume titration curves.",
+    "Determine an unknown molarity from equivalence stoichiometry.",
+    "Use weak-system curve evidence to calculate percent ionization, Ka or Kb, and percent error."
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles and chemical-resistant gloves.",
+    "Review the instructor-provided SDS information for every assigned acid and base.",
+    "Add acid to water when dilution is authorized; never add water to concentrated acid.",
+    "Report spills immediately and rinse exposed skin with running water for 15 minutes.",
+    "Neutralize waste, test pH, and dispose only by the instructor's configured procedure."
+  ],
+  "equipment": [
+    "ring-stand-clamp",
+    "burette-50ml",
+    "erlenmeyer-flask-250ml",
+    "funnel",
+    "reagent-bottle",
+    "waste-beaker",
+    "sample-bottle",
+    "graduated-cylinder-25ml",
+    "ph-meter",
+    "wash-bottle"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "ring-stand-1",
+        "definitionId": "ring-stand-clamp",
+        "label": "Ring stand and burette clamp",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "burette-1",
+        "definitionId": "burette-50ml",
+        "label": "Formal-trial titrant burette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "titration-flask-1",
+        "definitionId": "erlenmeyer-flask-250ml",
+        "label": "Indicator-free formal titration receiver",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "funnel-1",
+        "definitionId": "funnel",
+        "label": "Burette filling funnel",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "titrant-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Configured formal-trial titrant",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Configured formal-trial titrant; identity is supplied by the selected context model",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 250,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "waste-beaker-1",
+        "definitionId": "waste-beaker",
+        "label": "Teacher-directed titration waste receiver",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analyte-bottle-1",
+        "definitionId": "sample-bottle",
+        "label": "Configured formal-trial analyte",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Configured formal-trial analyte; identity is supplied by the selected context model",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 125,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-25ml",
+        "label": "25 mL graduated cylinder for the configured 10-25 mL aliquot",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "ph-meter-1",
+        "definitionId": "ph-meter",
+        "label": "pH meter and probe",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Deionized-water wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      }
+    ]
+  },
+  "titrationModels": [
+    {
+      "id": "formal-strong-acid-strong-base-model",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "HCl",
+        "role": "acid",
+        "strength": "strong"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.1,
+      "analyteVolumeMl": 25,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 0,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    },
+    {
+      "id": "formal-weak-acid-strong-base-model",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.000018
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.08,
+      "analyteVolumeMl": 25,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 0,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    },
+    {
+      "id": "formal-weak-base-strong-acid-model",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "NH3",
+        "role": "base",
+        "strength": "weak",
+        "equilibriumConstant": 0.000018
+      },
+      "titrant": {
+        "formula": "HCl",
+        "role": "acid",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.075,
+      "analyteVolumeMl": 25,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 0,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ],
+  "actions": [
+    {
+      "id": "ACID-PLAN-01",
+      "verb": "observe",
+      "label": "Record the approved comparative titration plan",
+      "parameters": {
+        "note": "Record the teacher-approved question, hypothesis, combinations, volumes, increments, and replicate plan.",
+        "tag": "ACID-PLAN-01-recorded",
+        "inputMode": "text",
+        "inputLabel": "Record the approved comparative titration plan before starting physical acquisition."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the approved comparative titration plan: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the approved comparative titration plan recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "ACID-PLAN-01-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "ACID-PLAN-01-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ACID-ANALYSIS-01",
+      "verb": "observe",
+      "label": "Record curve landmarks and comparison interpretation",
+      "parameters": {
+        "note": "Record comparisons from the measured pH-volume tables and the imported analysis evidence.",
+        "tag": "ACID-ANALYSIS-01-recorded",
+        "inputMode": "text",
+        "inputLabel": "Record the curve landmarks and compare the configured acid-base structures using the recorded evidence."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record curve landmarks and comparison interpretation: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record curve landmarks and comparison interpretation recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "ACID-ANALYSIS-01-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "ACID-ANALYSIS-01-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ACID-UNCERTAINTY-01",
+      "verb": "observe",
+      "label": "Record uncertainty and provenance limits",
+      "parameters": {
+        "note": "Record instrument, increment, stability, and provenance limits without overwriting raw measurements.",
+        "tag": "ACID-UNCERTAINTY-01-recorded",
+        "inputMode": "text",
+        "inputLabel": "Record uncertainty sources and provenance limits for the curve analysis."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record uncertainty and provenance limits: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record uncertainty and provenance limits recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "ACID-UNCERTAINTY-01-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "ACID-UNCERTAINTY-01-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ACID-CLEANUP-01",
+      "verb": "observe",
+      "label": "Confirm configured neutralization and disposal",
+      "parameters": {
+        "note": "Confirm the measured waste pH is inside the teacher-configured range and record the instructor disposal route.",
+        "tag": "ACID-CLEANUP-01-recorded",
+        "inputMode": "text",
+        "inputLabel": "Record the measured waste pH and instructor-confirmed neutralization and disposal route."
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Confirm configured neutralization and disposal: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Confirm configured neutralization and disposal recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "ACID-CLEANUP-01-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "ACID-CLEANUP-01-recorded"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "ACID-PLAN-01-node",
+    "nodes": [
+      {
+        "id": "ACID-PLAN-01-node",
+        "type": "observation",
+        "title": "Record the approved comparative titration plan",
+        "description": "Record the teacher-approved question, hypothesis, combinations, volumes, increments, and replicate plan.",
+        "actionId": "ACID-PLAN-01",
+        "config": {},
+        "validation": [
+          {
+            "id": "ACID-PLAN-01-node-done",
+            "type": "notebookEntry",
+            "label": "Record the approved comparative titration plan was completed.",
+            "notebookTag": "ACID-PLAN-01-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the approved comparative titration plan complete.",
+          "retry": "Review Record the approved comparative titration plan and try again."
+        }
+      },
+      {
+        "id": "ACID-ANALYSIS-01-node",
+        "type": "observation",
+        "title": "Record curve landmarks and comparison interpretation",
+        "description": "Record comparisons from the measured pH-volume tables and the imported analysis evidence.",
+        "actionId": "ACID-ANALYSIS-01",
+        "config": {},
+        "validation": [
+          {
+            "id": "ACID-ANALYSIS-01-node-done",
+            "type": "notebookEntry",
+            "label": "Record curve landmarks and comparison interpretation was completed.",
+            "notebookTag": "ACID-ANALYSIS-01-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record curve landmarks and comparison interpretation complete.",
+          "retry": "Review Record curve landmarks and comparison interpretation and try again."
+        }
+      },
+      {
+        "id": "ACID-UNCERTAINTY-01-node",
+        "type": "observation",
+        "title": "Record uncertainty and provenance limits",
+        "description": "Record instrument, increment, stability, and provenance limits without overwriting raw measurements.",
+        "actionId": "ACID-UNCERTAINTY-01",
+        "config": {},
+        "validation": [
+          {
+            "id": "ACID-UNCERTAINTY-01-node-done",
+            "type": "notebookEntry",
+            "label": "Record uncertainty and provenance limits was completed.",
+            "notebookTag": "ACID-UNCERTAINTY-01-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record uncertainty and provenance limits complete.",
+          "retry": "Review Record uncertainty and provenance limits and try again."
+        }
+      },
+      {
+        "id": "ACID-CLEANUP-01-node",
+        "type": "observation",
+        "title": "Confirm configured neutralization and disposal",
+        "description": "Confirm the measured waste pH is inside the teacher-configured range and record the instructor disposal route.",
+        "actionId": "ACID-CLEANUP-01",
+        "config": {},
+        "validation": [
+          {
+            "id": "ACID-CLEANUP-01-node-done",
+            "type": "notebookEntry",
+            "label": "Confirm configured neutralization and disposal was completed.",
+            "notebookTag": "ACID-CLEANUP-01-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Confirm configured neutralization and disposal complete.",
+          "retry": "Review Confirm configured neutralization and disposal and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "ACID-ANALYSIS-01-node",
+        "to": "ACID-UNCERTAINTY-01-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "ACID-UNCERTAINTY-01-node",
+        "to": "ACID-CLEANUP-01-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "burette-preparation",
+      "techniqueId": "burette-preparation-3d_8255e00b",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "burette-support": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ring-stand-1",
+                "definitionId": "ring-stand-clamp",
+                "instanceId": "ring-stand-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "conditioningVolumeMl": 1
+        }
+      }
+    },
+    {
+      "instanceId": "formal-ph-curve",
+      "techniqueId": "formal-ph-curve-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "analyte-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-meter-1",
+                "definitionId": "ph-meter",
+                "instanceId": "ph-meter-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "formal-strong-acid-strong-base-model": "formal-strong-acid-strong-base-model",
+          "formal-weak-acid-strong-base-model": "formal-weak-acid-strong-base-model",
+          "formal-weak-base-strong-acid-model": "formal-weak-base-strong-acid-model"
+        },
+        "configuration": {
+          "aliquotMl": 25,
+          "contextId": "strong-acid-strong-base",
+          "formalContextModelId": "formal-strong-acid-strong-base-model",
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 5,
+          "rinseVolumeMl": 2,
+          "maximumDeliveryMl": 50,
+          "stabilityDeltaPh": 0.12,
+          "stabilityConsecutiveReadings": 2,
+          "minimumPostSteepRegionMl": 6,
+          "minimumEquivalenceMultiple": 1.2
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "ACID-PLAN-01-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "ACID-PLAN-01-node-to-burette-preparation",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "ACID-PLAN-01-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "burette-preparation",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "burette-preparation-to-formal-ph-curve",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "burette-preparation",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "formal-ph-curve",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "formal-ph-curve-to-ACID-ANALYSIS-01-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "formal-ph-curve",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "ACID-ANALYSIS-01-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

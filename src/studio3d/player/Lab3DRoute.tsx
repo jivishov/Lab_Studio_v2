@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { equipment3dReadiness } from "../equipment3d/readiness";
-import { lab3DSummary, loadLab3D, type Lab3DSummary, type Loaded3DLab } from "../labs3d";
+import { has2DLab, lab3DSummary, loadLab3D, type Lab3DSummary, type Loaded3DLab } from "../labs3d";
 import { parseLab3DValues } from "../labs3dSetup";
 import { studio3DFallbackHash } from "../routes3d";
 import { Icon } from "../ui/Icon";
@@ -26,8 +26,18 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
   const [loaded, setLoaded] = useState<Loaded3DLab>();
   const [setupError, setSetupError] = useState<string>();
   const [starting, setStarting] = useState(false);
-  const fallbackHash = studio3DFallbackHash({ view: "play", labId });
-  const twoD = (className?: string) => <a className={className} href={fallbackHash}>Open the 2D version</a>;
+  // The 2D link only where the 2D player has a lab of this id (S21, 2026-12-14): most experiments shipped since S12
+  // have none, and the link led to a missing lab.
+  const [twoDLab, setTwoDLab] = useState(false);
+  const fallbackHash = twoDLab ? studio3DFallbackHash({ view: "play", labId }) : undefined;
+  const twoD = (className?: string) => (fallbackHash ? <a className={className} href={fallbackHash}>Open the 2D version</a> : null);
+
+  useEffect(() => {
+    let active = true;
+    setTwoDLab(false);
+    has2DLab(labId).then((found) => { if (active) setTwoDLab(found); }, () => undefined);
+    return () => { active = false; };
+  }, [labId]);
 
   useEffect(() => {
     let active = true;
@@ -54,8 +64,7 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
 
   const readiness = equipment3dReadiness((preview.lab.initialState?.equipment ?? []).map((e) => e.definitionId));
   const nodes = preview.lab.process.nodes;
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
+  const begin = async () => {
     setSetupError(undefined);
     try {
       parseLab3DValues(summary, values);
@@ -68,6 +77,12 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
       setStarting(false);
     }
   };
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    void begin();
+  };
+  // An experiment with no classroom values has nothing to approve, so it starts from the intro page.
+  const noSetup = summary.setup.length === 0;
 
   return (
     <main className="s3d-gate-page">
@@ -88,10 +103,15 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
             </>
           ) : (
             <>
-              <p className="s3d-note">A teacher sets {summary.setup.length} classroom values before this experiment can start.</p>
+              {setupError ? <p className="s3d-field__error" role="alert">{setupError}</p> : null}
+              <p className="s3d-note">{noSetup
+                ? "This experiment has no classroom values to set."
+                : `A teacher sets ${summary.setup.length === 1 ? "one classroom value" : `${summary.setup.length} classroom values`} before this experiment can start.`}</p>
               <div className="s3d-gate__actions">
                 {twoD()}
-                <button type="button" className="s3d-button s3d-button--primary" onClick={() => setPage("setup")}>Next: setup</button>
+                {noSetup
+                  ? <button type="button" className="s3d-button s3d-button--primary" disabled={starting} onClick={() => { void begin(); }}>Start</button>
+                  : <button type="button" className="s3d-button s3d-button--primary" onClick={() => setPage("setup")}>Next: setup</button>}
               </div>
             </>
           )}

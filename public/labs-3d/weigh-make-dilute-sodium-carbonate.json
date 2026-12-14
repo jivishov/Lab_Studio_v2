@@ -1,0 +1,603 @@
+{
+  "id": "weigh-make-dilute-sodium-carbonate",
+  "title": "Make and Dilute a Sodium Carbonate Solution",
+  "description": "Weigh sodium carbonate onto a weighing boat, make it up to 100 mL in a volumetric flask, then take some of that solution as the stock, dilute it tenfold and work out its concentration.",
+  "audience": "Chemistry students learning to prepare solutions of known concentration",
+  "learningGoals": [
+    "Weigh a solid by difference on an analytical balance, zeroed with the empty weighing boat on the pan.",
+    "Make up a solution in a volumetric flask: transfer the solid quantitatively, dissolve it, bring it to the mark and mix.",
+    "Dilute a stock solution with a graduated pipette and work out the dilution factor and the new concentration."
+  ],
+  "safetyNotes": [
+    "Wear eye protection: sodium carbonate is an eye irritant.",
+    "Never pipette by mouth; use the pipette pump.",
+    "Never put a pipette into the stock bottle; pour a working portion into a beaker first.",
+    "A stirring rod is never put into a volumetric flask; swirl it."
+  ],
+  "equipment": [
+    "analytical-balance",
+    "weigh-boat",
+    "reagent-bottle",
+    "spatula",
+    "volumetric-flask",
+    "funnel",
+    "wash-bottle",
+    "beaker-150ml",
+    "beral-pipette",
+    "rubber-stopper-set",
+    "graduated-pipette-10ml",
+    "pipette-pump"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "analytical-balance-1",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "weigh-boat-1",
+        "definitionId": "weigh-boat",
+        "label": "Weighing boat",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "reagent-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Sodium carbonate",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Sodium carbonate",
+          "massG": 10,
+          "solutes": [
+            {
+              "id": "sodium-carbonate",
+              "label": "Sodium carbonate",
+              "amount": 10,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder"
+        }
+      },
+      {
+        "id": "spatula-1",
+        "definitionId": "spatula",
+        "label": "Spatula",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "solution-flask-1",
+        "definitionId": "volumetric-flask",
+        "label": "100 mL volumetric flask (stock solution)",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "funnel-1",
+        "definitionId": "funnel",
+        "label": "Filling funnel",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Deionized water",
+          "volumeMl": 500,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid"
+        }
+      },
+      {
+        "id": "water-beaker-1",
+        "definitionId": "beaker-150ml",
+        "label": "Deionized water beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Deionized water",
+          "volumeMl": 50,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid"
+        }
+      },
+      {
+        "id": "water-pipette-1",
+        "definitionId": "beral-pipette",
+        "label": "Water pipette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "solution-stopper-1",
+        "definitionId": "rubber-stopper-set",
+        "label": "Stopper (solution flask)",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "stock-beaker-1",
+        "definitionId": "beaker-150ml",
+        "label": "Stock beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "graduated-pipette-1",
+        "definitionId": "graduated-pipette-10ml",
+        "label": "10 mL graduated pipette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "pipette-pump-1",
+        "definitionId": "pipette-pump",
+        "label": "Pipette pump",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "dilution-flask-1",
+        "definitionId": "volumetric-flask",
+        "label": "100 mL volumetric flask (dilution)",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "dilution-stopper-1",
+        "definitionId": "rubber-stopper-set",
+        "label": "Stopper (dilution flask)",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [],
+  "process": {
+    "startNodeId": "weigh--start",
+    "nodes": [],
+    "edges": []
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "weigh",
+      "techniqueId": "weighing-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "reagent-bottle-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solidMassG": 1.06
+        }
+      }
+    },
+    {
+      "instanceId": "make",
+      "techniqueId": "making-solution-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "volumetric-flask-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "solution-flask-1"
+              }
+            ]
+          },
+          "narrow-necked-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "volumetric-flask-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "solution-flask-1"
+              }
+            ]
+          },
+          "filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "weighed-sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              },
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "volumetric-flask-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "solution-flask-1"
+              }
+            ]
+          },
+          "pipette-liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-beaker-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "water-beaker-1"
+              }
+            ]
+          },
+          "transfer-pipette": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-pipette-1",
+                "definitionId": "beral-pipette",
+                "instanceId": "water-pipette-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "flask-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "solution-stopper-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solutionObservation": "Clear and colourless"
+        }
+      }
+    },
+    {
+      "instanceId": "dilute",
+      "techniqueId": "dilution-3d_55f5ba6f",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "volumetric-flask-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "dilution-flask-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "solution-flask-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "working-portion-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "stock-beaker-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-pipette-1",
+                "definitionId": "graduated-pipette-10ml",
+                "instanceId": "graduated-pipette-1"
+              }
+            ]
+          },
+          "pipette-filler": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "pipette-pump-1",
+                "definitionId": "pipette-pump",
+                "instanceId": "pipette-pump-1"
+              }
+            ]
+          },
+          "pipette-liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "stock-beaker-1"
+              },
+              {
+                "sourceInstanceId": "water-beaker-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "water-beaker-1"
+              }
+            ]
+          },
+          "transfer-pipette": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-pipette-1",
+                "definitionId": "beral-pipette",
+                "instanceId": "water-pipette-1"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "volumetric-flask-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "dilution-flask-1"
+              },
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "solution-flask-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "flask-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "dilution-stopper-1"
+              },
+              {
+                "sourceInstanceId": "stock-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "solution-stopper-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "aliquotVolumeMl": 10,
+          "stockConcentrationM": 0.1
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "technique-port",
+    "instanceId": "weigh",
+    "portId": "entry"
+  },
+  "compositionConnections": [
+    {
+      "id": "weigh-to-make",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "weigh",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "make",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "make-to-dilute",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "make",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dilute",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}
