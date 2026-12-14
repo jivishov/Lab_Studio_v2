@@ -102,6 +102,12 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Separating the Components of Quick Ache Relief (quick-ache-relief-3d): completes in 122 steps; 1 warning",
     findings: ["warning heavy-bench -"],
   },
+  // S21-other.
+  "heat-carbonate-replicates": { line: "ok   Heat a Carbonate Mixture in Replicate (heat-carbonate-replicates): completes in 74 steps", findings: [] },
+  "weigh-dissolve-sodium-carbonate": { line: "ok   Weigh and Dissolve Sodium Carbonate (weigh-dissolve-sodium-carbonate): completes in 15 steps", findings: [] },
+  "weigh-make-dilute-sodium-carbonate": { line: "ok   Make and Dilute a Sodium Carbonate Solution (weigh-make-dilute-sodium-carbonate): completes in 33 steps", findings: [] },
+  "marble-statue-3d": { line: "ok   How Long Will That Marble Statue Last? (marble-statue-3d): completes in 54 steps", findings: [] },
+  "hand-warmer-3d": { line: "ok   Designing an Effective Hand Warmer (hand-warmer-3d): completes in 128 steps", findings: [] },
 };
 
 /** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */

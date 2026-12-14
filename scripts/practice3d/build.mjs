@@ -110,7 +110,9 @@ const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromato
   // S21-colour (2026-12-14).
   "blue1-calibration", "crystal-violet-calibration", "crystal-violet-standards", "crystal-violet-fading", "brass-colorimetry-3d",
   // S21-inquiry (2026-12-14).
-  "hard-water-analysis-3d", "bonding-unknown-solids-3d", "equilibrium-rainbow-display-3d", "quick-ache-relief-3d"];
+  "hard-water-analysis-3d", "bonding-unknown-solids-3d", "equilibrium-rainbow-display-3d", "quick-ache-relief-3d",
+  // S21-other (2026-12-14).
+  "heat-carbonate-replicates", "weigh-dissolve-sodium-carbonate", "weigh-make-dilute-sodium-carbonate", "marble-statue-3d", "hand-warmer-3d"];
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const check = process.argv.includes("--check");
