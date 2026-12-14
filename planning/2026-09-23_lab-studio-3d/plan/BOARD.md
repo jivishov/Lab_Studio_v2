@@ -1,14 +1,34 @@
 # Board
 
-Generated 2026-12-13 21:13 by tools/board.mjs. Do not edit; edit the status files and run the script again.
+Generated 2026-12-14 18:17 by tools/board.mjs. Do not edit; edit the status files and run the script again.
 
 ## In hand
 
-Nothing is in progress.
+- **S22-library Library page by topic**: ready to merge. Owner: cloud session (branch claude/c3d-s22-library), started 2026-12-14 12:15 UTC. Updated: 2026-12-14 13:00 UTC.
+  - Seat: cloud  branch claude/c3d-s22-library
+  - Last commit: see git log, "[S22-library] Minutes, level and search in the top bar's switcher"
+  - Next step: Emil reviews the pull request into claude/lab-studio-3d (it builds on jivishov/Lab_Studio_v2#1). Later, if wanted: fields for topic, minutes and level in the Studio's "About this experiment".
+  - Merge it into the main line from seat A at a commit point (WORKING_RULES.md, "The two seats").
+- **S24-designs-1 Designs for the first batch of new experiments**: waiting for emil. Owner: cloud session (Opus 5.5), started 2026-12-14 11:40. Updated: 2026-12-14 13:30.
+  - Seat: cloud  branch claude/c3d-s24-designs-1
+  - Last commit: 9f3a64c  [S24-designs-1] Six design notes, the index, and the status file
+  - Next step: none until Emil answers the pull request (approve the batch, or name the designs to change)
+  - Waiting on: Emil's answer to the batch (pull request)
+- **S24-designs-2 Designs for the second batch of new experiments**: waiting for emil. Owner: cloud session (Opus 5.5), started 2026-12-14. Updated: 2026-12-14.
+  - Seat: cloud  branch claude/c3d-s24-designs-2
+  - Last commit: see the pull request
+  - Next step: none until Emil answers the pull request (approve the batch, or name the designs to change)
+  - Waiting on: Emil's answer to the batch (pull request)
+- **S24-parts-1 Parts library for the first design batch's gaps**: ready to merge. Owner: cloud session (branch claude/c3d-s24-parts-1), started 2026-12-14 12:30 UTC. Updated: 2026-12-14 14:40 UTC.
+  - Seat: cloud  branch claude/c3d-s24-parts-1
+  - Last commit: see git log, "[S24-parts-1] Status and evidence"
+  - Next step: Emil reviews the pull request and answers the two questions in `plan/designs/gap-mix-solutions-calorimeter.md`. A build package (S24-acids-bases and the rest) ships the experiments from the updated drafts.
+  - Waiting on: Emil, for G4 (a runtime addition)
+  - Merge it into the main line from seat A at a commit point (WORKING_RULES.md, "The two seats").
 
 ## Take this next
 
-Every stage is done or held.
+Nothing new can start until a stage in hand finishes. Continue one of those if its owner has stopped.
 
 ## Free to take now, in the plan's order
 
@@ -55,6 +75,10 @@ None.
 - S19 More parts, one pack at a time (last commit e3b6722)
 - S20-agreement Agreement test leftovers (last commit f8bb27c)
 - S20 Tidy-up: one table for what each action does, and the last duplicated test code (last commit 4bdad9c  [S20] Record C61: one attachment per item; the first-oven bug stays)
+- S21-colour Ship the five saved colour and absorbance experiments (last commit see git log, "[S21-colour] Ship the five saved colour and absorbance experiments")
+- S21-inquiry Ship the four saved inquiry experiments (last commit see git log, "[S21-inquiry] Ship the four saved inquiry experiments")
+- S21-other Ship the last five saved experiments (last commit see git log, "[S21-other] Ship the last five saved experiments")
+- S21-titration Ship the four saved titration experiments (last commit see git log, "[S21-titration] Ship the four saved titration experiments")
 
 ## Emil's answers
 
@@ -68,3 +92,18 @@ None.
 - B6: 2026-11-09, "yes to all." (So: the recommended form, both a file and a link that carries the experiment inside it. Hosting is not decided.)
 - B7: 2026-11-09, "yes to all." (So: yes, at most two sessions at once.)
 - B8: 2026-11-09, "yes to all." (So: the rule stays. Commit locally; push only when he asks.) Changed 2026-12-13, when the work moved to cloud sessions: "PR per session" (each cloud session pushes its own branch and opens a pull request into `claude/lab-studio-3d`; Emil merges). The rule above still holds on the laptop.
+
+## Problems with the plan folder itself
+
+- status/S21-colour.md has no brief in stages/.
+- status/S21-inquiry.md has no brief in stages/.
+- status/S21-other.md has no brief in stages/.
+- status/S21-titration.md has no brief in stages/.
+- status/S22-library.md has no brief in stages/.
+- status/S24-build-1.md has no brief in stages/.
+- status/S24-build-1.md has an unknown State: "done, waiting for emil's review".
+- status/S24-build-2.md has no brief in stages/.
+- status/S24-build-2.md has an unknown State: "done, waiting for emil's review".
+- status/S24-designs-1.md has no brief in stages/.
+- status/S24-designs-2.md has no brief in stages/.
+- status/S24-parts-1.md has no brief in stages/.
