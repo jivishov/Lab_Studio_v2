@@ -79,6 +79,26 @@ export const currentStepEquipmentIds = (interaction?: ActionInteractionSpec, too
     .filter((definitionId): definitionId is string => Boolean(definitionId && equipmentById.has(definitionId)));
 
 /**
+ * The tool a step's item is handled with (`handledWithDefinitionId`: the crucible tongs that move a hot watch glass),
+ * which the runtime wants on the bench before the step (S12 friction 7, decided 2026-12-14).
+ */
+export const handlingToolId = (parameters?: Record<string, unknown>): string | undefined => {
+  const id = parameters?.handledWithDefinitionId;
+  return typeof id === "string" && equipmentById.has(id) ? id : undefined;
+};
+
+/**
+ * The tools a step is done with besides its source, target and station (S12 friction 7, decided 2026-12-14): the tool
+ * its item is handled with (`handlingToolId`), and the tool a bench operation is done with (a `benchOperation`'s
+ * `sourceDefinitionId`: the metal scoop that breaks up the dried solid). Guided mode marks them "needed now" too.
+ */
+export const stepToolDefinitionIds = (parameters?: Record<string, unknown>): string[] => {
+  const operationTool = parameters?.benchOperation ? parameters.sourceDefinitionId : undefined;
+  return [handlingToolId(parameters), typeof operationTool === "string" && equipmentById.has(operationTool) ? operationTool : undefined]
+    .filter((id): id is string => Boolean(id));
+};
+
+/**
  * The items a step names itself (decided 2026-10-05): its `equipmentInstanceId`, `sourceInstanceId` and
  * `targetInstanceId`. Where a step names one item of a kind, only that one is "needed now", and only a
  * drop of that one is the step; another of the same kind (a sample cuvette at "Remove the blank

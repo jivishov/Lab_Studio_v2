@@ -179,7 +179,9 @@ before you build it.
    - S12 4: a mass by difference with no unit in the notebook.
    - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 6: no Notebook in the
      Studio's preview. The preview toolbar now has Notebook and the controls help (`PreviewPanels`).
-   - S12 7: guided mode does not point to the tongs or the scoop.
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 7: guided mode does not point
+     to the tongs or the scoop. The Bench list now marks both "needed now", and the beacon leads to the tongs while
+     they are on the shelf (`stepToolDefinitionIds`, `handlingToolId`).
    - S12 8: the notebook showed a balance reading to three decimals (addressed by the review's H5,
      `readingText.ts`).
    - S12 9: the step card names the expected item by its kind, not its bench label.

@@ -22,7 +22,7 @@ import { StepClock } from "./StepClock";
 import { guideItemId } from "../adapters/guideTargets";
 import { hasAbility } from "../equipment3d/modelAbilities";
 import { drawnItem, fillLevelMm } from "../adapters/runtimeToScene";
-import { readingVesselId } from "./stepRules";
+import { handlingToolId, readingVesselId } from "./stepRules";
 import { usePlayer3D, type Player3DController } from "./usePlayer3D";
 import type { Lab3DPartLabel } from "../labs3d";
 
@@ -412,6 +412,7 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
   // Guidance in the world (guided only, G-7): the beacon marks the expected source, then the
   // expected target while something is being carried (§5.9). A step done with a tool (the spatula,
   // decided 2026-09-25) marks the tool, then the source to dip it into, then the target.
+  // A step handled with tongs marks them first while they are on the shelf (S12 friction 7).
   // The instance the step names, else the first of its kind; one still on the shelf is marked on its tier
   // (the shelf in place of the tray, decided 2026-10-11; guideItemId).
   const present = useMemo(() => [...scene.bench, ...scene.tray], [scene]);
@@ -425,7 +426,15 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
   const pipette = player.pipetteStep;
   const drawn = (id?: string) => (id && present.some((i) => i.instanceId === id) ? id : undefined);
   const drawIds = pipette?.kind === "draw" ? { tool: drawn(pipette.toolInstanceId), liquid: drawn(pipette.otherInstanceId) } : undefined;
-  const beaconId = drawIds ? (!carry.carrying ? drawIds.tool : carry.carriedDefinitionId === pipette!.toolDefinitionId ? drawIds.liquid : undefined)
+  // A step whose item is handled with a tool wants the tool on the bench (the crucible tongs; S12 friction 7): while
+  // it is still on the shelf, the beacon marks it, and nothing while something is carried.
+  const handling = handlingToolId(runtime.expectedAction?.parameters);
+  const shelfToolId = useMemo(() => {
+    const id = handling ? guideItemId(scene, handling) : undefined;
+    return id && scene.tray.some((item) => item.instanceId === id) ? id : undefined;
+  }, [handling, scene]);
+  const beaconId = shelfToolId ? (carry.carrying ? undefined : shelfToolId)
+    : drawIds ? (!carry.carrying ? drawIds.tool : carry.carriedDefinitionId === pipette!.toolDefinitionId ? drawIds.liquid : undefined)
     : !tool ? (carry.carrying ? expectedTargetId : expectedSourceId)
     : !carry.carrying ? toolId
       : carry.carriedDefinitionId !== tool.toolDefinitionId ? undefined
