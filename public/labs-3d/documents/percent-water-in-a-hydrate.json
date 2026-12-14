@@ -6,7 +6,7 @@
   "description": "Heat a weighed sample of copper(II) sulfate pentahydrate, blue in the lab, to constant mass as its water leaves, and work out the percent of water and the number of waters per formula unit.",
   "audience": "Introductory chemistry students",
   "topic": "Stoichiometry and gravimetry",
-  "minutes": 45,
+  "minutes": 15,
   "level": "Introductory",
   "learningGoals": [
     "Heat a hydrate to constant mass safely, with the lid askew and tongs for the hot crucible",

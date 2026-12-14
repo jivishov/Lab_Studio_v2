@@ -3279,7 +3279,7 @@
     ],
     "rules": [],
     "topic": "Stoichiometry and gravimetry",
-    "minutes": 60,
+    "minutes": 35,
     "level": "Standard"
   },
   {
@@ -3444,7 +3444,7 @@
     "setup": [],
     "rules": [],
     "topic": "Acids and bases",
-    "minutes": 75,
+    "minutes": 70,
     "level": "Standard"
   },
   {
@@ -3490,7 +3490,7 @@
     "setup": [],
     "rules": [],
     "topic": "Stoichiometry and gravimetry",
-    "minutes": 30,
+    "minutes": 10,
     "level": "Standard"
   },
   {
@@ -3565,7 +3565,7 @@
     "setup": [],
     "rules": [],
     "topic": "Equilibrium",
-    "minutes": 40,
+    "minutes": 10,
     "level": "Standard"
   },
   {
@@ -3661,7 +3661,7 @@
     ],
     "rules": [],
     "topic": "Stoichiometry and gravimetry",
-    "minutes": 45,
+    "minutes": 15,
     "level": "Introductory"
   },
   {
@@ -3746,7 +3746,7 @@
     ],
     "rules": [],
     "topic": "Stoichiometry and gravimetry",
-    "minutes": 45,
+    "minutes": 15,
     "level": "Introductory"
   }
 ]

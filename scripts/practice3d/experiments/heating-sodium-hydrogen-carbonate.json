@@ -6,7 +6,7 @@
   "description": "Heat a weighed sample of sodium hydrogen carbonate (baking soda) to constant mass, and use the mass of solid left to decide which of three balanced equations describes the reaction.",
   "audience": "Introductory chemistry students",
   "topic": "Stoichiometry and gravimetry",
-  "minutes": 45,
+  "minutes": 15,
   "level": "Introductory",
   "learningGoals": [
     "Heat a solid to constant mass safely, with the lid askew and tongs for the hot crucible",

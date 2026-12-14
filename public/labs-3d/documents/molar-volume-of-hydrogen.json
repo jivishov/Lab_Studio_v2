@@ -6,7 +6,7 @@
   "description": "Weigh a piece of magnesium ribbon, react it with hydrochloric acid in a flask connected to a gas syringe, read the volume of hydrogen, and work out the volume one mole of hydrogen takes up.",
   "audience": "Introductory chemistry students",
   "topic": "Stoichiometry and gravimetry",
-  "minutes": 30,
+  "minutes": 10,
   "level": "Standard",
   "learningGoals": [
     "Weigh a small metal sample to 0.0001 g",
