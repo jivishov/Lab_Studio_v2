@@ -45,6 +45,16 @@
       "citation": "Santa Monica College, Chemistry 11, Experiment 7, \"Gravimetric Analysis\" of an unknown sulfate (Online Chemistry Lab Manual, LibreTexts), procedure step 4; the same strength in \"Gravimetric Determination of Sulfate in an Unknown Solution\" (an analytical-chemistry handout, tsfx.edu.au), procedure step 3. A general chemistry course is the level of AP Chemistry (the fidelity review of S00-S20, M12, 2026-11-27)",
       "url": "https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/General_Chemistry_Labs/Online_Chemistry_Lab_Manual/Chem_11_Experiments/07:_Gravimetric_Analysis_(Experiment)",
       "says": "25 mL of 0.1 M barium chloride is added slowly, in excess, to the hot sulfate solution; the second handout uses 50.0 mL of 0.10 M barium chloride for each sample."
+    },
+    "khp-standardization": {
+      "citation": "Truman State University, CHEM 222 laboratory manual, \"Titration of the Weak Acid Potassium Hydrogen Phthalate (KHP)\"; the same equation in Mercer University's CHM 111 \"Standardization of NaOH\". Found by web search on 2026-12-14; the pages could not be opened from the cloud session, so the equation was checked against the search's summary of them",
+      "url": "https://chemlab.truman.edu/files/2015/07/khp.pdf",
+      "says": "KHP, a monoprotic acid, is dissolved in water and titrated with sodium hydroxide to the phenolphthalein endpoint: KHC8H4O4 + NaOH -> KNaC8H4O4 + H2O, one mole of base for each mole of KHP."
+    },
+    "magnesium-hydrochloric-acid": {
+      "citation": "University of Colorado Boulder, Lecture Demonstration Manual, General Chemistry, S115 \"Stoichiometry - Limiting Reagents: Mg + HCl\". Found by web search on 2026-12-14; the page could not be opened from the cloud session, so the equation was checked against the search's summary of it",
+      "url": "https://www.colorado.edu/lab/lecture-demo-manual/general-reactions/s115-stoichiometry-limiting-reagents-mg-hcl",
+      "says": "Mg(s) + 2 HCl(aq) -> MgCl2(aq) + H2(g): solid magnesium in hydrochloric acid gives dissolved magnesium chloride and hydrogen gas."
     }
   },
   "reactions": [
@@ -114,6 +124,38 @@
       },
       "equationSource": "epa-375-3",
       "statesSource": "openstax-solubility"
+    },
+    {
+      "id": "khp-neutralization",
+      "name": "Potassium hydrogen phthalate neutralizes sodium hydroxide, one to one",
+      "reactants": [
+        { "substance": "potassium-hydrogen-phthalate", "coefficient": 1, "state": "dissolved" },
+        { "substance": "sodium-hydroxide", "coefficient": 1, "state": "dissolved" }
+      ],
+      "products": [
+        { "substance": "potassium-sodium-phthalate", "coefficient": 1, "state": "dissolved" },
+        { "substance": "water", "coefficient": 1, "state": "liquid" }
+      ],
+      "spectators": "Potassium and sodium ions take no part: they stay dissolved, as potassium sodium phthalate. Only the hydrogen phthalate ion's acidic hydrogen and the hydroxide ion react, to water.",
+      "modelNote": "Standardize Sodium Hydroxide with KHP plays from its titration model, not from this rule; the rule records the one-to-one ratio its formula uses.",
+      "equationSource": "khp-standardization",
+      "statesSource": "khp-standardization"
+    },
+    {
+      "id": "magnesium-hydrochloric-acid",
+      "name": "Magnesium dissolves in hydrochloric acid, giving hydrogen gas",
+      "reactants": [
+        { "substance": "magnesium", "coefficient": 1, "state": "solid" },
+        { "substance": "hydrogen-chloride", "coefficient": 2, "state": "dissolved" }
+      ],
+      "products": [
+        { "substance": "magnesium-chloride", "coefficient": 1, "state": "dissolved" },
+        { "substance": "hydrogen", "coefficient": 1, "state": "gas" }
+      ],
+      "spectators": "Chloride ions take no part: they stay dissolved, as magnesium chloride. Only Mg + 2 H+ -> Mg2+ + H2 happens.",
+      "modelNote": "Molar Volume of Hydrogen plays from its gas syringe model, not from this rule; the rule records the one mole of hydrogen for each mole of magnesium that its formula uses.",
+      "equationSource": "magnesium-hydrochloric-acid",
+      "statesSource": "magnesium-hydrochloric-acid"
     }
   ]
 }

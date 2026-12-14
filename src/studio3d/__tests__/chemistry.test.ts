@@ -95,13 +95,17 @@ const atomsIn = (amounts: Amounts) => {
   return { atoms, charge };
 };
 
+/** The reactions that form a solid: the two precipitations. */
+const PRECIPITATIONS = REACTIONS.filter((reaction) => reaction.products.some((term) => term.state === "solid"));
+
 const sideCount = (terms: ReactionTerm[]) =>
   atomsIn(Object.fromEntries(terms.map((term) => [term.substance, term.coefficient])));
 
 describe("reactions", () => {
-  it("has the two precipitations, each once", () => {
+  it("has the two precipitations, then the KHP neutralization and magnesium in acid (S24-build-2), each once", () => {
     const ids = REACTIONS.map((reaction) => reaction.id);
-    expect(ids).toEqual(["calcium-carbonate-precipitation", "barium-sulfate-precipitation"]);
+    expect(ids).toEqual(["calcium-carbonate-precipitation", "barium-sulfate-precipitation", "khp-neutralization", "magnesium-hydrochloric-acid"]);
+    expect(PRECIPITATIONS.map((reaction) => reaction.id)).toEqual(ids.slice(0, 2));
   });
 
   it("names known substances with whole-number coefficients and a known state", () => {
@@ -109,7 +113,7 @@ describe("reactions", () => {
       for (const term of [...reaction.reactants, ...reaction.products]) {
         expect(substanceOf(term.substance), `${reaction.id}: ${term.substance}`).toBeDefined();
         expect(Number.isInteger(term.coefficient) && term.coefficient > 0, `${reaction.id}: ${term.substance}`).toBe(true);
-        expect(["dissolved", "solid", "gas"], `${reaction.id}: ${term.substance}`).toContain(term.state);
+        expect(["dissolved", "solid", "gas", "liquid"], `${reaction.id}: ${term.substance}`).toContain(term.state);
       }
     }
   });
@@ -120,8 +124,8 @@ describe("reactions", () => {
     }
   });
 
-  it("forms one solid from dissolved reactants, the spectator ions staying dissolved", () => {
-    for (const reaction of REACTIONS) {
+  it("forms one solid from dissolved reactants in a precipitation, the spectator ions staying dissolved", () => {
+    for (const reaction of PRECIPITATIONS) {
       expect(reaction.reactants.every((term) => term.state === "dissolved"), reaction.id).toBe(true);
       expect(reaction.products.filter((term) => term.state === "solid"), reaction.id).toHaveLength(1);
       expect(reaction.products.filter((term) => term.state === "dissolved").length, reaction.id).toBeGreaterThan(0);
@@ -153,7 +157,7 @@ const expectConserved = (before: Amounts, after: Amounts, label: string) => {
 };
 
 describe("settle", () => {
-  for (const reaction of REACTIONS) {
+  for (const reaction of PRECIPITATIONS) {
     const [first, second] = reaction.reactants.map((term) => term.substance);
     const solid = reaction.products.find((term) => term.state === "solid")!.substance;
 
@@ -313,5 +317,31 @@ describe("working out the mass of solid", () => {
       .toMatch(/^With these amounts the sodium carbonate runs out before all the calcium has formed a solid, so the drop test would show new cloudiness\./);
     expect(refusal(workOutSolidMass(hardWater, { sampleMgL: 1, reagentMolL: 0.5, sampleVolumeMl: 5 }, 20, limits)))
       .toBe("These amounts give 0 g of calcium carbonate, but the precipitate's mass must be from 0.0001 to 5 g.");
+  });
+});
+
+describe("the KHP neutralization and magnesium in acid (S24-build-2)", () => {
+  it("uses each up one to one, or one magnesium to two hydrogen chloride, and conserves every element", () => {
+    const khp = settle({ "potassium-hydrogen-phthalate": 0.0025002, "sodium-hydroxide": 0.0030 }, REACTIONS);
+    expect(khp.reaction).toBe("khp-neutralization");
+    expect(khp.limiting).toBe("potassium-hydrogen-phthalate");
+    expect(khp.formed).toEqual({ "potassium-sodium-phthalate": 0.0025002, water: 0.0025002 });
+    expectConserved({ "potassium-hydrogen-phthalate": 0.0025002, "sodium-hydroxide": 0.0030 }, khp.after, "khp");
+
+    const magnesium = molesFromGrams("magnesium", 0.04);
+    const before = { magnesium, "hydrogen-chloride": 0.05 };
+    const gas = settle(before, REACTIONS);
+    expect(gas.reaction).toBe("magnesium-hydrochloric-acid");
+    expect(gas.limiting).toBe("magnesium");
+    expect(gas.formed.hydrogen).toBe(magnesium);
+    expect(gas.after["hydrogen-chloride"]).toBeCloseTo(0.05 - 2 * magnesium, 15);
+    expectConserved(before, gas.after, "magnesium");
+  });
+
+  it("gives the molar masses the experiments' formulas use", () => {
+    expect(substanceOf("potassium-hydrogen-phthalate")!.molarMassGPerMol.toFixed(2)).toBe("204.22");
+    expect(substanceOf("magnesium")!.molarMassGPerMol).toBe(24.305);
+    // Acetic Acid in Vinegar's 60.05 g/mol, which had no source in the repository before hydrogen was added.
+    expect(substanceOf("acetic-acid")!.molarMassGPerMol.toFixed(2)).toBe("60.05");
   });
 });
