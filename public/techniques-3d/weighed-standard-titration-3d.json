@@ -3460,7 +3460,7 @@
         "id": "deliver-retry-reset-node",
         "type": "action",
         "title": "Reset only the rejected trial evidence",
-        "description": "Set aside the rejected trial's readings. The trial starts again by filling the burette.",
+        "description": "Set aside the rejected trial's readings. The trial starts again by weighing a fresh portion of KHP.",
         "actionId": "deliver-retry-reset",
         "config": {},
         "validation": [

@@ -168,7 +168,7 @@
     "endState": "871129ae92ed01796faef432547fa523d50ecfaa7fee1a44a4a2e54998842328"
   },
   "standardize-naoh-with-khp": {
-    "sha256": "8e9760a3790ba4f5e2e206153df05869a28786f61f7b8f3a72222ddeaf8bce3e",
+    "sha256": "3584b5765611a0116b6c2f760953fde2c6216cfd40ddde8629a0ac666a8fda44",
     "steps": 130,
     "benchItems": 15,
     "completedSteps": 634,

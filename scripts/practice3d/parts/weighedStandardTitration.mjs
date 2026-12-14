@@ -133,6 +133,12 @@ const trial = titrationTrial({
   mode: "endpoint",
   prepare: [...weighingSteps(), ...dissolveSteps],
 });
+// A rejected trial starts again from this trial's first step, the weighing, not from filling the burette as the shared
+// acid-base text says (the fidelity review of 2026-12-14, F10). The words are this part's own, so no other part's
+// text changes.
+const reset = trial.nodes.find((entry) => entry.id === "deliver-retry-reset-node");
+if (!reset) throw new Error("Standardize a Titrant against a Weighed Solid: the trial has no reset step.");
+reset.description = "Set aside the rejected trial's readings. The trial starts again by weighing a fresh portion of {{word.solid}}.";
 
 const definition = technique({
   id: "weighed-standard-titration-3d",
