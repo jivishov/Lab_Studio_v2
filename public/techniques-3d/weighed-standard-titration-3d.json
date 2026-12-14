@@ -743,7 +743,7 @@
         "targetInstanceId": "graduated-cylinder-1",
         "measurementId": "aliquot",
         "volumeMl": "{{config.waterVolumeMl}}",
-        "tolerance": 0.5
+        "tolerance": 0
       },
       "prerequisites": [],
       "stateChanges": [

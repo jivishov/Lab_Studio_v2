@@ -26,8 +26,9 @@ import { BALANCE, BOAT, SPATULA, STOCK, weighingSteps } from "./weighing.mjs";
  *
  * The runtime's titration model works out the endpoint from a molarity and the measured water (the `ALIQUOT`
  * measurement), not from the weighed mass: 2.5002 mmol of KHP in 50 mL is 0.050004 M, so 25.00 mL of 0.1000 M base. A
- * student who measures 49.5 mL instead of 50 moves the endpoint by 1%, though the solid did not change; the water is
- * measured within 0.5 mL for that reason. The model's numbers are the design's: KHP 204.2212 g/mol from the IUPAC 2007
+ * student who measures 49.5 mL instead of 50 would move the endpoint by 1%, though the solid did not change. So the
+ * water is taken only at exactly the planned volume (tolerance 0; the fidelity review of 2026-12-14, F6): the endpoint
+ * then follows the weighed standard alone, as in the wet lab, where the water's volume does not matter. The model's numbers are the design's: KHP 204.2212 g/mol from the IUPAC 2007
  * atomic weights, 0.5106 g, the base 0.1000 M (the saved Acid-Base Titration's titrant), and the hydrogen phthalate
  * ion's pKa 5.41 (CRC Handbook, phthalic acid pK2, cited from memory in the design and to be checked), which sets only
  * the pH the meter shows. The endpoint settings are Titrate an Acid to an Indicator Endpoint's.
@@ -92,7 +93,8 @@ const dissolveSteps = [
     targetInstanceId: CYLINDER,
     measurementId: ALIQUOT,
     volumeMl: "{{config.waterVolumeMl}}",
-    tolerance: 0.5,
+    // Exactly the planned volume: the runtime's endpoint follows the measured water (see above).
+    tolerance: 0,
   }, {
     atomId: "atom.measure.variable-volume",
     interaction: { type: "pourInto", sourceDefinitionId: "distilled-water-bottle", targetDefinitionId: "graduated-cylinder", valueParameter: "volumeMl" },
