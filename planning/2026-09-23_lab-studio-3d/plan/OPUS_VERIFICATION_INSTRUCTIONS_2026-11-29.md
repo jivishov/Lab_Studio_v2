@@ -4,13 +4,32 @@ Written 2026-11-29 by a Fable session, at Emil's request: "Write the clear instr
 perform the intended tests and save them in the local folder." Emil hands you this file; that is his request for the
 runs named here, and for no others.
 
+**Corrected 2026-12-14** by the first cloud session (`NEXT_SESSION.md`, "Work a session may take without Emil",
+item 2, which is item 7 of the "For Emil" list in `../evidence/C3D_VERIFICATION_2026-11-30.md`). This file was run
+once, on 2026-11-30, and that run found two mistakes in it. Both are corrected below:
+
+- The route `#/3d/technique/<id>` does not open the four parts of Part B. It answers "Bundled technique not found
+  in public index", because `load3DTechnique` (`src/studio3d/practice.ts`) knows only the practice list and the 2D
+  catalogue, and these four are library parts. Section 6 now opens each part the way that run did: in Studio 3D,
+  from a saved S19 experiment, with "Preview from here".
+- `src/studio3d` holds 88 test files, not 89 (counted on 2026-11-30 and again on 2026-12-14).
+
+Emil's later decisions also changed what three of Part B's checks should find, so looks 1 and 2 now say what to
+expect today. The burette drains through its stopcock in its clamp (`ffbd437`). The pH curve part reads the burette,
+and picks the equivalence volume, to 0.01 mL (`ec2031e`). The Notebook keeps a burette reading's two decimal places
+(F2, `d083de6`). Item 9 of `NEXT_SESSION.md`, which look 2 called an open decision, was decided on 2026-12-13.
+
+The rest of this file still describes the laptop: its paths, `fnm`, Direct3D 11, and committing without pushing. In a
+cloud session, section 0 of `WORKING_RULES.md` and `START_HERE.md` say what to use instead. A new run still needs
+Emil to hand this file over again.
+
 ## 1. What you are asked to do
 
 Two checks, in this order. You report what you find. You fix nothing in the product.
 
 | Part | Check | Why |
 |---|---|---|
-| A | Run the 3D tests once, on Node 24 | After the fixes of 2026-11-28 only 16 of the 89 3D test files were re-run |
+| A | Run the 3D tests once, on Node 24 | After the fixes of 2026-11-28 only 16 of the 88 3D test files were re-run |
 | B | Look at five changed things in a browser | None of the changes of 2026-11-27 and 2026-11-28 has been seen on screen |
 
 Done means: both parts are run or their blocker is named, one evidence note is committed locally, the raw output is
@@ -77,7 +96,8 @@ fnm exec --using=24.18.0 node node_modules/vitest/vitest.mjs run --config vite.c
 Then:
 
 1. Write down the HEAD commit, the start time, the duration, and the four counts: test files failed and passed,
-   tests failed and passed. `src/studio3d` holds 89 test files; if a different number ran, say so.
+   tests failed and passed. `src/studio3d` held 88 test files on 2026-11-30 and on 2026-12-14; if a different
+   number ran, say so.
 2. A file can fail to start when the machine is busy. Re-run that one file alone, once, before you believe it.
 3. For each failing test, read the test and the code it tests, and put it in one of these kinds:
    - **stale test**: the product changed on purpose and the test still expects the old value. Name the commit.
@@ -121,8 +141,34 @@ If all tests pass, say that in one line and go on.
 
 ### The looks
 
-Each route is `http://127.0.0.1:5182/#/3d/technique/<id>`. For each look write: what you did, what you saw, and
-one of **as expected**, **not as expected** or **could not check** (with the reason).
+The four parts are library parts, played inside an experiment, so no route opens one on its own:
+`#/3d/technique/<id>` opens only a practice technique or a 2D catalogue technique (corrected 2026-12-14; see the top
+of this file). Open each part as a teacher previews it, the way the run of 2026-11-30 did (`openPart` in
+`planning/2026-09-23_lab-studio-3d/evidence/C3D_SPOT_CHECK_2026-11-30.mjs`, around line 185):
+
+1. Go to `http://127.0.0.1:5182/#/3d/studio`. Press "New" and choose "Experiment". If the Studio asks, confirm with
+   "Start a new experiment".
+2. In the inspector's "Checks" tab, open the "Save and open" section and press "Open…". In the dialog that opens,
+   press "Open a file…" and choose the look's experiment file (table below) from
+   `planning/2026-09-23_lab-studio-3d/evidence/`. If the Studio asks, confirm with "Open <file name>". Press "Close"
+   if a dialog is still open.
+3. Wait until the Studio's verdict says "Students can complete this".
+4. In the "Selected" tab, choose the look's part by its title in the outline and press "Preview from here". The
+   automatic player plays the earlier parts first.
+5. Press "Open full player", then "Guided" in the preview's toolbar.
+
+| Look | Part | Experiment file | Part title |
+|---|---|---|---|
+| 1 | `burette-preparation-3d` | `S19_acid_base_titration.experiment.json` | Prepare the burette |
+| 2 | `ph-curve-titration-3d` | `S19_fruit_juice_titration.experiment.json` | Beverage A trial 1 |
+| 3 | `weighing-3d` | `S19_weigh_dissolve.experiment.json` | Weigh the sodium carbonate |
+| 4 | `temperature-change-3d` | `S19_hand_warmer.experiment.json` | Dissolve the magnesium sulfate, trial 1 |
+
+The preview hides the player's top bar, and its Notebook button with it (S12 friction 6). To open the Notebook,
+give the 3D view keyboard focus from the keyboard side (focus its canvas, without clicking on it), then press N.
+
+For each look write: what you did, what you saw, and one of **as expected**, **not as expected** or **could not
+check** (with the reason).
 
 1. **Prepare a Burette** (`burette-preparation-3d`). Changed by the fidelity review's M11.
    - Expected steps, in order: "Seat the filling funnel in the burette", "Condition the burette with titrant",
@@ -130,6 +176,9 @@ one of **as expected**, **not as expected** or **could not check** (with the rea
    - Check: each step can be done from the step card; the funnel is drawn in the burette's top after it is seated
      and is gone after it is removed; the conditioning portion leaves through the tip into the waste beaker, not
      back out of the top.
+   - Since `ffbd437` (Emil, 2026-12-13: "Fix the burette pour style next") the burette stays in its clamp while it
+     drains: the waste beaker is brought under its tip, and anything standing there is set aside and put back
+     afterwards. The run of 2026-11-30, before that change, saw the burette carried out of its clamp.
 2. **Titrate an Acid and Record its pH Curve** (`ph-curve-titration-3d`). M11's pipette pump, and the 0.01 mL
    deliveries decided on 2026-11-28. Play one trial as far as "Calculate acid concentration from the recorded
    curve".
@@ -140,10 +189,13 @@ one of **as expected**, **not as expected** or **could not check** (with the rea
      is refused, and at what total volume the faint pink is accepted. Before the fix, 0.05 mL steps jumped over
      it. This is the main question of this look.
    - Write down exactly what the page shows for the initial and the final burette reading (for example "0.20 mL"
-     and "10.12 mL") in the step, in Examine and in the Notebook.
-   - At "Select an equivalence volume from the recorded curve", write down the step of the field (0.05 mL is
-     expected) and whether the student can enter the volume the notebook shows. Do not judge it: Emil has an open
-     decision on this (item 9 of `NEXT_SESSION.md`). Report what you saw.
+     and "10.12 mL") in the step, in Examine and in the Notebook. Expected today: the two record steps say "to
+     0.01 mL" (`ec2031e`), and the Notebook's Measurements show both readings with two decimal places, as its
+     entries do (F2, `d083de6`). The run of 2026-11-30, before F2, saw 0.2 mL and 10.1 mL there.
+   - At "Select an equivalence volume from the recorded curve", write down the step of the field and whether the
+     student can enter the volume the Notebook shows. Since `ec2031e` (Emil, 2026-12-13: "0.01 mL in that part")
+     its authored step is 0.01 mL, so 9.92 mL is a pick on its grid. The field is a free decimal text box, and
+     nothing draws or checks its step (`src/runtime/actionInputs.ts`), as the run of 2026-11-30 found.
 3. **Weigh a Solid** (`weighing-3d`). The review's H5 and M11.
    - The analytical balance reads to 0.0001 g in Examine.
    - The Notebook shows the recorded mass with the same four decimal places, not rounded to three.

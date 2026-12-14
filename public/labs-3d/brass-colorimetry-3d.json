@@ -1,0 +1,3369 @@
+{
+  "id": "brass-colorimetry-3d",
+  "title": "Copper in Brass by Colorimetry",
+  "description": "Weigh a brass sample for your teacher to dissolve in nitric acid in the fume hood, rinse the diluted solution into a 100 mL volumetric flask, make five copper(II) standards, read them and the unknown at 635 nm, and work out the brass's percent copper from the calibration line.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Work out the nitric acid your teacher needs to dissolve a brass sample in the fume hood.",
+    "Rinse a solution into a volumetric flask without losing any, and make a five-standard dilution series.",
+    "Zero a spectrophotometer on a blank, read the standards and the unknown, and fit a calibration line.",
+    "Calculate the percent copper in brass from the line, and judge how far the result can be trusted."
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles, chemical-resistant gloves and an apron.",
+    "Only your teacher handles the concentrated nitric acid: the brass is dissolved inside a working fume hood and diluted with water before you get it.",
+    "Dissolving brass gives off NO, which turns into toxic reddish-brown NO2 in air. Keep it in the hood.",
+    "Cover an acid spill with baking soda, then wash it away with plenty of water.",
+    "Neutralise the copper waste with baking soda to pH 5 to 9, and put it where your teacher says."
+  ],
+  "equipment": [
+    "analytical-balance",
+    "small-vial",
+    "weigh-boat",
+    "spatula",
+    "beaker-250ml",
+    "wash-bottle",
+    "volumetric-flask",
+    "funnel",
+    "beaker-150ml",
+    "beral-pipette",
+    "rubber-stopper-set",
+    "sample-bottle",
+    "graduated-cylinder-10ml",
+    "test-tube",
+    "spectrophotometer",
+    "cuvette"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "analytical-balance-1",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "brass-vial-1",
+        "definitionId": "small-vial",
+        "label": "Brass turnings",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Brass",
+          "massG": 5,
+          "solutes": [
+            {
+              "id": "brass",
+              "label": "Brass",
+              "amount": 5,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "brass-sample"
+        }
+      },
+      {
+        "id": "weigh-boat-1",
+        "definitionId": "weigh-boat",
+        "label": "Weighing boat",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "spatula-1",
+        "definitionId": "spatula",
+        "label": "Spatula",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "digest-beaker-1",
+        "definitionId": "beaker-250ml",
+        "label": "Diluted brass digest (from your teacher)",
+        "location": "workbench",
+        "contents": {
+          "kind": "solution",
+          "label": "Brass digest",
+          "solutes": [
+            {
+              "id": "copper",
+              "label": "Copper",
+              "amount": 1.05,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "copper-blue-solution",
+          "volumeMl": 56
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Wash bottle (water)",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      },
+      {
+        "id": "volumetric-flask-1",
+        "definitionId": "volumetric-flask",
+        "label": "100 mL volumetric flask",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "funnel-1",
+        "definitionId": "funnel",
+        "label": "Filling funnel",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "water-beaker-1",
+        "definitionId": "beaker-150ml",
+        "label": "Deionized water beaker",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 50
+        }
+      },
+      {
+        "id": "water-pipette-1",
+        "definitionId": "beral-pipette",
+        "label": "Water pipette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "flask-stopper-1",
+        "definitionId": "rubber-stopper-set",
+        "label": "Flask stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "copper-standard-bottle-1",
+        "definitionId": "sample-bottle",
+        "label": "0.400 M copper(II) standard",
+        "location": "workbench",
+        "contents": {
+          "kind": "solution",
+          "label": "0.400 M copper(II) standard",
+          "solutes": [
+            {
+              "id": "copper-ii",
+              "label": "Copper(II)",
+              "amount": 0.02,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "copper-blue-solution",
+          "volumeMl": 50
+        }
+      },
+      {
+        "id": "graduated-cylinder-10-1",
+        "definitionId": "graduated-cylinder-10ml",
+        "label": "10 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-0400",
+        "definitionId": "test-tube",
+        "label": "0.400 M standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-0320",
+        "definitionId": "test-tube",
+        "label": "0.320 M standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "stopper-0320",
+        "definitionId": "rubber-stopper-set",
+        "label": "0.320 M tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-0240",
+        "definitionId": "test-tube",
+        "label": "0.240 M standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "stopper-0240",
+        "definitionId": "rubber-stopper-set",
+        "label": "0.240 M tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-0160",
+        "definitionId": "test-tube",
+        "label": "0.160 M standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "stopper-0160",
+        "definitionId": "rubber-stopper-set",
+        "label": "0.160 M tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-0080",
+        "definitionId": "test-tube",
+        "label": "0.0800 M standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "stopper-0080",
+        "definitionId": "rubber-stopper-set",
+        "label": "0.0800 M tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-unknown",
+        "definitionId": "test-tube",
+        "label": "Unknown tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "spectrophotometer-1",
+        "definitionId": "spectrophotometer",
+        "label": "Spectrophotometer",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "blank-cuvette-1",
+        "definitionId": "cuvette",
+        "label": "Blank (deionized water)",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 3
+        }
+      },
+      {
+        "id": "cuvette-0080",
+        "definitionId": "cuvette",
+        "label": "Cuvette: 0.0800 M standard",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "cuvette-0160",
+        "definitionId": "cuvette",
+        "label": "Cuvette: 0.160 M standard",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "cuvette-0240",
+        "definitionId": "cuvette",
+        "label": "Cuvette: 0.240 M standard",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "cuvette-0320",
+        "definitionId": "cuvette",
+        "label": "Cuvette: 0.320 M standard",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "cuvette-0400",
+        "definitionId": "cuvette",
+        "label": "Cuvette: 0.400 M standard",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "cuvette-unknown",
+        "definitionId": "cuvette",
+        "label": "Cuvette: unknown",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "safety-ppe",
+      "verb": "observe",
+      "label": "Put on splash-proof protection",
+      "parameters": {
+        "note": "Splash-proof goggles, chemical-resistant gloves and an apron go on before any brass or nitric acid work.",
+        "tag": "safety-ppe-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put on splash-proof protection: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Put on splash-proof protection recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "safety-ppe-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "safety-ppe-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "safety-hazards",
+      "verb": "observe",
+      "label": "Review the nitric acid hazards",
+      "parameters": {
+        "note": "15.8 M nitric acid burns skin and eyes; only your teacher handles it. The diluted solution you are given is still acidic. The colourless NO the brass gives off turns into toxic reddish-brown NO2 in air. A spill is covered with baking soda, then washed with plenty of water.",
+        "tag": "safety-hazards-recorded",
+        "inputMode": "text",
+        "inputLabel": "What you will do if acid touches your skin or spills"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Review the nitric acid hazards: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Review the nitric acid hazards recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "safety-hazards-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "safety-hazards-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "safety-hood",
+      "verb": "observe",
+      "label": "Your teacher's fume hood step",
+      "parameters": {
+        "note": "Your teacher measures the acid and dissolves the brass only inside a working fume hood, with the sash at the safe height, then dilutes the solution with about 50 mL of water. You do not handle the concentrated acid: you are given the diluted solution.",
+        "tag": "safety-hood-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Your teacher's fume hood step: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Your teacher's fume hood step recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "safety-hood-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "safety-hood-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "propose-wavelength",
+      "verb": "observe",
+      "label": "Propose a wavelength",
+      "parameters": {
+        "note": "From the copper(II) spectrum, choose a wavelength copper(II) absorbs strongly, while keeping the 0.400 M standard at or below 1.00 absorbance. Copper(II) absorbs most near 800 nm, but standards this concentrated would read far above 1.00 there, so look along the side of its band.",
+        "tag": "propose-wavelength-recorded",
+        "inputMode": "numeric",
+        "inputLabel": "Your proposed wavelength, in nm"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Propose a wavelength: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Propose a wavelength recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "propose-wavelength-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "propose-wavelength-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-wavelength",
+      "verb": "observe",
+      "label": "Teacher's wavelength approval",
+      "parameters": {
+        "note": "Your teacher checks your choice against the spectrum before you weigh the brass.",
+        "tag": "approve-wavelength-approved",
+        "inputMode": "choice",
+        "inputLabel": "Teacher's wavelength approval",
+        "inputOptions": [
+          "Approved by the teacher"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Teacher's wavelength approval: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Teacher's wavelength approval: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "approve-wavelength-approved"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "approve-wavelength-approved"
+          },
+          {
+            "domain": "approval",
+            "reference": "approve-wavelength-approved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "minimum-acid-volume",
+      "verb": "calculate",
+      "label": "Minimum volume of 15.8 M nitric acid",
+      "parameters": {
+        "calculationId": "minimum-acid-volume",
+        "template": "nitricAcidVolumeFromBrassMass",
+        "brassMassMeasurementId": "weigh-brass--solid-mass",
+        "acidMolarityM": 15.8,
+        "copperMolarMassGPerMol": 63.546,
+        "acidMolesPerCopperMole": 2.6666666666666665,
+        "tolerance": 0.02,
+        "unit": "mL",
+        "formula": "volume = mass / 63.546 x 8/3 / 15.8 x 1000"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Minimum volume of 15.8 M nitric acid: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Minimum volume of 15.8 M nitric acid worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "minimum-acid-volume"
+          },
+          {
+            "domain": "evidence",
+            "reference": "weigh-brass--solid-mass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-acid",
+      "verb": "observe",
+      "label": "Your teacher dissolves the brass",
+      "parameters": {
+        "note": "Your teacher checks your volume (the minimum and about 2 mL more), then dissolves your brass in that much acid in the fume hood and dilutes it with about 50 mL of water. The beaker of blue solution on your bench is that diluted digest.",
+        "tag": "approve-acid-approved",
+        "inputMode": "choice",
+        "inputLabel": "Your teacher dissolves the brass",
+        "inputOptions": [
+          "Approved by the teacher"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Your teacher dissolves the brass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Your teacher dissolves the brass: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "approve-acid-approved"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "approve-acid-approved"
+          },
+          {
+            "domain": "approval",
+            "reference": "approve-acid-approved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-standards",
+      "verb": "observe",
+      "label": "Plan the standard series",
+      "parameters": {
+        "note": "From the 0.400 M copper(II) standard, plan 10.0 mL each of 0.320, 0.240, 0.160 and 0.0800 M, measured in the 10 mL graduated cylinder, which reads to 0.2 mL: how much standard and how much water goes into each tube.",
+        "tag": "plan-standards-recorded",
+        "inputMode": "text",
+        "inputLabel": "Standard and water for each tube, in mL"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Plan the standard series: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Plan the standard series recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "plan-standards-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "plan-standards-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-standards",
+      "verb": "observe",
+      "label": "Teacher's approval for the standards",
+      "parameters": {
+        "note": "Your teacher checks your volumes and tube labels before you measure.",
+        "tag": "approve-standards-approved",
+        "inputMode": "choice",
+        "inputLabel": "Teacher's approval for the standards",
+        "inputOptions": [
+          "Approved by the teacher"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Teacher's approval for the standards: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Teacher's approval for the standards: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "approve-standards-approved"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "approve-standards-approved"
+          },
+          {
+            "domain": "approval",
+            "reference": "approve-standards-approved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "calibration-slope",
+      "verb": "calculate",
+      "label": "Fit the calibration line",
+      "parameters": {
+        "calculationId": "calibration-slope",
+        "template": "linearRegressionMeasurements",
+        "expected": 2.2188,
+        "tolerance": 0.005,
+        "unit": "AU/M",
+        "xQuantity": "[Cu2+]",
+        "xUnit": "M",
+        "yQuantity": "absorbance",
+        "equation": "A=m[Cu2+]+b",
+        "sourceMeasurements": [
+          "read-0080--absorbance",
+          "read-0160--absorbance",
+          "read-0240--absorbance",
+          "read-0320--absorbance",
+          "read-0400--absorbance"
+        ],
+        "sourceValues": [
+          "0.08",
+          "0.16",
+          "0.24",
+          "0.32",
+          "0.4"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Fit the calibration line: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Fit the calibration line worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "calibration-slope"
+          },
+          {
+            "domain": "evidence"
+          }
+        ]
+      }
+    },
+    {
+      "id": "calibration-intercept",
+      "verb": "calculate",
+      "label": "The line's intercept",
+      "parameters": {
+        "calculationId": "calibration-intercept",
+        "template": "regressionComponent",
+        "sourceRegressionCalculationId": "calibration-slope",
+        "regressionComponent": "intercept",
+        "tolerance": 0.001,
+        "unit": "AU"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "The line's intercept: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The line's intercept worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "calibration-intercept"
+          },
+          {
+            "domain": "evidence",
+            "reference": "calibration-slope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "calibration-r-squared",
+      "verb": "calculate",
+      "label": "How well the line fits",
+      "parameters": {
+        "calculationId": "calibration-r-squared",
+        "template": "regressionComponent",
+        "sourceRegressionCalculationId": "calibration-slope",
+        "regressionComponent": "rSquared",
+        "tolerance": 0.0001,
+        "unit": "R^2"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "How well the line fits: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "How well the line fits worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "calibration-r-squared"
+          },
+          {
+            "domain": "evidence",
+            "reference": "calibration-slope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-molarity",
+      "verb": "calculate",
+      "label": "The unknown's copper(II) concentration",
+      "parameters": {
+        "calculationId": "unknown-molarity",
+        "template": "concentrationFromRegression",
+        "responseMeasurementId": "read-unknown--absorbance",
+        "sourceRegressionCalculationId": "calibration-slope",
+        "tolerance": 0.002,
+        "unit": "M"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "The unknown's copper(II) concentration: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The unknown's copper(II) concentration worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "unknown-molarity"
+          },
+          {
+            "domain": "evidence",
+            "reference": "read-unknown--absorbance"
+          },
+          {
+            "domain": "evidence",
+            "reference": "calibration-slope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "copper-mass",
+      "verb": "calculate",
+      "label": "Copper in the brass sample",
+      "parameters": {
+        "calculationId": "copper-mass",
+        "template": "massFromConcentration",
+        "concentrationCalculationId": "unknown-molarity",
+        "solutionVolumeMl": 100,
+        "copperMolarMassGPerMol": 63.546,
+        "tolerance": 0.005,
+        "unit": "g Cu"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Copper in the brass sample: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Copper in the brass sample worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "copper-mass"
+          },
+          {
+            "domain": "evidence",
+            "reference": "unknown-molarity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "copper-percent",
+      "verb": "calculate",
+      "label": "Percent copper in the brass",
+      "parameters": {
+        "calculationId": "copper-percent",
+        "template": "massPercentFromCalculation",
+        "componentMassCalculationId": "copper-mass",
+        "totalMassMeasurementId": "weigh-brass--solid-mass",
+        "tolerance": 0.2,
+        "unit": "% Cu"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Percent copper in the brass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Percent copper in the brass worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "copper-percent"
+          },
+          {
+            "domain": "evidence",
+            "reference": "copper-mass"
+          },
+          {
+            "domain": "evidence",
+            "reference": "weigh-brass--solid-mass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "accuracy",
+      "verb": "observe",
+      "label": "How far can you trust the result?",
+      "parameters": {
+        "note": "Use the line's fit, how carefully the brass was rinsed into the flask, and how the standards were measured to say how accurate your percentage probably is.",
+        "tag": "accuracy-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your judgement, with the evidence for it"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "How far can you trust the result?: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "How far can you trust the result? recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "accuracy-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "accuracy-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "waste",
+      "verb": "observe",
+      "label": "Neutralise the waste",
+      "parameters": {
+        "note": "Add baking soda to the copper waste in small portions until the bubbling stops, and check that its pH is between 5 and 9.",
+        "tag": "waste-recorded",
+        "inputMode": "text",
+        "inputLabel": "The waste's pH"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Neutralise the waste: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Neutralise the waste recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "waste-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "waste-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-disposal",
+      "verb": "observe",
+      "label": "Teacher's disposal direction",
+      "parameters": {
+        "note": "Your teacher checks the pH and tells you which waste container it goes in. Nothing goes down the sink unless your teacher says so.",
+        "tag": "approve-disposal-approved",
+        "inputMode": "choice",
+        "inputLabel": "Teacher's disposal direction",
+        "inputOptions": [
+          "Approved by the teacher"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Teacher's disposal direction: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Teacher's disposal direction: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "approve-disposal-approved"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "approve-disposal-approved"
+          },
+          {
+            "domain": "approval",
+            "reference": "approve-disposal-approved"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "safety-ppe-node",
+    "nodes": [
+      {
+        "id": "safety-ppe-node",
+        "type": "observation",
+        "title": "Put on splash-proof protection",
+        "description": "Splash-proof goggles, chemical-resistant gloves and an apron go on before any brass or nitric acid work.",
+        "actionId": "safety-ppe",
+        "config": {},
+        "validation": [
+          {
+            "id": "safety-ppe-node-done",
+            "type": "notebookEntry",
+            "label": "Put on splash-proof protection was completed.",
+            "notebookTag": "safety-ppe-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put on splash-proof protection complete.",
+          "retry": "Review Put on splash-proof protection and try again."
+        }
+      },
+      {
+        "id": "safety-hazards-node",
+        "type": "observation",
+        "title": "Review the nitric acid hazards",
+        "description": "15.8 M nitric acid burns skin and eyes; only your teacher handles it. The diluted solution you are given is still acidic. The colourless NO the brass gives off turns into toxic reddish-brown NO2 in air. A spill is covered with baking soda, then washed with plenty of water.",
+        "actionId": "safety-hazards",
+        "config": {},
+        "validation": [
+          {
+            "id": "safety-hazards-node-done",
+            "type": "notebookEntry",
+            "label": "Review the nitric acid hazards was completed.",
+            "notebookTag": "safety-hazards-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Review the nitric acid hazards complete.",
+          "retry": "Review Review the nitric acid hazards and try again."
+        }
+      },
+      {
+        "id": "safety-hood-node",
+        "type": "observation",
+        "title": "Your teacher's fume hood step",
+        "description": "Your teacher measures the acid and dissolves the brass only inside a working fume hood, with the sash at the safe height, then dilutes the solution with about 50 mL of water. You do not handle the concentrated acid: you are given the diluted solution.",
+        "actionId": "safety-hood",
+        "config": {},
+        "validation": [
+          {
+            "id": "safety-hood-node-done",
+            "type": "notebookEntry",
+            "label": "Your teacher's fume hood step was completed.",
+            "notebookTag": "safety-hood-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Your teacher's fume hood step complete.",
+          "retry": "Review Your teacher's fume hood step and try again."
+        }
+      },
+      {
+        "id": "propose-wavelength-node",
+        "type": "observation",
+        "title": "Propose a wavelength",
+        "description": "From the copper(II) spectrum, choose a wavelength copper(II) absorbs strongly, while keeping the 0.400 M standard at or below 1.00 absorbance. Copper(II) absorbs most near 800 nm, but standards this concentrated would read far above 1.00 there, so look along the side of its band.",
+        "actionId": "propose-wavelength",
+        "config": {},
+        "validation": [
+          {
+            "id": "propose-wavelength-node-done",
+            "type": "notebookEntry",
+            "label": "Propose a wavelength was completed.",
+            "notebookTag": "propose-wavelength-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Propose a wavelength complete.",
+          "retry": "Review Propose a wavelength and try again."
+        }
+      },
+      {
+        "id": "approve-wavelength-node",
+        "type": "observation",
+        "title": "Teacher's wavelength approval",
+        "description": "Your teacher checks your choice against the spectrum before you weigh the brass.",
+        "actionId": "approve-wavelength",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-wavelength-node-done",
+            "type": "notebookEntry",
+            "label": "Teacher's wavelength approval was completed.",
+            "notebookTag": "approve-wavelength-approved"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Teacher's wavelength approval complete.",
+          "retry": "Review Teacher's wavelength approval and try again."
+        }
+      },
+      {
+        "id": "minimum-acid-volume-node",
+        "type": "calculation",
+        "title": "Minimum volume of 15.8 M nitric acid",
+        "description": "Treat the brass as pure copper, the worst case. 3 Cu + 8 HNO3 -> 3 Cu(NO3)2 + 2 NO + 4 H2O: work out the volume of 15.8 M acid that just dissolves it, for your teacher to measure in the fume hood.",
+        "actionId": "minimum-acid-volume",
+        "config": {},
+        "validation": [
+          {
+            "id": "minimum-acid-volume-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Minimum volume of 15.8 M nitric acid was submitted.",
+            "calculationId": "minimum-acid-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Minimum volume of 15.8 M nitric acid complete.",
+          "retry": "Review Minimum volume of 15.8 M nitric acid and try again."
+        }
+      },
+      {
+        "id": "approve-acid-node",
+        "type": "observation",
+        "title": "Your teacher dissolves the brass",
+        "description": "Your teacher checks your volume (the minimum and about 2 mL more), then dissolves your brass in that much acid in the fume hood and dilutes it with about 50 mL of water. The beaker of blue solution on your bench is that diluted digest.",
+        "actionId": "approve-acid",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-acid-node-done",
+            "type": "notebookEntry",
+            "label": "Your teacher dissolves the brass was completed.",
+            "notebookTag": "approve-acid-approved"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Your teacher dissolves the brass complete.",
+          "retry": "Review Your teacher dissolves the brass and try again."
+        }
+      },
+      {
+        "id": "plan-standards-node",
+        "type": "observation",
+        "title": "Plan the standard series",
+        "description": "From the 0.400 M copper(II) standard, plan 10.0 mL each of 0.320, 0.240, 0.160 and 0.0800 M, measured in the 10 mL graduated cylinder, which reads to 0.2 mL: how much standard and how much water goes into each tube.",
+        "actionId": "plan-standards",
+        "config": {},
+        "validation": [
+          {
+            "id": "plan-standards-node-done",
+            "type": "notebookEntry",
+            "label": "Plan the standard series was completed.",
+            "notebookTag": "plan-standards-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Plan the standard series complete.",
+          "retry": "Review Plan the standard series and try again."
+        }
+      },
+      {
+        "id": "approve-standards-node",
+        "type": "observation",
+        "title": "Teacher's approval for the standards",
+        "description": "Your teacher checks your volumes and tube labels before you measure.",
+        "actionId": "approve-standards",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-standards-node-done",
+            "type": "notebookEntry",
+            "label": "Teacher's approval for the standards was completed.",
+            "notebookTag": "approve-standards-approved"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Teacher's approval for the standards complete.",
+          "retry": "Review Teacher's approval for the standards and try again."
+        }
+      },
+      {
+        "id": "calibration-slope-node",
+        "type": "calculation",
+        "title": "Fit the calibration line",
+        "description": "Fit one straight line to the five standards' absorbance against their concentration; its slope is the calibration.",
+        "actionId": "calibration-slope",
+        "config": {},
+        "validation": [
+          {
+            "id": "calibration-slope-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Fit the calibration line was submitted.",
+            "calculationId": "calibration-slope"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Fit the calibration line complete.",
+          "retry": "Review Fit the calibration line and try again."
+        }
+      },
+      {
+        "id": "calibration-intercept-node",
+        "type": "calculation",
+        "title": "The line's intercept",
+        "description": "Report the same line's y-intercept; do not force it through zero.",
+        "actionId": "calibration-intercept",
+        "config": {},
+        "validation": [
+          {
+            "id": "calibration-intercept-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "The line's intercept was submitted.",
+            "calculationId": "calibration-intercept"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "The line's intercept complete.",
+          "retry": "Review The line's intercept and try again."
+        }
+      },
+      {
+        "id": "calibration-r-squared-node",
+        "type": "calculation",
+        "title": "How well the line fits",
+        "description": "Report R-squared for the same line.",
+        "actionId": "calibration-r-squared",
+        "config": {},
+        "validation": [
+          {
+            "id": "calibration-r-squared-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "How well the line fits was submitted.",
+            "calculationId": "calibration-r-squared"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "How well the line fits complete.",
+          "retry": "Review How well the line fits and try again."
+        }
+      },
+      {
+        "id": "unknown-molarity-node",
+        "type": "calculation",
+        "title": "The unknown's copper(II) concentration",
+        "description": "Use the slope and intercept with the unknown's absorbance: concentration = (A - b) / m.",
+        "actionId": "unknown-molarity",
+        "config": {},
+        "validation": [
+          {
+            "id": "unknown-molarity-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "The unknown's copper(II) concentration was submitted.",
+            "calculationId": "unknown-molarity"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "The unknown's copper(II) concentration complete.",
+          "retry": "Review The unknown's copper(II) concentration and try again."
+        }
+      },
+      {
+        "id": "copper-mass-node",
+        "type": "calculation",
+        "title": "Copper in the brass sample",
+        "description": "The unknown is the whole sample made up to 100.0 mL: convert its concentration to moles, then to grams with 63.546 g/mol.",
+        "actionId": "copper-mass",
+        "config": {},
+        "validation": [
+          {
+            "id": "copper-mass-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Copper in the brass sample was submitted.",
+            "calculationId": "copper-mass"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Copper in the brass sample complete.",
+          "retry": "Review Copper in the brass sample and try again."
+        }
+      },
+      {
+        "id": "copper-percent-node",
+        "type": "calculation",
+        "title": "Percent copper in the brass",
+        "description": "Divide the copper's mass by the brass's mass and multiply by 100.",
+        "actionId": "copper-percent",
+        "config": {},
+        "validation": [
+          {
+            "id": "copper-percent-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Percent copper in the brass was submitted.",
+            "calculationId": "copper-percent"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Percent copper in the brass complete.",
+          "retry": "Review Percent copper in the brass and try again."
+        }
+      },
+      {
+        "id": "accuracy-node",
+        "type": "observation",
+        "title": "How far can you trust the result?",
+        "description": "Use the line's fit, how carefully the brass was rinsed into the flask, and how the standards were measured to say how accurate your percentage probably is.",
+        "actionId": "accuracy",
+        "config": {},
+        "validation": [
+          {
+            "id": "accuracy-node-done",
+            "type": "notebookEntry",
+            "label": "How far can you trust the result? was completed.",
+            "notebookTag": "accuracy-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "How far can you trust the result? complete.",
+          "retry": "Review How far can you trust the result? and try again."
+        }
+      },
+      {
+        "id": "waste-node",
+        "type": "observation",
+        "title": "Neutralise the waste",
+        "description": "Add baking soda to the copper waste in small portions until the bubbling stops, and check that its pH is between 5 and 9.",
+        "actionId": "waste",
+        "config": {},
+        "validation": [
+          {
+            "id": "waste-node-done",
+            "type": "notebookEntry",
+            "label": "Neutralise the waste was completed.",
+            "notebookTag": "waste-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Neutralise the waste complete.",
+          "retry": "Review Neutralise the waste and try again."
+        }
+      },
+      {
+        "id": "approve-disposal-node",
+        "type": "observation",
+        "title": "Teacher's disposal direction",
+        "description": "Your teacher checks the pH and tells you which waste container it goes in. Nothing goes down the sink unless your teacher says so.",
+        "actionId": "approve-disposal",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-disposal-node-done",
+            "type": "notebookEntry",
+            "label": "Teacher's disposal direction was completed.",
+            "notebookTag": "approve-disposal-approved"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Teacher's disposal direction complete.",
+          "retry": "Review Teacher's disposal direction and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "safety-ppe-node",
+        "to": "safety-hazards-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "safety-hazards-node",
+        "to": "safety-hood-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "safety-hood-node",
+        "to": "propose-wavelength-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "propose-wavelength-node",
+        "to": "approve-wavelength-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "minimum-acid-volume-node",
+        "to": "approve-acid-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "plan-standards-node",
+        "to": "approve-standards-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "calibration-slope-node",
+        "to": "calibration-intercept-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "calibration-intercept-node",
+        "to": "calibration-r-squared-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "calibration-r-squared-node",
+        "to": "unknown-molarity-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "unknown-molarity-node",
+        "to": "copper-mass-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "copper-mass-node",
+        "to": "copper-percent-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "copper-percent-node",
+        "to": "accuracy-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "accuracy-node",
+        "to": "waste-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "waste-node",
+        "to": "approve-disposal-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "weigh-brass",
+      "techniqueId": "weighing-3d_0bd624bf",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "small-vial",
+                "instanceId": "brass-vial-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solidMassG": 1.5
+        }
+      }
+    },
+    {
+      "instanceId": "transfer",
+      "techniqueId": "quantitative-transfer-3d_5628695f",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "volumetric-flask-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "volumetric-flask-1"
+              }
+            ]
+          },
+          "narrow-necked-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "volumetric-flask-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "volumetric-flask-1"
+              }
+            ]
+          },
+          "filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "digest-beaker-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "digest-beaker-1"
+              },
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "pipette-liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-beaker-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "water-beaker-1"
+              }
+            ]
+          },
+          "transfer-pipette": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-pipette-1",
+                "definitionId": "beral-pipette",
+                "instanceId": "water-pipette-1"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "volumetric-flask-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "volumetric-flask-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "flask-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "flask-stopper-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solutionObservation": "Clear and evenly blue"
+        }
+      }
+    },
+    {
+      "instanceId": "portion-unknown",
+      "techniqueId": "measured-portion-3d_81ccc76a",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-unknown"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "volumetric-flask-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "volumetric-flask",
+                "instanceId": "volumetric-flask-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "flask-stopper-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 10
+        }
+      }
+    },
+    {
+      "instanceId": "standard-0400",
+      "techniqueId": "measured-portion-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0400"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "copper-standard-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 10
+        }
+      }
+    },
+    {
+      "instanceId": "standard-0320",
+      "techniqueId": "measured-dilution-molar-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0320"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "copper-standard-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "stopper-0320"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0320"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 8,
+          "waterVolumeMl": 2,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.4
+        }
+      }
+    },
+    {
+      "instanceId": "standard-0240",
+      "techniqueId": "measured-dilution-molar-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0240"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "copper-standard-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "stopper-0240"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0240"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 6,
+          "waterVolumeMl": 4,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.4
+        }
+      }
+    },
+    {
+      "instanceId": "standard-0160",
+      "techniqueId": "measured-dilution-molar-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0160"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "copper-standard-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "stopper-0160"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0160"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 4,
+          "waterVolumeMl": 6,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.4
+        }
+      }
+    },
+    {
+      "instanceId": "standard-0080",
+      "techniqueId": "measured-dilution-molar-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0080"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "copper-standard-bottle-1"
+              },
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-10-1"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "tube-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "stopper-0080"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "standard-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0080"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "stockVolumeMl": 2,
+          "waterVolumeMl": 8,
+          "finalVolumeMl": 10,
+          "stockConcentrationM": 0.4
+        }
+      }
+    },
+    {
+      "instanceId": "blank",
+      "techniqueId": "photometer-blank-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthNm": 635,
+          "zeroNotebookTag": "photometer-blanked"
+        }
+      }
+    },
+    {
+      "instanceId": "read-0080",
+      "techniqueId": "photometer-reading-3d_693f27f3",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "sample-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "cuvette-0080"
+              }
+            ]
+          },
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0080"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0080"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "stopper-0080"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "absorbanceReading": 0.177
+        }
+      }
+    },
+    {
+      "instanceId": "read-0160",
+      "techniqueId": "photometer-reading-3d_71e6f33c",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "sample-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "cuvette-0160"
+              }
+            ]
+          },
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0160"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0160"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "stopper-0160"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "absorbanceReading": 0.354
+        }
+      }
+    },
+    {
+      "instanceId": "read-0240",
+      "techniqueId": "photometer-reading-3d_c15eca7f",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "sample-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "cuvette-0240"
+              }
+            ]
+          },
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0240"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0240"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "stopper-0240"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "absorbanceReading": 0.532
+        }
+      }
+    },
+    {
+      "instanceId": "read-0320",
+      "techniqueId": "photometer-reading-3d_cc6881ee",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "sample-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "cuvette-0320"
+              }
+            ]
+          },
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0320"
+              }
+            ]
+          },
+          "final-volume-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0320"
+              }
+            ]
+          },
+          "vessel-stopper": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-stopper-1",
+                "definitionId": "rubber-stopper-set",
+                "instanceId": "stopper-0320"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "absorbanceReading": 0.709
+        }
+      }
+    },
+    {
+      "instanceId": "read-0400",
+      "techniqueId": "photometer-reading-3d_cb58e351",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "sample-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "cuvette-0400"
+              }
+            ]
+          },
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-0400"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "absorbanceReading": 0.887
+        }
+      }
+    },
+    {
+      "instanceId": "read-unknown",
+      "techniqueId": "photometer-reading-3d_761bdd6f",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "photometer-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spectrophotometer-1",
+                "definitionId": "spectrophotometer",
+                "instanceId": "spectrophotometer-1"
+              }
+            ]
+          },
+          "photometer-sample-holder": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "blank-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "blank-cuvette-1"
+              },
+              {
+                "sourceInstanceId": "sample-cuvette-1",
+                "definitionId": "cuvette",
+                "instanceId": "cuvette-unknown"
+              }
+            ]
+          },
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-unknown"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "wavelengthMeasurementId": "blank--wavelength",
+          "zeroNotebookTag": "photometer-blanked",
+          "absorbanceReading": 0.366
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "safety-ppe-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "approve-wavelength-node-to-weigh-brass",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-wavelength-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "weigh-brass",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "weigh-brass-to-minimum-acid-volume-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "weigh-brass",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "minimum-acid-volume-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "approve-acid-node-to-transfer",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-acid-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "transfer",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "transfer-to-portion-unknown",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "transfer",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "portion-unknown",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "portion-unknown-to-plan-standards-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "portion-unknown",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "plan-standards-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "approve-standards-node-to-standard-0400",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-standards-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standard-0400",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "standard-0400-to-standard-0320",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-0400",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standard-0320",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "standard-0320-to-standard-0240",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-0320",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standard-0240",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "standard-0240-to-standard-0160",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-0240",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standard-0160",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "standard-0160-to-standard-0080",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-0160",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "standard-0080",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "standard-0080-to-blank",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "standard-0080",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "blank",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "blank-to-read-0080",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "blank",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "read-0080",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "read-0080-to-read-0160",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "read-0080",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "read-0160",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "read-0160-to-read-0240",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "read-0160",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "read-0240",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "read-0240-to-read-0320",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "read-0240",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "read-0320",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "read-0320-to-read-0400",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "read-0320",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "read-0400",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "read-0400-to-read-unknown",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "read-0400",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "read-unknown",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "read-unknown-to-calibration-slope-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "read-unknown",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "calibration-slope-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

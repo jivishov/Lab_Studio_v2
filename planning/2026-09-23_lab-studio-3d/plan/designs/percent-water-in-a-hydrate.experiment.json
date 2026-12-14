@@ -1,0 +1,370 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "percent-water-in-a-hydrate",
+  "title": "Percent Water in a Hydrate",
+  "description": "Heat a weighed sample of blue copper(II) sulfate pentahydrate to constant mass, watch it turn white as its water leaves, and work out the percent of water and the number of waters per formula unit. Draft: the heating part still names the solid a carbonate mixture and works out a carbonate composition (gap G6).",
+  "audience": "Introductory chemistry students",
+  "topic": "Stoichiometry",
+  "minutes": 45,
+  "level": "introductory",
+  "learningGoals": [
+    "Heat a hydrate to constant mass safely, with the lid askew and tongs for the hot crucible",
+    "Find the mass of water lost by difference, on one balance",
+    "Work out the percent of water in the hydrate",
+    "Work out the moles of water per mole of anhydrous salt, and write the hydrate's formula"
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles.",
+    "Copper(II) sulfate is harmful if swallowed and irritates the eyes and skin: handle it with the spatula and wash your hands afterwards.",
+    "Heat gently, with the lid askew. Strong heating breaks the white solid down further and gives off choking fumes.",
+    "Move the hot crucible only with crucible tongs, cool it on the heat-safe pad, and never put it on the balance warm.",
+    "Copper compounds harm water life: put the white solid and any leftover hydrate in their labelled beakers, never down the sink."
+  ],
+  "bench": [
+    {
+      "id": "heat-safe-pad-1",
+      "definitionId": "heat-safe-pad",
+      "label": "Heat-safe pad",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analytical-balance-a",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance A",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analytical-balance-b",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance B",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "crucible-1",
+      "definitionId": "crucible-with-lid",
+      "label": "Crucible with lid",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "sample-vial-1",
+      "definitionId": "small-vial",
+      "label": "Copper(II) sulfate pentahydrate",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Copper(II) sulfate pentahydrate",
+        "solutes": [
+          {
+            "id": "copper-sulfate-pentahydrate",
+            "label": "Copper(II) sulfate pentahydrate",
+            "amount": 2.5,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid",
+        "massG": 2.5
+      }
+    },
+    {
+      "id": "ring-stand-1",
+      "definitionId": "ring-stand",
+      "label": "Ring stand",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "clay-triangle-1",
+      "definitionId": "clay-triangle",
+      "label": "Clay triangle",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "bunsen-burner-1",
+      "definitionId": "bunsen-burner",
+      "label": "Bunsen burner",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "crucible-tongs-1",
+      "definitionId": "crucible-tongs",
+      "label": "Crucible tongs",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "unused-sample-recovery-1",
+      "definitionId": "beaker-250ml",
+      "label": "Unused hydrate — unheated",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "heated-product-recovery-1",
+      "definitionId": "beaker-250ml",
+      "label": "Anhydrous copper(II) sulfate",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "heat-hydrate",
+      "title": "Heat the hydrate to constant mass",
+      "part": "thermal-decomposition-mass-loss-3d",
+      "items": {
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "analytical-balance-a": "analytical-balance-a",
+        "analytical-balance-b": "analytical-balance-b",
+        "crucible-with-lid-1": "crucible-1",
+        "working-sample-portion-1": "sample-vial-1",
+        "ring-stand-1": "ring-stand-1",
+        "clay-triangle-1": "clay-triangle-1",
+        "bunsen-burner-1": "bunsen-burner-1",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "unused-sample-recovery-1": "unused-sample-recovery-1",
+        "heated-product-recovery-1": "heated-product-recovery-1"
+      },
+      "values": {
+        "crucibleMassG": {
+          "setup": "crucibleMassG"
+        },
+        "sampleMassG": {
+          "setup": "sampleMassG"
+        },
+        "residueMassG": {
+          "setup": "residueMassG"
+        },
+        "warmMinutes": {
+          "setup": "warmMinutes"
+        },
+        "heatingMinutes": {
+          "setup": "heatingMinutes"
+        },
+        "heatingIntensity": "moderate"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "before",
+      "title": "Before you heat",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "put-on-goggles",
+          "title": "Put on your eye protection",
+          "description": "Put on splash-proof goggles before you start.",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "Eye protection",
+            "inputOptions": [
+              "Goggles on"
+            ]
+          }
+        },
+        {
+          "kind": "record",
+          "id": "predict-colour",
+          "title": "Predict what you will see",
+          "description": "Copper(II) sulfate pentahydrate is blue. Predict what will happen to its colour and its mass as the water leaves.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your prediction"
+          }
+        }
+      ]
+    },
+    {
+      "id": "after-heating",
+      "title": "Work out the formula",
+      "after": "heat-hydrate",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "colour-after",
+          "title": "Record the colour after heating",
+          "description": "What colour is the solid left in the crucible?",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "Colour of the solid",
+            "inputOptions": [
+              "Blue",
+              "Pale blue",
+              "White or grey-white",
+              "Black"
+            ]
+          }
+        },
+        {
+          "kind": "record",
+          "id": "percent-water",
+          "title": "Work out the percent of water",
+          "description": "Mass of water = loaded crucible − crucible after heating. Percent water = mass of water ÷ mass of hydrate × 100. Draft: unmarked until the heating part works out a plain mass loss (G6).",
+          "input": {
+            "inputMode": "numeric",
+            "inputLabel": "Percent water (%)"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "waters-per-formula",
+          "title": "Work out the waters per formula unit",
+          "description": "Moles of water = mass of water ÷ 18.0153 g/mol. Moles of CuSO4 = mass after heating ÷ 159.61 g/mol. Divide the moles of water by the moles of CuSO4 and round to a whole number. Draft: unmarked until G1.",
+          "input": {
+            "inputMode": "numeric",
+            "inputLabel": "Moles of water per mole of CuSO4"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "write-formula",
+          "title": "Write the hydrate's formula",
+          "description": "Write the formula, CuSO4·xH2O, with your whole number for x, and one reason a real result might come out low or high.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The formula, and one source of error"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "crucibleMassG",
+      "label": "Empty crucible and lid's mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 25,
+      "help": "What the balance shows for the clean, dry, cool crucible with its lid (the heating part's default)."
+    },
+    {
+      "id": "sampleMassG",
+      "label": "Planned sample mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 2,
+      "help": "About this much hydrate is tapped into the crucible; the vial holds 2.5 g."
+    },
+    {
+      "id": "residueMassG",
+      "label": "Mass after heating (the model's value)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 1.2785,
+      "help": "What the sample weighs once all its water is gone. 2.000 g of CuSO4·5H2O (249.685 g/mol) leaves 2.000 × 159.6086 ÷ 249.685 = 1.2785 g of CuSO4. Change it with the planned sample."
+    },
+    {
+      "id": "warmMinutes",
+      "label": "Gentle warming",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 2,
+      "help": "How long the crucible is warmed gently, lid askew, before the heating."
+    },
+    {
+      "id": "heatingMinutes",
+      "label": "Each heating",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 10,
+      "help": "The two heatings last the same time."
+    }
+  ],
+  "rules": [
+    {
+      "fields": [
+        "sampleMassG"
+      ],
+      "plus": 0,
+      "atMost": 2.5,
+      "message": "The vial holds 2.5 g of hydrate: plan a smaller sample."
+    },
+    {
+      "fields": [
+        "residueMassG"
+      ],
+      "plus": 0,
+      "atMost": "sampleMassG",
+      "message": "The solid cannot weigh more after heating than before: its water only leaves."
+    }
+  ]
+}

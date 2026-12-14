@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { equipment3dReadiness } from "../equipment3d/readiness";
-import { lab3DSummary, loadLab3D, type Lab3DSummary, type Loaded3DLab } from "../labs3d";
+import { has2DLab, lab3DSummary, loadLab3D, type Lab3DSummary, type Loaded3DLab } from "../labs3d";
 import { parseLab3DValues } from "../labs3dSetup";
 import { studio3DFallbackHash } from "../routes3d";
 import { Icon } from "../ui/Icon";
@@ -26,8 +26,18 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
   const [loaded, setLoaded] = useState<Loaded3DLab>();
   const [setupError, setSetupError] = useState<string>();
   const [starting, setStarting] = useState(false);
-  const fallbackHash = studio3DFallbackHash({ view: "play", labId });
-  const twoD = (className?: string) => <a className={className} href={fallbackHash}>Open the 2D version</a>;
+  // The 2D link only where the 2D player has a lab of this id (S21, 2026-12-14): most experiments shipped since S12
+  // have none, and the link led to a missing lab.
+  const [twoDLab, setTwoDLab] = useState(false);
+  const fallbackHash = twoDLab ? studio3DFallbackHash({ view: "play", labId }) : undefined;
+  const twoD = (className?: string) => (fallbackHash ? <a className={className} href={fallbackHash}>Open the 2D version</a> : null);
+
+  useEffect(() => {
+    let active = true;
+    setTwoDLab(false);
+    has2DLab(labId).then((found) => { if (active) setTwoDLab(found); }, () => undefined);
+    return () => { active = false; };
+  }, [labId]);
 
   useEffect(() => {
     let active = true;
@@ -88,7 +98,9 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
             </>
           ) : (
             <>
-              <p className="s3d-note">A teacher sets {summary.setup.length} classroom values before this experiment can start.</p>
+              <p className="s3d-note">{summary.setup.length === 0
+                ? "This experiment has no classroom values to set."
+                : `A teacher sets ${summary.setup.length === 1 ? "one classroom value" : `${summary.setup.length} classroom values`} before this experiment can start.`}</p>
               <div className="s3d-gate__actions">
                 {twoD()}
                 <button type="button" className="s3d-button s3d-button--primary" onClick={() => setPage("setup")}>Next: setup</button>

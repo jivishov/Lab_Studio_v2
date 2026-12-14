@@ -1,0 +1,4476 @@
+{
+  "id": "equilibrium-rainbow-display-3d",
+  "title": "Equilibrium Rainbow Display",
+  "description": "Make four equilibrium stocks, stress portions of each with concentration, removal, temperature and pressure changes, record the evidence, and set out a six-colour display from the tubes.",
+  "audience": "Advanced high-school chemistry learners studying dynamic equilibrium, equilibrium expressions, and Le Châtelier responses.",
+  "learningGoals": [
+    "Predict and explain qualitative equilibrium shifts caused by concentration, removal, temperature, and pressure-volume changes.",
+    "Prepare four of the source-stated stock systems with correct stated quantities, sequence, safety constraints, and approximation language.",
+    "Distinguish observation from explanation and use color only as qualitative evidence for relative species changes.",
+    "Design and defend a six-color display that uses red, orange, yellow, green, blue, and violet while maximizing distinct approved stress types."
+  ],
+  "safetyNotes": [
+    "Splash-proof goggles are mandatory; glove use is optional in the source procedure.",
+    "Some solutions can cause skin burns and eye damage. Wash skin contact with copious water.",
+    "Turn off all flames before handling 95% ethanol.",
+    "12 M HCl requires teacher approval and small, dropwise additions while stirring. It causes severe skin burns and eye damage and may irritate the airways.",
+    "Direct the syringe away from people and toward a wall or floor before changing pressure.",
+    "Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
+  ],
+  "equipment": [
+    "graduated-cylinder-25ml",
+    "distilled-water-bottle",
+    "dropper-bottle",
+    "beaker-250ml",
+    "reagent-bottle",
+    "small-vial",
+    "thermometer",
+    "luer-lock-syringe",
+    "locking-nail",
+    "sample-rack",
+    "test-tube"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "cylinder-25ml",
+        "definitionId": "graduated-cylinder-25ml",
+        "label": "25 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "distilled-water",
+        "definitionId": "distilled-water-bottle",
+        "label": "Distilled water",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      },
+      {
+        "id": "btb-dropper",
+        "definitionId": "dropper-bottle",
+        "label": "Bromothymol blue indicator",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Bromothymol blue indicator",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-green",
+          "volumeMl": 30
+        }
+      },
+      {
+        "id": "btb-hcl",
+        "definitionId": "dropper-bottle",
+        "label": "0.10 M HCl",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.10 M HCl",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 15
+        }
+      },
+      {
+        "id": "btb-naoh",
+        "definitionId": "dropper-bottle",
+        "label": "0.10 M NaOH",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.10 M NaOH",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 15
+        }
+      },
+      {
+        "id": "btb-nacl",
+        "definitionId": "dropper-bottle",
+        "label": "0.10 M NaCl",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.10 M NaCl",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 15
+        }
+      },
+      {
+        "id": "beaker-btb-stock",
+        "definitionId": "beaker-250ml",
+        "label": "Bromothymol blue stock beaker",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "kscn-solution",
+        "definitionId": "reagent-bottle",
+        "label": "0.10 M KSCN",
+        "location": "workbench",
+        "contents": {
+          "kind": "solution",
+          "label": "0.10 M KSCN",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 250
+        }
+      },
+      {
+        "id": "iron-nitrate",
+        "definitionId": "dropper-bottle",
+        "label": "0.20 M Fe(NO3)3",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.20 M Fe(NO3)3",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-pale-yellow",
+          "volumeMl": 15
+        }
+      },
+      {
+        "id": "iron-chloride-solid",
+        "definitionId": "small-vial",
+        "label": "Solid FeCl3",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Solid FeCl3",
+          "massG": 10,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "dry-solid"
+        }
+      },
+      {
+        "id": "sodium-phosphate",
+        "definitionId": "small-vial",
+        "label": "Teacher-selected sodium phosphate",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Teacher-selected sodium phosphate",
+          "massG": 10,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "dry-solid"
+        }
+      },
+      {
+        "id": "beaker-iron-stock",
+        "definitionId": "beaker-250ml",
+        "label": "Iron-thiocyanate stock beaker",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "ethanol-95",
+        "definitionId": "reagent-bottle",
+        "label": "95% ethanol",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "95% ethanol",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 250
+        }
+      },
+      {
+        "id": "cocl2-solid",
+        "definitionId": "small-vial",
+        "label": "Solid CoCl2·6H2O",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Solid CoCl2·6H2O",
+          "massG": 10,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "dry-solid"
+        }
+      },
+      {
+        "id": "water-dropper",
+        "definitionId": "dropper-bottle",
+        "label": "Distilled water dropper",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 15
+        }
+      },
+      {
+        "id": "cobalt-hcl",
+        "definitionId": "dropper-bottle",
+        "label": "12 M HCl",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "12 M HCl",
+          "volumeMl": 15,
+          "solutes": [],
+          "concentration": {
+            "value": 12,
+            "unit": "M"
+          },
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution"
+        }
+      },
+      {
+        "id": "beaker-cobalt-stock",
+        "definitionId": "beaker-250ml",
+        "label": "Cobalt-chloride stock beaker",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "hot-water-bath",
+        "definitionId": "beaker-250ml",
+        "label": "Teacher-configured hot-water bath",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "hot-water bath; temperature recorded by student",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 180
+        }
+      },
+      {
+        "id": "thermometer",
+        "definitionId": "thermometer",
+        "label": "Bath thermometer",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "soda-water",
+        "definitionId": "reagent-bottle",
+        "label": "Cold fresh soda water",
+        "location": "workbench",
+        "contents": {
+          "kind": "solution",
+          "label": "cold fresh soda water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 120
+        }
+      },
+      {
+        "id": "methyl-red",
+        "definitionId": "dropper-bottle",
+        "label": "Methyl red indicator",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "methyl red indicator",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-red",
+          "volumeMl": 15
+        }
+      },
+      {
+        "id": "beaker-soda-stock",
+        "definitionId": "beaker-250ml",
+        "label": "Soda-water mixing beaker",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "soda-syringe",
+        "definitionId": "luer-lock-syringe",
+        "label": "Modified Luer Lock syringe",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "locking-nail",
+        "definitionId": "locking-nail",
+        "label": "Syringe locking nail",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "rack-display",
+        "definitionId": "sample-rack",
+        "label": "Final rainbow display rack",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-btb-acid",
+        "definitionId": "test-tube",
+        "label": "Bromothymol blue acid trial",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-btb-base",
+        "definitionId": "test-tube",
+        "label": "Bromothymol blue base trial",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-btb-control",
+        "definitionId": "test-tube",
+        "label": "Bromothymol blue sodium chloride comparison",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-iron-reactant",
+        "definitionId": "test-tube",
+        "label": "Iron-thiocyanate reactant-addition trial",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-iron-removal",
+        "definitionId": "test-tube",
+        "label": "Iron-thiocyanate phosphate-removal trial",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-cobalt-hot",
+        "definitionId": "test-tube",
+        "label": "Cobalt-chloride hot-bath trial",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-cobalt-water",
+        "definitionId": "test-tube",
+        "label": "Cobalt-chloride water trial",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-cobalt-chloride",
+        "definitionId": "test-tube",
+        "label": "Cobalt-chloride HCl trial",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-cobalt-stock",
+        "definitionId": "test-tube",
+        "label": "Cobalt-chloride stock comparison",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-soda-pressure",
+        "definitionId": "test-tube",
+        "label": "Soda-water pressure display candidate",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "confirm-safety",
+      "verb": "observe",
+      "label": "Confirm required safety conditions",
+      "parameters": {
+        "note": "Splash-proof goggles are on; burn and eye-damage hazards are recognized; all flames are off before 95% ethanol; the syringe will be directed away from people; small quantities and dropwise additions will be used; disposal remains instructor-configured.",
+        "tag": "required-safety",
+        "inputMode": "choice",
+        "inputLabel": "Confirm required safety conditions",
+        "inputOptions": [
+          "Required safety conditions reviewed"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Confirm required safety conditions: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Confirm required safety conditions recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "required-safety"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "required-safety"
+          }
+        ]
+      }
+    },
+    {
+      "id": "choose-gloves",
+      "verb": "observe",
+      "label": "Record the optional glove choice",
+      "parameters": {
+        "note": "Glove use is a student or instructor choice in the source procedure; goggles remain mandatory whether or not gloves are selected.",
+        "tag": "optional-gloves",
+        "inputMode": "choice",
+        "inputLabel": "Record the optional glove choice",
+        "inputOptions": [
+          "Gloves selected",
+          "Gloves not selected under the teacher-approved procedure"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the optional glove choice: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the optional glove choice recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "optional-gloves"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "optional-gloves"
+          }
+        ]
+      }
+    },
+    {
+      "id": "predict-btb-stresses",
+      "verb": "observe",
+      "label": "Predict bromothymol blue responses",
+      "parameters": {
+        "note": "Commit predictions for approved acid, base, and sodium chloride trials before any outcome is shown; identify the concentration change and expected equilibrium direction.",
+        "tag": "btb-prediction",
+        "inputMode": "text",
+        "inputLabel": "Your predictions"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Predict bromothymol blue responses: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Predict bromothymol blue responses recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "btb-prediction"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "btb-prediction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-btb-stresses",
+      "verb": "observe",
+      "label": "Obtain teacher approval for bromothymol blue stresses",
+      "parameters": {
+        "note": "Teacher approval covers only the proposed small-quantity, dropwise acid, base, and sodium chloride trials.",
+        "tag": "btb-teacher-approval",
+        "inputMode": "choice",
+        "inputLabel": "Obtain teacher approval for bromothymol blue stresses",
+        "inputOptions": [
+          "Teacher approved bromothymol blue stresses"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Obtain teacher approval for bromothymol blue stresses: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Obtain teacher approval for bromothymol blue stresses: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "btb-teacher-approval"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "btb-teacher-approval"
+          },
+          {
+            "domain": "approval",
+            "reference": "btb-teacher-approval"
+          }
+        ]
+      }
+    },
+    {
+      "id": "btb-record-equation-species",
+      "verb": "observe",
+      "label": "Record the bromothymol blue indicator system equation and species",
+      "parameters": {
+        "note": "bromothymol blue indicator system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+        "tag": "btb-equation-species",
+        "inputMode": "text",
+        "inputLabel": "The equation and species"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the bromothymol blue indicator system equation and species: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the bromothymol blue indicator system equation and species recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "btb-equation-species"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "btb-equation-species"
+          }
+        ]
+      }
+    },
+    {
+      "id": "btb-record-stress-observation",
+      "verb": "observe",
+      "label": "Record the bromothymol blue indicator system stress and observations",
+      "parameters": {
+        "note": "bromothymol blue indicator system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+        "tag": "btb-stress-observation",
+        "inputMode": "text",
+        "inputLabel": "The stresses and what you saw"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the bromothymol blue indicator system stress and observations: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the bromothymol blue indicator system stress and observations recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "btb-stress-observation"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "btb-stress-observation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "btb-record-explanation-order",
+      "verb": "observe",
+      "label": "Explain the bromothymol blue indicator system shift and color evidence",
+      "parameters": {
+        "note": "bromothymol blue indicator system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: acid and base indicator forms. Do not infer an exact concentration from color intensity.",
+        "tag": "btb-explanation-order",
+        "inputMode": "text",
+        "inputLabel": "Your explanation and the species' order"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Explain the bromothymol blue indicator system shift and color evidence: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Explain the bromothymol blue indicator system shift and color evidence recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "btb-explanation-order"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "btb-explanation-order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "btb-record-method-uncertainty",
+      "verb": "observe",
+      "label": "Record the bromothymol blue indicator system method and uncertainty",
+      "parameters": {
+        "note": "bromothymol blue indicator system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+        "tag": "btb-method-uncertainty",
+        "inputMode": "text",
+        "inputLabel": "Your method and its uncertainty"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the bromothymol blue indicator system method and uncertainty: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the bromothymol blue indicator system method and uncertainty recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "btb-method-uncertainty"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "btb-method-uncertainty"
+          }
+        ]
+      }
+    },
+    {
+      "id": "predict-iron-stresses",
+      "verb": "observe",
+      "label": "Predict iron-thiocyanate responses",
+      "parameters": {
+        "note": "Commit predictions for adding a reactant and for removing iron(III) through a teacher-selected phosphate trial before outcomes are shown.",
+        "tag": "iron-prediction",
+        "inputMode": "text",
+        "inputLabel": "Your predictions"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Predict iron-thiocyanate responses: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Predict iron-thiocyanate responses recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "iron-prediction"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "iron-prediction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-iron-stresses",
+      "verb": "observe",
+      "label": "Obtain teacher approval for iron-thiocyanate stresses",
+      "parameters": {
+        "note": "Teacher approval identifies which sodium phosphate is available and authorizes only the proposed small-quantity trials.",
+        "tag": "iron-teacher-approval",
+        "inputMode": "choice",
+        "inputLabel": "Obtain teacher approval for iron-thiocyanate stresses",
+        "inputOptions": [
+          "Teacher approved iron-thiocyanate stresses"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Obtain teacher approval for iron-thiocyanate stresses: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Obtain teacher approval for iron-thiocyanate stresses: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "iron-teacher-approval"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "iron-teacher-approval"
+          },
+          {
+            "domain": "approval",
+            "reference": "iron-teacher-approval"
+          }
+        ]
+      }
+    },
+    {
+      "id": "iron-record-equation-species",
+      "verb": "observe",
+      "label": "Record the iron-thiocyanate system equation and species",
+      "parameters": {
+        "note": "iron-thiocyanate system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+        "tag": "iron-equation-species",
+        "inputMode": "text",
+        "inputLabel": "The equation and species"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the iron-thiocyanate system equation and species: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the iron-thiocyanate system equation and species recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "iron-equation-species"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "iron-equation-species"
+          }
+        ]
+      }
+    },
+    {
+      "id": "iron-record-stress-observation",
+      "verb": "observe",
+      "label": "Record the iron-thiocyanate system stress and observations",
+      "parameters": {
+        "note": "iron-thiocyanate system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+        "tag": "iron-stress-observation",
+        "inputMode": "text",
+        "inputLabel": "The stresses and what you saw"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the iron-thiocyanate system stress and observations: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the iron-thiocyanate system stress and observations recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "iron-stress-observation"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "iron-stress-observation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "iron-record-explanation-order",
+      "verb": "observe",
+      "label": "Explain the iron-thiocyanate system shift and color evidence",
+      "parameters": {
+        "note": "iron-thiocyanate system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: Fe3+ and FeSCN2+. Do not infer an exact concentration from color intensity.",
+        "tag": "iron-explanation-order",
+        "inputMode": "text",
+        "inputLabel": "Your explanation and the species' order"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Explain the iron-thiocyanate system shift and color evidence: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Explain the iron-thiocyanate system shift and color evidence recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "iron-explanation-order"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "iron-explanation-order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "iron-record-method-uncertainty",
+      "verb": "observe",
+      "label": "Record the iron-thiocyanate system method and uncertainty",
+      "parameters": {
+        "note": "iron-thiocyanate system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+        "tag": "iron-method-uncertainty",
+        "inputMode": "text",
+        "inputLabel": "Your method and its uncertainty"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the iron-thiocyanate system method and uncertainty: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the iron-thiocyanate system method and uncertainty recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "iron-method-uncertainty"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "iron-method-uncertainty"
+          }
+        ]
+      }
+    },
+    {
+      "id": "predict-cobalt-stresses",
+      "verb": "observe",
+      "label": "Predict cobalt-chloride responses",
+      "parameters": {
+        "note": "Predict approved water, chloride, and temperature stresses from the stated endothermic equilibrium before outcomes are shown.",
+        "tag": "cobalt-prediction",
+        "inputMode": "text",
+        "inputLabel": "Your predictions"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Predict cobalt-chloride responses: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Predict cobalt-chloride responses recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cobalt-prediction"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cobalt-prediction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-cobalt-stresses",
+      "verb": "observe",
+      "label": "Obtain teacher approval for cobalt-chloride work",
+      "parameters": {
+        "note": "Teacher approval covers the dropwise 12 M HCl and sets available bath conditions and qualitative endpoints; disposal remains instructor-configured.",
+        "tag": "cobalt-teacher-approval",
+        "inputMode": "choice",
+        "inputLabel": "Obtain teacher approval for cobalt-chloride work",
+        "inputOptions": [
+          "Teacher approved cobalt-chloride"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Obtain teacher approval for cobalt-chloride work: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Obtain teacher approval for cobalt-chloride work: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cobalt-teacher-approval"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cobalt-teacher-approval"
+          },
+          {
+            "domain": "approval",
+            "reference": "cobalt-teacher-approval"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-bath-conditions",
+      "verb": "observe",
+      "label": "Record the teacher-configured bath conditions",
+      "parameters": {
+        "note": "Record the bath temperature your teacher gives and its uncertainty. The glass thermometer in the bath has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
+        "tag": "cobalt-bath-conditions",
+        "inputMode": "text",
+        "inputLabel": "The bath temperature your teacher gives and its uncertainty"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the teacher-configured bath conditions: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the teacher-configured bath conditions recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cobalt-bath-conditions"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cobalt-bath-conditions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cobalt-record-equation-species",
+      "verb": "observe",
+      "label": "Record the cobalt-chloride system equation and species",
+      "parameters": {
+        "note": "cobalt-chloride system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+        "tag": "cobalt-equation-species",
+        "inputMode": "text",
+        "inputLabel": "The equation and species"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the cobalt-chloride system equation and species: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the cobalt-chloride system equation and species recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cobalt-equation-species"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cobalt-equation-species"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cobalt-record-stress-observation",
+      "verb": "observe",
+      "label": "Record the cobalt-chloride system stress and observations",
+      "parameters": {
+        "note": "cobalt-chloride system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+        "tag": "cobalt-stress-observation",
+        "inputMode": "text",
+        "inputLabel": "The stresses and what you saw"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the cobalt-chloride system stress and observations: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the cobalt-chloride system stress and observations recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cobalt-stress-observation"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cobalt-stress-observation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cobalt-record-explanation-order",
+      "verb": "observe",
+      "label": "Explain the cobalt-chloride system shift and color evidence",
+      "parameters": {
+        "note": "cobalt-chloride system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: pink hydrated cobalt complex and blue tetrachlorocobaltate(II) complex. Do not infer an exact concentration from color intensity.",
+        "tag": "cobalt-explanation-order",
+        "inputMode": "text",
+        "inputLabel": "Your explanation and the species' order"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Explain the cobalt-chloride system shift and color evidence: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Explain the cobalt-chloride system shift and color evidence recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cobalt-explanation-order"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cobalt-explanation-order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cobalt-record-method-uncertainty",
+      "verb": "observe",
+      "label": "Record the cobalt-chloride system method and uncertainty",
+      "parameters": {
+        "note": "cobalt-chloride system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+        "tag": "cobalt-method-uncertainty",
+        "inputMode": "text",
+        "inputLabel": "Your method and its uncertainty"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the cobalt-chloride system method and uncertainty: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the cobalt-chloride system method and uncertainty recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cobalt-method-uncertainty"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cobalt-method-uncertainty"
+          }
+        ]
+      }
+    },
+    {
+      "id": "predict-soda-pressure",
+      "verb": "observe",
+      "label": "Predict the soda-water pressure response",
+      "parameters": {
+        "note": "Predict how expanding the sealed syringe affects dissolved CO2, hydronium, and methyl red before manipulating the syringe.",
+        "tag": "soda-prediction",
+        "inputMode": "text",
+        "inputLabel": "Your predictions"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Predict the soda-water pressure response: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Predict the soda-water pressure response recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "soda-prediction"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "soda-prediction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-soda-pressure",
+      "verb": "observe",
+      "label": "Obtain teacher approval for the pressure trial",
+      "parameters": {
+        "note": "Teacher approval confirms the syringe is intact and will be pointed away from people and toward the wall or floor.",
+        "tag": "soda-teacher-approval",
+        "inputMode": "choice",
+        "inputLabel": "Obtain teacher approval for the pressure trial",
+        "inputOptions": [
+          "Teacher approved the pressure trial"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Obtain teacher approval for the pressure trial: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Obtain teacher approval for the pressure trial: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "soda-teacher-approval"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "soda-teacher-approval"
+          },
+          {
+            "domain": "approval",
+            "reference": "soda-teacher-approval"
+          }
+        ]
+      }
+    },
+    {
+      "id": "soda-record-equation-species",
+      "verb": "observe",
+      "label": "Record the soda-water and methyl-red system equation and species",
+      "parameters": {
+        "note": "soda-water and methyl-red system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+        "tag": "soda-equation-species",
+        "inputMode": "text",
+        "inputLabel": "The equation and species"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the soda-water and methyl-red system equation and species: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the soda-water and methyl-red system equation and species recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "soda-equation-species"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "soda-equation-species"
+          }
+        ]
+      }
+    },
+    {
+      "id": "soda-record-stress-observation",
+      "verb": "observe",
+      "label": "Record the soda-water and methyl-red system stress and observations",
+      "parameters": {
+        "note": "soda-water and methyl-red system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+        "tag": "soda-stress-observation",
+        "inputMode": "text",
+        "inputLabel": "The stresses and what you saw"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the soda-water and methyl-red system stress and observations: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the soda-water and methyl-red system stress and observations recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "soda-stress-observation"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "soda-stress-observation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "soda-record-explanation-order",
+      "verb": "observe",
+      "label": "Explain the soda-water and methyl-red system shift and color evidence",
+      "parameters": {
+        "note": "soda-water and methyl-red system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: acidic and basic methyl-red forms. Do not infer an exact concentration from color intensity.",
+        "tag": "soda-explanation-order",
+        "inputMode": "text",
+        "inputLabel": "Your explanation and the species' order"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Explain the soda-water and methyl-red system shift and color evidence: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Explain the soda-water and methyl-red system shift and color evidence recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "soda-explanation-order"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "soda-explanation-order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "soda-record-method-uncertainty",
+      "verb": "observe",
+      "label": "Record the soda-water and methyl-red system method and uncertainty",
+      "parameters": {
+        "note": "soda-water and methyl-red system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+        "tag": "soda-method-uncertainty",
+        "inputMode": "text",
+        "inputLabel": "Your method and its uncertainty"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the soda-water and methyl-red system method and uncertainty: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the soda-water and methyl-red system method and uncertainty recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "soda-method-uncertainty"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "soda-method-uncertainty"
+          }
+        ]
+      }
+    },
+    {
+      "id": "review-all-evidence",
+      "verb": "observe",
+      "label": "Review all investigated systems",
+      "parameters": {
+        "note": "Review every prediction, approved stress, actual procedure, observation, equation, colored species ordering, explanation, and uncertainty before selecting display candidates.",
+        "tag": "all-systems-reviewed",
+        "inputMode": "text",
+        "inputLabel": "What you reviewed"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Review all investigated systems: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Review all investigated systems recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "all-systems-reviewed"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "all-systems-reviewed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "select-candidates",
+      "verb": "observe",
+      "label": "Choose a tube for each colour",
+      "parameters": {
+        "note": "For red, orange, yellow, green, blue and violet, choose a tube only from the evidence you collected; do not alter the observation table to force a colour.",
+        "tag": "display-candidates-selected",
+        "inputMode": "text",
+        "inputLabel": "The tube for each colour"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Choose a tube for each colour: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Choose a tube for each colour recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "display-candidates-selected"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "display-candidates-selected"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-stress-diversity",
+      "verb": "observe",
+      "label": "Check display stress diversity",
+      "parameters": {
+        "note": "Compare concentration, removal, temperature, pressure-volume, and control evidence; use as many different approved stress types as the collected candidate colors permit. The simulator does not enforce one unique mapping.",
+        "tag": "display-stress-diversity",
+        "inputMode": "text",
+        "inputLabel": "The stress types your display uses"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Check display stress diversity: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Check display stress diversity recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "display-stress-diversity"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "display-stress-diversity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "record-display-rationale",
+      "verb": "observe",
+      "label": "Record the final display rationale",
+      "parameters": {
+        "note": "For each selected color, identify the system, applied stress, observed state, equilibrium reasoning, uncertainty, and why the set maximizes stress diversity without changing collected data.",
+        "tag": "display-rationale",
+        "inputMode": "text",
+        "inputLabel": "Your rationale for each colour"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the final display rationale: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the final display rationale recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "display-rationale"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "display-rationale"
+          }
+        ]
+      }
+    },
+    {
+      "id": "confirm-final-display",
+      "verb": "observe",
+      "label": "Confirm teacher review of the final display",
+      "parameters": {
+        "note": "Teacher confirmation follows review of the submitted six-color display and its supporting evidence.",
+        "tag": "teacher-display-confirmation",
+        "inputMode": "choice",
+        "inputLabel": "Confirm teacher review of the final display",
+        "inputOptions": [
+          "Display approved after teacher review"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Confirm teacher review of the final display: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Confirm teacher review of the final display: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "teacher-display-confirmation"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "teacher-display-confirmation"
+          },
+          {
+            "domain": "approval",
+            "reference": "teacher-display-confirmation"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "confirm-safety-node",
+    "nodes": [
+      {
+        "id": "confirm-safety-node",
+        "type": "observation",
+        "title": "Confirm required safety conditions",
+        "description": "Splash-proof goggles are on; burn and eye-damage hazards are recognized; all flames are off before 95% ethanol; the syringe will be directed away from people; small quantities and dropwise additions will be used; disposal remains instructor-configured.",
+        "actionId": "confirm-safety",
+        "config": {},
+        "validation": [
+          {
+            "id": "confirm-safety-node-done",
+            "type": "notebookEntry",
+            "label": "Confirm required safety conditions was completed.",
+            "notebookTag": "required-safety"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Confirm required safety conditions complete.",
+          "retry": "Review Confirm required safety conditions and try again."
+        }
+      },
+      {
+        "id": "choose-gloves-node",
+        "type": "observation",
+        "title": "Record the optional glove choice",
+        "description": "Glove use is a student or instructor choice in the source procedure; goggles remain mandatory whether or not gloves are selected.",
+        "actionId": "choose-gloves",
+        "config": {},
+        "validation": [
+          {
+            "id": "choose-gloves-node-done",
+            "type": "notebookEntry",
+            "label": "Record the optional glove choice was completed.",
+            "notebookTag": "optional-gloves"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the optional glove choice complete.",
+          "retry": "Review Record the optional glove choice and try again."
+        }
+      },
+      {
+        "id": "predict-btb-stresses-node",
+        "type": "observation",
+        "title": "Predict bromothymol blue responses",
+        "description": "Commit predictions for approved acid, base, and sodium chloride trials before any outcome is shown; identify the concentration change and expected equilibrium direction.",
+        "actionId": "predict-btb-stresses",
+        "config": {},
+        "validation": [
+          {
+            "id": "predict-btb-stresses-node-done",
+            "type": "notebookEntry",
+            "label": "Predict bromothymol blue responses was completed.",
+            "notebookTag": "btb-prediction"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Predict bromothymol blue responses complete.",
+          "retry": "Review Predict bromothymol blue responses and try again."
+        }
+      },
+      {
+        "id": "approve-btb-stresses-node",
+        "type": "observation",
+        "title": "Obtain teacher approval for bromothymol blue stresses",
+        "description": "Teacher approval covers only the proposed small-quantity, dropwise acid, base, and sodium chloride trials.",
+        "actionId": "approve-btb-stresses",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-btb-stresses-node-done",
+            "type": "notebookEntry",
+            "label": "Obtain teacher approval for bromothymol blue stresses was completed.",
+            "notebookTag": "btb-teacher-approval"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Obtain teacher approval for bromothymol blue stresses complete.",
+          "retry": "Review Obtain teacher approval for bromothymol blue stresses and try again."
+        }
+      },
+      {
+        "id": "btb-record-equation-species-node",
+        "type": "observation",
+        "title": "Record the bromothymol blue indicator system equation and species",
+        "description": "bromothymol blue indicator system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+        "actionId": "btb-record-equation-species",
+        "config": {},
+        "validation": [
+          {
+            "id": "btb-record-equation-species-node-done",
+            "type": "notebookEntry",
+            "label": "Record the bromothymol blue indicator system equation and species was completed.",
+            "notebookTag": "btb-equation-species"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the bromothymol blue indicator system equation and species complete.",
+          "retry": "Review Record the bromothymol blue indicator system equation and species and try again."
+        }
+      },
+      {
+        "id": "btb-record-stress-observation-node",
+        "type": "observation",
+        "title": "Record the bromothymol blue indicator system stress and observations",
+        "description": "bromothymol blue indicator system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+        "actionId": "btb-record-stress-observation",
+        "config": {},
+        "validation": [
+          {
+            "id": "btb-record-stress-observation-node-done",
+            "type": "notebookEntry",
+            "label": "Record the bromothymol blue indicator system stress and observations was completed.",
+            "notebookTag": "btb-stress-observation"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the bromothymol blue indicator system stress and observations complete.",
+          "retry": "Review Record the bromothymol blue indicator system stress and observations and try again."
+        }
+      },
+      {
+        "id": "btb-record-explanation-order-node",
+        "type": "observation",
+        "title": "Explain the bromothymol blue indicator system shift and color evidence",
+        "description": "bromothymol blue indicator system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: acid and base indicator forms. Do not infer an exact concentration from color intensity.",
+        "actionId": "btb-record-explanation-order",
+        "config": {},
+        "validation": [
+          {
+            "id": "btb-record-explanation-order-node-done",
+            "type": "notebookEntry",
+            "label": "Explain the bromothymol blue indicator system shift and color evidence was completed.",
+            "notebookTag": "btb-explanation-order"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Explain the bromothymol blue indicator system shift and color evidence complete.",
+          "retry": "Review Explain the bromothymol blue indicator system shift and color evidence and try again."
+        }
+      },
+      {
+        "id": "btb-record-method-uncertainty-node",
+        "type": "observation",
+        "title": "Record the bromothymol blue indicator system method and uncertainty",
+        "description": "bromothymol blue indicator system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+        "actionId": "btb-record-method-uncertainty",
+        "config": {},
+        "validation": [
+          {
+            "id": "btb-record-method-uncertainty-node-done",
+            "type": "notebookEntry",
+            "label": "Record the bromothymol blue indicator system method and uncertainty was completed.",
+            "notebookTag": "btb-method-uncertainty"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the bromothymol blue indicator system method and uncertainty complete.",
+          "retry": "Review Record the bromothymol blue indicator system method and uncertainty and try again."
+        }
+      },
+      {
+        "id": "predict-iron-stresses-node",
+        "type": "observation",
+        "title": "Predict iron-thiocyanate responses",
+        "description": "Commit predictions for adding a reactant and for removing iron(III) through a teacher-selected phosphate trial before outcomes are shown.",
+        "actionId": "predict-iron-stresses",
+        "config": {},
+        "validation": [
+          {
+            "id": "predict-iron-stresses-node-done",
+            "type": "notebookEntry",
+            "label": "Predict iron-thiocyanate responses was completed.",
+            "notebookTag": "iron-prediction"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Predict iron-thiocyanate responses complete.",
+          "retry": "Review Predict iron-thiocyanate responses and try again."
+        }
+      },
+      {
+        "id": "approve-iron-stresses-node",
+        "type": "observation",
+        "title": "Obtain teacher approval for iron-thiocyanate stresses",
+        "description": "Teacher approval identifies which sodium phosphate is available and authorizes only the proposed small-quantity trials.",
+        "actionId": "approve-iron-stresses",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-iron-stresses-node-done",
+            "type": "notebookEntry",
+            "label": "Obtain teacher approval for iron-thiocyanate stresses was completed.",
+            "notebookTag": "iron-teacher-approval"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Obtain teacher approval for iron-thiocyanate stresses complete.",
+          "retry": "Review Obtain teacher approval for iron-thiocyanate stresses and try again."
+        }
+      },
+      {
+        "id": "iron-record-equation-species-node",
+        "type": "observation",
+        "title": "Record the iron-thiocyanate system equation and species",
+        "description": "iron-thiocyanate system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+        "actionId": "iron-record-equation-species",
+        "config": {},
+        "validation": [
+          {
+            "id": "iron-record-equation-species-node-done",
+            "type": "notebookEntry",
+            "label": "Record the iron-thiocyanate system equation and species was completed.",
+            "notebookTag": "iron-equation-species"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the iron-thiocyanate system equation and species complete.",
+          "retry": "Review Record the iron-thiocyanate system equation and species and try again."
+        }
+      },
+      {
+        "id": "iron-record-stress-observation-node",
+        "type": "observation",
+        "title": "Record the iron-thiocyanate system stress and observations",
+        "description": "iron-thiocyanate system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+        "actionId": "iron-record-stress-observation",
+        "config": {},
+        "validation": [
+          {
+            "id": "iron-record-stress-observation-node-done",
+            "type": "notebookEntry",
+            "label": "Record the iron-thiocyanate system stress and observations was completed.",
+            "notebookTag": "iron-stress-observation"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the iron-thiocyanate system stress and observations complete.",
+          "retry": "Review Record the iron-thiocyanate system stress and observations and try again."
+        }
+      },
+      {
+        "id": "iron-record-explanation-order-node",
+        "type": "observation",
+        "title": "Explain the iron-thiocyanate system shift and color evidence",
+        "description": "iron-thiocyanate system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: Fe3+ and FeSCN2+. Do not infer an exact concentration from color intensity.",
+        "actionId": "iron-record-explanation-order",
+        "config": {},
+        "validation": [
+          {
+            "id": "iron-record-explanation-order-node-done",
+            "type": "notebookEntry",
+            "label": "Explain the iron-thiocyanate system shift and color evidence was completed.",
+            "notebookTag": "iron-explanation-order"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Explain the iron-thiocyanate system shift and color evidence complete.",
+          "retry": "Review Explain the iron-thiocyanate system shift and color evidence and try again."
+        }
+      },
+      {
+        "id": "iron-record-method-uncertainty-node",
+        "type": "observation",
+        "title": "Record the iron-thiocyanate system method and uncertainty",
+        "description": "iron-thiocyanate system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+        "actionId": "iron-record-method-uncertainty",
+        "config": {},
+        "validation": [
+          {
+            "id": "iron-record-method-uncertainty-node-done",
+            "type": "notebookEntry",
+            "label": "Record the iron-thiocyanate system method and uncertainty was completed.",
+            "notebookTag": "iron-method-uncertainty"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the iron-thiocyanate system method and uncertainty complete.",
+          "retry": "Review Record the iron-thiocyanate system method and uncertainty and try again."
+        }
+      },
+      {
+        "id": "predict-cobalt-stresses-node",
+        "type": "observation",
+        "title": "Predict cobalt-chloride responses",
+        "description": "Predict approved water, chloride, and temperature stresses from the stated endothermic equilibrium before outcomes are shown.",
+        "actionId": "predict-cobalt-stresses",
+        "config": {},
+        "validation": [
+          {
+            "id": "predict-cobalt-stresses-node-done",
+            "type": "notebookEntry",
+            "label": "Predict cobalt-chloride responses was completed.",
+            "notebookTag": "cobalt-prediction"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Predict cobalt-chloride responses complete.",
+          "retry": "Review Predict cobalt-chloride responses and try again."
+        }
+      },
+      {
+        "id": "approve-cobalt-stresses-node",
+        "type": "observation",
+        "title": "Obtain teacher approval for cobalt-chloride work",
+        "description": "Teacher approval covers the dropwise 12 M HCl and sets available bath conditions and qualitative endpoints; disposal remains instructor-configured.",
+        "actionId": "approve-cobalt-stresses",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-cobalt-stresses-node-done",
+            "type": "notebookEntry",
+            "label": "Obtain teacher approval for cobalt-chloride work was completed.",
+            "notebookTag": "cobalt-teacher-approval"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Obtain teacher approval for cobalt-chloride work complete.",
+          "retry": "Review Obtain teacher approval for cobalt-chloride work and try again."
+        }
+      },
+      {
+        "id": "check-bath-conditions-node",
+        "type": "observation",
+        "title": "Record the teacher-configured bath conditions",
+        "description": "Record the bath temperature your teacher gives and its uncertainty. The glass thermometer in the bath has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
+        "actionId": "check-bath-conditions",
+        "config": {},
+        "validation": [
+          {
+            "id": "check-bath-conditions-node-done",
+            "type": "notebookEntry",
+            "label": "Record the teacher-configured bath conditions was completed.",
+            "notebookTag": "cobalt-bath-conditions"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the teacher-configured bath conditions complete.",
+          "retry": "Review Record the teacher-configured bath conditions and try again."
+        }
+      },
+      {
+        "id": "cobalt-record-equation-species-node",
+        "type": "observation",
+        "title": "Record the cobalt-chloride system equation and species",
+        "description": "cobalt-chloride system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+        "actionId": "cobalt-record-equation-species",
+        "config": {},
+        "validation": [
+          {
+            "id": "cobalt-record-equation-species-node-done",
+            "type": "notebookEntry",
+            "label": "Record the cobalt-chloride system equation and species was completed.",
+            "notebookTag": "cobalt-equation-species"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the cobalt-chloride system equation and species complete.",
+          "retry": "Review Record the cobalt-chloride system equation and species and try again."
+        }
+      },
+      {
+        "id": "cobalt-record-stress-observation-node",
+        "type": "observation",
+        "title": "Record the cobalt-chloride system stress and observations",
+        "description": "cobalt-chloride system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+        "actionId": "cobalt-record-stress-observation",
+        "config": {},
+        "validation": [
+          {
+            "id": "cobalt-record-stress-observation-node-done",
+            "type": "notebookEntry",
+            "label": "Record the cobalt-chloride system stress and observations was completed.",
+            "notebookTag": "cobalt-stress-observation"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the cobalt-chloride system stress and observations complete.",
+          "retry": "Review Record the cobalt-chloride system stress and observations and try again."
+        }
+      },
+      {
+        "id": "cobalt-record-explanation-order-node",
+        "type": "observation",
+        "title": "Explain the cobalt-chloride system shift and color evidence",
+        "description": "cobalt-chloride system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: pink hydrated cobalt complex and blue tetrachlorocobaltate(II) complex. Do not infer an exact concentration from color intensity.",
+        "actionId": "cobalt-record-explanation-order",
+        "config": {},
+        "validation": [
+          {
+            "id": "cobalt-record-explanation-order-node-done",
+            "type": "notebookEntry",
+            "label": "Explain the cobalt-chloride system shift and color evidence was completed.",
+            "notebookTag": "cobalt-explanation-order"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Explain the cobalt-chloride system shift and color evidence complete.",
+          "retry": "Review Explain the cobalt-chloride system shift and color evidence and try again."
+        }
+      },
+      {
+        "id": "cobalt-record-method-uncertainty-node",
+        "type": "observation",
+        "title": "Record the cobalt-chloride system method and uncertainty",
+        "description": "cobalt-chloride system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+        "actionId": "cobalt-record-method-uncertainty",
+        "config": {},
+        "validation": [
+          {
+            "id": "cobalt-record-method-uncertainty-node-done",
+            "type": "notebookEntry",
+            "label": "Record the cobalt-chloride system method and uncertainty was completed.",
+            "notebookTag": "cobalt-method-uncertainty"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the cobalt-chloride system method and uncertainty complete.",
+          "retry": "Review Record the cobalt-chloride system method and uncertainty and try again."
+        }
+      },
+      {
+        "id": "predict-soda-pressure-node",
+        "type": "observation",
+        "title": "Predict the soda-water pressure response",
+        "description": "Predict how expanding the sealed syringe affects dissolved CO2, hydronium, and methyl red before manipulating the syringe.",
+        "actionId": "predict-soda-pressure",
+        "config": {},
+        "validation": [
+          {
+            "id": "predict-soda-pressure-node-done",
+            "type": "notebookEntry",
+            "label": "Predict the soda-water pressure response was completed.",
+            "notebookTag": "soda-prediction"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Predict the soda-water pressure response complete.",
+          "retry": "Review Predict the soda-water pressure response and try again."
+        }
+      },
+      {
+        "id": "approve-soda-pressure-node",
+        "type": "observation",
+        "title": "Obtain teacher approval for the pressure trial",
+        "description": "Teacher approval confirms the syringe is intact and will be pointed away from people and toward the wall or floor.",
+        "actionId": "approve-soda-pressure",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-soda-pressure-node-done",
+            "type": "notebookEntry",
+            "label": "Obtain teacher approval for the pressure trial was completed.",
+            "notebookTag": "soda-teacher-approval"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Obtain teacher approval for the pressure trial complete.",
+          "retry": "Review Obtain teacher approval for the pressure trial and try again."
+        }
+      },
+      {
+        "id": "soda-record-equation-species-node",
+        "type": "observation",
+        "title": "Record the soda-water and methyl-red system equation and species",
+        "description": "soda-water and methyl-red system: write the balanced reversible equation or equilibria, identify reactants and products, and omit pure liquids or solids from any equilibrium expression where appropriate.",
+        "actionId": "soda-record-equation-species",
+        "config": {},
+        "validation": [
+          {
+            "id": "soda-record-equation-species-node-done",
+            "type": "notebookEntry",
+            "label": "Record the soda-water and methyl-red system equation and species was completed.",
+            "notebookTag": "soda-equation-species"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the soda-water and methyl-red system equation and species complete.",
+          "retry": "Review Record the soda-water and methyl-red system equation and species and try again."
+        }
+      },
+      {
+        "id": "soda-record-stress-observation-node",
+        "type": "observation",
+        "title": "Record the soda-water and methyl-red system stress and observations",
+        "description": "soda-water and methyl-red system: record the approved stress, stress class, initial and resulting color or state, and observations made during controlled addition, mixing, bath exposure, or pressure change.",
+        "actionId": "soda-record-stress-observation",
+        "config": {},
+        "validation": [
+          {
+            "id": "soda-record-stress-observation-node-done",
+            "type": "notebookEntry",
+            "label": "Record the soda-water and methyl-red system stress and observations was completed.",
+            "notebookTag": "soda-stress-observation"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the soda-water and methyl-red system stress and observations complete.",
+          "retry": "Review Record the soda-water and methyl-red system stress and observations and try again."
+        }
+      },
+      {
+        "id": "soda-record-explanation-order-node",
+        "type": "observation",
+        "title": "Explain the soda-water and methyl-red system shift and color evidence",
+        "description": "soda-water and methyl-red system: explain how the imposed change alters forward and reverse processes until a new equilibrium is established; order these colored species by increasing qualitative concentration: acidic and basic methyl-red forms. Do not infer an exact concentration from color intensity.",
+        "actionId": "soda-record-explanation-order",
+        "config": {},
+        "validation": [
+          {
+            "id": "soda-record-explanation-order-node-done",
+            "type": "notebookEntry",
+            "label": "Explain the soda-water and methyl-red system shift and color evidence was completed.",
+            "notebookTag": "soda-explanation-order"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Explain the soda-water and methyl-red system shift and color evidence complete.",
+          "retry": "Review Explain the soda-water and methyl-red system shift and color evidence and try again."
+        }
+      },
+      {
+        "id": "soda-record-method-uncertainty-node",
+        "type": "observation",
+        "title": "Record the soda-water and methyl-red system method and uncertainty",
+        "description": "soda-water and methyl-red system: record the materials and steps actually used, distinguish source-stated quantities from teacher-configured endpoints, and identify uncertainty from drop size, mixing, visual color comparison, temperature control, or gas handling as applicable.",
+        "actionId": "soda-record-method-uncertainty",
+        "config": {},
+        "validation": [
+          {
+            "id": "soda-record-method-uncertainty-node-done",
+            "type": "notebookEntry",
+            "label": "Record the soda-water and methyl-red system method and uncertainty was completed.",
+            "notebookTag": "soda-method-uncertainty"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the soda-water and methyl-red system method and uncertainty complete.",
+          "retry": "Review Record the soda-water and methyl-red system method and uncertainty and try again."
+        }
+      },
+      {
+        "id": "review-all-evidence-node",
+        "type": "observation",
+        "title": "Review all investigated systems",
+        "description": "Review every prediction, approved stress, actual procedure, observation, equation, colored species ordering, explanation, and uncertainty before selecting display candidates.",
+        "actionId": "review-all-evidence",
+        "config": {},
+        "validation": [
+          {
+            "id": "review-all-evidence-node-done",
+            "type": "notebookEntry",
+            "label": "Review all investigated systems was completed.",
+            "notebookTag": "all-systems-reviewed"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Review all investigated systems complete.",
+          "retry": "Review Review all investigated systems and try again."
+        }
+      },
+      {
+        "id": "select-candidates-node",
+        "type": "observation",
+        "title": "Choose a tube for each colour",
+        "description": "For red, orange, yellow, green, blue and violet, choose a tube only from the evidence you collected; do not alter the observation table to force a colour.",
+        "actionId": "select-candidates",
+        "config": {},
+        "validation": [
+          {
+            "id": "select-candidates-node-done",
+            "type": "notebookEntry",
+            "label": "Choose a tube for each colour was completed.",
+            "notebookTag": "display-candidates-selected"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Choose a tube for each colour complete.",
+          "retry": "Review Choose a tube for each colour and try again."
+        }
+      },
+      {
+        "id": "check-stress-diversity-node",
+        "type": "observation",
+        "title": "Check display stress diversity",
+        "description": "Compare concentration, removal, temperature, pressure-volume, and control evidence; use as many different approved stress types as the collected candidate colors permit. The simulator does not enforce one unique mapping.",
+        "actionId": "check-stress-diversity",
+        "config": {},
+        "validation": [
+          {
+            "id": "check-stress-diversity-node-done",
+            "type": "notebookEntry",
+            "label": "Check display stress diversity was completed.",
+            "notebookTag": "display-stress-diversity"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Check display stress diversity complete.",
+          "retry": "Review Check display stress diversity and try again."
+        }
+      },
+      {
+        "id": "record-display-rationale-node",
+        "type": "observation",
+        "title": "Record the final display rationale",
+        "description": "For each selected color, identify the system, applied stress, observed state, equilibrium reasoning, uncertainty, and why the set maximizes stress diversity without changing collected data.",
+        "actionId": "record-display-rationale",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-display-rationale-node-done",
+            "type": "notebookEntry",
+            "label": "Record the final display rationale was completed.",
+            "notebookTag": "display-rationale"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the final display rationale complete.",
+          "retry": "Review Record the final display rationale and try again."
+        }
+      },
+      {
+        "id": "confirm-final-display-node",
+        "type": "observation",
+        "title": "Confirm teacher review of the final display",
+        "description": "Teacher confirmation follows review of the submitted six-color display and its supporting evidence.",
+        "actionId": "confirm-final-display",
+        "config": {},
+        "validation": [
+          {
+            "id": "confirm-final-display-node-done",
+            "type": "notebookEntry",
+            "label": "Confirm teacher review of the final display was completed.",
+            "notebookTag": "teacher-display-confirmation"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Confirm teacher review of the final display complete.",
+          "retry": "Review Confirm teacher review of the final display and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "confirm-safety-node",
+        "to": "choose-gloves-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "choose-gloves-node",
+        "to": "predict-btb-stresses-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "predict-btb-stresses-node",
+        "to": "approve-btb-stresses-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "btb-record-equation-species-node",
+        "to": "btb-record-stress-observation-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "btb-record-stress-observation-node",
+        "to": "btb-record-explanation-order-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "btb-record-explanation-order-node",
+        "to": "btb-record-method-uncertainty-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "btb-record-method-uncertainty-node",
+        "to": "predict-iron-stresses-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "predict-iron-stresses-node",
+        "to": "approve-iron-stresses-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "iron-record-equation-species-node",
+        "to": "iron-record-stress-observation-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "iron-record-stress-observation-node",
+        "to": "iron-record-explanation-order-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "iron-record-explanation-order-node",
+        "to": "iron-record-method-uncertainty-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "iron-record-method-uncertainty-node",
+        "to": "predict-cobalt-stresses-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "predict-cobalt-stresses-node",
+        "to": "approve-cobalt-stresses-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "cobalt-record-equation-species-node",
+        "to": "cobalt-record-stress-observation-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "cobalt-record-stress-observation-node",
+        "to": "cobalt-record-explanation-order-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "cobalt-record-explanation-order-node",
+        "to": "cobalt-record-method-uncertainty-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "cobalt-record-method-uncertainty-node",
+        "to": "predict-soda-pressure-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "predict-soda-pressure-node",
+        "to": "approve-soda-pressure-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "soda-record-equation-species-node",
+        "to": "soda-record-stress-observation-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "soda-record-stress-observation-node",
+        "to": "soda-record-explanation-order-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "soda-record-explanation-order-node",
+        "to": "soda-record-method-uncertainty-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "soda-record-method-uncertainty-node",
+        "to": "review-all-evidence-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "review-all-evidence-node",
+        "to": "select-candidates-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "select-candidates-node",
+        "to": "check-stress-diversity-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "check-stress-diversity-node",
+        "to": "record-display-rationale-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "btb-stock",
+      "techniqueId": "equilibrium-mixture-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "cylinder-25ml"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "first-liquid-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "distilled-water"
+              },
+              {
+                "sourceInstanceId": "second-liquid-1",
+                "definitionId": "dropper-bottle",
+                "instanceId": "btb-dropper"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "cylinder-25ml"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-btb-stock"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "firstVolumeMl": 25,
+          "secondVolumeMl": 1,
+          "mixtureLook": "equilibrium-green"
+        }
+      }
+    },
+    {
+      "instanceId": "btb-acid",
+      "techniqueId": "equilibrium-trial-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-btb-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-btb-acid"
+              }
+            ]
+          },
+          "stress-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stress-reagent-1",
+                "definitionId": "dropper-bottle",
+                "instanceId": "btb-hcl"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-btb-acid"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "bromothymol-blue",
+          "stressType": "concentration",
+          "resultLook": "equilibrium-yellow",
+          "resultColour": "yellow"
+        }
+      }
+    },
+    {
+      "instanceId": "btb-base",
+      "techniqueId": "equilibrium-trial-3d_8ba2373d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-btb-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-btb-base"
+              }
+            ]
+          },
+          "stress-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stress-reagent-1",
+                "definitionId": "dropper-bottle",
+                "instanceId": "btb-naoh"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-btb-base"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "bromothymol-blue",
+          "stressType": "concentration",
+          "resultLook": "equilibrium-blue",
+          "resultColour": "blue"
+        }
+      }
+    },
+    {
+      "instanceId": "btb-control",
+      "techniqueId": "equilibrium-trial-3d_09cf18de",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-btb-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-btb-control"
+              }
+            ]
+          },
+          "stress-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stress-reagent-1",
+                "definitionId": "dropper-bottle",
+                "instanceId": "btb-nacl"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-btb-control"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "bromothymol-blue",
+          "stressType": "control",
+          "resultLook": "equilibrium-green",
+          "resultColour": "green"
+        }
+      }
+    },
+    {
+      "instanceId": "iron-stock",
+      "techniqueId": "equilibrium-mixture-3d_a1fe9b75",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "cylinder-25ml"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "first-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "kscn-solution"
+              },
+              {
+                "sourceInstanceId": "second-liquid-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "distilled-water"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "cylinder-25ml"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-iron-stock"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "firstVolumeMl": 20,
+          "secondVolumeMl": 20,
+          "mixtureLook": "clear-solution"
+        }
+      }
+    },
+    {
+      "instanceId": "iron-addition",
+      "techniqueId": "equilibrium-addition-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "stress-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stress-reagent-1",
+                "definitionId": "dropper-bottle",
+                "instanceId": "iron-nitrate"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-iron-stock"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "systemId": "iron-thiocyanate",
+          "stressType": "stock-preparation",
+          "resultLook": "equilibrium-orange",
+          "resultColour": "orange"
+        }
+      }
+    },
+    {
+      "instanceId": "iron-reactant",
+      "techniqueId": "equilibrium-trial-3d_b71fcfb5",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-iron-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-iron-reactant"
+              }
+            ]
+          },
+          "stress-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stress-reagent-1",
+                "definitionId": "small-vial",
+                "instanceId": "iron-chloride-solid"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-iron-reactant"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "iron-thiocyanate",
+          "stressType": "concentration",
+          "resultLook": "equilibrium-red",
+          "resultColour": "red"
+        }
+      }
+    },
+    {
+      "instanceId": "iron-removal",
+      "techniqueId": "equilibrium-trial-3d_f7700f3e",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-iron-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-iron-removal"
+              }
+            ]
+          },
+          "stress-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stress-reagent-1",
+                "definitionId": "small-vial",
+                "instanceId": "sodium-phosphate"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-iron-removal"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "iron-thiocyanate",
+          "stressType": "removal",
+          "resultLook": "equilibrium-pale-yellow",
+          "resultColour": "yellow"
+        }
+      }
+    },
+    {
+      "instanceId": "cobalt-stock",
+      "techniqueId": "solid-equilibrium-mixture-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "cylinder-25ml"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "first-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "ethanol-95"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "cylinder-25ml"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "solid-reagent-1",
+                "definitionId": "small-vial",
+                "instanceId": "cocl2-solid"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "firstVolumeMl": 25,
+          "solidMassG": 2,
+          "mixtureLook": "equilibrium-violet"
+        }
+      }
+    },
+    {
+      "instanceId": "cobalt-portion",
+      "techniqueId": "equilibrium-portion-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-stock"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3
+        }
+      }
+    },
+    {
+      "instanceId": "cobalt-hot",
+      "techniqueId": "heat-trial-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "thermal-bath-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "thermometer-1",
+                "definitionId": "thermometer",
+                "instanceId": "thermometer"
+              }
+            ]
+          },
+          "thermal-bath": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              },
+              {
+                "sourceInstanceId": "hot-bath-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "hot-water-bath"
+              }
+            ]
+          },
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-hot"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-hot"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "thermometer-1",
+                "definitionId": "thermometer",
+                "instanceId": "thermometer"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "cobalt-chloride",
+          "stressType": "temperature",
+          "resultLook": "equilibrium-blue",
+          "resultColour": "blue"
+        }
+      }
+    },
+    {
+      "instanceId": "cobalt-water",
+      "techniqueId": "equilibrium-trial-3d_4fd72ebc",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-water"
+              }
+            ]
+          },
+          "stress-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stress-reagent-1",
+                "definitionId": "dropper-bottle",
+                "instanceId": "water-dropper"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-water"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "cobalt-chloride",
+          "stressType": "concentration",
+          "resultLook": "equilibrium-pink",
+          "resultColour": "pink"
+        }
+      }
+    },
+    {
+      "instanceId": "cobalt-chloride",
+      "techniqueId": "equilibrium-trial-3d_b4fe5900",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-chloride"
+              }
+            ]
+          },
+          "stress-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stress-reagent-1",
+                "definitionId": "dropper-bottle",
+                "instanceId": "cobalt-hcl"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-chloride"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "cobalt-chloride",
+          "stressType": "concentration",
+          "resultLook": "equilibrium-blue",
+          "resultColour": "blue"
+        }
+      }
+    },
+    {
+      "instanceId": "soda-stock",
+      "techniqueId": "equilibrium-mixture-3d_5fee20f2",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "cylinder-25ml"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "first-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "soda-water"
+              },
+              {
+                "sourceInstanceId": "second-liquid-1",
+                "definitionId": "dropper-bottle",
+                "instanceId": "methyl-red"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "cylinder-25ml"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-soda-stock"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "firstVolumeMl": 20,
+          "secondVolumeMl": 1,
+          "mixtureLook": "equilibrium-red"
+        }
+      }
+    },
+    {
+      "instanceId": "soda-pressure",
+      "techniqueId": "syringe-pressure-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-soda-stock"
+              },
+              {
+                "sourceInstanceId": "syringe-1",
+                "definitionId": "luer-lock-syringe",
+                "instanceId": "soda-syringe"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "syringe-1",
+                "definitionId": "luer-lock-syringe",
+                "instanceId": "soda-syringe"
+              },
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-soda-pressure"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "syringe-1",
+                "definitionId": "luer-lock-syringe",
+                "instanceId": "soda-syringe"
+              }
+            ]
+          },
+          "locking-pin": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "locking-nail-1",
+                "definitionId": "locking-nail",
+                "instanceId": "locking-nail"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "drawVolumeMl": 10
+        }
+      }
+    },
+    {
+      "instanceId": "display",
+      "techniqueId": "colour-display-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "display-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-iron-reactant"
+              },
+              {
+                "sourceInstanceId": "display-tube-2",
+                "definitionId": "test-tube",
+                "instanceId": "tube-soda-pressure"
+              },
+              {
+                "sourceInstanceId": "display-tube-3",
+                "definitionId": "test-tube",
+                "instanceId": "tube-iron-removal"
+              },
+              {
+                "sourceInstanceId": "display-tube-4",
+                "definitionId": "test-tube",
+                "instanceId": "tube-btb-control"
+              },
+              {
+                "sourceInstanceId": "display-tube-5",
+                "definitionId": "test-tube",
+                "instanceId": "tube-btb-base"
+              },
+              {
+                "sourceInstanceId": "display-tube-6",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-stock"
+              }
+            ]
+          },
+          "equilibrium-rack": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "display-rack-1",
+                "definitionId": "sample-rack",
+                "instanceId": "rack-display"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {}
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "confirm-safety-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "approve-btb-stresses-node-to-btb-stock",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-btb-stresses-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "btb-stock",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "btb-stock-to-btb-acid",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "btb-stock",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "btb-acid",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "btb-acid-to-btb-base",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "btb-acid",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "btb-base",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "btb-base-to-btb-control",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "btb-base",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "btb-control",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "btb-control-to-btb-record-equation-species-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "btb-control",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "btb-record-equation-species-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "approve-iron-stresses-node-to-iron-stock",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-iron-stresses-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "iron-stock",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "iron-stock-to-iron-addition",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "iron-stock",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "iron-addition",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "iron-addition-to-iron-reactant",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "iron-addition",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "iron-reactant",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "iron-reactant-to-iron-removal",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "iron-reactant",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "iron-removal",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "iron-removal-to-iron-record-equation-species-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "iron-removal",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "iron-record-equation-species-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "approve-cobalt-stresses-node-to-cobalt-stock",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-cobalt-stresses-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-stock",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "cobalt-stock-to-cobalt-portion",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-stock",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-portion",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "cobalt-portion-to-cobalt-hot",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-portion",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-hot",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "cobalt-hot-to-check-bath-conditions-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-hot",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "check-bath-conditions-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "check-bath-conditions-node-to-cobalt-water",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "check-bath-conditions-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-water",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "cobalt-water-to-cobalt-chloride",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-water",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-chloride",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "cobalt-chloride-to-cobalt-record-equation-species-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-chloride",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "cobalt-record-equation-species-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "approve-soda-pressure-node-to-soda-stock",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-soda-pressure-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "soda-stock",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "soda-stock-to-soda-pressure",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "soda-stock",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "soda-pressure",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "soda-pressure-to-soda-record-equation-species-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "soda-pressure",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "soda-record-equation-species-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "record-display-rationale-node-to-display",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "record-display-rationale-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "display",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "display-to-confirm-final-display-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "display",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "confirm-final-display-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}
