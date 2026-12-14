@@ -2,7 +2,8 @@
 
 Written 2026-11-09 by Claude Fable 5.2 for Claude Opus 5.5 sessions.
 
-**Since 2026-11-26 every stage is done. Start with `NEXT_SESSION.md` for what is left.**
+**Since 2026-11-26 every stage is done. Start with `NEXT_SESSION.md` for what is left. Since 2026-12-14 the next
+work is `GROWTH_PLAN.md`: more experiments, parts and atoms, built by several cloud sessions at once.**
 
 This folder is the whole plan. Do not rely on memory, on an earlier conversation, or on another session's scratchpad. If something is not written here or in the repository, assume nobody knows it.
 
@@ -41,6 +42,7 @@ Older text in this folder still names laptop paths, the two "seats" and the lapt
 ### Landing work
 
 - Work on a branch of your own, made from `claude/lab-studio-3d`. If `git branch --show-current` prints `claude/lab-studio-3d` itself, make one before your first commit: `git switch -c claude/c3d-<short-name>`. Never commit to `claude/lab-studio-3d` or `main` directly. Commit as `WORKING_RULES.md` says.
+- *Note, 2026-12-14, from the first cloud session:* the cloud may give a session a branch of its own name and allow it to push only there (that session had `claude/charming-goldberg-z0j7tc`). Use that name instead of `claude/c3d-<short-name>`. That branch had been made from `main`. If yours was too, check `git merge-base --is-ancestor HEAD origin/claude/lab-studio-3d` (after `git fetch origin claude/lab-studio-3d`). If that succeeds and the branch has no commits of its own, `git merge --ff-only origin/claude/lab-studio-3d` makes it the 3D branch. Otherwise stop and ask Emil.
 - Push your branch after every commit. A session can be cut off by a usage limit without warning, and work that is only in its clone is lost with it.
 - When a piece of work is done and checked, open a pull request from your branch into `claude/lab-studio-3d`, never into `main`. If the pull request button offers only `main` as the base, change the base to `claude/lab-studio-3d` on GitHub before anything is merged, or give Emil the branch name and let him open it. Emil reviews and merges.
 - Put the record in the same pull request as the work: the status file or `NEXT_SESSION.md`, and a `DECISIONS.md` row for anything Emil decided.
@@ -74,6 +76,7 @@ Three 3D experiments ship and play. Each was written by hand as a script, by a d
 - `START_HERE.md`: this file. Read it at the start of every session.
 - `WORKING_RULES.md`: the rules for the repository, the checks you may run, and how to hand work over. Read it at the start of every session.
 - `PLAN.md`: the target design, the stages, their order, and which can run side by side.
+- `GROWTH_PLAN.md`: since 2026-12-14, the plan for growing the product: its waves, its packages and how several cloud sessions work at once.
 - `DECISIONS_FOR_EMIL.md`: what Emil has decided, what still needs his yes, and my recommendation for each.
 - `stages/`: one brief per stage. A brief says why the stage exists, what to read first, what to build, which checks to run and what "done" means.
 - `status/`: one status file per stage. This is the live record. Keep yours current as you work.

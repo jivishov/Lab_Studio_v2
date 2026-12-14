@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ExperimentDocument } from "../../experiment/document";
 import { load3DExampleDocument, loadLab3DSummaries, type Lab3DSummary } from "../../labs3d";
+import { libraryMeta } from "../../library";
+import { exampleGroups, examplePartTitles } from "./exampleGroups";
 import { Icon } from "../../ui/Icon";
 import { Dialog } from "../StudioDialogs";
 import { experimentFileSizeRefusal, readExperimentFile } from "./experimentFiles";
@@ -11,6 +13,10 @@ import { plural } from "./experimentFlowModel";
  * an experiment from a file, or a shipped 3D lab's document as an example to build on (`public/labs-3d/documents/`,
  * one for each lab in `labs-3d/index.json`). It opens experiment documents only; given a compiled experiment or a
  * technique, it says what the file is and that Import… opens it.
+ *
+ * Since S22-examples (2026-12-14) the examples are grouped by topic, in the home page library's order
+ * (`libraryGroups`), and a search box narrows them. An example opens as the experiment in this browser, to change as
+ * the teacher likes; the shipped document is only read.
  */
 
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
@@ -27,6 +33,9 @@ export const ExperimentOpenDialog = ({ current, other, onOpen, onClose }: {
   const [examples, setExamples] = useState<Lab3DSummary[]>();
   const [opening, setOpening] = useState<string>();
   const [refusal, setRefusal] = useState<{ text: string; problems: string[] }>();
+  const [query, setQuery] = useState("");
+  const searchId = useId();
+  const groups = useMemo(() => exampleGroups(examples ?? [], query), [examples, query]);
   const fileRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     let live = true;
@@ -96,15 +105,40 @@ export const ExperimentOpenDialog = ({ current, other, onOpen, onClose }: {
       <div className="s3d-eyebrow">Examples</div>
       <p className="s3d-small">An example opens as your experiment in this browser, to change as you like. The shipped experiment is not changed.</p>
       {!examples ? <p className="s3d-small">Loading…</p> : (
-        <div className="s3d-open-grid">
-          {examples.map((example) => (
-            <button key={example.id} type="button" className="s3d-lib-card s3d-open-example" disabled={opening !== undefined} onClick={() => void openExample(example)}>
-              <span className="s3d-lib-card__name">{example.title}</span>
-              <span className="s3d-lib-card__detail">{plural(example.parts.filter((part) => !part.nodeIds).length, "part")}{opening === example.id ? " · Opening…" : ""}</span>
-              <span className="s3d-lib-card__detail">{example.description}</span>
-            </button>
+        <>
+          <div className="s3d-field s3d-open-search">
+            <label htmlFor={searchId}>Search the examples</label>
+            <span className="s3d-input">
+              <Icon name="search" size={14} />
+              <input id={searchId} type="search" value={query} placeholder="Title, part or topic"
+                onChange={(event) => setQuery(event.target.value)} />
+            </span>
+          </div>
+          {groups.length === 0 ? (
+            <div className="s3d-open-none">
+              <p className="s3d-small">No example matches “{query.trim()}”.</p>
+              <button type="button" className="s3d-button" onClick={() => setQuery("")}>Show every example</button>
+            </div>
+          ) : groups.map((group) => (
+            <section key={group.topic} className="s3d-open-topic" aria-label={group.topic}>
+              <h3 className="s3d-open-topic__name">{group.topic} <span className="s3d-open-topic__count">{group.entries.length}</span></h3>
+              <div className="s3d-open-grid">
+                {group.entries.map((example) => {
+                  const meta = libraryMeta(example);
+                  return (
+                    <button key={example.id} type="button" className="s3d-lib-card s3d-open-example" disabled={opening !== undefined} onClick={() => void openExample(example)}>
+                      <span className="s3d-lib-card__name">{example.title}</span>
+                      <span className="s3d-lib-card__detail">
+                        {plural(examplePartTitles(example).length, "part")}{meta ? ` · ${meta}` : ""}{opening === example.id ? " · Opening…" : ""}
+                      </span>
+                      <span className="s3d-lib-card__detail">{example.description}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
           ))}
-        </div>
+        </>
       )}
     </Dialog>
   );

@@ -66,3 +66,30 @@ describe("the source a pour sets down afterwards (seated pour location, 2026-11-
     expect(parksAfterPour(stateWith("snapZone", []), "titration-flask-1")).toBe(false);
   });
 });
+
+describe("the step card's Source and Target in guided mode (S12 friction 9, 2026-12-14)", () => {
+  // The sulfate experiment's "Pour the filtrate from the flask into the barium waste": the card named the kinds
+  // ("250 mL Erlenmeyer flask", "Waste beaker") where the Bench list named the items ("Receiving flask", "Barium waste").
+  const item = (id: string, definitionId: string, label: string) => ({ id, definitionId, label, location: "workbench", contents: {} });
+  const state = { completedNodes: [], measurements: [], dataSeries: [], notebook: [], calculations: [], attemptHistory: [], equipmentInstances: [
+    item("erlenmeyer-flask-250ml-1", "erlenmeyer-flask-250ml", "Receiving flask"),
+    item("beaker-250ml-1", "beaker-250ml", "Rinse beaker"),
+    item("beaker-250ml-2", "beaker-250ml", "Barium waste"),
+  ] } as unknown as RuntimeState;
+  const node = { id: "pour-waste-node", actionId: "pour-waste" } as unknown as ProcessNode;
+  const flowFor = (parameters: Record<string, unknown>, showGuidance = true) => stepFlow({ state, node,
+    action: { id: "pour-waste", verb: "pour", label: "Pour the filtrate into the barium waste", parameters, prerequisites: [] } as unknown as ActionDefinition,
+    interaction: { type: "pourInto", accessibleLabel: "Pour", sourceDefinitionId: "erlenmeyer-flask-250ml", targetDefinitionId: "beaker-250ml" },
+    inputValue: "", showGuidance });
+
+  it("names the item the step names, and the only one of its kind, by its bench label", () => {
+    const flow = flowFor({ targetInstanceId: "beaker-250ml-2" });
+    expect(flow.source).toMatchObject({ definitionId: "erlenmeyer-flask-250ml", label: "Receiving flask", missing: false });
+    expect(flow.target).toMatchObject({ definitionId: "beaker-250ml", instanceId: "beaker-250ml-2", label: "Barium waste", missing: false });
+  });
+
+  it("names the kind when several could do and the step names none, and says nothing of either in assessment mode", () => {
+    expect(flowFor({}).target.label).toBe("250 mL beaker");
+    expect(flowFor({ targetInstanceId: "beaker-250ml-2" }, false).target.label).toBe("Choose…");
+  });
+});
