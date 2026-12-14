@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { loadLab3DSummaries } from "../labs3d";
+import { ALL_TOPICS, libraryGroups } from "../library";
 import { loadSimulations3D, type Simulation3D } from "../practice";
 import { studio3DRouteHash } from "../routes3d";
 import { Icon } from "../ui/Icon";
@@ -10,16 +11,17 @@ type Simulation = Pick<Simulation3D, "id" | "title" | "description"> & { group: 
 /**
  * The 3D simulations a learner can move between: Pack 1's techniques in catalogue order, then each
  * later pack's practice versions (Pack 2 decision 1A, 2026-10-05), under a heading per pack; then the
- * 3D experiments (D8, 2026-10-10) under "Experiments". An experiment list that cannot be read leaves
- * the techniques listed.
+ * 3D experiments (D8, 2026-10-10) under "Experiments", a heading per topic in the home page's order since there are
+ * 22 of them (S22-library, 2026-12-14). An experiment list that cannot be read leaves the techniques listed.
  */
 const loadSimulations = async (): Promise<Simulation[]> => {
   const [techniques, labs] = await Promise.all([loadSimulations3D(), loadLab3DSummaries().catch(() => [])]);
   return [
     ...techniques.map((t) => ({ id: t.id, title: t.title, description: t.description, group: `Pack ${t.pack}${t.pack > 1 ? " · practice" : ""}`,
       hash: studio3DRouteHash({ view: "technique", techniqueId: t.id }) })),
-    ...labs.map((lab) => ({ id: lab.id, title: lab.title, description: lab.description, group: "Experiments",
-      hash: studio3DRouteHash({ view: "play", labId: lab.id }) })),
+    ...libraryGroups(labs, { query: "", topic: ALL_TOPICS }).flatMap(({ topic, entries }) => entries.map((lab) => ({
+      id: lab.id, title: lab.title, description: lab.description, group: `Experiments · ${topic}`,
+      hash: studio3DRouteHash({ view: "play", labId: lab.id }) }))),
   ];
 };
 
