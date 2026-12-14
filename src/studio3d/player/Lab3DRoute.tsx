@@ -64,8 +64,7 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
 
   const readiness = equipment3dReadiness((preview.lab.initialState?.equipment ?? []).map((e) => e.definitionId));
   const nodes = preview.lab.process.nodes;
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
+  const begin = async () => {
     setSetupError(undefined);
     try {
       parseLab3DValues(summary, values);
@@ -78,6 +77,12 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
       setStarting(false);
     }
   };
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    void begin();
+  };
+  // An experiment with no classroom values has nothing to approve, so it starts from the intro page.
+  const noSetup = summary.setup.length === 0;
 
   return (
     <main className="s3d-gate-page">
@@ -98,12 +103,15 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
             </>
           ) : (
             <>
-              <p className="s3d-note">{summary.setup.length === 0
+              {setupError ? <p className="s3d-field__error" role="alert">{setupError}</p> : null}
+              <p className="s3d-note">{noSetup
                 ? "This experiment has no classroom values to set."
                 : `A teacher sets ${summary.setup.length === 1 ? "one classroom value" : `${summary.setup.length} classroom values`} before this experiment can start.`}</p>
               <div className="s3d-gate__actions">
                 {twoD()}
-                <button type="button" className="s3d-button s3d-button--primary" onClick={() => setPage("setup")}>Next: setup</button>
+                {noSetup
+                  ? <button type="button" className="s3d-button s3d-button--primary" disabled={starting} onClick={() => { void begin(); }}>Start</button>
+                  : <button type="button" className="s3d-button s3d-button--primary" onClick={() => setPage("setup")}>Next: setup</button>}
               </div>
             </>
           )}
