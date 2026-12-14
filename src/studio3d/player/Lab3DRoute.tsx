@@ -96,8 +96,8 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
           <p className="s3d-eyebrow">Before you start · {summary.parts.length} parts, {nodes.length} steps</p>
           <h1 id="s3d-gate-title">{summary.title}</h1>
           <p>{summary.description}</p>
-          <PartJourney parts={summary.parts} nodes={nodes} partOf={preview.parts} />
           <TeacherNotes summary={summary} />
+          <PartJourney parts={summary.parts} nodes={nodes} partOf={preview.parts} />
           {!readiness.ready ? (
             <>
               <p className="s3d-note">Not yet in 3D: {readiness.missing.join(", ")}.</p>
