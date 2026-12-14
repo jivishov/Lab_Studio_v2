@@ -1,14 +1,46 @@
 # Board
 
-Generated 2026-12-13 21:13 by tools/board.mjs. Do not edit; edit the status files and run the script again.
+Generated 2026-12-14 18:05 by tools/board.mjs. Do not edit; edit the status files and run the script again.
 
 ## In hand
 
-Nothing is in progress.
+- **S21-colour Ship the five saved colour and absorbance experiments**: in progress. Owner: first cloud session (branch claude/charming-goldberg-z0j7tc), started 2026-12-14 09:15 UTC. Updated: 2026-12-14 09:25 UTC.
+  - Seat: cloud  branch claude/charming-goldberg-z0j7tc
+  - Last commit: see git log, "[S21-colour] Ship the five saved colour and absorbance experiments"
+  - Next step: one browser look at 1536 by 864, once S21-prep-look has found how to look in the cloud; then the evidence note.
+  - No status update for 8.7 hours. If no file in its seat has changed for 2 hours either, it may be taken over (WORKING_RULES.md, "Taking over").
+- **S21-inquiry Ship the four saved inquiry experiments**: in progress. Owner: first cloud session (branch claude/charming-goldberg-z0j7tc), started 2026-12-14 09:25 UTC. Updated: 2026-12-14 09:40 UTC.
+  - Seat: cloud  branch claude/charming-goldberg-z0j7tc
+  - Last commit: see git log, "[S21-inquiry] Ship the four saved inquiry experiments"
+  - Next step: one browser look at 1536 by 864, once S21-prep-look has found how to look in the cloud; then the evidence note.
+  - No status update for 8.4 hours. If no file in its seat has changed for 2 hours either, it may be taken over (WORKING_RULES.md, "Taking over").
+- **S21-other Ship the last five saved experiments**: in progress. Owner: first cloud session (branch claude/charming-goldberg-z0j7tc), started 2026-12-14 09:40 UTC. Updated: 2026-12-14 09:50 UTC.
+  - Seat: cloud  branch claude/charming-goldberg-z0j7tc
+  - Last commit: see git log, "[S21-other] Ship the last five saved experiments"
+  - Next step: one browser look at 1536 by 864, once S21-prep-look has found how to look in the cloud; then the evidence note.
+  - No status update for 8.3 hours. If no file in its seat has changed for 2 hours either, it may be taken over (WORKING_RULES.md, "Taking over").
+- **S21-prep-blender The 3D model pipeline in the cloud**: in progress. Owner: cloud (Opus 5.5), started 2026-12-14 12:00. Updated: 2026-12-14 12:45.
+  - Seat: cloud clone  branch claude/c3d-s21-prep-blender
+  - Last commit: none yet
+  - Next step: commit the evidence note, this file and the START_HERE paragraph; open the pull request.
+  - In flight: the watch-glass review render, in a scratch worktree outside the repository.
+  - No status update for 5.3 hours. If no file in its seat has changed for 2 hours either, it may be taken over (WORKING_RULES.md, "Taking over").
+- **S21-titration Ship the four saved titration experiments**: in progress. Owner: first cloud session (branch claude/charming-goldberg-z0j7tc), started 2026-12-14 05:50 UTC. Updated: 2026-12-14 06:00 UTC.
+  - Seat: cloud  branch claude/charming-goldberg-z0j7tc
+  - Last commit: see git log, "[S21-titration] Ship the four saved titration experiments"
+  - Next step: one browser look at 1536 by 864 (the list, a bench at the start, the end of a run), once S21-prep-look has found how to look in the cloud; then the evidence note. Then S21-colour, S21-inquiry and S21-other by the same recipe (GROWTH_PLAN.md, section 5).
+  - No status update for 12.1 hours. If no file in its seat has changed for 2 hours either, it may be taken over (WORKING_RULES.md, "Taking over").
+- **S23-models-1 Models for the catalogue items without one**: waiting for emil. Owner: cloud session (branch claude/c3d-s23-models-1), started 2026-12-14 12:40 UTC. Updated: 2026-12-14 14:45 UTC.
+  - Seat: cloud  branch claude/c3d-s23-models-1
+  - Last commit: see git log, "[S23-models-1] Evidence note and status"
+  - Next step: Emil's answer to the question below; then build the six held models, add the sheets' `tooSmall` and any exclusions he wants, regenerate with `npm run practice3d:build`, and check
+  - Waiting on: Emil, the question below
 
 ## Take this next
 
-Every stage is done or held.
+Nothing new can start until a stage in hand finishes. Continue one of those if its owner has stopped.
+
+A stage is already in progress. A second session must use the other seat and choose a stage that can run beside it (PLAN.md, "Two sessions at a time"; each brief has a "Runs beside" line).
 
 ## Free to take now, in the plan's order
 
@@ -68,3 +100,12 @@ None.
 - B6: 2026-11-09, "yes to all." (So: the recommended form, both a file and a link that carries the experiment inside it. Hosting is not decided.)
 - B7: 2026-11-09, "yes to all." (So: yes, at most two sessions at once.)
 - B8: 2026-11-09, "yes to all." (So: the rule stays. Commit locally; push only when he asks.) Changed 2026-12-13, when the work moved to cloud sessions: "PR per session" (each cloud session pushes its own branch and opens a pull request into `claude/lab-studio-3d`; Emil merges). The rule above still holds on the laptop.
+
+## Problems with the plan folder itself
+
+- status/S21-colour.md has no brief in stages/.
+- status/S21-inquiry.md has no brief in stages/.
+- status/S21-other.md has no brief in stages/.
+- status/S21-prep-blender.md has no brief in stages/.
+- status/S21-titration.md has no brief in stages/.
+- status/S23-models-1.md has no brief in stages/.
