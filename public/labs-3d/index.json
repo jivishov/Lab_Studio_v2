@@ -3732,5 +3732,105 @@
     "topic": "Acids and bases",
     "minutes": 70,
     "level": "Standard"
+  },
+  {
+    "id": "standardize-naoh-with-khp",
+    "title": "Standardize Sodium Hydroxide with KHP",
+    "description": "Three times, weigh a portion of potassium hydrogen phthalate (KHP), dissolve it in the titration flask and titrate it with a sodium hydroxide solution of about 0.1 M to the phenolphthalein endpoint; work out the base's molarity from each trial and average the three.",
+    "file": "standardize-naoh-with-khp.json",
+    "parts": [
+      {
+        "instanceId": "safety",
+        "title": "Safety first",
+        "nodeIds": [
+          "safety-ppe-node"
+        ]
+      },
+      {
+        "instanceId": "burette-preparation",
+        "techniqueId": "burette-preparation-3d_df34da0c",
+        "title": "Prepare the burette",
+        "techniqueTitle": "Prepare a Burette"
+      },
+      {
+        "instanceId": "trial-1",
+        "techniqueId": "weighed-standard-titration-3d_df34da0c",
+        "title": "Titrate a weighed portion of KHP, trial 1",
+        "techniqueTitle": "Standardize a Titrant against a Weighed Solid"
+      },
+      {
+        "instanceId": "molarity-1",
+        "techniqueId": "result-calculation-3d_14875d4c",
+        "title": "Work out the base's molarity, trial 1",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "trial-2",
+        "techniqueId": "weighed-standard-titration-3d_df34da0c",
+        "title": "Titrate a weighed portion of KHP, trial 2",
+        "techniqueTitle": "Standardize a Titrant against a Weighed Solid"
+      },
+      {
+        "instanceId": "molarity-2",
+        "techniqueId": "result-calculation-3d_41de5223",
+        "title": "Work out the base's molarity, trial 2",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "trial-3",
+        "techniqueId": "weighed-standard-titration-3d_df34da0c",
+        "title": "Titrate a weighed portion of KHP, trial 3",
+        "techniqueTitle": "Standardize a Titrant against a Weighed Solid"
+      },
+      {
+        "instanceId": "molarity-3",
+        "techniqueId": "result-calculation-3d_14076ef2",
+        "title": "Work out the base's molarity, trial 3",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "mean",
+        "techniqueId": "result-calculation-3d_4e989606",
+        "title": "Average the three trials",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "finish",
+        "title": "Clean up",
+        "nodeIds": [
+          "clean-up-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "khpMassG",
+        "label": "KHP to weigh (planned)",
+        "kind": "number",
+        "defaultValue": 0.5106,
+        "unit": "g",
+        "min": 0.4,
+        "max": 0.6,
+        "help": "0.5106 g is 2.500 mmol of KHP (204.22 g/mol), which takes 25.00 mL of 0.1000 M sodium hydroxide. The titration model is set for 0.5106 g: a teacher who changes this changes the model's analyte molarity too (mass ÷ 204.2212 ÷ 0.030 L).",
+        "targets": [
+          {
+            "instanceId": "trial-1",
+            "slotId": "solidMassG"
+          },
+          {
+            "instanceId": "trial-2",
+            "slotId": "solidMassG"
+          },
+          {
+            "instanceId": "trial-3",
+            "slotId": "solidMassG"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "topic": "Acids and bases",
+    "minutes": 75,
+    "level": "Standard"
   }
 ]

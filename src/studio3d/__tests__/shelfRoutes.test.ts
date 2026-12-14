@@ -71,7 +71,9 @@ const play = (technique: TechniqueDefinition, answers?: Record<string, string>):
 };
 
 /** The parts that only calculate: they bring nothing to the shelf. */
-const EMPTY_SHELVES = ["hard-water-calculation-practice.json", "standardization-mean-3d.json", "sample-mean-3d.json"];
+const EMPTY_SHELVES = ["hard-water-calculation-practice.json", "standardization-mean-3d.json", "sample-mean-3d.json",
+  // Calculate from Earlier Results (S24-parts-1, 2026-12-14), played alone from its practice version.
+  "result-calculation-practice.json"];
 
 describe("every 3D technique and lab, with the shelf in place of the tray", () => {
   it("covers the seven practice versions, the four 2D techniques that open in 3D, and the four first labs", () => {

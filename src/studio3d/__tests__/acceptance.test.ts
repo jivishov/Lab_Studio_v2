@@ -118,6 +118,11 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Acetic Acid in Vinegar (acetic-acid-in-vinegar): completes in 824 steps; 18 warnings",
     findings: unchecked(18),
   },
+  // S24-build-2, design batches 1 and 2. The KHP trials' findings are the titration trial's untaken branches.
+  "standardize-naoh-with-khp": {
+    line: "ok   Standardize Sodium Hydroxide with KHP (standardize-naoh-with-khp): completes in 634 steps; 18 warnings",
+    findings: unchecked(18),
+  },
 };
 
 /** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */
