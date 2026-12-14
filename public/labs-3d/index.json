@@ -172,7 +172,10 @@
         "atMost": "workingPortionMl",
         "message": "The working portion must hold the reagent added and 1 mL more for the dropping pipette."
       }
-    ]
+    ],
+    "topic": "Separation",
+    "minutes": 15,
+    "level": "Introductory"
   },
   {
     "id": "hard-water-demo",
@@ -395,7 +398,10 @@
         "atMost": "workingPortionMl",
         "message": "The working portion must hold the reagent added and 1 mL more for the dropping pipette."
       }
-    ]
+    ],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 20,
+    "level": "Introductory"
   },
   {
     "id": "paper-chromatography",
@@ -757,7 +763,10 @@
         "atMost": "frontMm",
         "message": "Each band's centre must lie below the solvent front, at least 1 mm under it."
       }
-    ]
+    ],
+    "topic": "Separation",
+    "minutes": 30,
+    "level": "Standard"
   },
   {
     "id": "determine-sulfate-in-water",
@@ -1004,6 +1013,2432 @@
         "min": 0.0001,
         "max": 5
       }
-    ]
+    ],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 20,
+    "level": "Introductory"
+  },
+  {
+    "id": "acid-base-endpoint-titration",
+    "title": "Acid-Base Titration",
+    "description": "Prepare the burette with 0.100 M NaOH, then titrate 25 mL of an unknown acetic acid to the first lasting pink of phenolphthalein, read the pH at that endpoint, and calculate the acid's molarity.",
+    "file": "acid-base-endpoint-titration.json",
+    "parts": [
+      {
+        "instanceId": "burette-preparation",
+        "techniqueId": "burette-preparation-3d_303d52d6",
+        "title": "Prepare the burette",
+        "techniqueTitle": "Prepare a Burette"
+      },
+      {
+        "instanceId": "indicator-titration",
+        "techniqueId": "indicator-titration-3d",
+        "title": "Titrate the unknown acid",
+        "techniqueTitle": "Titrate an Acid to an Indicator Endpoint"
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Acids and bases",
+    "minutes": 25,
+    "level": "Standard"
+  },
+  {
+    "id": "beverage-acidity-titration",
+    "title": "How Much Acid Is in Fruit Juice and Soft Drinks?",
+    "description": "Count drops of base to the indicator's colour change in a strong and a weak practice acid, plan the investigation and have it approved, prepare the burette with 0.10 M NaOH, then titrate two beverages twice each, reading the pH after every addition, and compare the endpoint with the curve's equivalence.",
+    "file": "beverage-acidity-titration.json",
+    "parts": [
+      {
+        "instanceId": "drop-count-practice",
+        "techniqueId": "drop-count-practice-3d",
+        "title": "HCl drop-count practice",
+        "techniqueTitle": "Count Drops to an Indicator Endpoint"
+      },
+      {
+        "instanceId": "drop-count-practice-2",
+        "techniqueId": "drop-count-practice-3d_f32aad62",
+        "title": "Acetic acid drop-count practice",
+        "techniqueTitle": "Count Drops to an Indicator Endpoint"
+      },
+      {
+        "instanceId": "plan-the-investigation",
+        "title": "Plan the investigation",
+        "nodeIds": [
+          "submit-research-question-hypothesis-node",
+          "submit-variables-equipment-plan-node",
+          "record-three-safety-precautions-node",
+          "submit-acid-models-indicator-justification-node",
+          "record-teacher-approval-node"
+        ]
+      },
+      {
+        "instanceId": "burette-preparation",
+        "techniqueId": "burette-preparation-3d_4b9f1ea4",
+        "title": "Prepare the burette",
+        "techniqueTitle": "Prepare a Burette"
+      },
+      {
+        "instanceId": "ph-curve-titration",
+        "techniqueId": "ph-curve-titration-3d",
+        "title": "Beverage A trial 1",
+        "techniqueTitle": "Titrate an Acid and Record its pH Curve"
+      },
+      {
+        "instanceId": "ph-curve-titration-2",
+        "techniqueId": "ph-curve-titration-3d",
+        "title": "Beverage A trial 2",
+        "techniqueTitle": "Titrate an Acid and Record its pH Curve"
+      },
+      {
+        "instanceId": "ph-curve-titration-3",
+        "techniqueId": "ph-curve-titration-3d",
+        "title": "Beverage B trial 1",
+        "techniqueTitle": "Titrate an Acid and Record its pH Curve"
+      },
+      {
+        "instanceId": "ph-curve-titration-4",
+        "techniqueId": "ph-curve-titration-3d",
+        "title": "Beverage B trial 2",
+        "techniqueTitle": "Titrate an Acid and Record its pH Curve"
+      },
+      {
+        "instanceId": "compare-and-conclude",
+        "title": "Compare and conclude",
+        "nodeIds": [
+          "compare-class-data-with-provenance-node",
+          "submit-postlab-reasoning-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Acids and bases",
+    "minutes": 135,
+    "level": "Advanced"
+  },
+  {
+    "id": "hydrogen-peroxide-titration",
+    "title": "Determine Hydrogen Peroxide by Redox Titration",
+    "description": "Prepare the burette, standardize the permanganate three times against the iron(II) standard, then titrate two hydrogen peroxide samples twice each and report each sample's percent H2O2 by mass.",
+    "file": "hydrogen-peroxide-titration.json",
+    "parts": [
+      {
+        "instanceId": "burette-preparation",
+        "techniqueId": "burette-preparation-3d",
+        "title": "Prepare the burette",
+        "techniqueTitle": "Prepare a Burette"
+      },
+      {
+        "instanceId": "permanganate-standardization",
+        "techniqueId": "permanganate-standardization-3d",
+        "title": "Standardization trial 1",
+        "techniqueTitle": "Standardize the Permanganate"
+      },
+      {
+        "instanceId": "permanganate-standardization-2",
+        "techniqueId": "permanganate-standardization-3d",
+        "title": "Standardization trial 2",
+        "techniqueTitle": "Standardize the Permanganate"
+      },
+      {
+        "instanceId": "permanganate-standardization-3",
+        "techniqueId": "permanganate-standardization-3d",
+        "title": "Standardization trial 3",
+        "techniqueTitle": "Standardize the Permanganate"
+      },
+      {
+        "instanceId": "standardization-mean-of-trials",
+        "techniqueId": "standardization-mean-of-trials-3d",
+        "title": "Average the standardizations",
+        "techniqueTitle": "Average the Standardizations"
+      },
+      {
+        "instanceId": "peroxide-sample-standardized",
+        "techniqueId": "peroxide-sample-standardized-3d",
+        "title": "Sample A trial 1",
+        "techniqueTitle": "Titrate a Hydrogen Peroxide Sample"
+      },
+      {
+        "instanceId": "peroxide-sample-standardized-2",
+        "techniqueId": "peroxide-sample-standardized-3d",
+        "title": "Sample A trial 2",
+        "techniqueTitle": "Titrate a Hydrogen Peroxide Sample"
+      },
+      {
+        "instanceId": "sample-mean-of-trials",
+        "techniqueId": "sample-mean-of-trials-3d",
+        "title": "Average Sample A",
+        "techniqueTitle": "Average a Sample's Trials"
+      },
+      {
+        "instanceId": "peroxide-sample-standardized-3",
+        "techniqueId": "peroxide-sample-standardized-3d_9a9f630c",
+        "title": "Sample B trial 1",
+        "techniqueTitle": "Titrate a Hydrogen Peroxide Sample"
+      },
+      {
+        "instanceId": "peroxide-sample-standardized-4",
+        "techniqueId": "peroxide-sample-standardized-3d_9a9f630c",
+        "title": "Sample B trial 2",
+        "techniqueTitle": "Titrate a Hydrogen Peroxide Sample"
+      },
+      {
+        "instanceId": "sample-mean-of-trials-2",
+        "techniqueId": "sample-mean-of-trials-3d",
+        "title": "Average Sample B",
+        "techniqueTitle": "Average a Sample's Trials"
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Redox",
+    "minutes": 115,
+    "level": "Advanced"
+  },
+  {
+    "id": "acid-base-titration-curves",
+    "title": "Exploring Acid-Base Titration Curves",
+    "description": "Record the approved plan, prepare the burette with the titrant, then titrate 25 mL of the sample with no indicator, reading the pH after every addition until the curve has gone well past its steep change at equivalence and levelled off, and interpret the curve.",
+    "file": "acid-base-titration-curves.json",
+    "parts": [
+      {
+        "instanceId": "plan-the-titration",
+        "title": "Plan the titration",
+        "nodeIds": [
+          "ACID-PLAN-01-node"
+        ]
+      },
+      {
+        "instanceId": "burette-preparation",
+        "techniqueId": "burette-preparation-3d_8255e00b",
+        "title": "Prepare the burette",
+        "techniqueTitle": "Prepare a Burette"
+      },
+      {
+        "instanceId": "formal-ph-curve",
+        "techniqueId": "formal-ph-curve-3d",
+        "title": "Record the pH curve",
+        "techniqueTitle": "Record an Indicator-Free pH Curve"
+      },
+      {
+        "instanceId": "interpret-the-curve",
+        "title": "Interpret the curve",
+        "nodeIds": [
+          "ACID-ANALYSIS-01-node",
+          "ACID-UNCERTAINTY-01-node",
+          "ACID-CLEANUP-01-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Acids and bases",
+    "minutes": 20,
+    "level": "Advanced"
+  },
+  {
+    "id": "blue1-calibration",
+    "title": "Blue #1 Calibration",
+    "description": "Make six Blue #1 standards from 2.31 micromolar stock, zero the spectrophotometer on the blank at 630 nm, read each standard's percent transmittance, and turn each reading into decimal transmittance and absorbance.",
+    "file": "blue1-calibration.json",
+    "parts": [
+      {
+        "instanceId": "standard-8-2",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 8 mL stock / 2 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-6-4",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 6 mL stock / 4 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-4-6",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 4 mL stock / 6 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-3-7",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 3 mL stock / 7 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-2-8",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 2 mL stock / 8 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-1-9",
+        "techniqueId": "measured-dilution-3d_19f74cde",
+        "title": "Make the 1 mL stock / 9 mL water standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "blank",
+        "techniqueId": "photometer-blank-3d",
+        "title": "Zero the spectrophotometer on the blank",
+        "techniqueTitle": "Blank the Spectrophotometer"
+      },
+      {
+        "instanceId": "read-8-2",
+        "techniqueId": "photometer-transmittance-3d_0e5fbd4e",
+        "title": "Read the 8 mL stock / 2 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "read-6-4",
+        "techniqueId": "photometer-transmittance-3d_a23d1f27",
+        "title": "Read the 6 mL stock / 4 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "read-4-6",
+        "techniqueId": "photometer-transmittance-3d_93dd8162",
+        "title": "Read the 4 mL stock / 6 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "read-3-7",
+        "techniqueId": "photometer-transmittance-3d_f9613f91",
+        "title": "Read the 3 mL stock / 7 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "read-2-8",
+        "techniqueId": "photometer-transmittance-3d_340055df",
+        "title": "Read the 2 mL stock / 8 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "read-1-9",
+        "techniqueId": "photometer-transmittance-3d_8db47321",
+        "title": "Read the 1 mL stock / 9 mL water standard",
+        "techniqueTitle": "Read a Sample's Percent Transmittance"
+      },
+      {
+        "instanceId": "conversions",
+        "title": "Turn each reading into decimal transmittance and absorbance",
+        "nodeIds": [
+          "decimal-t-8-2-node",
+          "absorbance-8-2-node",
+          "decimal-t-6-4-node",
+          "absorbance-6-4-node",
+          "decimal-t-4-6-node",
+          "absorbance-4-6-node",
+          "decimal-t-3-7-node",
+          "absorbance-3-7-node",
+          "decimal-t-2-8-node",
+          "absorbance-2-8-node",
+          "decimal-t-1-9-node",
+          "absorbance-1-9-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Solutions and colour",
+    "minutes": 40,
+    "level": "Standard"
+  },
+  {
+    "id": "crystal-violet-calibration",
+    "title": "Crystal Violet Calibration",
+    "description": "Make the four crystal violet standards of the shipped dilution series, 5, 10, 15 and 20 micromolar, zero the spectrophotometer on the blank, read each standard's absorbance, and fit absorbance against concentration. The spectrophotometer shows your teacher's simulator calibration profile, read at 590 nm, crystal violet's peak. Real crystal violet absorbs two to three times as strongly there, so the profile keeps every reading at or under 1.",
+    "file": "crystal-violet-calibration.json",
+    "parts": [
+      {
+        "instanceId": "standard-05",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 5 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-10",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 10 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-15",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 15 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-20",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 20 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "blank",
+        "techniqueId": "photometer-blank-3d",
+        "title": "Zero the spectrophotometer on the blank",
+        "techniqueTitle": "Blank the Spectrophotometer"
+      },
+      {
+        "instanceId": "read-05",
+        "techniqueId": "photometer-reading-3d_93dd8162",
+        "title": "Read the 5 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-10",
+        "techniqueId": "photometer-reading-3d_e6334b44",
+        "title": "Read the 10 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-15",
+        "techniqueId": "photometer-reading-3d_e5bb1689",
+        "title": "Read the 15 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-20",
+        "techniqueId": "photometer-reading-3d_58cc6c7d",
+        "title": "Read the 20 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "calibration",
+        "title": "Fit the calibration line",
+        "nodeIds": [
+          "fit-calibration-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Solutions and colour",
+    "minutes": 25,
+    "level": "Standard"
+  },
+  {
+    "id": "crystal-violet-standards",
+    "title": "Four Crystal Violet Standards",
+    "description": "Make the four crystal violet standards of the shipped dilution series, 5, 10, 15 and 20 micromolar, each from measured volumes of 25.0 micromolar stock and distilled water, 10. mL in its own test tube.",
+    "file": "crystal-violet-standards.json",
+    "parts": [
+      {
+        "instanceId": "standard-05",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 5 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-10",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 10 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-15",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 15 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-20",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 20 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Solutions and colour",
+    "minutes": 15,
+    "level": "Introductory"
+  },
+  {
+    "id": "crystal-violet-fading",
+    "title": "Crystal Violet Fading",
+    "description": "Make four crystal violet standards and fit the calibration line, then start the fading with sodium hydroxide, read the absorbance every 30 s from 15 s to 225 s, and compare the integrated rate-law plots to find the order and k*. The spectrophotometer shows your teacher's simulator calibration profile, read at 590 nm, crystal violet's peak. Real crystal violet absorbs two to three times as strongly there, so the profile keeps every reading at or under 1.",
+    "file": "crystal-violet-fading.json",
+    "parts": [
+      {
+        "instanceId": "standard-05",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 5 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-10",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 10 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-15",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 15 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "standard-20",
+        "techniqueId": "measured-dilution-3d_dabd31a8",
+        "title": "Make the 20 micromolar standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes"
+      },
+      {
+        "instanceId": "blank",
+        "techniqueId": "photometer-blank-3d",
+        "title": "Zero the spectrophotometer on the blank",
+        "techniqueTitle": "Blank the Spectrophotometer"
+      },
+      {
+        "instanceId": "read-05",
+        "techniqueId": "photometer-reading-3d_93dd8162",
+        "title": "Read the 5 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-10",
+        "techniqueId": "photometer-reading-3d_e6334b44",
+        "title": "Read the 10 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-15",
+        "techniqueId": "photometer-reading-3d_e5bb1689",
+        "title": "Read the 15 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-20",
+        "techniqueId": "photometer-reading-3d_58cc6c7d",
+        "title": "Read the 20 micromolar standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "calibration",
+        "title": "Fit the calibration line",
+        "nodeIds": [
+          "fit-calibration-node"
+        ]
+      },
+      {
+        "instanceId": "start-fading",
+        "techniqueId": "timed-reaction-3d",
+        "title": "Start the fading",
+        "techniqueTitle": "Start a Timed Reaction"
+      },
+      {
+        "instanceId": "reading-1",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 15 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-2",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 45 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-3",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 75 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-4",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 105 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-5",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 135 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-6",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 165 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-7",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 195 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "reading-8",
+        "techniqueId": "timed-reading-3d",
+        "title": "Read at 225 s",
+        "techniqueTitle": "Read Absorbance at a Set Time"
+      },
+      {
+        "instanceId": "rate-law",
+        "title": "Find the rate law",
+        "nodeIds": [
+          "concentration-series-node",
+          "zero-order-node",
+          "first-order-node",
+          "second-order-node",
+          "compare-fits-node",
+          "order-w-node",
+          "k-star-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Kinetics",
+    "minutes": 40,
+    "level": "Advanced"
+  },
+  {
+    "id": "brass-colorimetry-3d",
+    "title": "Copper in Brass by Colorimetry",
+    "description": "Weigh a brass sample for your teacher to dissolve in nitric acid in the fume hood, rinse the diluted solution into a 100 mL volumetric flask, make five copper(II) standards, read them and the unknown at 635 nm, and work out the brass's percent copper from the calibration line.",
+    "file": "brass-colorimetry-3d.json",
+    "parts": [
+      {
+        "instanceId": "safety",
+        "title": "Safety first",
+        "nodeIds": [
+          "safety-ppe-node",
+          "safety-hazards-node",
+          "safety-hood-node",
+          "propose-wavelength-node",
+          "approve-wavelength-node"
+        ]
+      },
+      {
+        "instanceId": "weigh-brass",
+        "techniqueId": "weighing-3d_0bd624bf",
+        "title": "Weigh the brass",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "acid",
+        "title": "Plan the acid",
+        "nodeIds": [
+          "minimum-acid-volume-node",
+          "approve-acid-node"
+        ]
+      },
+      {
+        "instanceId": "transfer",
+        "techniqueId": "quantitative-transfer-3d_5628695f",
+        "title": "Rinse the copper solution into the volumetric flask",
+        "techniqueTitle": "Rinse a Solution into a Volumetric Flask"
+      },
+      {
+        "instanceId": "portion-unknown",
+        "techniqueId": "measured-portion-3d_81ccc76a",
+        "title": "Pour 10 mL of the unknown into its tube",
+        "techniqueTitle": "Pour a Measured Portion into a Test Tube"
+      },
+      {
+        "instanceId": "standards",
+        "title": "Plan the standards",
+        "nodeIds": [
+          "plan-standards-node",
+          "approve-standards-node"
+        ]
+      },
+      {
+        "instanceId": "standard-0400",
+        "techniqueId": "measured-portion-3d",
+        "title": "Pour 10 mL of the 0.400 M standard into its tube",
+        "techniqueTitle": "Pour a Measured Portion into a Test Tube"
+      },
+      {
+        "instanceId": "standard-0320",
+        "techniqueId": "measured-dilution-molar-3d",
+        "title": "Make the 0.320 M standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes (mol/L)"
+      },
+      {
+        "instanceId": "standard-0240",
+        "techniqueId": "measured-dilution-molar-3d",
+        "title": "Make the 0.240 M standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes (mol/L)"
+      },
+      {
+        "instanceId": "standard-0160",
+        "techniqueId": "measured-dilution-molar-3d",
+        "title": "Make the 0.160 M standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes (mol/L)"
+      },
+      {
+        "instanceId": "standard-0080",
+        "techniqueId": "measured-dilution-molar-3d",
+        "title": "Make the 0.0800 M standard",
+        "techniqueTitle": "Mix a Dilution from Measured Volumes (mol/L)"
+      },
+      {
+        "instanceId": "blank",
+        "techniqueId": "photometer-blank-3d",
+        "title": "Zero the spectrophotometer on the blank",
+        "techniqueTitle": "Blank the Spectrophotometer"
+      },
+      {
+        "instanceId": "read-0080",
+        "techniqueId": "photometer-reading-3d_693f27f3",
+        "title": "Read the 0.0800 M standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-0160",
+        "techniqueId": "photometer-reading-3d_71e6f33c",
+        "title": "Read the 0.160 M standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-0240",
+        "techniqueId": "photometer-reading-3d_c15eca7f",
+        "title": "Read the 0.240 M standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-0320",
+        "techniqueId": "photometer-reading-3d_cc6881ee",
+        "title": "Read the 0.320 M standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-0400",
+        "techniqueId": "photometer-reading-3d_cb58e351",
+        "title": "Read the 0.400 M standard",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "read-unknown",
+        "techniqueId": "photometer-reading-3d_761bdd6f",
+        "title": "Read the unknown",
+        "techniqueTitle": "Read a Sample's Absorbance"
+      },
+      {
+        "instanceId": "analysis",
+        "title": "Work out the copper",
+        "nodeIds": [
+          "calibration-slope-node",
+          "calibration-intercept-node",
+          "calibration-r-squared-node",
+          "unknown-molarity-node",
+          "copper-mass-node",
+          "copper-percent-node",
+          "accuracy-node",
+          "waste-node",
+          "approve-disposal-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "brassMassG",
+        "label": "Brass to weigh (planned)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 1.5,
+        "min": 0.5,
+        "max": 2,
+        "help": "About this much is tapped onto the boat. Emil's copperinbrass app and the 2D lab use 1.500 g of 70% brass.",
+        "targets": [
+          {
+            "instanceId": "weigh-brass",
+            "slotId": "solidMassG"
+          }
+        ]
+      },
+      {
+        "id": "wavelengthNm",
+        "label": "Approved wavelength",
+        "unit": "nm",
+        "kind": "number",
+        "defaultValue": 635,
+        "min": 400,
+        "max": 700,
+        "help": "Copper(II)'s band peaks near 800 nm, where these standards would read far above 1.00; at 635 nm, on the side of the band, the 0.400 M standard reads 0.887.",
+        "targets": [
+          {
+            "instanceId": "blank",
+            "slotId": "wavelengthNm"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "topic": "Solutions and colour",
+    "minutes": 40,
+    "level": "Advanced"
+  },
+  {
+    "id": "hard-water-analysis-3d",
+    "title": "What Makes Hard Water Hard?",
+    "description": "Practise on a known mixture, then analyse two concentrated water samples by gravimetry: precipitate their calcium as calcium carbonate, filter by suction, dry to constant mass, weigh, and work out each source's hardness in mg/L as CaCO3.",
+    "file": "hard-water-analysis-3d.json",
+    "parts": [
+      {
+        "instanceId": "weigh-carbonate",
+        "techniqueId": "weighing-3d",
+        "title": "Weigh the sodium carbonate",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "dissolve-carbonate",
+        "techniqueId": "dissolving-3d",
+        "title": "Dissolve it in 20 mL of water",
+        "techniqueTitle": "Dissolve a Solid"
+      },
+      {
+        "instanceId": "weigh-chloride",
+        "techniqueId": "weighing-3d",
+        "title": "Weigh the calcium chloride",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "dissolve-chloride",
+        "techniqueId": "dissolving-3d",
+        "title": "Dissolve it in 20 mL of water",
+        "techniqueTitle": "Dissolve a Solid"
+      },
+      {
+        "instanceId": "precipitate-practice",
+        "techniqueId": "hard-water-precipitation-3d_5bbf6f2b",
+        "title": "Mix the two solutions",
+        "techniqueTitle": "Hard-Water Calcium Carbonate Precipitation"
+      },
+      {
+        "instanceId": "filter-practice",
+        "techniqueId": "vacuum-filtration-3d",
+        "title": "Filter the practice precipitate by suction",
+        "techniqueTitle": "Filter by Suction"
+      },
+      {
+        "instanceId": "dry-practice",
+        "techniqueId": "constant-mass-drying-3d_88db08b5",
+        "title": "Dry it to constant mass",
+        "techniqueTitle": "Dry to Constant Mass"
+      },
+      {
+        "instanceId": "plan",
+        "title": "Plan the samples' analysis",
+        "nodeIds": [
+          "plan-reasoning-node",
+          "plan-procedure-node",
+          "approve-plan-node"
+        ]
+      },
+      {
+        "instanceId": "measure-c",
+        "techniqueId": "measuring-volume-3d",
+        "title": "Measure Sample C",
+        "techniqueTitle": "Measure Liquid Volume"
+      },
+      {
+        "instanceId": "transfer-c",
+        "techniqueId": "transfer-3d",
+        "title": "Transfer Sample C",
+        "techniqueTitle": "Transfer Liquid"
+      },
+      {
+        "instanceId": "precipitate-c",
+        "techniqueId": "hard-water-precipitation-3d",
+        "title": "Precipitate Sample C's calcium",
+        "techniqueTitle": "Hard-Water Calcium Carbonate Precipitation"
+      },
+      {
+        "instanceId": "filter-c",
+        "techniqueId": "vacuum-filtration-3d",
+        "title": "Filter Sample C by suction",
+        "techniqueTitle": "Filter by Suction"
+      },
+      {
+        "instanceId": "dry-c",
+        "techniqueId": "constant-mass-drying-3d_88db08b5",
+        "title": "Dry Sample C to constant mass",
+        "techniqueTitle": "Dry to Constant Mass"
+      },
+      {
+        "instanceId": "hardness-c",
+        "techniqueId": "hard-water-calculation-3d_428d9ada",
+        "title": "Calculate Sample C's hardness",
+        "techniqueTitle": "Calculate Hardness"
+      },
+      {
+        "instanceId": "sample-c-uncertainty",
+        "title": "Sample C's uncertainty",
+        "nodeIds": [
+          "uncertainty-c-node"
+        ]
+      },
+      {
+        "instanceId": "measure-d",
+        "techniqueId": "measuring-volume-3d",
+        "title": "Measure Sample D",
+        "techniqueTitle": "Measure Liquid Volume"
+      },
+      {
+        "instanceId": "transfer-d",
+        "techniqueId": "transfer-3d",
+        "title": "Transfer Sample D",
+        "techniqueTitle": "Transfer Liquid"
+      },
+      {
+        "instanceId": "precipitate-d",
+        "techniqueId": "hard-water-precipitation-3d",
+        "title": "Precipitate Sample D's calcium",
+        "techniqueTitle": "Hard-Water Calcium Carbonate Precipitation"
+      },
+      {
+        "instanceId": "filter-d",
+        "techniqueId": "vacuum-filtration-3d",
+        "title": "Filter Sample D by suction",
+        "techniqueTitle": "Filter by Suction"
+      },
+      {
+        "instanceId": "dry-d",
+        "techniqueId": "constant-mass-drying-3d_88db08b5",
+        "title": "Dry Sample D to constant mass",
+        "techniqueTitle": "Dry to Constant Mass"
+      },
+      {
+        "instanceId": "hardness-d",
+        "techniqueId": "hard-water-calculation-3d_d35d9608",
+        "title": "Calculate Sample D's hardness",
+        "techniqueTitle": "Calculate Hardness"
+      },
+      {
+        "instanceId": "report",
+        "title": "Weigh up, compare and recommend",
+        "nodeIds": [
+          "uncertainty-d-node",
+          "class-results-node",
+          "rank-samples-node",
+          "remaining-ions-node",
+          "client-letter-node",
+          "clean-up-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "carbonateMassG",
+        "label": "Sodium carbonate to weigh (planned)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 2.037,
+        "min": 0.5,
+        "max": 10,
+        "help": "The practice preparation's figure (public/techniques/hard-water-practice-preparation.json).",
+        "targets": [
+          {
+            "instanceId": "weigh-carbonate",
+            "slotId": "solidMassG"
+          }
+        ]
+      },
+      {
+        "id": "chlorideMassG",
+        "label": "Calcium chloride to weigh (planned)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 2.006,
+        "min": 0.5,
+        "max": 10,
+        "help": "The practice preparation's figure: a little less than the carbonate's moles, so all the calcium precipitates.",
+        "targets": [
+          {
+            "instanceId": "weigh-chloride",
+            "slotId": "solidMassG"
+          }
+        ]
+      },
+      {
+        "id": "practiceReagentMl",
+        "label": "Carbonate solution poured into the chloride",
+        "unit": "mL",
+        "kind": "number",
+        "defaultValue": 19,
+        "min": 5,
+        "max": 19,
+        "help": "All of the 20 mL but the last millilitre, which the dropping pipette takes for the test for completeness.",
+        "targets": [
+          {
+            "instanceId": "precipitate-practice",
+            "slotId": "reagentVolumeMl"
+          }
+        ]
+      },
+      {
+        "id": "practicePrecipitateMassG",
+        "label": "Practice precipitate (the model's value)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 1.71,
+        "min": 0.1,
+        "max": 2,
+        "help": "The calcium carbonate the practice mixture gives. It is never shown to the student as a measurement.",
+        "targets": [
+          {
+            "instanceId": "precipitate-practice",
+            "slotId": "precipitateMassG"
+          }
+        ]
+      },
+      {
+        "id": "paperMassG",
+        "label": "Dry filter paper's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 0.553,
+        "min": 0.1,
+        "max": 2,
+        "help": "What the balance shows for each dry 9 cm paper.",
+        "targets": [
+          {
+            "instanceId": "filter-practice",
+            "slotId": "paperMassG"
+          },
+          {
+            "instanceId": "dry-practice",
+            "slotId": "paperMassG"
+          },
+          {
+            "instanceId": "filter-c",
+            "slotId": "paperMassG"
+          },
+          {
+            "instanceId": "dry-c",
+            "slotId": "paperMassG"
+          },
+          {
+            "instanceId": "filter-d",
+            "slotId": "paperMassG"
+          },
+          {
+            "instanceId": "dry-d",
+            "slotId": "paperMassG"
+          }
+        ]
+      },
+      {
+        "id": "glassPracticeMassG",
+        "label": "Practice watch glass's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 30.214,
+        "min": 1,
+        "max": 100,
+        "help": "What the balance shows for the clean, dry practice watch glass.",
+        "targets": [
+          {
+            "instanceId": "dry-practice",
+            "slotId": "watchGlassMassG"
+          }
+        ]
+      },
+      {
+        "id": "glassCMassG",
+        "label": "Sample C watch glass's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 29.876,
+        "min": 1,
+        "max": 100,
+        "help": "What the balance shows for the clean, dry watch glass labelled Sample C.",
+        "targets": [
+          {
+            "instanceId": "dry-c",
+            "slotId": "watchGlassMassG"
+          }
+        ]
+      },
+      {
+        "id": "glassDMassG",
+        "label": "Sample D watch glass's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 30.531,
+        "min": 1,
+        "max": 100,
+        "help": "What the balance shows for the clean, dry watch glass labelled Sample D.",
+        "targets": [
+          {
+            "instanceId": "dry-d",
+            "slotId": "watchGlassMassG"
+          }
+        ]
+      },
+      {
+        "id": "firstDryingMinutes",
+        "label": "First drying stage",
+        "unit": "min",
+        "kind": "number",
+        "defaultValue": 12,
+        "min": 10,
+        "max": 15,
+        "help": "Dry within 10 to 15 minutes; the second stage is 5 minutes, and so is the constant-mass check.",
+        "targets": [
+          {
+            "instanceId": "dry-practice",
+            "slotId": "firstDryingMinutes"
+          },
+          {
+            "instanceId": "dry-c",
+            "slotId": "firstDryingMinutes"
+          },
+          {
+            "instanceId": "dry-d",
+            "slotId": "firstDryingMinutes"
+          }
+        ]
+      },
+      {
+        "id": "sampleVolumeMl",
+        "label": "Aliquot of each sample",
+        "unit": "mL",
+        "kind": "number",
+        "defaultValue": 20,
+        "min": 5,
+        "max": 25,
+        "help": "The line the student fills the 25 mL cylinder to: poured to 1 mL below it, then drop by drop.",
+        "targets": [
+          {
+            "instanceId": "measure-c",
+            "slotId": "targetVolumeMl"
+          },
+          {
+            "instanceId": "measure-c",
+            "slotId": "pourVolumeMl",
+            "offset": -1
+          },
+          {
+            "instanceId": "measure-d",
+            "slotId": "targetVolumeMl"
+          },
+          {
+            "instanceId": "measure-d",
+            "slotId": "pourVolumeMl",
+            "offset": -1
+          }
+        ]
+      },
+      {
+        "id": "transferObservation",
+        "label": "Observation after each transfer",
+        "kind": "text",
+        "defaultValue": "The sample is clear and colourless, and none was spilled.",
+        "targets": [
+          {
+            "instanceId": "transfer-c",
+            "slotId": "transferObservation"
+          },
+          {
+            "instanceId": "transfer-d",
+            "slotId": "transferObservation"
+          }
+        ]
+      },
+      {
+        "id": "workingPortionMl",
+        "label": "0.50 M sodium carbonate working portion",
+        "unit": "mL",
+        "kind": "number",
+        "defaultValue": 30,
+        "min": 5,
+        "max": 150,
+        "help": "Poured from the stock into the 150 mL beaker before class, for both samples.",
+        "targets": [
+          {
+            "itemId": "reagent-beaker-1",
+            "contents": "volumeMl"
+          }
+        ]
+      },
+      {
+        "id": "sampleReagentMl",
+        "label": "0.50 M sodium carbonate added to each sample",
+        "unit": "mL",
+        "kind": "number",
+        "defaultValue": 12,
+        "min": 3,
+        "max": 70,
+        "help": "The investigation's 12.0 mL: a slight excess over each sample's calcium, added in three equal portions while stirring.",
+        "targets": [
+          {
+            "instanceId": "precipitate-c",
+            "slotId": "reagentVolumeMl"
+          },
+          {
+            "instanceId": "precipitate-d",
+            "slotId": "reagentVolumeMl"
+          }
+        ]
+      },
+      {
+        "id": "sampleCPrecipitateMassG",
+        "label": "Sample C precipitate (the model's value)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 0.32,
+        "min": 0.0001,
+        "max": 5,
+        "help": "The calcium carbonate Sample C's aliquot gives: 80 mg/L as CaCO3 in the source water. Never shown as a measurement.",
+        "targets": [
+          {
+            "instanceId": "precipitate-c",
+            "slotId": "precipitateMassG"
+          }
+        ]
+      },
+      {
+        "id": "sampleDPrecipitateMassG",
+        "label": "Sample D precipitate (the model's value)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 0.56,
+        "min": 0.0001,
+        "max": 5,
+        "help": "The calcium carbonate Sample D's aliquot gives: 140 mg/L as CaCO3 in the source water. Never shown as a measurement.",
+        "targets": [
+          {
+            "instanceId": "precipitate-d",
+            "slotId": "precipitateMassG"
+          }
+        ]
+      },
+      {
+        "id": "precipitateObservation",
+        "label": "Observation after the first portion",
+        "kind": "text",
+        "defaultValue": "A white precipitate forms where the carbonate meets the calcium.",
+        "targets": [
+          {
+            "instanceId": "precipitate-practice",
+            "slotId": "precipitateObservation"
+          },
+          {
+            "instanceId": "precipitate-c",
+            "slotId": "precipitateObservation"
+          },
+          {
+            "instanceId": "precipitate-d",
+            "slotId": "precipitateObservation"
+          }
+        ]
+      },
+      {
+        "id": "completenessObservation",
+        "label": "Observation at the drop test",
+        "kind": "text",
+        "defaultValue": "No new cloudiness where the drop meets the clear liquid.",
+        "targets": [
+          {
+            "instanceId": "precipitate-practice",
+            "slotId": "completenessObservation"
+          },
+          {
+            "instanceId": "precipitate-c",
+            "slotId": "completenessObservation"
+          },
+          {
+            "instanceId": "precipitate-d",
+            "slotId": "completenessObservation"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "fields": [
+          "sampleReagentMl",
+          "sampleReagentMl"
+        ],
+        "plus": 2,
+        "atMost": "workingPortionMl",
+        "message": "The working portion must hold both samples' carbonate and a little more for the dropping pipette."
+      }
+    ],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 80,
+    "level": "Advanced"
+  },
+  {
+    "id": "bonding-unknown-solids-3d",
+    "title": "What's in That Bottle? Bonding in Unknown Solids",
+    "description": "Test four known solids, one for each bond type, in water, in hexanes and dry; build a classifier from them; then classify four blind unknowns and match their identities once the teacher releases them.",
+    "file": "bonding-unknown-solids-3d.json",
+    "parts": [
+      {
+        "instanceId": "plan",
+        "title": "Plan the investigation",
+        "nodeIds": [
+          "review-safety-node",
+          "assigned-samples-node",
+          "author-protocol-node",
+          "approve-protocol-node"
+        ]
+      },
+      {
+        "instanceId": "water-k1",
+        "techniqueId": "water-test-3d",
+        "title": "Known K1 in water",
+        "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
+      },
+      {
+        "instanceId": "hexanes-k1",
+        "techniqueId": "solvent-test-3d",
+        "title": "Known K1 in hexanes",
+        "techniqueTitle": "Test a Solid in a Liquid"
+      },
+      {
+        "instanceId": "dry-k1",
+        "techniqueId": "dry-test-3d",
+        "title": "Known K1: magnet and melting",
+        "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
+      },
+      {
+        "instanceId": "water-k2",
+        "techniqueId": "water-test-3d",
+        "title": "Known K2 in water",
+        "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
+      },
+      {
+        "instanceId": "hexanes-k2",
+        "techniqueId": "solvent-test-3d",
+        "title": "Known K2 in hexanes",
+        "techniqueTitle": "Test a Solid in a Liquid"
+      },
+      {
+        "instanceId": "dry-k2",
+        "techniqueId": "dry-test-3d",
+        "title": "Known K2: magnet and melting",
+        "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
+      },
+      {
+        "instanceId": "water-k3",
+        "techniqueId": "water-test-3d",
+        "title": "Known K3 in water",
+        "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
+      },
+      {
+        "instanceId": "hexanes-k3",
+        "techniqueId": "solvent-test-3d",
+        "title": "Known K3 in hexanes",
+        "techniqueTitle": "Test a Solid in a Liquid"
+      },
+      {
+        "instanceId": "dry-k3",
+        "techniqueId": "dry-test-3d",
+        "title": "Known K3: magnet and melting",
+        "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
+      },
+      {
+        "instanceId": "water-k4",
+        "techniqueId": "water-test-3d",
+        "title": "Known K4 in water",
+        "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
+      },
+      {
+        "instanceId": "hexanes-k4",
+        "techniqueId": "solvent-test-3d",
+        "title": "Known K4 in hexanes",
+        "techniqueTitle": "Test a Solid in a Liquid"
+      },
+      {
+        "instanceId": "dry-k4",
+        "techniqueId": "dry-test-3d",
+        "title": "Known K4: magnet and melting",
+        "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
+      },
+      {
+        "instanceId": "known-criteria",
+        "title": "Build the classifier from the knowns",
+        "nodeIds": [
+          "derive-criteria-node",
+          "build-flowchart-node",
+          "validate-classifier-node"
+        ]
+      },
+      {
+        "instanceId": "water-u1",
+        "techniqueId": "water-test-3d",
+        "title": "Blind unknown U1 in water",
+        "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
+      },
+      {
+        "instanceId": "hexanes-u1",
+        "techniqueId": "solvent-test-3d",
+        "title": "Blind unknown U1 in hexanes",
+        "techniqueTitle": "Test a Solid in a Liquid"
+      },
+      {
+        "instanceId": "dry-u1",
+        "techniqueId": "dry-test-3d",
+        "title": "Blind unknown U1: magnet and melting",
+        "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
+      },
+      {
+        "instanceId": "water-u2",
+        "techniqueId": "water-test-3d",
+        "title": "Blind unknown U2 in water",
+        "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
+      },
+      {
+        "instanceId": "hexanes-u2",
+        "techniqueId": "solvent-test-3d",
+        "title": "Blind unknown U2 in hexanes",
+        "techniqueTitle": "Test a Solid in a Liquid"
+      },
+      {
+        "instanceId": "dry-u2",
+        "techniqueId": "dry-test-3d",
+        "title": "Blind unknown U2: magnet and melting",
+        "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
+      },
+      {
+        "instanceId": "water-u3",
+        "techniqueId": "water-test-3d",
+        "title": "Blind unknown U3 in water",
+        "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
+      },
+      {
+        "instanceId": "hexanes-u3",
+        "techniqueId": "solvent-test-3d",
+        "title": "Blind unknown U3 in hexanes",
+        "techniqueTitle": "Test a Solid in a Liquid"
+      },
+      {
+        "instanceId": "dry-u3",
+        "techniqueId": "dry-test-3d",
+        "title": "Blind unknown U3: magnet and melting",
+        "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
+      },
+      {
+        "instanceId": "water-u4",
+        "techniqueId": "water-test-3d",
+        "title": "Blind unknown U4 in water",
+        "techniqueTitle": "Test a Solid in Water: Solubility, Conductivity and pH"
+      },
+      {
+        "instanceId": "hexanes-u4",
+        "techniqueId": "solvent-test-3d",
+        "title": "Blind unknown U4 in hexanes",
+        "techniqueTitle": "Test a Solid in a Liquid"
+      },
+      {
+        "instanceId": "dry-u4",
+        "techniqueId": "dry-test-3d",
+        "title": "Blind unknown U4: magnet and melting",
+        "techniqueTitle": "Test a Dry Solid: Magnetism and Melting"
+      },
+      {
+        "instanceId": "conclusions",
+        "title": "Classify the unknowns",
+        "nodeIds": [
+          "classify-unknowns-node",
+          "evaluate-reliability-node",
+          "release-identities-node",
+          "match-identities-node",
+          "instructor-check-node",
+          "postlab-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Analysis and identification",
+    "minutes": 40,
+    "level": "Standard"
+  },
+  {
+    "id": "equilibrium-rainbow-display-3d",
+    "title": "Equilibrium Rainbow Display",
+    "description": "Make four equilibrium stocks, stress portions of each with concentration, removal, temperature and pressure changes, record the evidence, and set out a six-colour display from the tubes.",
+    "file": "equilibrium-rainbow-display-3d.json",
+    "parts": [
+      {
+        "instanceId": "safety",
+        "title": "Safety and the first predictions",
+        "nodeIds": [
+          "confirm-safety-node",
+          "choose-gloves-node",
+          "predict-btb-stresses-node",
+          "approve-btb-stresses-node"
+        ]
+      },
+      {
+        "instanceId": "btb-stock",
+        "techniqueId": "equilibrium-mixture-3d",
+        "title": "Make the bromothymol blue stock",
+        "techniqueTitle": "Make an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "btb-acid",
+        "techniqueId": "equilibrium-trial-3d",
+        "title": "Bromothymol blue with acid",
+        "techniqueTitle": "Stress an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "btb-base",
+        "techniqueId": "equilibrium-trial-3d_8ba2373d",
+        "title": "Bromothymol blue with base",
+        "techniqueTitle": "Stress an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "btb-control",
+        "techniqueId": "equilibrium-trial-3d_09cf18de",
+        "title": "Bromothymol blue with sodium chloride",
+        "techniqueTitle": "Stress an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "btb-evidence",
+        "title": "Bromothymol blue evidence",
+        "nodeIds": [
+          "btb-record-equation-species-node",
+          "btb-record-stress-observation-node",
+          "btb-record-explanation-order-node",
+          "btb-record-method-uncertainty-node",
+          "predict-iron-stresses-node",
+          "approve-iron-stresses-node"
+        ]
+      },
+      {
+        "instanceId": "iron-stock",
+        "techniqueId": "equilibrium-mixture-3d_a1fe9b75",
+        "title": "Make the thiocyanate solution",
+        "techniqueTitle": "Make an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "iron-addition",
+        "techniqueId": "equilibrium-addition-3d",
+        "title": "Add five drops of iron(III) nitrate",
+        "techniqueTitle": "Add a Reagent to an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "iron-reactant",
+        "techniqueId": "equilibrium-trial-3d_b71fcfb5",
+        "title": "Iron-thiocyanate with more iron(III)",
+        "techniqueTitle": "Stress an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "iron-removal",
+        "techniqueId": "equilibrium-trial-3d_f7700f3e",
+        "title": "Iron-thiocyanate with phosphate",
+        "techniqueTitle": "Stress an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "iron-evidence",
+        "title": "Iron-thiocyanate evidence",
+        "nodeIds": [
+          "iron-record-equation-species-node",
+          "iron-record-stress-observation-node",
+          "iron-record-explanation-order-node",
+          "iron-record-method-uncertainty-node",
+          "predict-cobalt-stresses-node",
+          "approve-cobalt-stresses-node"
+        ]
+      },
+      {
+        "instanceId": "cobalt-stock",
+        "techniqueId": "solid-equilibrium-mixture-3d",
+        "title": "Make the cobalt-chloride stock",
+        "techniqueTitle": "Dissolve a Solid for an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "cobalt-portion",
+        "techniqueId": "equilibrium-portion-3d",
+        "title": "Keep a portion of the cobalt-chloride stock",
+        "techniqueTitle": "Keep a Portion of an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "cobalt-hot",
+        "techniqueId": "heat-trial-3d",
+        "title": "Cobalt chloride in the hot bath",
+        "techniqueTitle": "Heat an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "bath-conditions",
+        "title": "The hot bath",
+        "nodeIds": [
+          "check-bath-conditions-node"
+        ]
+      },
+      {
+        "instanceId": "cobalt-water",
+        "techniqueId": "equilibrium-trial-3d_4fd72ebc",
+        "title": "Cobalt chloride with water",
+        "techniqueTitle": "Stress an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "cobalt-chloride",
+        "techniqueId": "equilibrium-trial-3d_b4fe5900",
+        "title": "Cobalt chloride with 12 M hydrochloric acid",
+        "techniqueTitle": "Stress an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "cobalt-evidence",
+        "title": "Cobalt-chloride evidence",
+        "nodeIds": [
+          "cobalt-record-equation-species-node",
+          "cobalt-record-stress-observation-node",
+          "cobalt-record-explanation-order-node",
+          "cobalt-record-method-uncertainty-node",
+          "predict-soda-pressure-node",
+          "approve-soda-pressure-node"
+        ]
+      },
+      {
+        "instanceId": "soda-stock",
+        "techniqueId": "equilibrium-mixture-3d_5fee20f2",
+        "title": "Make the soda water and methyl red mixture",
+        "techniqueTitle": "Make an Equilibrium Mixture"
+      },
+      {
+        "instanceId": "soda-pressure",
+        "techniqueId": "syringe-pressure-3d",
+        "title": "Lower the pressure in the syringe",
+        "techniqueTitle": "Lower the Pressure on a Gas Equilibrium"
+      },
+      {
+        "instanceId": "choose-display",
+        "title": "Choose the display",
+        "nodeIds": [
+          "soda-record-equation-species-node",
+          "soda-record-stress-observation-node",
+          "soda-record-explanation-order-node",
+          "soda-record-method-uncertainty-node",
+          "review-all-evidence-node",
+          "select-candidates-node",
+          "check-stress-diversity-node",
+          "record-display-rationale-node"
+        ]
+      },
+      {
+        "instanceId": "display",
+        "techniqueId": "colour-display-3d",
+        "title": "Set out the rainbow display",
+        "techniqueTitle": "Set Out an Equilibrium Colour Display"
+      },
+      {
+        "instanceId": "teacher-review",
+        "title": "Teacher review",
+        "nodeIds": [
+          "confirm-final-display-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Equilibrium",
+    "minutes": 30,
+    "level": "Advanced"
+  },
+  {
+    "id": "quick-ache-relief-3d",
+    "title": "Separating the Components of Quick Ache Relief",
+    "description": "Test the three pure components with a bicarbonate solution, design and get approval for a separation, then wash a tablet sample in ethyl acetate with sodium hydrogen carbonate, recover the acidic component by acidifying the water layer and the acetaminophen by evaporating the ethyl acetate, and weigh both to judge the label.",
+    "file": "quick-ache-relief-3d.json",
+    "parts": [
+      {
+        "instanceId": "hypotheses",
+        "title": "Commit your hypotheses",
+        "nodeIds": [
+          "consumer-hypotheses-node",
+          "select-tests-node"
+        ]
+      },
+      {
+        "instanceId": "property-sucrose",
+        "techniqueId": "property-test-3d_23f4d9de",
+        "title": "Test pure sucrose with the bicarbonate solution",
+        "techniqueTitle": "Test a Solid with a Reagent"
+      },
+      {
+        "instanceId": "property-acetaminophen",
+        "techniqueId": "property-test-3d_23f4d9de",
+        "title": "Test pure acetaminophen with the bicarbonate solution",
+        "techniqueTitle": "Test a Solid with a Reagent"
+      },
+      {
+        "instanceId": "property-aspirin",
+        "techniqueId": "property-test-3d_23f4d9de",
+        "title": "Test pure aspirin with the bicarbonate solution",
+        "techniqueTitle": "Test a Solid with a Reagent"
+      },
+      {
+        "instanceId": "plan",
+        "title": "Design the separation",
+        "nodeIds": [
+          "property-matrix-node",
+          "draft-flowchart-node",
+          "safety-audit-node",
+          "approve-plan-node"
+        ]
+      },
+      {
+        "instanceId": "weigh-sample",
+        "techniqueId": "weighing-3d_3dd3d39e",
+        "title": "Weigh the Quick Ache sample",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "dissolve-sample",
+        "techniqueId": "dissolving-3d_c18567df",
+        "title": "Take the sample up in ethyl acetate",
+        "techniqueTitle": "Dissolve a Solid"
+      },
+      {
+        "instanceId": "extract",
+        "techniqueId": "liquid-extraction-3d_0bd64ed6",
+        "title": "Wash the solution with sodium hydrogen carbonate",
+        "techniqueTitle": "Separate Two Layers in a Separatory Funnel"
+      },
+      {
+        "instanceId": "acidify",
+        "techniqueId": "hard-water-precipitation-3d_3b1d90bc",
+        "title": "Acidify the aqueous layer",
+        "techniqueTitle": "Recover the Acidic Component"
+      },
+      {
+        "instanceId": "filter-acidic",
+        "techniqueId": "vacuum-filtration-3d",
+        "title": "Filter the acidic component by suction",
+        "techniqueTitle": "Filter by Suction"
+      },
+      {
+        "instanceId": "dry-acidic",
+        "techniqueId": "constant-mass-drying-3d_88db08b5",
+        "title": "Dry the acidic component to constant mass",
+        "techniqueTitle": "Dry to Constant Mass"
+      },
+      {
+        "instanceId": "recover-organic",
+        "techniqueId": "solvent-recovery-3d",
+        "title": "Recover the acetaminophen from the organic layer",
+        "techniqueTitle": "Recover a Solid by Evaporating its Solvent"
+      },
+      {
+        "instanceId": "analysis",
+        "title": "Work out the composition",
+        "nodeIds": [
+          "acetaminophen-percent-node",
+          "acidic-percent-node",
+          "total-recovery-node",
+          "label-conclusion-node",
+          "uncertainty-node",
+          "particulate-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "sampleMassG",
+        "label": "Quick Ache sample to weigh (planned)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 0.25,
+        "min": 0.1,
+        "max": 0.25,
+        "help": "About this much is tapped onto the boat. Acetaminophen, 80% of the powder, dissolves to 9.45 g per kg of ethyl acetate at 25 °C (Granberg and Rasmuson, J. Chem. Eng. Data 1999, 44, 1391), so 0.25 g of powder, 0.20 g of acetaminophen, needs 21.2 g (23.5 mL) of ethyl acetate. The 2D lab's sample is 3.0 g (public/techniques/quick-ache-extraction-recovery.json); 1.5 g, used here until the fidelity review of S00-S20 (M13, 2026-11-27), was about six times what 20 mL dissolves.",
+        "targets": [
+          {
+            "instanceId": "weigh-sample",
+            "slotId": "solidMassG"
+          }
+        ]
+      },
+      {
+        "id": "organicVolumeMl",
+        "label": "Ethyl acetate measured",
+        "unit": "mL",
+        "kind": "number",
+        "defaultValue": 25,
+        "min": 24,
+        "max": 25,
+        "help": "Measured in the 25 mL cylinder; the ethyl acetate rinses add to it. At least 24 mL, so the largest sample's acetaminophen dissolves.",
+        "targets": [
+          {
+            "instanceId": "dissolve-sample",
+            "slotId": "solventVolumeMl"
+          }
+        ]
+      },
+      {
+        "id": "washVolumeMl",
+        "label": "Bicarbonate wash",
+        "unit": "mL",
+        "kind": "number",
+        "defaultValue": 20,
+        "min": 10,
+        "max": 50,
+        "help": "Poured into the funnel from the bottle. It is denser than ethyl acetate, so all of it drains as the lower layer.",
+        "targets": [
+          {
+            "instanceId": "extract",
+            "slotId": "washVolumeMl"
+          },
+          {
+            "instanceId": "extract",
+            "slotId": "lowerLayerVolumeMl"
+          }
+        ]
+      },
+      {
+        "id": "acidPortionMl",
+        "label": "6 M hydrochloric acid in the working beaker",
+        "unit": "mL",
+        "kind": "number",
+        "defaultValue": 15,
+        "min": 5,
+        "max": 100,
+        "help": "Poured before class; it must hold the acid added and 1 mL more for the dropping pipette.",
+        "targets": [
+          {
+            "itemId": "acid-beaker-1",
+            "contents": "volumeMl"
+          }
+        ]
+      },
+      {
+        "id": "acidVolumeMl",
+        "label": "Acid added to the aqueous layer",
+        "unit": "mL",
+        "kind": "number",
+        "defaultValue": 9,
+        "min": 3,
+        "max": 30,
+        "help": "In three portions. 9 mL of 6 M acid is more than the 20 mL of 10% bicarbonate uses up, so the layer ends up acidic.",
+        "targets": [
+          {
+            "instanceId": "acidify",
+            "slotId": "reagentVolumeMl"
+          }
+        ]
+      },
+      {
+        "id": "acidicMassG",
+        "label": "Acidic component that comes out (the model's value)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 0.0125,
+        "min": 0.001,
+        "max": 1,
+        "help": "What the sample's acidic component gives: 5% of 0.25 g. It is never shown to the student as a measurement.",
+        "targets": [
+          {
+            "instanceId": "acidify",
+            "slotId": "precipitateMassG"
+          }
+        ]
+      },
+      {
+        "id": "paperMassG",
+        "label": "Dry filter paper's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 0.553,
+        "min": 0.1,
+        "max": 2,
+        "help": "What the balance shows for the dry 9 cm paper.",
+        "targets": [
+          {
+            "instanceId": "filter-acidic",
+            "slotId": "paperMassG"
+          },
+          {
+            "instanceId": "dry-acidic",
+            "slotId": "paperMassG"
+          }
+        ]
+      },
+      {
+        "id": "glassAcidicMassG",
+        "label": "Acidic-fraction watch glass's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 30.214,
+        "min": 1,
+        "max": 100,
+        "help": "What the balance shows for the clean, dry watch glass.",
+        "targets": [
+          {
+            "instanceId": "dry-acidic",
+            "slotId": "watchGlassMassG"
+          }
+        ]
+      },
+      {
+        "id": "firstDryingMinutes",
+        "label": "First drying stage",
+        "unit": "min",
+        "kind": "number",
+        "defaultValue": 12,
+        "min": 10,
+        "max": 15,
+        "help": "Dry within 10 to 15 minutes; the second stage is 5 minutes, and so is the constant-mass check.",
+        "targets": [
+          {
+            "instanceId": "dry-acidic",
+            "slotId": "firstDryingMinutes"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "fields": [
+          "acidVolumeMl"
+        ],
+        "plus": 1,
+        "atMost": "acidPortionMl",
+        "message": "The working beaker must hold the acid added and 1 mL more for the dropping pipette."
+      }
+    ],
+    "topic": "Separation",
+    "minutes": 45,
+    "level": "Advanced"
+  },
+  {
+    "id": "heat-carbonate-replicates",
+    "title": "Heat a Carbonate Mixture in Replicate",
+    "description": "After the teacher approves the plan, heat two portions of a carbonate mixture to constant mass, one after the other on the same stand and burner, each on its own balance, and compare the two mass losses.",
+    "file": "heat-carbonate-replicates.json",
+    "parts": [
+      {
+        "instanceId": "plan",
+        "title": "The plan",
+        "nodeIds": [
+          "approve-heating-plan-node"
+        ]
+      },
+      {
+        "instanceId": "replicate-1",
+        "techniqueId": "thermal-decomposition-mass-loss-3d",
+        "title": "Replicate 1",
+        "techniqueTitle": "Heat and Reweigh a Carbonate Mixture"
+      },
+      {
+        "instanceId": "replicate-2",
+        "techniqueId": "thermal-decomposition-mass-loss-3d",
+        "title": "Replicate 2",
+        "techniqueTitle": "Heat and Reweigh a Carbonate Mixture"
+      },
+      {
+        "instanceId": "compare",
+        "title": "Compare the replicates",
+        "nodeIds": [
+          "compare-replicates-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "crucibleMassG",
+        "label": "Each empty crucible and lid's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 25,
+        "help": "What the balance shows for a clean, dry, cool crucible with its lid.",
+        "targets": [
+          {
+            "instanceId": "replicate-1",
+            "slotId": "crucibleMassG"
+          },
+          {
+            "instanceId": "replicate-2",
+            "slotId": "crucibleMassG"
+          }
+        ]
+      },
+      {
+        "id": "sampleMassG",
+        "label": "Planned sample mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 2,
+        "help": "About this much mixture is tapped into each crucible; each vial holds 2.5 g.",
+        "targets": [
+          {
+            "instanceId": "replicate-1",
+            "slotId": "sampleMassG"
+          },
+          {
+            "instanceId": "replicate-2",
+            "slotId": "sampleMassG"
+          }
+        ]
+      },
+      {
+        "id": "residueMassG",
+        "label": "Residue after heating (the model's value)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 1.557,
+        "help": "What each sample leaves once its sodium hydrogen carbonate has decomposed. 1.557 g from 2.000 g is a mixture of 60 % sodium hydrogen carbonate.",
+        "targets": [
+          {
+            "instanceId": "replicate-1",
+            "slotId": "residueMassG"
+          },
+          {
+            "instanceId": "replicate-2",
+            "slotId": "residueMassG"
+          }
+        ]
+      },
+      {
+        "id": "warmMinutes",
+        "label": "Gentle warming",
+        "unit": "min",
+        "kind": "number",
+        "defaultValue": 2,
+        "help": "How long each crucible is warmed gently, lid askew, before the heating.",
+        "targets": [
+          {
+            "instanceId": "replicate-1",
+            "slotId": "warmMinutes"
+          },
+          {
+            "instanceId": "replicate-2",
+            "slotId": "warmMinutes"
+          }
+        ]
+      },
+      {
+        "id": "heatingMinutes",
+        "label": "Each heating",
+        "unit": "min",
+        "kind": "number",
+        "defaultValue": 10,
+        "help": "Every heating lasts the same time.",
+        "targets": [
+          {
+            "instanceId": "replicate-1",
+            "slotId": "heatingMinutes"
+          },
+          {
+            "instanceId": "replicate-2",
+            "slotId": "heatingMinutes"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "fields": [
+          "sampleMassG"
+        ],
+        "plus": 0,
+        "atMost": 2.5,
+        "message": "Each vial holds 2.5 g of mixture: plan a smaller sample."
+      },
+      {
+        "fields": [
+          "residueMassG"
+        ],
+        "plus": 0,
+        "atMost": "sampleMassG",
+        "message": "The residue cannot weigh more than the sample it came from."
+      }
+    ],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 25,
+    "level": "Standard"
+  },
+  {
+    "id": "weigh-dissolve-sodium-carbonate",
+    "title": "Weigh and Dissolve Sodium Carbonate",
+    "description": "Weigh about 2 g of sodium carbonate onto a weighing boat, tip it into a beaker, add about 20 mL of distilled water and stir with a rod until it dissolves: the first half of the hard-water practice preparation.",
+    "file": "weigh-dissolve-sodium-carbonate.json",
+    "parts": [
+      {
+        "instanceId": "weigh",
+        "techniqueId": "weighing-3d",
+        "title": "Weigh the sodium carbonate",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "dissolve",
+        "techniqueId": "dissolving-3d",
+        "title": "Dissolve it in about 20 mL of water",
+        "techniqueTitle": "Dissolve a Solid"
+      }
+    ],
+    "setup": [
+      {
+        "id": "solidMassG",
+        "label": "Sodium carbonate to weigh (planned)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 2.037,
+        "help": "About 2 g; 2.037 g is the practice preparation's figure (public/techniques/hard-water-practice-preparation.json).",
+        "targets": [
+          {
+            "instanceId": "weigh",
+            "slotId": "solidMassG"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "fields": [
+          "solidMassG"
+        ],
+        "plus": 0,
+        "atMost": 10,
+        "message": "The reagent bottle holds 10 g."
+      }
+    ],
+    "topic": "Measurement",
+    "minutes": 5,
+    "level": "Introductory"
+  },
+  {
+    "id": "weigh-make-dilute-sodium-carbonate",
+    "title": "Make and Dilute a Sodium Carbonate Solution",
+    "description": "Weigh sodium carbonate onto a weighing boat, make it up to 100 mL in a volumetric flask, then take some of that solution as the stock, dilute it tenfold and work out its concentration.",
+    "file": "weigh-make-dilute-sodium-carbonate.json",
+    "parts": [
+      {
+        "instanceId": "weigh",
+        "techniqueId": "weighing-3d",
+        "title": "Weigh the sodium carbonate",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "make",
+        "techniqueId": "making-solution-3d",
+        "title": "Make up the solution",
+        "techniqueTitle": "Make a Solution"
+      },
+      {
+        "instanceId": "dilute",
+        "techniqueId": "dilution-3d_55f5ba6f",
+        "title": "Dilute the stock",
+        "techniqueTitle": "Dilute a Stock Solution"
+      }
+    ],
+    "setup": [
+      {
+        "id": "solidMassG",
+        "label": "Sodium carbonate to weigh (planned)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 1.06,
+        "help": "0.0100 mol of sodium carbonate (105.9884 g/mol) is 1.060 g: made up to 100 mL, a 0.100 mol/L solution.",
+        "targets": [
+          {
+            "instanceId": "weigh",
+            "slotId": "solidMassG"
+          }
+        ]
+      },
+      {
+        "id": "aliquotVolumeMl",
+        "label": "Aliquot of stock delivered",
+        "unit": "mL",
+        "kind": "number",
+        "defaultValue": 10,
+        "min": 0.05,
+        "max": 10,
+        "help": "The line the 10 mL graduated pipette delivers to, from its zero mark: 10 mL in 100 mL is a tenfold dilution.",
+        "targets": [
+          {
+            "instanceId": "dilute",
+            "slotId": "aliquotVolumeMl"
+          }
+        ]
+      },
+      {
+        "id": "stockConcentrationM",
+        "label": "The stock's concentration",
+        "unit": "M",
+        "kind": "number",
+        "defaultValue": 0.1,
+        "help": "The concentration of the solution made up in the first flask, as planned: 1.060 g in 100 mL. It is not worked out from the mass the student weighed.",
+        "targets": [
+          {
+            "instanceId": "dilute",
+            "slotId": "stockConcentrationM"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "fields": [
+          "solidMassG"
+        ],
+        "plus": 0,
+        "atMost": 10,
+        "message": "At most 10 g, so it dissolves in the half-full flask."
+      },
+      {
+        "fields": [
+          "aliquotVolumeMl"
+        ],
+        "plus": 0,
+        "atMost": 10,
+        "message": "The 10 mL pipette delivers at most 10 mL."
+      }
+    ],
+    "topic": "Solutions and colour",
+    "minutes": 15,
+    "level": "Introductory"
+  },
+  {
+    "id": "marble-statue-3d",
+    "title": "How Long Will That Marble Statue Last?",
+    "description": "Weigh marble chips, drop them into 2 M, 4 M and 6 M hydrochloric acid, collect the carbon dioxide in a gas syringe, record the volume every 5 s, and compare the initial rates.",
+    "file": "marble-statue-3d.json",
+    "parts": [
+      {
+        "instanceId": "safety",
+        "title": "Safety first",
+        "nodeIds": [
+          "safety-ppe-node",
+          "safety-gas-path-node"
+        ]
+      },
+      {
+        "instanceId": "weigh-2m",
+        "techniqueId": "weighing-3d_7bdf2940",
+        "title": "Weigh the marble for the 2 M run",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "run-2m",
+        "techniqueId": "gas-collection-3d",
+        "title": "Collect the gas in 2 M acid",
+        "techniqueTitle": "Collect a Gas in a Syringe"
+      },
+      {
+        "instanceId": "weigh-4m",
+        "techniqueId": "weighing-3d_7bdf2940",
+        "title": "Weigh the marble for the 4 M run",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "run-4m",
+        "techniqueId": "gas-collection-3d",
+        "title": "Collect the gas in 4 M acid",
+        "techniqueTitle": "Collect a Gas in a Syringe"
+      },
+      {
+        "instanceId": "weigh-6m",
+        "techniqueId": "weighing-3d_7bdf2940",
+        "title": "Weigh the marble for the 6 M run",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "run-6m",
+        "techniqueId": "gas-collection-3d",
+        "title": "Collect the gas in 6 M acid",
+        "techniqueTitle": "Collect a Gas in a Syringe"
+      },
+      {
+        "instanceId": "compare",
+        "title": "Compare the runs",
+        "nodeIds": [
+          "compare-rates-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "marbleMassG",
+        "label": "Marble to weigh (planned)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 0.29,
+        "min": 0.1,
+        "max": 0.4,
+        "help": "About this much is tapped onto the boat for each run. 0.29 g of calcium carbonate gives the rate models' 70.9 mL of gas at 25 °C; 0.4 g would nearly fill the 100 mL syringe. The shipped 2D lab's 1.3 g would give about 318 mL.",
+        "targets": [
+          {
+            "instanceId": "weigh-2m",
+            "slotId": "solidMassG"
+          },
+          {
+            "instanceId": "weigh-4m",
+            "slotId": "solidMassG"
+          },
+          {
+            "instanceId": "weigh-6m",
+            "slotId": "solidMassG"
+          }
+        ]
+      },
+      {
+        "id": "acidVolumeMl",
+        "label": "Acid measured for each run",
+        "unit": "mL",
+        "kind": "number",
+        "defaultValue": 50,
+        "min": 20,
+        "max": 100,
+        "help": "The shipped lab and its rate models use 50 mL. The readings come from those models, so they do not change with this.",
+        "targets": [
+          {
+            "instanceId": "run-2m",
+            "slotId": "acidVolumeMl"
+          },
+          {
+            "instanceId": "run-4m",
+            "slotId": "acidVolumeMl"
+          },
+          {
+            "instanceId": "run-6m",
+            "slotId": "acidVolumeMl"
+          }
+        ]
+      },
+      {
+        "id": "rateIntervalS",
+        "label": "Initial-rate interval",
+        "unit": "s",
+        "kind": "number",
+        "defaultValue": 5,
+        "min": 5,
+        "max": 45,
+        "help": "The rate is the gas collected from time zero to this time, divided by it; it must be a reading time, every 5 s. The reaction slows as it goes, so the first reading, 5 s, comes closest to the rate at time zero: over 15 s the 6 M run's average is only about 58% of it.",
+        "targets": [
+          {
+            "instanceId": "run-2m",
+            "slotId": "rateIntervalS"
+          },
+          {
+            "instanceId": "run-4m",
+            "slotId": "rateIntervalS"
+          },
+          {
+            "instanceId": "run-6m",
+            "slotId": "rateIntervalS"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "topic": "Kinetics",
+    "minutes": 20,
+    "level": "Standard"
+  },
+  {
+    "id": "hand-warmer-3d",
+    "title": "Designing an Effective Hand Warmer",
+    "description": "Find a foam cup calorimeter's heat capacity by mixing hot and cool water, then dissolve 5 g each of magnesium sulfate (twice), calcium chloride, ammonium nitrate and sodium acetate in 100 mL of water, read the highest or lowest temperature, and work out the heat each gave out or took in.",
+    "file": "hand-warmer-3d.json",
+    "parts": [
+      {
+        "instanceId": "safety",
+        "title": "Safety first",
+        "nodeIds": [
+          "safety-ppe-node",
+          "safety-hot-node"
+        ]
+      },
+      {
+        "instanceId": "calibrate",
+        "techniqueId": "calorimeter-calibration-3d",
+        "title": "Find the calorimeter's heat capacity",
+        "techniqueTitle": "Find a Calorimeter's Heat Capacity"
+      },
+      {
+        "instanceId": "weigh-mgso4-1",
+        "techniqueId": "weighing-3d_64f8cb29",
+        "title": "Weigh the magnesium sulfate, trial 1",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "dissolve-mgso4-1",
+        "techniqueId": "temperature-change-3d",
+        "title": "Dissolve the magnesium sulfate, trial 1",
+        "techniqueTitle": "Measure a Temperature Change on Dissolving"
+      },
+      {
+        "instanceId": "weigh-mgso4-2",
+        "techniqueId": "weighing-3d_64f8cb29",
+        "title": "Weigh the magnesium sulfate, trial 2",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "dissolve-mgso4-2",
+        "techniqueId": "temperature-change-3d",
+        "title": "Dissolve the magnesium sulfate, trial 2",
+        "techniqueTitle": "Measure a Temperature Change on Dissolving"
+      },
+      {
+        "instanceId": "weigh-cacl2",
+        "techniqueId": "weighing-3d_02f98c93",
+        "title": "Weigh the calcium chloride",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "dissolve-cacl2",
+        "techniqueId": "temperature-change-3d_7cd634c8",
+        "title": "Dissolve the calcium chloride",
+        "techniqueTitle": "Measure a Temperature Change on Dissolving"
+      },
+      {
+        "instanceId": "weigh-nh4no3",
+        "techniqueId": "weighing-3d_4035bbce",
+        "title": "Weigh the ammonium nitrate",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "dissolve-nh4no3",
+        "techniqueId": "temperature-change-3d_f3eec640",
+        "title": "Dissolve the ammonium nitrate",
+        "techniqueTitle": "Measure a Temperature Change on Dissolving"
+      },
+      {
+        "instanceId": "weigh-naoac",
+        "techniqueId": "weighing-3d_9ba2b6bd",
+        "title": "Weigh the sodium acetate",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "dissolve-naoac",
+        "techniqueId": "temperature-change-3d_f93442a2",
+        "title": "Dissolve the sodium acetate",
+        "techniqueTitle": "Measure a Temperature Change on Dissolving"
+      },
+      {
+        "instanceId": "compare",
+        "title": "Choose the solids",
+        "nodeIds": [
+          "compare-solids-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "calorimeterConstantJPerC",
+        "label": "The cup's true heat capacity",
+        "unit": "J/°C",
+        "kind": "number",
+        "defaultValue": 25,
+        "min": 0,
+        "max": 100,
+        "help": "How much heat the simulator's foam cup takes up per °C, which the students work out in the calibration. 25 J/°C is drawn, not from a source; the dissolving temperatures were worked out with it, so they move only a little with another value.",
+        "targets": [
+          {
+            "instanceId": "calibrate",
+            "slotId": "calorimeterConstantJPerC"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "topic": "Thermochemistry",
+    "minutes": 45,
+    "level": "Standard"
   }
 ]

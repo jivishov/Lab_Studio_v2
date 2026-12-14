@@ -37,4 +37,10 @@ node "<plan>\tools\scan3.mjs" "<worktree>"
 node "<plan>\tools\scan4.mjs" "<worktree>"
 ```
 
+**`compose-check.mjs`** composes experiment documents against the parts library on disk, exactly as the build does, and prints every problem the build would report, warnings included. Read-only. Use it on a draft experiment before adding it to the build, and on saved experiments after the parts library changes. Run it from the repository folder; give it files, or a folder to check every `.json` in it. Exit 0 means no problem at all.
+
+```
+node --no-warnings --experimental-strip-types --experimental-loader ./scripts/tsCompositionLoader.mjs planning/2026-09-23_lab-studio-3d/plan/tools/compose-check.mjs <file or folder> [...]
+```
+
 If you write a new helper that a later session will want, put it here and add it to this list.

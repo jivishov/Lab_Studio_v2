@@ -8,7 +8,7 @@ import type { BenchOverlapResult } from "../../player/benchOverlap";
 import { createRuntimeState } from "../../runtime";
 import { isFillableTool, markStepFor, pipetteStepFor, pointInFootprint, resolveToolRelease, toolTransferFor, type ToolTransfer } from "../adapters/sceneToIntent";
 import { equipment3dEntry } from "../equipment3d/readiness";
-import { currentStepEquipmentIds } from "../player/stepRules";
+import { currentStepEquipmentIds, handlingToolId, stepToolDefinitionIds } from "../player/stepRules";
 
 // Weighing's transfer is made with the spatula (decided 2026-09-25): dip it into the reagent
 // bottle, carry it to the watch glass. The runtime records the same bottle-to-glass transfer.
@@ -87,6 +87,21 @@ describe("the tray's needed-now marks", () => {
   it("add the step's tool to its source and target", () => {
     expect(currentStepEquipmentIds(interaction, "spatula")).toEqual(["reagent-bottle", "watch-glass", "spatula"]);
     expect(currentStepEquipmentIds(interaction)).toEqual(["reagent-bottle", "watch-glass"]);
+  });
+
+  it("add the tool a step is handled with and the tool a bench operation is done with (S12 friction 7)", () => {
+    // The drying part's "Take it out with tongs" and "Break up the solid", as the shipped drying part declares them.
+    const tongs = { equipmentInstanceId: "watch-glass-1", targetDefinitionId: "heat-safe-pad", handledWithDefinitionId: "crucible-tongs" };
+    const breakUp = { benchOperation: "break-up-precipitate", sourceDefinitionId: "scoopula", sourceInstanceId: "scoopula-1", vesselInstanceId: "watch-glass-1" };
+    expect(stepToolDefinitionIds(tongs)).toEqual(["crucible-tongs"]);
+    expect(handlingToolId(tongs)).toBe("crucible-tongs");
+    expect(stepToolDefinitionIds(breakUp)).toEqual(["scoopula"]);
+    // Only the tongs are wanted on the bench by the runtime, so only they lead the beacon.
+    expect(handlingToolId(breakUp)).toBeUndefined();
+    // A pour's source is not a tool, and nothing outside the catalogue is one.
+    expect(stepToolDefinitionIds({ sourceDefinitionId: "beaker-250ml" })).toEqual([]);
+    expect(stepToolDefinitionIds({ handledWithDefinitionId: "no-such-item" })).toEqual([]);
+    expect(stepToolDefinitionIds(undefined)).toEqual([]);
   });
 });
 
