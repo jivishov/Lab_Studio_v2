@@ -9,7 +9,7 @@ import { CommitField, InspectorShell, Section, type InspectorTab } from "../Insp
 import { Thumbnail } from "../LibraryPanel";
 import { SlotControl, SlotField } from "../SetupSlotsForm";
 import {
-  addRule, exposeValue, followField, movePart, moveSetupField, removeBenchItem, removePart, removeRule, removeStepGroup, renamePart, setExperimentInfo, setFieldWords, setSetupField,
+  addRule, exposeValue, followField, movePart, moveSetupField, removeBenchItem, removePart, removeRule, removeStepGroup, renamePart, setExperimentId, setExperimentInfo, setFieldWords, setSetupField, slugOf,
   startingValue, startWorkingOut, stopWorkingOut, unexposeValue, unusedBenchItems, workOutFrom, type FieldWords, type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
@@ -639,10 +639,18 @@ const RulesEditor = ({ experiment }: { experiment: ExperimentController }) => {
 /** The experiment's own page when no part is selected: what it is about, and the "Before you start" page. */
 export const ExperimentSetup = ({ experiment }: { experiment: ExperimentController }) => {
   const { document, edit } = experiment;
+  const titleId = slugOf(document.title, document.id);
+  const setId = (id: string) => edit(`Give the experiment the id ${id.trim()}`, (current) => setExperimentId(current, id));
   return (
     <>
       <Section title="About this experiment">
         <CommitField label="Title" value={document.title} onCommit={(title) => edit(`Rename the experiment to ${title.trim()}`, (current) => setExperimentInfo(current, { title }))} />
+        {/* The name it ships under, so it need not be set by hand at shipping (S12 friction 10). */}
+        <CommitField label="Id" mono value={document.id} onCommit={setId} />
+        <p className="s3d-small">
+          Students never see it. The experiment ships as “{document.id}.json”, so each experiment needs its own.
+          {titleId !== document.id ? <> <button type="button" className="s3d-link" onClick={() => setId(titleId)}>Use the title: {titleId}</button></> : null}
+        </p>
         <CommitField label="Description" multiline value={document.description} onCommit={(description) => edit("Edit the description", (current) => setExperimentInfo(current, { description }))} />
         <CommitField label="Audience" value={document.audience} onCommit={(audience) => edit("Edit the audience", (current) => setExperimentInfo(current, { audience }))} />
         <CommitField label="Learning goals (one per line)" multiline value={document.learningGoals.join("\n")}

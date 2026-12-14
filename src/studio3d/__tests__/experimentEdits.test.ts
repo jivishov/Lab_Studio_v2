@@ -39,6 +39,7 @@ import {
   renamePart,
   sameLiquidLater,
   setContentsMaterial,
+  setExperimentId,
   setExperimentInfo,
   setFieldWords,
   setFormula,
@@ -46,6 +47,7 @@ import {
   setSetupField,
   setValue,
   setWord,
+  slugOf,
   substanceId,
   unexposeBenchVolume,
   unexposeValue,
@@ -1341,5 +1343,16 @@ describe("a new experiment's id (the fidelity review of S00-S20, M1)", () => {
     const results = { experiment: { id: first.id, title: first.title, catalogueVersion: "v", fingerprint: "a" } } as StudentResults;
     expect(matchResults(results, { id: second.id, fingerprint: "b" })).toBe("other");
     expect(matchResults(results, { id: first.id, fingerprint: "b" })).toBe("changed");
+  });
+
+  it("takes the id the experiment ships under, so it is not set by hand at shipping (S12 friction 10)", () => {
+    const named = frozen(setExperimentInfo(blankExperiment(), { title: "Determine Sulfate in Water" }));
+    const titled = setExperimentId(named, ` ${slugOf(named.title, named.id)} `);
+    expect(titled).toEqual({ ...named, id: "determine-sulfate-in-water" });
+    expect(experimentFileName(titled)).toBe("determine-sulfate-in-water.experiment.json");
+    expect(setExperimentId(titled, "determine-sulfate-in-water")).toBe(titled);
+    for (const bad of ["", "Determine-Sulfate", "sulfate--water", "-sulfate", "sulfate_water", "sulfate water"]) {
+      expect(() => setExperimentId(named, bad)).toThrow(/lower-case letters and digits, in words joined by single hyphens/);
+    }
   });
 });

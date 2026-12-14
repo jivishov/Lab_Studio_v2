@@ -187,8 +187,9 @@ before you build it.
    - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 9: the step card names the
      expected item by its kind, not its bench label. It now names the item the step names, or the only one of its
      kind, by its label (`endpoint` in `stepRules.ts`).
-   - S12 10: a new experiment's id was set by hand at shipping (each new experiment now gets its own id, the
-     review's M1; shipping still sets the final id).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 10: a new experiment's id was
+     set by hand at shipping (each new experiment now gets its own id, the review's M1; shipping still sets the final
+     id). "About this experiment" now has an Id field and "Use the title" (`setExperimentId`).
 
 ### Added 2026-11-29: left after the fidelity review and the test triage
 

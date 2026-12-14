@@ -609,6 +609,20 @@ export const setExperimentInfo = (document: ExperimentDocument, patch: Partial<E
   return { ...document, ...patch };
 };
 
+/**
+ * The experiment's id (S12 friction 10, decided 2026-12-14): the name the build ships it under, `<id>.json`, which
+ * the build refuses unless the document's id is its file's name. A new experiment has an id of its own (M1), not one
+ * to ship under, so S12 set the shipped id by hand. Lower-case letters and digits in words joined by single hyphens,
+ * as the Studio makes a name from a title (`slugOf`). Students never see it.
+ */
+export const setExperimentId = (document: ExperimentDocument, id: string): ExperimentDocument => {
+  const next = id.trim();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(next)) {
+    refuse(`An experiment's id is lower-case letters and digits, in words joined by single hyphens, such as “determine-sulfate-in-water”.`);
+  }
+  return next === document.id ? document : { ...document, id: next };
+};
+
 /** Where the canvas draws a part or a group; the build never reads it. */
 export const placeOnCanvas = (document: ExperimentDocument, id: string, at: { x: number; y: number }): ExperimentDocument =>
   ({ ...document, layout: { ...document.layout, [id]: { x: Math.round(at.x), y: Math.round(at.y) } } });
