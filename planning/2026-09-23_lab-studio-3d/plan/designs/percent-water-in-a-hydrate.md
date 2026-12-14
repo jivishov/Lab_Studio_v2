@@ -129,3 +129,33 @@ session; the build package checks them against the one the school uses.
 
 `compose-check.mjs` on the draft: 0 problems. Nothing was played. The runtime's heating and calculation were read in
 `src/runtime/reducer.ts`, not run.
+
+## Update (S24-parts-2, 2026-12-14)
+
+G6 is built: **Heat a Solid to Constant Mass** (`heat-to-constant-mass-3d`), made from the same code as the carbonate
+heating part, whose own file does not change. The experiment names the solid ("hydrate") and what the heating leaves
+("Anhydrous copper(II) sulfate", the crucible's label once heated), so no step says "the mixture". The part works
+nothing out and writes no carbonate composition in the notebook; it hands on its four weighings (empty, loaded, first
+cooled, final).
+
+The draft now uses it, and marks both answers with Calculate from Earlier Results (G1), each reading the empty, loaded
+and final weighings:
+
+- **Percent water**: (loaded − final) ÷ (loaded − empty) × 100, tolerance 0.1 %. The automatic player's answer is
+  36.08 %.
+- **Waters per formula unit**: ((loaded − final) ÷ 18.0153) ÷ ((final − empty) ÷ 159.61), tolerance 0.05. The player's
+  answer is 5.00. The student enters the ratio to two decimal places; the whole number is written with the formula.
+  159.61 still rests on copper 63.546 cited from memory (decision 4 above).
+
+The two record steps that stood in for these answers are gone; the colour after heating stays a choice, and the
+formula and a source of error stay free text, now in their own group after the ratio. The draft's topic and level use
+the library's words ("Stoichiometry and gravimetry", "Introductory"), and it has model answers for its two free-text
+steps, so the automatic player can play it.
+
+`compose-check.mjs`: 0 problems. The automatic player (a scratch script that builds the draft as the shipped
+experiments are built) finishes it in 41 steps with no finding.
+
+Still open: the blue look (G11, `gap-blue-solid-look.md`). And the runtime's heating keeps the hydrate in the residue's
+hidden list of what it holds and adds 1.2785 g of sodium carbonate beside it (`src/runtime/reducer.ts`, the
+`heat-crucible` operation). Students do not see that list in 3D and the automatic player finds nothing wrong, but the
+record is false; `gap-heated-residue-contents.md` describes the runtime addition that would fix it.

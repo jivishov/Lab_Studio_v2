@@ -102,6 +102,8 @@ describe("the parts library", () => {
       "weighed-standard-titration generic",
       // S24-parts-1: Collect a Gas and Read its Volume.
       "gas-volume generic",
+      // S24-parts-2 (2026-12-14): Heat a Solid to Constant Mass.
+      "heat-to-constant-mass generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -175,8 +177,8 @@ describe("the parts library", () => {
     // and its preset. The fidelity review of S00-S20 (M13, 2026-11-27) one: Keep a Portion of an Equilibrium Mixture's
     // default (test triage, 2026-11-28, group 9). S24-parts-1 (2026-12-14) two: Calculate from Earlier Results' default
     // and its preset; and one each: the defaults of Standardize a Titrant against a Weighed Solid and of Collect a Gas
-    // and Read its Volume.
-    expect(techniques).toHaveLength(84);
+    // and Read its Volume. S24-parts-2 (2026-12-14) two: Heat a Solid to Constant Mass's default and its preset.
+    expect(techniques).toHaveLength(86);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

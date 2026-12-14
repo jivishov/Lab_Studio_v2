@@ -107,6 +107,8 @@ const TWINS = [
   { module: "./parts/weighedStandardTitration.mjs", basedOn: "titration-endpoint" },
   // S24-parts-1 (2026-12-14): Collect a Gas and Read its Volume (gap G2 of the first design batch).
   { module: "./parts/gasVolume.mjs", basedOn: "marble-gas-syringe-kinetics" },
+  // S24-parts-2 (2026-12-14): Heat a Solid to Constant Mass (gap G6 of the second design batch).
+  { module: "./parts/heatToConstantMass.mjs", basedOn: "thermal-decomposition-mass-loss" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */

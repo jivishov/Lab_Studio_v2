@@ -699,6 +699,16 @@ const PARTS: Record<string, ExpectedPart> = {
     "weigh-boat-1 as sample-bottle",
     "weigh-boat-1 as small-vial",
   ], "completes in 11 steps", []),
+  // S24-parts-2 (2026-12-14): Heat a Solid to Constant Mass, Heat and Reweigh a Carbonate Mixture's run for any solid,
+  // with no calculation of its own (one step fewer); the same containers, played the same.
+  ...eachKind("ok", "Heat a Solid to Constant Mass", "heat-to-constant-mass-practice", [
+    "working-sample-portion-1 as reagent-bottle",
+    "working-sample-portion-1 as sample-bottle",
+    "unused-sample-recovery-1 as erlenmeyer-flask-125ml",
+    "unused-sample-recovery-1 as erlenmeyer-flask-250ml",
+    "heated-product-recovery-1 as erlenmeyer-flask-125ml",
+    "heated-product-recovery-1 as erlenmeyer-flask-250ml",
+  ], "completes in 35 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

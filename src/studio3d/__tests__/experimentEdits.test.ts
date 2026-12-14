@@ -375,7 +375,8 @@ describe("The parts library in experiment mode", () => {
         "result-calculation-3d"]],
       ["Gravimetry", ["hard-water-precipitation-3d", "drying-3d", "hard-water-calculation-3d", "constant-mass-drying-3d"]],
       ["Filtration", ["filtration-3d", "vacuum-filtration-3d"]],
-      ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d"]],
+      // S24-parts-2 (2026-12-14): Heat a Solid to Constant Mass.
+      ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d", "heat-to-constant-mass-3d"]],
       ["Chromatography", ["paper-chromatography-water-3d", "paper-chromatography-propanol-3d"]],
       ["Weighing", ["weighing-3d"]],
       ["Spectrophotometry", ["photometer-blank-3d", "photometer-reading-3d", "photometer-transmittance-3d", "timed-reaction-3d",
@@ -967,8 +968,10 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // Record its pH Curve (M11, 2026-11-28) (test triage, 2026-11-28, group 9). S24-parts-1 (2026-12-14) added 15, 6
     // with a choice: Standardize a Titrant against a Weighed Solid's titrant bottle, standard's container, spatula, water
     // bottle, indicator and wash bottle. Calculate from Earlier Results has no jobs. Collect a Gas and Read its Volume
-    // added 6, 2 with a choice, as Collect a Gas in a Syringe: the acid's bottle and the weighing boat.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 122, all: 309 });
+    // added 6, 2 with a choice, as Collect a Gas in a Syringe: the acid's bottle and the weighing boat. S24-parts-2
+    // (2026-12-14) added 11, 3 with a choice, as Heat and Reweigh a Carbonate Mixture: the solid's container and the
+    // two recovery containers.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 125, all: 320 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {
