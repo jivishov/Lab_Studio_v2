@@ -5,6 +5,9 @@
   "title": "Exploring Acid-Base Titration Curves",
   "description": "Record the approved plan, prepare the burette with the titrant, then titrate 25 mL of the sample with no indicator, reading the pH after every addition until the curve has gone well past its steep change at equivalence and levelled off, and interpret the curve.",
   "audience": "Chemistry students",
+  "topic": "Acids and bases",
+  "minutes": 20,
+  "level": "Advanced",
   "learningGoals": [
     "Compare how strong and weak acid/base structure changes pH-volume titration curves.",
     "Determine an unknown molarity from equivalence stoichiometry.",

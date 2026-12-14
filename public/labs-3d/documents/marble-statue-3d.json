@@ -5,6 +5,9 @@
   "title": "How Long Will That Marble Statue Last?",
   "description": "Weigh marble chips, drop them into 2 M, 4 M and 6 M hydrochloric acid, collect the carbon dioxide in a gas syringe, record the volume every 5 s, and compare the initial rates.",
   "audience": "Chemistry students",
+  "topic": "Kinetics",
+  "minutes": 20,
+  "level": "Standard",
   "learningGoals": [
     "Weigh the marble and measure the acid the same way for every run, so the acid is the only thing that changes.",
     "Start a reaction at a known time zero and collect its gas safely in a gas syringe.",

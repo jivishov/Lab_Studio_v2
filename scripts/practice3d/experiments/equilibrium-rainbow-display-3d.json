@@ -5,6 +5,9 @@
   "title": "Equilibrium Rainbow Display",
   "description": "Make four equilibrium stocks, stress portions of each with concentration, removal, temperature and pressure changes, record the evidence, and set out a six-colour display from the tubes.",
   "audience": "Advanced high-school chemistry learners studying dynamic equilibrium, equilibrium expressions, and Le Châtelier responses.",
+  "topic": "Equilibrium",
+  "minutes": 30,
+  "level": "Advanced",
   "learningGoals": [
     "Predict and explain qualitative equilibrium shifts caused by concentration, removal, temperature, and pressure-volume changes.",
     "Prepare four of the source-stated stock systems with correct stated quantities, sequence, safety constraints, and approximation language.",

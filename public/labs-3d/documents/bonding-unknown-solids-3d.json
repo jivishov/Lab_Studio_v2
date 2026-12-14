@@ -5,6 +5,9 @@
   "title": "What's in That Bottle? Bonding in Unknown Solids",
   "description": "Test four known solids, one for each bond type, in water, in hexanes and dry; build a classifier from them; then classify four blind unknowns and match their identities once the teacher releases them.",
   "audience": "Chemistry students",
+  "topic": "Analysis and identification",
+  "minutes": 40,
+  "level": "Standard",
   "learningGoals": [
     "Design and obtain approval for a safe microscale panel of at least four qualitative and quantitative property tests.",
     "Use 4-6 known solids to build and validate an evidence-based flowchart for ionic, metallic, polar covalent, and nonpolar covalent solids.",

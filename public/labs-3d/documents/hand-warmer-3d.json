@@ -5,6 +5,9 @@
   "title": "Designing an Effective Hand Warmer",
   "description": "Find a foam cup calorimeter's heat capacity by mixing hot and cool water, then dissolve 5 g each of magnesium sulfate (twice), calcium chloride, ammonium nitrate and sodium acetate in 100 mL of water, read the highest or lowest temperature, and work out the heat each gave out or took in.",
   "audience": "Chemistry students",
+  "topic": "Thermochemistry",
+  "minutes": 45,
+  "level": "Standard",
   "learningGoals": [
     "Work out a calorimeter's heat capacity from the temperatures of hot and cool water mixed in it.",
     "Read a starting temperature and the highest or lowest temperature a dissolving solid reaches.",
