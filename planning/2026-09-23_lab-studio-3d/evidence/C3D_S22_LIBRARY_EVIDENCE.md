@@ -40,8 +40,10 @@ so and offers "Show every experiment". Nothing is stored: the search and filter 
 Colours are the theme tokens, so the HUD and Light themes both work, with no liquid colour in the page (G-9). The
 cards run from two columns on a tablet to four at 1536 px; there is no phone layout (G-12).
 
-**The switcher** in the top bar groups its experiments by topic in the same order ("Experiments · Kinetics", and so
-on), using the same grouping function.
+**The switcher** in the top bar, the list students use inside an experiment, groups its experiments by topic in the
+same order ("Experiments · Kinetics", and so on), using the same grouping function. Each experiment shows its minutes
+and level under its description ("About 20 min · Introductory"), and a search box above the list narrows the whole
+list, techniques included. Closing the switcher clears the search.
 
 ## How each value was chosen
 
@@ -98,7 +100,7 @@ then `npm run practice3d:build`.
 - Fingerprints: `UPDATE_GOLDEN=1 npx vitest run --config vite.config.ts src/studio3d/__tests__/goldenLabs.test.ts`
   left `golden/labs.json` unchanged, so the fields did not reach any compiled lab. No file `public/labs-3d/<id>.json`
   changed either; only `index.json` and the 22 shipped documents did.
-- Tests run: the new `library.test.tsx` (9 tests), and `acceptance`, `catalogue`, `connections`,
+- Tests run: the new `library.test.tsx` (11 tests, two of them on the switcher), and `acceptance`, `catalogue`, `connections`,
   `experimentDocument`, `goldenLabs`, `home`, `lab3d`, `milestoneB`, `shelfRoutes` and `share`. All pass. One
   assertion in `milestoneB` compares the shipped sulfate document with the Studio's saved copy and lists the known
   differences; the three new fields were added to that list.
@@ -106,6 +108,9 @@ then `npm run practice3d:build`.
   topic filter set to Acids and bases, and at 1024 × 768. No horizontal scroll and no console errors. The look found
   one fault, fixed before committing: when a card's title took two lines, the description showed part of a fourth
   line. Screenshots: `renders/S22_LIBRARY_HOME_1536.jpg` (HUD) and `renders/S22_LIBRARY_HOME_LIGHT_1536.jpg`.
+- A second look, at the switcher inside Determine Sulfate in Water at 1536 × 864, scrolled through the topics and
+  searched for "titration": no console errors. It found a doubled focus ring on the search box, fixed for both
+  search boxes.
 
 ## What was not done
 

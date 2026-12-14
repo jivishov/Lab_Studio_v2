@@ -35,14 +35,18 @@ const topicRank = (topic: string): number => {
 
 const words = (text: string): string[] => text.toLocaleLowerCase().split(/\s+/).filter(Boolean);
 
+/** Whether `text` holds every word of `query`, in any order, ignoring case; an empty query matches everything. */
+export const hasEveryWord = (text: string, query: string): boolean => {
+  const lower = text.toLocaleLowerCase();
+  return words(query).every((word) => lower.includes(word));
+};
+
 /** What the search looks in: the title, the description, the topic and the level. */
-const searchedText = (entry: Lab3DSummary): string =>
-  [entry.title, entry.description, entry.topic ?? "", entry.level ?? ""].join(" ").toLocaleLowerCase();
+const searchedText = (entry: Lab3DSummary): string => [entry.title, entry.description, entry.topic ?? "", entry.level ?? ""].join(" ");
 
 export const matchesFilter = (entry: Lab3DSummary, filter: LibraryFilter): boolean => {
   if (filter.topic !== ALL_TOPICS && topicOf(entry) !== filter.topic) return false;
-  const text = searchedText(entry);
-  return words(filter.query).every((word) => text.includes(word));
+  return hasEveryWord(searchedText(entry), filter.query);
 };
 
 /** The topics the entries have, in the library's order: the topic filter's choices. */
@@ -57,6 +61,10 @@ export const libraryGroups = (entries: readonly Lab3DSummary[], filter: LibraryF
   const shown = entries.filter((entry) => matchesFilter(entry, filter));
   return libraryTopics(shown).map((topic) => ({ topic, entries: shown.filter((entry) => topicOf(entry) === topic) }));
 };
+
+/** An experiment's minutes and level on one line, "About 20 min · Standard", or nothing when it has neither. */
+export const libraryMeta = (entry: Pick<Lab3DSummary, "minutes" | "level">): string | undefined =>
+  [minutesText(entry.minutes), entry.level].filter(Boolean).join(" · ") || undefined;
 
 /** "About 20 min", or nothing when the document gives no estimate. */
 export const minutesText = (minutes: number | undefined): string | undefined =>

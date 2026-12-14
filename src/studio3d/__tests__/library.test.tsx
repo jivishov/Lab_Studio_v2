@@ -5,7 +5,7 @@ import {
 } from "../experiment/document";
 import { experimentFingerprint, packShared, readShared } from "../experiment/share";
 import type { Lab3DSummary } from "../labs3dSetup";
-import { ALL_TOPICS, libraryGroups, libraryTopics, minutesText, NO_TOPIC } from "../library";
+import { ALL_TOPICS, libraryGroups, libraryMeta, libraryTopics, minutesText, NO_TOPIC } from "../library";
 import { readRepoJson } from "./support/publicFiles";
 
 // The 3D home page's library (S22-library, 2026-12-14): each shipped experiment's topic, minutes and level, carried
@@ -15,7 +15,11 @@ const index = readRepoJson("public/labs-3d/index.json") as Lab3DSummary[];
 const shippedDocument = (id: string) => readRepoJson(`public/labs-3d/documents/${id}.json`) as ExperimentDocument;
 
 vi.mock("../labs3d", () => ({ loadLab3DSummaries: () => Promise.resolve(index) }));
+vi.mock("../practice", () => ({
+  loadSimulations3D: () => Promise.resolve([{ id: "weighing", title: "Weigh a Sample", description: "Weigh by difference.", pack: 1 }]),
+}));
 const { ExperimentLibrary } = await import("../player/ExperimentLibrary");
+const { SimulationSwitcher } = await import("../player/SimulationSwitcher");
 
 afterEach(cleanup);
 
@@ -84,6 +88,9 @@ describe("grouping, searching and filtering", () => {
   it("says about how long, or nothing without an estimate", () => {
     expect(minutesText(20)).toBe("About 20 min");
     expect(minutesText(undefined)).toBeUndefined();
+    expect(libraryMeta({ minutes: 20, level: "Standard" })).toBe("About 20 min · Standard");
+    expect(libraryMeta({ level: "Advanced" })).toBe("Advanced");
+    expect(libraryMeta({})).toBeUndefined();
   });
 });
 
@@ -111,5 +118,33 @@ describe("the library on the 3D home page", () => {
     expect(within(library).queryAllByRole("link")).toHaveLength(0);
     fireEvent.click(within(library).getByRole("button", { name: "Show every experiment" }));
     await waitFor(() => expect(within(library).getAllByRole("link")).toHaveLength(index.length));
+  });
+});
+
+describe("the top bar's switcher", () => {
+  const openSwitcher = async () => {
+    render(<SimulationSwitcher currentId="weighing" title="Weigh a Sample" hasProgress={false} />);
+    fireEvent.click(screen.getByRole("button", { name: /Weigh a Sample/ }));
+    return screen.findByRole("dialog", { name: "3D simulations" });
+  };
+
+  it("lists the experiments under a heading per topic, each with its minutes and level", async () => {
+    const panel = await openSwitcher();
+    await waitFor(() => expect(within(panel).getAllByRole("button", { name: /^Experiments · / })).toHaveLength(index.length));
+    const sulfate = index.find((e) => e.id === "determine-sulfate-in-water")!;
+    const item = within(panel).getByRole("button", { name: `Experiments · ${sulfate.topic}, ${sulfate.title}` });
+    expect(item.textContent).toContain(`About ${sulfate.minutes} min · ${sulfate.level}`);
+    const headings = [...panel.querySelectorAll(".s3d-switcher__pack")].map((li) => li.textContent);
+    expect(headings).toEqual(["Pack 1", ...libraryTopics(index).map((topic) => `Experiments · ${topic}`)]);
+  });
+
+  it("narrows to what the search box matches, and says so when nothing does", async () => {
+    const panel = await openSwitcher();
+    await waitFor(() => expect(within(panel).getAllByRole("button", { name: /^Experiments · / })).toHaveLength(index.length));
+    fireEvent.change(within(panel).getByRole("searchbox", { name: "Search simulations" }), { target: { value: "redox peroxide" } });
+    expect(within(panel).getAllByRole("button").map((b) => b.getAttribute("aria-label")))
+      .toEqual(["Experiments · Redox, Determine Hydrogen Peroxide by Redox Titration"]);
+    fireEvent.change(within(panel).getByRole("searchbox", { name: "Search simulations" }), { target: { value: "no such thing" } });
+    expect(within(panel).getByRole("status").textContent).toContain("No simulation matches");
   });
 });

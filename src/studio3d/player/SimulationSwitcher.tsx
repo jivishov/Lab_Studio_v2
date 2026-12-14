@@ -1,18 +1,24 @@
 import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { loadLab3DSummaries } from "../labs3d";
-import { ALL_TOPICS, libraryGroups } from "../library";
+import { ALL_TOPICS, hasEveryWord, libraryGroups, libraryMeta } from "../library";
 import { loadSimulations3D, type Simulation3D } from "../practice";
 import { studio3DRouteHash } from "../routes3d";
 import { Icon } from "../ui/Icon";
 
 /** A switcher entry: a technique or practice version (`#/3d/technique/<id>`), or a 3D experiment (`#/3d/play/<id>`). */
-type Simulation = Pick<Simulation3D, "id" | "title" | "description"> & { group: string; hash: string };
+type Simulation = Pick<Simulation3D, "id" | "title" | "description"> & {
+  group: string;
+  hash: string;
+  /** An experiment's minutes and level (S22-library), under its description. */
+  meta?: string;
+};
 
 /**
  * The 3D simulations a learner can move between: Pack 1's techniques in catalogue order, then each
  * later pack's practice versions (Pack 2 decision 1A, 2026-10-05), under a heading per pack; then the
  * 3D experiments (D8, 2026-10-10) under "Experiments", a heading per topic in the home page's order since there are
- * 22 of them (S22-library, 2026-12-14). An experiment list that cannot be read leaves the techniques listed.
+ * 22 of them (S22-library, 2026-12-14), each with its minutes and level. An experiment list that cannot be read
+ * leaves the techniques listed. A search box above the list narrows it.
  */
 const loadSimulations = async (): Promise<Simulation[]> => {
   const [techniques, labs] = await Promise.all([loadSimulations3D(), loadLab3DSummaries().catch(() => [])]);
@@ -20,7 +26,7 @@ const loadSimulations = async (): Promise<Simulation[]> => {
     ...techniques.map((t) => ({ id: t.id, title: t.title, description: t.description, group: `Pack ${t.pack}${t.pack > 1 ? " · practice" : ""}`,
       hash: studio3DRouteHash({ view: "technique", techniqueId: t.id }) })),
     ...libraryGroups(labs, { query: "", topic: ALL_TOPICS }).flatMap(({ topic, entries }) => entries.map((lab) => ({
-      id: lab.id, title: lab.title, description: lab.description, group: `Experiments · ${topic}`,
+      id: lab.id, title: lab.title, description: lab.description, group: `Experiments · ${topic}`, meta: libraryMeta(lab),
       hash: studio3DRouteHash({ view: "play", labId: lab.id }) }))),
   ];
 };
@@ -39,6 +45,7 @@ export const SimulationSwitcher = ({ currentId, title, hasProgress, onLeave }: {
   const [open, setOpen] = useState(false);
   const [simulations, setSimulations] = useState<Simulation[]>([]);
   const [leaving, setLeaving] = useState<Simulation>();
+  const [query, setQuery] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -62,6 +69,7 @@ export const SimulationSwitcher = ({ currentId, title, hasProgress, onLeave }: {
   const close = () => {
     setOpen(false);
     setLeaving(undefined);
+    setQuery("");
   };
   const go = (simulation: Simulation) => {
     onLeave?.();
@@ -85,7 +93,9 @@ export const SimulationSwitcher = ({ currentId, title, hasProgress, onLeave }: {
     items[(at + (event.key === "ArrowDown" ? 1 : items.length - 1)) % items.length]?.focus();
     event.preventDefault();
   };
-  const groups = [...new Set(simulations.map((simulation) => simulation.group))];
+  const shown = simulations.filter((simulation) =>
+    hasEveryWord([simulation.title, simulation.description, simulation.group, simulation.meta ?? ""].join(" "), query));
+  const groups = [...new Set(shown.map((simulation) => simulation.group))];
 
   return (
     <div className="s3d-switcher" ref={rootRef} onKeyDown={onKey}>
@@ -106,11 +116,18 @@ export const SimulationSwitcher = ({ currentId, title, hasProgress, onLeave }: {
               </div>
             </div>
           ) : (
+            <>
+            <label className="s3d-input s3d-switcher__search">
+              <Icon name="search" size={14} />
+              <input type="search" value={query} placeholder="Search simulations" aria-label="Search simulations"
+                onChange={(event) => setQuery(event.target.value)} />
+            </label>
+            {shown.length === 0 ? <p className="s3d-switcher__none" role="status">No simulation matches “{query.trim()}”.</p> : null}
             <ul className="s3d-switcher__list" ref={listRef}>
               {groups.map((group) => (
                 <Fragment key={group}>
                   {groups.length > 1 ? <li className="s3d-switcher__pack" aria-hidden="true">{group}</li> : null}
-                  {simulations.filter((simulation) => simulation.group === group).map((simulation, index) => {
+                  {shown.filter((simulation) => simulation.group === group).map((simulation, index) => {
                     const current = simulation.id === currentId;
                     return (
                       <li key={simulation.id}>
@@ -120,6 +137,7 @@ export const SimulationSwitcher = ({ currentId, title, hasProgress, onLeave }: {
                           <span className="s3d-switcher__text">
                             <span className="s3d-switcher__name">{simulation.title}</span>
                             <span className="s3d-switcher__desc">{simulation.description}</span>
+                            {simulation.meta ? <span className="s3d-switcher__meta">{simulation.meta}</span> : null}
                           </span>
                           {current ? <span className="s3d-switcher__here"><Icon name="check" size={14} />Open</span> : <Icon name="arrow-right" size={16} className="s3d-switcher__go" />}
                         </button>
@@ -129,6 +147,7 @@ export const SimulationSwitcher = ({ currentId, title, hasProgress, onLeave }: {
                 </Fragment>
               ))}
             </ul>
+            </>
           )}
         </div>
       ) : null}
