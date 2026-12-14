@@ -8,6 +8,7 @@ import { ProvenanceChip } from "../ui/ProvenanceChip";
 import { PartJourney } from "./PartJourney";
 import { Player3D } from "./Player3D";
 import { SimulationSwitcher } from "./SimulationSwitcher";
+import { TeacherNotes } from "./TeacherNotes";
 
 /**
  * `#/3d/play/:labId` (D8, decided 2026-10-10; `proposals/D8_EXPERIMENT_ASSEMBLY.md`, "E0 design" §4–§5):
@@ -96,6 +97,7 @@ export const Lab3DRoute = ({ labId }: { labId: string }) => {
           <h1 id="s3d-gate-title">{summary.title}</h1>
           <p>{summary.description}</p>
           <PartJourney parts={summary.parts} nodes={nodes} partOf={preview.parts} />
+          <TeacherNotes summary={summary} />
           {!readiness.ready ? (
             <>
               <p className="s3d-note">Not yet in 3D: {readiness.missing.join(", ")}.</p>
