@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-f1ec2ee5",
+  "version": "catalogue-fnv1a-0bc1f578",
   "parts": [
     {
       "schemaVersion": 1,
@@ -10427,6 +10427,11 @@
           "id": "extreme",
           "label": "which temperature is read: highest, or lowest for a solid that cools the water",
           "defaultValue": "highest"
+        },
+        {
+          "id": "liquid",
+          "label": "the liquid in the cup, as the steps name it (\"hydrochloric acid\")",
+          "defaultValue": "water"
         }
       ],
       "materials": [],
@@ -10596,14 +10601,42 @@
         }
       ],
       "templates": {
+        "actions/#measure-water/label": "Measure the {{word.liquid}}",
+        "actions/#measure-water/stateChanges/0": "Measure the {{word.liquid}}: changes the named equipment and contents only.",
+        "actions/#measure-water/feedback/success": "The {{word.liquid}} is measured.",
+        "actions/#measure-water/interaction/accessibleLabel": "Measure the {{word.liquid}}",
+        "actions/#pour-water/label": "Pour the {{word.liquid}} into the calorimeter",
+        "actions/#pour-water/stateChanges/0": "Pour the {{word.liquid}} into the calorimeter: changes the named equipment and contents only.",
+        "actions/#pour-water/feedback/success": "The {{word.liquid}} is in the calorimeter.",
+        "actions/#pour-water/interaction/accessibleLabel": "Pour the {{word.liquid}} into the calorimeter",
+        "actions/#stir/feedback/success": "The {{word.liquid}} is stirring gently, without splashing.",
+        "actions/#thermometer-in/feedback/success": "The probe's tip is in the {{word.liquid}}, clear of the cup's wall and floor.",
+        "actions/#calculate-heat/label": "Heat the {{word.liquid}} and cup took in",
+        "actions/#calculate-heat/parameters/inputLabel": "Heat the {{word.liquid}} and cup took in (J)",
+        "actions/#calculate-heat/stateChanges/0": "Heat the {{word.liquid}} and cup took in: changes the named equipment and contents only.",
+        "actions/#calculate-heat/interaction/accessibleLabel": "Heat the {{word.liquid}} and cup took in",
+        "actions/#calculate-heat/formula/inputs/volume/label": "the {{word.liquid}}'s volume",
         "process/nodes/#calorimeter-on-stirrer-node/description": "With the heat off, stand the {{noun.calorimeter-1}} on the {{noun.hot-plate-stirrer-1}}'s top.",
-        "process/nodes/#measure-water-node/description": "Pour distilled water into the {{noun.graduated-cylinder-1}} up to the {{config.waterVolumeMl}} mL line.",
+        "process/nodes/#measure-water-node/title": "Measure the {{word.liquid}}",
+        "process/nodes/#measure-water-node/description": "Pour {{item.water-bottle-1}} into the {{noun.graduated-cylinder-1}} up to the {{config.waterVolumeMl}} mL line.",
+        "process/nodes/#measure-water-node/validation/#measure-water-node-done/label": "Measure the {{word.liquid}} was recorded.",
+        "process/nodes/#measure-water-node/feedback/success": "Measure the {{word.liquid}} complete.",
+        "process/nodes/#measure-water-node/feedback/retry": "Review Measure the {{word.liquid}} and try again.",
+        "process/nodes/#pour-water-node/title": "Pour in the {{word.liquid}}",
         "process/nodes/#pour-water-node/description": "Pour all of it into the {{noun.calorimeter-1}}'s inner cup.",
-        "process/nodes/#thermometer-in-node/description": "Push the {{noun.probe-thermometer-1}} through the hole in the cover until its tip is in the water, clear of the cup's wall and floor.",
-        "process/nodes/#add-solid-node/description": "Lift the cover a little and tip all of the {{word.solid}} from the weighing boat into the water at once, then put the cover back. Keep stirring.",
+        "process/nodes/#pour-water-node/feedback/success": "Pour in the {{word.liquid}} complete.",
+        "process/nodes/#pour-water-node/feedback/retry": "Review Pour in the {{word.liquid}} and try again.",
+        "process/nodes/#stir-node/description": "Drop the stir bar into the {{word.liquid}}, put the cover on, and set the stirrer to a gentle speed that does not splash. The heat stays off.",
+        "process/nodes/#thermometer-in-node/description": "Push the {{noun.probe-thermometer-1}} through the hole in the cover until its tip is in the {{word.liquid}}, clear of the cup's wall and floor.",
+        "process/nodes/#add-solid-node/description": "Lift the cover a little and tip all of the {{word.solid}} from the weighing boat into the {{word.liquid}} at once, then put the cover back. Keep stirring.",
         "process/nodes/#read-extreme-node/description": "Watch the probe's window: the temperature changes, turns, and drifts back. Find the {{word.extreme}} temperature it reached.",
         "process/nodes/#record-extreme-node/description": "Write down the {{word.extreme}} temperature, to 0.1 °C.",
-        "process/nodes/#calculate-change-node/description": "Work out the temperature change: the {{word.extreme}} temperature minus the starting temperature, in °C. It is negative when the water cooled.",
+        "process/nodes/#calculate-change-node/description": "Work out the temperature change: the {{word.extreme}} temperature minus the starting temperature, in °C. It is negative when the {{word.liquid}} cooled.",
+        "process/nodes/#calculate-heat-node/title": "Heat the {{word.liquid}} and cup took in",
+        "process/nodes/#calculate-heat-node/description": "Work out the heat the {{word.liquid}} and the cup took in: (the {{word.liquid}}'s mass, 1.00 g per mL, × 4.184 J/(g·°C) + the calorimeter's heat capacity) × the temperature change, in J. The dissolving gave out that much heat; when it is negative, the dissolving took heat in from the {{word.liquid}}.",
+        "process/nodes/#calculate-heat-node/validation/#calculate-heat-node-done/label": "Heat the {{word.liquid}} and cup took in was submitted.",
+        "process/nodes/#calculate-heat-node/feedback/success": "Heat the {{word.liquid}} and cup took in complete.",
+        "process/nodes/#calculate-heat-node/feedback/retry": "Review Heat the {{word.liquid}} and cup took in and try again.",
         "process/nodes/#thermometer-out-node/description": "Pull the {{noun.probe-thermometer-1}} out of the cover, rinse its tip, and lay it on the bench.",
         "process/nodes/#empty-calorimeter-node/description": "Lift the {{noun.calorimeter-1}} off the stirrer, take out the stir bar, and pour the solution down the sink with plenty of water, as your teacher directs. Rinse and dry the inner cup."
       }
@@ -11380,6 +11413,485 @@
         "process/nodes/#seat-stopper-node/description": "At once, push the {{noun.delivery-stopper-1}} firmly into the flask's neck, so the gas goes along the tube into the syringe.",
         "process/nodes/#remove-stopper-node/description": "Take the {{noun.delivery-stopper-1}} out of the flask and set it on the bench.",
         "process/nodes/#clear-flask-node/description": "Lift the {{noun.reaction-flask-1}} off the seat and set it aside, and push the syringe's plunger back to 0 mL for the next run."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "heat-to-constant-mass",
+      "generic": true,
+      "title": "Heat a Solid to Constant Mass",
+      "description": "Heat any weighed solid over a blue flame, lid askew, then cool and reweigh it to constant mass; it hands on its weighings.",
+      "family": "thermal-decomposition",
+      "basedOn": "thermal-decomposition-mass-loss",
+      "techniqueId": "heat-to-constant-mass-practice",
+      "file": "heat-to-constant-mass-practice.json",
+      "composable": false,
+      "jobs": [
+        {
+          "itemId": "heat-safe-pad-1",
+          "label": "the pad the hot crucible cools on",
+          "kind": "heat-safe-pad",
+          "allowedKinds": [
+            "heat-safe-pad"
+          ]
+        },
+        {
+          "itemId": "analytical-balance-a",
+          "label": "the balance every weighing is made on",
+          "kind": "analytical-balance",
+          "allowedKinds": [
+            "analytical-balance"
+          ]
+        },
+        {
+          "itemId": "analytical-balance-b",
+          "label": "the second balance, which the student leaves alone",
+          "kind": "analytical-balance",
+          "allowedKinds": [
+            "analytical-balance"
+          ]
+        },
+        {
+          "itemId": "crucible-with-lid-1",
+          "label": "the crucible and lid the solid is heated in",
+          "kind": "crucible-with-lid",
+          "allowedKinds": [
+            "crucible-with-lid"
+          ]
+        },
+        {
+          "itemId": "working-sample-portion-1",
+          "label": "the container of solid issued to the student",
+          "kind": "small-vial",
+          "allowedKinds": [
+            "reagent-bottle",
+            "sample-bottle",
+            "small-vial"
+          ]
+        },
+        {
+          "itemId": "ring-stand-1",
+          "label": "the ring stand that holds the crucible over the flame",
+          "kind": "ring-stand",
+          "allowedKinds": [
+            "ring-stand"
+          ]
+        },
+        {
+          "itemId": "clay-triangle-1",
+          "label": "the clay triangle the crucible stands in",
+          "kind": "clay-triangle",
+          "allowedKinds": [
+            "clay-triangle"
+          ]
+        },
+        {
+          "itemId": "bunsen-burner-1",
+          "label": "the burner",
+          "kind": "bunsen-burner",
+          "allowedKinds": [
+            "bunsen-burner"
+          ]
+        },
+        {
+          "itemId": "crucible-tongs-1",
+          "label": "the tongs for the hot crucible",
+          "kind": "crucible-tongs",
+          "allowedKinds": [
+            "crucible-tongs"
+          ]
+        },
+        {
+          "itemId": "unused-sample-recovery-1",
+          "label": "the labelled container for the unheated solid left over",
+          "excludes": [
+            {
+              "kind": "waste-beaker",
+              "reason": "A waste beaker holds what is thrown away; this container keeps material for reuse."
+            },
+            {
+              "kind": "side-arm-filter-flask",
+              "reason": "A filter flask's side arm stays open; it is not a container to keep a solid in."
+            }
+          ],
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        },
+        {
+          "itemId": "heated-product-recovery-1",
+          "label": "the labelled container for the heated product",
+          "excludes": [
+            {
+              "kind": "waste-beaker",
+              "reason": "A waste beaker holds what is thrown away; this container keeps material for reuse."
+            },
+            {
+              "kind": "side-arm-filter-flask",
+              "reason": "A filter flask's side arm stays open; it is not a container to keep a solid in."
+            }
+          ],
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "solid",
+          "label": "the solid heated, as the steps name it (\"the hydrate\")",
+          "defaultValue": "carbonate mixture"
+        },
+        {
+          "id": "product",
+          "label": "what the crucible holds once heated, as its label names it",
+          "defaultValue": "Sodium carbonate residue"
+        }
+      ],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "crucibleMassG",
+          "label": "Empty crucible and lid's mass",
+          "unit": "g",
+          "help": "What the balance shows for the clean, dry, cool crucible with its lid.",
+          "valueType": "number",
+          "defaultValue": 25
+        },
+        {
+          "slot": "issuedMassG",
+          "label": "Solid issued (the model's value)",
+          "unit": "g",
+          "help": "Only when the part is played alone: the solid the container starts with. The planned sample must not be more.",
+          "valueType": "number",
+          "defaultValue": 2.5
+        },
+        {
+          "slot": "sampleMassG",
+          "label": "Planned sample mass",
+          "unit": "g",
+          "help": "About this much solid is tapped into the crucible; the student's own weighings are what any calculation reads.",
+          "valueType": "number",
+          "defaultValue": 2
+        },
+        {
+          "slot": "residueMassG",
+          "label": "Residue after heating (the model's value)",
+          "unit": "g",
+          "help": "What the sample weighs once heating has driven off all it loses; both cooled weighings show it. Work it out from the planned sample and the equation. The default, 1.557 g from 2.000 g, is the carbonate part's mixture of 60 % sodium hydrogen carbonate.",
+          "valueType": "number",
+          "defaultValue": 1.557
+        },
+        {
+          "slot": "warmMinutes",
+          "label": "Gentle warming",
+          "unit": "min",
+          "help": "How long the crucible is warmed gently, lid askew, before the heating.",
+          "valueType": "number",
+          "defaultValue": 2
+        },
+        {
+          "slot": "heatingMinutes",
+          "label": "Each heating",
+          "unit": "min",
+          "help": "The two heatings last the same time.",
+          "valueType": "number",
+          "defaultValue": 10
+        },
+        {
+          "slot": "heatingIntensity",
+          "label": "Heating strength",
+          "help": "Moderate or strong; only a strong heating makes the crucible glow.",
+          "valueType": "string",
+          "defaultValue": "strong"
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "empty-crucible-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the empty crucible and lid's mass",
+          "actionId": "read-empty-crucible"
+        },
+        {
+          "name": "loaded-crucible-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the crucible, lid and solid's mass",
+          "actionId": "read-loaded-crucible"
+        },
+        {
+          "name": "cooled-cycle-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the crucible, lid and residue's mass after the first heating",
+          "actionId": "read-first-cycle"
+        },
+        {
+          "name": "final-cooled-crucible-mass",
+          "kind": "measurement",
+          "unit": "g",
+          "label": "the crucible, lid and residue's mass at constant mass",
+          "actionId": "read-final"
+        }
+      ],
+      "handsOn": {
+        "receives": "working-sample-portion-1",
+        "passes": "heated-product-recovery-1"
+      },
+      "capacity": [],
+      "values": {},
+      "presets": [
+        {
+          "id": "heat-to-constant-mass-3d",
+          "composable": true,
+          "choices": {
+            "dropSlots": [
+              "issuedMassG"
+            ]
+          },
+          "file": "heat-to-constant-mass-3d.json",
+          "settings": [
+            "crucibleMassG",
+            "sampleMassG",
+            "residueMassG",
+            "warmMinutes",
+            "heatingMinutes",
+            "heatingIntensity"
+          ],
+          "needs": [],
+          "results": [
+            "empty-crucible-mass",
+            "loaded-crucible-mass",
+            "cooled-cycle-mass",
+            "final-cooled-crucible-mass"
+          ]
+        }
+      ],
+      "templates": {
+        "actions/#add-sample/label": "Tap the {{word.solid}} into the crucible",
+        "actions/#add-sample/parameters/targetLabel": "Crucible containing the {{word.solid}}",
+        "actions/#add-sample/stateChanges/0": "Tap the {{word.solid}} into the crucible: changes the named equipment and contents only.",
+        "actions/#add-sample/feedback/success": "The {{word.solid}} is in the crucible.",
+        "actions/#add-sample/interaction/accessibleLabel": "Tap the {{word.solid}} into the crucible",
+        "actions/#read-loaded-crucible/parameters/inputLabel": "Balance display for the crucible, lid and {{word.solid}} (g)",
+        "actions/#record-loaded-crucible/parameters/label": "Crucible, lid and {{word.solid}}",
+        "actions/#return-unused-mixture/label": "Return the rest to its labelled {{noun.unused-sample-recovery-1}}",
+        "actions/#return-unused-mixture/stateChanges/0": "Return the rest to its labelled {{noun.unused-sample-recovery-1}}: changes the named equipment and contents only.",
+        "actions/#return-unused-mixture/feedback/success": "The unheated {{word.solid}} left over is in its labelled {{noun.unused-sample-recovery-1}}.",
+        "actions/#return-unused-mixture/interaction/accessibleLabel": "Return the rest to its labelled {{noun.unused-sample-recovery-1}}",
+        "actions/#warm-gently/label": "Warm the {{word.solid}} gently with the lid askew",
+        "actions/#warm-gently/stateChanges/0": "Warm the {{word.solid}} gently with the lid askew: changes the named equipment and contents only.",
+        "actions/#warm-gently/feedback/success": "The {{word.solid}} is warm.",
+        "actions/#warm-gently/interaction/accessibleLabel": "Warm the {{word.solid}} gently with the lid askew",
+        "actions/#heat-mixture/label": "Heat the {{word.solid}}",
+        "actions/#heat-mixture/parameters/productLabel": "{{word.product}}",
+        "actions/#heat-mixture/stateChanges/0": "Heat the {{word.solid}}: changes the named equipment and contents only.",
+        "actions/#heat-mixture/interaction/accessibleLabel": "Heat the {{word.solid}}",
+        "actions/#recover-product/label": "Tip the product into its labelled {{noun.heated-product-recovery-1}}",
+        "actions/#recover-product/stateChanges/0": "Tip the product into its labelled {{noun.heated-product-recovery-1}}: changes the named equipment and contents only.",
+        "actions/#recover-product/feedback/success": "The product is in its labelled {{noun.heated-product-recovery-1}}.",
+        "actions/#recover-product/interaction/accessibleLabel": "Tip the product into its labelled {{noun.heated-product-recovery-1}}",
+        "process/nodes/#add-sample-node/title": "Add the {{word.solid}}",
+        "process/nodes/#add-sample-node/description": "With the crucible on the pan, tap about {{config.sampleMassG}} g of the {{word.solid}} from its {{noun.working-sample-portion-1}} into the crucible.",
+        "process/nodes/#add-sample-node/feedback/success": "Add the {{word.solid}} complete.",
+        "process/nodes/#add-sample-node/feedback/retry": "Review Add the {{word.solid}} and try again.",
+        "process/nodes/#read-loaded-crucible-node/description": "Read the balance and enter the crucible, lid and {{word.solid}}'s mass.",
+        "process/nodes/#return-unused-mixture-node/title": "Return the unused {{word.solid}}",
+        "process/nodes/#return-unused-mixture-node/description": "Tip what is left in the {{noun.working-sample-portion-1}} into the {{noun.unused-sample-recovery-1}} labelled \"{{label.unused-sample-recovery-1}}\". Unheated {{word.solid}} and heated product go to separate labelled {{noun.unused-sample-recovery-1}}s.",
+        "process/nodes/#return-unused-mixture-node/feedback/success": "Return the unused {{word.solid}} complete.",
+        "process/nodes/#return-unused-mixture-node/feedback/retry": "Review Return the unused {{word.solid}} and try again.",
+        "process/nodes/#warm-gently-node/title": "Warm the {{word.solid}} gently with the lid askew",
+        "process/nodes/#warm-gently-node/validation/#warm-gently-node-done/label": "Warm the {{word.solid}} gently with the lid askew was completed.",
+        "process/nodes/#warm-gently-node/feedback/success": "Warm the {{word.solid}} gently with the lid askew complete.",
+        "process/nodes/#warm-gently-node/feedback/retry": "Review Warm the {{word.solid}} gently with the lid askew and try again.",
+        "process/nodes/#heat-mixture-node/title": "Heat the {{word.solid}}",
+        "process/nodes/#heat-mixture-node/validation/#heat-mixture-node-done/label": "Heat the {{word.solid}} was completed.",
+        "process/nodes/#heat-mixture-node/feedback/success": "Heat the {{word.solid}} complete.",
+        "process/nodes/#heat-mixture-node/feedback/retry": "Review Heat the {{word.solid}} and try again.",
+        "process/nodes/#recover-product-node/description": "Tip the cool product into the {{noun.heated-product-recovery-1}} labelled \"{{label.heated-product-recovery-1}}\"."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "cool-trial",
+      "generic": true,
+      "title": "Cool an Equilibrium Mixture",
+      "description": "A small portion of a stock in a test tube, stood in an ice-water bath as a stress.",
+      "family": "equilibrium",
+      "basedOn": "equilibrium-rainbow-inquiry",
+      "techniqueId": "cool-trial-3d",
+      "file": "cool-trial-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "stock-beaker-1",
+          "label": "the beaker of stock",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "trial-tube-1",
+          "label": "the trial's test tube",
+          "kind": "test-tube",
+          "allowedKinds": [
+            "test-tube"
+          ]
+        },
+        {
+          "itemId": "cold-bath-1",
+          "label": "the cold bath",
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-250ml"
+          ]
+        },
+        {
+          "itemId": "thermometer-1",
+          "label": "the thermometer",
+          "kind": "thermometer",
+          "allowedKinds": [
+            "thermometer"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "bath",
+          "label": "the cold bath, as the steps name it",
+          "defaultValue": "ice-water bath"
+        },
+        {
+          "id": "resultLabel",
+          "label": "what the mixture is called after the stress",
+          "defaultValue": "cooled cobalt-chloride trial"
+        },
+        {
+          "id": "stressNote",
+          "label": "what the stress does, in the notebook",
+          "defaultValue": "Cooling the stated endothermic equilibrium qualitatively favors the pink hydrated cobalt complex; no temperature threshold or equilibrium constant is assigned."
+        }
+      ],
+      "materials": [
+        {
+          "id": "mixture",
+          "label": "the stock",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "Cobalt chloride in ethanol",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "equilibrium-violet",
+            "volumeMl": 25
+          },
+          "items": [
+            "stock-beaker-1"
+          ]
+        },
+        {
+          "id": "bath",
+          "label": "the cold water",
+          "type": "contents",
+          "accepts": [
+            "liquid"
+          ],
+          "defaultValue": {
+            "kind": "liquid",
+            "label": "Ice-water bath",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-liquid",
+            "volumeMl": 180
+          },
+          "items": [
+            "cold-bath-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "portionVolumeMl",
+          "label": "Stock in the trial tube",
+          "unit": "mL",
+          "min": 0,
+          "help": "The shipped lab says a small portion and names no volume; 3 mL is the 3D default (C39).",
+          "valueType": "number",
+          "defaultValue": 3
+        },
+        {
+          "slot": "systemId",
+          "label": "Which equilibrium system this is",
+          "help": "As the shipped lab names it, such as bromothymol-blue or iron-thiocyanate.",
+          "valueType": "string",
+          "defaultValue": "cobalt-chloride"
+        },
+        {
+          "slot": "stressType",
+          "label": "The kind of stress",
+          "help": "concentration, temperature or stock-preparation, as the shipped lab names it.",
+          "valueType": "string",
+          "defaultValue": "temperature"
+        },
+        {
+          "slot": "resultLook",
+          "label": "How the mixture looks after the stress",
+          "help": "The shipped lab's colour state, such as equilibrium-yellow.",
+          "valueType": "string",
+          "defaultValue": "equilibrium-pink"
+        },
+        {
+          "slot": "resultColour",
+          "label": "The colour's name",
+          "help": "The plain colour the display counts, such as yellow.",
+          "valueType": "string",
+          "defaultValue": "pink"
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "trial-tube-1",
+          "slots": [
+            "portionVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#stock-beaker-1/label": "{{material.mixture}}",
+        "initialState/equipment/#cold-bath-1/label": "{{material.bath}}",
+        "actions/#cool-in-bath/label": "Stand the test tube in the {{word.bath}}",
+        "actions/#cool-in-bath/parameters/resultLabel": "{{word.resultLabel}}",
+        "actions/#cool-in-bath/parameters/note": "{{word.stressNote}}",
+        "actions/#cool-in-bath/stateChanges/0": "Stand the test tube in the {{word.bath}}: changes the named equipment and contents only.",
+        "actions/#cool-in-bath/feedback/success": "The tube is in the {{word.bath}} and the colour is seen.",
+        "actions/#cool-in-bath/interaction/accessibleLabel": "Stand the test tube in the {{word.bath}}",
+        "process/nodes/#place-thermometer-node/description": "Set the {{item.thermometer-1}} on the bench by the {{item.cold-bath-1}} so you can check the bath's temperature.",
+        "process/nodes/#take-portion-node/description": "Pour about {{config.portionVolumeMl}} mL of the {{item.stock-beaker-1}} into the clean {{item.trial-tube-1}}. Keep the rest of the stock for the other trials.",
+        "process/nodes/#cool-in-bath-node/title": "Stand the test tube in the {{word.bath}}",
+        "process/nodes/#cool-in-bath-node/description": "Stand the {{item.trial-tube-1}} in the {{item.cold-bath-1}} and watch its colour. {{word.stressNote}}",
+        "process/nodes/#cool-in-bath-node/feedback/success": "Stand the test tube in the {{word.bath}} complete.",
+        "process/nodes/#cool-in-bath-node/feedback/retry": "Review Stand the test tube in the {{word.bath}} and try again."
       }
     }
   ]

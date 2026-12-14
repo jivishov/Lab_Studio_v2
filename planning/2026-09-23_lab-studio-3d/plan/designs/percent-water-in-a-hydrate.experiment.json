@@ -3,11 +3,11 @@
   "formatVersion": 1,
   "id": "percent-water-in-a-hydrate",
   "title": "Percent Water in a Hydrate",
-  "description": "Heat a weighed sample of blue copper(II) sulfate pentahydrate to constant mass, watch it turn white as its water leaves, and work out the percent of water and the number of waters per formula unit. Draft: the heating part still names the solid a carbonate mixture and works out a carbonate composition (gap G6).",
+  "description": "Heat a weighed sample of blue copper(II) sulfate pentahydrate to constant mass, watch it turn white as its water leaves, and work out the percent of water and the number of waters per formula unit.",
   "audience": "Introductory chemistry students",
-  "topic": "Stoichiometry",
+  "topic": "Stoichiometry and gravimetry",
   "minutes": 45,
-  "level": "introductory",
+  "level": "Introductory",
   "learningGoals": [
     "Heat a hydrate to constant mass safely, with the lid askew and tongs for the hot crucible",
     "Find the mass of water lost by difference, on one balance",
@@ -189,7 +189,7 @@
     {
       "instanceId": "heat-hydrate",
       "title": "Heat the hydrate to constant mass",
-      "part": "thermal-decomposition-mass-loss-3d",
+      "part": "heat-to-constant-mass-3d",
       "items": {
         "heat-safe-pad-1": "heat-safe-pad-1",
         "analytical-balance-a": "analytical-balance-a",
@@ -220,6 +220,200 @@
           "setup": "heatingMinutes"
         },
         "heatingIntensity": "moderate"
+      },
+      "words": {
+        "solid": "hydrate",
+        "product": "Anhydrous copper(II) sulfate"
+      }
+    },
+    {
+      "instanceId": "percent-water",
+      "part": "result-calculation-3d",
+      "title": "Work out the percent of water",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "heat-hydrate",
+            "output": "empty-crucible-mass"
+          }
+        },
+        "secondMeasurementId": {
+          "from": {
+            "part": "heat-hydrate",
+            "output": "loaded-crucible-mass"
+          }
+        },
+        "thirdMeasurementId": {
+          "from": {
+            "part": "heat-hydrate",
+            "output": "final-cooled-crucible-mass"
+          }
+        },
+        "calculationTolerance": 0.1
+      },
+      "words": {
+        "step": "Work out the percent of water",
+        "question": "Mass of water = loaded crucible − crucible after heating. Mass of hydrate = loaded crucible − empty crucible. Percent water = mass of water ÷ mass of hydrate × 100. Enter it.",
+        "inputLabel": "Percent water (%)",
+        "done": "The percent of water is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "input": "loaded"
+                    },
+                    {
+                      "input": "final"
+                    }
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "input": "loaded"
+                    },
+                    {
+                      "input": "empty"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "number": 100
+            }
+          ]
+        },
+        "inputs": {
+          "empty": {
+            "need": "firstMeasurementId",
+            "label": "the empty crucible and lid's mass"
+          },
+          "loaded": {
+            "need": "secondMeasurementId",
+            "label": "the loaded crucible and lid's mass"
+          },
+          "final": {
+            "need": "thirdMeasurementId",
+            "label": "the crucible, lid and residue's mass at constant mass"
+          }
+        },
+        "unit": "%"
+      }
+    },
+    {
+      "instanceId": "waters-per-formula",
+      "part": "result-calculation-3d",
+      "title": "Work out the waters per formula unit",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "heat-hydrate",
+            "output": "empty-crucible-mass"
+          }
+        },
+        "secondMeasurementId": {
+          "from": {
+            "part": "heat-hydrate",
+            "output": "loaded-crucible-mass"
+          }
+        },
+        "thirdMeasurementId": {
+          "from": {
+            "part": "heat-hydrate",
+            "output": "final-cooled-crucible-mass"
+          }
+        },
+        "calculationTolerance": 0.05
+      },
+      "words": {
+        "step": "Work out the waters per formula unit",
+        "question": "Moles of water = mass of water ÷ 18.0153 g/mol. Moles of CuSO4 = (crucible after heating − empty crucible) ÷ 159.61 g/mol. Divide the moles of water by the moles of CuSO4 and enter the ratio to two decimal places.",
+        "inputLabel": "Moles of water per mole of CuSO4",
+        "done": "The ratio is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "input": "loaded"
+                    },
+                    {
+                      "input": "final"
+                    }
+                  ]
+                },
+                {
+                  "constant": "waterMolarMass"
+                }
+              ]
+            },
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "input": "final"
+                    },
+                    {
+                      "input": "empty"
+                    }
+                  ]
+                },
+                {
+                  "constant": "copperSulfateMolarMass"
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": {
+          "empty": {
+            "need": "firstMeasurementId",
+            "label": "the empty crucible and lid's mass"
+          },
+          "loaded": {
+            "need": "secondMeasurementId",
+            "label": "the loaded crucible and lid's mass"
+          },
+          "final": {
+            "need": "thirdMeasurementId",
+            "label": "the crucible, lid and residue's mass at constant mass"
+          }
+        },
+        "constants": {
+          "waterMolarMass": {
+            "value": 18.0153,
+            "label": "Molar mass of water (g/mol)",
+            "source": "The runtime's own value, WATER_MOLAR_MASS_G_MOL in src/runtime/calculations.ts"
+          },
+          "copperSulfateMolarMass": {
+            "value": 159.61,
+            "label": "Molar mass of anhydrous copper(II) sulfate, CuSO4 (g/mol)",
+            "source": "IUPAC atomic weights of the elements 2007: 63.546 + 32.065 + 4 × 15.9994 = 159.6086, rounded to 159.61 as the step text gives it. Copper 63.546 is cited from memory (not yet in src/studio3d/chemistry/atomicMasses.json); sulfur and oxygen are in that file."
+          }
+        },
+        "unit": "mol/mol"
       }
     }
   ],
@@ -255,7 +449,7 @@
     },
     {
       "id": "after-heating",
-      "title": "Work out the formula",
+      "title": "After heating",
       "after": "heat-hydrate",
       "steps": [
         {
@@ -273,27 +467,14 @@
               "Black"
             ]
           }
-        },
-        {
-          "kind": "record",
-          "id": "percent-water",
-          "title": "Work out the percent of water",
-          "description": "Mass of water = loaded crucible − crucible after heating. Percent water = mass of water ÷ mass of hydrate × 100. Draft: unmarked until the heating part works out a plain mass loss (G6).",
-          "input": {
-            "inputMode": "numeric",
-            "inputLabel": "Percent water (%)"
-          }
-        },
-        {
-          "kind": "record",
-          "id": "waters-per-formula",
-          "title": "Work out the waters per formula unit",
-          "description": "Moles of water = mass of water ÷ 18.0153 g/mol. Moles of CuSO4 = mass after heating ÷ 159.61 g/mol. Divide the moles of water by the moles of CuSO4 and round to a whole number. Draft: unmarked until G1.",
-          "input": {
-            "inputMode": "numeric",
-            "inputLabel": "Moles of water per mole of CuSO4"
-          }
-        },
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "title": "Write the formula",
+      "after": "waters-per-formula",
+      "steps": [
         {
           "kind": "record",
           "id": "write-formula",
@@ -366,5 +547,9 @@
       "atMost": "sampleMassG",
       "message": "The solid cannot weigh more after heating than before: its water only leaves."
     }
-  ]
+  ],
+  "modelAnswers": {
+    "predict-colour": "The blue solid will turn white, and its mass will go down as the water leaves.",
+    "write-formula": "CuSO4·5H2O. A result comes out low if some water is still in the solid because it was not heated to constant mass."
+  }
 }
