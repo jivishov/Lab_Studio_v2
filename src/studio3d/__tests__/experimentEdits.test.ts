@@ -383,7 +383,9 @@ describe("The parts library in experiment mode", () => {
       ["Titration", ["burette-preparation-3d", "permanganate-standardization-3d", "peroxide-sample-3d",
         "peroxide-sample-standardized-3d", "standardization-mean-3d", "standardization-mean-of-trials-3d", "sample-mean-3d",
         "sample-mean-of-trials-3d", "indicator-titration-3d", "ph-curve-titration-3d", "drop-count-practice-3d",
-        "formal-ph-curve-3d"]],
+        "formal-ph-curve-3d",
+        // S24-parts-1 (2026-12-14): Standardize a Titrant against a Weighed Solid.
+        "weighed-standard-titration-3d"]],
       // The qualitative tests pack (S19, 2026-11-25).
       ["Qualitative analysis", ["water-test-3d", "solvent-test-3d", "dry-test-3d", "property-test-3d"]],
       // The extraction and recovery pack (S19 pack 7, 2026-11-26).
@@ -961,8 +963,10 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // review of S00-S20 added 7, none with a choice: Prepare a Burette's filling funnel (M11, 2026-11-27); Keep a
     // Portion of an Equilibrium Mixture's stock beaker and comparison test tube (M13, 2026-11-27); and the pump on the
     // pipette of Count Drops, Standardize the Permanganate, Titrate a Hydrogen Peroxide Sample and Titrate an Acid and
-    // Record its pH Curve (M11, 2026-11-28) (test triage, 2026-11-28, group 9).
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 114, all: 288 });
+    // Record its pH Curve (M11, 2026-11-28) (test triage, 2026-11-28, group 9). S24-parts-1 (2026-12-14) added 15, 6
+    // with a choice: Standardize a Titrant against a Weighed Solid's titrant bottle, standard's container, spatula, water
+    // bottle, indicator and wash bottle. Calculate from Earlier Results has no jobs.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 120, all: 303 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

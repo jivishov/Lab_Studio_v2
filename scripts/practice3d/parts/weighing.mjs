@@ -21,10 +21,10 @@ import { action, emptyContents, evidenceEffect, item, node, technique } from "..
  * stock container's contents: in an experiment the experiment's bench fills it, so the solid weighed is whatever
  * the bench holds there, and the word should name it.
  */
-const BALANCE = "analytical-balance-1";
-const BOAT = "weigh-boat-1";
-const STOCK = "reagent-bottle-1";
-const SPATULA = "spatula-1";
+export const BALANCE = "analytical-balance-1";
+export const BOAT = "weigh-boat-1";
+export const STOCK = "reagent-bottle-1";
+export const SPATULA = "spatula-1";
 
 // The original's stock: sodium carbonate, drawn as powder, in the amount the stock slot sets.
 const stock = {
@@ -44,6 +44,13 @@ const equipment = [
 ];
 
 const done = (id, actionId, label) => ({ id, type: "actionEvidence", label, actionId });
+
+/**
+ * The six weighing steps, each `[action, node]`, for a part that weighs its own solid before it uses it (S24-parts-1:
+ * Standardize a Titrant against a Weighed Solid). Its items are this part's, by the same ids; its solid is named
+ * `{{word.solid}}` and its planned mass is the `solidMassG` slot, so that part declares both.
+ */
+export const weighingSteps = () => actions.map((entry, index) => [entry, nodes[index]]);
 
 const actions = [
   action("place-balance", "place", "Put the balance on the bench", {

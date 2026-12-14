@@ -103,6 +103,8 @@ const TWINS = [
   { module: "./parts/temperatureChange.mjs", basedOn: "hand-warmer-calorimetry" },
   // S24-parts-1 (2026-12-14): Calculate from Earlier Results, Calculate made general (gap G1 of the first design batch).
   { module: "./parts/resultCalculation.mjs", basedOn: "hard-water-calculation" },
+  // S24-parts-1 (2026-12-14): Standardize a Titrant against a Weighed Solid (gap G3 of the first design batch).
+  { module: "./parts/weighedStandardTitration.mjs", basedOn: "titration-endpoint" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */
