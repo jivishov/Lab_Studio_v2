@@ -121,7 +121,8 @@ describe("every 3D technique and lab, with the shelf in place of the tray", () =
     // Quick Ache Relief (S19 pack 7, 2026-11-26) starts with 20 items on its shelf, too many for its tiers in start order (C26).
     // The fruit juice titration's shelf fits in start order since its 10 mL graduated pipette starts on the bench with
     // its pump (M11, the fidelity review of S00-S20, 33aa6c7; test triage, 2026-11-28, group 10).
+    // Since S21-inquiry (2026-12-14) it also ships, so it is here twice: as a shipped lab and as its saved evidence.
     expect(starts.filter(({ order }) => shelfDealtLongestFirst(order)).map(({ id }) => id)).toEqual([
-      "S19_quick_ache_relief.experiment.json"]);
+      "quick-ache-relief-3d", "S19_quick_ache_relief.experiment.json"]);
   });
 });

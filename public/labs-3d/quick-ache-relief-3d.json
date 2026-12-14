@@ -1,0 +1,2539 @@
+{
+  "id": "quick-ache-relief-3d",
+  "title": "Separating the Components of Quick Ache Relief",
+  "description": "Test the three pure components with a bicarbonate solution, design and get approval for a separation, then wash a tablet sample in ethyl acetate with sodium hydrogen carbonate, recover the acidic component by acidifying the water layer and the acetaminophen by evaporating the ethyl acetate, and weigh both to judge the label.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Use property evidence for pure sucrose, acetaminophen and aspirin to justify a separation design.",
+    "Carry out a teacher-approved acid-base extraction with safe venting, labelled fractions, filtration, drying and gravimetry.",
+    "Calculate each recovered component's percent by mass and the total recovery separately, and judge the label's claims with their uncertainty.",
+    "Explain the separation at the particle level using polarity, ion formation, partitioning and precipitation."
+  ],
+  "safetyNotes": [
+    "Wear safety goggles at all times, and read the SDS for ethyl acetate, hydrochloric acid and sodium hydrogen carbonate first.",
+    "Keep ethyl acetate in the fume hood, away from flames and hot plates.",
+    "Vent the separatory funnel often, with the stem up and pointed away from people; the bicarbonate wash makes gas.",
+    "Hydrochloric acid burns skin and eyes; add it slowly, as the layer fizzes.",
+    "Put liquid and solid waste only in the containers your teacher names."
+  ],
+  "equipment": [
+    "analytical-balance",
+    "separatory-funnel",
+    "reagent-bottle-1l",
+    "reagent-bottle",
+    "wash-bottle",
+    "spatula",
+    "small-vial",
+    "test-tube",
+    "weigh-boat",
+    "graduated-cylinder-25ml",
+    "stirring-rod",
+    "beaker-250ml",
+    "erlenmeyer-flask-250ml",
+    "beaker-150ml",
+    "beral-pipette",
+    "buchner-funnel",
+    "side-arm-filter-flask",
+    "filter-paper",
+    "vacuum-source",
+    "drying-oven",
+    "heat-safe-pad",
+    "lab-sink",
+    "crucible-tongs",
+    "watch-glass"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "analytical-balance-1",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "separatory-funnel-1",
+        "definitionId": "separatory-funnel",
+        "label": "Separatory funnel in its ring stand",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "bicarbonate-bottle-1",
+        "definitionId": "reagent-bottle-1l",
+        "label": "10% sodium hydrogen carbonate solution (1 L stock)",
+        "location": "workbench",
+        "contents": {
+          "kind": "solution",
+          "label": "10% sodium hydrogen carbonate solution",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 1000
+        }
+      },
+      {
+        "id": "wash-bicarbonate-1",
+        "definitionId": "reagent-bottle",
+        "label": "10% sodium hydrogen carbonate solution for the wash",
+        "location": "workbench",
+        "contents": {
+          "kind": "solution",
+          "label": "10% sodium hydrogen carbonate solution",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 250
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Wash bottle (water)",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      },
+      {
+        "id": "etoac-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Ethyl acetate - hood only",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Ethyl acetate",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 250
+        }
+      },
+      {
+        "id": "etoac-wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Wash bottle (ethyl acetate)",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Ethyl acetate",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 250
+        }
+      },
+      {
+        "id": "spatula-1",
+        "definitionId": "spatula",
+        "label": "Spatula",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vial-sucrose",
+        "definitionId": "small-vial",
+        "label": "Pure sucrose",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Sucrose",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "tube-sucrose",
+        "definitionId": "test-tube",
+        "label": "Test tube: sucrose",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vial-acetaminophen",
+        "definitionId": "small-vial",
+        "label": "Pure acetaminophen",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Acetaminophen",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "tube-acetaminophen",
+        "definitionId": "test-tube",
+        "label": "Test tube: acetaminophen",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vial-aspirin",
+        "definitionId": "small-vial",
+        "label": "Pure aspirin",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Aspirin",
+          "massG": 1,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "granular-solid"
+        }
+      },
+      {
+        "id": "tube-aspirin",
+        "definitionId": "test-tube",
+        "label": "Test tube: aspirin",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "quick-ache-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Quick Ache Relief, ground tablets",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Quick Ache Relief powder",
+          "massG": 30,
+          "solutes": [
+            {
+              "id": "qar-sucrose-binder",
+              "label": "Sucrose binder",
+              "amount": 4.5,
+              "unit": "g"
+            },
+            {
+              "id": "qar-acetaminophen",
+              "label": "Acetaminophen",
+              "amount": 24,
+              "unit": "g"
+            },
+            {
+              "id": "qar-unidentified-acidic-component",
+              "label": "Unidentified acidic component",
+              "amount": 1.5,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder"
+        }
+      },
+      {
+        "id": "weigh-boat-1",
+        "definitionId": "weigh-boat",
+        "label": "Weighing boat",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-25ml",
+        "label": "25 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "stirring-rod-1",
+        "definitionId": "stirring-rod",
+        "label": "Stirring rod",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "sample-beaker-1",
+        "definitionId": "beaker-250ml",
+        "label": "Quick Ache sample beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "aqueous-beaker-1",
+        "definitionId": "beaker-250ml",
+        "label": "Aqueous layer beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "organic-flask-1",
+        "definitionId": "erlenmeyer-flask-250ml",
+        "label": "Organic layer flask",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "acid-beaker-1",
+        "definitionId": "beaker-150ml",
+        "label": "Hydrochloric acid, 6 M",
+        "location": "workbench",
+        "contents": {
+          "kind": "solution",
+          "label": "Hydrochloric acid, 6 M",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 15
+        }
+      },
+      {
+        "id": "beral-pipette-1",
+        "definitionId": "beral-pipette",
+        "label": "Dropping pipette (acid)",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "buchner-funnel-1",
+        "definitionId": "buchner-funnel",
+        "label": "Buchner funnel",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "filter-flask-1",
+        "definitionId": "side-arm-filter-flask",
+        "label": "Side-arm filter flask",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "filter-paper-1",
+        "definitionId": "filter-paper",
+        "label": "Filter paper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vacuum-source-1",
+        "definitionId": "vacuum-source",
+        "label": "Vacuum pump",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "drying-oven-1",
+        "definitionId": "drying-oven",
+        "label": "Drying oven",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "heat-safe-pad-1",
+        "definitionId": "heat-safe-pad",
+        "label": "Heat-safe pad",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "lab-sink-1",
+        "definitionId": "lab-sink",
+        "label": "Sink",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "crucible-tongs-1",
+        "definitionId": "crucible-tongs",
+        "label": "Crucible tongs",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "watch-glass-acidic",
+        "definitionId": "watch-glass",
+        "label": "Watch glass labelled acidic fraction",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "mgso4-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Anhydrous magnesium sulfate",
+        "location": "workbench",
+        "contents": {
+          "kind": "solid",
+          "label": "Anhydrous magnesium sulfate",
+          "massG": 50,
+          "solutes": [
+            {
+              "id": "magnesium-sulfate",
+              "label": "Magnesium sulfate",
+              "amount": 50,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder"
+        }
+      },
+      {
+        "id": "evaporating-beaker-1",
+        "definitionId": "beaker-250ml",
+        "label": "Evaporating beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "watch-glass-organic",
+        "definitionId": "watch-glass",
+        "label": "Watch glass labelled organic fraction",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "consumer-hypotheses",
+      "verb": "observe",
+      "label": "Commit the competing hypotheses",
+      "parameters": {
+        "note": "Team A says the label is accurate: about 80% acetaminophen and 15% binder, and no aspirin. Team B says the tablet holds less acetaminophen than claimed and some aspirin. Write what evidence would support each team, before you see any result.",
+        "tag": "consumer-hypotheses-recorded",
+        "inputMode": "text",
+        "inputLabel": "What would support Team A, and what would support Team B"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Commit the competing hypotheses: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Commit the competing hypotheses recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "consumer-hypotheses-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "consumer-hypotheses-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "select-tests",
+      "verb": "observe",
+      "label": "Choose the property test",
+      "parameters": {
+        "note": "Your teacher's test for the three pure components is a 0.1 g portion in 3 mL of 10% sodium hydrogen carbonate solution. Say what each result could tell you about how to separate them.",
+        "tag": "select-tests-recorded",
+        "inputMode": "text",
+        "inputLabel": "What the bicarbonate test can tell you"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Choose the property test: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Choose the property test recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "select-tests-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "select-tests-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "property-matrix",
+      "verb": "observe",
+      "label": "Compare the property evidence",
+      "parameters": {
+        "note": "Put the three results side by side: which solid dissolved in the bicarbonate solution, which did not, and which fizzed.",
+        "tag": "property-matrix-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your evidence table for sucrose, acetaminophen and aspirin"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Compare the property evidence: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Compare the property evidence recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "property-matrix-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "property-matrix-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "draft-flowchart",
+      "verb": "observe",
+      "label": "Draft your separation flowchart",
+      "parameters": {
+        "note": "Pair each step with its reason: ethyl acetate takes up the acetaminophen, the bicarbonate wash takes the binder and any acid into the water layer, acid brings the acidic component back out as a solid, and evaporating the dried organic layer leaves the acetaminophen.",
+        "tag": "draft-flowchart-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your flowchart, step by step, with the reason for each"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Draft your separation flowchart: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Draft your separation flowchart recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "draft-flowchart-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "draft-flowchart-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "safety-audit",
+      "verb": "observe",
+      "label": "Audit safety and waste",
+      "parameters": {
+        "note": "Plan the venting (stem up, away from people), the fume hood for ethyl acetate, no flame or hot plate near it, and where each liquid and solid waste goes.",
+        "tag": "safety-audit-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Audit safety and waste: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Audit safety and waste recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "safety-audit-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "safety-audit-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-plan",
+      "verb": "observe",
+      "label": "Teacher's approval",
+      "parameters": {
+        "note": "Your teacher checks your flowchart and safety plan before you weigh the sample.",
+        "tag": "approve-plan-approved",
+        "inputMode": "choice",
+        "inputLabel": "Teacher's approval",
+        "inputOptions": [
+          "Approved by the teacher"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Teacher's approval: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Teacher's approval: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "approve-plan-approved"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "approve-plan-approved"
+          },
+          {
+            "domain": "approval",
+            "reference": "approve-plan-approved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "acetaminophen-percent",
+      "verb": "calculate",
+      "label": "Acetaminophen percent by mass",
+      "parameters": {
+        "calculationId": "acetaminophen-percent",
+        "template": "massPercentFromCalculation",
+        "componentMassCalculationId": "recover-organic--residue-mass",
+        "totalMassMeasurementId": "weigh-sample--solid-mass",
+        "unit": "%",
+        "tolerance": 0.5,
+        "formula": "percent = component mass / sample mass x 100"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Acetaminophen percent by mass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Acetaminophen percent by mass worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "acetaminophen-percent"
+          },
+          {
+            "domain": "evidence",
+            "reference": "recover-organic--residue-mass"
+          },
+          {
+            "domain": "evidence",
+            "reference": "weigh-sample--solid-mass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "acidic-percent",
+      "verb": "calculate",
+      "label": "Acidic component percent by mass",
+      "parameters": {
+        "calculationId": "acidic-percent",
+        "template": "massPercentFromCalculation",
+        "componentMassCalculationId": "dry-acidic--precipitate-mass",
+        "totalMassMeasurementId": "weigh-sample--solid-mass",
+        "unit": "%",
+        "tolerance": 0.5,
+        "formula": "percent = component mass / sample mass x 100"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Acidic component percent by mass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Acidic component percent by mass worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "acidic-percent"
+          },
+          {
+            "domain": "evidence",
+            "reference": "dry-acidic--precipitate-mass"
+          },
+          {
+            "domain": "evidence",
+            "reference": "weigh-sample--solid-mass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "total-recovery",
+      "verb": "observe",
+      "label": "Total percent recovery",
+      "parameters": {
+        "note": "Add the two recovered masses, divide by the sample's mass and multiply by 100. The sucrose binder went down the sink with the filtrate, so it is not in this total.",
+        "tag": "total-recovery-recorded",
+        "inputMode": "numeric",
+        "inputLabel": "Total recovery, in %"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Total percent recovery: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Total percent recovery recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "total-recovery-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "total-recovery-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "label-conclusion",
+      "verb": "observe",
+      "label": "Which team does the evidence support?",
+      "parameters": {
+        "note": "Use the label's ranges, your two percentages and the acidic component's evidence to support Team A or Team B.",
+        "tag": "label-conclusion-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your claim, with the evidence for it"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Which team does the evidence support?: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Which team does the evidence support? recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "label-conclusion-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "label-conclusion-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uncertainty",
+      "verb": "observe",
+      "label": "Weigh up the uncertainty",
+      "parameters": {
+        "note": "Separate the balance's readability from what the method loses: solid left on the glassware, acetaminophen left in the water layer, water left in the solids, and that this is one trial.",
+        "tag": "uncertainty-recorded",
+        "inputMode": "text",
+        "inputLabel": "The uncertainty in your result and where it comes from"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Weigh up the uncertainty: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Weigh up the uncertainty recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "uncertainty-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "uncertainty-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "particulate",
+      "verb": "observe",
+      "label": "Explain it at the particle level",
+      "parameters": {
+        "note": "Explain the separation by polarity and ion formation: why the bicarbonate turns the acid into an ion that stays in the water layer, and why acid turns it back into a solid.",
+        "tag": "particulate-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your particle-level explanation"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Explain it at the particle level: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Explain it at the particle level recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "particulate-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "particulate-recorded"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "consumer-hypotheses-node",
+    "nodes": [
+      {
+        "id": "consumer-hypotheses-node",
+        "type": "observation",
+        "title": "Commit the competing hypotheses",
+        "description": "Team A says the label is accurate: about 80% acetaminophen and 15% binder, and no aspirin. Team B says the tablet holds less acetaminophen than claimed and some aspirin. Write what evidence would support each team, before you see any result.",
+        "actionId": "consumer-hypotheses",
+        "config": {},
+        "validation": [
+          {
+            "id": "consumer-hypotheses-node-done",
+            "type": "notebookEntry",
+            "label": "Commit the competing hypotheses was completed.",
+            "notebookTag": "consumer-hypotheses-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Commit the competing hypotheses complete.",
+          "retry": "Review Commit the competing hypotheses and try again."
+        }
+      },
+      {
+        "id": "select-tests-node",
+        "type": "observation",
+        "title": "Choose the property test",
+        "description": "Your teacher's test for the three pure components is a 0.1 g portion in 3 mL of 10% sodium hydrogen carbonate solution. Say what each result could tell you about how to separate them.",
+        "actionId": "select-tests",
+        "config": {},
+        "validation": [
+          {
+            "id": "select-tests-node-done",
+            "type": "notebookEntry",
+            "label": "Choose the property test was completed.",
+            "notebookTag": "select-tests-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Choose the property test complete.",
+          "retry": "Review Choose the property test and try again."
+        }
+      },
+      {
+        "id": "property-matrix-node",
+        "type": "observation",
+        "title": "Compare the property evidence",
+        "description": "Put the three results side by side: which solid dissolved in the bicarbonate solution, which did not, and which fizzed.",
+        "actionId": "property-matrix",
+        "config": {},
+        "validation": [
+          {
+            "id": "property-matrix-node-done",
+            "type": "notebookEntry",
+            "label": "Compare the property evidence was completed.",
+            "notebookTag": "property-matrix-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Compare the property evidence complete.",
+          "retry": "Review Compare the property evidence and try again."
+        }
+      },
+      {
+        "id": "draft-flowchart-node",
+        "type": "observation",
+        "title": "Draft your separation flowchart",
+        "description": "Pair each step with its reason: ethyl acetate takes up the acetaminophen, the bicarbonate wash takes the binder and any acid into the water layer, acid brings the acidic component back out as a solid, and evaporating the dried organic layer leaves the acetaminophen.",
+        "actionId": "draft-flowchart",
+        "config": {},
+        "validation": [
+          {
+            "id": "draft-flowchart-node-done",
+            "type": "notebookEntry",
+            "label": "Draft your separation flowchart was completed.",
+            "notebookTag": "draft-flowchart-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Draft your separation flowchart complete.",
+          "retry": "Review Draft your separation flowchart and try again."
+        }
+      },
+      {
+        "id": "safety-audit-node",
+        "type": "observation",
+        "title": "Audit safety and waste",
+        "description": "Plan the venting (stem up, away from people), the fume hood for ethyl acetate, no flame or hot plate near it, and where each liquid and solid waste goes.",
+        "actionId": "safety-audit",
+        "config": {},
+        "validation": [
+          {
+            "id": "safety-audit-node-done",
+            "type": "notebookEntry",
+            "label": "Audit safety and waste was completed.",
+            "notebookTag": "safety-audit-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Audit safety and waste complete.",
+          "retry": "Review Audit safety and waste and try again."
+        }
+      },
+      {
+        "id": "approve-plan-node",
+        "type": "observation",
+        "title": "Teacher's approval",
+        "description": "Your teacher checks your flowchart and safety plan before you weigh the sample.",
+        "actionId": "approve-plan",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-plan-node-done",
+            "type": "notebookEntry",
+            "label": "Teacher's approval was completed.",
+            "notebookTag": "approve-plan-approved"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Teacher's approval complete.",
+          "retry": "Review Teacher's approval and try again."
+        }
+      },
+      {
+        "id": "acetaminophen-percent-node",
+        "type": "calculation",
+        "title": "Acetaminophen percent by mass",
+        "description": "Divide the recovered acetaminophen's mass by the sample's mass and multiply by 100.",
+        "actionId": "acetaminophen-percent",
+        "config": {},
+        "validation": [
+          {
+            "id": "acetaminophen-percent-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Acetaminophen percent by mass was submitted.",
+            "calculationId": "acetaminophen-percent"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Acetaminophen percent by mass complete.",
+          "retry": "Review Acetaminophen percent by mass and try again."
+        }
+      },
+      {
+        "id": "acidic-percent-node",
+        "type": "calculation",
+        "title": "Acidic component percent by mass",
+        "description": "Divide the dry acidic component's mass by the sample's mass and multiply by 100. A small figure is still evidence; do not call it zero.",
+        "actionId": "acidic-percent",
+        "config": {},
+        "validation": [
+          {
+            "id": "acidic-percent-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Acidic component percent by mass was submitted.",
+            "calculationId": "acidic-percent"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Acidic component percent by mass complete.",
+          "retry": "Review Acidic component percent by mass and try again."
+        }
+      },
+      {
+        "id": "total-recovery-node",
+        "type": "observation",
+        "title": "Total percent recovery",
+        "description": "Add the two recovered masses, divide by the sample's mass and multiply by 100. The sucrose binder went down the sink with the filtrate, so it is not in this total.",
+        "actionId": "total-recovery",
+        "config": {},
+        "validation": [
+          {
+            "id": "total-recovery-node-done",
+            "type": "notebookEntry",
+            "label": "Total percent recovery was completed.",
+            "notebookTag": "total-recovery-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Total percent recovery complete.",
+          "retry": "Review Total percent recovery and try again."
+        }
+      },
+      {
+        "id": "label-conclusion-node",
+        "type": "observation",
+        "title": "Which team does the evidence support?",
+        "description": "Use the label's ranges, your two percentages and the acidic component's evidence to support Team A or Team B.",
+        "actionId": "label-conclusion",
+        "config": {},
+        "validation": [
+          {
+            "id": "label-conclusion-node-done",
+            "type": "notebookEntry",
+            "label": "Which team does the evidence support? was completed.",
+            "notebookTag": "label-conclusion-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Which team does the evidence support? complete.",
+          "retry": "Review Which team does the evidence support? and try again."
+        }
+      },
+      {
+        "id": "uncertainty-node",
+        "type": "observation",
+        "title": "Weigh up the uncertainty",
+        "description": "Separate the balance's readability from what the method loses: solid left on the glassware, acetaminophen left in the water layer, water left in the solids, and that this is one trial.",
+        "actionId": "uncertainty",
+        "config": {},
+        "validation": [
+          {
+            "id": "uncertainty-node-done",
+            "type": "notebookEntry",
+            "label": "Weigh up the uncertainty was completed.",
+            "notebookTag": "uncertainty-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Weigh up the uncertainty complete.",
+          "retry": "Review Weigh up the uncertainty and try again."
+        }
+      },
+      {
+        "id": "particulate-node",
+        "type": "observation",
+        "title": "Explain it at the particle level",
+        "description": "Explain the separation by polarity and ion formation: why the bicarbonate turns the acid into an ion that stays in the water layer, and why acid turns it back into a solid.",
+        "actionId": "particulate",
+        "config": {},
+        "validation": [
+          {
+            "id": "particulate-node-done",
+            "type": "notebookEntry",
+            "label": "Explain it at the particle level was completed.",
+            "notebookTag": "particulate-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Explain it at the particle level complete.",
+          "retry": "Review Explain it at the particle level and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "consumer-hypotheses-node",
+        "to": "select-tests-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "property-matrix-node",
+        "to": "draft-flowchart-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "draft-flowchart-node",
+        "to": "safety-audit-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "safety-audit-node",
+        "to": "approve-plan-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "acetaminophen-percent-node",
+        "to": "acidic-percent-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "acidic-percent-node",
+        "to": "total-recovery-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "total-recovery-node",
+        "to": "label-conclusion-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "label-conclusion-node",
+        "to": "uncertainty-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "uncertainty-node",
+        "to": "particulate-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "property-sucrose",
+      "techniqueId": "property-test-3d_23f4d9de",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-sucrose"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-sucrose"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "reagent-bottle-1l",
+                "instanceId": "bicarbonate-bottle-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "clear-solution"
+        }
+      }
+    },
+    {
+      "instanceId": "property-acetaminophen",
+      "techniqueId": "property-test-3d_23f4d9de",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-acetaminophen"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-acetaminophen"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "reagent-bottle-1l",
+                "instanceId": "bicarbonate-bottle-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "dissolving-solid"
+        }
+      }
+    },
+    {
+      "instanceId": "property-aspirin",
+      "techniqueId": "property-test-3d_23f4d9de",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-vial-1",
+                "definitionId": "small-vial",
+                "instanceId": "vial-aspirin"
+              }
+            ]
+          },
+          "bonding-test-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-aspirin"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "bonding-test-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "test-liquid-1",
+                "definitionId": "reagent-bottle-1l",
+                "instanceId": "bicarbonate-bottle-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionMassG": 0.1,
+          "liquidVolumeMl": 3,
+          "resultLook": "clear-solution"
+        }
+      }
+    },
+    {
+      "instanceId": "weigh-sample",
+      "techniqueId": "weighing-3d_3dd3d39e",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "quick-ache-bottle-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solidMassG": 0.25
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-sample",
+      "techniqueId": "dissolving-3d_c18567df",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "weighed-sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "etoac-wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "etoac-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stirring-rod-1",
+                "definitionId": "stirring-rod",
+                "instanceId": "stirring-rod-1"
+              }
+            ]
+          },
+          "precipitation-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "soluteId": "qar-acetaminophen",
+          "solventVolumeMl": 25,
+          "solutionObservation": "Cloudy: most of the powder dissolves, but a fine white solid stays suspended."
+        }
+      }
+    },
+    {
+      "instanceId": "extract",
+      "techniqueId": "liquid-extraction-3d_0bd64ed6",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "extraction-phase-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-1"
+              },
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "wash-bicarbonate-1"
+              }
+            ]
+          },
+          "extraction-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "separatory-funnel-1",
+                "definitionId": "separatory-funnel",
+                "instanceId": "separatory-funnel-1"
+              }
+            ]
+          },
+          "phase-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-2",
+                "definitionId": "beaker-250ml",
+                "instanceId": "aqueous-beaker-1"
+              },
+              {
+                "sourceInstanceId": "erlenmeyer-flask-250ml-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "organic-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "washVolumeMl": 20,
+          "lowerLayerVolumeMl": 20,
+          "organicDensity": 0.902,
+          "aqueousDensity": 1.07,
+          "lowerLayerSoluteIds": "qar-sucrose-binder, qar-unidentified-acidic-component",
+          "upperLayerSoluteIds": "qar-acetaminophen"
+        }
+      }
+    },
+    {
+      "instanceId": "acidify",
+      "techniqueId": "hard-water-precipitation-3d_3b1d90bc",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stirring-rod-1",
+                "definitionId": "stirring-rod",
+                "instanceId": "stirring-rod-1"
+              }
+            ]
+          },
+          "precipitation-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "aqueous-beaker-1"
+              }
+            ]
+          },
+          "precipitating-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-beaker-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "acid-beaker-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "aqueous-beaker-1"
+              }
+            ]
+          },
+          "pipette-liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-beaker-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "acid-beaker-1"
+              }
+            ]
+          },
+          "transfer-pipette": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beral-pipette-1",
+                "definitionId": "beral-pipette",
+                "instanceId": "beral-pipette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "reagentVolumeMl": 9,
+          "precipitateMassG": 0.0125,
+          "precipitateObservation": "Fizzing as the acid goes in, then a white solid comes out of the clear layer.",
+          "completenessObservation": "No fizzing and no new cloudiness where the drop meets the liquid."
+        }
+      }
+    },
+    {
+      "instanceId": "filter-acidic",
+      "techniqueId": "vacuum-filtration-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "filtration-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "buchner-funnel-1",
+                "definitionId": "buchner-funnel",
+                "instanceId": "buchner-funnel-1"
+              }
+            ]
+          },
+          "filtration-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "side-arm-filter-flask-1",
+                "definitionId": "side-arm-filter-flask",
+                "instanceId": "filter-flask-1"
+              }
+            ]
+          },
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "filter-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "filter-paper-1",
+                "definitionId": "filter-paper",
+                "instanceId": "filter-paper-1"
+              }
+            ]
+          },
+          "filtration-vacuum-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "vacuum-source-1",
+                "definitionId": "vacuum-source",
+                "instanceId": "vacuum-source-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "aqueous-beaker-1"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stirring-rod-1",
+                "definitionId": "stirring-rod",
+                "instanceId": "stirring-rod-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "aqueous-beaker-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "paperMassG": 0.553
+        }
+      }
+    },
+    {
+      "instanceId": "dry-acidic",
+      "techniqueId": "constant-mass-drying-3d_88db08b5",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "watch-glass-1",
+                "definitionId": "watch-glass",
+                "instanceId": "watch-glass-acidic"
+              }
+            ]
+          },
+          "filter-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "filter-paper-1",
+                "definitionId": "filter-paper",
+                "instanceId": "filter-paper-1"
+              }
+            ]
+          },
+          "dried-assembly": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "watch-glass-1",
+                "definitionId": "watch-glass",
+                "instanceId": "watch-glass-acidic"
+              }
+            ]
+          },
+          "filtration-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "side-arm-filter-flask-1",
+                "definitionId": "side-arm-filter-flask",
+                "instanceId": "filter-flask-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          },
+          "drying-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "drying-oven-1",
+                "definitionId": "drying-oven",
+                "instanceId": "drying-oven-1"
+              }
+            ]
+          },
+          "cooling-surface": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "heat-safe-pad-1",
+                "definitionId": "heat-safe-pad",
+                "instanceId": "heat-safe-pad-1"
+              }
+            ]
+          },
+          "cooling-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-tongs-1",
+                "definitionId": "crucible-tongs",
+                "instanceId": "crucible-tongs-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "scoopula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "paperMassG": 0.553,
+          "watchGlassMassG": 30.214,
+          "firstDryingMinutes": 12,
+          "filterPaperMassMeasurementId": "filter-acidic--filter-paper-mass"
+        }
+      }
+    },
+    {
+      "instanceId": "recover-organic",
+      "techniqueId": "solvent-recovery-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "drying-agent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "mgso4-bottle-1"
+              }
+            ]
+          },
+          "phase-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "erlenmeyer-flask-250ml-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "organic-flask-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          },
+          "recovery-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "erlenmeyer-flask-250ml-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "organic-flask-1"
+              },
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "evaporating-beaker-1"
+              },
+              {
+                "sourceInstanceId": "watch-glass-1",
+                "definitionId": "watch-glass",
+                "instanceId": "watch-glass-organic"
+              }
+            ]
+          },
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "watch-glass-1",
+                "definitionId": "watch-glass",
+                "instanceId": "watch-glass-organic"
+              }
+            ]
+          },
+          "dried-assembly": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "watch-glass-1",
+                "definitionId": "watch-glass",
+                "instanceId": "watch-glass-organic"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "dryingAgentMassG": 1,
+          "dryingObservation": "Some of the powder moves freely when swirled, and the solution is clear.",
+          "drynessCriterion": "free-flowing crystals with no smell of solvent"
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "consumer-hypotheses-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "select-tests-node-to-property-sucrose",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "select-tests-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "property-sucrose",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "property-sucrose-to-property-acetaminophen",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "property-sucrose",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "property-acetaminophen",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "property-acetaminophen-to-property-aspirin",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "property-acetaminophen",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "property-aspirin",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "property-aspirin-to-property-matrix-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "property-aspirin",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "property-matrix-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "approve-plan-node-to-weigh-sample",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-plan-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "weigh-sample",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "weigh-sample-to-dissolve-sample",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "weigh-sample",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-sample",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dissolve-sample-to-extract",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-sample",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "extract",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "extract-to-acidify",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "extract",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "acidify",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "acidify-to-filter-acidic",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "acidify",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "filter-acidic",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "filter-acidic-to-dry-acidic",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "filter-acidic",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-acidic",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-acidic-to-recover-organic",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-acidic",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "recover-organic",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "recover-organic-to-acetaminophen-percent-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "recover-organic",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "acetaminophen-percent-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

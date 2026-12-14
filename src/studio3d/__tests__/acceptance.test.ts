@@ -79,6 +79,29 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   "crystal-violet-standards": { line: "ok   Four Crystal Violet Standards (crystal-violet-standards): completes in 36 steps", findings: [] },
   "crystal-violet-fading": { line: "ok   Crystal Violet Fading (crystal-violet-fading): completes in 108 steps", findings: [] },
   "brass-colorimetry-3d": { line: "ok   Copper in Brass by Colorimetry (brass-colorimetry-3d): completes in 120 steps", findings: [] },
+  // S21-inquiry. "appears" and "vanishes" are the shared runtime's known accounting gaps (M14, `KNOWN_GAPS`), as in
+  // paper chromatography: a transfer that copies instead of sharing out, and a pour into a holding container that
+  // drops the pour's solid. "heavy-bench" is S18's provisional line, a warning that waits for the device measurement.
+  "hard-water-analysis-3d": {
+    line: "ok   What Makes Hard Water Hard? (hard-water-analysis-3d): completes in 240 steps; 1 warning",
+    findings: ["warning appears precipitate-practice--fill-dropping-pipette-node"],
+  },
+  "bonding-unknown-solids-3d": {
+    line: "ok   What's in That Bottle? Bonding in Unknown Solids (bonding-unknown-solids-3d): completes in 117 steps; 14 warnings",
+    findings: ["k2", "k3", "k4", "u1", "u2", "u3", "u4"].flatMap((sample) =>
+      [`warning vanishes water-${sample}--dispose-node`, `warning vanishes hexanes-${sample}--dispose-node`]),
+  },
+  "equilibrium-rainbow-display-3d": {
+    line: "ok   Equilibrium Rainbow Display (equilibrium-rainbow-display-3d): completes in 87 steps; 5 warnings",
+    findings: [
+      ...["cobalt-portion", "cobalt-hot", "cobalt-water", "cobalt-chloride"].map((trial) => `warning appears ${trial}--take-portion-node`),
+      "warning heavy-bench -",
+    ],
+  },
+  "quick-ache-relief-3d": {
+    line: "ok   Separating the Components of Quick Ache Relief (quick-ache-relief-3d): completes in 122 steps; 1 warning",
+    findings: ["warning heavy-bench -"],
+  },
 };
 
 /** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */

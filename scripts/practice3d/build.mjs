@@ -108,7 +108,9 @@ const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromato
   // S21-titration (2026-12-14): saved during S19, shipped by the growth plan.
   "acid-base-endpoint-titration", "beverage-acidity-titration", "hydrogen-peroxide-titration", "acid-base-titration-curves",
   // S21-colour (2026-12-14).
-  "blue1-calibration", "crystal-violet-calibration", "crystal-violet-standards", "crystal-violet-fading", "brass-colorimetry-3d"];
+  "blue1-calibration", "crystal-violet-calibration", "crystal-violet-standards", "crystal-violet-fading", "brass-colorimetry-3d",
+  // S21-inquiry (2026-12-14).
+  "hard-water-analysis-3d", "bonding-unknown-solids-3d", "equilibrium-rainbow-display-3d", "quick-ache-relief-3d"];
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const check = process.argv.includes("--check");

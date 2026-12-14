@@ -89,5 +89,33 @@
     "benchItems": 31,
     "completedSteps": 120,
     "endState": "e8c694999acb96d03abdf720b6079ce29c5527f350f1595eae9a37fda90d5c7a"
+  },
+  "hard-water-analysis-3d": {
+    "sha256": "3ac274be00b8b9ccb4eff884fc6c4a709617f4632f3901dccfeccb482fd496a1",
+    "steps": 240,
+    "benchItems": 33,
+    "completedSteps": 240,
+    "endState": "b55db3cca2b5ff8963c7fda33114da0b778cace09725e7aa6e199f32bbbfc146"
+  },
+  "bonding-unknown-solids-3d": {
+    "sha256": "d08c8c0e2ea58e561c8a288eb7bb99159dabcfbb02d7f5fc2184642bd4ce6814",
+    "steps": 117,
+    "benchItems": 27,
+    "completedSteps": 117,
+    "endState": "32ab97326869f3a10e1aca2a9d8790a4d2f4397c1d98829d96acb6f244c60bc2"
+  },
+  "equilibrium-rainbow-display-3d": {
+    "sha256": "cfafdcd9fe8a1b19eca15a6b7f1a43d38c0bf6175a007e70b622ac041c828838",
+    "steps": 87,
+    "benchItems": 35,
+    "completedSteps": 87,
+    "endState": "1b23e139a751b012961ab2a9e3395cbebd9adfefbdf975bda29bc60c46b9137b"
+  },
+  "quick-ache-relief-3d": {
+    "sha256": "cd970d01623f429f0bea3c49030b4a779816305f8ed189a879b3964a4a252236",
+    "steps": 122,
+    "benchItems": 35,
+    "completedSteps": 122,
+    "endState": "551c5c45c62eedfa402358cae0a5ab7fd4fbad674b5b4a31a6ee6f21c752b9db"
   }
 }
