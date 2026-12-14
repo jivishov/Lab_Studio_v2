@@ -82,7 +82,16 @@ before you build it.
        PyPI), S24-designs-1 (#3) and S22-library (#4);
      - round 3, started 2026-12-14 13:00 UTC: S24-build-1 (limiting reactant and vinegar), S24-parts-1 (the general
        calculating part and gaps G2 to G4), S24-designs-2 (candidates 2, 3, 12, 15, 18, 21) and S23-models-1 (the
-       14 catalogue items without a 3D model). Design batch 1 was taken as its notes recommend (last DECISIONS row).
+       14 catalogue items without a 3D model). Design batch 1 was taken as its notes recommend (DECISIONS).
+     - pull requests so far: #2 briefs and recipes; #3 design batch 1; #4 library page; #5 limiting reactant and
+       vinegar; #6 design batch 2; #7 parts G1 to G3 (G4 needs a runtime addition); #8 Blender in the cloud; #9 ten
+       new 3D models (six more being landed); #10 KHP, molar volume of hydrogen and Le Chatelier; #11 parts G6, G8
+       and G9 (G11 and the heated residue need shared code). Design batch 2 was taken as recommended (DECISIONS).
+     - round 5, started 2026-12-14 18:40 UTC after the usage limit reset: S24-build-3 (hydrate, baking soda, Le
+       Chatelier's cold trial) and S22-examples with S22-teacher-notes; S23-models-1 lands its six held models.
+       At most three sessions run at once, to spare the usage limit.
+     - Waiting on Emil, shared code: G4's liquid-pour heat (#7), G11's blue solid look and the heated-residue
+       settings (#11), and wave 5 (density, magnesium oxide, sand/salt/iron).
 
   When this list is empty, stop and ask Emil for the next item.
 - **Open, but waiting on Emil or parked:** item 8's S12 1 and S12 4 (shipped-file changes; questions under item 8),
