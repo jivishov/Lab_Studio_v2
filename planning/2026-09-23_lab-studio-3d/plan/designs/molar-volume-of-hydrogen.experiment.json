@@ -188,8 +188,8 @@
     },
     {
       "instanceId": "collect-hydrogen",
-      "part": "gas-collection-3d",
-      "title": "Collect the hydrogen",
+      "part": "gas-volume-3d",
+      "title": "Collect the hydrogen and read its volume",
       "items": {
         "gas-syringe-1": "gas-syringe-1",
         "reaction-flask-1": "reaction-flask-1",
@@ -200,14 +200,14 @@
       },
       "values": {
         "acidVolumeMl": 50,
-        "rateIntervalS": 5,
         "seriesLabel": "Hydrogen volume"
       },
       "models": {
         "marble-gas-syringe-model": "hydrogen-model"
       },
       "words": {
-        "solid": "magnesium ribbon"
+        "solid": "magnesium ribbon",
+        "gas": "H2"
       },
       "materials": {
         "acid": {
@@ -223,6 +223,80 @@
             }
           ]
         }
+      }
+    },
+    {
+      "instanceId": "molar-volume",
+      "part": "result-calculation-3d",
+      "title": "Work out the molar volume",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "weigh-magnesium",
+            "output": "solid-mass"
+          }
+        },
+        "secondMeasurementId": {
+          "from": {
+            "part": "collect-hydrogen",
+            "output": "final-gas-volume"
+          }
+        },
+        "calculationTolerance": 0.05
+      },
+      "words": {
+        "step": "Work out the molar volume of hydrogen",
+        "question": "Mg + 2 HCl → MgCl2 + H2: one mole of hydrogen for each mole of magnesium. Moles of magnesium = its mass in grams ÷ 24.305 g/mol. Molar volume = the final gas volume in mL ÷ 1000 ÷ those moles, in L/mol. Enter it.",
+        "inputLabel": "Molar volume of hydrogen (L/mol)",
+        "done": "The molar volume is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "input": "volume"
+                },
+                {
+                  "number": 1000
+                }
+              ]
+            },
+            {
+              "op": "div",
+              "args": [
+                {
+                  "input": "mass"
+                },
+                {
+                  "constant": "magnesiumMolarMass"
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": {
+          "mass": {
+            "need": "firstMeasurementId",
+            "label": "the magnesium's mass"
+          },
+          "volume": {
+            "need": "secondMeasurementId",
+            "label": "the final volume of hydrogen"
+          }
+        },
+        "constants": {
+          "magnesiumMolarMass": {
+            "value": 24.305,
+            "label": "Molar mass of magnesium (g/mol)",
+            "source": "IUPAC atomic weights of the elements 2007: Mg 24.3050, the table src/studio3d/chemistry/atomicMasses.json is drawn from"
+          }
+        },
+        "unit": "L/mol"
       }
     }
   ],
@@ -241,19 +315,9 @@
     },
     {
       "id": "result",
-      "title": "Work out the molar volume",
-      "after": "collect-hydrogen",
+      "title": "Compare and clean up",
+      "after": "molar-volume",
       "steps": [
-        {
-          "kind": "record",
-          "id": "molar-volume",
-          "title": "Work out the molar volume of hydrogen",
-          "description": "Mg + 2 HCl → MgCl2 + H2: one mole of hydrogen for each mole of magnesium. Moles of magnesium = its mass ÷ 24.305 g/mol. Molar volume = the last gas reading in mL ÷ 1000 ÷ those moles, in L/mol.",
-          "input": {
-            "inputMode": "text",
-            "inputLabel": "Molar volume of hydrogen (L/mol), with your working"
-          }
-        },
         {
           "kind": "record",
           "id": "compare",

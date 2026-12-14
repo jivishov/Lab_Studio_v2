@@ -50,7 +50,7 @@ const done = (id, actionId, label) => ({ id, type: "actionEvidence", label, acti
  * Standardize a Titrant against a Weighed Solid). Its items are this part's, by the same ids; its solid is named
  * `{{word.solid}}` and its planned mass is the `solidMassG` slot, so that part declares both.
  */
-export const weighingSteps = () => actions.map((entry, index) => [entry, nodes[index]]);
+export const weighingSteps = () => actions.map((entry, index) => structuredClone([entry, nodes[index]]));
 
 const actions = [
   action("place-balance", "place", "Put the balance on the bench", {

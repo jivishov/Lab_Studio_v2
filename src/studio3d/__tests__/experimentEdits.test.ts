@@ -393,7 +393,8 @@ describe("The parts library in experiment mode", () => {
       ["Equilibrium", ["equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
         "equilibrium-portion-3d", "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d"]],
       // The temperature and time pack (S19 pack 9, 2026-11-26).
-      ["Kinetics", ["gas-collection-3d"]],
+      // S24-parts-1 (2026-12-14): Collect a Gas and Read its Volume.
+      ["Kinetics", ["gas-collection-3d", "gas-volume-3d"]],
       ["Calorimetry", ["calorimeter-calibration-3d", "temperature-change-practice", "temperature-change-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
@@ -965,8 +966,9 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // pipette of Count Drops, Standardize the Permanganate, Titrate a Hydrogen Peroxide Sample and Titrate an Acid and
     // Record its pH Curve (M11, 2026-11-28) (test triage, 2026-11-28, group 9). S24-parts-1 (2026-12-14) added 15, 6
     // with a choice: Standardize a Titrant against a Weighed Solid's titrant bottle, standard's container, spatula, water
-    // bottle, indicator and wash bottle. Calculate from Earlier Results has no jobs.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 120, all: 303 });
+    // bottle, indicator and wash bottle. Calculate from Earlier Results has no jobs. Collect a Gas and Read its Volume
+    // added 6, 2 with a choice, as Collect a Gas in a Syringe: the acid's bottle and the weighing boat.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 122, all: 309 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

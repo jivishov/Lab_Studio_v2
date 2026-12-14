@@ -687,6 +687,18 @@ const PARTS: Record<string, ExpectedPart> = {
     "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
     "warning unchecked-path part--deliver-retry-reset-node",
   ]),
+  // S24-parts-1 (2026-12-14): Collect a Gas and Read its Volume, Collect a Gas in a Syringe's run with the last gas
+  // volume read from the table in place of the rate; the same bottles and boats, read the same.
+  ...eachKind("ok", "Collect a Gas and Read its Volume", "gas-volume-3d", [
+    "acid-bottle-1 as naoh-bottle",
+    "acid-bottle-1 as sample-bottle",
+    "acid-bottle-1 as sample-bottle-1l",
+    "acid-bottle-1 as volumetric-flask",
+    "acid-bottle-1 as wash-bottle",
+    "weigh-boat-1 as reagent-bottle",
+    "weigh-boat-1 as sample-bottle",
+    "weigh-boat-1 as small-vial",
+  ], "completes in 11 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
