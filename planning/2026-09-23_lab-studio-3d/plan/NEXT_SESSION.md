@@ -15,10 +15,37 @@ before you build it.
   session: `START_HERE.md`, "In the cloud, from 2026-12-13". The laptop copy of this folder is no longer kept up
   to date. Below, "this computer", "Seat A" and laptop paths describe the laptop as it was.
 - **Work a session may take without Emil**, in this order (a session he names an item for does that item instead):
-  1. Once, by the first cloud session, before anything else: run the setup in `START_HERE.md` and confirm that
-     `npx tsc -p tsconfig.app.json --noEmit` and `npm run practice3d:check` pass on Linux. As far as the records
-     show, the code has only been built and checked on Windows. Write the result here, with the Node and npm
-     versions and anything `npm install` changed.
+  1. **DONE 2026-12-14 by the first cloud session (branch `claude/charming-goldberg-z0j7tc`): both pass on
+     Linux.** Once, by the first cloud session, before anything else: run the setup in `START_HERE.md` and confirm
+     that `npx tsc -p tsconfig.app.json --noEmit` and `npm run practice3d:check` pass on Linux. As far as the
+     records show, the code has only been built and checked on Windows. Write the result here, with the Node and
+     npm versions and anything `npm install` changed.
+     **Result**, at `70ebb37`, on Linux x86_64 with Node 24.22.3 (`/opt/node24/bin`), npm 11.19.1 and Python
+     3.13.18, after the setup steps of `START_HERE.md` exactly as written:
+     - `npx tsc -p tsconfig.app.json --noEmit` exits 0 (TypeScript 7.0.2).
+     - `npm run practice3d:check` exits 0 and names no stale file. On Node 24 it prints one `ExperimentalWarning`
+       (for `--experimental-loader`), not the two that `WORKING_RULES.md` mentions; the other came from type
+       stripping on the laptop's Node 23.3.
+     - The other quick checks of "How to check work" below were run too: `registries:check`,
+       `capabilities:check` and `c3d:costs:check` exit 0; `content:check` exits 1 with `violations: 22` (21
+       `action/source-trace-missing`, 1 `alias/label-collision`), the baseline, none from a 3D path. No test was
+       run (validation policy).
+     - `npm install` added 155 packages in 18 seconds, with no error. Compared with
+       `reference/LAPTOP_PACKAGES_2026-12-13.txt` it got no new major version, and newer minor or patch versions
+       of eight packages: @mediapipe/tasks-vision 1.4.0 (laptop 1.2.3), @playwright/test 1.66.0 (1.65.1),
+       @types/node 26.6.12 (26.6.11), @vitejs/plugin-react 6.3.1 (6.3.0), jsdom 31.3.0 (31.0.1), lucide-react
+       1.91.0 (1.83.0), playcanvas 2.24.4 (2.24.3) and vite 8.4.2 (8.4.0). The other sixteen match the laptop.
+       It also writes `package-lock.json`, which git does not ignore: leave it uncommitted (the repository keeps
+       no lockfile; item 17).
+     - After the `* -text` step the checkout stayed clean: `git status` showed only `package-lock.json`.
+     - Found while setting up: this session was opened on `claude/charming-goldberg-z0j7tc`, a branch the cloud
+       made from `main` and the only branch it may push to. `main`'s head (`1d28429`) is an ancestor of
+       `claude/lab-studio-3d`, so a fast-forward made the branch identical to `claude/lab-studio-3d` before any
+       change (`START_HERE.md`, note of 2026-12-14 under "Landing work").
+     - `VITE_STUDIO_3D_V1` was not set in this session's environment (step 2 of `START_HERE.md` is a setting
+       only Emil can add). None of these checks needs it, and `.env.development.local` covers the dev server.
+     - Not tried: Blender (not installed) and a browser look. Chrome is at `/usr/bin/google-chrome`, as
+       `START_HERE.md` says.
   2. For Emil item 7 of `../evidence/C3D_VERIFICATION_2026-11-30.md`: correct
      `OPUS_VERIFICATION_INSTRUCTIONS_2026-11-29.md` in this folder (its route `#/3d/technique/<id>` does not open
      library parts, and `src/studio3d` has 88 test files, not 89). Open a library part as that note's Part B did:
