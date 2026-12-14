@@ -1,11 +1,11 @@
 {
   "id": "le-chatelier-cobalt-chloride",
   "title": "Le Chatelier's Principle with Cobalt Chloride",
-  "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, and warming in a hot water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
+  "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, warming in a hot water bath, and cooling in an ice-water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
   "audience": "General chemistry students studying dynamic equilibrium and Le Chatelier's principle",
   "learningGoals": [
     "Write the cobalt(II) chloride equilibrium and say which side is pink and which is blue",
-    "Predict, then observe, how adding water, adding chloride and warming shift the equilibrium",
+    "Predict, then observe, how adding water, adding chloride, warming and cooling shift the equilibrium",
     "Use the colour change to decide whether the forward reaction takes in or gives out heat",
     "Keep an unstressed portion to compare each trial against"
   ],
@@ -136,6 +136,21 @@
         }
       },
       {
+        "id": "ice-water-bath",
+        "definitionId": "beaker-250ml",
+        "label": "Ice-water bath",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "ice-water bath; temperature recorded by student",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 180
+        }
+      },
+      {
         "id": "thermometer",
         "definitionId": "thermometer",
         "label": "Bath thermometer",
@@ -195,6 +210,20 @@
         "id": "tube-cobalt-hot",
         "definitionId": "test-tube",
         "label": "Cobalt-chloride hot-bath trial",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-cobalt-cold",
+        "definitionId": "test-tube",
+        "label": "Cobalt-chloride ice-bath trial",
         "location": "shelf",
         "contents": {
           "kind": "empty",
@@ -326,7 +355,7 @@
       "verb": "observe",
       "label": "Predict the cobalt-chloride responses",
       "parameters": {
-        "note": "Predict which way the equilibrium shifts, and the colour you expect, when you add water, add chloride, and warm a portion.",
+        "note": "Predict which way the equilibrium shifts, and the colour you expect, when you add water, add chloride, warm a portion, and cool one.",
         "tag": "predict-cobalt-stresses-recorded",
         "inputMode": "text",
         "inputLabel": "Your predictions"
@@ -444,7 +473,7 @@
       "verb": "observe",
       "label": "Record the teacher-configured bath conditions",
       "parameters": {
-        "note": "Record the bath temperature your teacher gives and its uncertainty. The glass thermometer in the bath has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
+        "note": "Record the temperatures of the hot and the ice-water baths your teacher gives, and their uncertainty. The glass thermometer by the baths has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
         "tag": "check-bath-conditions-recorded",
         "inputMode": "text",
         "inputLabel": "The bath temperature your teacher gives and its uncertainty"
@@ -609,7 +638,7 @@
       "verb": "observe",
       "label": "Decide which way heat flows",
       "parameters": {
-        "note": "Warming turned the mixture blue. Is the forward reaction (pink to blue) endothermic or exothermic?",
+        "note": "Warming turned the mixture blue and cooling turned it pink. Is the forward reaction (pink to blue) endothermic or exothermic?",
         "tag": "cobalt-heat-direction-recorded",
         "inputMode": "choice",
         "inputLabel": "The forward reaction is",
@@ -713,7 +742,7 @@
         "id": "predict-cobalt-stresses-node",
         "type": "observation",
         "title": "Predict the cobalt-chloride responses",
-        "description": "Predict which way the equilibrium shifts, and the colour you expect, when you add water, add chloride, and warm a portion.",
+        "description": "Predict which way the equilibrium shifts, and the colour you expect, when you add water, add chloride, warm a portion, and cool one.",
         "actionId": "predict-cobalt-stresses",
         "config": {},
         "validation": [
@@ -755,7 +784,7 @@
         "id": "check-bath-conditions-node",
         "type": "observation",
         "title": "Record the teacher-configured bath conditions",
-        "description": "Record the bath temperature your teacher gives and its uncertainty. The glass thermometer in the bath has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
+        "description": "Record the temperatures of the hot and the ice-water baths your teacher gives, and their uncertainty. The glass thermometer by the baths has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
         "actionId": "check-bath-conditions",
         "config": {},
         "validation": [
@@ -818,7 +847,7 @@
         "id": "cobalt-heat-direction-node",
         "type": "observation",
         "title": "Decide which way heat flows",
-        "description": "Warming turned the mixture blue. Is the forward reaction (pink to blue) endothermic or exothermic?",
+        "description": "Warming turned the mixture blue and cooling turned it pink. Is the forward reaction (pink to blue) endothermic or exothermic?",
         "actionId": "cobalt-heat-direction",
         "config": {},
         "validation": [
@@ -1170,6 +1199,82 @@
           "resultColour": "blue"
         }
       }
+    },
+    {
+      "instanceId": "cobalt-cold",
+      "techniqueId": "cool-trial-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "thermal-bath-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "thermometer-1",
+                "definitionId": "thermometer",
+                "instanceId": "thermometer"
+              }
+            ]
+          },
+          "thermal-bath": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              },
+              {
+                "sourceInstanceId": "cold-bath-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "ice-water-bath"
+              }
+            ]
+          },
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-cold"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-cold"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "thermometer-1",
+                "definitionId": "thermometer",
+                "instanceId": "thermometer"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "cobalt-chloride",
+          "stressType": "temperature",
+          "resultLook": "equilibrium-pink",
+          "resultColour": "pink"
+        }
+      }
     }
   ],
   "compositionStart": {
@@ -1262,10 +1367,27 @@
       }
     },
     {
-      "id": "cobalt-hot-to-check-bath-conditions-node",
+      "id": "cobalt-hot-to-cobalt-cold",
       "from": {
         "kind": "technique-port",
         "instanceId": "cobalt-hot",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-cold",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "cobalt-cold-to-check-bath-conditions-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-cold",
         "portId": "exit"
       },
       "to": {

@@ -3911,7 +3911,7 @@
   {
     "id": "le-chatelier-cobalt-chloride",
     "title": "Le Chatelier's Principle with Cobalt Chloride",
-    "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, and warming in a hot water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
+    "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, warming in a hot water bath, and cooling in an ice-water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
     "file": "le-chatelier-cobalt-chloride.json",
     "parts": [
       {
@@ -3955,8 +3955,14 @@
         "techniqueTitle": "Heat an Equilibrium Mixture"
       },
       {
+        "instanceId": "cobalt-cold",
+        "techniqueId": "cool-trial-3d",
+        "title": "Cobalt chloride in the ice-water bath",
+        "techniqueTitle": "Cool an Equilibrium Mixture"
+      },
+      {
         "instanceId": "bath-conditions",
-        "title": "The hot bath",
+        "title": "The baths",
         "nodeIds": [
           "check-bath-conditions-node"
         ]
