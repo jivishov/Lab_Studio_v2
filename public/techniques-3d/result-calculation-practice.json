@@ -1,0 +1,879 @@
+{
+  "id": "result-calculation-practice",
+  "title": "Calculate from Earlier Results",
+  "learningGoal": "Work out an answer from results recorded earlier in the experiment, with the formula the experiment gives.",
+  "requiredEquipment": [],
+  "initialState": {
+    "equipment": []
+  },
+  "actions": [
+    {
+      "id": "note-first-measurement",
+      "verb": "observe",
+      "label": "Note the KHP's mass",
+      "parameters": {
+        "measurementId": "{{config.firstMeasurementId}}",
+        "inputMode": "numeric",
+        "inputRole": "teacherConfiguration",
+        "inputLabel": "KHP weighed out (g)",
+        "inputMin": 0,
+        "unit": "g",
+        "configuredValue": "{{config.firstMeasurementValue}}",
+        "configurationQuantity": "KHP mass",
+        "configurationProvenance": "teacher-configured",
+        "tag": "note-first-measurement-done"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Note the KHP's mass: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Reading noted.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "atomId": "atom.observe.record-teacher-configured-numeric-value"
+    },
+    {
+      "id": "note-second-measurement",
+      "verb": "observe",
+      "label": "Note the initial burette reading",
+      "parameters": {
+        "measurementId": "{{config.secondMeasurementId}}",
+        "inputMode": "numeric",
+        "inputRole": "teacherConfiguration",
+        "inputLabel": "Burette before the titration (mL)",
+        "inputMin": 0,
+        "unit": "mL",
+        "configuredValue": "{{config.secondMeasurementValue}}",
+        "configurationQuantity": "initial burette reading",
+        "configurationProvenance": "teacher-configured",
+        "tag": "note-second-measurement-done"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Note the initial burette reading: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Reading noted.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "atomId": "atom.observe.record-teacher-configured-numeric-value"
+    },
+    {
+      "id": "note-third-measurement",
+      "verb": "observe",
+      "label": "Note the final burette reading",
+      "parameters": {
+        "measurementId": "{{config.thirdMeasurementId}}",
+        "inputMode": "numeric",
+        "inputRole": "teacherConfiguration",
+        "inputLabel": "Burette at the endpoint (mL)",
+        "inputMin": 0,
+        "unit": "mL",
+        "configuredValue": "{{config.thirdMeasurementValue}}",
+        "configurationQuantity": "final burette reading",
+        "configurationProvenance": "teacher-configured",
+        "tag": "note-third-measurement-done"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Note the final burette reading: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Reading noted.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "atomId": "atom.observe.record-teacher-configured-numeric-value"
+    },
+    {
+      "id": "take-first-calculation",
+      "verb": "calculate",
+      "label": "Take the first earlier trial's molarity",
+      "parameters": {
+        "calculationId": "{{config.firstCalculationId}}",
+        "template": "formula",
+        "unit": "M",
+        "tolerance": 0
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take the first earlier trial's molarity: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Earlier result taken.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "formula": {
+        "tree": {
+          "number": 0.1002
+        },
+        "inputs": {}
+      }
+    },
+    {
+      "id": "take-second-calculation",
+      "verb": "calculate",
+      "label": "Take the second earlier trial's molarity",
+      "parameters": {
+        "calculationId": "{{config.secondCalculationId}}",
+        "template": "formula",
+        "unit": "M",
+        "tolerance": 0
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take the second earlier trial's molarity: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Earlier result taken.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "formula": {
+        "tree": {
+          "number": 0.0998
+        },
+        "inputs": {}
+      }
+    },
+    {
+      "id": "take-third-calculation",
+      "verb": "calculate",
+      "label": "Take the third earlier trial's molarity",
+      "parameters": {
+        "calculationId": "{{config.thirdCalculationId}}",
+        "template": "formula",
+        "unit": "M",
+        "tolerance": 0
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Take the third earlier trial's molarity: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Earlier result taken.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "formula": {
+        "tree": {
+          "number": 0.1001
+        },
+        "inputs": {}
+      }
+    },
+    {
+      "id": "calculate-result",
+      "verb": "calculate",
+      "label": "Calculate the sodium hydroxide's mean molarity",
+      "parameters": {
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Mean NaOH molarity (M)",
+        "requireStudentValue": true,
+        "calculationId": "calculated-result",
+        "template": "formula",
+        "tolerance": "{{config.calculationTolerance}}",
+        "unit": "M"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Calculate the sodium hydroxide's mean molarity: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The answer is within tolerance.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "interaction": {
+        "accessibleLabel": "Calculate the sodium hydroxide's mean molarity",
+        "type": "submitCalculation",
+        "valueParameter": "calculationId"
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "mass"
+                        },
+                        {
+                          "constant": "khpMolarMass"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "input": "final"
+                            },
+                            {
+                              "input": "initial"
+                            }
+                          ]
+                        },
+                        {
+                          "number": 1000
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "input": "trial1"
+                },
+                {
+                  "input": "trial2"
+                },
+                {
+                  "input": "trial3"
+                }
+              ]
+            },
+            {
+              "number": 4
+            }
+          ]
+        },
+        "inputs": {
+          "mass": {
+            "sourceMeasurementId": "{{config.firstMeasurementId}}",
+            "label": "the KHP's mass"
+          },
+          "initial": {
+            "sourceMeasurementId": "{{config.secondMeasurementId}}",
+            "label": "the initial burette reading"
+          },
+          "final": {
+            "sourceMeasurementId": "{{config.thirdMeasurementId}}",
+            "label": "the final burette reading"
+          },
+          "trial1": {
+            "sourceCalculationId": "{{config.firstCalculationId}}",
+            "label": "the first earlier trial's molarity"
+          },
+          "trial2": {
+            "sourceCalculationId": "{{config.secondCalculationId}}",
+            "label": "the second earlier trial's molarity"
+          },
+          "trial3": {
+            "sourceCalculationId": "{{config.thirdCalculationId}}",
+            "label": "the third earlier trial's molarity"
+          }
+        },
+        "constants": {
+          "khpMolarMass": {
+            "value": 204.22,
+            "label": "Molar mass of potassium hydrogen phthalate, KHC8H4O4 (g/mol)",
+            "source": "IUPAC atomic weights of the elements 2007: 8 × 12.0107 + 5 × 1.00794 + 39.0983 + 4 × 15.9994 = 204.2212, rounded to 204.22"
+          }
+        }
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "note-first-measurement-node",
+    "nodes": [
+      {
+        "id": "note-first-measurement-node",
+        "type": "observation",
+        "title": "Note the KHP's mass",
+        "description": "Note the KHP mass. In an experiment an earlier part records it.",
+        "actionId": "note-first-measurement",
+        "config": {},
+        "validation": [
+          {
+            "id": "note-first-measurement-node-done",
+            "type": "measurementRecorded",
+            "label": "Note the KHP's mass was recorded.",
+            "measurementId": "{{config.firstMeasurementId}}"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Note the KHP's mass complete.",
+          "retry": "Review Note the KHP's mass and try again."
+        }
+      },
+      {
+        "id": "note-second-measurement-node",
+        "type": "observation",
+        "title": "Note the initial burette reading",
+        "description": "Note the initial burette reading. In an experiment an earlier part records it.",
+        "actionId": "note-second-measurement",
+        "config": {},
+        "validation": [
+          {
+            "id": "note-second-measurement-node-done",
+            "type": "measurementRecorded",
+            "label": "Note the initial burette reading was recorded.",
+            "measurementId": "{{config.secondMeasurementId}}"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Note the initial burette reading complete.",
+          "retry": "Review Note the initial burette reading and try again."
+        }
+      },
+      {
+        "id": "note-third-measurement-node",
+        "type": "observation",
+        "title": "Note the final burette reading",
+        "description": "Note the final burette reading. In an experiment an earlier part records it.",
+        "actionId": "note-third-measurement",
+        "config": {},
+        "validation": [
+          {
+            "id": "note-third-measurement-node-done",
+            "type": "measurementRecorded",
+            "label": "Note the final burette reading was recorded.",
+            "measurementId": "{{config.thirdMeasurementId}}"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Note the final burette reading complete.",
+          "retry": "Review Note the final burette reading and try again."
+        }
+      },
+      {
+        "id": "take-first-calculation-node",
+        "type": "calculation",
+        "title": "Take the first earlier trial's molarity",
+        "description": "In an experiment an earlier part works it out; played alone, it is given.",
+        "actionId": "take-first-calculation",
+        "config": {},
+        "validation": [
+          {
+            "id": "take-first-calculation-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Take the first earlier trial's molarity was submitted.",
+            "calculationId": "{{config.firstCalculationId}}"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take the first earlier trial's molarity complete.",
+          "retry": "Review Take the first earlier trial's molarity and try again."
+        }
+      },
+      {
+        "id": "take-second-calculation-node",
+        "type": "calculation",
+        "title": "Take the second earlier trial's molarity",
+        "description": "In an experiment an earlier part works it out; played alone, it is given.",
+        "actionId": "take-second-calculation",
+        "config": {},
+        "validation": [
+          {
+            "id": "take-second-calculation-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Take the second earlier trial's molarity was submitted.",
+            "calculationId": "{{config.secondCalculationId}}"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take the second earlier trial's molarity complete.",
+          "retry": "Review Take the second earlier trial's molarity and try again."
+        }
+      },
+      {
+        "id": "take-third-calculation-node",
+        "type": "calculation",
+        "title": "Take the third earlier trial's molarity",
+        "description": "In an experiment an earlier part works it out; played alone, it is given.",
+        "actionId": "take-third-calculation",
+        "config": {},
+        "validation": [
+          {
+            "id": "take-third-calculation-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Take the third earlier trial's molarity was submitted.",
+            "calculationId": "{{config.thirdCalculationId}}"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Take the third earlier trial's molarity complete.",
+          "retry": "Review Take the third earlier trial's molarity and try again."
+        }
+      },
+      {
+        "id": "calculate-result-node",
+        "type": "calculation",
+        "title": "Calculate the sodium hydroxide's mean molarity",
+        "description": "Work out this trial's molarity: the KHP's mass ÷ 204.22 g/mol ÷ (the volume delivered in mL ÷ 1000), where the volume delivered is the final reading minus the initial one. Then average it with the three earlier trials and enter the mean.",
+        "actionId": "calculate-result",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-result-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Calculate the sodium hydroxide's mean molarity was submitted.",
+            "calculationId": "calculated-result"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Calculate the sodium hydroxide's mean molarity complete.",
+          "retry": "Review Calculate the sodium hydroxide's mean molarity and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "note-first-measurement-node",
+        "to": "note-second-measurement-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "note-second-measurement-node",
+        "to": "note-third-measurement-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "note-third-measurement-node",
+        "to": "take-first-calculation-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "take-first-calculation-node",
+        "to": "take-second-calculation-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "take-second-calculation-node",
+        "to": "take-third-calculation-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "take-third-calculation-node",
+        "to": "calculate-result-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "result-calculation-practice-success",
+      "type": "calculationWithinTolerance",
+      "label": "The answer is within tolerance.",
+      "calculationId": "calculated-result"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "practice-3d",
+      "calculation"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "note-first-measurement-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "calculate-result-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "firstMeasurementValue",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.5106
+      },
+      {
+        "id": "secondMeasurementValue",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.5
+      },
+      {
+        "id": "thirdMeasurementValue",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 25.5
+      },
+      {
+        "id": "firstMeasurementId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "first-measurement"
+      },
+      {
+        "id": "secondMeasurementId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "second-measurement"
+      },
+      {
+        "id": "thirdMeasurementId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "third-measurement"
+      },
+      {
+        "id": "firstCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "first-calculation"
+      },
+      {
+        "id": "secondCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "second-calculation"
+      },
+      {
+        "id": "thirdCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "third-calculation"
+      },
+      {
+        "id": "calculationTolerance",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.0005
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "first-calculation",
+        "kind": "calculation",
+        "actionId": "take-first-calculation",
+        "referenceId": "{{config.firstCalculationId}}"
+      },
+      {
+        "id": "second-calculation",
+        "kind": "calculation",
+        "actionId": "take-second-calculation",
+        "referenceId": "{{config.secondCalculationId}}"
+      },
+      {
+        "id": "third-calculation",
+        "kind": "calculation",
+        "actionId": "take-third-calculation",
+        "referenceId": "{{config.thirdCalculationId}}"
+      },
+      {
+        "id": "calculated-result",
+        "kind": "calculation",
+        "actionId": "calculate-result",
+        "referenceId": "calculated-result"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "first-calculation",
+        "second-calculation",
+        "third-calculation",
+        "calculated-result"
+      ],
+      "requiredValidationRuleIds": [
+        "result-calculation-practice-success"
+      ]
+    },
+    "catalogDisposition": "standalone-practice",
+    "legacyActionEffects": [
+      {
+        "actionId": "take-first-calculation",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "take-second-calculation",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "take-third-calculation",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      },
+      {
+        "actionId": "calculate-result",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

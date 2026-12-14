@@ -1,0 +1,323 @@
+{
+  "id": "result-calculation-3d",
+  "title": "Calculate from Earlier Results",
+  "learningGoal": "Work out an answer from results recorded earlier in the experiment, with the formula the experiment gives.",
+  "requiredEquipment": [],
+  "initialState": {
+    "equipment": []
+  },
+  "actions": [
+    {
+      "id": "calculate-result",
+      "verb": "calculate",
+      "label": "Calculate the sodium hydroxide's mean molarity",
+      "parameters": {
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Mean NaOH molarity (M)",
+        "requireStudentValue": true,
+        "calculationId": "calculated-result",
+        "template": "formula",
+        "tolerance": "{{config.calculationTolerance}}",
+        "unit": "M"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Calculate the sodium hydroxide's mean molarity: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The answer is within tolerance.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "interaction": {
+        "accessibleLabel": "Calculate the sodium hydroxide's mean molarity",
+        "type": "submitCalculation",
+        "valueParameter": "calculationId"
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "mass"
+                        },
+                        {
+                          "constant": "khpMolarMass"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "input": "final"
+                            },
+                            {
+                              "input": "initial"
+                            }
+                          ]
+                        },
+                        {
+                          "number": 1000
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "input": "trial1"
+                },
+                {
+                  "input": "trial2"
+                },
+                {
+                  "input": "trial3"
+                }
+              ]
+            },
+            {
+              "number": 4
+            }
+          ]
+        },
+        "inputs": {
+          "mass": {
+            "sourceMeasurementId": "{{config.firstMeasurementId}}",
+            "label": "the KHP's mass"
+          },
+          "initial": {
+            "sourceMeasurementId": "{{config.secondMeasurementId}}",
+            "label": "the initial burette reading"
+          },
+          "final": {
+            "sourceMeasurementId": "{{config.thirdMeasurementId}}",
+            "label": "the final burette reading"
+          },
+          "trial1": {
+            "sourceCalculationId": "{{config.firstCalculationId}}",
+            "label": "the first earlier trial's molarity"
+          },
+          "trial2": {
+            "sourceCalculationId": "{{config.secondCalculationId}}",
+            "label": "the second earlier trial's molarity"
+          },
+          "trial3": {
+            "sourceCalculationId": "{{config.thirdCalculationId}}",
+            "label": "the third earlier trial's molarity"
+          }
+        },
+        "constants": {
+          "khpMolarMass": {
+            "value": 204.22,
+            "label": "Molar mass of potassium hydrogen phthalate, KHC8H4O4 (g/mol)",
+            "source": "IUPAC atomic weights of the elements 2007: 8 × 12.0107 + 5 × 1.00794 + 39.0983 + 4 × 15.9994 = 204.2212, rounded to 204.22"
+          }
+        }
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "calculate-result-node",
+    "nodes": [
+      {
+        "id": "calculate-result-node",
+        "type": "calculation",
+        "title": "Calculate the sodium hydroxide's mean molarity",
+        "description": "Work out this trial's molarity: the KHP's mass ÷ 204.22 g/mol ÷ (the volume delivered in mL ÷ 1000), where the volume delivered is the final reading minus the initial one. Then average it with the three earlier trials and enter the mean.",
+        "actionId": "calculate-result",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-result-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Calculate the sodium hydroxide's mean molarity was submitted.",
+            "calculationId": "calculated-result"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Calculate the sodium hydroxide's mean molarity complete.",
+          "retry": "Review Calculate the sodium hydroxide's mean molarity and try again."
+        }
+      }
+    ],
+    "edges": []
+  },
+  "successCriteria": [
+    {
+      "id": "result-calculation-practice-success",
+      "type": "calculationWithinTolerance",
+      "label": "The answer is within tolerance.",
+      "calculationId": "calculated-result"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "calculation"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "calculate-result-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "calculate-result-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "firstMeasurementId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "first-measurement"
+      },
+      {
+        "id": "secondMeasurementId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "second-measurement"
+      },
+      {
+        "id": "thirdMeasurementId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "third-measurement"
+      },
+      {
+        "id": "firstCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "first-calculation"
+      },
+      {
+        "id": "secondCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "second-calculation"
+      },
+      {
+        "id": "thirdCalculationId",
+        "valueType": "string",
+        "required": true,
+        "defaultValue": "third-calculation"
+      },
+      {
+        "id": "calculationTolerance",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 0.0005
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "calculated-result",
+        "kind": "calculation",
+        "actionId": "calculate-result",
+        "referenceId": "calculated-result"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "calculated-result"
+      ],
+      "requiredValidationRuleIds": [
+        "result-calculation-practice-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "calculate-result",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

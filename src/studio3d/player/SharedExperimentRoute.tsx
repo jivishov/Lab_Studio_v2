@@ -14,6 +14,7 @@ import { FILE_LIMITS, tooLargeToRead } from "../experiment/fileLimits";
 import { load3DCatalogue } from "../labs3d";
 import { studio3DFallbackHash, studio3DRouteHash } from "../routes3d";
 import { Icon } from "../ui/Icon";
+import { ExperimentLibrary } from "./ExperimentLibrary";
 import { PartJourney } from "./PartJourney";
 import { Player3D } from "./Player3D";
 import { SharedResultsContext } from "./sharedResults";
@@ -158,7 +159,8 @@ export const SharedExperimentRoute = ({ encoded }: { encoded: string }) => (
 const HOME_AGAIN = "#/3d/";
 
 /**
- * The 3D home page (`#/3d`): "Open an experiment file", for a student whose teacher shared a file. Where this
+ * The 3D home page (`#/3d`): the library of shipped experiments by topic (S22-library, 2026-12-14;
+ * `ExperimentLibrary`), and "Open an experiment file", for a student whose teacher shared a file. Where this
  * browser can make links, the file is opened at its own address, so Exit, reloading and Back all behave as they do
  * for a link. Where it cannot, the file plays in place and leaving it returns here.
  */
@@ -209,20 +211,28 @@ export const Home3D = () => {
 
   if (inPlace) return <SharedExperimentPage source={{ shared: inPlace }} backHref={HOME_AGAIN} />;
   return (
-    <main className="s3d-gate-page">
-      <section className="s3d-gate" aria-labelledby="s3d-home-title">
-        <p className="s3d-eyebrow">Lab Studio 3D</p>
-        <h1 id="s3d-home-title">Open an experiment</h1>
-        <p>A link from your teacher opens its experiment straight away. If your teacher gave you a file, open it here.</p>
-        {message ? <p className="s3d-blocker" role="alert">{message}</p> : null}
-        <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={(event) => { void pick(event); }} />
-        <div className="s3d-gate__actions">
-          <a href={studio3DFallbackHash({ view: "home" })}>Open the 2D version</a>
-          <button type="button" className="s3d-button s3d-button--primary" onClick={() => fileRef.current?.click()}>
-            <Icon name="upload" size={14} />Open an experiment file
-          </button>
-        </div>
-      </section>
+    <main className="s3d-library-page">
+      <div className="s3d-library-page__inner">
+        <header className="s3d-library-page__head">
+          <div className="s3d-library-page__intro">
+            <p className="s3d-eyebrow">Lab Studio 3D</p>
+            <h1 id="s3d-home-title">Open an experiment</h1>
+            <p>Choose an experiment below. A link from your teacher opens its experiment straight away.</p>
+          </div>
+          <section className="s3d-gate s3d-library-page__file" aria-label="Open a file from your teacher">
+            <p>If your teacher gave you a file, open it here.</p>
+            {message ? <p className="s3d-blocker" role="alert">{message}</p> : null}
+            <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={(event) => { void pick(event); }} />
+            <div className="s3d-gate__actions">
+              <a href={studio3DFallbackHash({ view: "home" })}>Open the 2D version</a>
+              <button type="button" className="s3d-button s3d-button--primary" onClick={() => fileRef.current?.click()}>
+                <Icon name="upload" size={14} />Open an experiment file
+              </button>
+            </div>
+          </section>
+        </header>
+        <ExperimentLibrary />
+      </div>
     </main>
   );
 };

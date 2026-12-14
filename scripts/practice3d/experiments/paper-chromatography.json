@@ -5,6 +5,9 @@
   "title": "Paper Chromatography",
   "description": "Predict how water and 2-propanol will move a food-dye mixture up paper, run both trials, measure each band's Rf, and explain the separation from intermolecular attractions.",
   "audience": "AP Chemistry students",
+  "topic": "Separation",
+  "minutes": 30,
+  "level": "Standard",
   "learningGoals": [
     "Predict a separation from the attractions among the dyes, the cellulose paper and the solvent",
     "Run a paper chromatogram with water and with 2-propanol",

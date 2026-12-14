@@ -79,7 +79,8 @@ const hash53 = (text: string): string => {
  * hands back, so the Studio can tell whether results were made on exactly the experiment it has open.
  */
 export const experimentFingerprint = (document: ExperimentDocument): string => {
-  const { layout: _layout, ...design } = document;
+  // Where the Studio draws the parts, and where the library lists the experiment, are not its design.
+  const { layout: _layout, topic: _topic, minutes: _minutes, level: _level, ...design } = document;
   return `experiment-${hash53(canonicalJson(design))}`;
 };
 
@@ -100,7 +101,7 @@ const isObj = (value: unknown): value is Record<string, unknown> => typeof value
 
 /** The document fields this version knows, in the order `document.ts` declares them. */
 const DOCUMENT_FIELDS = [
-  "format", "formatVersion", "id", "title", "description", "audience", "learningGoals", "safetyNotes", "bench", "parts", "steps",
+  "format", "formatVersion", "id", "title", "description", "audience", "topic", "minutes", "level", "learningGoals", "safetyNotes", "bench", "parts", "steps",
   "setup", "rules", "chromatographyModels", "titrationModels", "kineticsModels", "modelAnswers", "layout",
 ] as const satisfies ReadonlyArray<keyof ExperimentDocument>;
 

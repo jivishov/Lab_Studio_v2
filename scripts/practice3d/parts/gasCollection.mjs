@@ -49,6 +49,15 @@ const ACID = { label: "4 M hydrochloric acid", kind: "solution", visualState: "c
 const MARBLE = { ...emptyContents(), kind: "solid", label: "Marble chips", massG: MARBLE_G,
   solutes: [{ id: "marble", label: "Marble chips", amount: MARBLE_G, unit: "g" }], visualState: "solid" };
 
+/**
+ * The part, made from a variant: Collect a Gas in a Syringe with none. With `finalVolume` it is Collect a Gas and Read
+ * its Volume (S24-parts-1, 2026-12-14; gap G2 of the first design batch, `plan/designs/molar-volume-of-hydrogen.md`):
+ * the same run, but in place of the initial rate the student reads the last gas volume from the recorded table and
+ * records it, a measurement in mL that a later calculation reads (the molar volume of a gas). The reading is the
+ * student's, as Measure Liquid Volume's reading of a cylinder is: nothing checks it against the table. The gas is named
+ * in the readings' unit (`{{word.gas}}`), so a run that makes hydrogen does not label its volumes CO2.
+ */
+const gasCollectionPart = ({ finalVolume = false } = {}) => {
 const equipment = [
   item(SYRINGE, "gas-syringe", "Gas syringe", undefined, "workbench"),
   item(FLASK, FLASK_KIND, "Reaction flask"),
@@ -142,7 +151,7 @@ const actions = [
     dataSeriesId: "gas-series",
     label: "{{config.seriesLabel}}",
     xUnit: "s",
-    yUnit: "mL CO2",
+    yUnit: finalVolume ? "mL {{word.gas}}" : "mL CO2",
     valueProvenance: "simulator-generated",
     firstRecordedTimeS: 0,
     timeZeroProvenance: "first-reactant-contact",
@@ -153,7 +162,22 @@ const actions = [
     interaction: { type: "recordTimeSeries", sourceDefinitionId: "gas-syringe", stationId: "gas-syringe", valueParameter: "dataSeriesId" },
     success: "The gas volumes are recorded.",
   }),
-  action("calculate-rate", "calculate", "Work out the initial rate", {
+  finalVolume ? action("read-final-volume", "record", "Read the final gas volume", {
+    measurementId: "final-gas-volume",
+    // The series the reading is taken from: the runtime does not read it, the automatic player does.
+    sourceDataSeriesId: "gas-series",
+    label: "Final gas volume",
+    unit: "mL",
+    inputMode: "numeric",
+    inputRole: "studentResponse",
+    inputLabel: "Last gas volume in the table (mL)",
+    inputMin: 0,
+    inputMinExclusive: true,
+    inputStep: READING_STEP_ML,
+    inputRequired: true,
+    studentValueRequired: true,
+  }, { evidence: ["record", "measurement"], interaction: { type: "recordNotebook", valueParameter: "measurementId" },
+    success: "The final gas volume is recorded." }) : action("calculate-rate", "calculate", "Work out the initial rate", {
     calculationId: "initial-rate",
     template: "initialRateMlPerS",
     dataSeriesId: "gas-series",
@@ -188,7 +212,9 @@ const nodes = [
   node("record-series", "Record the gas volumes",
     "Read the syringe every 5 s from time zero, to the nearest 1 mL mark, and record the gas volumes. On this bench the readings come from the run's rate model, not a real syringe.",
     { action: "record-series" }),
-  node("calculate-rate", "Work out the initial rate",
+  finalVolume ? node("read-final-volume", "Read the final gas volume",
+    "Read the last gas volume in your table, when the reaction has finished and the syringe has stopped moving, and record it to the nearest 1 mL.",
+    { measurementId: "final-gas-volume" }) : node("calculate-rate", "Work out the initial rate",
     "Work out the initial rate: the gas collected from time zero to {{config.rateIntervalS}} s, divided by that time, in mL per second. The reaction slows as the marble is used up, so this average falls below the rate at time zero; the shorter the interval, the closer it comes.",
     { calculationId: "initial-rate" }, "calculation"),
   node("remove-stopper", "Take the stopper out", `Take the {{noun.${STOPPER}}} out of the flask and set it on the bench.`),
@@ -197,27 +223,32 @@ const nodes = [
 ];
 
 const definition = technique({
-  id: "gas-collection-3d",
-  title: "Collect a Gas in a Syringe",
-  learningGoal: "Start a reaction at a known time zero, collect the gas it gives in a gas syringe, and work out the initial rate from the timed volumes.",
+  id: finalVolume ? "gas-volume-3d" : "gas-collection-3d",
+  title: finalVolume ? "Collect a Gas and Read its Volume" : "Collect a Gas in a Syringe",
+  learningGoal: finalVolume
+    ? "Start a reaction at a known time zero, collect the gas it gives in a gas syringe, and record the final volume of gas."
+    : "Start a reaction at a known time zero, collect the gas it gives in a gas syringe, and work out the initial rate from the timed volumes.",
   equipment,
   actions,
   nodes,
   slots: [
     { id: "acidVolumeMl", valueType: "number", required: true },
-    { id: "rateIntervalS", valueType: "number", required: true },
+    ...(finalVolume ? [] : [{ id: "rateIntervalS", valueType: "number", required: true }]),
     { id: "seriesLabel", valueType: "string", required: true },
   ],
   evidenceOutputs: [
     { id: "acid-volume", kind: "measurement", actionId: "measure-acid", referenceId: "acid-volume" },
-    { id: "initial-rate", kind: "calculation", actionId: "calculate-rate", referenceId: "initial-rate" },
+    finalVolume
+      ? { id: "final-gas-volume", kind: "measurement", actionId: "read-final-volume", referenceId: "final-gas-volume" }
+      : { id: "initial-rate", kind: "calculation", actionId: "calculate-rate", referenceId: "initial-rate" },
   ],
-  successActionId: "calculate-rate",
+  successActionId: finalVolume ? "read-final-volume" : "calculate-rate",
   tags: ["technique", "kinetics", "gas-collection"],
-  // The atomless steps' effects, as the runtime derives them: the notebook card and the rate.
+  // The atomless steps' effects, as the runtime derives them: the notebook card and the rate (or the reading).
   legacyActionEffects: [
     evidenceEffect("check-path"),
-    { actionId: "calculate-rate", effect: { classes: ["calculation-analysis"], targets: [{ domain: "analysis" }, { domain: "evidence" }] } },
+    finalVolume ? evidenceEffect("read-final-volume")
+      : { actionId: "calculate-rate", effect: { classes: ["calculation-analysis"], targets: [{ domain: "analysis" }, { domain: "evidence" }] } },
   ],
 });
 // The part binds the reaction's rate model through its slot, as the shipped technique does, and carries its own copy:
@@ -237,11 +268,13 @@ definition.kineticsModels = [{
 }];
 const template = asComposable(definition);
 
-const built = partFrom(template, {
+return partFrom(template, {
   schemaVersion: 1,
-  id: "gas-collection",
-  techniqueId: "gas-collection-3d",
-  description: "Pour a measured acid into the flask at the gas syringe, tip a weighed solid in and stopper it at once, record the gas volumes every 5 s, and work out the initial rate.",
+  id: finalVolume ? "gas-volume" : "gas-collection",
+  techniqueId: finalVolume ? "gas-volume-3d" : "gas-collection-3d",
+  description: finalVolume
+    ? "Pour a measured acid into the flask at the gas syringe, tip a weighed solid in and stopper it at once, record the gas volumes every 5 s, and read the final volume of gas."
+    : "Pour a measured acid into the flask at the gas syringe, tip a weighed solid in and stopper it at once, record the gas volumes every 5 s, and work out the initial rate.",
   family: "kinetics",
   jobs: [
     { itemId: SYRINGE, label: "the gas syringe on its stand" },
@@ -255,7 +288,10 @@ const built = partFrom(template, {
         tooSmall("graduated-cylinder-25ml", 25, "the run measures 50 mL of acid")] },
     { itemId: BOAT, label: "the weighing boat holding the weighed solid" },
   ],
-  words: [{ id: "solid", label: "the solid, as the steps name it", defaultValue: "marble chips" }],
+  words: [
+    { id: "solid", label: "the solid, as the steps name it", defaultValue: "marble chips" },
+    ...(finalVolume ? [{ id: "gas", label: "the gas, as the readings' unit names it", defaultValue: "CO2" }] : []),
+  ],
   materials: [
     { id: "acid", label: "the acid", type: "contents", accepts: ["solution"], defaultValue: ACID, items: [ACID_BOTTLE] },
   ],
@@ -268,25 +304,32 @@ const built = partFrom(template, {
     // first reading, 0 to 5 s, not the 2D technique's 0 to 15 s: over 15 s the average is about 68% of the model's
     // slope at time zero (70.9 mL × 0.055 per s), and over 5 s about 87% (the fidelity review of S00-S20, M13, 2026-11-27).
     acidVolumeMl: 50,
-    rateIntervalS: 5,
+    ...(finalVolume ? {} : { rateIntervalS: 5 }),
     seriesLabel: "Gas volume, 4 M acid",
   },
   settings: [
     { slot: "acidVolumeMl", label: "Acid measured", unit: "mL", min: 0,
       help: "The line the acid is poured to in the cylinder; it must fit in the cylinder and the flask. The marble statue experiment uses 50 mL." },
-    { slot: "rateIntervalS", label: "Initial-rate interval", unit: "s", min: 5,
-      help: "The rate is the gas collected from time zero to this time, divided by it; it must be one of the readings' times (every 5 s to 45 s). The reaction slows as it goes, so the first reading, 5 s, comes closest to the rate at time zero." },
+    ...(finalVolume ? [] : [{ slot: "rateIntervalS", label: "Initial-rate interval", unit: "s", min: 5,
+      help: "The rate is the gas collected from time zero to this time, divided by it; it must be one of the readings' times (every 5 s to 45 s). The reaction slows as it goes, so the first reading, 5 s, comes closest to the rate at time zero." }]),
     { slot: "seriesLabel", label: "Name of the readings", help: "How the notebook names this run's gas volumes." },
   ],
   needs: [],
   results: [
     { name: "acid-volume", kind: "measurement", unit: "mL", label: "the acid's volume", actionId: "measure-acid" },
-    { name: "initial-rate", kind: "calculation", unit: "mL/s", label: "the initial rate", actionId: "calculate-rate" },
+    finalVolume
+      ? { name: "final-gas-volume", kind: "measurement", unit: "mL", label: "the final volume of gas, as the student reads it", actionId: "read-final-volume" }
+      : { name: "initial-rate", kind: "calculation", unit: "mL/s", label: "the initial rate", actionId: "calculate-rate" },
   ],
   handsOn: { receives: BOAT },
   presets: [],
 });
+};
 
+/** Collect a Gas and Read its Volume (S24-parts-1), for `gasVolume.mjs`. */
+export const gasVolumePart = () => gasCollectionPart({ finalVolume: true });
+
+const built = gasCollectionPart();
 /** The part with the sheet's defaults: the composable part an experiment composes, `gas-collection-3d`. */
 export default built.part;
 export const sheet = built.sheet;

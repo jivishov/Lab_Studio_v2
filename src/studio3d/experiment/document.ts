@@ -151,6 +151,26 @@ export interface DocumentChromatographyModel {
   bands: Array<Omit<ChromatographyBandModel, "distanceMm" | "expectedRf"> & { distanceMm: number | SetupValue }>;
 }
 
+/**
+ * The topics the 3D library groups experiments under (S22-library, 2026-12-14; `plan/GROWTH_PLAN.md`, section 6, and
+ * Emil's yes to its question 6), in the order the library shows them.
+ */
+export const EXPERIMENT_TOPICS = [
+  "Measurement", "Stoichiometry and gravimetry", "Solutions and colour", "Acids and bases", "Redox", "Thermochemistry",
+  "Kinetics", "Equilibrium", "Separation", "Analysis and identification",
+] as const;
+export type ExperimentTopic = (typeof EXPERIMENT_TOPICS)[number];
+
+/** How demanding an experiment is, from the first a class meets to the longest investigations. */
+export const EXPERIMENT_LEVELS = ["Introductory", "Standard", "Advanced"] as const;
+export type ExperimentLevel = (typeof EXPERIMENT_LEVELS)[number];
+
+/** The most minutes an experiment may say it takes: a whole school day. */
+export const MAX_MINUTES = 480;
+
+export const isExperimentTopic = (value: unknown): value is ExperimentTopic => (EXPERIMENT_TOPICS as readonly unknown[]).includes(value);
+export const isExperimentLevel = (value: unknown): value is ExperimentLevel => (EXPERIMENT_LEVELS as readonly unknown[]).includes(value);
+
 export interface ExperimentDocument {
   format: typeof EXPERIMENT_FORMAT;
   formatVersion: 1;
@@ -158,6 +178,15 @@ export interface ExperimentDocument {
   title: string;
   description: string;
   audience: string;
+  /**
+   * Where the library lists it, about how long it takes and how demanding it is (S22-library, 2026-12-14). Each is
+   * optional and only describes the experiment: the build copies them into its list entry and never into the
+   * compiled lab, and a share's fingerprint leaves them out, as it does the layout.
+   */
+  topic?: ExperimentTopic;
+  /** About how long a student takes, in whole minutes. */
+  minutes?: number;
+  level?: ExperimentLevel;
   learningGoals: string[];
   safetyNotes: string[];
   bench: DocumentBenchItem[];
@@ -229,6 +258,11 @@ export const documentShapeProblems = (raw: unknown): string[] => {
   for (const key of ["bench", "parts", "setup", "rules"] as const) if (!Array.isArray(raw[key])) problems.push(`The experiment has no list of ${key}.`);
   for (const key of ["steps", "chromatographyModels", "titrationModels", "kineticsModels"] as const) if (raw[key] !== undefined && !Array.isArray(raw[key])) problems.push(`The experiment's ${key} must be a list.`);
   if (raw.modelAnswers !== undefined && !isTextRecord(raw.modelAnswers)) problems.push("The experiment's model answers must each be text.");
+  if (raw.topic !== undefined && !isExperimentTopic(raw.topic)) problems.push(`The experiment's topic must be one of ${EXPERIMENT_TOPICS.join(", ")}.`);
+  if (raw.minutes !== undefined && !(Number.isInteger(raw.minutes) && (raw.minutes as number) > 0 && (raw.minutes as number) <= MAX_MINUTES)) {
+    problems.push(`The experiment's minutes must be a whole number from 1 to ${MAX_MINUTES}.`);
+  }
+  if (raw.level !== undefined && !isExperimentLevel(raw.level)) problems.push(`The experiment's level must be one of ${EXPERIMENT_LEVELS.join(", ")}.`);
   if (problems.length) return problems;
   // Size limits come first, so a huge file is refused before its entries are looked at.
   const groups = (raw.steps as unknown[] | undefined) ?? [];

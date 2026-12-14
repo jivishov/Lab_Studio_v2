@@ -3,6 +3,7 @@ import { reactionForming } from "../chemistry/workedOut";
 import type { Reaction } from "../chemistry/tables";
 import type { TechniqueDefinition, TechniqueInstanceIdBindings } from "../../domain/types";
 import type { CatalogueFile } from "./catalogue";
+import type { FormulaChoice } from "./partChoices";
 import { isResultReference, type DocumentPart, type ExperimentDocument, type ResultReference } from "./document";
 import type { PartHandsOn, PartNeed, PartRecordKind, PartResult, PartSetting, PartWorkedOut } from "./partSheet";
 
@@ -233,6 +234,13 @@ export const resultsOf = (declared: DeclaredFor | undefined, part: Pick<Document
   return own.results.map((result) => (result.actionId === own.formulaActionId ? { ...result, label: FORMULA_RESULT_LABEL, unit: formula.unit } : result));
 };
 
+/**
+ * The needs a part reads in an experiment: as the parts library declares them, except an optional need the teacher's
+ * formula leaves unread (S24-parts-1, 2026-12-14), whose slot `specialise` drops. Without a formula every need is read.
+ */
+export const needsRead = <N extends Pick<PartNeed, "slot" | "optional">>(needs: readonly N[], formula: Pick<FormulaChoice, "inputs"> | undefined): N[] =>
+  needs.filter((need) => !need.optional || !formula || Object.values(formula.inputs).some((input) => input.need === need.slot));
+
 /** A record as a teacher reads its kind and unit: "a measurement in g", "a notebook entry". */
 export const recordText = (record: { kind: PartRecordKind; unit?: string }): string =>
   `${{ measurement: "a measurement", calculation: "a calculation", notebook: "a notebook entry" }[record.kind]}${record.unit ? ` in ${record.unit}` : ""}`;
@@ -390,7 +398,7 @@ export const suggestConnections = (document: Pick<ExperimentDocument, "parts">, 
   const declared = declaredIn(catalogue);
   const suggestions: ConnectionSuggestion[] = [];
   document.parts.forEach((part, index) => {
-    for (const need of declared(part.part)?.needs ?? []) {
+    for (const need of needsRead(declared(part.part)?.needs ?? [], part.formula)) {
       if (isResultReference(part.values[need.slot])) continue;
       const candidates = document.parts.slice(0, index).reverse().flatMap((earlier) =>
         (resultsOf(declared, earlier) ?? []).filter((result) => fits(need, result)).map((result) => ({ part: earlier.instanceId, output: result.name })));

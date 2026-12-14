@@ -1,0 +1,3109 @@
+{
+  "id": "hard-water-analysis-3d",
+  "title": "What Makes Hard Water Hard?",
+  "description": "Practise on a known mixture, then analyse two concentrated water samples by gravimetry: precipitate their calcium as calcium carbonate, filter by suction, dry to constant mass, weigh, and work out each source's hardness in mg/L as CaCO3.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Use limiting-reactant and Ksp reasoning to precipitate calcium completely as calcium carbonate.",
+    "Collect a precipitate by suction filtration and dry it to constant mass.",
+    "Correct a 20 mL concentrated aliquot's result by the 200 times concentration and report the source water's hardness in mg/L as CaCO3.",
+    "Rank the class's six samples, weigh up the uncertainty, and write a qualified recommendation."
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles; the solutions can irritate the eyes and are harmful if swallowed.",
+    "Check the filter flask is held under the funnel before you pour, and pull the hose off before you switch the pump off.",
+    "The oven runs at 110 to 120 °C: handle the watch glass with crucible tongs, and never weigh it warm.",
+    "Pour the filtrates down the sink with plenty of water, and put the papers and solids in the solid waste."
+  ],
+  "equipment": [
+    "analytical-balance",
+    "wash-bottle",
+    "stirring-rod",
+    "graduated-cylinder-25ml",
+    "beral-pipette",
+    "vacuum-source",
+    "drying-oven",
+    "heat-safe-pad",
+    "lab-sink",
+    "crucible-tongs",
+    "reagent-bottle",
+    "spatula",
+    "weigh-boat",
+    "distilled-water-bottle",
+    "beaker-250ml",
+    "buchner-funnel",
+    "side-arm-filter-flask",
+    "filter-paper",
+    "watch-glass",
+    "sample-bottle",
+    "beaker-150ml"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "analytical-balance-1",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Wash bottle",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      },
+      {
+        "id": "stirring-rod-1",
+        "definitionId": "stirring-rod",
+        "label": "Stirring rod",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-25ml",
+        "label": "25 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "beral-pipette-1",
+        "definitionId": "beral-pipette",
+        "label": "Dropping pipette (carbonate)",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vacuum-source-1",
+        "definitionId": "vacuum-source",
+        "label": "Vacuum pump",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "drying-oven-1",
+        "definitionId": "drying-oven",
+        "label": "Drying oven",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "heat-safe-pad-1",
+        "definitionId": "heat-safe-pad",
+        "label": "Heat-safe pad",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "lab-sink-1",
+        "definitionId": "lab-sink",
+        "label": "Sink",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "crucible-tongs-1",
+        "definitionId": "crucible-tongs",
+        "label": "Crucible tongs",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "carbonate-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Sodium carbonate",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Sodium carbonate",
+          "massG": 10,
+          "solutes": [
+            {
+              "id": "sodium-carbonate",
+              "label": "Sodium carbonate",
+              "amount": 10,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder"
+        }
+      },
+      {
+        "id": "chloride-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Calcium chloride",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Calcium chloride",
+          "massG": 10,
+          "solutes": [
+            {
+              "id": "calcium-chloride",
+              "label": "Calcium chloride",
+              "amount": 10,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder"
+        }
+      },
+      {
+        "id": "spatula-1",
+        "definitionId": "spatula",
+        "label": "Spatula",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "weigh-boat-1",
+        "definitionId": "weigh-boat",
+        "label": "Weighing boat",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "water-bottle-1",
+        "definitionId": "distilled-water-bottle",
+        "label": "Distilled water",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 100
+        }
+      },
+      {
+        "id": "carbonate-beaker-1",
+        "definitionId": "beaker-250ml",
+        "label": "Sodium carbonate beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "practice-beaker-1",
+        "definitionId": "beaker-250ml",
+        "label": "Calcium chloride beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "buchner-funnel-1",
+        "definitionId": "buchner-funnel",
+        "label": "Buchner funnel",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "filter-flask-1",
+        "definitionId": "side-arm-filter-flask",
+        "label": "Side-arm filter flask",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "filter-paper-p",
+        "definitionId": "filter-paper",
+        "label": "Filter paper (practice)",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "watch-glass-p",
+        "definitionId": "watch-glass",
+        "label": "Watch glass labelled practice",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "filter-paper-c",
+        "definitionId": "filter-paper",
+        "label": "Filter paper (Sample C)",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "watch-glass-c",
+        "definitionId": "watch-glass",
+        "label": "Watch glass labelled Sample C",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "filter-paper-d",
+        "definitionId": "filter-paper",
+        "label": "Filter paper (Sample D)",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "watch-glass-d",
+        "definitionId": "watch-glass",
+        "label": "Watch glass labelled Sample D",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "sample-bottle-c",
+        "definitionId": "sample-bottle",
+        "label": "Sample C",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Sample C (concentrated)",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 120
+        }
+      },
+      {
+        "id": "sample-portion-c",
+        "definitionId": "beaker-150ml",
+        "label": "Sample C for the dropper",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Sample C (concentrated)",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 10
+        }
+      },
+      {
+        "id": "sample-beaker-c",
+        "definitionId": "beaker-250ml",
+        "label": "Sample C beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "sample-bottle-d",
+        "definitionId": "sample-bottle",
+        "label": "Sample D",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Sample D (concentrated)",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 120
+        }
+      },
+      {
+        "id": "sample-portion-d",
+        "definitionId": "beaker-150ml",
+        "label": "Sample D for the dropper",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "Sample D (concentrated)",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 10
+        }
+      },
+      {
+        "id": "sample-beaker-d",
+        "definitionId": "beaker-250ml",
+        "label": "Sample D beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "sample-pipette-1",
+        "definitionId": "beral-pipette",
+        "label": "Dropping pipette (samples)",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "reagent-beaker-1",
+        "definitionId": "beaker-150ml",
+        "label": "Sodium carbonate solution, 0.50 M",
+        "location": "workbench",
+        "contents": {
+          "kind": "solution",
+          "label": "Sodium carbonate solution, 0.50 M",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 30
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "plan-reasoning",
+      "verb": "observe",
+      "label": "Explain why the calcium comes out completely",
+      "parameters": {
+        "note": "Use the prelab Ksp evidence to explain why calcium carbonate precipitates, and why an excess of carbonate takes nearly all the calcium out.",
+        "tag": "ksp-reasoning",
+        "inputMode": "text",
+        "inputLabel": "Why calcium carbonate precipitates, and why the carbonate is in excess"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Explain why the calcium comes out completely: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Explain why the calcium comes out completely recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "ksp-reasoning"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "ksp-reasoning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan-procedure",
+      "verb": "observe",
+      "label": "Write your procedure for Samples C and D",
+      "parameters": {
+        "note": "Write the step-by-step procedure for the two samples: the 20 mL aliquots, the 12 mL of 0.50 M sodium carbonate, suction filtration, drying to constant mass, a data table and the calculations, kept separate for each sample.",
+        "tag": "inquiry-procedure",
+        "inputMode": "text",
+        "inputLabel": "Your procedure, data table and calculations for both samples"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Write your procedure for Samples C and D: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Write your procedure for Samples C and D recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "inquiry-procedure"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "inquiry-procedure"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-plan",
+      "verb": "observe",
+      "label": "Teacher's approval",
+      "parameters": {
+        "note": "Your teacher checks your plan before you start on the samples.",
+        "tag": "inquiry-plan-approved",
+        "inputMode": "choice",
+        "inputLabel": "Teacher's approval",
+        "inputOptions": [
+          "Approved by the teacher"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Teacher's approval: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Teacher's approval: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "inquiry-plan-approved"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "inquiry-plan-approved"
+          },
+          {
+            "domain": "approval",
+            "reference": "inquiry-plan-approved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uncertainty-c",
+      "verb": "observe",
+      "label": "Weigh up Sample C's uncertainty",
+      "parameters": {
+        "note": "Separate the balance's readability from what the method loses or keeps: solid left in the beaker, solid washed through, soluble salts and water left in the solid, and that this is one trial.",
+        "tag": "sample-c-uncertainty",
+        "inputMode": "text",
+        "inputLabel": "Sample C: the uncertainty in your result and where it comes from"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Weigh up Sample C's uncertainty: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Weigh up Sample C's uncertainty recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "sample-c-uncertainty"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "sample-c-uncertainty"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uncertainty-d",
+      "verb": "observe",
+      "label": "Weigh up Sample D's uncertainty",
+      "parameters": {
+        "note": "Separate the balance's readability from what the method loses or keeps: solid left in the beaker, solid washed through, soluble salts and water left in the solid, and that this is one trial.",
+        "tag": "sample-d-uncertainty",
+        "inputMode": "text",
+        "inputLabel": "Sample D: the uncertainty in your result and where it comes from"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Weigh up Sample D's uncertainty: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Weigh up Sample D's uncertainty recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "sample-d-uncertainty"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "sample-d-uncertainty"
+          }
+        ]
+      }
+    },
+    {
+      "id": "class-results",
+      "verb": "observe",
+      "label": "Read the class's other results",
+      "parameters": {
+        "note": "Your teacher's class table gives the other groups' Samples A, B, E and F at 35, 70, 160 and 210 mg/L as CaCO3. These are simulated class results, not measurements you made.",
+        "tag": "class-results-read"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the class's other results: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Read the class's other results recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "class-results-read"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "class-results-read"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rank-samples",
+      "verb": "observe",
+      "label": "Rank all six samples",
+      "parameters": {
+        "note": "Order all six samples, your C and D with the class's four, from softest to hardest, keeping ties and uncertainty rather than inventing precision.",
+        "tag": "class-ranking",
+        "inputMode": "text",
+        "inputLabel": "The six samples, softest to hardest"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Rank all six samples: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Rank all six samples recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "class-ranking"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "class-ranking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "remaining-ions",
+      "verb": "observe",
+      "label": "Say which ions are left",
+      "parameters": {
+        "note": "Name the ions left in the water after the calcium carbonate is removed, and explain why softening by precipitation is not the same as ion exchange.",
+        "tag": "remaining-ions",
+        "inputMode": "text",
+        "inputLabel": "The ions left, and precipitation softening versus ion exchange"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Say which ions are left: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Say which ions are left recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "remaining-ions"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "remaining-ions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "client-letter",
+      "verb": "observe",
+      "label": "Write the client letter",
+      "parameters": {
+        "note": "Write to the client: the method, your two results with their uncertainty, which area's water is softest, and a cautious recommendation about a softener.",
+        "tag": "client-letter",
+        "inputMode": "text",
+        "inputLabel": "Your letter to the client"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Write the client letter: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Write the client letter recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "client-letter"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "client-letter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clean-up",
+      "verb": "observe",
+      "label": "Clean up",
+      "parameters": {
+        "note": "Pour the filtrates down the sink with plenty of water, put the papers and solids in the solid waste, and wash and dry the watch glasses.",
+        "tag": "cleanup"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Clean up: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Clean up recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cleanup"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cleanup"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "weigh-carbonate--start",
+    "nodes": [
+      {
+        "id": "plan-reasoning-node",
+        "type": "observation",
+        "title": "Explain why the calcium comes out completely",
+        "description": "Use the prelab Ksp evidence to explain why calcium carbonate precipitates, and why an excess of carbonate takes nearly all the calcium out.",
+        "actionId": "plan-reasoning",
+        "config": {},
+        "validation": [
+          {
+            "id": "plan-reasoning-node-done",
+            "type": "notebookEntry",
+            "label": "Explain why the calcium comes out completely was completed.",
+            "notebookTag": "ksp-reasoning"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Explain why the calcium comes out completely complete.",
+          "retry": "Review Explain why the calcium comes out completely and try again."
+        }
+      },
+      {
+        "id": "plan-procedure-node",
+        "type": "observation",
+        "title": "Write your procedure for Samples C and D",
+        "description": "Write the step-by-step procedure for the two samples: the 20 mL aliquots, the 12 mL of 0.50 M sodium carbonate, suction filtration, drying to constant mass, a data table and the calculations, kept separate for each sample.",
+        "actionId": "plan-procedure",
+        "config": {},
+        "validation": [
+          {
+            "id": "plan-procedure-node-done",
+            "type": "notebookEntry",
+            "label": "Write your procedure for Samples C and D was completed.",
+            "notebookTag": "inquiry-procedure"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Write your procedure for Samples C and D complete.",
+          "retry": "Review Write your procedure for Samples C and D and try again."
+        }
+      },
+      {
+        "id": "approve-plan-node",
+        "type": "observation",
+        "title": "Teacher's approval",
+        "description": "Your teacher checks your plan before you start on the samples.",
+        "actionId": "approve-plan",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-plan-node-done",
+            "type": "notebookEntry",
+            "label": "Teacher's approval was completed.",
+            "notebookTag": "inquiry-plan-approved"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Teacher's approval complete.",
+          "retry": "Review Teacher's approval and try again."
+        }
+      },
+      {
+        "id": "uncertainty-c-node",
+        "type": "observation",
+        "title": "Weigh up Sample C's uncertainty",
+        "description": "Separate the balance's readability from what the method loses or keeps: solid left in the beaker, solid washed through, soluble salts and water left in the solid, and that this is one trial.",
+        "actionId": "uncertainty-c",
+        "config": {},
+        "validation": [
+          {
+            "id": "uncertainty-c-node-done",
+            "type": "notebookEntry",
+            "label": "Weigh up Sample C's uncertainty was completed.",
+            "notebookTag": "sample-c-uncertainty"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Weigh up Sample C's uncertainty complete.",
+          "retry": "Review Weigh up Sample C's uncertainty and try again."
+        }
+      },
+      {
+        "id": "uncertainty-d-node",
+        "type": "observation",
+        "title": "Weigh up Sample D's uncertainty",
+        "description": "Separate the balance's readability from what the method loses or keeps: solid left in the beaker, solid washed through, soluble salts and water left in the solid, and that this is one trial.",
+        "actionId": "uncertainty-d",
+        "config": {},
+        "validation": [
+          {
+            "id": "uncertainty-d-node-done",
+            "type": "notebookEntry",
+            "label": "Weigh up Sample D's uncertainty was completed.",
+            "notebookTag": "sample-d-uncertainty"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Weigh up Sample D's uncertainty complete.",
+          "retry": "Review Weigh up Sample D's uncertainty and try again."
+        }
+      },
+      {
+        "id": "class-results-node",
+        "type": "observation",
+        "title": "Read the class's other results",
+        "description": "Your teacher's class table gives the other groups' Samples A, B, E and F at 35, 70, 160 and 210 mg/L as CaCO3. These are simulated class results, not measurements you made.",
+        "actionId": "class-results",
+        "config": {},
+        "validation": [
+          {
+            "id": "class-results-node-done",
+            "type": "notebookEntry",
+            "label": "Read the class's other results was completed.",
+            "notebookTag": "class-results-read"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the class's other results complete.",
+          "retry": "Review Read the class's other results and try again."
+        }
+      },
+      {
+        "id": "rank-samples-node",
+        "type": "observation",
+        "title": "Rank all six samples",
+        "description": "Order all six samples, your C and D with the class's four, from softest to hardest, keeping ties and uncertainty rather than inventing precision.",
+        "actionId": "rank-samples",
+        "config": {},
+        "validation": [
+          {
+            "id": "rank-samples-node-done",
+            "type": "notebookEntry",
+            "label": "Rank all six samples was completed.",
+            "notebookTag": "class-ranking"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Rank all six samples complete.",
+          "retry": "Review Rank all six samples and try again."
+        }
+      },
+      {
+        "id": "remaining-ions-node",
+        "type": "observation",
+        "title": "Say which ions are left",
+        "description": "Name the ions left in the water after the calcium carbonate is removed, and explain why softening by precipitation is not the same as ion exchange.",
+        "actionId": "remaining-ions",
+        "config": {},
+        "validation": [
+          {
+            "id": "remaining-ions-node-done",
+            "type": "notebookEntry",
+            "label": "Say which ions are left was completed.",
+            "notebookTag": "remaining-ions"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Say which ions are left complete.",
+          "retry": "Review Say which ions are left and try again."
+        }
+      },
+      {
+        "id": "client-letter-node",
+        "type": "observation",
+        "title": "Write the client letter",
+        "description": "Write to the client: the method, your two results with their uncertainty, which area's water is softest, and a cautious recommendation about a softener.",
+        "actionId": "client-letter",
+        "config": {},
+        "validation": [
+          {
+            "id": "client-letter-node-done",
+            "type": "notebookEntry",
+            "label": "Write the client letter was completed.",
+            "notebookTag": "client-letter"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Write the client letter complete.",
+          "retry": "Review Write the client letter and try again."
+        }
+      },
+      {
+        "id": "clean-up-node",
+        "type": "observation",
+        "title": "Clean up",
+        "description": "Pour the filtrates down the sink with plenty of water, put the papers and solids in the solid waste, and wash and dry the watch glasses.",
+        "actionId": "clean-up",
+        "config": {},
+        "validation": [
+          {
+            "id": "clean-up-node-done",
+            "type": "notebookEntry",
+            "label": "Clean up was completed.",
+            "notebookTag": "cleanup"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Clean up complete.",
+          "retry": "Review Clean up and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "plan-reasoning-node",
+        "to": "plan-procedure-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "plan-procedure-node",
+        "to": "approve-plan-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "uncertainty-d-node",
+        "to": "class-results-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "class-results-node",
+        "to": "rank-samples-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "rank-samples-node",
+        "to": "remaining-ions-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "remaining-ions-node",
+        "to": "client-letter-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "client-letter-node",
+        "to": "clean-up-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "weigh-carbonate",
+      "techniqueId": "weighing-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "carbonate-bottle-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solidMassG": 2.037
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-carbonate",
+      "techniqueId": "dissolving-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "weighed-sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "carbonate-beaker-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stirring-rod-1",
+                "definitionId": "stirring-rod",
+                "instanceId": "stirring-rod-1"
+              }
+            ]
+          },
+          "precipitation-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "carbonate-beaker-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "soluteId": "sodium-carbonate",
+          "solventVolumeMl": 20,
+          "solutionObservation": "Clear and colourless, with no solid left"
+        }
+      }
+    },
+    {
+      "instanceId": "weigh-chloride",
+      "techniqueId": "weighing-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "chloride-bottle-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solidMassG": 2.006
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-chloride",
+      "techniqueId": "dissolving-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "weighed-sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "practice-beaker-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stirring-rod-1",
+                "definitionId": "stirring-rod",
+                "instanceId": "stirring-rod-1"
+              }
+            ]
+          },
+          "precipitation-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "practice-beaker-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "soluteId": "calcium-chloride",
+          "solventVolumeMl": 20,
+          "solutionObservation": "Clear and colourless, with no solid left"
+        }
+      }
+    },
+    {
+      "instanceId": "precipitate-practice",
+      "techniqueId": "hard-water-precipitation-3d_5bbf6f2b",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stirring-rod-1",
+                "definitionId": "stirring-rod",
+                "instanceId": "stirring-rod-1"
+              }
+            ]
+          },
+          "precipitation-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "practice-beaker-1"
+              }
+            ]
+          },
+          "precipitating-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "carbonate-beaker-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "practice-beaker-1"
+              }
+            ]
+          },
+          "pipette-liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "carbonate-beaker-1"
+              }
+            ]
+          },
+          "transfer-pipette": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beral-pipette-1",
+                "definitionId": "beral-pipette",
+                "instanceId": "beral-pipette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "reagentVolumeMl": 19,
+          "precipitateMassG": 1.71,
+          "precipitateObservation": "A white precipitate forms where the carbonate meets the calcium.",
+          "completenessObservation": "No new cloudiness where the drop meets the clear liquid."
+        }
+      }
+    },
+    {
+      "instanceId": "filter-practice",
+      "techniqueId": "vacuum-filtration-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "filtration-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "buchner-funnel-1",
+                "definitionId": "buchner-funnel",
+                "instanceId": "buchner-funnel-1"
+              }
+            ]
+          },
+          "filtration-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "side-arm-filter-flask-1",
+                "definitionId": "side-arm-filter-flask",
+                "instanceId": "filter-flask-1"
+              }
+            ]
+          },
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "filter-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "filter-paper-1",
+                "definitionId": "filter-paper",
+                "instanceId": "filter-paper-p"
+              }
+            ]
+          },
+          "filtration-vacuum-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "vacuum-source-1",
+                "definitionId": "vacuum-source",
+                "instanceId": "vacuum-source-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "practice-beaker-1"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stirring-rod-1",
+                "definitionId": "stirring-rod",
+                "instanceId": "stirring-rod-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "practice-beaker-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "paperMassG": 0.553
+        }
+      }
+    },
+    {
+      "instanceId": "dry-practice",
+      "techniqueId": "constant-mass-drying-3d_88db08b5",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "watch-glass-1",
+                "definitionId": "watch-glass",
+                "instanceId": "watch-glass-p"
+              }
+            ]
+          },
+          "filter-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "filter-paper-1",
+                "definitionId": "filter-paper",
+                "instanceId": "filter-paper-p"
+              }
+            ]
+          },
+          "dried-assembly": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "watch-glass-1",
+                "definitionId": "watch-glass",
+                "instanceId": "watch-glass-p"
+              }
+            ]
+          },
+          "filtration-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "side-arm-filter-flask-1",
+                "definitionId": "side-arm-filter-flask",
+                "instanceId": "filter-flask-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          },
+          "drying-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "drying-oven-1",
+                "definitionId": "drying-oven",
+                "instanceId": "drying-oven-1"
+              }
+            ]
+          },
+          "cooling-surface": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "heat-safe-pad-1",
+                "definitionId": "heat-safe-pad",
+                "instanceId": "heat-safe-pad-1"
+              }
+            ]
+          },
+          "cooling-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-tongs-1",
+                "definitionId": "crucible-tongs",
+                "instanceId": "crucible-tongs-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "scoopula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "paperMassG": 0.553,
+          "watchGlassMassG": 30.214,
+          "firstDryingMinutes": 12,
+          "filterPaperMassMeasurementId": "filter-practice--filter-paper-mass"
+        }
+      }
+    },
+    {
+      "instanceId": "measure-c",
+      "techniqueId": "measuring-volume-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "sample-bottle-c"
+              }
+            ]
+          },
+          "pipette-liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-portion-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "sample-portion-c"
+              }
+            ]
+          },
+          "transfer-pipette": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beral-pipette-1",
+                "definitionId": "beral-pipette",
+                "instanceId": "sample-pipette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "targetVolumeMl": 20,
+          "pourVolumeMl": 19
+        }
+      }
+    },
+    {
+      "instanceId": "transfer-c",
+      "techniqueId": "transfer-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "precipitation-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-c"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-c"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "transferObservation": "The sample is clear and colourless, and none was spilled."
+        }
+      }
+    },
+    {
+      "instanceId": "precipitate-c",
+      "techniqueId": "hard-water-precipitation-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stirring-rod-1",
+                "definitionId": "stirring-rod",
+                "instanceId": "stirring-rod-1"
+              }
+            ]
+          },
+          "precipitation-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-c"
+              }
+            ]
+          },
+          "precipitating-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-beaker-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "reagent-beaker-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-c"
+              }
+            ]
+          },
+          "pipette-liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-beaker-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "reagent-beaker-1"
+              }
+            ]
+          },
+          "transfer-pipette": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beral-pipette-1",
+                "definitionId": "beral-pipette",
+                "instanceId": "beral-pipette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "reagentVolumeMl": 12,
+          "precipitateMassG": 0.32,
+          "precipitateObservation": "A white precipitate forms where the carbonate meets the calcium.",
+          "completenessObservation": "No new cloudiness where the drop meets the clear liquid."
+        }
+      }
+    },
+    {
+      "instanceId": "filter-c",
+      "techniqueId": "vacuum-filtration-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "filtration-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "buchner-funnel-1",
+                "definitionId": "buchner-funnel",
+                "instanceId": "buchner-funnel-1"
+              }
+            ]
+          },
+          "filtration-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "side-arm-filter-flask-1",
+                "definitionId": "side-arm-filter-flask",
+                "instanceId": "filter-flask-1"
+              }
+            ]
+          },
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "filter-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "filter-paper-1",
+                "definitionId": "filter-paper",
+                "instanceId": "filter-paper-c"
+              }
+            ]
+          },
+          "filtration-vacuum-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "vacuum-source-1",
+                "definitionId": "vacuum-source",
+                "instanceId": "vacuum-source-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-c"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stirring-rod-1",
+                "definitionId": "stirring-rod",
+                "instanceId": "stirring-rod-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-c"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "paperMassG": 0.553
+        }
+      }
+    },
+    {
+      "instanceId": "dry-c",
+      "techniqueId": "constant-mass-drying-3d_88db08b5",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "watch-glass-1",
+                "definitionId": "watch-glass",
+                "instanceId": "watch-glass-c"
+              }
+            ]
+          },
+          "filter-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "filter-paper-1",
+                "definitionId": "filter-paper",
+                "instanceId": "filter-paper-c"
+              }
+            ]
+          },
+          "dried-assembly": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "watch-glass-1",
+                "definitionId": "watch-glass",
+                "instanceId": "watch-glass-c"
+              }
+            ]
+          },
+          "filtration-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "side-arm-filter-flask-1",
+                "definitionId": "side-arm-filter-flask",
+                "instanceId": "filter-flask-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          },
+          "drying-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "drying-oven-1",
+                "definitionId": "drying-oven",
+                "instanceId": "drying-oven-1"
+              }
+            ]
+          },
+          "cooling-surface": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "heat-safe-pad-1",
+                "definitionId": "heat-safe-pad",
+                "instanceId": "heat-safe-pad-1"
+              }
+            ]
+          },
+          "cooling-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-tongs-1",
+                "definitionId": "crucible-tongs",
+                "instanceId": "crucible-tongs-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "scoopula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "paperMassG": 0.553,
+          "watchGlassMassG": 29.876,
+          "firstDryingMinutes": 12,
+          "filterPaperMassMeasurementId": "filter-c--filter-paper-mass"
+        }
+      }
+    },
+    {
+      "instanceId": "hardness-c",
+      "techniqueId": "hard-water-calculation-3d_428d9ada",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "sampleVolumeMeasurementId": "measure-c--sample-volume",
+          "precipitateMassCalculationId": "dry-c--precipitate-mass",
+          "calculationTolerance": 0.5
+        }
+      }
+    },
+    {
+      "instanceId": "measure-d",
+      "techniqueId": "measuring-volume-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "sample-bottle-d"
+              }
+            ]
+          },
+          "pipette-liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "sample-portion-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "sample-portion-d"
+              }
+            ]
+          },
+          "transfer-pipette": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beral-pipette-1",
+                "definitionId": "beral-pipette",
+                "instanceId": "sample-pipette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "targetVolumeMl": 20,
+          "pourVolumeMl": 19
+        }
+      }
+    },
+    {
+      "instanceId": "transfer-d",
+      "techniqueId": "transfer-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "precipitation-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-d"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-d"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "transferObservation": "The sample is clear and colourless, and none was spilled."
+        }
+      }
+    },
+    {
+      "instanceId": "precipitate-d",
+      "techniqueId": "hard-water-precipitation-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stirring-rod-1",
+                "definitionId": "stirring-rod",
+                "instanceId": "stirring-rod-1"
+              }
+            ]
+          },
+          "precipitation-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-d"
+              }
+            ]
+          },
+          "precipitating-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-beaker-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "reagent-beaker-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-d"
+              }
+            ]
+          },
+          "pipette-liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-beaker-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "reagent-beaker-1"
+              }
+            ]
+          },
+          "transfer-pipette": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beral-pipette-1",
+                "definitionId": "beral-pipette",
+                "instanceId": "beral-pipette-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "reagentVolumeMl": 12,
+          "precipitateMassG": 0.56,
+          "precipitateObservation": "A white precipitate forms where the carbonate meets the calcium.",
+          "completenessObservation": "No new cloudiness where the drop meets the clear liquid."
+        }
+      }
+    },
+    {
+      "instanceId": "filter-d",
+      "techniqueId": "vacuum-filtration-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "filtration-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "buchner-funnel-1",
+                "definitionId": "buchner-funnel",
+                "instanceId": "buchner-funnel-1"
+              }
+            ]
+          },
+          "filtration-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "side-arm-filter-flask-1",
+                "definitionId": "side-arm-filter-flask",
+                "instanceId": "filter-flask-1"
+              }
+            ]
+          },
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "filter-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "filter-paper-1",
+                "definitionId": "filter-paper",
+                "instanceId": "filter-paper-d"
+              }
+            ]
+          },
+          "filtration-vacuum-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "vacuum-source-1",
+                "definitionId": "vacuum-source",
+                "instanceId": "vacuum-source-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-d"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stirring-rod-1",
+                "definitionId": "stirring-rod",
+                "instanceId": "stirring-rod-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-250ml-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "sample-beaker-d"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "paperMassG": 0.553
+        }
+      }
+    },
+    {
+      "instanceId": "dry-d",
+      "techniqueId": "constant-mass-drying-3d_88db08b5",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "watch-glass-1",
+                "definitionId": "watch-glass",
+                "instanceId": "watch-glass-d"
+              }
+            ]
+          },
+          "filter-medium": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "filter-paper-1",
+                "definitionId": "filter-paper",
+                "instanceId": "filter-paper-d"
+              }
+            ]
+          },
+          "dried-assembly": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "watch-glass-1",
+                "definitionId": "watch-glass",
+                "instanceId": "watch-glass-d"
+              }
+            ]
+          },
+          "filtration-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "side-arm-filter-flask-1",
+                "definitionId": "side-arm-filter-flask",
+                "instanceId": "filter-flask-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          },
+          "drying-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "drying-oven-1",
+                "definitionId": "drying-oven",
+                "instanceId": "drying-oven-1"
+              }
+            ]
+          },
+          "cooling-surface": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "heat-safe-pad-1",
+                "definitionId": "heat-safe-pad",
+                "instanceId": "heat-safe-pad-1"
+              }
+            ]
+          },
+          "cooling-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-tongs-1",
+                "definitionId": "crucible-tongs",
+                "instanceId": "crucible-tongs-1"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "scoopula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "paperMassG": 0.553,
+          "watchGlassMassG": 30.531,
+          "firstDryingMinutes": 12,
+          "filterPaperMassMeasurementId": "filter-d--filter-paper-mass"
+        }
+      }
+    },
+    {
+      "instanceId": "hardness-d",
+      "techniqueId": "hard-water-calculation-3d_d35d9608",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "sampleVolumeMeasurementId": "measure-d--sample-volume",
+          "precipitateMassCalculationId": "dry-d--precipitate-mass",
+          "calculationTolerance": 0.5
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "technique-port",
+    "instanceId": "weigh-carbonate",
+    "portId": "entry"
+  },
+  "compositionConnections": [
+    {
+      "id": "weigh-carbonate-to-dissolve-carbonate",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "weigh-carbonate",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-carbonate",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dissolve-carbonate-to-weigh-chloride",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-carbonate",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "weigh-chloride",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "weigh-chloride-to-dissolve-chloride",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "weigh-chloride",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-chloride",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dissolve-chloride-to-precipitate-practice",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-chloride",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "precipitate-practice",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "precipitate-practice-to-filter-practice",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "precipitate-practice",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "filter-practice",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "filter-practice-to-dry-practice",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "filter-practice",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-practice",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-practice-to-plan-reasoning-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-practice",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "plan-reasoning-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "approve-plan-node-to-measure-c",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-plan-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "measure-c",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "measure-c-to-transfer-c",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "measure-c",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "transfer-c",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "transfer-c-to-precipitate-c",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "transfer-c",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "precipitate-c",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "precipitate-c-to-filter-c",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "precipitate-c",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "filter-c",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "filter-c-to-dry-c",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "filter-c",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-c",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-c-to-hardness-c",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-c",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "hardness-c",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "hardness-c-to-uncertainty-c-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "hardness-c",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "uncertainty-c-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "uncertainty-c-node-to-measure-d",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "uncertainty-c-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "measure-d",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "measure-d-to-transfer-d",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "measure-d",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "transfer-d",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "transfer-d-to-precipitate-d",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "transfer-d",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "precipitate-d",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "precipitate-d-to-filter-d",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "precipitate-d",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "filter-d",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "filter-d-to-dry-d",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "filter-d",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dry-d",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dry-d-to-hardness-d",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dry-d",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "hardness-d",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "hardness-d-to-uncertainty-d-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "hardness-d",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "uncertainty-d-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}
