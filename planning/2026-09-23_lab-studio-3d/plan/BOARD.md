@@ -1,18 +1,29 @@
 # Board
 
-Generated 2026-12-13 21:13 by tools/board.mjs. Do not edit; edit the status files and run the script again.
+Generated 2026-12-14 12:23 by tools/board.mjs. Do not edit; edit the status files and run the script again.
 
 ## In hand
 
-Nothing is in progress.
+- **S21 Prepare parallel work, then ship the 18 saved experiments**: in progress. Owner: its packages, one cloud session each; see status/S21-*.md. Updated: 2026-12-14 12:21.
+  - Seat: cloud, one branch and pull request per package
+  - Last commit: none
+  - Next step: This file tracks only the stage as a whole. Take a package by name (the brief's two tables); a package with a status file or an open pull request is taken. Set this file to done when the last S21 package is merged
+- **S24 New experiments from parts that exist**: in progress. Owner: its packages, one cloud session each; see status/S24-*.md. Updated: 2026-12-14 12:21.
+  - Seat: cloud, one branch and pull request per package
+  - Last commit: none
+  - Next step: This file tracks only the stage as a whole and the batches of designs Emil approved. Take a package by name; a package with a status file or an open pull request is taken
 
 ## Take this next
 
-Every stage is done or held.
+**S22 The product around a larger library** (stages/S22-library.md).
+
+A stage is already in progress. A second session must use the other seat and choose a stage that can run beside it (PLAN.md, "Two sessions at a time"; each brief has a "Runs beside" line).
 
 ## Free to take now, in the plan's order
 
-None.
+- **S22 The product around a larger library** (stages/S22-library.md)
+- **S23 Close the last gaps with the 2D labs** (stages/S23-2d-gaps.md)
+- **S25 New abilities** (stages/S25-new-abilities.md)
 
 ## Free once Emil has answered
 
@@ -55,6 +66,7 @@ None.
 - S19 More parts, one pack at a time (last commit e3b6722)
 - S20-agreement Agreement test leftovers (last commit f8bb27c)
 - S20 Tidy-up: one table for what each action does, and the last duplicated test code (last commit 4bdad9c  [S20] Record C61: one attachment per item; the first-oven bug stays)
+- S21-prep-board Plan briefs and recipes (last commit see the branch; the pull request into claude/lab-studio-3d carries all of it)
 
 ## Emil's answers
 
