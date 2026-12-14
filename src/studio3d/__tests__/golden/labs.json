@@ -161,11 +161,11 @@
     "endState": "67419ea86da7449e28a816b188096fd44a4b269bae1b8baa109209b223658308"
   },
   "acetic-acid-in-vinegar": {
-    "sha256": "ce2adfcc2442bddf2a1413b29fdf29169a1feb9f33313e8ca1ad492dba2dfb3f",
-    "steps": 104,
+    "sha256": "b293fa66055c43de2e8dd0901e3cf3809287ef058a3b6edab5e8972973a54a8f",
+    "steps": 105,
     "benchItems": 11,
-    "completedSteps": 824,
-    "endState": "871129ae92ed01796faef432547fa523d50ecfaa7fee1a44a4a2e54998842328"
+    "completedSteps": 825,
+    "endState": "8f7d86f3ecd6ea991a84b0a52057e1071a16d14e0f0c11df94c1e367df8d91b6"
   },
   "standardize-naoh-with-khp": {
     "sha256": "3584b5765611a0116b6c2f760953fde2c6216cfd40ddde8629a0ac666a8fda44",

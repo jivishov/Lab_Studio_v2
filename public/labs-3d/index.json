@@ -3323,7 +3323,19 @@
         "instanceId": "result",
         "title": "Work out the vinegar's acidity",
         "nodeIds": [
-          "mean-molarity-node",
+          "mean-molarity-node"
+        ]
+      },
+      {
+        "instanceId": "acidity",
+        "techniqueId": "result-calculation-3d_ba4b398d",
+        "title": "Work out the vinegar's acidity",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "compare",
+        "title": "Compare with the label",
+        "nodeIds": [
           "percent-acidity-node",
           "clean-up-node"
         ]

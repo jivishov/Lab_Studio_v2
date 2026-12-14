@@ -386,10 +386,10 @@
       "verb": "observe",
       "label": "Compare with the label",
       "parameters": {
-        "note": "Turn your mean molarity into grams of acetic acid per 100 mL: the molarity × 60.05 g/mol ÷ 10. (60.05 g/mol is acetic acid's molar mass.) The label says 5% acidity. Write your figure and how close it is.",
+        "note": "The label says 5% acidity, which means 5 g of acetic acid per 100 mL. Write how close your figure is, and one reason it might differ.",
         "tag": "percent-acidity-recorded",
         "inputMode": "text",
-        "inputLabel": "Grams of acetic acid per 100 mL, and how it compares with the label"
+        "inputLabel": "How your figure compares with the label"
       },
       "prerequisites": [],
       "stateChanges": [
@@ -539,7 +539,7 @@
         "id": "percent-acidity-node",
         "type": "observation",
         "title": "Compare with the label",
-        "description": "Turn your mean molarity into grams of acetic acid per 100 mL: the molarity × 60.05 g/mol ÷ 10. (60.05 g/mol is acetic acid's molar mass.) The label says 5% acidity. Write your figure and how close it is.",
+        "description": "The label says 5% acidity, which means 5 g of acetic acid per 100 mL. Write how close your figure is, and one reason it might differ.",
         "actionId": "percent-acidity",
         "config": {},
         "validation": [
@@ -579,14 +579,6 @@
       }
     ],
     "edges": [
-      {
-        "from": "mean-molarity-node",
-        "to": "percent-acidity-node",
-        "label": "Next",
-        "condition": {
-          "type": "validationPassed"
-        }
-      },
       {
         "from": "percent-acidity-node",
         "to": "clean-up-node",
@@ -1121,6 +1113,21 @@
           "indicatorStrongPh": 10
         }
       }
+    },
+    {
+      "instanceId": "acidity",
+      "techniqueId": "result-calculation-3d_ba4b398d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "firstCalculationId": "trial-1--acid-molarity",
+          "secondCalculationId": "trial-2--acid-molarity",
+          "thirdCalculationId": "trial-3--acid-molarity",
+          "calculationTolerance": 0.01
+        }
+      }
     }
   ],
   "compositionStart": {
@@ -1205,6 +1212,38 @@
       "to": {
         "kind": "lab-node",
         "nodeId": "mean-molarity-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "mean-molarity-node-to-acidity",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "mean-molarity-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "acidity",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "acidity-to-percent-acidity-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "acidity",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "percent-acidity-node"
       },
       "label": "Next",
       "condition": {

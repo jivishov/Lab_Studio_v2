@@ -120,8 +120,10 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Limiting Reactant: Calcium Chloride and Sodium Carbonate (limiting-reactant-calcium-carbonate): completes in 97 steps; 1 warning",
     findings: ["warning appears precipitate--fill-dropping-pipette-node"],
   },
+  // Since the fidelity review of 2026-12-14 (F11) the vinegar's grams per 100 mL are marked by Calculate from Earlier
+  // Results, as its design's draft has them: one step more.
   "acetic-acid-in-vinegar": {
-    line: "ok   Acetic Acid in Vinegar (acetic-acid-in-vinegar): completes in 824 steps; 18 warnings",
+    line: "ok   Acetic Acid in Vinegar (acetic-acid-in-vinegar): completes in 825 steps; 18 warnings",
     findings: unchecked(18),
   },
   // S24-build-2, design batches 1 and 2. The KHP trials' findings are the titration trial's untaken branches.
