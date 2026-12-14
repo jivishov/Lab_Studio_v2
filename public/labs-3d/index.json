@@ -3832,5 +3832,68 @@
     "topic": "Acids and bases",
     "minutes": 75,
     "level": "Standard"
+  },
+  {
+    "id": "molar-volume-of-hydrogen",
+    "title": "Molar Volume of Hydrogen",
+    "description": "Weigh a piece of magnesium ribbon, react it with hydrochloric acid in a flask connected to a gas syringe, read the volume of hydrogen, and work out the volume one mole of hydrogen takes up.",
+    "file": "molar-volume-of-hydrogen.json",
+    "parts": [
+      {
+        "instanceId": "safety",
+        "title": "Safety first",
+        "nodeIds": [
+          "safety-ppe-node"
+        ]
+      },
+      {
+        "instanceId": "weigh-magnesium",
+        "techniqueId": "weighing-3d_5ec1c21e",
+        "title": "Weigh the magnesium",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "collect-hydrogen",
+        "techniqueId": "gas-volume-3d_960ea272",
+        "title": "Collect the hydrogen and read its volume",
+        "techniqueTitle": "Collect a Gas and Read its Volume"
+      },
+      {
+        "instanceId": "molar-volume",
+        "techniqueId": "result-calculation-3d_88b53ae7",
+        "title": "Work out the molar volume",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "result",
+        "title": "Compare and clean up",
+        "nodeIds": [
+          "compare-node",
+          "clean-up-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "magnesiumMassG",
+        "label": "Magnesium to weigh (planned)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 0.04,
+        "min": 0.02,
+        "max": 0.08,
+        "help": "0.0400 g of magnesium gives 40.3 mL of hydrogen at 25 °C and 101.325 kPa; 0.0800 g would give 80.5 mL, close to the 100 mL syringe's limit.",
+        "targets": [
+          {
+            "instanceId": "weigh-magnesium",
+            "slotId": "solidMassG"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 30,
+    "level": "Standard"
   }
 ]

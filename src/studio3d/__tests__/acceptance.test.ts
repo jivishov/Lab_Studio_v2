@@ -123,6 +123,7 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Standardize Sodium Hydroxide with KHP (standardize-naoh-with-khp): completes in 634 steps; 18 warnings",
     findings: unchecked(18),
   },
+  "molar-volume-of-hydrogen": { line: "ok   Molar Volume of Hydrogen (molar-volume-of-hydrogen): completes in 21 steps", findings: [] },
 };
 
 /** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */
