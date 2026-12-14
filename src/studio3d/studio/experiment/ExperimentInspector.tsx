@@ -396,6 +396,26 @@ const ItemInspector = ({ experiment, bench, cards, id }: { experiment: Experimen
   return <StartingItemInspector source={bench} instanceId={id} about={about} />;
 };
 
+/** The experiment's parts and lab steps in the order they run, each opening its own inspector. */
+const RunList = ({ experiment, cards }: { experiment: ExperimentController; cards: RunCard[] }) => (
+  <>
+    <div className="s3d-eyebrow">Run order</div>
+    {cards.length === 0 ? <p className="s3d-small">No parts yet. Add one from the library, or drag it onto the canvas.</p> : null}
+    <ol className="s3d-outline">
+      {cards.map((card, index) => (
+        <li key={card.id}>
+          <button type="button" onClick={() => experiment.setSelection({ kind: card.kind, id: card.id })}>
+            <span className="s3d-count">{index + 1}</span>
+            <Icon name={card.kind === "part" ? "cards" : "list"} />
+            <span className="s3d-outline__title">{card.title}</span>
+            <RunStatusChip status={card.status} />
+          </button>
+        </li>
+      ))}
+    </ol>
+  </>
+);
+
 /** With nothing selected: the experiment's parts and lab steps in the order they run, and the items they share. */
 const RunOutline = ({ experiment, cards }: { experiment: ExperimentController; cards: RunCard[] }) => {
   const titleOf = (instanceId: string) => cards.find((card) => card.id === instanceId)?.title ?? instanceId;
@@ -405,20 +425,7 @@ const RunOutline = ({ experiment, cards }: { experiment: ExperimentController; c
     <>
       <div className="s3d-eyebrow">Experiment</div>
       <div className="s3d-ins-title">{experiment.document.title}</div>
-      <div className="s3d-eyebrow">Run order</div>
-      {cards.length === 0 ? <p className="s3d-small">No parts yet. Add one from the library, or drag it onto the canvas.</p> : null}
-      <ol className="s3d-outline">
-        {cards.map((card, index) => (
-          <li key={card.id}>
-            <button type="button" onClick={() => experiment.setSelection({ kind: card.kind, id: card.id })}>
-              <span className="s3d-count">{index + 1}</span>
-              <Icon name={card.kind === "part" ? "cards" : "list"} />
-              <span className="s3d-outline__title">{card.title}</span>
-              <RunStatusChip status={card.status} />
-            </button>
-          </li>
-        ))}
-      </ol>
+      <RunList experiment={experiment} cards={cards} />
       {shared.length ? (
         <>
           <div className="s3d-eyebrow">Shared equipment</div>
@@ -729,7 +736,9 @@ export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview
   const selected = card?.kind === "part" ? <PartInspector key={card.id} experiment={experiment} card={card} cards={cards} onToast={onToast} {...(onPreview ? { onPreview } : {})} />
     : card?.kind === "group" ? <GroupInspector key={card.id} experiment={experiment} card={card} cards={cards} onToast={onToast} {...(onPreview ? { onPreview } : {})} />
       : selection?.kind === "item" && bench ? <ItemInspector key={selection.id} experiment={experiment} bench={bench} cards={cards} id={selection.id} />
-        : showInventory && bench ? <StartingInventory source={bench} />
+        // The Starting bench view lists the parts too, so a part (and the items it uses) opens without going back to the
+        // Flow view (S11 friction 13).
+        : showInventory && bench ? <><RunList experiment={experiment} cards={cards} /><StartingInventory source={bench} /></>
           : <RunOutline experiment={experiment} cards={cards} />;
   return (
     <InspectorShell tab={tab} onTab={onTab} {...(onSheetHeight ? { onSheetHeight } : {})} warn={cards.some((entry) => entry.status.tone === "err")}

@@ -165,7 +165,9 @@ before you build it.
    - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 12: making two values follow
      one field needs a trick (a part's Values section: "Same as a field"). The Values section now offers "Same as a
      field on the page" (`followField`). S12 3 below is the Materials section's version and is not covered by this.
-   - S11 13: a part's cards show only in the Flow view (cosmetic).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 13: a part's cards show only
+     in the Flow view (cosmetic). The Starting bench view's inspector now lists the run order above the items
+     (`RunList`).
    - S11 15: an unshared item seated on a holder lands on another part's holder (the composition,
      `src/studio3d/experiment/`).
    - S12 1-4: the parts library's hard-water titles; ids that keep the library's names; the sample named three
