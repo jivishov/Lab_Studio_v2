@@ -166,18 +166,20 @@ describe("Milestone B: the sulfate experiment the Studio saved", () => {
     // the Studio then gave every new experiment the id "untitled-experiment" (friction 10; each has its own since the
     // fidelity review of S00-S20, M1).
     const index = await readPublic("labs-3d", "index.json") as Array<{ id: string; title: string }>;
-    expect(index.at(-1)).toMatchObject({ id: SHIPPED, title: "Determine Sulfate in Water" });
+    // Fourth in the list; the experiments the growth plan ships (S21, 2026-12-14) follow it.
+    expect(index[3]).toMatchObject({ id: SHIPPED, title: "Determine Sulfate in Water" });
     // The fidelity review of S00-S20 (2026-11-27) changed the shipped copy, and the Studio's saved copy stays as the
     // record. The description says what the classroom method leaves out, the molar masses cite the 3D chemistry
     // tables, the drying help no longer cites Investigation 3 (M5, M12), a closing step puts the barium waste away
     // (M12), and the first rule names the receiving flask and adds what the run puts in it (M7). The barium sulfate's
     // mass is worked out from the sulfate level, the sample volume and 0.10 mol/L barium chloride (S17's amounts),
-    // in place of the typed model value (M12, the sourced strength, 2026-11-27). Nothing else differs.
+    // in place of the typed model value (M12, the sourced strength, 2026-11-27). The library's topic, minutes and
+    // level (S22-library, 2026-12-14) were added to every shipped document. Nothing else differs.
     const shippedDocument = (await readPublic("labs-3d/documents", `${SHIPPED}.json`)) as ExperimentDocument;
     const MASS_FIELDS = new Set(["precipitateMassG", "sampleMgL"]);
     const unreviewed = (document: ExperimentDocument) => JSON.parse(JSON.stringify(
       {
-        ...document, id: SHIPPED, description: "", steps: [],
+        ...document, id: SHIPPED, description: "", steps: [], topic: undefined, minutes: undefined, level: undefined,
         rules: document.rules.map(({ plus: _plus, vessel: _vessel, ...rule }) => rule),
         setup: document.setup.filter((field) => !MASS_FIELDS.has(field.id)),
         parts: document.parts.map(({ amounts: _amounts, ...part }) => ({

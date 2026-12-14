@@ -161,4 +161,7 @@ Most important first. Each needed your yes; what has been done since is noted on
    the card's widest content at steps 60 and 72 before choosing a fix. Fixed on 2026-12-13 at Emil's request; see
    F4 above.
 7. **The instructions file.** Its route `#/3d/technique/<id>` does not open library parts, and `src/studio3d` has
-   88 test files, not 89. Recommendation: correct both before the instructions are reused.
+   88 test files, not 89. Recommendation: correct both before the instructions are reused. Corrected on
+   2026-12-14 by the first cloud session (`NEXT_SESSION.md`, "Work a session may take without Emil", item 2). Part B
+   now opens each part from its S19 experiment with "Preview from here", as this run did. Looks 1 and 2 now expect
+   what items 1, 2 and 5 above changed.

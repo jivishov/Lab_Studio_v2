@@ -677,9 +677,10 @@ const needNamedBy = (sheet: PartSheet, value: unknown): PartNeed | undefined => 
  * and the formula's unit, and each input reads its need through the need's slot, so an experiment connects it as it
  * connects the need. The step keeps its result's name, its tolerance and its other parameters; the ones that named
  * needs for the old template go, because the formula's inputs name them now. Every need the step read must still be
- * read, or a preset that drops the need's stand-in would keep a slot nothing uses.
+ * read, or a preset that drops the need's stand-in would keep a slot nothing uses. An optional need the formula does
+ * not read (S24-parts-1) is returned to be dropped, its slot and its stand-in with it.
  */
-const applyFormula = (technique: TechniqueDefinition, sheet: PartSheet, formula: FormulaChoice): void => {
+const applyFormula = (technique: TechniqueDefinition, sheet: PartSheet, formula: FormulaChoice): { dropSteps: string[]; dropSlots: string[] } => {
   const where = sheet.id;
   const step = technique.actions.find((action) => action.id === sheet.formula!.actionId)!;
   const unread = new Set<PartNeed>();
@@ -699,8 +700,12 @@ const applyFormula = (technique: TechniqueDefinition, sheet: PartSheet, formula:
     };
     unread.delete(need);
   }
-  if (unread.size) {
-    throw new Error(`${where}: the formula does not read ${[...unread].map((need) => need.label).join(" or ")}, which the step read; a formula here reads every one.`);
+  // An optional need the formula leaves unread goes, with its stand-in (S24-parts-1): nothing connects to it.
+  const read = new Set(Object.values(formula.inputs).map((input) => input.need));
+  const dropped = sheet.needs.filter((need) => need.optional && !read.has(need.slot));
+  const missing = [...unread].filter((need) => !need.optional);
+  if (missing.length) {
+    throw new Error(`${where}: the formula does not read ${missing.map((need) => need.label).join(" or ")}, which the step read; a formula here reads every one.`);
   }
   step.parameters = { ...kept, template: "formula", unit: formula.unit } as ActionDefinition["parameters"];
   step.formula = {
@@ -709,6 +714,19 @@ const applyFormula = (technique: TechniqueDefinition, sheet: PartSheet, formula:
     ...(formula.constants !== undefined ? { constants: structuredClone(formula.constants) } : {}),
     ...(formula.decimalPlaces !== undefined ? { decimalPlaces: formula.decimalPlaces } : {}),
   };
+  const present = new Set(technique.actions.map((action) => action.id));
+  const dropSteps = new Set(dropped.flatMap((need) => (need.standIn !== undefined && present.has(need.standIn) ? [need.standIn] : [])));
+  // A setting only a dropped stand-in reads (the value it notes when the part is played alone) goes with it.
+  const rest = configReferences({
+    ...technique,
+    actions: technique.actions.filter((action) => !dropSteps.has(action.id)),
+    process: { ...technique.process, nodes: technique.process.nodes.filter((entry) => !dropSteps.has(entry.actionId ?? "")) },
+  });
+  const onlyThere = configReferences([...technique.actions.filter((action) => dropSteps.has(action.id)),
+    ...technique.process.nodes.filter((entry) => dropSteps.has(entry.actionId ?? ""))])
+    .map((reference) => reference.slotId)
+    .filter((slotId) => !rest.some((reference) => reference.slotId === slotId));
+  return { dropSteps: [...dropSteps], dropSlots: [...new Set([...dropped.map((need) => need.slot), ...onlyThere])] };
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -875,8 +893,9 @@ const apply = (part: TechniqueDefinition, sheet: PartSheet, choices: PartChoices
       }
     }
   }
-  if (choices.formula) applyFormula(technique, sheet, choices.formula);
-  dropFrom(technique, sheet.id, choices.dropSteps ?? [], choices.dropSlots ?? []);
+  const unread = choices.formula ? applyFormula(technique, sheet, choices.formula) : { dropSteps: [], dropSlots: [] };
+  const dropSteps = [...new Set([...(choices.dropSteps ?? []), ...unread.dropSteps])];
+  dropFrom(technique, sheet.id, dropSteps, [...(choices.dropSlots ?? []), ...unread.dropSlots]);
   eachString(technique, "", (path, text) => {
     if (hasPlaceholder(text)) throw new Error(`${sheet.id}: "${text}" at ${path} still holds a placeholder.`);
   });
@@ -1002,8 +1021,9 @@ const checkDeclarations = (part: TechniqueDefinition, sheet: PartSheet): void =>
     if (!need.standIn) continue;
     const action = step(need.standIn, `the need "${need.slot}"`);
     if (!recordsOf(action)[need.kind].includes(`{{config.${need.slot}}}`)) throw new Error(`${where}: the stand-in "${need.standIn}" does not record the ${need.kind} "${need.slot}" names.`);
-    if (unitOf(action) !== undefined && unitOf(action) !== need.unit) throw new Error(`${where}: the stand-in "${need.standIn}" records in ${String(unitOf(action))}, not ${need.unit}.`);
+    if (need.unit !== undefined && unitOf(action) !== undefined && unitOf(action) !== need.unit) throw new Error(`${where}: the stand-in "${need.standIn}" records in ${String(unitOf(action))}, not ${need.unit}.`);
   }
+  if (sheet.needs.some((need) => need.optional) && !sheet.formula) throw new Error(`${where}: only a part with a formula input may have an optional need.`);
   for (const itemId of [sheet.handsOn.receives, sheet.handsOn.passes, sheet.handsOn.passesStoppered]) {
     if (itemId !== undefined && !sheet.jobs.some((job) => job.itemId === itemId)) throw new Error(`${where}: the hand-on mark "${itemId}" is not a job.`);
   }

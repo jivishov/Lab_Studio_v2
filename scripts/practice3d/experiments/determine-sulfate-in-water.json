@@ -5,6 +5,9 @@
   "title": "Determine Sulfate in Water",
   "description": "Measure a water sample, precipitate its sulfate as barium sulfate, filter, dry and weigh the solid, and calculate the sulfate in mg/L. This is a simplified version of the standard method: the sample is not acidified with hydrochloric acid, the precipitate is not digested (kept hot so its crystals grow) before filtering, and the solid is dried in an oven instead of ignited in a crucible. A laboratory analysis does all three for a more exact result.",
   "audience": "Introductory chemistry students",
+  "topic": "Stoichiometry and gravimetry",
+  "minutes": 20,
+  "level": "Introductory",
   "learningGoals": [
     "Measure a liquid sample with a graduated cylinder",
     "Transfer it completely into a beaker",

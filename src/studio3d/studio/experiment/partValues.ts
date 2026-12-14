@@ -170,6 +170,17 @@ export const workedOutView = (document: ExperimentDocument, instanceId: string, 
   };
 };
 
+/**
+ * The fields already on the "Before you start" page that a value could follow as they are (S11 friction 12): text
+ * fields for a text value, number fields in the value's own unit for a number. None for a value already on the page,
+ * a record, a yes-or-no value or a value with none yet.
+ */
+export const followableFields = (document: ExperimentDocument, row: PartValueRow): DocumentSetupField[] => {
+  if (row.field || row.role !== "setting" || row.valueType === "boolean" || row.value === undefined) return [];
+  const unit = row.text.unit ?? "";
+  return document.setup.filter((field) => (row.valueType === "number" ? field.kind === "number" && (field.unit ?? "") === unit : field.kind === "text"));
+};
+
 /** The limits in words: "From 5 to 25 mL." */
 export const limitsText = (text: Pick<SetupFieldText, "unit" | "min" | "max">): string | undefined => {
   const unit = text.unit ? ` ${text.unit}` : "";

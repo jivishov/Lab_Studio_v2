@@ -1,0 +1,886 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "standardize-naoh-with-khp",
+  "title": "Standardize Sodium Hydroxide with KHP",
+  "description": "Weigh potassium hydrogen phthalate (KHP), dissolve it, and titrate it with a sodium hydroxide solution of about 0.1 M to the phenolphthalein endpoint, to find the base's exact molarity. Draft: only the weighing, dissolving and burette steps compose today.",
+  "audience": "Introductory chemistry students",
+  "learningGoals": [
+    "Weigh a primary standard to 0.0001 g",
+    "Dissolve it completely",
+    "Prepare and condition a burette",
+    "Titrate the standard to the phenolphthalein endpoint",
+    "Work out the base's molarity from the standard's mass and the volume delivered"
+  ],
+  "safetyNotes": [
+    "Wear eye protection.",
+    "Sodium hydroxide solution is corrosive to the eyes and irritates the skin: rinse any splash with plenty of water and tell your teacher.",
+    "KHP dust irritates the eyes: handle it with the spatula.",
+    "Keep the burette clamped upright, and fill it below eye level through the funnel.",
+    "Put the titration waste in the waste beaker; your teacher disposes of it."
+  ],
+  "bench": [
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "weigh-boat-1",
+      "definitionId": "weigh-boat",
+      "label": "Weighing boat",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "khp-jar-1",
+      "definitionId": "reagent-bottle",
+      "label": "Potassium hydrogen phthalate (KHP), dried",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Potassium hydrogen phthalate",
+        "solutes": [
+          {
+            "id": "potassium-hydrogen-phthalate",
+            "label": "Potassium hydrogen phthalate",
+            "amount": 20,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder",
+        "massG": 20
+      }
+    },
+    {
+      "id": "spatula-1",
+      "definitionId": "spatula",
+      "label": "Spatula",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "water-bottle-1",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder",
+      "label": "Graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Wash bottle",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    },
+    {
+      "id": "ring-stand-1",
+      "definitionId": "ring-stand-clamp",
+      "label": "Ring stand and burette clamp",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "burette-1",
+      "definitionId": "burette-50ml",
+      "label": "50 mL burette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "titration-flask-1",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Titration flask",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "funnel-1",
+      "definitionId": "funnel",
+      "label": "Burette filling funnel",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "titrant-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Sodium hydroxide, about 0.1 M",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Sodium hydroxide, about 0.1 M",
+        "solutes": [
+          {
+            "id": "sodium-hydroxide",
+            "label": "Sodium hydroxide",
+            "amount": 0.05,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 500
+      }
+    },
+    {
+      "id": "waste-beaker-1",
+      "definitionId": "waste-beaker",
+      "label": "Titration waste",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "indicator-dropper-1",
+      "definitionId": "phenolphthalein-dropper",
+      "label": "Phenolphthalein",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Phenolphthalein indicator",
+        "solutes": [
+          {
+            "id": "phenolphthalein",
+            "label": "Phenolphthalein",
+            "amount": 0.03,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "indicator-solution",
+        "volumeMl": 30
+      }
+    },
+    {
+      "id": "ph-meter-1",
+      "definitionId": "ph-meter",
+      "label": "pH meter",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "burette-preparation",
+      "part": "burette-preparation-3d",
+      "title": "Prepare the burette",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "funnel-1": "funnel-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "conditioningVolumeMl": 1
+      },
+      "materials": {
+        "titrant": {
+          "label": "Sodium hydroxide, about 0.1 M",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": [
+            {
+              "id": "sodium-hydroxide",
+              "label": "Sodium hydroxide",
+              "amount": 0.05,
+              "unit": "mol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instanceId": "trial-1",
+      "part": "weighed-standard-titration-3d",
+      "title": "Titrate a weighed portion of KHP, trial 1",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "khp-jar-1",
+        "spatula-1": "spatula-1",
+        "water-bottle-1": "water-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "khpMassG"
+        },
+        "soluteId": "potassium-hydrogen-phthalate",
+        "waterVolumeMl": 30,
+        "indicatorVolumeMl": 0.1,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "words": {
+        "solid": "KHP"
+      },
+      "models": {
+        "khp-naoh": "khp-naoh"
+      },
+      "materials": {
+        "titrant": {
+          "label": "Sodium hydroxide, about 0.1 M",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": [
+            {
+              "id": "sodium-hydroxide",
+              "label": "Sodium hydroxide",
+              "amount": 0.05,
+              "unit": "mol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instanceId": "molarity-1",
+      "part": "result-calculation-3d",
+      "title": "Work out the base's molarity, trial 1",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "trial-1",
+            "output": "solid-mass"
+          }
+        },
+        "secondMeasurementId": {
+          "from": {
+            "part": "trial-1",
+            "output": "initial-reading"
+          }
+        },
+        "thirdMeasurementId": {
+          "from": {
+            "part": "trial-1",
+            "output": "final-reading"
+          }
+        },
+        "calculationTolerance": 0.0005
+      },
+      "words": {
+        "step": "Calculate the sodium hydroxide's molarity, trial 1",
+        "question": "Work out the sodium hydroxide's molarity: the KHP's mass in grams ÷ 204.22 g/mol gives the moles of KHP, which equal the moles of base (one to one); divide by the volume delivered in litres, the final reading minus the initial one, ÷ 1000. Enter it.",
+        "inputLabel": "NaOH molarity (M)",
+        "done": "The molarity is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "input": "mass"
+                },
+                {
+                  "constant": "khpMolarMass"
+                }
+              ]
+            },
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "input": "final"
+                    },
+                    {
+                      "input": "initial"
+                    }
+                  ]
+                },
+                {
+                  "number": 1000
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": {
+          "mass": {
+            "need": "firstMeasurementId",
+            "label": "the KHP's mass"
+          },
+          "initial": {
+            "need": "secondMeasurementId",
+            "label": "the initial burette reading"
+          },
+          "final": {
+            "need": "thirdMeasurementId",
+            "label": "the final burette reading"
+          }
+        },
+        "constants": {
+          "khpMolarMass": {
+            "value": 204.22,
+            "label": "Molar mass of potassium hydrogen phthalate, KHC8H4O4 (g/mol)",
+            "source": "IUPAC atomic weights of the elements 2007: 8 × 12.0107 + 5 × 1.00794 + 39.0983 + 4 × 15.9994 = 204.2212, rounded to 204.22 (C and O as src/studio3d/chemistry/atomicMasses.json gives them; H and K from the same IUPAC table)"
+          }
+        },
+        "unit": "M"
+      }
+    },
+    {
+      "instanceId": "trial-2",
+      "part": "weighed-standard-titration-3d",
+      "title": "Titrate a weighed portion of KHP, trial 2",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "khp-jar-1",
+        "spatula-1": "spatula-1",
+        "water-bottle-1": "water-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "khpMassG"
+        },
+        "soluteId": "potassium-hydrogen-phthalate",
+        "waterVolumeMl": 30,
+        "indicatorVolumeMl": 0.1,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "words": {
+        "solid": "KHP"
+      },
+      "models": {
+        "khp-naoh": "khp-naoh"
+      },
+      "materials": {
+        "titrant": {
+          "label": "Sodium hydroxide, about 0.1 M",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": [
+            {
+              "id": "sodium-hydroxide",
+              "label": "Sodium hydroxide",
+              "amount": 0.05,
+              "unit": "mol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instanceId": "molarity-2",
+      "part": "result-calculation-3d",
+      "title": "Work out the base's molarity, trial 2",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "trial-2",
+            "output": "solid-mass"
+          }
+        },
+        "secondMeasurementId": {
+          "from": {
+            "part": "trial-2",
+            "output": "initial-reading"
+          }
+        },
+        "thirdMeasurementId": {
+          "from": {
+            "part": "trial-2",
+            "output": "final-reading"
+          }
+        },
+        "calculationTolerance": 0.0005
+      },
+      "words": {
+        "step": "Calculate the sodium hydroxide's molarity, trial 2",
+        "question": "Work out the sodium hydroxide's molarity: the KHP's mass in grams ÷ 204.22 g/mol gives the moles of KHP, which equal the moles of base (one to one); divide by the volume delivered in litres, the final reading minus the initial one, ÷ 1000. Enter it.",
+        "inputLabel": "NaOH molarity (M)",
+        "done": "The molarity is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "input": "mass"
+                },
+                {
+                  "constant": "khpMolarMass"
+                }
+              ]
+            },
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "input": "final"
+                    },
+                    {
+                      "input": "initial"
+                    }
+                  ]
+                },
+                {
+                  "number": 1000
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": {
+          "mass": {
+            "need": "firstMeasurementId",
+            "label": "the KHP's mass"
+          },
+          "initial": {
+            "need": "secondMeasurementId",
+            "label": "the initial burette reading"
+          },
+          "final": {
+            "need": "thirdMeasurementId",
+            "label": "the final burette reading"
+          }
+        },
+        "constants": {
+          "khpMolarMass": {
+            "value": 204.22,
+            "label": "Molar mass of potassium hydrogen phthalate, KHC8H4O4 (g/mol)",
+            "source": "IUPAC atomic weights of the elements 2007: 8 × 12.0107 + 5 × 1.00794 + 39.0983 + 4 × 15.9994 = 204.2212, rounded to 204.22 (C and O as src/studio3d/chemistry/atomicMasses.json gives them; H and K from the same IUPAC table)"
+          }
+        },
+        "unit": "M"
+      }
+    },
+    {
+      "instanceId": "trial-3",
+      "part": "weighed-standard-titration-3d",
+      "title": "Titrate a weighed portion of KHP, trial 3",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "khp-jar-1",
+        "spatula-1": "spatula-1",
+        "water-bottle-1": "water-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "khpMassG"
+        },
+        "soluteId": "potassium-hydrogen-phthalate",
+        "waterVolumeMl": 30,
+        "indicatorVolumeMl": 0.1,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "words": {
+        "solid": "KHP"
+      },
+      "models": {
+        "khp-naoh": "khp-naoh"
+      },
+      "materials": {
+        "titrant": {
+          "label": "Sodium hydroxide, about 0.1 M",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": [
+            {
+              "id": "sodium-hydroxide",
+              "label": "Sodium hydroxide",
+              "amount": 0.05,
+              "unit": "mol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instanceId": "molarity-3",
+      "part": "result-calculation-3d",
+      "title": "Work out the base's molarity, trial 3",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "trial-3",
+            "output": "solid-mass"
+          }
+        },
+        "secondMeasurementId": {
+          "from": {
+            "part": "trial-3",
+            "output": "initial-reading"
+          }
+        },
+        "thirdMeasurementId": {
+          "from": {
+            "part": "trial-3",
+            "output": "final-reading"
+          }
+        },
+        "calculationTolerance": 0.0005
+      },
+      "words": {
+        "step": "Calculate the sodium hydroxide's molarity, trial 3",
+        "question": "Work out the sodium hydroxide's molarity: the KHP's mass in grams ÷ 204.22 g/mol gives the moles of KHP, which equal the moles of base (one to one); divide by the volume delivered in litres, the final reading minus the initial one, ÷ 1000. Enter it.",
+        "inputLabel": "NaOH molarity (M)",
+        "done": "The molarity is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "input": "mass"
+                },
+                {
+                  "constant": "khpMolarMass"
+                }
+              ]
+            },
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "input": "final"
+                    },
+                    {
+                      "input": "initial"
+                    }
+                  ]
+                },
+                {
+                  "number": 1000
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": {
+          "mass": {
+            "need": "firstMeasurementId",
+            "label": "the KHP's mass"
+          },
+          "initial": {
+            "need": "secondMeasurementId",
+            "label": "the initial burette reading"
+          },
+          "final": {
+            "need": "thirdMeasurementId",
+            "label": "the final burette reading"
+          }
+        },
+        "constants": {
+          "khpMolarMass": {
+            "value": 204.22,
+            "label": "Molar mass of potassium hydrogen phthalate, KHC8H4O4 (g/mol)",
+            "source": "IUPAC atomic weights of the elements 2007: 8 × 12.0107 + 5 × 1.00794 + 39.0983 + 4 × 15.9994 = 204.2212, rounded to 204.22 (C and O as src/studio3d/chemistry/atomicMasses.json gives them; H and K from the same IUPAC table)"
+          }
+        },
+        "unit": "M"
+      }
+    },
+    {
+      "instanceId": "mean",
+      "part": "result-calculation-3d",
+      "title": "Average the three trials",
+      "items": {},
+      "values": {
+        "firstCalculationId": {
+          "from": {
+            "part": "molarity-1",
+            "output": "calculated-result"
+          }
+        },
+        "secondCalculationId": {
+          "from": {
+            "part": "molarity-2",
+            "output": "calculated-result"
+          }
+        },
+        "thirdCalculationId": {
+          "from": {
+            "part": "molarity-3",
+            "output": "calculated-result"
+          }
+        },
+        "calculationTolerance": 0.0005
+      },
+      "words": {
+        "step": "Average the three molarities",
+        "question": "Add the three trials' sodium hydroxide molarities and divide by three. Enter the mean: it is the base's standardized molarity.",
+        "inputLabel": "Mean NaOH molarity (M)",
+        "done": "The standardized molarity is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "input": "m1"
+                },
+                {
+                  "input": "m2"
+                },
+                {
+                  "input": "m3"
+                }
+              ]
+            },
+            {
+              "number": 3
+            }
+          ]
+        },
+        "inputs": {
+          "m1": {
+            "need": "firstCalculationId",
+            "label": "the first trial's molarity"
+          },
+          "m2": {
+            "need": "secondCalculationId",
+            "label": "the second trial's molarity"
+          },
+          "m3": {
+            "need": "thirdCalculationId",
+            "label": "the third trial's molarity"
+          }
+        },
+        "unit": "M"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "safety",
+      "title": "Safety first",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "safety-ppe",
+          "title": "Put on goggles",
+          "description": "Goggles go on before you touch the sodium hydroxide. It is corrosive to the eyes; rinse any splash with plenty of water and tell your teacher."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Clean up",
+      "after": "mean",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "clean-up",
+          "title": "Clean up",
+          "description": "Pour the NaOH left in the burette and the titration waste into the waste beaker, as your teacher directs. Rinse the burette and the flask with water."
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "khpMassG",
+      "label": "KHP to weigh (planned)",
+      "kind": "number",
+      "defaultValue": 0.5106,
+      "unit": "g",
+      "min": 0.4,
+      "max": 0.6,
+      "help": "0.5106 g is 2.500 mmol of KHP (204.22 g/mol), which takes 25.00 mL of 0.1000 M sodium hydroxide. The titration model is set for 0.5106 g: a teacher who changes this changes the model's analyte molarity too (mass ÷ 204.2212 ÷ 0.050 L)."
+    }
+  ],
+  "rules": [],
+  "titrationModels": [
+    {
+      "id": "khp-naoh",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "KHC8H4O4",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 3.89e-06,
+        "equilibriumConstantSource": "CRC Handbook of Chemistry and Physics, dissociation constants of organic acids in aqueous solution, phthalic acid pK2 5.41 (cited from memory in this design; to be checked against the edition at hand)"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.083341,
+      "analyteVolumeMl": 30,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { EquipmentInstance, RuntimeState } from "../../domain/types";
+import { createRuntimeState } from "../../runtime/createRuntime";
 import { autoPlay } from "../check/autoPlay";
 import { namesByPosition, sameExperiment, type ComparedExperiment } from "../check/sameExperiment";
 import { buildFromDocument, type BuiltExperiment } from "../experiment/build";
@@ -252,18 +253,25 @@ describe("Milestone A: the experiments the Studio saved in the browser pass", ()
     expect(ending(after, played.after.state)).toBe(ending(built.shipped, played.shipped.state));
   });
 
-  it("before the fixes, stopped because the calculation part's own filter paper sat on the drying part's watch glass", async () => {
+  it("starts the calculation part's own filter paper on its own watch glass, not the drying part's as the first pass did", async () => {
     // Friction item 15: the calculation part seats its paper on a watch glass without naming which, and a run puts
-    // such an item on the first of that kind on the bench, the drying part's, which the balance then cannot weigh.
+    // such an item on the first of that kind on the bench. In the first pass that was the drying part's, which the
+    // balance then could not weigh, and the run stopped at the drying part. Since 2026-12-14 the composition orders
+    // the bench's watch glasses so the run finds the part's own first (`holders.ts`); the saved file is unchanged.
     const before = await saved("before");
+    const of = (name: string) => before.parts.find((entry) => entry.part === name)!;
+    const calculation = of("hard-water-calculation-3d");
+    const lab = (await build(before)).lab;
+    const seat = createRuntimeState(lab).attachments.find((entry) => entry.childInstanceId === calculation.items["filter-paper-1"]);
+    expect(seat?.parentInstanceId).toBe(calculation.items["watch-glass-1"]);
+    const order = (lab.initialState?.equipment ?? []).map((entry) => entry.id);
+    expect(order.indexOf(calculation.items["watch-glass-1"])).toBeLessThan(order.indexOf(of("drying-3d").items["watch-glass-1"]));
     const share = (part: string, job: string, from: string) => {
       const jobOf = catalogueTechnique(catalogue, part)!.part.jobs.find((entry) => entry.itemId === job)!;
-      const of = (name: string) => before.parts.find((entry) => entry.part === name)!;
       return assignJob(before, of(part).instanceId, jobOf, of(from).items[job]);
     };
     const stopOf = async (document: ExperimentDocument) => autoPlay((await build(document)).lab, { answers: {} }).stop;
-    expect(await stopOf(before)).toMatchObject({ kind: "needs-answer", instanceId: "drying", reason: expect.stringMatching(/empty watch glass/) });
+    expect((await stopOf(before))?.reason ?? "").not.toMatch(/empty watch glass/);
     expect(await stopOf(share("hard-water-calculation-3d", "filter-paper-1", "drying-3d"))).toBeUndefined();
-    expect(await stopOf(share("drying-3d", "analytical-balance-1", "filtration-3d"))).toMatchObject({ kind: "needs-answer", instanceId: "drying" });
   });
 });

@@ -227,7 +227,7 @@ const pumpFor = (tool) => (tool === PIPETTE
   : { parameters: {}, roles: {} });
 
 /** What Prepare a Burette leaves: the stand on the bench, the empty burette clamped in it and the empty flask under its tip. */
-const preparedStand = () => [
+export const preparedStand = () => [
   item(STAND, "ring-stand-clamp", "Ring stand and burette clamp", emptyContents(), "workbench"),
   { ...item(BURETTE, "burette-50ml", "50 mL burette", emptyContents(), "snapZone"), snapZoneId: "ring-stand-burette-clamp" },
   { ...item(FLASK, "erlenmeyer-flask-250ml", "Titration flask", emptyContents(), "snapZone"), snapZoneId: "ring-stand-burette-receiver" },
@@ -347,7 +347,7 @@ export const INDICATOR_PH_SETTINGS = [
 export const ALIQUOT = "aliquot";
 const ACID = "acid-volume";
 export const INITIAL = "initial-reading";
-const FINAL = "final-reading";
+export const FINAL = "final-reading";
 /** An acid-base trial's pH at the accepted endpoint, and the notebook entry that says the meter is ready. */
 const ENDPOINT_PH = "endpoint-ph";
 const METER_READY = "ph-meter-ready";
@@ -595,14 +595,18 @@ export const pourMeasured = (id, label, tool, toolKind, measurementId, evidence,
  * steps interpret the curve. It takes no `calculate`.
  *
  * `aliquot` says how the aliquot is measured: the item it comes from, the glassware that measures it, their kinds,
- * the slot holding its volume and the step's words. `calculate` is the trial's own result, as an action and its node.
+ * the slot holding its volume and the step's words. `calculate` is the trial's own result, as an action and its node;
+ * an acid-base trial may leave it out and hand on its burette readings instead (S24-parts-1, 2026-12-14). `prepare`,
+ * for an acid-base trial, is a sample the trial makes itself in the flask, each step `[action, node]`, in place of
+ * the measured aliquot: it comes first, so a rejected trial makes a fresh sample, and one of its steps must record
+ * the aliquot's volume (`ALIQUOT`), from which the runtime's model works out the endpoint (S24-parts-1).
  * `deliveryStepMl` is the step of each addition the student types: one drop, 0.05 mL, unless a trial needs split
  * drops (the pH curve, 2026-11-28). The burette is read, and an equivalence volume picked, to the same step, never
  * coarser than 0.05 mL: a trial that adds 0.01 mL at a time ends between the 0.05 mL marks (you, 2026-12-13).
  * Returns the steps, their nodes in order (the retry path last), the branching edges and the atomless steps' effects;
  * the trial ends at the last rinse's pour, `exitNodeId`.
  */
-export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", deliveryStepMl = 0.05 }) => {
+export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", deliveryStepMl = 0.05, prepare }) => {
   const acidBase = mode !== "redox";
   const curve = mode === "curve";
   const formal = mode === "formal";
@@ -618,8 +622,10 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", de
   const post = ["deliver-post", "deliver-mix-post", "deliver-observe-post", "deliver-read-ph-post", "deliver-record-point-post", "finish-curve"];
   const retry = ["deliver-retry-dispose", "deliver-retry-dispose-rinse", "deliver-retry-dispose-discard-rinse", "deliver-retry-reset"];
   const fill = ["seat-funnel", "refill-burette"];
+  // A trial that makes its own sample (`prepare`) starts with it, so a rejected trial makes a fresh one.
+  const sample = prepare ? [] : ["measure-aliquot", "transfer-aliquot"];
   const before = acidBase
-    ? [...fill, "purge-tip", "check-tip", "remove-funnel", "read-initial-burette", "record-initial-burette", "measure-aliquot", "transfer-aliquot",
+    ? [...(prepare?.map(([entry]) => entry.id) ?? []), ...fill, "purge-tip", "check-tip", "remove-funnel", "read-initial-burette", "record-initial-burette", ...sample,
       ...(formal ? [] : ["add-indicator"]),
       ...(readsPh ? ["confirm-ph-meter-ready", "place-ph-meter", "immerse-probe", "initial-observe", "initial-read-ph", "initial-record-point"] : [])]
     : ["measure-aliquot", "transfer-aliquot", "measure-acid", "acidify-analyte", "record-acid-volume", ...fill,
@@ -630,7 +636,7 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", de
     : curve
     ? ["deliver-read-final", "record-final-burette", ...post, "select-equivalence", "justify-equivalence", "approve-equivalence", "calculate", "equivalence-analysis"]
     : acidBase
-      ? ["deliver-read-final", "observe-endpoint", "place-ph-meter", "confirm-ph-meter-ready", "immerse-probe", "read-endpoint-ph", "record-endpoint-ph", "record-final-burette", calculate.action.id]
+      ? ["deliver-read-final", "observe-endpoint", "place-ph-meter", "confirm-ph-meter-ready", "immerse-probe", "read-endpoint-ph", "record-endpoint-ph", "record-final-burette", ...(calculate ? [calculate.action.id] : [])]
       : ["deliver-read-final", "observe-endpoint", "record-final-burette", calculate.action.id];
   const ids = (list) => list.map((id) => `${id}-node`);
 
@@ -639,7 +645,8 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", de
   const add = (actionEntry, nodeEntry) => steps.set(actionEntry.id, { action: actionEntry, node: nodeEntry });
   const addAll = (actionEntries, nodeEntries) => actionEntries.forEach((entry, index) => add(entry, nodeEntries[index]));
 
-  add(measure("measure-aliquot", aliquot.label, aliquot.source, aliquot.sourceKind, aliquot.tool, aliquot.toolKind, acidBase
+  for (const [entry, entryNode] of prepare ?? []) add(entry, entryNode);
+  if (!prepare) add(measure("measure-aliquot", aliquot.label, aliquot.source, aliquot.sourceKind, aliquot.tool, aliquot.toolKind, acidBase
     ? { measurementId: ALIQUOT, volumeMl: `{{config.${aliquot.slot}}}`, tolerance: 0.2 }
     : {
       titrationPreparationModelId: modelId,
@@ -650,7 +657,7 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", de
       maximumTrialDeliveryMl: 45,
     }, aliquot.success ?? "Aliquot measured."),
   node("measure-aliquot", aliquot.label, aliquot.description, { measurementId: ALIQUOT }));
-  add(pourMeasured("transfer-aliquot", aliquot.transferLabel ?? "Transfer the aliquot to the flask", aliquot.tool, aliquot.toolKind, ALIQUOT, ["transfer"],
+  if (!prepare) add(pourMeasured("transfer-aliquot", aliquot.transferLabel ?? "Transfer the aliquot to the flask", aliquot.tool, aliquot.toolKind, ALIQUOT, ["transfer"],
     aliquot.transferSuccess ?? "Aliquot delivered to the titration flask."),
   node("transfer-aliquot", aliquot.transferLabel ?? "Transfer the aliquot to the flask",
     aliquot.tool === PIPETTE
@@ -1095,7 +1102,7 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", de
       interaction: { type: "recordNotebook" },
       success: "Comparison recorded.",
     }), node("equivalence-analysis", "Compare indicator endpoint with curve equivalence", compare));
-  } else if (!formal) {
+  } else if (!formal && calculate) {
     add(calculate.action, calculate.node);
   }
   const wasteNote = readsPh ? ACID_BASE_WASTE_NOTE : acidBase ? undefined : REDOX_WASTE_NOTE;
@@ -1133,7 +1140,7 @@ export const titrationTrial = ({ modelId, aliquot, calculate, mode = "redox", de
     edges,
     exitNodeId: "discard-mixture-discard-rinse-node",
     // A part's own calculation has no atom, so it says what it does; the curve's has one, and a formal trial works nothing out.
-    legacyActionEffects: [...atomless.map(evidenceEffect), ...(readsPh ? []
+    legacyActionEffects: [...atomless.map(evidenceEffect), ...(readsPh || !calculate ? []
       : [{ actionId: calculate.action.id, effect: { classes: ["calculation-analysis"], targets: [{ domain: "analysis" }, { domain: "evidence" }] } }])],
   };
 };

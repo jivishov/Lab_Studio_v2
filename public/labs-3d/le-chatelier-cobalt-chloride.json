@@ -1,0 +1,1288 @@
+{
+  "id": "le-chatelier-cobalt-chloride",
+  "title": "Le Chatelier's Principle with Cobalt Chloride",
+  "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, and warming in a hot water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
+  "audience": "General chemistry students studying dynamic equilibrium and Le Chatelier's principle",
+  "learningGoals": [
+    "Write the cobalt(II) chloride equilibrium and say which side is pink and which is blue",
+    "Predict, then observe, how adding water, adding chloride and warming shift the equilibrium",
+    "Use the colour change to decide whether the forward reaction takes in or gives out heat",
+    "Keep an unstressed portion to compare each trial against"
+  ],
+  "safetyNotes": [
+    "Splash-proof goggles are mandatory; glove use is optional in the source procedure.",
+    "Some solutions can cause skin burns and eye damage. Wash skin contact with copious water.",
+    "Turn off all flames before handling 95% ethanol. The hot water bath is heated on a hot plate, never over a flame.",
+    "12 M HCl requires teacher approval and small, dropwise additions while stirring. It causes severe skin burns and eye damage and may irritate the airways.",
+    "Cobalt(II) chloride may cause cancer and an allergic skin reaction: avoid skin contact and do not breathe its dust. Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
+  ],
+  "equipment": [
+    "graduated-cylinder-25ml",
+    "reagent-bottle",
+    "small-vial",
+    "dropper-bottle",
+    "beaker-250ml",
+    "thermometer",
+    "test-tube"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "cylinder-25ml",
+        "definitionId": "graduated-cylinder-25ml",
+        "label": "25 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "ethanol-95",
+        "definitionId": "reagent-bottle",
+        "label": "95% ethanol",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "95% ethanol",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 250
+        }
+      },
+      {
+        "id": "cocl2-solid",
+        "definitionId": "small-vial",
+        "label": "Solid CoCl2·6H2O",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Solid CoCl2·6H2O",
+          "massG": 10,
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "dry-solid"
+        }
+      },
+      {
+        "id": "water-dropper",
+        "definitionId": "dropper-bottle",
+        "label": "Distilled water dropper",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 15
+        }
+      },
+      {
+        "id": "cobalt-hcl",
+        "definitionId": "dropper-bottle",
+        "label": "12 M HCl",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "12 M HCl",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 15,
+          "concentration": {
+            "value": 12,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "beaker-cobalt-stock",
+        "definitionId": "beaker-250ml",
+        "label": "Cobalt-chloride stock beaker",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "hot-water-bath",
+        "definitionId": "beaker-250ml",
+        "label": "Teacher-configured hot-water bath",
+        "location": "workbench",
+        "contents": {
+          "kind": "liquid",
+          "label": "hot-water bath; temperature recorded by student",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 180
+        }
+      },
+      {
+        "id": "thermometer",
+        "definitionId": "thermometer",
+        "label": "Bath thermometer",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-cobalt-stock",
+        "definitionId": "test-tube",
+        "label": "Cobalt-chloride stock comparison",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-cobalt-water",
+        "definitionId": "test-tube",
+        "label": "Cobalt-chloride water trial",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-cobalt-chloride",
+        "definitionId": "test-tube",
+        "label": "Cobalt-chloride HCl trial",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "tube-cobalt-hot",
+        "definitionId": "test-tube",
+        "label": "Cobalt-chloride hot-bath trial",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "confirm-safety",
+      "verb": "observe",
+      "label": "Confirm required safety conditions",
+      "parameters": {
+        "note": "Splash-proof goggles are on; all flames are off before 95% ethanol is opened; the 12 M HCl will be added in small, dropwise portions; disposal is your teacher's.",
+        "tag": "confirm-safety-recorded",
+        "inputMode": "choice",
+        "inputLabel": "Confirm required safety conditions",
+        "inputOptions": [
+          "Required safety conditions reviewed"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Confirm required safety conditions: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Confirm required safety conditions recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "confirm-safety-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "confirm-safety-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "write-equilibrium",
+      "verb": "observe",
+      "label": "Write the equilibrium",
+      "parameters": {
+        "note": "The equilibrium is [Co(H2O)6]2+ (pink) + 4 Cl− ⇌ [CoCl4]2− (blue) + 6 H2O. Copy it, and mark which side is pink and which is blue.",
+        "tag": "write-equilibrium-recorded",
+        "inputMode": "text",
+        "inputLabel": "The equilibrium"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Write the equilibrium: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Write the equilibrium recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "write-equilibrium-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "write-equilibrium-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "predict-cobalt-stresses",
+      "verb": "observe",
+      "label": "Predict the cobalt-chloride responses",
+      "parameters": {
+        "note": "Predict which way the equilibrium shifts, and the colour you expect, when you add water, add chloride, and warm a portion.",
+        "tag": "predict-cobalt-stresses-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your predictions"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Predict the cobalt-chloride responses: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Predict the cobalt-chloride responses recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "predict-cobalt-stresses-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "predict-cobalt-stresses-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "approve-cobalt-stresses",
+      "verb": "observe",
+      "label": "Obtain teacher approval for cobalt-chloride work",
+      "parameters": {
+        "note": "Teacher approval covers the dropwise 12 M HCl and sets the bath conditions; disposal remains instructor-configured.",
+        "tag": "cobalt-teacher-approval",
+        "inputMode": "choice",
+        "inputLabel": "Obtain teacher approval for cobalt-chloride work",
+        "inputOptions": [
+          "Teacher approved cobalt-chloride"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Obtain teacher approval for cobalt-chloride work: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Obtain teacher approval for cobalt-chloride work: approved.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cobalt-teacher-approval"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording",
+          "pedagogical-orchestration"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cobalt-teacher-approval"
+          },
+          {
+            "domain": "approval",
+            "reference": "cobalt-teacher-approval"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-bath-conditions",
+      "verb": "observe",
+      "label": "Record the teacher-configured bath conditions",
+      "parameters": {
+        "note": "Record the bath temperature your teacher gives and its uncertainty. The glass thermometer in the bath has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
+        "tag": "check-bath-conditions-recorded",
+        "inputMode": "text",
+        "inputLabel": "The bath temperature your teacher gives and its uncertainty"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the teacher-configured bath conditions: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record the teacher-configured bath conditions recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "check-bath-conditions-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "check-bath-conditions-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cobalt-record-stress-observation",
+      "verb": "observe",
+      "label": "Record each stress and what you saw",
+      "parameters": {
+        "note": "For each tube, record the stress, the colour before and after, and compare it with the unstressed portion.",
+        "tag": "cobalt-record-stress-observation-recorded",
+        "inputMode": "text",
+        "inputLabel": "The stresses and what you saw"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record each stress and what you saw: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Record each stress and what you saw recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cobalt-record-stress-observation-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cobalt-record-stress-observation-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cobalt-record-explanation",
+      "verb": "observe",
+      "label": "Explain each shift",
+      "parameters": {
+        "note": "Explain each colour change with Le Chatelier's principle. Do not infer an exact concentration from color intensity.",
+        "tag": "cobalt-record-explanation-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your explanation"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Explain each shift: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Explain each shift recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cobalt-record-explanation-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cobalt-record-explanation-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cobalt-heat-direction",
+      "verb": "observe",
+      "label": "Decide which way heat flows",
+      "parameters": {
+        "note": "Warming turned the mixture blue. Is the forward reaction (pink to blue) endothermic or exothermic?",
+        "tag": "cobalt-heat-direction-recorded",
+        "inputMode": "choice",
+        "inputLabel": "The forward reaction is",
+        "inputOptions": [
+          "Endothermic: it takes in heat",
+          "Exothermic: it gives out heat"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Decide which way heat flows: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Decide which way heat flows recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "cobalt-heat-direction-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "cobalt-heat-direction-recorded"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "confirm-safety-node",
+    "nodes": [
+      {
+        "id": "confirm-safety-node",
+        "type": "observation",
+        "title": "Confirm required safety conditions",
+        "description": "Splash-proof goggles are on; all flames are off before 95% ethanol is opened; the 12 M HCl will be added in small, dropwise portions; disposal is your teacher's.",
+        "actionId": "confirm-safety",
+        "config": {},
+        "validation": [
+          {
+            "id": "confirm-safety-node-done",
+            "type": "notebookEntry",
+            "label": "Confirm required safety conditions was completed.",
+            "notebookTag": "confirm-safety-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Confirm required safety conditions complete.",
+          "retry": "Review Confirm required safety conditions and try again."
+        }
+      },
+      {
+        "id": "write-equilibrium-node",
+        "type": "observation",
+        "title": "Write the equilibrium",
+        "description": "The equilibrium is [Co(H2O)6]2+ (pink) + 4 Cl− ⇌ [CoCl4]2− (blue) + 6 H2O. Copy it, and mark which side is pink and which is blue.",
+        "actionId": "write-equilibrium",
+        "config": {},
+        "validation": [
+          {
+            "id": "write-equilibrium-node-done",
+            "type": "notebookEntry",
+            "label": "Write the equilibrium was completed.",
+            "notebookTag": "write-equilibrium-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Write the equilibrium complete.",
+          "retry": "Review Write the equilibrium and try again."
+        }
+      },
+      {
+        "id": "predict-cobalt-stresses-node",
+        "type": "observation",
+        "title": "Predict the cobalt-chloride responses",
+        "description": "Predict which way the equilibrium shifts, and the colour you expect, when you add water, add chloride, and warm a portion.",
+        "actionId": "predict-cobalt-stresses",
+        "config": {},
+        "validation": [
+          {
+            "id": "predict-cobalt-stresses-node-done",
+            "type": "notebookEntry",
+            "label": "Predict the cobalt-chloride responses was completed.",
+            "notebookTag": "predict-cobalt-stresses-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Predict the cobalt-chloride responses complete.",
+          "retry": "Review Predict the cobalt-chloride responses and try again."
+        }
+      },
+      {
+        "id": "approve-cobalt-stresses-node",
+        "type": "observation",
+        "title": "Obtain teacher approval for cobalt-chloride work",
+        "description": "Teacher approval covers the dropwise 12 M HCl and sets the bath conditions; disposal remains instructor-configured.",
+        "actionId": "approve-cobalt-stresses",
+        "config": {},
+        "validation": [
+          {
+            "id": "approve-cobalt-stresses-node-done",
+            "type": "notebookEntry",
+            "label": "Obtain teacher approval for cobalt-chloride work was completed.",
+            "notebookTag": "cobalt-teacher-approval"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Obtain teacher approval for cobalt-chloride work complete.",
+          "retry": "Review Obtain teacher approval for cobalt-chloride work and try again."
+        }
+      },
+      {
+        "id": "check-bath-conditions-node",
+        "type": "observation",
+        "title": "Record the teacher-configured bath conditions",
+        "description": "Record the bath temperature your teacher gives and its uncertainty. The glass thermometer in the bath has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
+        "actionId": "check-bath-conditions",
+        "config": {},
+        "validation": [
+          {
+            "id": "check-bath-conditions-node-done",
+            "type": "notebookEntry",
+            "label": "Record the teacher-configured bath conditions was completed.",
+            "notebookTag": "check-bath-conditions-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the teacher-configured bath conditions complete.",
+          "retry": "Review Record the teacher-configured bath conditions and try again."
+        }
+      },
+      {
+        "id": "cobalt-record-stress-observation-node",
+        "type": "observation",
+        "title": "Record each stress and what you saw",
+        "description": "For each tube, record the stress, the colour before and after, and compare it with the unstressed portion.",
+        "actionId": "cobalt-record-stress-observation",
+        "config": {},
+        "validation": [
+          {
+            "id": "cobalt-record-stress-observation-node-done",
+            "type": "notebookEntry",
+            "label": "Record each stress and what you saw was completed.",
+            "notebookTag": "cobalt-record-stress-observation-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record each stress and what you saw complete.",
+          "retry": "Review Record each stress and what you saw and try again."
+        }
+      },
+      {
+        "id": "cobalt-record-explanation-node",
+        "type": "observation",
+        "title": "Explain each shift",
+        "description": "Explain each colour change with Le Chatelier's principle. Do not infer an exact concentration from color intensity.",
+        "actionId": "cobalt-record-explanation",
+        "config": {},
+        "validation": [
+          {
+            "id": "cobalt-record-explanation-node-done",
+            "type": "notebookEntry",
+            "label": "Explain each shift was completed.",
+            "notebookTag": "cobalt-record-explanation-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Explain each shift complete.",
+          "retry": "Review Explain each shift and try again."
+        }
+      },
+      {
+        "id": "cobalt-heat-direction-node",
+        "type": "observation",
+        "title": "Decide which way heat flows",
+        "description": "Warming turned the mixture blue. Is the forward reaction (pink to blue) endothermic or exothermic?",
+        "actionId": "cobalt-heat-direction",
+        "config": {},
+        "validation": [
+          {
+            "id": "cobalt-heat-direction-node-done",
+            "type": "notebookEntry",
+            "label": "Decide which way heat flows was completed.",
+            "notebookTag": "cobalt-heat-direction-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Decide which way heat flows complete.",
+          "retry": "Review Decide which way heat flows and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "confirm-safety-node",
+        "to": "write-equilibrium-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "write-equilibrium-node",
+        "to": "predict-cobalt-stresses-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "predict-cobalt-stresses-node",
+        "to": "approve-cobalt-stresses-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "check-bath-conditions-node",
+        "to": "cobalt-record-stress-observation-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "cobalt-record-stress-observation-node",
+        "to": "cobalt-record-explanation-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "cobalt-record-explanation-node",
+        "to": "cobalt-heat-direction-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "cobalt-stock",
+      "techniqueId": "solid-equilibrium-mixture-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "cylinder-25ml"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "first-liquid-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "ethanol-95"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "cylinder-25ml"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "solid-reagent-1",
+                "definitionId": "small-vial",
+                "instanceId": "cocl2-solid"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "firstVolumeMl": 25,
+          "solidMassG": 2,
+          "mixtureLook": "equilibrium-violet"
+        }
+      }
+    },
+    {
+      "instanceId": "cobalt-portion",
+      "techniqueId": "equilibrium-portion-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-stock"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3
+        }
+      }
+    },
+    {
+      "instanceId": "cobalt-water",
+      "techniqueId": "equilibrium-trial-3d_4fd72ebc",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-water"
+              }
+            ]
+          },
+          "stress-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stress-reagent-1",
+                "definitionId": "dropper-bottle",
+                "instanceId": "water-dropper"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-water"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "cobalt-chloride",
+          "stressType": "concentration",
+          "resultLook": "equilibrium-pink",
+          "resultColour": "pink"
+        }
+      }
+    },
+    {
+      "instanceId": "cobalt-chloride",
+      "techniqueId": "equilibrium-trial-3d_b4fe5900",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-chloride"
+              }
+            ]
+          },
+          "stress-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stress-reagent-1",
+                "definitionId": "dropper-bottle",
+                "instanceId": "cobalt-hcl"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-chloride"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "cobalt-chloride",
+          "stressType": "concentration",
+          "resultLook": "equilibrium-blue",
+          "resultColour": "blue"
+        }
+      }
+    },
+    {
+      "instanceId": "cobalt-hot",
+      "techniqueId": "heat-trial-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "thermal-bath-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "thermometer-1",
+                "definitionId": "thermometer",
+                "instanceId": "thermometer"
+              }
+            ]
+          },
+          "thermal-bath": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              },
+              {
+                "sourceInstanceId": "hot-bath-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "hot-water-bath"
+              }
+            ]
+          },
+          "equilibrium-mixture-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "stock-beaker-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "beaker-cobalt-stock"
+              }
+            ]
+          },
+          "equilibrium-mixture-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-hot"
+              }
+            ]
+          },
+          "equilibrium-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "trial-tube-1",
+                "definitionId": "test-tube",
+                "instanceId": "tube-cobalt-hot"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "thermometer-1",
+                "definitionId": "thermometer",
+                "instanceId": "thermometer"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "portionVolumeMl": 3,
+          "systemId": "cobalt-chloride",
+          "stressType": "temperature",
+          "resultLook": "equilibrium-blue",
+          "resultColour": "blue"
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "confirm-safety-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "approve-cobalt-stresses-node-to-cobalt-stock",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "approve-cobalt-stresses-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-stock",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "cobalt-stock-to-cobalt-portion",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-stock",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-portion",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "cobalt-portion-to-cobalt-water",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-portion",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-water",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "cobalt-water-to-cobalt-chloride",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-water",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-chloride",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "cobalt-chloride-to-cobalt-hot",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-chloride",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-hot",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "cobalt-hot-to-check-bath-conditions-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "cobalt-hot",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "check-bath-conditions-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

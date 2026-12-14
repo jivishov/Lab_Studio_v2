@@ -26,5 +26,166 @@
     "benchItems": 21,
     "completedSteps": 60,
     "endState": "c3f9b6ef044cccbb2e4e28c80593133ae5aef0bb7b6817ddff35f7c9f51a26f0"
+  },
+  "acid-base-endpoint-titration": {
+    "sha256": "839dc16997dc9370ba03ec6a6b4e92ad0e50cc047956db892fff10fefd60f19e",
+    "steps": 38,
+    "benchItems": 11,
+    "completedSteps": 210,
+    "endState": "b8b478e7facde275cec076d5162895de77524c061b21dc82d6fbc7e5cd42fc97"
+  },
+  "beverage-acidity-titration": {
+    "sha256": "65789389e6aadbb40676c69fc3cb32e2340bb7f98916134652ba5d034f965bd5",
+    "steps": 216,
+    "benchItems": 16,
+    "completedSteps": 1548,
+    "endState": "92d2645ea3f79d3962a077f005c134218822593b80cbe518f51c162a9c55137d"
+  },
+  "hydrogen-peroxide-titration": {
+    "sha256": "b8aef623c3e3bfd991c589118ba8cd79835eac257499bbf72edd2edc02307c31",
+    "steps": 206,
+    "benchItems": 14,
+    "completedSteps": 1226,
+    "endState": "803f0c51c2204e10d44db027d3e6fcd3b88d21acfeae9c40764d1cf2d3c6dba0"
+  },
+  "acid-base-titration-curves": {
+    "sha256": "efcdfdb463bedbb068931db34a11872c43966d05703c0f7b21b9064b6eab3b73",
+    "steps": 41,
+    "benchItems": 10,
+    "completedSteps": 187,
+    "endState": "8aae82967f322e0de33b9bf13db2401fb91b855df13977e0bd1e0a44ba38964a"
+  },
+  "blue1-calibration": {
+    "sha256": "60a795ca867dc4904f4d2c1a5b700cac052e15d5b41197a1e1dbbc7a875ce301",
+    "steps": 107,
+    "benchItems": 23,
+    "completedSteps": 107,
+    "endState": "82f2ce96699c0099e4391e445ce162a79309aee95dde3cb60171f942600b06cb"
+  },
+  "crystal-violet-calibration": {
+    "sha256": "14ecc62c05f427ae61029a6beb734df8459c0086cbf43d7abc22075246afe399",
+    "steps": 66,
+    "benchItems": 17,
+    "completedSteps": 66,
+    "endState": "b7690cb324b2b32532f7f648b80c50f832ab26fcbc5e3ca668ba15f39985310a"
+  },
+  "crystal-violet-standards": {
+    "sha256": "a1b4be28caa11c6458e00cc05921ffe57ccdc1d84d9eae2979521668c489c666",
+    "steps": 36,
+    "benchItems": 11,
+    "completedSteps": 36,
+    "endState": "7abe457c5adf2cdade67bfb19a255ef3dedba44f14c5117b298bbd63745df380"
+  },
+  "crystal-violet-fading": {
+    "sha256": "c123dcf057dd907226843c7932c36f20b5749aa91be2a584089c080410e23054",
+    "steps": 108,
+    "benchItems": 23,
+    "completedSteps": 108,
+    "endState": "9529f612b568dd58d2a8ec4229c838f637d2c2919f16e85cfbd33b45ce539174"
+  },
+  "brass-colorimetry-3d": {
+    "sha256": "25ecd9e93183ae1ec853ac030f93ecea7059eedbf1ad05a3774b0e04d2a1cd15",
+    "steps": 120,
+    "benchItems": 31,
+    "completedSteps": 120,
+    "endState": "e8c694999acb96d03abdf720b6079ce29c5527f350f1595eae9a37fda90d5c7a"
+  },
+  "hard-water-analysis-3d": {
+    "sha256": "3ac274be00b8b9ccb4eff884fc6c4a709617f4632f3901dccfeccb482fd496a1",
+    "steps": 240,
+    "benchItems": 33,
+    "completedSteps": 240,
+    "endState": "b55db3cca2b5ff8963c7fda33114da0b778cace09725e7aa6e199f32bbbfc146"
+  },
+  "bonding-unknown-solids-3d": {
+    "sha256": "d08c8c0e2ea58e561c8a288eb7bb99159dabcfbb02d7f5fc2184642bd4ce6814",
+    "steps": 117,
+    "benchItems": 27,
+    "completedSteps": 117,
+    "endState": "32ab97326869f3a10e1aca2a9d8790a4d2f4397c1d98829d96acb6f244c60bc2"
+  },
+  "equilibrium-rainbow-display-3d": {
+    "sha256": "cfafdcd9fe8a1b19eca15a6b7f1a43d38c0bf6175a007e70b622ac041c828838",
+    "steps": 87,
+    "benchItems": 35,
+    "completedSteps": 87,
+    "endState": "1b23e139a751b012961ab2a9e3395cbebd9adfefbdf975bda29bc60c46b9137b"
+  },
+  "quick-ache-relief-3d": {
+    "sha256": "cd970d01623f429f0bea3c49030b4a779816305f8ed189a879b3964a4a252236",
+    "steps": 122,
+    "benchItems": 35,
+    "completedSteps": 122,
+    "endState": "551c5c45c62eedfa402358cae0a5ab7fd4fbad674b5b4a31a6ee6f21c752b9db"
+  },
+  "heat-carbonate-replicates": {
+    "sha256": "7051e18df18c759e70bffaef86f25ba67a6c317c23ca4209025fc10d561f0e8a",
+    "steps": 74,
+    "benchItems": 13,
+    "completedSteps": 74,
+    "endState": "101f2a0c31b8d34b992487902759642c2dc1d77ef85f8bd3c9dc04f79d8c71b1"
+  },
+  "weigh-dissolve-sodium-carbonate": {
+    "sha256": "18e7f2f1abe4fdf21e918993700699974f0984e8fdce3fc0e0e042704c422ade",
+    "steps": 15,
+    "benchItems": 9,
+    "completedSteps": 15,
+    "endState": "f43767351fd4587b2dc2ab7b50faf93347674a60d69650996bd0c65e98d311a0"
+  },
+  "weigh-make-dilute-sodium-carbonate": {
+    "sha256": "c4b96a0909b049de5c387baab2e07cd17bea0c09bfd0c0285e169e7440f37617",
+    "steps": 33,
+    "benchItems": 15,
+    "completedSteps": 33,
+    "endState": "aca5a4850a294d5a3995dc02f10da3360270c2b85f1af81f2ffa2546460a68ac"
+  },
+  "marble-statue-3d": {
+    "sha256": "6fb35ba075385fd057178f4208930dbcfd2c49b4421062ec5cfeb9c0221bb9f3",
+    "steps": 54,
+    "benchItems": 13,
+    "completedSteps": 54,
+    "endState": "56322412ef2abace686f654dce87b3f650eece1141262d89a5cb7052030203b5"
+  },
+  "hand-warmer-3d": {
+    "sha256": "5c883e8a88b583ca4fe78f49855460295815895f7fa00da2dbb1d3d7d31a4ad0",
+    "steps": 128,
+    "benchItems": 15,
+    "completedSteps": 128,
+    "endState": "c71c996eb36e58de9cfbf8219f29dba9be84b22dfd7637c5006e85f8891545b9"
+  },
+  "limiting-reactant-calcium-carbonate": {
+    "sha256": "e09ecb2b42cf0955e2723a1bdfeb2809d28a88735bc607ddfef397ad2dc49fb8",
+    "steps": 97,
+    "benchItems": 21,
+    "completedSteps": 97,
+    "endState": "5af8c43f8b11e804a762ba2e99dbe5280164ac1df824c863e789b621c423e5a2"
+  },
+  "acetic-acid-in-vinegar": {
+    "sha256": "7fdc3274d23da490f78ac4e71b23b8db222390e9cf10d9118010c105889fc603",
+    "steps": 104,
+    "benchItems": 11,
+    "completedSteps": 824,
+    "endState": "871129ae92ed01796faef432547fa523d50ecfaa7fee1a44a4a2e54998842328"
+  },
+  "standardize-naoh-with-khp": {
+    "sha256": "f5c6cd3b19a741dc7c14c7e7ff1cfcca7872815d9d204a990556706f03d29844",
+    "steps": 130,
+    "benchItems": 15,
+    "completedSteps": 634,
+    "endState": "f62ad469ed37ee8c32c8fe4f3c4c8adc4138f02c39ba7f369ebb79b38c61ec48"
+  },
+  "molar-volume-of-hydrogen": {
+    "sha256": "c700e90249ebf9b9e89407cfbb8f35057b1cbf26b4684919f293b736071b01f0",
+    "steps": 21,
+    "benchItems": 9,
+    "completedSteps": 21,
+    "endState": "75b2559abe944cfab7086784fc1b402bc6eabc45ba87d7cc9f45c5e6b17ade03"
+  },
+  "le-chatelier-cobalt-chloride": {
+    "sha256": "acf61d2b3e01a5cd873a60917f62d9cae5d6caaee73e9101561a16fe64086de3",
+    "steps": 20,
+    "benchItems": 12,
+    "completedSteps": 20,
+    "endState": "5613acfd999da9ef54684b697ed6a58472ee30a41c6309dc35b4ef9ccedd356b"
   }
 }
