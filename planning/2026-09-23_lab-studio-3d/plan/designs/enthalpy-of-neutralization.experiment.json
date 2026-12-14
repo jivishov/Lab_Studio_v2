@@ -13,7 +13,7 @@
   ],
   "safetyNotes": [
     "Wear eye protection and gloves.",
-    "Hydrochloric acid and sodium hydroxide at 1.00 M irritate skin and can damage eyes: rinse any splash with plenty of water and tell your teacher.",
+    "Sodium hydroxide at 1.00 M is corrosive: it can burn skin and damage eyes. Hydrochloric acid at 1.00 M can irritate skin and damage eyes. Rinse any splash with plenty of water and tell your teacher.",
     "The hot plate and the hot water burn: touch only the knobs, and lift the hot beaker with a beaker holder.",
     "Wipe up spills at once.",
     "The mixture is salt water: pour it down the sink with plenty of water, as your teacher directs."
@@ -344,7 +344,7 @@
           "kind": "record",
           "id": "safety-ppe",
           "title": "Put on goggles and gloves",
-          "description": "Goggles and gloves go on before you pour the acid or the base. Both are 1.00 M: they irritate skin and can damage eyes."
+          "description": "Goggles and gloves go on before you pour the acid or the base. Both are 1.00 M: the sodium hydroxide can burn skin, and both can damage eyes."
         }
       ]
     },

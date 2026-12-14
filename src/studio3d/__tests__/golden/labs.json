@@ -161,18 +161,18 @@
     "endState": "67419ea86da7449e28a816b188096fd44a4b269bae1b8baa109209b223658308"
   },
   "acetic-acid-in-vinegar": {
-    "sha256": "b293fa66055c43de2e8dd0901e3cf3809287ef058a3b6edab5e8972973a54a8f",
+    "sha256": "6f07fb6a06a357c37af4f272f18e7901c1f7077d2f07243042a57019029a06e4",
     "steps": 105,
     "benchItems": 11,
     "completedSteps": 825,
-    "endState": "8f7d86f3ecd6ea991a84b0a52057e1071a16d14e0f0c11df94c1e367df8d91b6"
+    "endState": "418b94517ed90f12f51b0d5e82612b589cf9ea917f8e530801fc35b99bda7563"
   },
   "standardize-naoh-with-khp": {
-    "sha256": "3584b5765611a0116b6c2f760953fde2c6216cfd40ddde8629a0ac666a8fda44",
+    "sha256": "63044fcd8e33c4c3f374579a5610c9ebf626b8e62b787211810560f122d1a999",
     "steps": 130,
     "benchItems": 15,
     "completedSteps": 634,
-    "endState": "f62ad469ed37ee8c32c8fe4f3c4c8adc4138f02c39ba7f369ebb79b38c61ec48"
+    "endState": "a9a8bd8f3036cb9f525f56494f923182713798a6fa7eefdaecdcb40b6c4e1cf3"
   },
   "molar-volume-of-hydrogen": {
     "sha256": "c700e90249ebf9b9e89407cfbb8f35057b1cbf26b4684919f293b736071b01f0",

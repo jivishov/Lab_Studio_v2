@@ -82,8 +82,10 @@ student's own values will be slightly smaller in size):
 1. Wear splash-proof goggles and gloves.
 2. Solid sodium hydroxide burns skin and eyes and soaks up water from the air: handle the pellets only with the
    spatula, keep the jar closed, and rinse any spill on skin with plenty of water.
-3. Hydrochloric acid and sodium hydroxide solutions irritate skin and can damage eyes: rinse any splash with plenty
-   of water and tell your teacher.
+3. Sodium hydroxide solution at 1.00 M is corrosive: it can burn skin and damage eyes. The hydrochloric acid solutions
+   can irritate skin and damage eyes. Rinse any splash with plenty of water and tell your teacher. (Corrected by the
+   fidelity review of 2026-12-14, F12: at about 4 % sodium hydroxide is Skin Corr. 1B, H314, in its EU CLP Annex VI
+   entry, so "irritate" understated it.)
 4. The hot plate and the hot water burn: touch only the knobs, and lift the hot beaker with a beaker holder.
 5. The mixtures are salt water: pour them down the sink with plenty of water, as your teacher directs.
 

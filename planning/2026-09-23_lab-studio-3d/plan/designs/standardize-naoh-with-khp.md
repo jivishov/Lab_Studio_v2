@@ -83,8 +83,9 @@ mean, the titration parts' own tolerance.
 ## Safety text (the students' words, for Emil to approve)
 
 1. Wear eye protection.
-2. Sodium hydroxide solution is corrosive to the eyes and irritates the skin: rinse any splash with plenty of water and
-   tell your teacher.
+2. Sodium hydroxide solution at about 0.1 M can irritate the eyes and skin: rinse any splash with plenty of water and
+   tell your teacher. (Corrected by the fidelity review of 2026-12-14, F12: at 0.4 % it is an irritant, CLEAPSS Hazcard
+   91, not corrosive.)
 3. KHP dust irritates the eyes: handle it with the spatula.
 4. Keep the burette clamped upright, and fill it below eye level through the funnel.
 5. Put the titration waste in the waste beaker; your teacher disposes of it.

@@ -72,8 +72,10 @@ item has a 3D model.
 ## Safety text (the students' words, for Emil to approve)
 
 1. Wear eye protection and gloves.
-2. Hydrochloric acid and sodium hydroxide at 1.00 M irritate skin and can damage eyes: rinse any splash with plenty of
-   water and tell your teacher.
+2. Sodium hydroxide at 1.00 M is corrosive: it can burn skin and damage eyes. Hydrochloric acid at 1.00 M can irritate
+   skin and damage eyes. Rinse any splash with plenty of water and tell your teacher. (Corrected by the fidelity review
+   of 2026-12-14, F12: at about 4 % sodium hydroxide is Skin Corr. 1B, H314, in its EU CLP Annex VI entry, so
+   "irritate" understated it.)
 3. The hot plate and the hot water burn: touch only the knobs, and lift the hot beaker with a beaker holder. (The
    hand-warmer experiment's note.)
 4. Wipe up spills at once.

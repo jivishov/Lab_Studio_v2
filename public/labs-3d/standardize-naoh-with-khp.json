@@ -12,7 +12,7 @@
   ],
   "safetyNotes": [
     "Wear eye protection.",
-    "Sodium hydroxide solution is corrosive to the eyes and irritates the skin: rinse any splash with plenty of water and tell your teacher.",
+    "Sodium hydroxide solution at about 0.1 M can irritate the eyes and skin: rinse any splash with plenty of water and tell your teacher.",
     "KHP dust irritates the eyes: handle it with the spatula.",
     "Keep the burette clamped upright, and fill it below eye level through the funnel.",
     "Put the titration waste in the waste beaker; your teacher disposes of it."
@@ -311,7 +311,7 @@
       "verb": "observe",
       "label": "Put on goggles",
       "parameters": {
-        "note": "Goggles go on before you touch the sodium hydroxide. It is corrosive to the eyes; rinse any splash with plenty of water and tell your teacher.",
+        "note": "Goggles go on before you touch the sodium hydroxide. Even at about 0.1 M it can irritate the eyes; rinse any splash with plenty of water and tell your teacher.",
         "tag": "safety-ppe-recorded"
       },
       "prerequisites": [],
@@ -420,7 +420,7 @@
         "id": "safety-ppe-node",
         "type": "observation",
         "title": "Put on goggles",
-        "description": "Goggles go on before you touch the sodium hydroxide. It is corrosive to the eyes; rinse any splash with plenty of water and tell your teacher.",
+        "description": "Goggles go on before you touch the sodium hydroxide. Even at about 0.1 M it can irritate the eyes; rinse any splash with plenty of water and tell your teacher.",
         "actionId": "safety-ppe",
         "config": {},
         "validation": [
