@@ -15,21 +15,70 @@ before you build it.
   session: `START_HERE.md`, "In the cloud, from 2026-12-13". The laptop copy of this folder is no longer kept up
   to date. Below, "this computer", "Seat A" and laptop paths describe the laptop as it was.
 - **Work a session may take without Emil**, in this order (a session he names an item for does that item instead):
-  1. Once, by the first cloud session, before anything else: run the setup in `START_HERE.md` and confirm that
-     `npx tsc -p tsconfig.app.json --noEmit` and `npm run practice3d:check` pass on Linux. As far as the records
-     show, the code has only been built and checked on Windows. Write the result here, with the Node and npm
-     versions and anything `npm install` changed.
-  2. For Emil item 7 of `../evidence/C3D_VERIFICATION_2026-11-30.md`: correct
+  1. **DONE 2026-12-14 by the first cloud session (branch `claude/charming-goldberg-z0j7tc`): both pass on
+     Linux.** Once, by the first cloud session, before anything else: run the setup in `START_HERE.md` and confirm
+     that `npx tsc -p tsconfig.app.json --noEmit` and `npm run practice3d:check` pass on Linux. As far as the
+     records show, the code has only been built and checked on Windows. Write the result here, with the Node and
+     npm versions and anything `npm install` changed.
+     **Result**, at `70ebb37`, on Linux x86_64 with Node 24.22.3 (`/opt/node24/bin`), npm 11.19.1 and Python
+     3.13.18, after the setup steps of `START_HERE.md` exactly as written:
+     - `npx tsc -p tsconfig.app.json --noEmit` exits 0 (TypeScript 7.0.2).
+     - `npm run practice3d:check` exits 0 and names no stale file. On Node 24 it prints one `ExperimentalWarning`
+       (for `--experimental-loader`), not the two that `WORKING_RULES.md` mentions; the other came from type
+       stripping on the laptop's Node 23.3.
+     - The other quick checks of "How to check work" below were run too: `registries:check`,
+       `capabilities:check` and `c3d:costs:check` exit 0; `content:check` exits 1 with `violations: 22` (21
+       `action/source-trace-missing`, 1 `alias/label-collision`), the baseline, none from a 3D path. No test was
+       run (validation policy).
+     - `npm install` added 155 packages in 18 seconds, with no error. Compared with
+       `reference/LAPTOP_PACKAGES_2026-12-13.txt` it got no new major version, and newer minor or patch versions
+       of eight packages: @mediapipe/tasks-vision 1.4.0 (laptop 1.2.3), @playwright/test 1.66.0 (1.65.1),
+       @types/node 26.6.12 (26.6.11), @vitejs/plugin-react 6.3.1 (6.3.0), jsdom 31.3.0 (31.0.1), lucide-react
+       1.91.0 (1.83.0), playcanvas 2.24.4 (2.24.3) and vite 8.4.2 (8.4.0). The other sixteen match the laptop.
+       It also writes `package-lock.json`, which git does not ignore: leave it uncommitted (the repository keeps
+       no lockfile; item 17).
+     - After the `* -text` step the checkout stayed clean: `git status` showed only `package-lock.json`.
+     - Found while setting up: this session was opened on `claude/charming-goldberg-z0j7tc`, a branch the cloud
+       made from `main` and the only branch it may push to. `main`'s head (`1d28429`) is an ancestor of
+       `claude/lab-studio-3d`, so a fast-forward made the branch identical to `claude/lab-studio-3d` before any
+       change (`START_HERE.md`, note of 2026-12-14 under "Landing work").
+     - `VITE_STUDIO_3D_V1` was not set in this session's environment (step 2 of `START_HERE.md` is a setting
+       only Emil can add). None of these checks needs it, and `.env.development.local` covers the dev server.
+     - Not tried: Blender (not installed) and a browser look. Chrome is at `/usr/bin/google-chrome`, as
+       `START_HERE.md` says.
+  2. **DONE 2026-12-14 by the first cloud session (same branch and pull request as item 1).** The instructions
+     file has a dated note at its top saying what changed and why. Section 6 opens each part from its S19
+     experiment with "Preview from here", with a table of the four experiment files and part titles, and says how to
+     open the Notebook in the preview (the N key, since the preview hides the Notebook button). The two counts of
+     test files say 88. The file was also out of date in three expectations, now corrected in looks 1 and 2: the
+     burette drains through its stopcock in its clamp (`ffbd437`), the pH curve part reads the burette and picks the
+     equivalence volume to 0.01 mL (`ec2031e`), and the Notebook keeps two decimal places for a burette reading (F2,
+     `d083de6`). Every button name and part title in the new steps was checked against the code and the
+     experiment files. Nothing was run in a browser. The verification note's item 7 is marked corrected.
+     For Emil item 7 of `../evidence/C3D_VERIFICATION_2026-11-30.md`: correct
      `OPUS_VERIFICATION_INSTRUCTIONS_2026-11-29.md` in this folder (its route `#/3d/technique/<id>` does not open
      library parts, and `src/studio3d` has 88 test files, not 89). Open a library part as that note's Part B did:
      Studio 3D, "Open…", "Open a file…", the experiment file from `../evidence/` (`S19_*.experiment.json`), then
      "Preview from here" on the part (`../evidence/C3D_SPOT_CHECK_2026-11-30.mjs`, around line 185).
-  3. Item 8 below, the S11 and S12 frictions, one at a time. Each is a 3D change under the standing instruction of
-     2026-11-24 (take the best recommendation and record it as a `DECISIONS.md` row). A fix that needs code shared
-     with 2D (`src/runtime`, `src/domain`, `src/player`) waits for Emil.
+  3. **DONE 2026-12-14 by the first cloud session (same branch and pull request), apart from two questions for
+     Emil.** Item 8 below, the S11 and S12 frictions, one at a time. Each is a 3D change under the standing
+     instruction of 2026-11-24 (take the best recommendation and record it as a `DECISIONS.md` row). A fix that needs
+     code shared with 2D (`src/runtime`, `src/domain`, `src/player`) waits for Emil.
+     Built, one commit each, with no shipped file changed (`tsc` and `practice3d:check` exit 0 after each; tests
+     written, not run): S11 9, 11, 12, 13 and 15, and S12 3, 6, 7, 9 and 10. Decided with no change: S12 2. Already
+     done before: S12 8 (H5). Waiting for Emil, because each changes shipped files: S12 1 (the library's titles) and
+     S12 4 (the unit of the mass by difference); neither needs shared code. Questions and recommendations are under
+     item 8. Nothing was looked at in a browser.
+
+  4. **The growth plan, `GROWTH_PLAN.md`** (Emil, 2026-12-14: "Implement the plan with your best judgement.").
+     Take its packages in the order of its section 10, one package per session, each named in the session's pull
+     request title. Before taking one, check `status/S2*.md` and the open pull requests: a package that has a status
+     file or a pull request is taken. Wave 1 (S21, shipping the 18 saved S19 experiments) was started on 2026-12-14
+     by the first cloud session.
 
   When this list is empty, stop and ask Emil for the next item.
-- **Open, but waiting on Emil or parked:** 5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20
+- **Open, but waiting on Emil or parked:** item 8's S12 1 and S12 4 (shipped-file changes; questions under item 8),
+  5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20
   (a browser look needs his word), 11 (a test run needs his request), 12 and 13 (deferred), 14, 15, 17 and 19 (his
   decisions), 16 (the webcam run) and 18 (2D, left by his ruling).
 - Seat A: `C:\Users\EmilJivishov\Projects\Lab_studio\tmp\lab-studio-3d`, branch `claude/lab-studio-3d`, clean. On
@@ -120,19 +169,55 @@ before you build it.
 8. **Frictions carried over from S11 and S12** (fidelity review of S00-S20, section 3 item 9, 2026-11-27). Each slows
    a teacher or a student; none blocks. Details and where each fix belongs are in the repo's
    `evidence/C3D_S11_FRICTION.md` and `evidence/C3D_S12_GAPS.md`.
-   - S11 9: fields on the "Before you start" page keep the order they were ticked in; no move up or down.
-   - S11 11: no button puts a shelf item on the bench (item inspector, beside "Return to shelf").
-   - S11 12: making two values follow one field needs a trick (a part's Values section: "Same as a field").
-   - S11 13: a part's cards show only in the Flow view (cosmetic).
-   - S11 15: an unshared item seated on a holder lands on another part's holder (the composition,
-     `src/studio3d/experiment/`).
-   - S12 1-4: the parts library's hard-water titles; ids that keep the library's names; the sample named three
-     times; a mass by difference with no unit in the notebook.
-   - S12 6-9: no Notebook in the Studio's preview; guided mode does not point to the tongs or the scoop; the
-     notebook showed a balance reading to three decimals (addressed by the review's H5, `readingText.ts`); the step
-     card names the expected item by its kind, not its bench label.
-   - S12 10: a new experiment's id was set by hand at shipping (each new experiment now gets its own id, the
-     review's M1; shipping still sets the final id).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 9: fields on the "Before you
+     start" page keep the order they were ticked in; no move up or down. Each field now has up and down buttons
+     (`moveSetupField`).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 11: no button puts a shelf
+     item on the bench (item inspector, beside "Return to shelf"). A shelf item now shows "Put on the bench", which
+     leaves its spot to the bench's plan (`shelfItemToBench`).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 12: making two values follow
+     one field needs a trick (a part's Values section: "Same as a field"). The Values section now offers "Same as a
+     field on the page" (`followField`). S12 3 below is the Materials section's version and is not covered by this.
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 13: a part's cards show only
+     in the Flow view (cosmetic). The Starting bench view's inspector now lists the run order above the items
+     (`RunList`).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 15: an unshared item seated
+     on a holder lands on another part's holder (the composition, `src/studio3d/experiment/`). The composition now
+     orders the holders of a kind so the runtime's guess finds each item's own part's holder (`holders.ts`); no
+     shipped file changes, and the check warns when no order can do it.
+   - **WAITS FOR EMIL (asked 2026-12-14 by the first cloud session).** S12 1: the parts library's hard-water
+     titles. Renaming them changes shipped files (content, B4), so it needs your yes. **Question:** rename the two
+     generic parts? **Recommendation: yes,** in the 3D part modules only: in `scripts/practice3d/parts/precipitation.mjs`
+     the default of its `title` word, "Hard-Water Calcium Carbonate Precipitation", becomes "Precipitate in Portions
+     and Test for Completeness", and its description says "a reagent" for "sodium carbonate"; in `calculation.mjs`
+     "Calculate Hardness" becomes "Calculate from a Precipitate's Mass", and its description names hardness only as
+     the example. Then `npm run practice3d:build`. Students see nothing new, since each part in an experiment has its
+     own title; the parts library and each shipped experiment's `techniqueTitle` change. The 2D technique and the
+     atom registry keep their names.
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date): no change.** S12 2: ids that keep
+     the library's names. Nobody sees a part's id, and renaming one would mean rewriting every reference to it.
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 3: the sample named three
+     times. A material's change now carries to the later parts that hold the same liquid (`sameLiquidLater`).
+   - **WAITS FOR EMIL (asked 2026-12-14 by the first cloud session).** S12 4: a mass by difference with no unit in
+     the notebook. No shared code is needed: for this calculation the runtime writes the step's own `unit` parameter,
+     and the drying part's step has none (`reducer.ts`, the calculation's unit, `String(params.unit ?? "")`). Adding
+     it changes shipped files (the drying part, the parts library and the experiments that use it), so it needs your
+     yes. **Question:** give the drying part's "by difference" step `unit: "g"`? **Recommendation: yes,** on that
+     step in `scripts/practice3d/parts/drying.mjs`, correcting the comment there that says the reducer writes no
+     unit, then `npm run practice3d:build`. The notebook should then read "0.0121 g", not "0.0121 ".
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 6: no Notebook in the
+     Studio's preview. The preview toolbar now has Notebook and the controls help (`PreviewPanels`).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 7: guided mode does not point
+     to the tongs or the scoop. The Bench list now marks both "needed now", and the beacon leads to the tongs while
+     they are on the shelf (`stepToolDefinitionIds`, `handlingToolId`).
+   - **DONE before this session (the fidelity review's H5).** S12 8: the notebook showed a balance reading to three
+     decimals (addressed by the review's H5, `readingText.ts`: a reading keeps the places it was taken to).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 9: the step card names the
+     expected item by its kind, not its bench label. It now names the item the step names, or the only one of its
+     kind, by its label (`endpoint` in `stepRules.ts`).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 10: a new experiment's id was
+     set by hand at shipping (each new experiment now gets its own id, the review's M1; shipping still sets the final
+     id). "About this experiment" now has an Id field and "Use the title" (`setExperimentId`).
 
 ### Added 2026-11-29: left after the fidelity review and the test triage
 
