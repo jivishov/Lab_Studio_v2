@@ -162,7 +162,9 @@ before you build it.
    - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 11: no button puts a shelf
      item on the bench (item inspector, beside "Return to shelf"). A shelf item now shows "Put on the bench", which
      leaves its spot to the bench's plan (`shelfItemToBench`).
-   - S11 12: making two values follow one field needs a trick (a part's Values section: "Same as a field").
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 12: making two values follow
+     one field needs a trick (a part's Values section: "Same as a field"). The Values section now offers "Same as a
+     field on the page" (`followField`). S12 3 below is the Materials section's version and is not covered by this.
    - S11 13: a part's cards show only in the Flow view (cosmetic).
    - S11 15: an unshared item seated on a holder lands on another part's holder (the composition,
      `src/studio3d/experiment/`).

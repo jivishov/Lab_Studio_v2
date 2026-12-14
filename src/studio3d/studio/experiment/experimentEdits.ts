@@ -857,6 +857,27 @@ export const workOutFrom = (document: ExperimentDocument, instanceId: string, sl
   return isSetupValue(before) && before.setup !== fieldId ? dropUnusedFields(next, [before.setup]) : next;
 };
 
+/**
+ * Sets a value from a field already on the "Before you start" page, as the field holds it, so two parts' values follow
+ * one field (S11 friction 12: the filtration and drying parts both read the dry filter paper's mass). Ticking "The
+ * teacher can change this before class" in the second part made a second field, so the S11 rebuild had used "Work it
+ * out from" with an amount of 0. A number value follows a number field (`workOutFrom` with no offset), a text value a
+ * text field. A value with none yet has nothing to compare, so it is given one first. A field the value followed
+ * before goes when nothing else uses it.
+ */
+export const followField = (document: ExperimentDocument, instanceId: string, slotId: string, fieldId: string, place: ValuePlace = "values"): ExperimentDocument => {
+  const part = partOf(document, instanceId);
+  const field = document.setup.find((entry) => entry.id === fieldId) ?? refuse(`The "Before you start" page has no field "${fieldId}".`);
+  if (field.kind === "number") return workOutFrom(document, instanceId, slotId, fieldId, 0, place);
+  const before = heldIn(part, place)[slotId];
+  if (before === undefined) refuse(`${partName(part)} has no value for "${slotId}" yet.`);
+  const text = typeof before === "string" || (isSetupValue(before) && document.setup.find((entry) => entry.id === before.setup)?.kind === "text");
+  if (!text) refuse(`${partName(part)}'s "${slotId}" is not text, so it cannot follow "${field.label}".`);
+  if (isSetupValue(before) && before.setup === fieldId && before.offset === undefined) return document;
+  const next = withPart(document, instanceId, (entry) => holdIn(entry, place, slotId, { setup: fieldId }));
+  return isSetupValue(before) && before.setup !== fieldId ? dropUnusedFields(next, [before.setup]) : next;
+};
+
 // ---------------------------------------------------------------------------------------------------------------
 // What rebuilding the shipped hard-water experiment from nothing needed (stage S11, 2026-11-11): a bench item's
 // starting volume on the "Before you start" page, and the rules that page checks. A document could hold both, but no

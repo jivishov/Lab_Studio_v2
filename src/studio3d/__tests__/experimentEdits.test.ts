@@ -24,6 +24,7 @@ import {
   EditRefused,
   exposeBenchVolume,
   exposeValue,
+  followField,
   jobRefusal,
   liquidLooks,
   movePart,
@@ -60,7 +61,7 @@ import { formulaDraft, formulaInputs, readFormula, type FormulaDraft } from "../
 import { capacityWarnings, chooseForJob, jobRows, jobsWithChoice, listText, sharedItems, takenOver } from "../studio/experiment/partEquipment";
 import { amountText, contentsFill, lookName, materialRows, wordRows } from "../studio/experiment/partMaterials";
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
-import { changeValue, fieldUses, FORMULA_TOLERANCE_LABEL, limitsText, parseValue, partValueRows, rowText, settingText } from "../studio/experiment/partValues";
+import { changeValue, fieldUses, followableFields, FORMULA_TOLERANCE_LABEL, limitsText, parseValue, partValueRows, rowText, settingText } from "../studio/experiment/partValues";
 import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
 import { readPublic } from "./support/publicFiles";
 
@@ -1273,6 +1274,34 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
     expect(moveSetupField(document, ids[0]!, 99).setup.map((field) => field.id)).toEqual([...ids.slice(1), ids[0]]);
     expect(moveSetupField(document, ids[1]!, 1)).toBe(document);
     expect(() => moveSetupField(document, "nothing", 0)).toThrow(/has no field "nothing"/);
+  });
+
+  it("sets a value from a field already on the page, so two parts follow one field (S11 friction 12)", async () => {
+    // The filtration and drying parts both read the dry filter paper's mass from one field. Ticking the box in the
+    // drying part made a second field; the S11 rebuild used "Work it out from" with an amount of 0.
+    const document = frozen(await shipped("hard-water-demo"));
+    const plain = frozen(unexposeValue(document, "drying", "paperMassG"));
+    expect(typeof plain.parts.find((part) => part.instanceId === "drying")!.values.paperMassG).toBe("number");
+    const row = { slot: "paperMassG", role: "setting" as const, text: { label: "Dry filter paper's mass", unit: "g" }, valueType: "number" as const, value: 0.5, sharedUses: 0 };
+    expect(followableFields(plain, row).map((field) => field.id)).toEqual(["precipitateMassG", "paperMassG", "watchGlassMassG"]);
+    expect(followField(plain, "drying", "paperMassG", "paperMassG")).toEqual(document);
+    expect(followableFields(plain, { ...row, field: plain.setup.find((field) => field.id === "paperMassG")! })).toEqual([]);
+    expect(followableFields(plain, { ...row, valueType: "boolean" })).toEqual([]);
+
+    // A text value follows a text field; the field it followed before goes when nothing else uses it.
+    const noted = frozen(unexposeValue(document, "hard-water-precipitation", "precipitateObservation"));
+    expect(followableFields(noted, { ...row, slot: "precipitateObservation", text: { label: "Observation" }, valueType: "string", value: "cloudy" }).map((field) => field.id))
+      .toEqual(["transferObservation", "completenessObservation"]);
+    const followed = followField(noted, "hard-water-precipitation", "precipitateObservation", "transferObservation");
+    expect(followed.parts.find((part) => part.instanceId === "hard-water-precipitation")!.values.precipitateObservation).toEqual({ setup: "transferObservation" });
+    const moved = followField(document, "hard-water-precipitation", "completenessObservation", "transferObservation");
+    expect(moved.setup.map((field) => field.id)).not.toContain("completenessObservation");
+    expect(followField(followed, "hard-water-precipitation", "precipitateObservation", "transferObservation")).toBe(followed);
+
+    // Only a field of the value's own kind.
+    expect(() => followField(document, "drying", "watchGlassMassG", "transferObservation")).toThrow(/is not text/);
+    expect(() => followField(document, "transfer", "transferObservation", "paperMassG")).toThrow(/is not a number/);
+    expect(() => followField(document, "drying", "paperMassG", "nothing")).toThrow(/has no field "nothing"/);
   });
 });
 

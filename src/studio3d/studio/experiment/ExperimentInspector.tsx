@@ -9,7 +9,7 @@ import { CommitField, InspectorShell, Section, type InspectorTab } from "../Insp
 import { Thumbnail } from "../LibraryPanel";
 import { SlotControl, SlotField } from "../SetupSlotsForm";
 import {
-  addRule, exposeValue, movePart, moveSetupField, removeBenchItem, removePart, removeRule, removeStepGroup, renamePart, setExperimentInfo, setFieldWords, setSetupField,
+  addRule, exposeValue, followField, movePart, moveSetupField, removeBenchItem, removePart, removeRule, removeStepGroup, renamePart, setExperimentInfo, setFieldWords, setSetupField,
   startingValue, startWorkingOut, stopWorkingOut, unexposeValue, unusedBenchItems, workOutFrom, type FieldWords, type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
@@ -17,7 +17,7 @@ import { FormulaSection } from "./FormulaSection";
 import { ConnectionsSection, EquipmentSection, MaterialsSection, WordingSection } from "./PartSections";
 import { checkItems, plural, runCards, runVerdict, type CheckItem, type RunCard } from "./experimentFlowModel";
 import { sharedItems } from "./partEquipment";
-import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText, workedOutView, type PartValueRow, type WorkedOutView } from "./partValues";
+import { changeValue, fieldUses, followableFields, limitsText, parseValue, partValueRows, rowText, workedOutView, type PartValueRow, type WorkedOutView } from "./partValues";
 import type { ExperimentController } from "./useExperimentDraft";
 
 /**
@@ -109,6 +109,30 @@ const WorkOutFrom = ({ experiment, part, row }: { experiment: ExperimentControll
   );
 };
 
+/**
+ * A value set from a field already on the "Before you start" page, as the field holds it (S11 friction 12): two parts
+ * that read one value follow one field, where ticking "The teacher can change this before class" in the second part
+ * would make a second field.
+ */
+const FollowField = ({ experiment, part, partTitle, row }: { experiment: ExperimentController; part: DocumentPart; partTitle: string; row: PartValueRow }) => {
+  const fields = followableFields(experiment.document, row);
+  if (!fields.length) return null;
+  const label = rowText(row).label;
+  const follow = (fieldId: string) => {
+    const field = fields.find((entry) => entry.id === fieldId);
+    if (field) experiment.edit(`Set ${label} of ${partTitle} from ${field.label}`, (current) => followField(current, part.instanceId, row.slot, field.id, row.place ?? "values"));
+  };
+  return (
+    <label className="s3d-follow">
+      <span>Same as a field on the page</span>
+      <select value="" onChange={(event) => follow(event.target.value)}>
+        <option value="">Choose a field…</option>
+        {fields.map((field) => <option key={field.id} value={field.id}>{field.label}</option>)}
+      </select>
+    </label>
+  );
+};
+
 const ValueRowView = ({ experiment, part, partTitle, row, aside }: {
   experiment: ExperimentController; part: DocumentPart; partTitle: string; row: PartValueRow; aside?: ReactNode;
 }) => {
@@ -143,6 +167,7 @@ const ValueRowView = ({ experiment, part, partTitle, row, aside }: {
         <input type="checkbox" checked={Boolean(row.field)} disabled={!row.field && Boolean(cannotShow)} onChange={(event) => show(event.target.checked)} />
         <span>The teacher can change this before class</span>
       </label>
+      <FollowField experiment={experiment} part={part} partTitle={partTitle} row={row} />
       {row.role === "setting" && row.valueType === "number" ? <WorkOutFrom experiment={experiment} part={part} row={row} /> : null}
     </SlotField>
   );
