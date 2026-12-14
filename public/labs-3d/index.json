@@ -3440,5 +3440,297 @@
     "topic": "Thermochemistry",
     "minutes": 45,
     "level": "Standard"
+  },
+  {
+    "id": "limiting-reactant-calcium-carbonate",
+    "title": "Limiting Reactant: Calcium Chloride and Sodium Carbonate",
+    "description": "Weigh calcium chloride and sodium carbonate, dissolve and mix them, filter, dry and weigh the calcium carbonate that forms, and use the masses to find the limiting reactant, the theoretical yield and the percent yield.",
+    "file": "limiting-reactant-calcium-carbonate.json",
+    "parts": [
+      {
+        "instanceId": "predict",
+        "title": "Predict",
+        "nodeIds": [
+          "safety-ppe-node",
+          "predict-limiting-node"
+        ]
+      },
+      {
+        "instanceId": "weigh-carbonate",
+        "techniqueId": "weighing-3d",
+        "title": "Weigh the sodium carbonate",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "dissolve-carbonate",
+        "techniqueId": "dissolving-3d",
+        "title": "Dissolve the sodium carbonate",
+        "techniqueTitle": "Dissolve a Solid"
+      },
+      {
+        "instanceId": "weigh-chloride",
+        "techniqueId": "weighing-3d",
+        "title": "Weigh the calcium chloride",
+        "techniqueTitle": "Weigh a Solid"
+      },
+      {
+        "instanceId": "dissolve-chloride",
+        "techniqueId": "dissolving-3d",
+        "title": "Dissolve the calcium chloride",
+        "techniqueTitle": "Dissolve a Solid"
+      },
+      {
+        "instanceId": "precipitate",
+        "techniqueId": "hard-water-precipitation-3d_5bbf6f2b",
+        "title": "Mix the two solutions",
+        "techniqueTitle": "Hard-Water Calcium Carbonate Precipitation"
+      },
+      {
+        "instanceId": "filter",
+        "techniqueId": "vacuum-filtration-3d",
+        "title": "Filter the calcium carbonate",
+        "techniqueTitle": "Filter by Suction"
+      },
+      {
+        "instanceId": "dry",
+        "techniqueId": "constant-mass-drying-3d_88db08b5",
+        "title": "Dry and weigh the calcium carbonate",
+        "techniqueTitle": "Dry to Constant Mass"
+      },
+      {
+        "instanceId": "results",
+        "title": "Theoretical yield and percent yield",
+        "nodeIds": [
+          "theoretical-yield-node",
+          "check-limiting-node",
+          "percent-yield-node",
+          "clean-up-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "carbonateMassG",
+        "label": "Sodium carbonate to weigh (planned)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 2.037,
+        "min": 0.5,
+        "max": 10,
+        "help": "The figure from the practice preparation of the hard water lab.",
+        "targets": [
+          {
+            "instanceId": "weigh-carbonate",
+            "slotId": "solidMassG"
+          }
+        ]
+      },
+      {
+        "id": "chlorideMassG",
+        "label": "Calcium chloride to weigh (planned)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 2.006,
+        "min": 0.5,
+        "max": 10,
+        "help": "The practice preparation's figure: a little less than the carbonate's moles, so all the calcium precipitates.",
+        "targets": [
+          {
+            "instanceId": "weigh-chloride",
+            "slotId": "solidMassG"
+          }
+        ]
+      },
+      {
+        "id": "practiceReagentMl",
+        "label": "Carbonate solution poured into the chloride",
+        "unit": "mL",
+        "kind": "number",
+        "defaultValue": 19,
+        "min": 5,
+        "max": 19,
+        "help": "All of the 20 mL but the last millilitre, which the dropping pipette takes for the test for completeness.",
+        "targets": [
+          {
+            "instanceId": "precipitate",
+            "slotId": "reagentVolumeMl"
+          }
+        ]
+      },
+      {
+        "id": "practicePrecipitateMassG",
+        "label": "Calcium carbonate formed (the model's value)",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 1.71,
+        "min": 0.1,
+        "max": 2,
+        "help": "The calcium carbonate the practice mixture gives. It is never shown to the student as a measurement.",
+        "targets": [
+          {
+            "instanceId": "precipitate",
+            "slotId": "precipitateMassG"
+          }
+        ]
+      },
+      {
+        "id": "paperMassG",
+        "label": "Dry filter paper's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 0.553,
+        "min": 0.1,
+        "max": 2,
+        "help": "What the balance shows for each dry 9 cm paper.",
+        "targets": [
+          {
+            "instanceId": "filter",
+            "slotId": "paperMassG"
+          },
+          {
+            "instanceId": "dry",
+            "slotId": "paperMassG"
+          }
+        ]
+      },
+      {
+        "id": "glassMassG",
+        "label": "Watch glass's mass",
+        "unit": "g",
+        "kind": "number",
+        "defaultValue": 30.214,
+        "min": 1,
+        "max": 100,
+        "help": "What the balance shows for the clean, dry watch glass (the practice watch glass's figure).",
+        "targets": [
+          {
+            "instanceId": "dry",
+            "slotId": "watchGlassMassG"
+          }
+        ]
+      },
+      {
+        "id": "firstDryingMinutes",
+        "label": "First drying stage",
+        "unit": "min",
+        "kind": "number",
+        "defaultValue": 12,
+        "min": 10,
+        "max": 15,
+        "help": "Dry within 10 to 15 minutes; the second stage is 5 minutes, and so is the constant-mass check.",
+        "targets": [
+          {
+            "instanceId": "dry",
+            "slotId": "firstDryingMinutes"
+          }
+        ]
+      },
+      {
+        "id": "precipitateObservation",
+        "label": "Observation after the first portion",
+        "kind": "text",
+        "defaultValue": "A white precipitate forms where the carbonate meets the calcium.",
+        "targets": [
+          {
+            "instanceId": "precipitate",
+            "slotId": "precipitateObservation"
+          }
+        ]
+      },
+      {
+        "id": "completenessObservation",
+        "label": "Observation at the drop test",
+        "kind": "text",
+        "defaultValue": "No new cloudiness where the drop meets the clear liquid.",
+        "targets": [
+          {
+            "instanceId": "precipitate",
+            "slotId": "completenessObservation"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "topic": "Stoichiometry and gravimetry",
+    "minutes": 60,
+    "level": "Standard"
+  },
+  {
+    "id": "acetic-acid-in-vinegar",
+    "title": "Acetic Acid in Vinegar",
+    "description": "Titrate three measured portions of white vinegar with 0.100 M sodium hydroxide to the phenolphthalein endpoint, average the acetic acid molarity, and compare it with the label's 5% acidity.",
+    "file": "acetic-acid-in-vinegar.json",
+    "parts": [
+      {
+        "instanceId": "safety",
+        "title": "Safety first",
+        "nodeIds": [
+          "safety-ppe-node"
+        ]
+      },
+      {
+        "instanceId": "burette-preparation",
+        "techniqueId": "burette-preparation-3d_46d2b422",
+        "title": "Prepare the burette",
+        "techniqueTitle": "Prepare a Burette"
+      },
+      {
+        "instanceId": "trial-1",
+        "techniqueId": "indicator-titration-3d_e8c80877",
+        "title": "Titrate the vinegar, trial 1",
+        "techniqueTitle": "Titrate an Acid to an Indicator Endpoint"
+      },
+      {
+        "instanceId": "trial-2",
+        "techniqueId": "indicator-titration-3d_e8c80877",
+        "title": "Titrate the vinegar, trial 2",
+        "techniqueTitle": "Titrate an Acid to an Indicator Endpoint"
+      },
+      {
+        "instanceId": "trial-3",
+        "techniqueId": "indicator-titration-3d_e8c80877",
+        "title": "Titrate the vinegar, trial 3",
+        "techniqueTitle": "Titrate an Acid to an Indicator Endpoint"
+      },
+      {
+        "instanceId": "result",
+        "title": "Work out the vinegar's acidity",
+        "nodeIds": [
+          "mean-molarity-node",
+          "percent-acidity-node",
+          "clean-up-node"
+        ]
+      }
+    ],
+    "setup": [
+      {
+        "id": "aliquotVolumeMl",
+        "label": "Vinegar in each trial",
+        "kind": "number",
+        "defaultValue": 5,
+        "unit": "mL",
+        "min": 3,
+        "max": 5,
+        "help": "Measured in the 10 mL cylinder. At 5 mL the endpoint comes near 41.6 mL of 0.100 M NaOH; more would not fit in the 50 mL burette.",
+        "targets": [
+          {
+            "instanceId": "trial-1",
+            "slotId": "aliquotVolumeMl"
+          },
+          {
+            "instanceId": "trial-2",
+            "slotId": "aliquotVolumeMl"
+          },
+          {
+            "instanceId": "trial-3",
+            "slotId": "aliquotVolumeMl"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "topic": "Acids and bases",
+    "minutes": 70,
+    "level": "Standard"
   }
 ]
