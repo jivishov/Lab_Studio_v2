@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-4186227b",
+  "version": "catalogue-fnv1a-0e2b783d",
   "parts": [
     {
       "schemaVersion": 1,
@@ -11281,6 +11281,14 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the water bottle starts with 100 mL"
             }
@@ -11291,10 +11299,8 @@
             "distilled-water-bottle-2l",
             "naoh-bottle",
             "reagent-bottle",
-            "rubbing-alcohol-bottle",
             "sample-bottle",
             "sample-bottle-1l",
-            "unknown-acid-bottle",
             "volumetric-flask",
             "wash-bottle"
           ]

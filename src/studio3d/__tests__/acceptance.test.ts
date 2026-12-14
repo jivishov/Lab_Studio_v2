@@ -711,12 +711,14 @@ const PARTS: Record<string, ExpectedPart> = {
   // S24-parts-1 (2026-12-14): Standardize a Titrant against a Weighed Solid, one KHP trial: weighed, dissolved in the
   // flask and titrated to the first lasting pink. The ways a titration trial does not take go unchecked, as in
   // Titrate an Acid to an Indicator Endpoint. The 10 and 25 mL cylinders are left out, since 50 mL of water is measured.
+  // The 2 L water bottle of S23-models-1 is offered for the water; the rubbing-alcohol and unknown-acid bottles, whose
+  // printed labels are false here, are not (fidelity review 2026-12-14, F5).
   ...eachKind("ok", "Standardize a Titrant against a Weighed Solid", "weighed-standard-titration-3d", [
     "titrant-bottle-1 as naoh-bottle",
     "reagent-bottle-1 as sample-bottle",
     "reagent-bottle-1 as small-vial",
     "spatula-1 as scoopula",
-    ...["naoh-bottle", "reagent-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+    ...["distilled-water-bottle-2l", "naoh-bottle", "reagent-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `water-bottle-1 as ${kind}`),
     "indicator-dropper-1 as dropper-bottle",
     "wash-bottle-1 as distilled-water-bottle",
