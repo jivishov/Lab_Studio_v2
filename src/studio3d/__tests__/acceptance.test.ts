@@ -109,14 +109,26 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   "marble-statue-3d": { line: "ok   How Long Will That Marble Statue Last? (marble-statue-3d): completes in 54 steps", findings: [] },
   "hand-warmer-3d": { line: "ok   Designing an Effective Hand Warmer (hand-warmer-3d): completes in 128 steps", findings: [] },
   // S24-build-1, design batch 1. The limiting reactant's precipitation is hard water's practice half, with its
-  // known "appears" gap (M14) at the same step; the vinegar's are the titration part's untaken branches.
+  // known "appears" gap (M14) at the same step; the vinegar's are the titration part's untaken branches. Since
+  // S24-build-2 the limiting reactant's percent yield is marked by Calculate from Earlier Results: one step more.
   "limiting-reactant-calcium-carbonate": {
-    line: "ok   Limiting Reactant: Calcium Chloride and Sodium Carbonate (limiting-reactant-calcium-carbonate): completes in 96 steps; 1 warning",
+    line: "ok   Limiting Reactant: Calcium Chloride and Sodium Carbonate (limiting-reactant-calcium-carbonate): completes in 97 steps; 1 warning",
     findings: ["warning appears precipitate--fill-dropping-pipette-node"],
   },
   "acetic-acid-in-vinegar": {
     line: "ok   Acetic Acid in Vinegar (acetic-acid-in-vinegar): completes in 824 steps; 18 warnings",
     findings: unchecked(18),
+  },
+  // S24-build-2, design batches 1 and 2. The KHP trials' findings are the titration trial's untaken branches.
+  "standardize-naoh-with-khp": {
+    line: "ok   Standardize Sodium Hydroxide with KHP (standardize-naoh-with-khp): completes in 634 steps; 18 warnings",
+    findings: unchecked(18),
+  },
+  "molar-volume-of-hydrogen": { line: "ok   Molar Volume of Hydrogen (molar-volume-of-hydrogen): completes in 21 steps", findings: [] },
+  // The rainbow display's cobalt parts, with the same known "appears" gap (M14) where each portion is poured.
+  "le-chatelier-cobalt-chloride": {
+    line: "ok   Le Chatelier's Principle with Cobalt Chloride (le-chatelier-cobalt-chloride): completes in 20 steps; 4 warnings",
+    findings: ["cobalt-portion", "cobalt-water", "cobalt-chloride", "cobalt-hot"].map((trial) => `warning appears ${trial}--take-portion-node`),
   },
 };
 

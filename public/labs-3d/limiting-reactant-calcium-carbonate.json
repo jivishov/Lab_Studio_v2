@@ -596,18 +596,18 @@
       }
     },
     {
-      "id": "percent-yield",
+      "id": "yield-reason",
       "verb": "observe",
-      "label": "Work out the percent yield",
+      "label": "Why is it below 100%?",
       "parameters": {
-        "note": "Percent yield = the dry calcium carbonate's mass ÷ the theoretical mass × 100. Write it, and one reason it is below 100%.",
-        "tag": "percent-yield-recorded",
+        "note": "Your percent yield is below 100%. Write one reason some calcium carbonate was lost or not formed.",
+        "tag": "yield-reason-recorded",
         "inputMode": "text",
-        "inputLabel": "Your percent yield, and one reason it is below 100%"
+        "inputLabel": "One reason the yield is below 100%"
       },
       "prerequisites": [],
       "stateChanges": [
-        "Work out the percent yield: changes the named equipment and contents only."
+        "Why is it below 100%?: changes the named equipment and contents only."
       ],
       "invalidCases": [
         {
@@ -630,13 +630,13 @@
         }
       ],
       "feedback": {
-        "success": "Work out the percent yield recorded.",
+        "success": "Why is it below 100%? recorded.",
         "invalid": "The simulator could not complete that action. Review the step requirements."
       },
       "evidence": [
         "observe",
         "notebook",
-        "percent-yield-recorded"
+        "yield-reason-recorded"
       ],
       "effect": {
         "classes": [
@@ -645,7 +645,7 @@
         "targets": [
           {
             "domain": "evidence",
-            "reference": "percent-yield-recorded"
+            "reference": "yield-reason-recorded"
           }
         ]
       }
@@ -792,24 +792,24 @@
         }
       },
       {
-        "id": "percent-yield-node",
+        "id": "yield-reason-node",
         "type": "observation",
-        "title": "Work out the percent yield",
-        "description": "Percent yield = the dry calcium carbonate's mass ÷ the theoretical mass × 100. Write it, and one reason it is below 100%.",
-        "actionId": "percent-yield",
+        "title": "Why is it below 100%?",
+        "description": "Your percent yield is below 100%. Write one reason some calcium carbonate was lost or not formed.",
+        "actionId": "yield-reason",
         "config": {},
         "validation": [
           {
-            "id": "percent-yield-node-done",
+            "id": "yield-reason-node-done",
             "type": "notebookEntry",
-            "label": "Work out the percent yield was completed.",
-            "notebookTag": "percent-yield-recorded"
+            "label": "Why is it below 100%? was completed.",
+            "notebookTag": "yield-reason-recorded"
           }
         ],
         "hints": [],
         "feedback": {
-          "success": "Work out the percent yield complete.",
-          "retry": "Review Work out the percent yield and try again."
+          "success": "Why is it below 100%? complete.",
+          "retry": "Review Why is it below 100%? and try again."
         }
       },
       {
@@ -852,15 +852,7 @@
         }
       },
       {
-        "from": "check-limiting-node",
-        "to": "percent-yield-node",
-        "label": "Next",
-        "condition": {
-          "type": "validationPassed"
-        }
-      },
-      {
-        "from": "percent-yield-node",
+        "from": "yield-reason-node",
         "to": "clean-up-node",
         "label": "Next",
         "condition": {
@@ -1448,6 +1440,20 @@
           "filterPaperMassMeasurementId": "filter--filter-paper-mass"
         }
       }
+    },
+    {
+      "instanceId": "percent-yield",
+      "techniqueId": "result-calculation-3d_d7eee163",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "firstMeasurementId": "weigh-chloride--solid-mass",
+          "firstCalculationId": "dry--precipitate-mass",
+          "calculationTolerance": 0.5
+        }
+      }
     }
   ],
   "compositionStart": {
@@ -1583,6 +1589,38 @@
       "to": {
         "kind": "lab-node",
         "nodeId": "theoretical-yield-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "check-limiting-node-to-percent-yield",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "check-limiting-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "percent-yield",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "percent-yield-to-yield-reason-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "percent-yield",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "yield-reason-node"
       },
       "label": "Next",
       "condition": {

@@ -154,11 +154,11 @@
     "endState": "c71c996eb36e58de9cfbf8219f29dba9be84b22dfd7637c5006e85f8891545b9"
   },
   "limiting-reactant-calcium-carbonate": {
-    "sha256": "cf6fe7531b3213d18f6933c9596145605d60316ada006e8377b1ad1a228685c4",
-    "steps": 96,
+    "sha256": "e09ecb2b42cf0955e2723a1bdfeb2809d28a88735bc607ddfef397ad2dc49fb8",
+    "steps": 97,
     "benchItems": 21,
-    "completedSteps": 96,
-    "endState": "94a46310dced6cb58cf321618c7856f6f8f40714ca3dfa79fe8b36db5bab9a5e"
+    "completedSteps": 97,
+    "endState": "5af8c43f8b11e804a762ba2e99dbe5280164ac1df824c863e789b621c423e5a2"
   },
   "acetic-acid-in-vinegar": {
     "sha256": "7fdc3274d23da490f78ac4e71b23b8db222390e9cf10d9118010c105889fc603",
@@ -166,5 +166,26 @@
     "benchItems": 11,
     "completedSteps": 824,
     "endState": "871129ae92ed01796faef432547fa523d50ecfaa7fee1a44a4a2e54998842328"
+  },
+  "standardize-naoh-with-khp": {
+    "sha256": "f5c6cd3b19a741dc7c14c7e7ff1cfcca7872815d9d204a990556706f03d29844",
+    "steps": 130,
+    "benchItems": 15,
+    "completedSteps": 634,
+    "endState": "f62ad469ed37ee8c32c8fe4f3c4c8adc4138f02c39ba7f369ebb79b38c61ec48"
+  },
+  "molar-volume-of-hydrogen": {
+    "sha256": "c700e90249ebf9b9e89407cfbb8f35057b1cbf26b4684919f293b736071b01f0",
+    "steps": 21,
+    "benchItems": 9,
+    "completedSteps": 21,
+    "endState": "75b2559abe944cfab7086784fc1b402bc6eabc45ba87d7cc9f45c5e6b17ade03"
+  },
+  "le-chatelier-cobalt-chloride": {
+    "sha256": "acf61d2b3e01a5cd873a60917f62d9cae5d6caaee73e9101561a16fe64086de3",
+    "steps": 20,
+    "benchItems": 12,
+    "completedSteps": 20,
+    "endState": "5613acfd999da9ef54684b697ed6a58472ee30a41c6309dc35b4ef9ccedd356b"
   }
 }
