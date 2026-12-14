@@ -60,12 +60,19 @@ before you build it.
      library parts, and `src/studio3d` has 88 test files, not 89). Open a library part as that note's Part B did:
      Studio 3D, "Open…", "Open a file…", the experiment file from `../evidence/` (`S19_*.experiment.json`), then
      "Preview from here" on the part (`../evidence/C3D_SPOT_CHECK_2026-11-30.mjs`, around line 185).
-  3. Item 8 below, the S11 and S12 frictions, one at a time. Each is a 3D change under the standing instruction of
-     2026-11-24 (take the best recommendation and record it as a `DECISIONS.md` row). A fix that needs code shared
-     with 2D (`src/runtime`, `src/domain`, `src/player`) waits for Emil.
+  3. **DONE 2026-12-14 by the first cloud session (same branch and pull request), apart from two questions for
+     Emil.** Item 8 below, the S11 and S12 frictions, one at a time. Each is a 3D change under the standing
+     instruction of 2026-11-24 (take the best recommendation and record it as a `DECISIONS.md` row). A fix that needs
+     code shared with 2D (`src/runtime`, `src/domain`, `src/player`) waits for Emil.
+     Built, one commit each, with no shipped file changed (`tsc` and `practice3d:check` exit 0 after each; tests
+     written, not run): S11 9, 11, 12, 13 and 15, and S12 3, 6, 7, 9 and 10. Decided with no change: S12 2. Already
+     done before: S12 8 (H5). Waiting for Emil, because each changes shipped files: S12 1 (the library's titles) and
+     S12 4 (the unit of the mass by difference); neither needs shared code. Questions and recommendations are under
+     item 8. Nothing was looked at in a browser.
 
   When this list is empty, stop and ask Emil for the next item.
-- **Open, but waiting on Emil or parked:** 5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20
+- **Open, but waiting on Emil or parked:** item 8's S12 1 and S12 4 (shipped-file changes; questions under item 8),
+  5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20
   (a browser look needs his word), 11 (a test run needs his request), 12 and 13 (deferred), 14, 15, 17 and 19 (his
   decisions), 16 (the webcam run) and 18 (2D, left by his ruling).
 - Seat A: `C:\Users\EmilJivishov\Projects\Lab_studio\tmp\lab-studio-3d`, branch `claude/lab-studio-3d`, clean. On
@@ -172,18 +179,33 @@ before you build it.
      on a holder lands on another part's holder (the composition, `src/studio3d/experiment/`). The composition now
      orders the holders of a kind so the runtime's guess finds each item's own part's holder (`holders.ts`); no
      shipped file changes, and the check warns when no order can do it.
-   - S12 1: the parts library's hard-water titles.
-   - S12 2: ids that keep the library's names.
+   - **WAITS FOR EMIL (asked 2026-12-14 by the first cloud session).** S12 1: the parts library's hard-water
+     titles. Renaming them changes shipped files (content, B4), so it needs your yes. **Question:** rename the two
+     generic parts? **Recommendation: yes,** in the 3D part modules only: in `scripts/practice3d/parts/precipitation.mjs`
+     the default of its `title` word, "Hard-Water Calcium Carbonate Precipitation", becomes "Precipitate in Portions
+     and Test for Completeness", and its description says "a reagent" for "sodium carbonate"; in `calculation.mjs`
+     "Calculate Hardness" becomes "Calculate from a Precipitate's Mass", and its description names hardness only as
+     the example. Then `npm run practice3d:build`. Students see nothing new, since each part in an experiment has its
+     own title; the parts library and each shipped experiment's `techniqueTitle` change. The 2D technique and the
+     atom registry keep their names.
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date): no change.** S12 2: ids that keep
+     the library's names. Nobody sees a part's id, and renaming one would mean rewriting every reference to it.
    - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 3: the sample named three
      times. A material's change now carries to the later parts that hold the same liquid (`sameLiquidLater`).
-   - S12 4: a mass by difference with no unit in the notebook.
+   - **WAITS FOR EMIL (asked 2026-12-14 by the first cloud session).** S12 4: a mass by difference with no unit in
+     the notebook. No shared code is needed: for this calculation the runtime writes the step's own `unit` parameter,
+     and the drying part's step has none (`reducer.ts`, the calculation's unit, `String(params.unit ?? "")`). Adding
+     it changes shipped files (the drying part, the parts library and the experiments that use it), so it needs your
+     yes. **Question:** give the drying part's "by difference" step `unit: "g"`? **Recommendation: yes,** on that
+     step in `scripts/practice3d/parts/drying.mjs`, correcting the comment there that says the reducer writes no
+     unit, then `npm run practice3d:build`. The notebook should then read "0.0121 g", not "0.0121 ".
    - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 6: no Notebook in the
      Studio's preview. The preview toolbar now has Notebook and the controls help (`PreviewPanels`).
    - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 7: guided mode does not point
      to the tongs or the scoop. The Bench list now marks both "needed now", and the beacon leads to the tongs while
      they are on the shelf (`stepToolDefinitionIds`, `handlingToolId`).
-   - S12 8: the notebook showed a balance reading to three decimals (addressed by the review's H5,
-     `readingText.ts`).
+   - **DONE before this session (the fidelity review's H5).** S12 8: the notebook showed a balance reading to three
+     decimals (addressed by the review's H5, `readingText.ts`: a reading keeps the places it was taken to).
    - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 9: the step card names the
      expected item by its kind, not its bench label. It now names the item the step names, or the only one of its
      kind, by its label (`endpoint` in `stepRules.ts`).
