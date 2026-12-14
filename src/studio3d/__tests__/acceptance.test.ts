@@ -130,6 +130,8 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Le Chatelier's Principle with Cobalt Chloride (le-chatelier-cobalt-chloride): completes in 20 steps; 4 warnings",
     findings: ["cobalt-portion", "cobalt-water", "cobalt-chloride", "cobalt-hot"].map((trial) => `warning appears ${trial}--take-portion-node`),
   },
+  // S24-build-3, design batch 2, with Heat a Solid to Constant Mass (G6) and Calculate from Earlier Results (G1).
+  "percent-water-in-a-hydrate": { line: "ok   Percent Water in a Hydrate (percent-water-in-a-hydrate): completes in 41 steps", findings: [] },
 };
 
 /** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */
