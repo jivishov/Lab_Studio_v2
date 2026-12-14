@@ -152,5 +152,19 @@
     "benchItems": 15,
     "completedSteps": 128,
     "endState": "c71c996eb36e58de9cfbf8219f29dba9be84b22dfd7637c5006e85f8891545b9"
+  },
+  "limiting-reactant-calcium-carbonate": {
+    "sha256": "cf6fe7531b3213d18f6933c9596145605d60316ada006e8377b1ad1a228685c4",
+    "steps": 96,
+    "benchItems": 21,
+    "completedSteps": 96,
+    "endState": "94a46310dced6cb58cf321618c7856f6f8f40714ca3dfa79fe8b36db5bab9a5e"
+  },
+  "acetic-acid-in-vinegar": {
+    "sha256": "7fdc3274d23da490f78ac4e71b23b8db222390e9cf10d9118010c105889fc603",
+    "steps": 104,
+    "benchItems": 11,
+    "completedSteps": 824,
+    "endState": "871129ae92ed01796faef432547fa523d50ecfaa7fee1a44a4a2e54998842328"
   }
 }
