@@ -36,6 +36,21 @@ All six drafts compose with 0 problems. Three compose only in part, and say so i
 - **G4, mix a measured second solution into the calorimeter** (neutralization).
 - **G5, a solid into a cylinder, and a liquid's mass on the balance** (density): runtime, wave 5.
 
+### Update (S24-parts-1, 2026-12-14)
+
+- **G1 built:** Calculate from Earlier Results (`result-calculation-3d`). Its inputs are up to three earlier
+  measurements and three earlier calculations, in any unit; the experiment's formula says which it reads. The vinegar,
+  limiting-reactant, KHP, molar-volume and enthalpy drafts now mark their answers with it. It cannot read a lab step's
+  result yet, only a part's.
+- **G3 built:** Standardize a Titrant against a Weighed Solid (`weighed-standard-titration-3d`). It weighs and dissolves
+  its own standard in the titration flask, so a rejected trial can start again with a fresh portion.
+- **G2 built:** Collect a Gas and Read its Volume (`gas-volume-3d`).
+- **G4 not built:** it needs a runtime addition (a liquid pour that makes the calorimeter's temperature curve). The
+  design note, for Emil to answer, is `gap-mix-solutions-calorimeter.md`.
+
+Each draft's note has its own "Update (S24-parts-1)" paragraph. The vinegar, limiting-reactant, KHP and molar-volume
+drafts compose and the automatic player finishes them; the enthalpy draft composes but stops at its mixing step.
+
 ## Sources cited from memory
 
 These notes cite some handbook values that were not read in the session that wrote them (no web reading was done):

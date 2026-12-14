@@ -11,6 +11,22 @@ Verdict: **not buildable from today's parts.** It needs a new part, "Mix two sol
 G1. If G4 needs a new atom (pouring a measured solution into the foam cup while the temperature is logged), it moves
 to wave 5. That has to be checked against the atom registry before building.
 
+## Update (S24-parts-1, 2026-12-14)
+
+G1 is built and the draft uses it; G4 is not built, because it needs a runtime addition. The design note for it,
+for Emil to answer, is `gap-mix-solutions-calorimeter.md`.
+
+What now composes: a third part, Calculate from Earlier Results (`result-calculation-3d`), works out ΔH per mole of
+water from the temperature change and the calorimeter's heat capacity: −((100 g × 4.184 + heat capacity) × change)
+÷ 0.0500 mol ÷ 1000, within 0.5 kJ/mol. It counts the full 100 g, so it does not use the part's own heat step, which
+counts only the acid's 50 g. The draft composes with 0 problems, and the free-text ΔH step is gone.
+
+What still does not work: the base is still poured through the job meant for a weighed solid, and the automatic
+player stops there ("That pour would overflow the target container"). Looking into it found why no part can do the
+mixing: in the runtime only a tipped-in solid makes the calorimeter's temperature curve; a poured liquid only
+averages the two temperatures, so acid and base at 20 °C mix to 20 °C. No atom is missing:
+`atom.transfer.measured-liquid` already pours into the foam cup.
+
 ## What students find out
 
 The heat given out when a strong acid neutralizes a strong base, per mole of water formed:

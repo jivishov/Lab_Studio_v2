@@ -230,6 +230,109 @@
         "solid": "sodium hydroxide solution",
         "extreme": "highest"
       }
+    },
+    {
+      "instanceId": "enthalpy",
+      "part": "result-calculation-3d",
+      "title": "Work out ΔH per mole of water",
+      "items": {},
+      "values": {
+        "firstCalculationId": {
+          "from": {
+            "part": "neutralize",
+            "output": "temperature-change"
+          }
+        },
+        "secondCalculationId": {
+          "from": {
+            "part": "calibrate",
+            "output": "calorimeter-constant"
+          }
+        },
+        "calculationTolerance": 0.5
+      },
+      "words": {
+        "step": "Work out ΔH per mole of water formed",
+        "question": "50.0 mL of 1.00 M acid and 50.0 mL of 1.00 M base make 0.0500 mol of water. The heat the solution and the cup took in is (100 g × 4.184 J/(g·°C) + the calorimeter's heat capacity) × the temperature change. ΔH = −(that heat) ÷ 0.0500 mol ÷ 1000, in kJ/mol. Enter it.",
+        "inputLabel": "ΔH of neutralization (kJ/mol)",
+        "done": "ΔH is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "number": -1
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "constant": "solutionMass"
+                        },
+                        {
+                          "constant": "c"
+                        }
+                      ]
+                    },
+                    {
+                      "input": "calorimeter"
+                    }
+                  ]
+                },
+                {
+                  "input": "change"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "constant": "waterMoles"
+                },
+                {
+                  "number": 1000
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": {
+          "change": {
+            "need": "firstCalculationId",
+            "label": "the temperature change"
+          },
+          "calorimeter": {
+            "need": "secondCalculationId",
+            "label": "the calorimeter's heat capacity"
+          }
+        },
+        "constants": {
+          "solutionMass": {
+            "value": 100,
+            "label": "Mass of the mixed solution (g)",
+            "source": "50.0 mL of acid and 50.0 mL of base, each taken as 1.00 g/mL, as the calorimetry parts take water (scripts/practice3d/parts/calorimetrySteps.mjs)"
+          },
+          "c": {
+            "value": 4.184,
+            "label": "Specific heat of the solution (J/(g·°C))",
+            "source": "Water's, as the calorimetry parts use it (scripts/practice3d/parts/calorimetrySteps.mjs); the solution is taken as water"
+          },
+          "waterMoles": {
+            "value": 0.05,
+            "label": "Water formed (mol)",
+            "source": "50.0 mL × 1.00 mol/L of either reactant, which react one to one"
+          }
+        },
+        "unit": "kJ/mol"
+      }
     }
   ],
   "steps": [
@@ -247,19 +350,9 @@
     },
     {
       "id": "result",
-      "title": "Work out the enthalpy of neutralization",
-      "after": "neutralize",
+      "title": "Clean up",
+      "after": "enthalpy",
       "steps": [
-        {
-          "kind": "record",
-          "id": "molar-enthalpy",
-          "title": "Work out ΔH per mole of water formed",
-          "description": "50.0 mL of 1.00 M acid and 50.0 mL of 1.00 M base make 0.0500 mol of water. Take the heat the solution and the cup took in, using 100 g of solution (both portions), divide by 0.0500 mol and by 1000, and put a minus sign in front. Write ΔH in kJ/mol.",
-          "input": {
-            "inputMode": "text",
-            "inputLabel": "ΔH of neutralization (kJ/mol), with your working"
-          }
-        },
         {
           "kind": "record",
           "id": "clean-up",
