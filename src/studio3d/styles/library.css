@@ -34,7 +34,7 @@
 .s3d-libcard:hover { border-color: var(--line-strong); box-shadow: 0 4px 12px #1b3a3314; }
 .s3d-libcard:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .s3d-libcard__title { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--ink); }
-.s3d-libcard__desc { font-size: 12.5px; line-height: 1.45; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.s3d-libcard__desc { align-self: start; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .s3d-libcard__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 4px; font-size: 12px; color: var(--ink-2); }
 .s3d-libcard__minutes { display: inline-flex; align-items: center; gap: 4px; }
 .s3d-libcard__level { padding: 2px 8px; border-radius: 999px; background: var(--neutral-tint); border: 1px solid var(--line); font-weight: 500; color: var(--ink-2); }
