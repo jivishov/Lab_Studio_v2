@@ -120,3 +120,11 @@ I did not read a safety data sheet in this session; note 2 should be checked aga
 
 `compose-check.mjs` on the draft: 0 problems. Nothing was played. The atom registry was not searched for a pour into
 the foam cup during logging; that is the first job of the build package.
+
+## Update (answers of 2026-12-15)
+
+Emil approved the runtime addition G4 asked for, and it is built: a liquid poured in with `thermalResponseMode`
+"reaction" makes the calorimeter's temperature curve from the two liquids' averaged temperature
+(`gap-mix-solutions-calorimeter.md`). The part that uses it, Mix Two Solutions in a Calorimeter, is not built yet, so
+the draft is unchanged: it still composes with 0 problems and still stops at the mixing step. Building the part and
+moving the draft onto it is the next build package's job.

@@ -69,3 +69,11 @@ Earlier Results (G1) then works out ΔH per mole from the heat; the enthalpy dra
 
 `compose-check.mjs` on the updated draft: 0 problems. The automatic player on the draft stops at the mixing step, as
 said above. The runtime lines named were read, not changed.
+
+## Update (answers of 2026-12-15, later the same day): the part is not built yet
+
+The runtime addition above is built (commit d43c6dc on `claude/c3d-growth-integration`). The parts-library work, the
+variant Mix Two Solutions in a Calorimeter, was not built in the same package after all: it is a new catalogue part,
+with its own technique files in `public/techniques-3d`, its own entries in the catalogue, acceptance and experiment-edit
+tests, and its own settings, which is more than the answers package set out to do. It is the next build package's
+first job, as described above; the enthalpy draft still stops at the mixing step until it exists.
