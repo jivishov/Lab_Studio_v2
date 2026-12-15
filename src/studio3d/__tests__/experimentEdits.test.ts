@@ -299,7 +299,7 @@ describe("The experiment canvas's cards", () => {
     expect(unchecked.map((card) => [card.kind, card.id, card.title, card.eyebrow])).toEqual([
       ["part", "measuring-volume", "Measure the sample", "Measure Liquid Volume"],
       ["part", "transfer", "Transfer the sample", "Transfer Liquid"],
-      ["part", "hard-water-precipitation", "Precipitate the calcium", "Hard-Water Calcium Carbonate Precipitation"],
+      ["part", "hard-water-precipitation", "Precipitate the calcium", "Precipitate in Portions and Test for Completeness"],
       ["part", "filtration", "Filter the precipitate", "Filter a Precipitate"],
     ]);
     // Nothing is claimed before the first check; the cards stand in a row.

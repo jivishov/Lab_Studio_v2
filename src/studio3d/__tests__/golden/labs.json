@@ -7,11 +7,11 @@
     "endState": "d1e31dc6d19058db462396339d057377d969ed06042a6e1ec6389069fd3091c6"
   },
   "hard-water-demo": {
-    "sha256": "5c37b0ab1a63d800b7eb15043eef6cbfdd016c65be46ce372213de4567423a39",
+    "sha256": "8cde13f695d1388e207c51e94f2c576fd13459bb7bc2b1dc1dfe36f6173e74f5",
     "steps": 59,
     "benchItems": 21,
     "completedSteps": 59,
-    "endState": "cc9c5eed1e3eade43ec6a0374af20770139b27b6a77e02294af2966ad58db8b0"
+    "endState": "933630879a76a066f3ef8a65921d0e2e6247dc3215a88d0b4e13c6a850c7bace"
   },
   "paper-chromatography": {
     "sha256": "9f55b8925dac061ddb3a50f24781de257f564a557b2a5198df1b4bf93e5c24bd",
@@ -21,11 +21,11 @@
     "endState": "89c9f1c2a63ff65bdbd5bdf6b42d32170992376bf39d8ab1daac84a5c41a63a9"
   },
   "determine-sulfate-in-water": {
-    "sha256": "5eb3c56eea9f9df1573245fa8fa4d01b2bc9230c30ba0299e10209b661f6044c",
+    "sha256": "153dc6c0f340d8fb8264882eb1e6922c7cb354dfe82b273c8f445c10c0d0e5f8",
     "steps": 60,
     "benchItems": 21,
     "completedSteps": 60,
-    "endState": "c3f9b6ef044cccbb2e4e28c80593133ae5aef0bb7b6817ddff35f7c9f51a26f0"
+    "endState": "f589a82ab5e51698dd08f0badafc192a15480b80a610ccd2aedfd0bb261a27d2"
   },
   "acid-base-endpoint-titration": {
     "sha256": "839dc16997dc9370ba03ec6a6b4e92ad0e50cc047956db892fff10fefd60f19e",
@@ -91,11 +91,11 @@
     "endState": "e8c694999acb96d03abdf720b6079ce29c5527f350f1595eae9a37fda90d5c7a"
   },
   "hard-water-analysis-3d": {
-    "sha256": "d2d7576ab545e174da102d05aa1b555d52ffa3c4539bc47593278686d2640874",
+    "sha256": "ee374aa082724bcd93d0bda03e51c0288a5992b6e53cc7e0646a8e3733ee0ec6",
     "steps": 240,
     "benchItems": 33,
     "completedSteps": 240,
-    "endState": "4c223af72bd3af97d23c94fdc371da492291d6178b8bdb63d32815a4a4ee2287"
+    "endState": "b0810bbfb4969c814d70404157a85817a5790832808802891cea5333adde094b"
   },
   "bonding-unknown-solids-3d": {
     "sha256": "393170ebb7dd8806bc9dcf25566a3bcac0cf03bf41556530818c5cf4385deb12",
@@ -112,11 +112,11 @@
     "endState": "58df4e14448ab0399bc55e412204735c33d6e77a01f136e1bb0a0404bff32de3"
   },
   "quick-ache-relief-3d": {
-    "sha256": "3f202b48efac433df25c02b0f055b1541af6716fb8edb534ca44106121c0fe7a",
+    "sha256": "709f4d8842a1f1e8e16a35bcfdba5480ee985d699ad011a41ec16416f7098125",
     "steps": 122,
     "benchItems": 35,
     "completedSteps": 122,
-    "endState": "551c5c45c62eedfa402358cae0a5ab7fd4fbad674b5b4a31a6ee6f21c752b9db"
+    "endState": "d43c3c369d6bee337f69caacadae3b8a5a3999bcacc265b90d65f2f5e02ba004"
   },
   "heat-carbonate-replicates": {
     "sha256": "7051e18df18c759e70bffaef86f25ba67a6c317c23ca4209025fc10d561f0e8a",
@@ -154,11 +154,11 @@
     "endState": "c71c996eb36e58de9cfbf8219f29dba9be84b22dfd7637c5006e85f8891545b9"
   },
   "limiting-reactant-calcium-carbonate": {
-    "sha256": "241bd1a0875daaf872df2f4ee3396982983e5f0ee209c7868468da22bf7014f1",
+    "sha256": "09c3572b1f6f95db03385ede7e66cc151c0321e48275ac79cab922784cbf90fc",
     "steps": 97,
     "benchItems": 21,
     "completedSteps": 97,
-    "endState": "67419ea86da7449e28a816b188096fd44a4b269bae1b8baa109209b223658308"
+    "endState": "0948f58fa0e152fb5ed1b62643c22bd433693db5c77dd5656d82a68f8252bb94"
   },
   "acetic-acid-in-vinegar": {
     "sha256": "6f07fb6a06a357c37af4f272f18e7901c1f7077d2f07243042a57019029a06e4",

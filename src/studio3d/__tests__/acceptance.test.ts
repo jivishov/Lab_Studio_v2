@@ -205,7 +205,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "beaker-250ml-1 as erlenmeyer-flask-250ml",
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 4 steps", []),
-  ...eachKind("ok", "Hard-Water Calcium Carbonate Precipitation", "hard-water-precipitation-practice", [
+  ...eachKind("ok", "Precipitate in Portions and Test for Completeness", "hard-water-precipitation-practice", [
     "reagent-beaker-1 as beaker-100ml",
     "reagent-beaker-1 as beaker-250ml",
     "wash-bottle-1 as distilled-water-bottle",
@@ -254,7 +254,7 @@ const PARTS: Record<string, ExpectedPart> = {
   },
   // Alone, its stand-in steps note the sample volume and work out the precipitate's mass, which other parts
   // record in an experiment. Its three items each allow one kind.
-  ...eachKind("ok", "Calculate Hardness", "hard-water-calculation-practice", [], "completes in 6 steps", []),
+  ...eachKind("ok", "Calculate from a Precipitate's Mass", "hard-water-calculation-practice", [], "completes in 6 steps", []),
   ...eachKind("ok", "Measure Liquid Volume", "measuring-volume-3d", [
     { choice: TEN_ML_CYLINDER, status: "FAIL", result: "stops after 1 steps; 2 errors",
       findings: ["error stops part--pour-below-line-node", "error overfull -"] },

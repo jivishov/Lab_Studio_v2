@@ -14,8 +14,8 @@
   },
   {
     "id": "hard-water-precipitation-practice",
-    "title": "Hard-Water Calcium Carbonate Precipitation",
-    "description": "Add sodium carbonate in portions while stirring, then test that precipitation is complete.",
+    "title": "Precipitate in Portions and Test for Completeness",
+    "description": "Add a reagent in portions while stirring, then test that precipitation is complete.",
     "file": "hard-water-precipitation-practice.json",
     "pack": 2,
     "basedOn": "hard-water-precipitation",
@@ -87,8 +87,8 @@
   },
   {
     "id": "hard-water-calculation-practice",
-    "title": "Calculate Hardness",
-    "description": "Work out the precipitate's mass by difference, then calculate the water's hardness in mg/L as CaCO3.",
+    "title": "Calculate from a Precipitate's Mass",
+    "description": "Work out the precipitate's mass by difference, then calculate a result from it and the sample's volume, for example a water's hardness in mg/L as CaCO3.",
     "file": "hard-water-calculation-practice.json",
     "pack": 3,
     "basedOn": "hard-water-calculation",

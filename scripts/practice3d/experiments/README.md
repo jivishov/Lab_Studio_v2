@@ -67,6 +67,9 @@ decision 9). It runs the 2D lab's six parts in the 2D lab's order, as 3D parts, 
   2026-12-15 is one such fix.
 - Then come Dry and Weigh and Calculate Hardness. The analytical balance reads to 0.0001 g from Filtration's paper on
   (decision 9), so the default run reaches 375 mg/L.
+- Since Emil's answers of 2026-12-15 (S12 1) the parts library calls Precipitation "Precipitate in Portions and Test
+  for Completeness" and Calculate Hardness "Calculate from a Precipitate's Mass"; the notes here keep the names they
+  were written with. Each part's own title in this document is unchanged.
 
 Results one part reads from another:
 

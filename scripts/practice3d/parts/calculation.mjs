@@ -2,7 +2,9 @@ import { applyPreset, partFrom } from "../../../src/studio3d/experiment/speciali
 import { action, emptyContents, item, node, technique } from "../common.mjs";
 
 /**
- * Calculate Hardness, a generic part (stage S05, 2026-11-10; `proposals/C3D_GENERIC_PARTS_DESIGN.md`). Before, the
+ * Calculate from a Precipitate's Mass, a generic part (stage S05, 2026-11-10; `proposals/C3D_GENERIC_PARTS_DESIGN.md`).
+ * Its title was "Calculate Hardness" until Emil's answers of 2026-12-15 (S12 1): hardness is its default calculation,
+ * and a teacher's formula can replace it. Before, the
  * practice version (Pack 3, decided 2026-10-10; `proposals/PACK3_ATOMIZATION.md`, "Calculate Hardness"; decisions 1, 7
  * and 9) and its twin were written for one bench. Its two calculations keep their fixed templates unless a teacher
  * gives a formula (stage S06, 2026-11-10): the sheet's formula input lets one replace the hardness step, the last,
@@ -95,7 +97,7 @@ const nodes = [
 
 const template = technique({
   id: "hard-water-calculation-practice",
-  title: "Calculate Hardness",
+  title: "Calculate from a Precipitate's Mass",
   learningGoal: "Calculate a water sample's hardness in mg/L as CaCO3 from the precipitate's mass and the sample's volume.",
   equipment,
   actions,
@@ -127,7 +129,7 @@ const built = partFrom(template, {
   schemaVersion: 1,
   id: "calculation",
   techniqueId: "hard-water-calculation-practice",
-  description: "Work out the precipitate's mass by difference, then calculate the water's hardness in mg/L as CaCO3.",
+  description: "Work out the precipitate's mass by difference, then calculate a result from it and the sample's volume, for example a water's hardness in mg/L as CaCO3.",
   family: "gravimetry",
   jobs: [
     { itemId: "graduated-cylinder-1", label: "the cylinder the sample was measured in" },

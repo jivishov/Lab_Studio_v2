@@ -173,7 +173,7 @@ describe("D8 3D lab: Precipitate and Filter Calcium Carbonate", () => {
     expect(labIndex.slice(0, 4).map((entry) => entry.id)).toEqual(["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water"]);
     expect(demo.parts.map((part) => part.techniqueId)).toEqual(["measuring-volume-3d", "transfer-3d", "hard-water-precipitation-3d", "filtration-3d"]);
     expect(demo.parts.map((part) => part.title)).toEqual(["Measure the sample", "Transfer the sample", "Precipitate the calcium", "Filter the precipitate"]);
-    expect(demo.parts.map((part) => part.techniqueTitle)).toEqual(["Measure Liquid Volume", "Transfer Liquid", "Hard-Water Calcium Carbonate Precipitation", "Filter a Precipitate"]);
+    expect(demo.parts.map((part) => part.techniqueTitle)).toEqual(["Measure Liquid Volume", "Transfer Liquid", "Precipitate in Portions and Test for Completeness", "Filter a Precipitate"]);
     expect(readRepoJson("public/labs/index.json").some((entry: { id: string }) => entry.id === demo.id)).toBe(true);
   });
 

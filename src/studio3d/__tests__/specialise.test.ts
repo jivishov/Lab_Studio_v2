@@ -239,9 +239,10 @@ describe("generic parts (S04)", () => {
       for (const pattern of gone) expect(text, `${id}: ${pattern}`).not.toMatch(pattern);
       for (const phrase of kept) expect(text, `${id}: ${phrase}`).toContain(phrase);
       if (id === "calculation") {
-        // What a teacher cannot choose yet (M6, reported): the part's own title and learning goal, the only text
-        // left that names hardness in mg/L as CaCO3. The unit of the result is the template's.
-        expect(text.split("\n").filter((line) => /hardness|CaCO3/i.test(line))).toEqual([part.title, part.learningGoal]);
+        // What a teacher cannot choose yet (M6, reported): the part's own learning goal, the only text left that
+        // names hardness in mg/L as CaCO3. The unit of the result is the template's. The title named hardness too
+        // until it became "Calculate from a Precipitate's Mass" (S12 1, Emil's answers of 2026-12-15).
+        expect(text.split("\n").filter((line) => /hardness|CaCO3/i.test(line))).toEqual([part.learningGoal]);
       }
       const verdict = await checkPart(presetOf(part, sheet, { id: `check-${id}-made-up`, composable: true, choices }), {
         values: sheet.values,

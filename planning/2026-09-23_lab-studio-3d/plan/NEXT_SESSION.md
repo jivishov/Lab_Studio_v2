@@ -202,8 +202,9 @@ before you build it.
      on a holder lands on another part's holder (the composition, `src/studio3d/experiment/`). The composition now
      orders the holders of a kind so the runtime's guess finds each item's own part's holder (`holders.ts`); no
      shipped file changes, and the check warns when no order can do it.
-   - **WAITS FOR EMIL (asked 2026-12-14 by the first cloud session).** S12 1: the parts library's hard-water
-     titles. Renaming them changes shipped files (content, B4), so it needs your yes. **Question:** rename the two
+   - **DONE 2026-12-15 (Emil's answers of that date, item 5: "go with your recommendations").** The two parts are
+     renamed as recommended below; the parts library and each shipped experiment's `techniqueTitle` changed, no
+     golden fingerprint did. Asked 2026-12-14: S12 1: the parts library's hard-water titles. Renaming them changes shipped files (content, B4), so it needs your yes. **Question:** rename the two
      generic parts? **Recommendation: yes,** in the 3D part modules only: in `scripts/practice3d/parts/precipitation.mjs`
      the default of its `title` word, "Hard-Water Calcium Carbonate Precipitation", becomes "Precipitate in Portions
      and Test for Completeness", and its description says "a reagent" for "sodium carbonate"; in `calculation.mjs`
@@ -215,8 +216,10 @@ before you build it.
      the library's names. Nobody sees a part's id, and renaming one would mean rewriting every reference to it.
    - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 3: the sample named three
      times. A material's change now carries to the later parts that hold the same liquid (`sameLiquidLater`).
-   - **WAITS FOR EMIL (asked 2026-12-14 by the first cloud session).** S12 4: a mass by difference with no unit in
-     the notebook. No shared code is needed: for this calculation the runtime writes the step's own `unit` parameter,
+   - **DONE 2026-12-15 (Emil's answers of that date, item 5: "go with your recommendations").** The drying part's
+     step has `unit: "g"` and its comment is corrected; the golden fingerprints of the five experiments that dry a
+     precipitate changed (their composed definition and end state). Asked 2026-12-14: S12 4: a mass by difference
+     with no unit in the notebook. No shared code is needed: for this calculation the runtime writes the step's own `unit` parameter,
      and the drying part's step has none (`reducer.ts`, the calculation's unit, `String(params.unit ?? "")`). Adding
      it changes shipped files (the drying part, the parts library and the experiments that use it), so it needs your
      yes. **Question:** give the drying part's "by difference" step `unit: "g"`? **Recommendation: yes,** on that

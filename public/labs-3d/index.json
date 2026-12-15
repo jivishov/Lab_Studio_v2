@@ -21,7 +21,7 @@
         "instanceId": "hard-water-precipitation",
         "techniqueId": "hard-water-precipitation-3d",
         "title": "Precipitate the calcium",
-        "techniqueTitle": "Hard-Water Calcium Carbonate Precipitation"
+        "techniqueTitle": "Precipitate in Portions and Test for Completeness"
       },
       {
         "instanceId": "filtration",
@@ -183,7 +183,7 @@
         "instanceId": "hard-water-precipitation",
         "techniqueId": "hard-water-precipitation-3d",
         "title": "Precipitate the calcium",
-        "techniqueTitle": "Hard-Water Calcium Carbonate Precipitation"
+        "techniqueTitle": "Precipitate in Portions and Test for Completeness"
       },
       {
         "instanceId": "filtration",
@@ -201,7 +201,7 @@
         "instanceId": "hard-water-calculation",
         "techniqueId": "hard-water-calculation-3d",
         "title": "Calculate the hardness",
-        "techniqueTitle": "Calculate Hardness"
+        "techniqueTitle": "Calculate from a Precipitate's Mass"
       }
     ],
     "setup": [
@@ -776,7 +776,7 @@
         "instanceId": "hard-water-calculation",
         "techniqueId": "hard-water-calculation-3d_741f6b5d",
         "title": "Calculate the sulfate",
-        "techniqueTitle": "Calculate Hardness"
+        "techniqueTitle": "Calculate from a Precipitate's Mass"
       },
       {
         "instanceId": "clean-up",
@@ -1745,7 +1745,7 @@
         "instanceId": "precipitate-practice",
         "techniqueId": "hard-water-precipitation-3d_66f5f781",
         "title": "Mix the two solutions",
-        "techniqueTitle": "Hard-Water Calcium Carbonate Precipitation"
+        "techniqueTitle": "Precipitate in Portions and Test for Completeness"
       },
       {
         "instanceId": "filter-practice",
@@ -1784,7 +1784,7 @@
         "instanceId": "precipitate-c",
         "techniqueId": "hard-water-precipitation-3d",
         "title": "Precipitate Sample C's calcium",
-        "techniqueTitle": "Hard-Water Calcium Carbonate Precipitation"
+        "techniqueTitle": "Precipitate in Portions and Test for Completeness"
       },
       {
         "instanceId": "filter-c",
@@ -1802,7 +1802,7 @@
         "instanceId": "hardness-c",
         "techniqueId": "hard-water-calculation-3d_428d9ada",
         "title": "Calculate Sample C's hardness",
-        "techniqueTitle": "Calculate Hardness"
+        "techniqueTitle": "Calculate from a Precipitate's Mass"
       },
       {
         "instanceId": "sample-c-uncertainty",
@@ -1827,7 +1827,7 @@
         "instanceId": "precipitate-d",
         "techniqueId": "hard-water-precipitation-3d",
         "title": "Precipitate Sample D's calcium",
-        "techniqueTitle": "Hard-Water Calcium Carbonate Precipitation"
+        "techniqueTitle": "Precipitate in Portions and Test for Completeness"
       },
       {
         "instanceId": "filter-d",
@@ -1845,7 +1845,7 @@
         "instanceId": "hardness-d",
         "techniqueId": "hard-water-calculation-3d_d35d9608",
         "title": "Calculate Sample D's hardness",
-        "techniqueTitle": "Calculate Hardness"
+        "techniqueTitle": "Calculate from a Precipitate's Mass"
       },
       {
         "instanceId": "report",
@@ -3130,7 +3130,7 @@
         "instanceId": "precipitate",
         "techniqueId": "hard-water-precipitation-3d_66f5f781",
         "title": "Mix the two solutions",
-        "techniqueTitle": "Hard-Water Calcium Carbonate Precipitation"
+        "techniqueTitle": "Precipitate in Portions and Test for Completeness"
       },
       {
         "instanceId": "filter",
