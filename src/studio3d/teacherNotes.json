@@ -3,13 +3,23 @@
   "experiments": {
     "intro-filtration-demo": {
       "studentsDo": "Students measure a hard-water sample in a graduated cylinder, pour it into a beaker, add sodium carbonate solution to precipitate the calcium as calcium carbonate, check with one more drop that no new cloudiness forms, and collect the solid by gravity filtration.",
-      "leftOut": [],
-      "sources": []
+      "leftOut": [
+        "A precipitate that follows the sample: the calcium carbonate's mass is a fixed model value, the same whatever sample volume is set. It is not a classroom value on the setup page, which students see."
+      ],
+      "sources": [
+        "scripts/practice3d/experiments/intro-filtration-demo.json",
+        "scripts/practice3d/experiments/README.md"
+      ]
     },
     "hard-water-demo": {
       "studentsDo": "Students measure a hard-water sample, pour it into a beaker, precipitate its calcium as calcium carbonate and filter it, as in Precipitate and Filter Calcium Carbonate; then they dry and weigh the solid on a watch glass and calculate the water's hardness in mg/L as CaCO3.",
-      "leftOut": [],
-      "sources": []
+      "leftOut": [
+        "A precipitate that follows the sample: the calcium carbonate's mass is a fixed model value, the same whatever sample volume is set, so a different sample volume gives a different hardness. It is not a classroom value on the setup page, because the students weigh it and work out the hardness from it."
+      ],
+      "sources": [
+        "scripts/practice3d/experiments/hard-water-demo.json",
+        "scripts/practice3d/experiments/README.md"
+      ]
     },
     "paper-chromatography": {
       "studentsDo": "Students work through the safety notes and a prelab, plan two trials, then spot a food-dye mixture on two paper strips, develop one in water and one in 2-propanol, measure the solvent front and each band, work out each band's Rf, and explain the difference from intermolecular attractions in a conclusion.",

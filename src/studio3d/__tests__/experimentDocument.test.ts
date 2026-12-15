@@ -199,7 +199,6 @@ describe("checking an experiment document", () => {
       "The part \"Filter the precipitate\" binds a model to \"paperModel\", which the part does not have.",
       "No part uses the bench item \"Spare beaker\" (spare-beaker-1).",
       "The setup field \"Observation after the transfer\" is not used anywhere.",
-      "The setup field \"Precipitate mass (the model's value)\" is not used anywhere.",
       "The setup field \"spare\" is not used anywhere.",
       "A rule (\"Too much liquid.\") names \"rinseMl\", which is not a setup field.",
       "The group of lab steps \"Check the results\" has the id \"transfer\", which a part or another group already has.",

@@ -1328,7 +1328,8 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
     const plain = frozen(unexposeValue(document, "drying", "paperMassG"));
     expect(typeof plain.parts.find((part) => part.instanceId === "drying")!.values.paperMassG).toBe("number");
     const row = { slot: "paperMassG", role: "setting" as const, text: { label: "Dry filter paper's mass", unit: "g" }, valueType: "number" as const, value: 0.5, sharedUses: 0 };
-    expect(followableFields(plain, row).map((field) => field.id)).toEqual(["precipitateMassG", "paperMassG", "watchGlassMassG"]);
+    // The precipitate's mass is fixed in the experiment, not a field, since the answers of 2026-12-15.
+    expect(followableFields(plain, row).map((field) => field.id)).toEqual(["paperMassG", "watchGlassMassG"]);
     expect(followField(plain, "drying", "paperMassG", "paperMassG")).toEqual(document);
     expect(followableFields(plain, { ...row, field: plain.setup.find((field) => field.id === "paperMassG")! })).toEqual([]);
     expect(followableFields(plain, { ...row, valueType: "boolean" })).toEqual([]);

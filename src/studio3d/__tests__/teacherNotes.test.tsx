@@ -56,14 +56,17 @@ describe("For the teacher, on the intro page", () => {
   });
 
   it("names the classroom values without giving their defaults", () => {
+    // Since the answers of 2026-12-15 the precipitate's mass is fixed in the experiment, not a classroom value, and
+    // the note says it is fixed without giving it.
     const summary = entry("intro-filtration-demo");
     render(<TeacherNotes summary={summary} />);
-    expect(screen.getByText("Precipitate mass (the model's value) (g)")).toBeTruthy();
+    expect(screen.getByText("Sodium carbonate added (mL)")).toBeTruthy();
+    expect(screen.queryByText("Precipitate mass (the model's value) (g)")).toBeNull();
     expect(screen.queryByText(/0\.0075/)).toBeNull();
   });
 
   it("says plainly when nothing is recorded about what is left out", () => {
-    render(<TeacherNotes summary={entry("hard-water-demo")} />);
+    render(<TeacherNotes summary={entry("weigh-dissolve-sodium-carbonate")} />);
     expect(screen.getByText(NO_LEFT_OUT_RECORD)).toBeTruthy();
   });
 

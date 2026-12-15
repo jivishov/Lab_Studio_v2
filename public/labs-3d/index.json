@@ -97,22 +97,6 @@
         ]
       },
       {
-        "id": "precipitateMassG",
-        "label": "Precipitate mass (the model's value)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 0.0075,
-        "min": 0.0001,
-        "max": 5,
-        "help": "The calcium carbonate the sample gives. It is never shown to the student as a measurement.",
-        "targets": [
-          {
-            "instanceId": "hard-water-precipitation",
-            "slotId": "precipitateMassG"
-          }
-        ]
-      },
-      {
         "id": "precipitateObservation",
         "label": "Observation after the first portion",
         "kind": "text",
@@ -283,22 +267,6 @@
           {
             "instanceId": "hard-water-precipitation",
             "slotId": "reagentVolumeMl"
-          }
-        ]
-      },
-      {
-        "id": "precipitateMassG",
-        "label": "Precipitate mass (the model's value)",
-        "unit": "g",
-        "kind": "number",
-        "defaultValue": 0.0075,
-        "min": 0.0001,
-        "max": 5,
-        "help": "The calcium carbonate the sample gives. It is never shown to the student as a measurement.",
-        "targets": [
-          {
-            "instanceId": "hard-water-precipitation",
-            "slotId": "precipitateMassG"
           }
         ]
       },

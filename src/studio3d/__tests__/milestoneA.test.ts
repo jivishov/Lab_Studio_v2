@@ -20,6 +20,7 @@ import {
   renamePart,
   setExperimentInfo,
   setFieldWords,
+  unexposeValue,
   workOutFrom,
   writeBenchItem,
 } from "../studio/experiment/experimentEdits";
@@ -154,7 +155,6 @@ const rebuild = async (): Promise<ExperimentDocument> => {
   change((current) => exposeBenchVolume(current, itemDoing("hard-water-precipitation-3d", "reagent-beaker-1"), { label: "Working portion" }));
   tidy("workingPortionMl");
   await expose("hard-water-precipitation-3d", "reagentVolumeMl", "reagentVolumeMl");
-  await expose("hard-water-precipitation-3d", "precipitateMassG", "precipitateMassG");
   await expose("hard-water-precipitation-3d", "precipitateObservation", "precipitateObservation");
   await expose("hard-water-precipitation-3d", "completenessObservation", "completenessObservation");
   await expose("filtration-3d", "paperMassG", "paperMassG");
@@ -234,13 +234,17 @@ describe("Milestone A: the experiments the Studio saved in the browser pass", ()
     join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence", `S11_browser_rebuild_${tag}.experiment.json`), "utf8")) as ExperimentDocument;
 
   it("after the fixes, is the shipped experiment apart from names and the flask rule M7 changed, and plays to the same end", async () => {
-    const after = await build(await saved("after"));
+    // The saved experiment is a record of what the Studio saved in S11, and is kept as it was saved. Since Emil's
+    // answers of 2026-12-15 (item 4) the shipped experiment fixes the precipitate's mass in the part and has no field
+    // for it on the "Before you start" page; the record still has the field, so it is taken off the page here with
+    // the Studio's own change ("The teacher can change this before class" unticked), which keeps its value.
+    const after = await build(unexposeValue(await saved("after"), "hard-water-precipitation", "precipitateMassG"));
     const result = sameExperiment(built.shipped, after);
-    // The saved experiment is a record of what the Studio saved in S11, and is kept as it was saved. Since M7 of the
-    // fidelity review of S00-S20 (2026-11-27) the shipped receiving-flask rule adds 37.25 mL, what the run puts in the
-    // flask besides the sample and the reagent, not the 32.25 mL typed by hand, and names the 250 mL flask it guards
-    // (the 15th bench item). The record keeps the old rule: these are its only two differences, its message is the
-    // same, and a rule limits only the setup page, so both play to the same end (test triage, 2026-11-28, group 8).
+    // Since M7 of the fidelity review of S00-S20 (2026-11-27) the shipped receiving-flask rule adds 37.25 mL, what the
+    // run puts in the flask besides the sample and the reagent, not the 32.25 mL typed by hand, and names the 250 mL
+    // flask it guards (the 15th bench item). The record keeps the old rule: these are its only two differences, its
+    // message is the same, and a rule limits only the setup page, so both play to the same end (test triage,
+    // 2026-11-28, group 8).
     expect(result.differences).toEqual([
       "Rule 1: “plus” is 37.25 in the first experiment and 32.25 in the second.",
       "Rule 1: “vessel” is “item 15” in the first experiment and not set in the second.",
