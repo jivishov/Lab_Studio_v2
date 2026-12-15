@@ -1997,6 +1997,10 @@ const executeBenchOperation = (
         return fail(state, "The residue's mass is not set up.", "Complete the technique's setup before starting it.", nodeId);
       }
       // Sodium hydrogen carbonate decomposes; the residue is sodium carbonate (2 NaHCO3 -> Na2CO3 + CO2 + H2O).
+      // A step that names the substance the residue is (`residueSoluteId`, with `residueSoluteLabel`; Lab Studio 3D's
+      // heated-residue settings, approved by Emil on 2026-12-15) leaves the crucible holding that substance alone, at
+      // the residue's mass: a hydrate's anhydrous salt, say. Without it, the list is written as before.
+      const residueSoluteId = stringSetting(params, "residueSoluteId");
       next = updateInstance(next, crucible.id, (instance) => ({
         ...instance,
         contents: {
@@ -2004,10 +2008,12 @@ const executeBenchOperation = (
           kind: "solid",
           label: stringSetting(params, "productLabel") ?? "Sodium carbonate residue",
           massG: residueMassG,
-          solutes: [
-            ...instance.contents.solutes.filter((solute) => solute.id !== "sodium-bicarbonate" && solute.id !== "sodium-carbonate"),
-            { id: "sodium-carbonate", label: "Sodium carbonate", amount: residueMassG, unit: "g" as const },
-          ],
+          solutes: residueSoluteId
+            ? [{ id: residueSoluteId, label: stringSetting(params, "residueSoluteLabel") ?? residueSoluteId, amount: residueMassG, unit: "g" as const }]
+            : [
+              ...instance.contents.solutes.filter((solute) => solute.id !== "sodium-bicarbonate" && solute.id !== "sodium-carbonate"),
+              { id: "sodium-carbonate", label: "Sodium carbonate", amount: residueMassG, unit: "g" as const },
+            ],
           wetState: "dry",
           visualState: "heated-residue",
         },

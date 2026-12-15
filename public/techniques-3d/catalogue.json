@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-88fae2b2",
+  "version": "catalogue-fnv1a-00cdbb3c",
   "parts": [
     {
       "schemaVersion": 1,
@@ -11936,6 +11936,16 @@
           "id": "product",
           "label": "what the crucible holds once heated, as its label names it",
           "defaultValue": "Sodium carbonate residue"
+        },
+        {
+          "id": "residueId",
+          "label": "the substance the heating leaves, by its id in the chemistry table (\"copper-sulfate\")",
+          "defaultValue": "sodium-carbonate"
+        },
+        {
+          "id": "residue",
+          "label": "the substance the heating leaves, by name (\"Copper(II) sulfate\")",
+          "defaultValue": "Sodium carbonate"
         }
       ],
       "materials": [],
@@ -12078,6 +12088,8 @@
         "actions/#warm-gently/interaction/accessibleLabel": "Warm the {{word.solid}} gently with the lid askew",
         "actions/#heat-mixture/label": "Heat the {{word.solid}}",
         "actions/#heat-mixture/parameters/productLabel": "{{word.product}}",
+        "actions/#heat-mixture/parameters/residueSoluteId": "{{word.residueId}}",
+        "actions/#heat-mixture/parameters/residueSoluteLabel": "{{word.residue}}",
         "actions/#heat-mixture/stateChanges/0": "Heat the {{word.solid}}: changes the named equipment and contents only.",
         "actions/#heat-mixture/interaction/accessibleLabel": "Heat the {{word.solid}}",
         "actions/#recover-product/label": "Tip the product into its labelled {{noun.heated-product-recovery-1}}",

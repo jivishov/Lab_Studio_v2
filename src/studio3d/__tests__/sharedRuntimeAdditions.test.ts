@@ -32,3 +32,25 @@ describe("F7: the molar volume's final gas reading is held to the recorded table
     expect(right.measurements.find((measurement) => measurement.id === read.parameters.measurementId)?.value).toBe(last);
   }, 60_000);
 });
+
+describe("the heated-residue settings: Heat a Solid to Constant Mass records what the heating leaves", () => {
+  const heatedCrucible = async (id: string) => {
+    const { lab, answers } = await built(id);
+    const heat = lab.actions.find((action) => action.parameters.residueSoluteId !== undefined)!;
+    const before = playTo(lab, { actionId: heat.id }, { answers });
+    const after = performRuntimeAction(lab, before, { actionId: heat.id, verb: "heat" });
+    return after.equipmentInstances.find((instance) => instance.id === heat.parameters.crucibleInstanceId)!.contents;
+  };
+
+  it("the hydrate leaves anhydrous copper(II) sulfate alone", async () => {
+    const contents = await heatedCrucible("percent-water-in-a-hydrate");
+    expect(contents.solutes).toEqual([{ id: "copper-sulfate", label: "Copper(II) sulfate", amount: 1.2785, unit: "g" }]);
+    expect(contents.label).toBe("Anhydrous copper(II) sulfate");
+  }, 60_000);
+
+  it("sodium hydrogen carbonate leaves sodium carbonate alone, under the label that does not give the answer away", async () => {
+    const contents = await heatedCrucible("heating-sodium-hydrogen-carbonate");
+    expect(contents.solutes).toEqual([{ id: "sodium-carbonate", label: "Sodium carbonate", amount: 1.2617, unit: "g" }]);
+    expect(contents.label).toBe("White solid left after heating");
+  }, 60_000);
+});

@@ -1841,6 +1841,14 @@ const validateThermalActionParameters = (
       if (residue !== undefined && !(isNumber(residue) ? residue > 0 : typeof residue === "string" && residue.startsWith("{{config."))) {
         errors.push(`${path}.parameters.residueMassG must be a positive number or a configuration reference.`);
       }
+      // The substance the residue is (Lab Studio 3D's heated-residue settings, approved by Emil on 2026-12-15): named
+      // by both settings, and only where the step sets the residue's mass. A step without them is checked as before.
+      const { residueSoluteId, residueSoluteLabel } = input.parameters;
+      if (residueSoluteId !== undefined || residueSoluteLabel !== undefined) {
+        requireString(errors, residueSoluteId, `${path}.parameters.residueSoluteId`);
+        requireString(errors, residueSoluteLabel, `${path}.parameters.residueSoluteLabel`);
+        if (residue === undefined) errors.push(`${path}.parameters.residueSoluteId names a residue only where residueMassG sets its mass.`);
+      }
       if (input.parameters.heatIntensity === undefined) errors.push(`${path}.parameters.heatIntensity is required for heating over the burner.`);
       return;
     }

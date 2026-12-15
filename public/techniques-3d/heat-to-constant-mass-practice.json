@@ -1109,6 +1109,8 @@
         "heatIntensity": "{{config.heatingIntensity}}",
         "residueMassG": "{{config.residueMassG}}",
         "productLabel": "Sodium carbonate residue",
+        "residueSoluteId": "sodium-carbonate",
+        "residueSoluteLabel": "Sodium carbonate",
         "tag": "heat-mixture-done"
       },
       "prerequisites": [],

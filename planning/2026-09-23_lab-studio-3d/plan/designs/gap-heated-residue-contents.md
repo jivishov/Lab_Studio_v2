@@ -4,6 +4,18 @@ Written 2026-12-14 by package S24-parts-2, while building G6 (Heat a Solid to Co
 change to shared runtime code (`src/runtime/reducer.ts`), so it waits for Emil. Nothing needs it to play; it makes a
 hidden record true.
 
+**Update, answers of 2026-12-15: built.** Emil approved it on 2026-12-15. The `heat-crucible` operation reads two
+optional settings, `residueSoluteId` and `residueSoluteLabel`: when the first is set, the crucible holds that
+substance alone, at `residueMassG`. Without it the list is written as before, so the carbonate experiments that use
+Heat and Reweigh a Carbonate Mixture are unchanged (their golden fingerprints did not move). The validation asks for
+both names, and for `residueMassG` beside them, only when either is present. Heat a Solid to Constant Mass fills them
+from two new wording inputs, `residueId` and `residue`, whose defaults are the carbonate mixture's product (sodium
+carbonate). Percent Water in a Hydrate sets copper(II) sulfate (`copper-sulfate` in `substances.json`), and Heating
+Sodium Hydrogen Carbonate sets sodium carbonate explicitly; its residue label stays "White solid left after heating",
+so the answer is not shown. The mass ledger of `c3d:check` (`src/studio3d/check/conservation.ts`) declares the change
+the same way as the M14 declaration: what the crucible listed goes, and the named substance appears. Runtime test:
+`src/runtime/__tests__/heatedResidue.test.ts`.
+
 ## What happens today
 
 The runtime's `heat-crucible` operation, when its step sets `residueMassG`, rewrites the crucible's contents. It takes

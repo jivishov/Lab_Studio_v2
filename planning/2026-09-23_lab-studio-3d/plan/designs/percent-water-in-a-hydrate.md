@@ -159,3 +159,7 @@ Still open: the blue look (G11, `gap-blue-solid-look.md`). And the runtime's hea
 hidden list of what it holds and adds 1.2785 g of sodium carbonate beside it (`src/runtime/reducer.ts`, the
 `heat-crucible` operation). Students do not see that list in 3D and the automatic player finds nothing wrong, but the
 record is false; `gap-heated-residue-contents.md` describes the runtime addition that would fix it.
+
+Update (answers of 2026-12-15): the runtime addition is built, with Emil's approval. The heating now leaves the
+crucible's hidden list holding 1.2785 g of copper(II) sulfate alone (the experiment's words `residueId`
+"copper-sulfate" and `residue` "Copper(II) sulfate").

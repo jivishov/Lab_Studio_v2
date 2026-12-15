@@ -217,7 +217,9 @@
       },
       "words": {
         "solid": "sodium hydrogen carbonate",
-        "product": "White solid left after heating"
+        "product": "White solid left after heating",
+        "residueId": "sodium-carbonate",
+        "residue": "Sodium carbonate"
       }
     },
     {

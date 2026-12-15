@@ -220,10 +220,13 @@ const actions = [
   light("light-burner-1"),
   setFlame("set-flame-1"),
   heat("warm-gently", `Warm the ${solid} gently with the lid askew`, "{{config.warmMinutes}}", "gentle", {}, `The ${solid} is warm.`),
-  // The general part names what the heating leaves (the runtime's `productLabel`); the carbonate part leaves the
-  // runtime's own name, "Sodium carbonate residue".
+  // The general part names what the heating leaves (the runtime's `productLabel`), and the substance it is
+  // (`residueSoluteId` and `residueSoluteLabel`, the runtime's heated-residue settings approved by Emil on 2026-12-15),
+  // so the crucible's record holds that substance alone; the carbonate part leaves the runtime's own name, "Sodium
+  // carbonate residue", and its own list.
   heat("heat-mixture", `Heat the ${solid}`, "{{config.heatingMinutes}}", "{{config.heatingIntensity}}",
-    { residueMassG: "{{config.residueMassG}}", ...(general ? { productLabel: "{{word.product}}" } : {}) },
+    { residueMassG: "{{config.residueMassG}}",
+      ...(general ? { productLabel: "{{word.product}}", residueSoluteId: "{{word.residueId}}", residueSoluteLabel: "{{word.residue}}" } : {}) },
     "The first heating is done."),
   turnOff("turn-off-1"),
   toPad("first-to-pad"),
@@ -374,6 +377,10 @@ return partFrom(template, {
   words: general ? [
     { id: "solid", label: "the solid heated, as the steps name it (\"the hydrate\")", defaultValue: "carbonate mixture" },
     { id: "product", label: "what the crucible holds once heated, as its label names it", defaultValue: "Sodium carbonate residue" },
+    // The substance the residue is, for the crucible's record (not shown to the student): the chemistry table's id
+    // (`src/studio3d/chemistry/substances.json`) and its name. The defaults are the carbonate mixture's product.
+    { id: "residueId", label: "the substance the heating leaves, by its id in the chemistry table (\"copper-sulfate\")", defaultValue: "sodium-carbonate" },
+    { id: "residue", label: "the substance the heating leaves, by name (\"Copper(II) sulfate\")", defaultValue: "Sodium carbonate" },
   ] : [],
   // The mixture is a solid; a sheet's materials offer liquids and solutions only. The experiment's bench holds the
   // general part's solid.

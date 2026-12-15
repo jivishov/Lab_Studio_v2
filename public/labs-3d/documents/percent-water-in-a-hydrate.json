@@ -219,7 +219,9 @@
       },
       "words": {
         "solid": "hydrate",
-        "product": "Anhydrous copper(II) sulfate"
+        "product": "Anhydrous copper(II) sulfate",
+        "residueId": "copper-sulfate",
+        "residue": "Copper(II) sulfate"
       }
     },
     {

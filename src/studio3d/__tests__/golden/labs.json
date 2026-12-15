@@ -189,14 +189,14 @@
     "endState": "20a91da25038e4bfef495d2717eaf7bde50a688f04011c5bbc03930d1c7c6e81"
   },
   "percent-water-in-a-hydrate": {
-    "sha256": "0f354287e865959085cc89a6b322a53a670be4afd20c0716db9ffadab434c850",
+    "sha256": "d292f7de01d8dbf5f3ae255fbf9b22d6c07dbae6e1d23b3150b10f0d0940ec8f",
     "steps": 41,
     "benchItems": 11,
     "completedSteps": 41,
-    "endState": "f4ed780ba9c4e758b64caa229defc362a87e9fe1207b7af11dc0df574e2df445"
+    "endState": "dd871e748597fa6ed6b964383b76e7d7774c531afbddef56878ad865bffaf932"
   },
   "heating-sodium-hydrogen-carbonate": {
-    "sha256": "3a374a409bbc5d1577a8f66fed390a13b42118b49492ebc9c3a452db5600fd0c",
+    "sha256": "6d4f93db660cbf35e226560dd35852123e7260f024178c2c054be73239878b18",
     "steps": 41,
     "benchItems": 11,
     "completedSteps": 41,
