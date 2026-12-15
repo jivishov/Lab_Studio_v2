@@ -2096,6 +2096,69 @@ const addPrecipitatingPortion = (
   };
 };
 
+/**
+ * The calorimeter's temperature curve after something goes into it: the rise, the turn and the slow cooling the probe
+ * shows, written as a data series, with the vessel left at the curve's last temperature. One copy for both callers
+ * (Lab Studio 3D gap G4, approved by Emil on 2026-12-15): a weighed solid tipped in (`thermalResponseMode`
+ * "dissolution") and a measured liquid poured in to react (`thermalResponseMode` "reaction"). The lines were the
+ * dissolution branch's own; moving them here changes nothing it writes.
+ */
+const withTemperatureResponse = (
+  state: RuntimeState,
+  params: Record<string, string | number | boolean | string[] | undefined>,
+  actionDefinition: ActionDefinition,
+  nodeId: string,
+  vesselId: string,
+  initialTemperatureC: number,
+  idealPeakTemperatureC: number,
+  defaultSeriesLabel: string,
+): RuntimeState => {
+  const dataSeriesId = stringSetting(params, "dataSeriesId") ?? `${state.evidenceScopeId}-temperature-response`;
+  const points = generateTemperatureResponse(
+    initialTemperatureC,
+    idealPeakTemperatureC,
+    numberSetting(params, "responseSeed", 12),
+    {
+      durationS: numberSetting(params, "durationS", 120),
+      sampleEveryS: numberSetting(params, "sampleEveryS", 1),
+      lagSeconds: numberSetting(params, "lagSeconds", 8),
+      peakTimeS: numberSetting(params, "peakTimeS", 24),
+      coolingTimeConstantS: numberSetting(params, "coolingTimeConstantS", 100),
+      noiseAmplitudeC: numberSetting(params, "noiseAmplitudeC", 0.05),
+      precisionC: numberSetting(params, "precisionC", 0.1),
+    },
+  );
+  const endingTemperatureC = points.at(-1)?.y ?? initialTemperatureC;
+  const withTemperature = updateInstance(state, vesselId, (instance) => ({
+    ...instance,
+    contents: {
+      ...instance.contents,
+      temperatureC: endingTemperatureC,
+    },
+  }));
+  const series: DataSeriesRecord = {
+    id: dataSeriesId,
+    label: stringSetting(params, "dataSeriesLabel") ?? defaultSeriesLabel,
+    xUnit: "s",
+    yUnit: "°C",
+    points,
+    sourceActionId: actionDefinition.id,
+    nodeId,
+    metadata: {
+      equipmentInstanceId: vesselId,
+      scopeId: state.evidenceScopeId,
+      initialTemperatureC,
+    },
+  };
+  return {
+    ...withTemperature,
+    dataSeries: [
+      ...withTemperature.dataSeries.filter((candidate) => candidate.id !== dataSeriesId),
+      series,
+    ],
+  };
+};
+
 const executeAction = (
   definition: RuntimeDefinition,
   state: RuntimeState,
@@ -3754,52 +3817,12 @@ const executeAction = (
             nodeId,
           );
         }
-        const dataSeriesId = stringSetting(params, "dataSeriesId") ?? `${state.evidenceScopeId}-temperature-response`;
-        const points = generateTemperatureResponse(
-          initialTemperatureC,
-          idealPeakTemperatureC,
-          numberSetting(params, "responseSeed", 12),
-          {
-            durationS: numberSetting(params, "durationS", 120),
-            sampleEveryS: numberSetting(params, "sampleEveryS", 1),
-            lagSeconds: numberSetting(params, "lagSeconds", 8),
-            peakTimeS: numberSetting(params, "peakTimeS", 24),
-            coolingTimeConstantS: numberSetting(params, "coolingTimeConstantS", 100),
-            noiseAmplitudeC: numberSetting(params, "noiseAmplitudeC", 0.05),
-            precisionC: numberSetting(params, "precisionC", 0.1),
-          },
-        );
-        const endingTemperatureC = points.at(-1)?.y ?? initialTemperatureC;
-        const withTemperature = updateInstance(afterSource, target.id, (instance) => ({
-          ...instance,
-          contents: {
-            ...instance.contents,
-            temperatureC: endingTemperatureC,
-          },
-        }));
-        const series: DataSeriesRecord = {
-          id: dataSeriesId,
-          label: stringSetting(params, "dataSeriesLabel") ?? "Dissolution temperature response",
-          xUnit: "s",
-          yUnit: "°C",
-          points,
-          sourceActionId: actionDefinition.id,
-          nodeId,
-          metadata: {
-            equipmentInstanceId: target.id,
-            scopeId: state.evidenceScopeId,
-            initialTemperatureC,
-          },
-        };
         return {
           ok: true,
-          state: {
-            ...withTemperature,
-            dataSeries: [
-              ...withTemperature.dataSeries.filter((candidate) => candidate.id !== dataSeriesId),
-              series,
-            ],
-          },
+          state: withTemperatureResponse(
+            afterSource, params, actionDefinition, nodeId, target.id, initialTemperatureC, idealPeakTemperatureC,
+            "Dissolution temperature response",
+          ),
           message: actionDefinition.feedback.success,
         };
       }
@@ -3897,6 +3920,29 @@ const executeAction = (
           (deliveredThroughDevice.contents.volumeMl ?? 0) !== 0) {
         return fail(state, "The delivery device did not finish empty.", "Retry with an empty compatible calibrated delivery device.", nodeId);
       }
+    }
+    // A liquid poured in to react (Lab Studio 3D gap G4, approved by Emil on 2026-12-15): with `thermalResponseMode`
+    // "reaction", the vessel's curve starts from the temperature the two liquids average to above and heads for
+    // `idealPeakTemperatureC`, as a tipped-in solid's does. A pour without the setting ends as before.
+    if (stringSetting(params, "thermalResponseMode") === "reaction") {
+      const mixedStartC = afterSource.equipmentInstances.find((instance) => instance.id === target.id)?.contents.temperatureC;
+      const idealPeakTemperatureC = numberSetting(params, "idealPeakTemperatureC", Number.NaN);
+      if (typeof mixedStartC !== "number" || !Number.isFinite(mixedStartC) || !Number.isFinite(idealPeakTemperatureC)) {
+        return fail(
+          state,
+          "The reaction temperature model is missing a valid starting or peak temperature.",
+          "Record the starting temperature and configure the reaction response before pouring in the second solution.",
+          nodeId,
+        );
+      }
+      return {
+        ok: true,
+        state: withTemperatureResponse(
+          afterSource, params, actionDefinition, nodeId, target.id, mixedStartC, idealPeakTemperatureC,
+          "Reaction temperature response",
+        ),
+        message: actionDefinition.feedback.success,
+      };
     }
     return { ok: true, state: afterSource, message: actionDefinition.feedback.success };
   }

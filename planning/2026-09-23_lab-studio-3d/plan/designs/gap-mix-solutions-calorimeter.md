@@ -2,6 +2,15 @@
 
 Written 2026-12-14 by package S24-parts-1. For Emil to answer. Needed by `enthalpy-of-neutralization.md`.
 
+**Update, answers of 2026-12-15: the runtime addition is built.** Emil approved both recommendations on 2026-12-15
+(one value, one helper). `src/runtime/reducer.ts` now reads `thermalResponseMode: "reaction"` on the transfer verb's
+liquid pour: after the two liquids' temperatures are averaged as before, the cup gets the same curve a tipped-in solid
+gets, from the averaged temperature, and is left at the curve's last temperature. The curve-writing lines are one
+helper, `withTemperatureResponse`, that the dissolution branch and the new branch both call; the dissolution branch
+writes exactly what it wrote before (no golden fingerprint changed, and `c3d:check` prints the same lines). A pour
+without the value is unchanged. The runtime test is `src/runtime/__tests__/reactionPour.test.ts`. The parts-library
+work below follows in its own commit.
+
 ## What is missing, in plain words
 
 In the enthalpy of neutralization, the student measures 50.0 mL of acid into the foam cup, reads its temperature,
