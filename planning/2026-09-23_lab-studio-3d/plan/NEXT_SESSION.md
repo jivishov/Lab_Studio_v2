@@ -92,6 +92,8 @@ before you build it.
        At most three sessions run at once, to spare the usage limit.
      - Waiting on Emil, shared code: G4's liquid-pour heat (#7), G11's blue solid look and the heated-residue
        settings (#11), and wave 5 (density, magnesium oxide, sand/salt/iron).
+     - Waiting on Emil, item 3 of 2026-12-15: Titration Curve Analysis in 3D (`designs/gap-titration-curve-analysis.md`;
+       held from 3D meanwhile). Beer's Law Calibration plays in 3D from its own 3D version.
 
   When this list is empty, stop and ask Emil for the next item.
 - **Open, but waiting on Emil or parked:** 5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20

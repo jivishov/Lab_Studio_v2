@@ -99,5 +99,19 @@
       "gravimetry",
       "hard-water"
     ]
+  },
+  {
+    "id": "beers-law-calibration-practice",
+    "title": "Beer's Law Calibration",
+    "description": "Prepare a dye standard, measure transmittance, and convert it to absorbance evidence.",
+    "file": "beers-law-calibration-practice.json",
+    "pack": 3,
+    "basedOn": "beers-law-calibration",
+    "tags": [
+      "technique",
+      "practice-3d",
+      "spectroscopy",
+      "beers-law"
+    ]
   }
 ]

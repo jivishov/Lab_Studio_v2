@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import { catalogueVersion, cataloguePart, fixedCataloguePart, loadCatalogue, resolvePart } from "../../src/studio3d/experiment/catalogue.ts";
 import { checkDocument, resolveDocumentParts } from "../../src/studio3d/experiment/compose.ts";
 import { declaredIn } from "../../src/studio3d/experiment/connections.ts";
+import { STANDS_IN_3D } from "../../src/studio3d/standIns.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -115,6 +116,17 @@ const TWINS = [
   { module: "./parts/preparedStock.mjs", basedOn: "equilibrium-rainbow-inquiry" },
 ];
 
+/**
+ * Practice versions that stand in for a 2D technique which plays alone (Emil's answers of 2026-12-15, item 3: "Make it
+ * independent from 2d."), listed after the others. The 2D technique each stands in for, its `basedOn`, is the one
+ * `src/studio3d/standIns.ts` names for it, so the 3D route opens it for that technique and never reads the 2D file.
+ * `pack` is the 2D technique's (catalogue order, in fives). None is a part: the parts library already holds its steps
+ * as generic parts.
+ */
+const STANDS_IN = [
+  { module: "./beersLawCalibrationPractice.mjs", pack: 3 },
+];
+
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */
 const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromatography", "determine-sulfate-in-water",
   // S21-titration (2026-12-14): saved during S19, shipped by the growth plan.
@@ -165,6 +177,14 @@ for (const entry of TWINS) {
   if (twins.map((twin) => twin.id).join(", ") !== named) throw new Error(`"${definition.id}" writes twins that are not its sheet's presets (${named}).`);
   for (const twin of twins) files.set(`techniques-3d/${twin.id}.json`, json(twin));
   parts.push(cataloguePart(definition, sheet, entry.basedOn));
+}
+for (const entry of STANDS_IN) {
+  const { default: definition } = await import(entry.module);
+  const basedOn = Object.keys(STANDS_IN_3D).find((id) => STANDS_IN_3D[id] === definition.id);
+  if (!basedOn) throw new Error(`"${definition.id}" stands in for no 2D technique in src/studio3d/standIns.ts.`);
+  files.set(`techniques-3d/${definition.id}.json`, json(definition));
+  index.push({ id: definition.id, title: definition.title, description: definition.learningGoal, file: `${definition.id}.json`,
+    pack: entry.pack, basedOn, tags: definition.metadata.tags });
 }
 files.set("techniques-3d/index.json", json(index));
 const written = Object.fromEntries([...files].map(([name, text]) => [name.replace(/^techniques-3d\//, ""), text]));

@@ -147,6 +147,16 @@ written yet. This table records, for each wave 5 candidate, the note it has now 
 The three experiment designs stay as they are: each composes only in part (density and sand, salt and iron) or is
 refused at play (magnesium oxide) until its gaps are built.
 
+## Item 3 of Emil's answers of 2026-12-15 (two 2D techniques, independent of 2D)
+
+- Beer's Law Calibration plays in 3D from its own 3D version, `scripts/practice3d/beersLawCalibrationPractice.mjs`
+  (Pack 3 in the simulation switcher); `#/3d/technique/beers-law-calibration` opens it.
+- Titration Curve Analysis is held from 3D until Emil answers `gap-titration-curve-analysis.md`: a faithful version
+  needs a pH paper atom and a beaker in the burette's receiving spot, a shared zone. The note recommends an
+  experiment of two parts that already play, in the Erlenmeyer flask, with no shared change.
+
+Both are listed in `src/studio3d/standIns.ts`. The 2D files and the 2D player are unchanged.
+
 ## Sources cited from memory
 
 These notes cite some handbook values that were not read in the session that wrote them (no web reading was done):

@@ -6,12 +6,14 @@ import { workflowConfigurationBlocker, workflowHostLabs, workflowNeedsConfigurat
 import { shelfSpots } from "../adapters/shelfSpots";
 import { equipment3dEntry, equipment3dReadiness } from "../equipment3d/readiness";
 import { packNumber } from "../packs";
+import { notIn3DFrom2D } from "../standIns";
 
 /**
  * Published techniques as the library and the Open dialog show them (handoff §4.3, §4.8). A
  * status comes from the core's own checks, in this order: a composition blocker makes it
  * host-bound; a missing model, or start items the shelf and the side station cannot hold, makes it
- * not yet in 3D; unresolved slots make it need setup.
+ * not yet in 3D; unresolved slots make it need setup. A 2D technique the 3D routes do not play from its
+ * 2D file (`standIns.ts`: a 3D version stands in for it, or it is held from 3D) is not in 3D either.
  */
 export type TechniqueStatus = "ready" | "setup" | "host" | "no3d";
 
@@ -34,6 +36,8 @@ export interface CatalogueTechnique {
   missingModels: string[];
   /** Start items with no room on the shelf or at the side station (S19 pack 5, 2026-11-24). */
   crowded: string[];
+  /** Why the 3D routes do not play this 2D technique from its 2D file (`standIns.ts`, 2026-12-15). */
+  notIn3D?: string;
   /** The first model in the technique, for small thumbnails. */
   thumbnailId?: string;
   /** Up to three modelled definitions, composed into the card image (§4.3 composite thumbnail). */
@@ -62,14 +66,16 @@ export const crowdedStartItems = (technique: TechniqueDefinition): string[] => {
   return start.filter((item) => spots.get(item.id)?.overflow).map((item) => item.id);
 };
 
-export const describeTechnique = (technique: TechniqueDefinition): Pick<CatalogueTechnique, "status" | "blocker" | "hosts" | "missingModels" | "crowded" | "thumbnailId" | "compositeIds"> => {
+export const describeTechnique = (technique: TechniqueDefinition): Pick<CatalogueTechnique, "status" | "blocker" | "hosts" | "missingModels" | "crowded" | "notIn3D" | "thumbnailId" | "compositeIds"> => {
   const blocker = workflowConfigurationBlocker(technique);
   const readiness = equipment3dReadiness(techniqueDefinitionIds(technique));
   const crowded = readiness.ready ? crowdedStartItems(technique) : [];
-  const status: TechniqueStatus = blocker ? "host" : !readiness.ready || crowded.length ? "no3d" : needsTeacherSetup(technique) ? "setup" : "ready";
+  const notIn3D = notIn3DFrom2D(technique.id);
+  const status: TechniqueStatus = blocker ? "host" : !readiness.ready || crowded.length || notIn3D ? "no3d" : needsTeacherSetup(technique) ? "setup" : "ready";
   return {
     status,
     ...(blocker ? { blocker } : {}),
+    ...(notIn3D ? { notIn3D } : {}),
     hosts: workflowHostLabs(technique).map((host) => ({ id: host.id, title: host.title, href: host.href })),
     missingModels: readiness.missing,
     crowded,

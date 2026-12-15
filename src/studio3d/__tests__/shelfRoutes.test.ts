@@ -26,7 +26,11 @@ const library = readRepoJson("public/techniques-3d/catalogue.json") as Catalogue
 const labs = readRepoJson("public/labs-3d/index.json") as Array<Lab3DSummary & { file: string }>;
 const catalogue = (readRepoJson("public/techniques/index.json") as Array<{ id: string }>)
   .map(({ id }) => readRepoJson(`public/techniques/${id}.json`) as TechniqueDefinition);
-/** The 2D catalogue's techniques that open in 3D: every model drawn, and no host lab needed (the 3D home's rule). */
+/**
+ * The 2D catalogue's techniques that open in 3D: every model drawn, no host lab needed, and neither a 3D version standing
+ * in for it nor a reason it is held from 3D (`standIns.ts`; the 3D home's rule). Beer's Law Calibration plays as its 3D
+ * version in pack3Practice; Titration Curve Analysis is held back (Emil's answers of 2026-12-15, item 3).
+ */
 const opensIn3D = catalogue.filter((technique) => ["ready", "setup"].includes(describeTechnique(technique).status ?? ""));
 
 const compileLab = async (entry: (typeof labs)[number]): Promise<RuntimeDefinition> => {
@@ -76,8 +80,8 @@ const EMPTY_SHELVES = ["hard-water-calculation-practice.json", "standardization-
   "result-calculation-practice.json"];
 
 describe("every 3D technique and lab, with the shelf in place of the tray", () => {
-  it("covers the seven practice versions, the four 2D techniques that open in 3D, and the four first labs", () => {
-    expect(practice).toHaveLength(7);
+  it("covers the eight practice versions, the four 2D techniques that open in 3D, and the four first labs", () => {
+    expect(practice).toHaveLength(8);
     // A technique that comes to open in 3D needs its play here.
     expect(opensIn3D.map((technique) => technique.id)).toEqual(Object.keys(PLAYS));
     // The experiments the growth plan ships (S21, 2026-12-14) follow the first four; each is laid out below.
