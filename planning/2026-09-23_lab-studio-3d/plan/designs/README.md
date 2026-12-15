@@ -124,6 +124,29 @@ those two fields only.
 
 All twelve drafts now compose with 0 problems.
 
+## Wave 5 (`GROWTH_PLAN.md` section 9; Emil's answers of 2026-12-15)
+
+Emil's answer to item 5 of 2026-12-15 was "go with your recommendations". Wave 5 adds to shared code, so it goes the
+way stage S25 sets out (`stages/S25-new-abilities.md`): each package starts with a design note that lists every
+shared-code change as an addition, Emil answers the note, and only then is anything built. No wave 5 design note is
+written yet. This table records, for each wave 5 candidate, the note it has now and the note it waits for.
+
+| Candidate | Note it has now | Waits for |
+|---|---|---|
+| 1, density of a solid and a liquid | `density-solid-and-liquid.md` (batch 1), the experiment's design | a design note for G5: a solid into a graduated cylinder (G5a) and a liquid's mass on the balance (G5b) |
+| 3, empirical formula of magnesium oxide | `empirical-formula-magnesium-oxide.md` (batch 2), the experiment's design | a design note for G7: a heating that gains mass, with the lid lifted for air |
+| 21, separate sand, salt and iron filings | `separate-sand-salt-iron.md` (batch 2), the experiment's design | a design note for G10: a magnet that pulls iron out of a solid mixture (G10a), filtering off a solid that is not a precipitate (G10b) and boiling water off a solution (G10c) |
+| S25-flame | none | its design note, `S25-flame.md` |
+| S25-cells | none | its design note, `S25-cells.md` |
+| S25-electrolysis | none | its design note, `S25-electrolysis.md` |
+| S25-colligative | none | its design note, `S25-colligative.md` |
+| S25-gas-laws | none | its design note, `S25-gas-laws.md` |
+| S25-distillation | none | its design note, `S25-distillation.md` |
+| S25-synthesis | none | its design note, `S25-synthesis.md` |
+
+The three experiment designs stay as they are: each composes only in part (density and sand, salt and iron) or is
+refused at play (magnesium oxide) until its gaps are built.
+
 ## Sources cited from memory
 
 These notes cite some handbook values that were not read in the session that wrote them (no web reading was done):

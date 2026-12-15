@@ -94,8 +94,7 @@ before you build it.
        settings (#11), and wave 5 (density, magnesium oxide, sand/salt/iron).
 
   When this list is empty, stop and ask Emil for the next item.
-- **Open, but waiting on Emil or parked:** item 8's S12 1 and S12 4 (shipped-file changes; questions under item 8),
-  5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20
+- **Open, but waiting on Emil or parked:** 5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20
   (a browser look needs his word), 11 (a test run needs his request), 12 and 13 (deferred), 14, 15, 17 and 19 (his
   decisions), 16 (the webcam run) and 18 (2D, left by his ruling).
 - Seat A: `C:\Users\EmilJivishov\Projects\Lab_studio\tmp\lab-studio-3d`, branch `claude/lab-studio-3d`, clean. On
