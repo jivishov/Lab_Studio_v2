@@ -24,6 +24,14 @@ Checking it would need the runtime to record the table's last value as a measure
 `record` step in `src/runtime/reducer.ts`); it is not needed to ship and is left for Emil to ask for. The magnesium's
 molar mass is a constant in the formula, with its IUPAC 2007 source; Mg is still not in `atomicMasses.json`.
 
+## Update (answers of 2026-12-15): the final reading is checked
+
+Emil approved the small addition above on 2026-12-15 (the fidelity review's F7). The runtime's `record` step now
+refuses a typed value farther than its `tolerance` from the last point of the series it names
+(`sourceDataSeriesId`). Collect a Gas and Read its Volume sets the tolerance to 0.5 mL, half the syringe's 1 mL
+division, so the reading must be the table's last volume, 40 mL here. A misread value is refused with the runtime's
+usual feedback and no longer carries into the molar volume. The paragraph above describes the state before this.
+
 ## What students find out
 
 The volume one mole of hydrogen takes up at the room's temperature and pressure, from Mg + 2 HCl → MgCl2 + H2: one

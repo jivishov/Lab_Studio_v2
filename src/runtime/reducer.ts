@@ -6771,6 +6771,24 @@ const executeAction = (
         nodeId,
       );
     }
+    // A value read off a recorded series (Lab Studio 3D fidelity review F7, approved by Emil on 2026-12-15): when the
+    // step names the series it is read from (`sourceDataSeriesId`) and a `tolerance`, a supplied value farther than the
+    // tolerance from the series' last point is refused. Without both settings, or before the series is recorded,
+    // nothing here runs.
+    const sourceDataSeriesId = stringSetting(params, "sourceDataSeriesId");
+    const seriesTolerance = params.tolerance;
+    if (sourceDataSeriesId && typeof seriesTolerance === "number" && suppliedValue !== undefined) {
+      const sourceSeries = state.dataSeries.filter((series) => series.id === sourceDataSeriesId).at(-1);
+      const lastPoint = sourceSeries?.points.at(-1);
+      if (sourceSeries && lastPoint && !isWithinTolerance(Number(suppliedValue), lastPoint.y, seriesTolerance)) {
+        return fail(
+          state,
+          `${suppliedValue} is not the last value in the table "${sourceSeries.label}".`,
+          "Read the last value in the table again and record it as it is written there.",
+          nodeId,
+        );
+      }
+    }
     const value = Number(suppliedValue ?? existing?.value ?? 0);
     const unit = String(action.unit ?? params.unit ?? existing?.unit ?? "");
     const label = String(params.label ?? existing?.label ?? actionDefinition.label);

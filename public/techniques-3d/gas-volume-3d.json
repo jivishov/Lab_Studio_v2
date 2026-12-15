@@ -545,6 +545,7 @@
       "parameters": {
         "measurementId": "final-gas-volume",
         "sourceDataSeriesId": "gas-series",
+        "tolerance": 0.5,
         "label": "Final gas volume",
         "unit": "mL",
         "inputMode": "numeric",

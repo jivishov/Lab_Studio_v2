@@ -54,8 +54,10 @@ const MARBLE = { ...emptyContents(), kind: "solid", label: "Marble chips", massG
  * its Volume (S24-parts-1, 2026-12-14; gap G2 of the first design batch, `plan/designs/molar-volume-of-hydrogen.md`):
  * the same run, but in place of the initial rate the student reads the last gas volume from the recorded table and
  * records it, a measurement in mL that a later calculation reads (the molar volume of a gas). The reading is the
- * student's, as Measure Liquid Volume's reading of a cylinder is: nothing checks it against the table. The gas is named
- * in the readings' unit (`{{word.gas}}`), so a run that makes hydrogen does not label its volumes CO2.
+ * student's, but the runtime holds it to the table: a value more than half the syringe's 1 mL division from the
+ * series' last volume is refused (`sourceDataSeriesId` with `tolerance`, the fidelity review's F7, approved by Emil on
+ * 2026-12-15). The gas is named in the readings' unit (`{{word.gas}}`), so a run that makes hydrogen does not label its
+ * volumes CO2.
  */
 const gasCollectionPart = ({ finalVolume = false } = {}) => {
 const equipment = [
@@ -164,8 +166,10 @@ const actions = [
   }),
   finalVolume ? action("read-final-volume", "record", "Read the final gas volume", {
     measurementId: "final-gas-volume",
-    // The series the reading is taken from: the runtime does not read it, the automatic player does.
+    // The series the reading is taken from. The runtime refuses a value farther than `tolerance` from its last volume
+    // (F7, 2026-12-15): half the syringe's division, the reading's own uncertainty; the automatic player reads it too.
     sourceDataSeriesId: "gas-series",
+    tolerance: READING_STEP_ML / 2,
     label: "Final gas volume",
     unit: "mL",
     inputMode: "numeric",

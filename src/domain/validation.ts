@@ -2351,6 +2351,26 @@ export const validateActionDefinition = (
     }
     requireString(errors, input.parameters.dataSeriesId, `${path}.parameters.dataSeriesId`);
   }
+  // A record step that reads its value off a recorded series may hold the value to the series' last point with a
+  // tolerance (Lab Studio 3D fidelity review F7, approved by Emil on 2026-12-15; the runtime's `record` verb applies
+  // it). Only the pair is checked: a step without a tolerance is validated as before.
+  if (
+    actionVerb === "record" &&
+    isObject(input.parameters) &&
+    input.parameters.sourceDataSeriesId !== undefined &&
+    input.parameters.tolerance !== undefined
+  ) {
+    if (
+      requireString(errors, input.parameters.sourceDataSeriesId, `${path}.parameters.sourceDataSeriesId`) &&
+      context.dataSeriesIds &&
+      !context.dataSeriesIds.has(input.parameters.sourceDataSeriesId)
+    ) {
+      errors.push(`${path}.parameters.sourceDataSeriesId must reference an authored data series.`);
+    }
+    if (!(isNumber(input.parameters.tolerance) && input.parameters.tolerance >= 0)) {
+      errors.push(`${path}.parameters.tolerance must be a non-negative number.`);
+    }
+  }
   if (isObject(input.parameters) && input.parameters.template === "initialRateMlPerS") {
     if (
       requireString(errors, input.parameters.dataSeriesId, `${path}.parameters.dataSeriesId`) &&
