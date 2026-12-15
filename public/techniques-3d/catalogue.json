@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-00cdbb3c",
+  "version": "catalogue-fnv1a-7207189e",
   "parts": [
     {
       "schemaVersion": 1,
@@ -12213,7 +12213,7 @@
             "solutes": [],
             "contamination": [],
             "wetState": "wet",
-            "visualState": "clear-liquid",
+            "visualState": "ice-water-bath",
             "volumeMl": 180
           },
           "items": [

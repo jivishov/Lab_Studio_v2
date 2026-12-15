@@ -140,7 +140,7 @@
         "solutes": [],
         "contamination": [],
         "wetState": "wet",
-        "visualState": "clear-liquid",
+        "visualState": "ice-water-bath",
         "volumeMl": 180
       }
     },

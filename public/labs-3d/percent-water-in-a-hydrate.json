@@ -104,7 +104,7 @@
           ],
           "contamination": [],
           "wetState": "dry",
-          "visualState": "granular-solid",
+          "visualState": "blue-crystalline-solid",
           "massG": 2.5
         }
       },
@@ -258,7 +258,7 @@
       "verb": "observe",
       "label": "Predict what you will see",
       "parameters": {
-        "note": "Copper(II) sulfate pentahydrate is blue. Predict what will happen to its colour and its mass as the water leaves. On screen every solid draws in the same pale granular look, so its colour comes from the step text, not the picture.",
+        "note": "Copper(II) sulfate pentahydrate is blue. Predict what will happen to its colour and its mass as the water leaves.",
         "tag": "predict-colour-recorded",
         "inputMode": "text",
         "inputLabel": "Your prediction"
@@ -453,7 +453,7 @@
         "id": "predict-colour-node",
         "type": "observation",
         "title": "Predict what you will see",
-        "description": "Copper(II) sulfate pentahydrate is blue. Predict what will happen to its colour and its mass as the water leaves. On screen every solid draws in the same pale granular look, so its colour comes from the step text, not the picture.",
+        "description": "Copper(II) sulfate pentahydrate is blue. Predict what will happen to its colour and its mass as the water leaves.",
         "actionId": "predict-colour",
         "config": {},
         "validation": [

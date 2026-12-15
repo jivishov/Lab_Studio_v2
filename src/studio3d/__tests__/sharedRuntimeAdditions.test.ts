@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { performRuntimeAction } from "../../runtime";
+import { resolveLiquidStyle } from "../../equipment/liquidRendering/styles";
+import { resolveSolidStyle } from "../../equipment/solidRendering";
+import { getInitialEquipment, performRuntimeAction } from "../../runtime";
 import { playTo } from "../check/autoPlay";
 import { buildShippedExperiment, shippedModelAnswers } from "../check/shipped";
 import { readPublic } from "./support/publicFiles";
@@ -52,5 +54,33 @@ describe("the heated-residue settings: Heat a Solid to Constant Mass records wha
     const contents = await heatedCrucible("heating-sodium-hydrogen-carbonate");
     expect(contents.solutes).toEqual([{ id: "sodium-carbonate", label: "Sodium carbonate", amount: 1.2617, unit: "g" }]);
     expect(contents.label).toBe("White solid left after heating");
+  }, 60_000);
+});
+
+describe("G11: the shared registry's blue crystalline solid and ice-water bath", () => {
+  it("the hydrate draws blue until it is heated, and near white after", async () => {
+    const { lab, answers } = await built("percent-water-in-a-hydrate");
+    const vial = getInitialEquipment(lab).find((instance) => instance.contents.label === "Copper(II) sulfate pentahydrate")!;
+    expect(vial.contents.visualState).toBe("blue-crystalline-solid");
+    expect(resolveSolidStyle(vial.contents).fill).toBe("rgba(34, 132, 198, 0.95)");
+
+    const heat = lab.actions.find((action) => action.parameters.residueSoluteId !== undefined)!;
+    const before = playTo(lab, { actionId: heat.id }, { answers });
+    const crucible = (state: typeof before) =>
+      state.equipmentInstances.find((instance) => instance.id === heat.parameters.crucibleInstanceId)!.contents;
+    expect(crucible(before).visualState).toBe("blue-crystalline-solid");
+    const after = performRuntimeAction(lab, before, { actionId: heat.id, verb: "heat" });
+    expect(crucible(after).visualState).toBe("heated-residue");
+  }, 60_000);
+
+  it("the Le Chatelier ice-water bath draws paler than the hot bath", async () => {
+    const { lab } = await built("le-chatelier-cobalt-chloride");
+    const benches = getInitialEquipment(lab);
+    const ice = benches.find((instance) => instance.id === "ice-water-bath")!;
+    const hot = benches.find((instance) => instance.id === "hot-water-bath")!;
+    expect(ice.contents.visualState).toBe("ice-water-bath");
+    expect(hot.contents.visualState).toBe("clear-liquid");
+    expect(resolveLiquidStyle(ice.contents).fill).toBe("rgba(232, 250, 255, 0.46)");
+    expect(resolveLiquidStyle(ice.contents).fill).not.toBe(resolveLiquidStyle(hot.contents).fill);
   }, 60_000);
 });

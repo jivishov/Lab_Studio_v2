@@ -175,7 +175,10 @@ const actions = [
     massG: "{{config.sampleMassG}}",
     massIsPlanTargetNotMeasurement: true,
     targetLabel: general ? "Crucible containing the {{word.solid}}" : "Crucible containing the carbonate mixture",
-    visualState: "powder",
+    // The general part leaves the look to the runtime, which gives the crucible the sample's own look (gap G11,
+    // answers of 2026-12-15: the hydrate stays blue in the crucible until it is heated); the carbonate part keeps
+    // its powder.
+    ...(general ? {} : { visualState: "powder" }),
   }, { atomId: "atom.transfer.solid-portion", roles: { "solid-reagent-source": "small-vial", "receiving-vessel": "crucible-with-lid" },
     interaction: { type: "pourInto", sourceDefinitionId: "small-vial", targetDefinitionId: "crucible-with-lid" },
     success: `The ${solid} is in the crucible.` }),

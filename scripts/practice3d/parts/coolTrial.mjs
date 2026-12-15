@@ -8,9 +8,10 @@ import { COLD_BATH, STOCK, THERMOMETER, TUBE, coolInBath, equilibriumPart, item,
  * and water, as the hot bath is a beaker of hot water and as the shipped Equilibrium Rainbow Inquiry's bench has it
  * ("Ice-water bath", `public/techniques/equilibrium-rainbow-inquiry.json`); its temperature is the teacher's, and
  * nothing here sets a number for it. The sheet's defaults are the cobalt chloride cold trial: cooling the endothermic
- * equilibrium favours the pink hydrated complex.
+ * equilibrium favours the pink hydrated complex. Since the answers of 2026-12-15 (gap G11) the bath draws with the
+ * shared registry's `ice-water-bath` tint, a paler clear-liquid, so it is told apart from the hot bath; it draws no ice.
  */
-const BATH_CONTENTS = liquid("Ice-water bath", 180);
+const BATH_CONTENTS = liquid("Ice-water bath", 180, "ice-water-bath");
 
 const built = equilibriumPart({
   id: "cool-trial",

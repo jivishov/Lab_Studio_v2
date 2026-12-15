@@ -295,7 +295,7 @@
         "Solid sodium chloride as a gentler source of chloride than 12 M hydrochloric acid.",
         "Reversing a stress, such as cooling the warmed tube: each trial is a fresh portion of the stock.",
         "The baths' temperatures: the trials set none; the teacher gives them, and the students record them.",
-        "The ice in the cold bath: the ice-water bath draws as clear water, like the hot bath; its label says what it is."
+        "The ice in the cold bath: no ice is drawn; the ice-water bath draws as paler water than the hot bath, and its label says what it is."
       ],
       "sources": [
         "planning/2026-09-23_lab-studio-3d/plan/designs/le-chatelier-cobalt-chloride.md",
@@ -305,7 +305,6 @@
     "percent-water-in-a-hydrate": {
       "studentsDo": "Students predict what heating will do to blue copper(II) sulfate pentahydrate, weigh an empty crucible and then about 2.000 g of the hydrate in it, warm it gently and then heat it on the stand with the lid askew, cool and weigh it until its mass is constant, record the colour left, work out the percent of water and the waters per formula unit, and write the hydrate's formula and one source of error.",
       "leftOut": [
-        "The blue colour: the hydrate draws as a pale granular solid, as every solid does, and the students are told in words that it is blue; the residue draws near white.",
         "Adding a drop of water back to the white solid to see it turn blue and warm up: there is no rehydration step.",
         "An unknown hydrate: the hydrate is named.",
         "A third heating: the second heating always reaches constant mass.",

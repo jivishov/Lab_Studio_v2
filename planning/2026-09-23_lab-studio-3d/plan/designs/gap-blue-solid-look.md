@@ -59,3 +59,30 @@ hot-water bath beside it. The step's words and the bench label say which is whic
    colour change is what students remember from this lab.
 2. Add a separate `ice-water-bath` liquid tint now, and leave drawn ice for wave 5? Recommended: the tint now, if it is
    asked together with question 1; drawn ice only if a teacher asks for it.
+
+## Update (answers of 2026-12-15): both looks are built
+
+Emil answered on 2026-12-15 to go with the recommendations, so both states are in
+`src/equipment/visualStateRegistry.json`, added beside the others; no existing state changed, and no 2D content
+authors either one. The counts went from 97 to 99 (solid-style 19 to 20, liquid-style 52 to 53).
+
+- `blue-crystalline-solid` (solid-style). Every colour is taken from an existing entry, as this note proposed: the
+  fill `rgba(34, 132, 198, 0.95)` and stroke `rgba(24, 82, 137, 0.38)` are `copper-blue-solution`'s hue at
+  `granular-solid`'s solid opacities, and the highlight `rgba(255, 255, 255, 0.3)` is `white-solid`'s. Owner
+  `lab-3d:percent-water-in-a-hydrate`. The hydrate's vial now uses it, and the predict step no longer tells students
+  that the picture shows every solid alike. One part change came with it, against what this note expected: Heat a
+  Solid to Constant Mass's step that taps the sample into the crucible set the crucible's look to `powder`, so the
+  hydrate turned pale as soon as it was tipped in. The general part now sets no look there, and the runtime gives the
+  crucible the sample's own look (`mergeTransferredSolid` in `src/runtime/contentTransfer.ts`); the carbonate part
+  keeps its `powder`. The hydrate is blue in the crucible until it is heated, and the heating's `heated-residue` makes
+  it near white.
+- `ice-water-bath` (liquid-style), option 1 above: a paler tint of `clear-liquid`. The fill `rgba(232, 250, 255, 0.46)`
+  is `clear-liquid`'s meniscus colour at its fill opacity; the stroke, highlight, meniscus and opacity are
+  `clear-liquid`'s. Owners `lab-3d:le-chatelier-cobalt-chloride` and `technique-3d:cool-trial-3d`: Cool an Equilibrium
+  Mixture's own bath and the Le Chatelier experiment's ice-water bath both use it. No ice is drawn (option 2 stays for
+  wave 5, if a teacher asks), and the tint claims no temperature.
+
+Fingerprints that changed: `percent-water-in-a-hydrate` and `le-chatelier-cobalt-chloride`, definition and end state
+(they name the new looks); `heating-sodium-hydrogen-carbonate`, definition only (its tap step no longer names a look,
+and its crucible still draws as `powder`, the look of its sample). The 2D Equilibrium Rainbow Inquiry keeps
+`clear-liquid` for its bath.

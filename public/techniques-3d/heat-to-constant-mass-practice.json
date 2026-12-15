@@ -448,8 +448,7 @@
         "targetInstanceId": "crucible-with-lid-1",
         "massG": "{{config.sampleMassG}}",
         "massIsPlanTargetNotMeasurement": true,
-        "targetLabel": "Crucible containing the carbonate mixture",
-        "visualState": "powder"
+        "targetLabel": "Crucible containing the carbonate mixture"
       },
       "prerequisites": [],
       "stateChanges": [

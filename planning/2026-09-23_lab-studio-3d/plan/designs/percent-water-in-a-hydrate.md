@@ -163,3 +163,9 @@ record is false; `gap-heated-residue-contents.md` describes the runtime addition
 Update (answers of 2026-12-15): the runtime addition is built, with Emil's approval. The heating now leaves the
 crucible's hidden list holding 1.2785 g of copper(II) sulfate alone (the experiment's words `residueId`
 "copper-sulfate" and `residue` "Copper(II) sulfate").
+
+
+Update (answers of 2026-12-15, G11): the blue look is built. The vial of hydrate draws with the shared registry's new
+`blue-crystalline-solid` state, and the residue still draws near white (`heated-residue`), so the picture now shows the
+blue-to-white change. The predict step's sentence saying every solid draws alike is gone, and so is the teacher note's
+item about it. See `gap-blue-solid-look.md`.

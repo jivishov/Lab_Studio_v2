@@ -140,3 +140,8 @@ registry has no ice-water look. That is shared data, like G11, and is asked in `
 
 `compose-check.mjs`: 0 problems. The automatic player finishes the draft in 23 steps; its five warnings are the
 runtime's known accounting gap (M14) at each portion, which the shipped rainbow display has too.
+
+
+Update (answers of 2026-12-15, G11): the ice-water bath, in this experiment and in Cool an Equilibrium Mixture's own
+bench, draws with the shared registry's new `ice-water-bath` tint, a paler water than the hot bath. Ice is still not
+drawn; the teacher note says so. See `gap-blue-solid-look.md`.
