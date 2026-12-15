@@ -3,23 +3,23 @@
   "formatVersion": 1,
   "id": "equilibrium-rainbow-display-3d",
   "title": "Equilibrium Rainbow Display",
-  "description": "Make four equilibrium stocks, stress portions of each with concentration, removal, temperature and pressure changes, record the evidence, and set out a six-colour display from the tubes.",
+  "description": "Make three equilibrium stocks and pour out the teacher's cobalt-chloride stock, stress portions of each with concentration, removal, temperature and pressure changes, record the evidence, and set out a six-colour display from the tubes.",
   "audience": "Advanced high-school chemistry learners studying dynamic equilibrium, equilibrium expressions, and Le Châtelier responses.",
   "topic": "Equilibrium",
   "minutes": 30,
   "level": "Advanced",
   "learningGoals": [
     "Predict and explain qualitative equilibrium shifts caused by concentration, removal, temperature, and pressure-volume changes.",
-    "Prepare four of the source-stated stock systems with correct stated quantities, sequence, safety constraints, and approximation language.",
+    "Prepare three of the source-stated stock systems, and pour out the teacher's cobalt-chloride stock, with correct stated quantities, sequence, safety constraints, and approximation language.",
     "Distinguish observation from explanation and use color only as qualitative evidence for relative species changes.",
     "Design and defend a six-color display that uses red, orange, yellow, green, blue, and violet while maximizing distinct approved stress types."
   ],
   "safetyNotes": [
-    "Splash-proof goggles are mandatory. Wear gloves whenever you handle cobalt(II) chloride; for the other solutions the source procedure makes gloves optional.",
+    "Splash-proof goggles are mandatory. Wear gloves whenever you handle the cobalt(II) chloride stock; for the other solutions the source procedure makes gloves optional.",
     "Some solutions can cause skin burns and eye damage. Wash skin contact with copious water.",
-    "Turn off all flames before handling 95% ethanol.",
+    "Turn off all flames before handling the cobalt(II) chloride stock: it is made in 95% ethanol.",
     "12 M HCl requires teacher approval and small, dropwise additions while stirring. It causes severe skin burns and eye damage and may irritate the airways.",
-    "Cobalt(II) chloride may cause cancer, may damage fertility and is suspected of causing genetic damage. It may cause an allergic skin reaction, and asthma or breathing difficulty if its dust is breathed in. Wear gloves whenever you handle it, as the solid or in the stock, and tip the solid in gently so that no dust rises.",
+    "You handle cobalt(II) chloride only as the stock solution your teacher prepared, never as the solid, and always with gloves. Cobalt(II) chloride may cause cancer, may damage fertility and is suspected of causing genetic damage. It may cause an allergic skin reaction, and asthma or breathing difficulty if breathed in.",
     "Direct the syringe away from people and toward a wall or floor before changing pressure.",
     "Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
   ],
@@ -202,33 +202,18 @@
       }
     },
     {
-      "id": "ethanol-95",
+      "id": "cobalt-stock-bottle",
       "definitionId": "reagent-bottle",
-      "label": "95% ethanol",
+      "label": "Teacher-prepared cobalt-chloride stock",
       "location": "workbench",
       "contents": {
-        "kind": "liquid",
-        "label": "95% ethanol",
+        "kind": "solution",
+        "label": "Cobalt-chloride stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol",
         "solutes": [],
         "contamination": [],
         "wetState": "wet",
-        "visualState": "clear-liquid",
-        "volumeMl": 250
-      }
-    },
-    {
-      "id": "cocl2-solid",
-      "definitionId": "small-vial",
-      "label": "Solid CoCl2·6H2O",
-      "location": "shelf",
-      "contents": {
-        "kind": "solid",
-        "label": "Solid CoCl2·6H2O",
-        "massG": 10,
-        "solutes": [],
-        "contamination": [],
-        "wetState": "dry",
-        "visualState": "dry-solid"
+        "visualState": "equilibrium-violet",
+        "volumeMl": 100
       }
     },
     {
@@ -778,22 +763,23 @@
     },
     {
       "instanceId": "cobalt-stock",
-      "title": "Make the cobalt-chloride stock",
-      "part": "solid-equilibrium-mixture-3d",
+      "title": "Pour out the teacher's cobalt-chloride stock",
+      "part": "prepared-stock-3d",
       "items": {
-        "first-liquid-1": "ethanol-95",
-        "solid-reagent-1": "cocl2-solid",
+        "stock-bottle-1": "cobalt-stock-bottle",
         "graduated-cylinder-1": "cylinder-25ml",
         "stock-beaker-1": "beaker-cobalt-stock"
       },
       "values": {
-        "firstVolumeMl": 25,
-        "solidMassG": 2,
-        "mixtureLook": "equilibrium-violet"
+        "stockVolumeMl": 25
       },
-      "words": {
-        "mixtureLabel": "cobalt-chloride ethanol stock",
-        "mixNote": "Stir 2 g CoCl2·6H2O in 25 mL 95% ethanol with all flames off; the source notes a small amount of water in the ethanol."
+      "materials": {
+        "stock": {
+          "label": "Teacher-prepared cobalt-chloride stock",
+          "kind": "solution",
+          "visualState": "equilibrium-violet",
+          "solutes": []
+        }
       }
     },
     {
@@ -982,7 +968,7 @@
           "kind": "record",
           "id": "confirm-safety",
           "title": "Confirm required safety conditions",
-          "description": "Splash-proof goggles are on; burn and eye-damage hazards are recognized; all flames are off before 95% ethanol; the syringe will be directed away from people; small quantities and dropwise additions will be used; disposal remains instructor-configured.",
+          "description": "Splash-proof goggles are on; burn and eye-damage hazards are recognized; all flames are off before the cobalt-chloride stock in 95% ethanol; cobalt(II) chloride is handled only as the teacher's stock, with gloves; the syringe will be directed away from people; small quantities and dropwise additions will be used; disposal remains instructor-configured.",
           "tag": "required-safety",
           "input": {
             "inputMode": "choice",
@@ -996,7 +982,7 @@
           "kind": "record",
           "id": "choose-gloves",
           "title": "Record the optional glove choice",
-          "description": "Glove use is a student or instructor choice in the source procedure; goggles remain mandatory whether or not gloves are selected.",
+          "description": "For the other solutions glove use is a student or instructor choice in the source procedure; gloves are always worn for the cobalt(II) chloride stock, and goggles remain mandatory whether or not gloves are selected.",
           "tag": "optional-gloves",
           "input": {
             "inputMode": "choice",
@@ -1385,9 +1371,9 @@
     "predict-cobalt-stresses": "The forward reaction to the blue chloride complex is endothermic, so heating shifts it to blue; water is a product, so adding water shifts it back to pink; extra chloride from 12 M HCl shifts it to blue.",
     "check-bath-conditions": "I recorded the hot bath's temperature and its uncertainty as my teacher gave them. The glass thermometer stands in the bath, but its scale cannot be read on screen, so I did not read it myself.",
     "cobalt-record-equation-species": "[Co(H2O)6]2+ + 4Cl− ⇌ [CoCl4]2− + 6H2O. The hydrated complex is pink, the tetrachlorocobaltate(II) complex blue. In ethanol water is not the solvent, so it stays in the expression.",
-    "cobalt-record-stress-observation": "Stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol, violet. Hot bath (temperature): blue. Water (concentration): pink. 12 M HCl dropwise (concentration): blue. A 3 mL portion kept unstressed stayed violet.",
+    "cobalt-record-stress-observation": "The teacher's stock, 2 g CoCl2·6H2O in 25 mL 95% ethanol: violet. Hot bath (temperature): blue. Water (concentration): pink. 12 M HCl dropwise (concentration): blue. A 3 mL portion kept unstressed stayed violet.",
     "cobalt-record-explanation-order": "Heat favours the endothermic forward reaction: blue. Added water speeds the reverse reaction: pink. Added Cl− from the acid speeds the forward reaction: blue. The unstressed stock is violet, with both complexes present. In the pink tube the blue complex is below the pink; in the hot and acid tubes the pink is below the blue.",
-    "cobalt-record-method-uncertainty": "Stock as the source gives it, all flames off; 3 mL portions; the 12 M HCl dropwise with teacher approval. Uncertainty: the bath temperature, how long each tube stood, the drops of acid and colour by eye.",
+    "cobalt-record-method-uncertainty": "The teacher's stock, made as the source gives it; 25 mL poured out with all flames off; 3 mL portions; the 12 M HCl dropwise with teacher approval. Uncertainty: the bath temperature, how long each tube stood, the drops of acid and colour by eye.",
     "predict-soda-pressure": "Pulling the plunger back lowers the pressure, so CO2 leaves the solution, there is less carbonic acid and fewer hydronium ions, and methyl red shifts from red towards orange or yellow.",
     "soda-record-equation-species": "CO2(g) ⇌ CO2(aq); CO2(aq) + H2O(l) ⇌ H2CO3(aq) ⇌ H+(aq) + HCO3−(aq). Methyl red's acid form is red and its basic form yellow.",
     "soda-record-stress-observation": "20 mL cold soda water with 1 mL methyl red: red. 10 mL drawn into the syringe, gas expelled, valve closed; plunger pulled back and locked (pressure-volume): orange, then yellow-orange after shaking.",

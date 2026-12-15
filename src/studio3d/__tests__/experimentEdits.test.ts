@@ -394,7 +394,9 @@ describe("The parts library in experiment mode", () => {
       ["Equilibrium", ["equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
         "equilibrium-portion-3d", "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d",
         // S24-parts-2 (2026-12-14): Cool an Equilibrium Mixture.
-        "cool-trial-3d"]],
+        "cool-trial-3d",
+        // The answers of 2026-12-15: Measure Out a Prepared Stock.
+        "prepared-stock-3d"]],
       // The temperature and time pack (S19 pack 9, 2026-11-26).
       // S24-parts-1 (2026-12-14): Collect a Gas and Read its Volume.
       ["Kinetics", ["gas-collection-3d", "gas-volume-3d"]],
@@ -973,7 +975,9 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // added 6, 2 with a choice, as Collect a Gas in a Syringe: the acid's bottle and the weighing boat. S24-parts-2
     // (2026-12-14) added 11, 3 with a choice, as Heat and Reweigh a Carbonate Mixture: the solid's container and the
     // two recovery containers. Cool an Equilibrium Mixture added 4, none with a choice, as Heat an Equilibrium Mixture.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 125, all: 324 });
+    // The answers of 2026-12-15: Measure Out a Prepared Stock added 3, all with a choice, as Dissolve a Solid for an
+    // Equilibrium Mixture's: the bottle, the cylinder and the beaker.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 128, all: 327 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

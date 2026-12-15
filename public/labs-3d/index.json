@@ -2300,7 +2300,7 @@
   {
     "id": "equilibrium-rainbow-display-3d",
     "title": "Equilibrium Rainbow Display",
-    "description": "Make four equilibrium stocks, stress portions of each with concentration, removal, temperature and pressure changes, record the evidence, and set out a six-colour display from the tubes.",
+    "description": "Make three equilibrium stocks and pour out the teacher's cobalt-chloride stock, stress portions of each with concentration, removal, temperature and pressure changes, record the evidence, and set out a six-colour display from the tubes.",
     "file": "equilibrium-rainbow-display-3d.json",
     "parts": [
       {
@@ -2387,9 +2387,9 @@
       },
       {
         "instanceId": "cobalt-stock",
-        "techniqueId": "solid-equilibrium-mixture-3d",
-        "title": "Make the cobalt-chloride stock",
-        "techniqueTitle": "Dissolve a Solid for an Equilibrium Mixture"
+        "techniqueId": "prepared-stock-3d_b8482520",
+        "title": "Pour out the teacher's cobalt-chloride stock",
+        "techniqueTitle": "Measure Out a Prepared Stock"
       },
       {
         "instanceId": "cobalt-portion",
@@ -3496,7 +3496,7 @@
   {
     "id": "le-chatelier-cobalt-chloride",
     "title": "Le Chatelier's Principle with Cobalt Chloride",
-    "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, warming in a hot water bath, and cooling in an ice-water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
+    "description": "Pour out the teacher's violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, warming in a hot water bath, and cooling in an ice-water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
     "file": "le-chatelier-cobalt-chloride.json",
     "parts": [
       {
@@ -3511,9 +3511,9 @@
       },
       {
         "instanceId": "cobalt-stock",
-        "techniqueId": "solid-equilibrium-mixture-3d",
-        "title": "Make the cobalt-chloride stock",
-        "techniqueTitle": "Dissolve a Solid for an Equilibrium Mixture"
+        "techniqueId": "prepared-stock-3d_b8482520",
+        "title": "Pour out the teacher's stock",
+        "techniqueTitle": "Measure Out a Prepared Stock"
       },
       {
         "instanceId": "cobalt-portion",

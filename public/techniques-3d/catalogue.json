@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-7207189e",
+  "version": "catalogue-fnv1a-ec23b686",
   "parts": [
     {
       "schemaVersion": 1,
@@ -12288,6 +12288,160 @@
         "process/nodes/#cool-in-bath-node/description": "Stand the {{item.trial-tube-1}} in the {{item.cold-bath-1}} and watch its colour. {{word.stressNote}}",
         "process/nodes/#cool-in-bath-node/feedback/success": "Stand the test tube in the {{word.bath}} complete.",
         "process/nodes/#cool-in-bath-node/feedback/retry": "Review Stand the test tube in the {{word.bath}} and try again."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "prepared-stock",
+      "generic": true,
+      "title": "Measure Out a Prepared Stock",
+      "description": "A prepared stock measured from its bottle in a 25 mL cylinder and poured into a beaker.",
+      "family": "equilibrium",
+      "basedOn": "equilibrium-rainbow-inquiry",
+      "techniqueId": "prepared-stock-3d",
+      "file": "prepared-stock-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "stock-bottle-1",
+          "label": "the bottle of the prepared stock",
+          "excludes": [
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle starts with 100 mL"
+            }
+          ],
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "distilled-water-bottle",
+            "naoh-bottle",
+            "reagent-bottle",
+            "sample-bottle",
+            "sample-bottle-1l",
+            "volumetric-flask",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the 25 mL graduated cylinder",
+          "excludes": [
+            {
+              "kind": "graduated-cylinder-10ml",
+              "reason": "it holds 10 mL, and the student measures up to 25 mL in one go"
+            }
+          ],
+          "kind": "graduated-cylinder-25ml",
+          "allowedKinds": [
+            "graduated-cylinder",
+            "graduated-cylinder-25ml"
+          ]
+        },
+        {
+          "itemId": "stock-beaker-1",
+          "label": "the beaker the stock is poured into",
+          "excludes": [
+            {
+              "kind": "funnel-stand",
+              "reason": "a funnel holds no stock"
+            },
+            {
+              "kind": "polystyrene-cup-8oz",
+              "reason": "a foam cup is a calorimeter's, not a vessel to keep a stock in"
+            },
+            {
+              "kind": "hand-warmer-calorimeter",
+              "reason": "the calorimeter stand is fixed apparatus, not a beaker"
+            }
+          ],
+          "kind": "beaker-250ml",
+          "allowedKinds": [
+            "beaker-100ml",
+            "beaker-150ml",
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml",
+            "foam-cup-calorimeter",
+            "side-arm-filter-flask",
+            "volumetric-flask"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "stock",
+          "label": "the prepared stock",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "Cobalt chloride in ethanol",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "equilibrium-violet",
+            "volumeMl": 100
+          },
+          "items": [
+            "stock-bottle-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "stockVolumeMl",
+          "label": "Stock to measure",
+          "unit": "mL",
+          "min": 0,
+          "max": 25,
+          "help": "The shipped lab makes 25 mL of its cobalt-chloride stock: 2 g of CoCl2·6H2O in 25 mL of 95% ethanol.",
+          "valueType": "number",
+          "defaultValue": 25
+        }
+      ],
+      "needs": [],
+      "results": [],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "stockVolumeMl"
+          ]
+        },
+        {
+          "itemId": "stock-beaker-1",
+          "slots": [
+            "stockVolumeMl"
+          ]
+        }
+      ],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#stock-bottle-1/label": "{{material.stock}}",
+        "process/nodes/#measure-stock-node/description": "Measure {{config.stockVolumeMl}} mL of the {{item.stock-bottle-1}} in the {{item.graduated-cylinder-1}}; read the bottom of the meniscus at eye level.",
+        "process/nodes/#pour-stock-node/description": "Pour the measured stock into the {{item.stock-beaker-1}}."
       }
     }
   ]

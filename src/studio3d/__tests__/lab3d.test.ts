@@ -87,7 +87,8 @@ describe("D8 twins", () => {
     // and the hand warmer's three parts last. The fidelity review of S00-S20 (2026-11-27) adds Keep a Portion of an
     // Equilibrium Mixture's after Stress an Equilibrium Mixture's. S24-parts-1 (2026-12-14) adds Calculate from Earlier
     // Results', Standardize a Titrant against a Weighed Solid's and Collect a Gas and Read its Volume's last, and
-    // S24-parts-2 (2026-12-14) Heat a Solid to Constant Mass's and Cool an Equilibrium Mixture's after them.
+    // S24-parts-2 (2026-12-14) Heat a Solid to Constant Mass's and Cool an Equilibrium Mixture's after them; the answers of
+    // 2026-12-15 Measure Out a Prepared Stock's last.
     expect(twins.map((twin) => twin.id)).toEqual(["transfer-3d","hard-water-precipitation-3d", "filtration-3d", "drying-3d",
       "thermal-decomposition-mass-loss-3d", "paper-chromatography-water-3d", "paper-chromatography-propanol-3d", "hard-water-calculation-3d",
       "measuring-volume-3d", "weighing-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d",
@@ -100,7 +101,7 @@ describe("D8 twins", () => {
       "property-test-3d", "liquid-extraction-3d", "solvent-recovery-3d", "equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
       "equilibrium-portion-3d", "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d", "gas-collection-3d", "calorimeter-calibration-3d",
       "temperature-change-practice", "temperature-change-3d", "result-calculation-3d", "weighed-standard-titration-3d", "gas-volume-3d",
-      "heat-to-constant-mass-3d", "cool-trial-3d"]);
+      "heat-to-constant-mass-3d", "cool-trial-3d", "prepared-stock-3d"]);
     for (const twin of twins) {
       const raw = readRepoJson(`public/techniques-3d/${twin.file}`) as TechniqueDefinition;
       expect(validateTechniqueDefinition(raw).errors ?? []).toEqual([]);

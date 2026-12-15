@@ -162,13 +162,15 @@
       ]
     },
     "equilibrium-rainbow-display-3d": {
-      "studentsDo": "Students make four equilibrium stocks (bromothymol blue, iron-thiocyanate, cobalt chloride and soda water with methyl red), stress portions of each by adding reagents, heating and lowering the pressure, record their predictions and evidence, and set out a six-colour display in a rack.",
+      "studentsDo": "Students make three equilibrium stocks (bromothymol blue, iron-thiocyanate and soda water with methyl red) and measure out the teacher's cobalt chloride stock, stress portions of each by adding reagents, heating and lowering the pressure, record their predictions and evidence, and set out a six-colour display in a rack.",
       "leftOut": [
-        "Two of the six systems: the copper systems, which need ammonia and more bottles. The four systems kept still give all six colours."
+        "Two of the six systems: the copper systems, which need ammonia and more bottles. The four systems kept still give all six colours.",
+        "Making the stock from the solid: the teacher prepares it, 2 g of cobalt(II) chloride hexahydrate in 25 mL of 95% ethanol as the source makes it, and students handle cobalt(II) chloride only as this solution, with gloves."
       ],
       "sources": [
         "planning/2026-09-23_lab-studio-3d/evidence/C3D_S19_QUALITATIVE_EVIDENCE.md",
-        "planning/2026-09-23_lab-studio-3d/plan/reference/COVERAGE.md"
+        "planning/2026-09-23_lab-studio-3d/plan/reference/COVERAGE.md",
+        "scripts/practice3d/experiments/equilibrium-rainbow-display-3d.json"
       ]
     },
     "quick-ache-relief-3d": {
@@ -289,8 +291,9 @@
       ]
     },
     "le-chatelier-cobalt-chloride": {
-      "studentsDo": "Students write the cobalt(II) chloride equilibrium and predict how it responds, make a violet stock by dissolving 2 g of cobalt(II) chloride hexahydrate in 25 mL of 95% ethanol, keep a portion to compare, and, once the teacher approves, stress fresh portions by adding water, adding chloride as 12 M hydrochloric acid, warming in a hot water bath and cooling in an ice-water bath; they record what they see, explain each shift with Le Chatelier's principle, and decide whether the forward reaction takes in or gives out heat.",
+      "studentsDo": "Students write the cobalt(II) chloride equilibrium and predict how it responds, measure 25 mL of the teacher's violet stock (2 g of cobalt(II) chloride hexahydrate in 25 mL of 95% ethanol) into a beaker, keep a portion to compare, and, once the teacher approves, stress fresh portions by adding water, adding chloride as 12 M hydrochloric acid, warming in a hot water bath and cooling in an ice-water bath; they record what they see, explain each shift with Le Chatelier's principle, and decide whether the forward reaction takes in or gives out heat.",
       "leftOut": [
+        "Making the stock from the solid: the teacher prepares it, 2 g of cobalt(II) chloride hexahydrate in 25 mL of 95% ethanol as the source makes it, and students handle cobalt(II) chloride only as this solution, with gloves.",
         "Silver nitrate to remove chloride, which turns the mixture pink with a white precipitate: the trial makes no precipitate.",
         "Solid sodium chloride as a gentler source of chloride than 12 M hydrochloric acid.",
         "Reversing a stress, such as cooling the warmed tube: each trial is a fresh portion of the stock.",
@@ -299,7 +302,8 @@
       ],
       "sources": [
         "planning/2026-09-23_lab-studio-3d/plan/designs/le-chatelier-cobalt-chloride.md",
-        "planning/2026-09-23_lab-studio-3d/evidence/C3D_S24_BUILD_3_EVIDENCE.md"
+        "planning/2026-09-23_lab-studio-3d/evidence/C3D_S24_BUILD_3_EVIDENCE.md",
+        "scripts/practice3d/experiments/le-chatelier-cobalt-chloride.json"
       ]
     },
     "percent-water-in-a-hydrate": {

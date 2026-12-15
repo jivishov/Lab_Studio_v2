@@ -1,20 +1,20 @@
 {
   "id": "equilibrium-rainbow-display-3d",
   "title": "Equilibrium Rainbow Display",
-  "description": "Make four equilibrium stocks, stress portions of each with concentration, removal, temperature and pressure changes, record the evidence, and set out a six-colour display from the tubes.",
+  "description": "Make three equilibrium stocks and pour out the teacher's cobalt-chloride stock, stress portions of each with concentration, removal, temperature and pressure changes, record the evidence, and set out a six-colour display from the tubes.",
   "audience": "Advanced high-school chemistry learners studying dynamic equilibrium, equilibrium expressions, and Le Châtelier responses.",
   "learningGoals": [
     "Predict and explain qualitative equilibrium shifts caused by concentration, removal, temperature, and pressure-volume changes.",
-    "Prepare four of the source-stated stock systems with correct stated quantities, sequence, safety constraints, and approximation language.",
+    "Prepare three of the source-stated stock systems, and pour out the teacher's cobalt-chloride stock, with correct stated quantities, sequence, safety constraints, and approximation language.",
     "Distinguish observation from explanation and use color only as qualitative evidence for relative species changes.",
     "Design and defend a six-color display that uses red, orange, yellow, green, blue, and violet while maximizing distinct approved stress types."
   ],
   "safetyNotes": [
-    "Splash-proof goggles are mandatory. Wear gloves whenever you handle cobalt(II) chloride; for the other solutions the source procedure makes gloves optional.",
+    "Splash-proof goggles are mandatory. Wear gloves whenever you handle the cobalt(II) chloride stock; for the other solutions the source procedure makes gloves optional.",
     "Some solutions can cause skin burns and eye damage. Wash skin contact with copious water.",
-    "Turn off all flames before handling 95% ethanol.",
+    "Turn off all flames before handling the cobalt(II) chloride stock: it is made in 95% ethanol.",
     "12 M HCl requires teacher approval and small, dropwise additions while stirring. It causes severe skin burns and eye damage and may irritate the airways.",
-    "Cobalt(II) chloride may cause cancer, may damage fertility and is suspected of causing genetic damage. It may cause an allergic skin reaction, and asthma or breathing difficulty if its dust is breathed in. Wear gloves whenever you handle it, as the solid or in the stock, and tip the solid in gently so that no dust rises.",
+    "You handle cobalt(II) chloride only as the stock solution your teacher prepared, never as the solid, and always with gloves. Cobalt(II) chloride may cause cancer, may damage fertility and is suspected of causing genetic damage. It may cause an allergic skin reaction, and asthma or breathing difficulty if breathed in.",
     "Direct the syringe away from people and toward a wall or floor before changing pressure.",
     "Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
   ],
@@ -212,33 +212,18 @@
         }
       },
       {
-        "id": "ethanol-95",
+        "id": "cobalt-stock-bottle",
         "definitionId": "reagent-bottle",
-        "label": "95% ethanol",
+        "label": "Teacher-prepared cobalt-chloride stock",
         "location": "workbench",
         "contents": {
-          "kind": "liquid",
-          "label": "95% ethanol",
+          "kind": "solution",
+          "label": "Cobalt-chloride stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol",
           "solutes": [],
           "contamination": [],
           "wetState": "wet",
-          "visualState": "clear-liquid",
-          "volumeMl": 250
-        }
-      },
-      {
-        "id": "cocl2-solid",
-        "definitionId": "small-vial",
-        "label": "Solid CoCl2·6H2O",
-        "location": "shelf",
-        "contents": {
-          "kind": "solid",
-          "label": "Solid CoCl2·6H2O",
-          "massG": 10,
-          "solutes": [],
-          "contamination": [],
-          "wetState": "dry",
-          "visualState": "dry-solid"
+          "visualState": "equilibrium-violet",
+          "volumeMl": 100
         }
       },
       {
@@ -552,7 +537,7 @@
       "verb": "observe",
       "label": "Confirm required safety conditions",
       "parameters": {
-        "note": "Splash-proof goggles are on; burn and eye-damage hazards are recognized; all flames are off before 95% ethanol; the syringe will be directed away from people; small quantities and dropwise additions will be used; disposal remains instructor-configured.",
+        "note": "Splash-proof goggles are on; burn and eye-damage hazards are recognized; all flames are off before the cobalt-chloride stock in 95% ethanol; cobalt(II) chloride is handled only as the teacher's stock, with gloves; the syringe will be directed away from people; small quantities and dropwise additions will be used; disposal remains instructor-configured.",
         "tag": "required-safety",
         "inputMode": "choice",
         "inputLabel": "Confirm required safety conditions",
@@ -610,7 +595,7 @@
       "verb": "observe",
       "label": "Record the optional glove choice",
       "parameters": {
-        "note": "Glove use is a student or instructor choice in the source procedure; goggles remain mandatory whether or not gloves are selected.",
+        "note": "For the other solutions glove use is a student or instructor choice in the source procedure; gloves are always worn for the cobalt(II) chloride stock, and goggles remain mandatory whether or not gloves are selected.",
         "tag": "optional-gloves",
         "inputMode": "choice",
         "inputLabel": "Record the optional glove choice",
@@ -2362,7 +2347,7 @@
         "id": "confirm-safety-node",
         "type": "observation",
         "title": "Confirm required safety conditions",
-        "description": "Splash-proof goggles are on; burn and eye-damage hazards are recognized; all flames are off before 95% ethanol; the syringe will be directed away from people; small quantities and dropwise additions will be used; disposal remains instructor-configured.",
+        "description": "Splash-proof goggles are on; burn and eye-damage hazards are recognized; all flames are off before the cobalt-chloride stock in 95% ethanol; cobalt(II) chloride is handled only as the teacher's stock, with gloves; the syringe will be directed away from people; small quantities and dropwise additions will be used; disposal remains instructor-configured.",
         "actionId": "confirm-safety",
         "config": {},
         "validation": [
@@ -2383,7 +2368,7 @@
         "id": "choose-gloves-node",
         "type": "observation",
         "title": "Record the optional glove choice",
-        "description": "Glove use is a student or instructor choice in the source procedure; goggles remain mandatory whether or not gloves are selected.",
+        "description": "For the other solutions glove use is a student or instructor choice in the source procedure; gloves are always worn for the cobalt(II) chloride stock, and goggles remain mandatory whether or not gloves are selected.",
         "actionId": "choose-gloves",
         "config": {},
         "validation": [
@@ -3658,7 +3643,7 @@
     },
     {
       "instanceId": "cobalt-stock",
-      "techniqueId": "solid-equilibrium-mixture-3d",
+      "techniqueId": "prepared-stock-3d_b8482520",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -3674,9 +3659,9 @@
           "liquid-source": {
             "sourceInstances": [
               {
-                "sourceInstanceId": "first-liquid-1",
+                "sourceInstanceId": "stock-bottle-1",
                 "definitionId": "reagent-bottle",
-                "instanceId": "ethanol-95"
+                "instanceId": "cobalt-stock-bottle"
               }
             ]
           },
@@ -3697,22 +3682,11 @@
                 "instanceId": "beaker-cobalt-stock"
               }
             ]
-          },
-          "solid-reagent-source": {
-            "sourceInstances": [
-              {
-                "sourceInstanceId": "solid-reagent-1",
-                "definitionId": "small-vial",
-                "instanceId": "cocl2-solid"
-              }
-            ]
           }
         },
         "models": {},
         "configuration": {
-          "firstVolumeMl": 25,
-          "solidMassG": 2,
-          "mixtureLook": "equilibrium-violet"
+          "stockVolumeMl": 25
         }
       }
     },

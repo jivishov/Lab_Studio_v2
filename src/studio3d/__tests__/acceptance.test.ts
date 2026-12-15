@@ -96,12 +96,12 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     findings: ["k2", "k3", "k4", "u1", "u2", "u3", "u4"].flatMap((sample) =>
       [`warning vanishes water-${sample}--dispose-node`, `warning vanishes hexanes-${sample}--dispose-node`]),
   },
+  // Since the answers of 2026-12-15 the cobalt-chloride stock is the teacher's, poured out of its bottle (Measure Out a
+  // Prepared Stock, two steps where Dissolve a Solid took four). It holds no undissolved solid, so the portions no
+  // longer carry the known "appears" gap (M14) the solid stock gave each of them.
   "equilibrium-rainbow-display-3d": {
-    line: "ok   Equilibrium Rainbow Display (equilibrium-rainbow-display-3d): completes in 87 steps; 5 warnings",
-    findings: [
-      ...["cobalt-portion", "cobalt-hot", "cobalt-water", "cobalt-chloride"].map((trial) => `warning appears ${trial}--take-portion-node`),
-      "warning heavy-bench -",
-    ],
+    line: "ok   Equilibrium Rainbow Display (equilibrium-rainbow-display-3d): completes in 85 steps; 1 warning",
+    findings: ["warning heavy-bench -"],
   },
   "quick-ache-relief-3d": {
     line: "ok   Separating the Components of Quick Ache Relief (quick-ache-relief-3d): completes in 122 steps; 1 warning",
@@ -132,11 +132,12 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     findings: unchecked(18),
   },
   "molar-volume-of-hydrogen": { line: "ok   Molar Volume of Hydrogen (molar-volume-of-hydrogen): completes in 21 steps", findings: [] },
-  // The rainbow display's cobalt parts, with the same known "appears" gap (M14) where each portion is poured; the cold
-  // trial (G8) added by S24-build-3.
+  // The rainbow display's cobalt parts; the cold trial (G8) added by S24-build-3. Since the answers of 2026-12-15 the
+  // stock is the teacher's, poured out of its bottle, as in the rainbow display: two steps fewer, and no "appears"
+  // gap (M14) at the portions, since the stock holds no undissolved solid.
   "le-chatelier-cobalt-chloride": {
-    line: "ok   Le Chatelier's Principle with Cobalt Chloride (le-chatelier-cobalt-chloride): completes in 23 steps; 5 warnings",
-    findings: ["cobalt-portion", "cobalt-water", "cobalt-chloride", "cobalt-hot", "cobalt-cold"].map((trial) => `warning appears ${trial}--take-portion-node`),
+    line: "ok   Le Chatelier's Principle with Cobalt Chloride (le-chatelier-cobalt-chloride): completes in 21 steps",
+    findings: [],
   },
   // S24-build-3, design batch 2, with Heat a Solid to Constant Mass (G6) and Calculate from Earlier Results (G1).
   "percent-water-in-a-hydrate": { line: "ok   Percent Water in a Hydrate (percent-water-in-a-hydrate): completes in 41 steps", findings: [] },
@@ -756,6 +757,24 @@ const PARTS: Record<string, ExpectedPart> = {
   ], "completes in 35 steps", []),
   // S24-parts-2 (2026-12-14): Cool an Equilibrium Mixture, Heat an Equilibrium Mixture's trial in an ice-water bath.
   ...eachKind("ok", "Cool an Equilibrium Mixture", "cool-trial-3d", [], "completes in 3 steps", []),
+  // The answers of 2026-12-15: Measure Out a Prepared Stock, Dissolve a Solid's measure and pour with no solid, and
+  // its offers.
+  ...eachKind("ok", "Measure Out a Prepared Stock", "prepared-stock-3d", [
+    "stock-bottle-1 as distilled-water-bottle",
+    "stock-bottle-1 as naoh-bottle",
+    "stock-bottle-1 as sample-bottle",
+    "stock-bottle-1 as sample-bottle-1l",
+    "stock-bottle-1 as volumetric-flask",
+    "stock-bottle-1 as wash-bottle",
+    "graduated-cylinder-1 as graduated-cylinder",
+    "stock-beaker-1 as beaker-100ml",
+    "stock-beaker-1 as beaker-150ml",
+    "stock-beaker-1 as erlenmeyer-flask-125ml",
+    "stock-beaker-1 as erlenmeyer-flask-250ml",
+    "stock-beaker-1 as foam-cup-calorimeter",
+    "stock-beaker-1 as side-arm-filter-flask",
+    "stock-beaker-1 as volumetric-flask",
+  ], "completes in 2 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

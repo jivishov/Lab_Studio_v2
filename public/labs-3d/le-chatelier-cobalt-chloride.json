@@ -1,7 +1,7 @@
 {
   "id": "le-chatelier-cobalt-chloride",
   "title": "Le Chatelier's Principle with Cobalt Chloride",
-  "description": "Make a violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, warming in a hot water bath, and cooling in an ice-water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
+  "description": "Pour out the teacher's violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, warming in a hot water bath, and cooling in an ice-water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
   "audience": "General chemistry students studying dynamic equilibrium and Le Chatelier's principle",
   "learningGoals": [
     "Write the cobalt(II) chloride equilibrium and say which side is pink and which is blue",
@@ -10,16 +10,15 @@
     "Keep an unstressed portion to compare each trial against"
   ],
   "safetyNotes": [
-    "Splash-proof goggles are mandatory. Wear gloves whenever you handle cobalt(II) chloride; for the other solutions the source procedure makes gloves optional.",
+    "Splash-proof goggles are mandatory. Wear gloves whenever you handle the cobalt(II) chloride stock; for the other solutions the source procedure makes gloves optional.",
     "Some solutions can cause skin burns and eye damage. Wash skin contact with copious water.",
-    "Turn off all flames before handling 95% ethanol. The hot water bath is heated on a hot plate, never over a flame.",
+    "Turn off all flames before handling the cobalt(II) chloride stock: it is made in 95% ethanol. The hot water bath is heated on a hot plate, never over a flame.",
     "12 M HCl requires teacher approval and small, dropwise additions while stirring. It causes severe skin burns and eye damage and may irritate the airways.",
-    "Cobalt(II) chloride may cause cancer, may damage fertility and is suspected of causing genetic damage. It may cause an allergic skin reaction, and asthma or breathing difficulty if its dust is breathed in. Wear gloves whenever you handle it, as the solid or in the stock, and tip the solid in gently so that no dust rises. Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
+    "You handle cobalt(II) chloride only as the stock solution your teacher prepared, never as the solid, and always with gloves. Cobalt(II) chloride may cause cancer, may damage fertility and is suspected of causing genetic damage. It may cause an allergic skin reaction, and asthma or breathing difficulty if breathed in. Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
   ],
   "equipment": [
     "graduated-cylinder-25ml",
     "reagent-bottle",
-    "small-vial",
     "dropper-bottle",
     "beaker-250ml",
     "thermometer",
@@ -43,33 +42,18 @@
         }
       },
       {
-        "id": "ethanol-95",
+        "id": "cobalt-stock-bottle",
         "definitionId": "reagent-bottle",
-        "label": "95% ethanol",
+        "label": "Teacher-prepared cobalt-chloride stock",
         "location": "workbench",
         "contents": {
-          "kind": "liquid",
-          "label": "95% ethanol",
+          "kind": "solution",
+          "label": "Cobalt-chloride stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol",
           "solutes": [],
           "contamination": [],
           "wetState": "wet",
-          "visualState": "clear-liquid",
-          "volumeMl": 250
-        }
-      },
-      {
-        "id": "cocl2-solid",
-        "definitionId": "small-vial",
-        "label": "Solid CoCl2·6H2O",
-        "location": "shelf",
-        "contents": {
-          "kind": "solid",
-          "label": "Solid CoCl2·6H2O",
-          "massG": 10,
-          "solutes": [],
-          "contamination": [],
-          "wetState": "dry",
-          "visualState": "dry-solid"
+          "visualState": "equilibrium-violet",
+          "volumeMl": 100
         }
       },
       {
@@ -242,7 +226,7 @@
       "verb": "observe",
       "label": "Confirm required safety conditions",
       "parameters": {
-        "note": "Splash-proof goggles are on; all flames are off before 95% ethanol is opened; the 12 M HCl will be added in small, dropwise portions; disposal is your teacher's.",
+        "note": "Splash-proof goggles are on; all flames are off before the stock in 95% ethanol is opened; cobalt(II) chloride is handled only as the teacher's stock, with gloves; the 12 M HCl will be added in small, dropwise portions; disposal is your teacher's.",
         "tag": "confirm-safety-recorded",
         "inputMode": "choice",
         "inputLabel": "Confirm required safety conditions",
@@ -700,7 +684,7 @@
         "id": "confirm-safety-node",
         "type": "observation",
         "title": "Confirm required safety conditions",
-        "description": "Splash-proof goggles are on; all flames are off before 95% ethanol is opened; the 12 M HCl will be added in small, dropwise portions; disposal is your teacher's.",
+        "description": "Splash-proof goggles are on; all flames are off before the stock in 95% ethanol is opened; cobalt(II) chloride is handled only as the teacher's stock, with gloves; the 12 M HCl will be added in small, dropwise portions; disposal is your teacher's.",
         "actionId": "confirm-safety",
         "config": {},
         "validation": [
@@ -929,7 +913,7 @@
   "techniqueInstances": [
     {
       "instanceId": "cobalt-stock",
-      "techniqueId": "solid-equilibrium-mixture-3d",
+      "techniqueId": "prepared-stock-3d_b8482520",
       "version": "1.0.0",
       "bindings": {
         "equipment": {
@@ -945,9 +929,9 @@
           "liquid-source": {
             "sourceInstances": [
               {
-                "sourceInstanceId": "first-liquid-1",
+                "sourceInstanceId": "stock-bottle-1",
                 "definitionId": "reagent-bottle",
-                "instanceId": "ethanol-95"
+                "instanceId": "cobalt-stock-bottle"
               }
             ]
           },
@@ -968,22 +952,11 @@
                 "instanceId": "beaker-cobalt-stock"
               }
             ]
-          },
-          "solid-reagent-source": {
-            "sourceInstances": [
-              {
-                "sourceInstanceId": "solid-reagent-1",
-                "definitionId": "small-vial",
-                "instanceId": "cocl2-solid"
-              }
-            ]
           }
         },
         "models": {},
         "configuration": {
-          "firstVolumeMl": 25,
-          "solidMassG": 2,
-          "mixtureLook": "equilibrium-violet"
+          "stockVolumeMl": 25
         }
       }
     },

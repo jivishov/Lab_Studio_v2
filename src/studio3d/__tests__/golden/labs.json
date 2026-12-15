@@ -105,11 +105,11 @@
     "endState": "32ab97326869f3a10e1aca2a9d8790a4d2f4397c1d98829d96acb6f244c60bc2"
   },
   "equilibrium-rainbow-display-3d": {
-    "sha256": "7b511f50605f000987d6d74e8c3a6781ba3ebf80acd4af04d2d1386884c17bd0",
-    "steps": 87,
-    "benchItems": 35,
-    "completedSteps": 87,
-    "endState": "1b23e139a751b012961ab2a9e3395cbebd9adfefbdf975bda29bc60c46b9137b"
+    "sha256": "da761a193cded5e6cf92781aacca599653fb27e9bd048034bd81478004c0f809",
+    "steps": 85,
+    "benchItems": 34,
+    "completedSteps": 85,
+    "endState": "58df4e14448ab0399bc55e412204735c33d6e77a01f136e1bb0a0404bff32de3"
   },
   "quick-ache-relief-3d": {
     "sha256": "3f202b48efac433df25c02b0f055b1541af6716fb8edb534ca44106121c0fe7a",
@@ -182,11 +182,11 @@
     "endState": "fc72bb9e373bdfd57daee0de4b4ed387a070829b103caff9e83495bd6820348e"
   },
   "le-chatelier-cobalt-chloride": {
-    "sha256": "ffdba3744548b1f84f3bfe3761d832f33cf92cdc0df9ec79ae5aed3cb4f086ad",
-    "steps": 23,
-    "benchItems": 14,
-    "completedSteps": 23,
-    "endState": "c86917c475d5fad7f354a480ed838b115b3a722d7e9a3d724c37fbd9dfec2b33"
+    "sha256": "3787081fc8f84a964c2752d6eefddd4b9830f1346883c15cac86c2e2f999e431",
+    "steps": 21,
+    "benchItems": 13,
+    "completedSteps": 21,
+    "endState": "a8adad3ca6d7c866265429752f69c5fee7e98f4a9976bc6c0b728a2c6ca2e6bf"
   },
   "percent-water-in-a-hydrate": {
     "sha256": "234f0bea8fc1f479b2772a957e32fd03be2f4ab1f71316ae0100dd9dc9010313",

@@ -145,3 +145,30 @@ runtime's known accounting gap (M14) at each portion, which the shipped rainbow 
 Update (answers of 2026-12-15, G11): the ice-water bath, in this experiment and in Cool an Equilibrium Mixture's own
 bench, draws with the shared registry's new `ice-water-bath` tint, a paler water than the hot bath. Ice is still not
 drawn; the teacher note says so. See `gap-blue-solid-look.md`.
+
+## Update (answers of 2026-12-15): the teacher's stock
+
+Emil answered the fidelity review's question on the cobalt stock (F9): "For cobalt chloride, it should experiments in
+both experiments, student should use the teacher's stock solution." Students no longer make the stock from the solid,
+here or in the Equilibrium Rainbow Display.
+
+- **The bottle.** The bench has a reagent bottle, "Teacher-prepared cobalt-chloride stock", holding "Cobalt-chloride
+  stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol". That is the stock the old make-the-stock step made, from the shipped 2D
+  lab's numbers. The bottle holds 100 mL, as the equilibrium parts' bottles start; that is an amount on the bench, not
+  a concentration. The solid's vial and the 95% ethanol bottle leave the bench; nothing else used them.
+- **The part.** Part 1 is now Measure Out a Prepared Stock (`prepared-stock-3d`), new in the parts library: Dissolve a
+  Solid's measure and pour with no solid, 25 mL of the stock in the 25 mL cylinder poured into the stock beaker. The
+  portions and trials still take the stock from that beaker. A new part was needed for two reasons:
+  - the trial parts take their portions from a 250 mL beaker only (the shared role registry's
+    "equilibrium-mixture-source" allows that beaker or the syringe);
+  - no library part poured one liquid into a beaker on its own. Transfer Liquid rinses the cylinder in with water,
+    which would turn the ethanol stock pink.
+- **Safety.** Notes 1, 3 and 5 and the safety confirmation now say that students handle cobalt(II) chloride only as
+  the teacher's stock solution, never the solid, and always with gloves. Note 5 keeps the full hazards: cancer,
+  fertility, genetic damage, skin allergy and asthma. Note 3 keeps the flames off, since the stock is in 95% ethanol.
+  The safety text above is the design's original and is superseded by the shipped notes.
+- **The draft.** `le-chatelier-cobalt-chloride.experiment.json` is brought into line with the shipped experiment: its
+  description, bench, first part, safety notes 1, 3 and 5 and safety confirmation are the shipped ones.
+- **Checks.** `compose-check.mjs` on the draft: 0 problems. The automatic player finishes the shipped experiment in
+  21 steps, two fewer than before, with no warning. The stock holds no undissolved solid, so the portions no longer
+  carry the known "appears" gap (M14).

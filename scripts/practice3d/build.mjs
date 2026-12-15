@@ -111,6 +111,8 @@ const TWINS = [
   { module: "./parts/heatToConstantMass.mjs", basedOn: "thermal-decomposition-mass-loss" },
   // S24-parts-2 (2026-12-14): Cool an Equilibrium Mixture (gap G8 of the second design batch).
   { module: "./parts/coolTrial.mjs", basedOn: "equilibrium-rainbow-inquiry" },
+  // The answers of 2026-12-15: Measure Out a Prepared Stock, the teacher's cobalt-chloride stock poured out.
+  { module: "./parts/preparedStock.mjs", basedOn: "equilibrium-rainbow-inquiry" },
 ];
 
 /** The 3D experiments, in the order the switcher's Experiments group shows them: each a document, `experiments/<id>.json`. */

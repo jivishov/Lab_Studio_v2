@@ -106,6 +106,8 @@ describe("the parts library", () => {
       "heat-to-constant-mass generic",
       // S24-parts-2: Cool an Equilibrium Mixture.
       "cool-trial generic",
+      // The answers of 2026-12-15: Measure Out a Prepared Stock.
+      "prepared-stock generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -180,8 +182,8 @@ describe("the parts library", () => {
     // default (test triage, 2026-11-28, group 9). S24-parts-1 (2026-12-14) two: Calculate from Earlier Results' default
     // and its preset; and one each: the defaults of Standardize a Titrant against a Weighed Solid and of Collect a Gas
     // and Read its Volume. S24-parts-2 (2026-12-14) two: Heat a Solid to Constant Mass's default and its preset; and
-    // one: Cool an Equilibrium Mixture's default.
-    expect(techniques).toHaveLength(87);
+    // one: Cool an Equilibrium Mixture's default. The answers of 2026-12-15 one: Measure Out a Prepared Stock's default.
+    expect(techniques).toHaveLength(88);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);
