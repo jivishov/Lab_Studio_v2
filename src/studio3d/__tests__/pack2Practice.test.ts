@@ -110,6 +110,9 @@ describe("Pack 2 3D practice versions", () => {
     expect(flowAt(wrong).canSubmitCalculation).toBe(true);
     const corrected = answer(wrong, "0.150");
     expect(corrected.calculations.find((entry) => entry.id === "precipitate-mass")?.passed).toBe(true);
+    // The record and the notebook carry the step's unit, grams (S12 4, Emil's answers of 2026-12-15).
+    expect(corrected.calculations.find((entry) => entry.id === "precipitate-mass")?.unit).toBe("g");
+    expect(corrected.notebook.filter((entry) => entry.tags.includes("precipitate-mass")).at(-1)?.value).toMatch(/^0\.15\d* g$/);
     expect(corrected.completedNodes).toContain(node.id);
     expect(flowAt(corrected).canSubmitCalculation).toBe(false);
   });

@@ -1,0 +1,396 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "molar-volume-of-hydrogen",
+  "title": "Molar Volume of Hydrogen",
+  "description": "Weigh a piece of magnesium ribbon, react it with hydrochloric acid in a flask connected to a gas syringe, read the volume of hydrogen, and work out the volume one mole of hydrogen takes up.",
+  "audience": "Introductory chemistry students",
+  "learningGoals": [
+    "Weigh a small metal sample to 0.0001 g",
+    "Collect a gas in a gas syringe and read its volume",
+    "Use the balanced equation to find the moles of gas",
+    "Work out a molar volume and compare it with the ideal gas value"
+  ],
+  "safetyNotes": [
+    "Wear eye protection.",
+    "Hydrochloric acid irritates skin and eyes: rinse any splash with plenty of water and tell your teacher.",
+    "The reaction makes hydrogen, which burns: keep flames and sparks away from the bench.",
+    "Stopper the flask at once after the magnesium goes in, and do not hold the syringe plunger back.",
+    "Pour the spent acid into the waste container your teacher names."
+  ],
+  "bench": [
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "gas-syringe-1",
+      "definitionId": "gas-syringe",
+      "label": "Gas syringe on its stand",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "reaction-flask-1",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Reaction flask",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "delivery-stopper-1",
+      "definitionId": "rubber-stopper-delivery-tube",
+      "label": "Stopper with delivery tube",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "acid-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "1.0 M hydrochloric acid",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "1.0 M hydrochloric acid",
+        "solutes": [
+          {
+            "id": "hydrochloric-acid",
+            "label": "Hydrochloric acid",
+            "amount": 0.3,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 300,
+        "concentration": {
+          "value": 1.0,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder",
+      "label": "Graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "weigh-boat-1",
+      "definitionId": "weigh-boat",
+      "label": "Weighing boat",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "magnesium-jar-1",
+      "definitionId": "reagent-bottle",
+      "label": "Magnesium ribbon, cut",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Magnesium ribbon",
+        "solutes": [
+          {
+            "id": "magnesium",
+            "label": "Magnesium ribbon",
+            "amount": 2,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "metal-ribbon",
+        "massG": 2
+      }
+    },
+    {
+      "id": "spatula-1",
+      "definitionId": "spatula",
+      "label": "Spatula",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "weigh-magnesium",
+      "part": "weighing-3d",
+      "title": "Weigh the magnesium",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "magnesium-jar-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "magnesiumMassG"
+        }
+      },
+      "words": {
+        "solid": "magnesium ribbon"
+      }
+    },
+    {
+      "instanceId": "collect-hydrogen",
+      "part": "gas-volume-3d",
+      "title": "Collect the hydrogen and read its volume",
+      "items": {
+        "gas-syringe-1": "gas-syringe-1",
+        "reaction-flask-1": "reaction-flask-1",
+        "delivery-stopper-1": "delivery-stopper-1",
+        "acid-bottle-1": "acid-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "weigh-boat-1": "weigh-boat-1"
+      },
+      "values": {
+        "acidVolumeMl": 50,
+        "seriesLabel": "Hydrogen volume"
+      },
+      "models": {
+        "marble-gas-syringe-model": "hydrogen-model"
+      },
+      "words": {
+        "solid": "magnesium ribbon",
+        "gas": "H2"
+      },
+      "materials": {
+        "acid": {
+          "label": "1.0 M hydrochloric acid",
+          "kind": "solution",
+          "visualState": "clear-liquid",
+          "solutes": [
+            {
+              "id": "hydrochloric-acid",
+              "label": "Hydrochloric acid",
+              "amount": 0.3,
+              "unit": "mol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instanceId": "molar-volume",
+      "part": "result-calculation-3d",
+      "title": "Work out the molar volume",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "weigh-magnesium",
+            "output": "solid-mass"
+          }
+        },
+        "secondMeasurementId": {
+          "from": {
+            "part": "collect-hydrogen",
+            "output": "final-gas-volume"
+          }
+        },
+        "calculationTolerance": 0.05
+      },
+      "words": {
+        "step": "Work out the molar volume of hydrogen",
+        "question": "Mg + 2 HCl → MgCl2 + H2: one mole of hydrogen for each mole of magnesium. Moles of magnesium = its mass in grams ÷ 24.305 g/mol. Molar volume = the final gas volume in mL ÷ 1000 ÷ those moles, in L/mol. Enter it.",
+        "inputLabel": "Molar volume of hydrogen (L/mol)",
+        "done": "The molar volume is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "input": "volume"
+                },
+                {
+                  "number": 1000
+                }
+              ]
+            },
+            {
+              "op": "div",
+              "args": [
+                {
+                  "input": "mass"
+                },
+                {
+                  "constant": "magnesiumMolarMass"
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": {
+          "mass": {
+            "need": "firstMeasurementId",
+            "label": "the magnesium's mass"
+          },
+          "volume": {
+            "need": "secondMeasurementId",
+            "label": "the final volume of hydrogen"
+          }
+        },
+        "constants": {
+          "magnesiumMolarMass": {
+            "value": 24.305,
+            "label": "Molar mass of magnesium (g/mol)",
+            "source": "IUPAC atomic weights of the elements 2007: Mg 24.3050, the table src/studio3d/chemistry/atomicMasses.json is drawn from"
+          }
+        },
+        "unit": "L/mol"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "safety",
+      "title": "Safety first",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "safety-ppe",
+          "title": "Put on goggles",
+          "description": "Goggles go on before you pour the acid. Hydrogen burns: no flames on the bench."
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "title": "Compare and clean up",
+      "after": "molar-volume",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "compare",
+          "title": "Compare with the ideal gas",
+          "description": "An ideal gas at 25 °C and 101.325 kPa takes up 24.47 L/mol. Say how close your value is and one reason it differs.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "How your value compares, and why"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "clean-up",
+          "title": "Clean up",
+          "description": "Let any magnesium finish reacting. Pour the spent acid into the waste beaker your teacher names, and rinse the flask."
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "magnesiumMassG",
+      "label": "Magnesium to weigh (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 0.04,
+      "min": 0.02,
+      "max": 0.08,
+      "help": "0.0400 g of magnesium gives 40.3 mL of hydrogen at 25 °C and 101.325 kPa. The readings come from a model made for 0.0400 g and do not follow another mass, so the shipped experiment has no such field (the fidelity review of 2026-12-14, F2)."
+    }
+  ],
+  "rules": [],
+  "kineticsModels": [
+    {
+      "id": "hydrogen-model",
+      "type": "gasSyringe",
+      "timepointsS": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60
+      ],
+      "baseMaxVolumeMl": 40.26,
+      "baseRateConstant": 0.055,
+      "readingStepMl": 1,
+      "defaultVariable": "acidConcentration",
+      "controlled": {
+        "acidVolumeMl": 50,
+        "marbleMassG": 0.04,
+        "acidConcentrationM": 1,
+        "chipSize": "medium",
+        "temperatureC": 25
+      },
+      "conditions": [
+        {
+          "id": "guided-configuration",
+          "label": "1.0 M HCl",
+          "variable": "acidConcentration",
+          "acidConcentrationM": 1,
+          "chipSize": "medium",
+          "temperatureC": 25,
+          "rateFactor": 2
+        }
+      ]
+    }
+  ]
+}

@@ -127,6 +127,26 @@ describe("the starting bench's item inspector", () => {
     expect(calls).toEqual([["reagent-beaker-1", true], ["reagent-beaker-1", false]]);
   });
 
+  it("puts a shelf item on the bench in a spot the bench's plan picks (S11 friction 11)", () => {
+    // The wash bottle starts on the bench; the only way to put it there was to drag its shelf card in the Starting
+    // bench view and then let the bench place it.
+    const shelved = withItem("wash-bottle-1", (instance) => ({ ...instance, location: "shelf", x: 120, y: 40 }));
+    const { source, writes } = sourceFor(shelved);
+    render(<StartingItemInspector source={source} instanceId="wash-bottle-1" />);
+    expect(screen.queryByRole("button", { name: "Return to shelf" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Put on the bench" }));
+    expect(writes).toHaveLength(1);
+    expect(writes[0][0]).toBe("Put Wash bottle on the bench");
+    const { x: _x, y: _y, ...unplaced } = source.authored("wash-bottle-1")!;
+    expect(writes[0][1]).toEqual({ ...unplaced, location: "workbench" });
+    cleanup();
+
+    // An item on the bench offers the way back to the shelf instead.
+    render(<StartingItemInspector source={sourceFor().source} instanceId="wash-bottle-1" />);
+    expect(screen.queryByRole("button", { name: "Put on the bench" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Return to shelf" })).toBeTruthy();
+  });
+
   it("has nothing to give back for an item the bench's plan already places", () => {
     const { source } = sourceFor();
     render(<StartingItemInspector source={source} instanceId="drying-oven-1" />);

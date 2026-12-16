@@ -1,3 +1,4 @@
+import { printedLabels } from "../common.mjs";
 import { REAGENT, STOCK, TUBE, equilibriumPart, item, liquid, portion, reagentStress, stressSettings, stressSlots, stressWords } from "./equilibriumSteps.mjs";
 
 /**
@@ -35,7 +36,7 @@ const built = equilibriumPart({
   jobs: [
     { itemId: STOCK, label: "the beaker of stock" },
     { itemId: TUBE, label: "the trial's test tube" },
-    { itemId: REAGENT, label: "the reagent added as the stress" },
+    { itemId: REAGENT, label: "the reagent added as the stress", excludes: printedLabels("unknown-acid-bottle") },
   ],
   words: stressWords("acid-stressed bromothymol blue trial",
     "The acid trial is recorded as a qualitative indicator-equilibrium shift; the simulator does not assign an endpoint volume or exact species concentration."),

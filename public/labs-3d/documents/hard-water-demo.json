@@ -5,6 +5,9 @@
   "title": "Determine Water Hardness",
   "description": "Measure a hard-water sample, precipitate its calcium as calcium carbonate, filter, dry and weigh the solid, and calculate the hardness in mg/L as CaCO3.",
   "audience": "Introductory chemistry students",
+  "topic": "Stoichiometry and gravimetry",
+  "minutes": 20,
+  "level": "Introductory",
   "learningGoals": [
     "Measure a liquid sample with a graduated cylinder",
     "Transfer it completely into a beaker",
@@ -372,9 +375,7 @@
         "reagentVolumeMl": {
           "setup": "reagentVolumeMl"
         },
-        "precipitateMassG": {
-          "setup": "precipitateMassG"
-        },
+        "precipitateMassG": 0.0075,
         "precipitateObservation": {
           "setup": "precipitateObservation"
         },
@@ -496,16 +497,6 @@
       "min": 3,
       "max": 140,
       "help": "Added in three equal portions while stirring."
-    },
-    {
-      "id": "precipitateMassG",
-      "label": "Precipitate mass (the model's value)",
-      "unit": "g",
-      "kind": "number",
-      "defaultValue": 0.0075,
-      "min": 0.0001,
-      "max": 5,
-      "help": "The calcium carbonate the sample gives. It is never shown to the student as a measurement."
     },
     {
       "id": "precipitateObservation",

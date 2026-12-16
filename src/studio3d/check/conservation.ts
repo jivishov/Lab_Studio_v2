@@ -136,7 +136,16 @@ export const isDeclaredChange = (action: ActionDefinition | undefined, change: L
   // CO2 + H2O): the crucible's solid shrinks, any "sodium-bicarbonate" it lists goes, and the residue is named as
   // sodium carbonate in grams (the reducer's heat-crucible branch). The gas leaves the bench, so the loss is real (the
   // fidelity review of S00-S20, M14, 2026-11-27; before, Heat and Reweigh warned of it at "Heat the mixture").
+  // A step that names the substance the residue is (`residueSoluteId`, the runtime's heated-residue settings, approved
+  // on 2026-12-15) leaves the crucible holding that substance alone: whatever it listed goes, and the named substance
+  // appears in grams, as a hydrate's water leaves its anhydrous salt (CuSO4·5H2O -> CuSO4 + 5 H2O).
   if (action.parameters.benchOperation === "heat-crucible" && action.parameters.residueMassG !== undefined) {
+    const residueSoluteId = action.parameters.residueSoluteId;
+    if (typeof residueSoluteId === "string" && residueSoluteId.trim()) {
+      return (change.key === "solid" && change.amount < 0)
+        || (change.key.startsWith("dissolved:") && change.amount < 0)
+        || (change.key === `dissolved:${residueSoluteId}:g` && change.amount > 0);
+    }
     return (change.key === "solid" && change.amount < 0)
       || (change.key === "dissolved:sodium-bicarbonate:g" && change.amount < 0)
       || (change.key === "dissolved:sodium-carbonate:g" && change.amount > 0);

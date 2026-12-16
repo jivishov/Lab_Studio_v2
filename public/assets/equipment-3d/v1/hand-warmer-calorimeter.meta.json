@@ -1,0 +1,115 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "hand-warmer-calorimeter",
+  "model": "hand-warmer-calorimeter.glb",
+  "thumbnail": "thumbs/hand-warmer-calorimeter.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 210.0,
+      "depth": 380.0
+    },
+    "grip": {
+      "heightMm": 260.0
+    },
+    "graduations": null,
+    "displays": [],
+    "states": {},
+    "abilities": [
+      "side-station"
+    ],
+    "fill": {
+      "innerProfileMm": [
+        [
+          0.0,
+          136.12
+        ],
+        [
+          25.4,
+          136.12
+        ],
+        [
+          37.84,
+          214.62
+        ]
+      ],
+      "capacityMl": 237,
+      "meniscus": "concave"
+    },
+    "anchors": {
+      "hand-warmer-stirrer-base": {
+        "positionMm": [
+          0.0,
+          -45.0,
+          12.0
+        ]
+      },
+      "hand-warmer-cup-support-ring": {
+        "positionMm": [
+          0.0,
+          0.0,
+          121.0
+        ]
+      },
+      "hand-warmer-inner-cup-nest": {
+        "positionMm": [
+          0.0,
+          0.0,
+          133.62
+        ]
+      },
+      "hand-warmer-cover-seat": {
+        "positionMm": [
+          0.0,
+          0.0,
+          215.62
+        ]
+      },
+      "hand-warmer-probe-hole": {
+        "positionMm": [
+          16.0,
+          0.0,
+          144.12
+        ]
+      },
+      "hand-warmer-stir-bar-well": {
+        "positionMm": [
+          0.0,
+          0.0,
+          136.12
+        ]
+      }
+    }
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -105.0,
+        -190.0,
+        0.0
+      ],
+      "max": [
+        105.0,
+        190.0,
+        512.0
+      ]
+    },
+    "triangles": 5292,
+    "materials": [
+      "Black powder coat",
+      "Cast clamp chrome"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/hand_warmer_calorimeter.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "5a535f39a96811a534fffd73965eab4ed5a29676cd3ea50219122ff496197ddc",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

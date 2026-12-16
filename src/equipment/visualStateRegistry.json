@@ -90,11 +90,11 @@
     "defaultSolidState": "powder"
   },
   "counts": {
-    "total": 97,
+    "total": 99,
     "byDisposition": {
-      "liquid-style": 52,
+      "liquid-style": 53,
       "unresolved": 0,
-      "solid-style": 19,
+      "solid-style": 20,
       "state-asset": 20,
       "nonvisual": 6
     }
@@ -172,6 +172,48 @@
         "technique-3d:paper-chromatography-practice",
         "technique-3d:paper-chromatography-propanol-3d",
         "technique-3d:paper-chromatography-water-3d"
+      ]
+    },
+    {
+      "id": "blue-crystalline-solid",
+      "disposition": "solid-style",
+      "evidenceKind": "qualitative",
+      "quantitativeClaim": "none",
+      "authoredToday": true,
+      "selectors": [
+        "authored"
+      ],
+      "provenance": "Lab Studio 3D, gap G11 (answered 2026-12-15; planning/2026-09-23_lab-studio-3d/plan/designs/gap-blue-solid-look.md): copper(II) sulfate pentahydrate's blue crystals, which turn white when heated. The colours are copper-blue-solution's hue, the solution the same salt makes, at granular-solid's fill and stroke opacities and white-solid's highlight. Authored only by the 3D content (scripts/practice3d). The colour is qualitative and never an amount.",
+      "solidStyle": {
+        "fill": "rgba(34, 132, 198, 0.95)",
+        "stroke": "rgba(24, 82, 137, 0.38)",
+        "highlight": "rgba(255, 255, 255, 0.3)"
+      },
+      "owners": [
+        "lab-3d:percent-water-in-a-hydrate"
+      ]
+    },
+    {
+      "id": "ice-water-bath",
+      "disposition": "liquid-style",
+      "evidenceKind": "qualitative",
+      "quantitativeClaim": "none",
+      "authoredToday": true,
+      "selectors": [
+        "authored"
+      ],
+      "provenance": "Lab Studio 3D, gap G11 (answered 2026-12-15; planning/2026-09-23_lab-studio-3d/plan/designs/gap-blue-solid-look.md): a beaker of ice and water used as a cold bath, drawn as a paler tint of clear-liquid so it is told apart from the hot-water bath beside it. The fill is clear-liquid's meniscus colour at clear-liquid's fill opacity; the stroke, highlight, meniscus and opacity are clear-liquid's. It draws no ice and claims no temperature: the temperature is the student's thermometer reading. Authored only by the 3D content (scripts/practice3d); 2D's Equilibrium Rainbow Inquiry keeps clear-liquid.",
+      "renderStyleKey": "ice-water-bath",
+      "renderStyle": {
+        "fill": "rgba(232, 250, 255, 0.46)",
+        "stroke": "rgba(38, 108, 136, 0.58)",
+        "highlight": "rgba(246, 255, 255, 0.58)",
+        "meniscus": "rgba(232, 250, 255, 0.92)",
+        "opacity": 0.98
+      },
+      "owners": [
+        "lab-3d:le-chatelier-cobalt-chloride",
+        "technique-3d:cool-trial-3d"
       ]
     },
     {

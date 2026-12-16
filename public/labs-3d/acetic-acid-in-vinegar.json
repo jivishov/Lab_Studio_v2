@@ -1,0 +1,1261 @@
+{
+  "id": "acetic-acid-in-vinegar",
+  "title": "Acetic Acid in Vinegar",
+  "description": "Titrate three measured portions of white vinegar with 0.100 M sodium hydroxide to the phenolphthalein endpoint, average the acetic acid molarity, and compare it with the label's 5% acidity.",
+  "audience": "Introductory chemistry students",
+  "learningGoals": [
+    "Prepare and condition a burette",
+    "Titrate a weak acid to the phenolphthalein endpoint, three times",
+    "Work out the acid's molarity from the volume of base delivered",
+    "Average replicate trials",
+    "Express the result as grams of acetic acid per 100 mL and compare it with the label"
+  ],
+  "safetyNotes": [
+    "Wear eye protection.",
+    "Sodium hydroxide solution at 0.100 M can irritate the eyes and skin: rinse any splash with plenty of water and tell your teacher.",
+    "Keep the burette clamped upright, and fill it below eye level through the funnel.",
+    "Wipe up spills at once.",
+    "Put the titration waste in the waste beaker; your teacher disposes of it."
+  ],
+  "equipment": [
+    "ring-stand-clamp",
+    "burette-50ml",
+    "erlenmeyer-flask-250ml",
+    "funnel",
+    "reagent-bottle",
+    "waste-beaker",
+    "sample-bottle",
+    "graduated-cylinder-10ml",
+    "phenolphthalein-dropper",
+    "ph-meter",
+    "wash-bottle"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "ring-stand-1",
+        "definitionId": "ring-stand-clamp",
+        "label": "Ring stand and burette clamp",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "burette-1",
+        "definitionId": "burette-50ml",
+        "label": "50 mL burette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "titration-flask-1",
+        "definitionId": "erlenmeyer-flask-250ml",
+        "label": "Titration flask",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "funnel-1",
+        "definitionId": "funnel",
+        "label": "Burette filling funnel",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "titrant-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "0.100 M NaOH",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.100 M NaOH",
+          "solutes": [
+            {
+              "id": "sodium-hydroxide",
+              "label": "Sodium hydroxide",
+              "amount": 0.05,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 500,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "waste-beaker-1",
+        "definitionId": "waste-beaker",
+        "label": "Titration waste",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "vinegar-bottle-1",
+        "definitionId": "sample-bottle",
+        "label": "Vinegar",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "White vinegar",
+          "solutes": [
+            {
+              "id": "acetic-acid",
+              "label": "Acetic acid",
+              "amount": 0.099912,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 120,
+          "concentration": {
+            "value": 0.8326,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-10ml",
+        "label": "10 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "indicator-dropper-1",
+        "definitionId": "phenolphthalein-dropper",
+        "label": "Phenolphthalein",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Phenolphthalein indicator",
+          "solutes": [
+            {
+              "id": "phenolphthalein",
+              "label": "Phenolphthalein",
+              "amount": 0.03,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "indicator-solution",
+          "volumeMl": 30
+        }
+      },
+      {
+        "id": "ph-meter-1",
+        "definitionId": "ph-meter",
+        "label": "pH meter",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      }
+    ]
+  },
+  "titrationModels": [
+    {
+      "id": "vinegar-naoh",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.8326,
+      "analyteVolumeMl": 5,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ],
+  "actions": [
+    {
+      "id": "safety-ppe",
+      "verb": "observe",
+      "label": "Put on goggles",
+      "parameters": {
+        "note": "Goggles go on before you touch the sodium hydroxide. Even at 0.100 M it can irritate the eyes; rinse any splash with plenty of water and tell your teacher.",
+        "tag": "safety-ppe-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put on goggles: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Put on goggles recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "safety-ppe-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "safety-ppe-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mean-molarity",
+      "verb": "calculate",
+      "label": "Average the three trials",
+      "parameters": {
+        "calculationId": "mean-acetic-acid-molarity",
+        "template": "meanOfCalculations",
+        "calculationIds": [
+          "trial-1--acid-molarity",
+          "trial-2--acid-molarity",
+          "trial-3--acid-molarity"
+        ],
+        "unit": "M",
+        "tolerance": 0.0005,
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Mean acetic acid molarity (M)",
+        "requireStudentValue": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Average the three trials: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Average the three trials worked out.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "calculate"
+      ],
+      "effect": {
+        "classes": [
+          "calculation-analysis"
+        ],
+        "targets": [
+          {
+            "domain": "analysis",
+            "reference": "mean-acetic-acid-molarity"
+          },
+          {
+            "domain": "evidence",
+            "reference": "trial-1--acid-molarity"
+          },
+          {
+            "domain": "evidence",
+            "reference": "trial-2--acid-molarity"
+          },
+          {
+            "domain": "evidence",
+            "reference": "trial-3--acid-molarity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "percent-acidity",
+      "verb": "observe",
+      "label": "Compare with the label",
+      "parameters": {
+        "note": "The label says 5% acidity, which means 5 g of acetic acid per 100 mL. Write how close your figure is, and one reason it might differ.",
+        "tag": "percent-acidity-recorded",
+        "inputMode": "text",
+        "inputLabel": "How your figure compares with the label"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Compare with the label: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Compare with the label recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "percent-acidity-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "percent-acidity-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clean-up",
+      "verb": "observe",
+      "label": "Clean up",
+      "parameters": {
+        "note": "Pour the titration waste and the NaOH left in the burette into the waste beaker, as your teacher directs. Rinse the burette with water.",
+        "tag": "clean-up-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Clean up: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Clean up recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "clean-up-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "clean-up-recorded"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "safety-ppe-node",
+    "nodes": [
+      {
+        "id": "safety-ppe-node",
+        "type": "observation",
+        "title": "Put on goggles",
+        "description": "Goggles go on before you touch the sodium hydroxide. Even at 0.100 M it can irritate the eyes; rinse any splash with plenty of water and tell your teacher.",
+        "actionId": "safety-ppe",
+        "config": {},
+        "validation": [
+          {
+            "id": "safety-ppe-node-done",
+            "type": "notebookEntry",
+            "label": "Put on goggles was completed.",
+            "notebookTag": "safety-ppe-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put on goggles complete.",
+          "retry": "Review Put on goggles and try again."
+        }
+      },
+      {
+        "id": "mean-molarity-node",
+        "type": "calculation",
+        "title": "Average the three trials",
+        "description": "Add the three trials' acetic acid molarities and divide by three. Enter the mean.",
+        "actionId": "mean-molarity",
+        "config": {},
+        "validation": [
+          {
+            "id": "mean-molarity-node-done",
+            "type": "calculationWithinTolerance",
+            "label": "Average the three trials was submitted.",
+            "calculationId": "mean-acetic-acid-molarity"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Average the three trials complete.",
+          "retry": "Review Average the three trials and try again."
+        }
+      },
+      {
+        "id": "percent-acidity-node",
+        "type": "observation",
+        "title": "Compare with the label",
+        "description": "The label says 5% acidity, which means 5 g of acetic acid per 100 mL. Write how close your figure is, and one reason it might differ.",
+        "actionId": "percent-acidity",
+        "config": {},
+        "validation": [
+          {
+            "id": "percent-acidity-node-done",
+            "type": "notebookEntry",
+            "label": "Compare with the label was completed.",
+            "notebookTag": "percent-acidity-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Compare with the label complete.",
+          "retry": "Review Compare with the label and try again."
+        }
+      },
+      {
+        "id": "clean-up-node",
+        "type": "observation",
+        "title": "Clean up",
+        "description": "Pour the titration waste and the NaOH left in the burette into the waste beaker, as your teacher directs. Rinse the burette with water.",
+        "actionId": "clean-up",
+        "config": {},
+        "validation": [
+          {
+            "id": "clean-up-node-done",
+            "type": "notebookEntry",
+            "label": "Clean up was completed.",
+            "notebookTag": "clean-up-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Clean up complete.",
+          "retry": "Review Clean up and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "percent-acidity-node",
+        "to": "clean-up-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "burette-preparation",
+      "techniqueId": "burette-preparation-3d_46d2b422",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "burette-support": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ring-stand-1",
+                "definitionId": "ring-stand-clamp",
+                "instanceId": "ring-stand-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "conditioningVolumeMl": 1
+        }
+      }
+    },
+    {
+      "instanceId": "trial-1",
+      "techniqueId": "indicator-titration-3d_375ab8b4",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "vinegar-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "indicator-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "indicator-dropper-1",
+                "definitionId": "phenolphthalein-dropper",
+                "instanceId": "indicator-dropper-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-meter-1",
+                "definitionId": "ph-meter",
+                "instanceId": "ph-meter-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "unknown-acid-naoh": "vinegar-naoh"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 5,
+          "indicatorVolumeMl": 0.1,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2,
+          "indicatorStartPh": 8.2,
+          "indicatorStrongPh": 10
+        }
+      }
+    },
+    {
+      "instanceId": "trial-2",
+      "techniqueId": "indicator-titration-3d_375ab8b4",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "vinegar-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "indicator-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "indicator-dropper-1",
+                "definitionId": "phenolphthalein-dropper",
+                "instanceId": "indicator-dropper-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-meter-1",
+                "definitionId": "ph-meter",
+                "instanceId": "ph-meter-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "unknown-acid-naoh": "vinegar-naoh"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 5,
+          "indicatorVolumeMl": 0.1,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2,
+          "indicatorStartPh": 8.2,
+          "indicatorStrongPh": 10
+        }
+      }
+    },
+    {
+      "instanceId": "trial-3",
+      "techniqueId": "indicator-titration-3d_375ab8b4",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "vinegar-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-10ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "indicator-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "indicator-dropper-1",
+                "definitionId": "phenolphthalein-dropper",
+                "instanceId": "indicator-dropper-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-meter-1",
+                "definitionId": "ph-meter",
+                "instanceId": "ph-meter-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "unknown-acid-naoh": "vinegar-naoh"
+        },
+        "configuration": {
+          "aliquotVolumeMl": 5,
+          "indicatorVolumeMl": 0.1,
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 1,
+          "endpointWindowMl": 0.05,
+          "persistenceSeconds": 5,
+          "rinseVolumeMl": 2,
+          "indicatorStartPh": 8.2,
+          "indicatorStrongPh": 10
+        }
+      }
+    },
+    {
+      "instanceId": "acidity",
+      "techniqueId": "result-calculation-3d_ba4b398d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "firstCalculationId": "trial-1--acid-molarity",
+          "secondCalculationId": "trial-2--acid-molarity",
+          "thirdCalculationId": "trial-3--acid-molarity",
+          "calculationTolerance": 0.01
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "safety-ppe-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "safety-ppe-node-to-burette-preparation",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "safety-ppe-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "burette-preparation",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "burette-preparation-to-trial-1",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "burette-preparation",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "trial-1",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "trial-1-to-trial-2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "trial-1",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "trial-2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "trial-2-to-trial-3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "trial-2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "trial-3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "trial-3-to-mean-molarity-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "trial-3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "mean-molarity-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "mean-molarity-node-to-acidity",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "mean-molarity-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "acidity",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "acidity-to-percent-acidity-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "acidity",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "percent-acidity-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

@@ -99,6 +99,16 @@ Each stage has a brief in `stages/` and a status file in `status/`.
 - **S19 Part packs.** The repeatable recipe for turning more techniques into generic 3D parts, each accepted by the checks from S03. Run as many times as there are packs.
 - **S20 Tidy-up.** The hand-kept mirror of the reducer's decision order written once as an ordered list, with a test that the reducer agrees with it (shared code, needs Emil's separate yes, B3 item 6), and the last helpers copied between 3D test files. An earlier draft also listed one module for the step rules; that is dropped, because the second copy lives in the 2D player, which this work never edits.
 
+**Growth (added 2026-12-14, from `GROWTH_PLAN.md`)**
+
+Every stage above is done. These five stages grow the product, and each is made of packages that several cloud sessions take at once, one package per session and one pull request each. Each package has its own status file, `status/S2x-<package>.md`; the stage's own status file tracks only the stage as a whole. `GROWTH_PLAN.md` holds the reasons and the numbers.
+
+- **S21 Prepare parallel work, then ship the 18 saved experiments.** Wave 0: briefs for S21 to S25, a page of recipes, and trials of the model pipeline and of a browser look in the cloud. Wave 1: the 18 experiments built during S19 and saved as evidence ship, in four packages.
+- **S22 The product around a larger library.** The 3D home page lists experiments by topic, time and level; the Studio's "Open…" dialog groups examples by topic; a teacher page for each experiment, generated from its document.
+- **S23 Close the last gaps with the 2D labs.** The parts, models and layout changes that hold back the last 2D experiments, and models for the 14 catalogue items that have none.
+- **S24 New experiments from parts that exist.** About 25 new experiments: design notes approved by Emil in batches of about six, then built by the S21 recipe.
+- **S25 New abilities.** Flame tests, cells, electrolysis, colligative properties, gas laws, distillation and synthesis. Each needs shared code, so each starts with a design note Emil answers.
+
 **Later, not briefed here:** drafting an experiment from a written protocol with an AI model (safe only once Compile is a strict judge); grade passback to school systems; chemistry that responds at run time to what the student actually mixed (S17 describes the first half).
 
 ## 4. Order
@@ -128,12 +138,19 @@ The letters are Emil's answers in `DECISIONS_FOR_EMIL.md`. Each brief's own "Nee
 - S18: S03.
 - S19: S05, S14. Better after S12, so that the recipe it repeats has been proved once, and easier after S16.
 - S20: S02, S06. Its first half also needs B3 (item 6); the second half does not.
+- S21: S19, S20. Its wave 1 packages also need Emil's yes to shipping the saved experiments, given 2026-12-14 (`GROWTH_PLAN.md`, section 11, question 1).
+- S22: S07, S13. Better once wave 1 has begun.
+- S23: S19. Its model packages also need the cloud model trial (S21-prep-blender) to have worked, or Emil's laptop.
+- S24: S17, S19. Each build package also needs Emil's approval of its batch of designs.
+- S25: S16, S17, S19. Each package also needs Emil's yes to its design note.
 
 The critical path is S00, S01, S02, S04, S05, S08, S10, S11, S12, with S03 and S07 feeding S05 and S08, S09 feeding S10, and S06 (which waits for S08 and S09) feeding S12. S04 carries the most risk, so it comes as early as its needs allow.
 
 ### One session at a time
 
-S00, S01, S02, S04, S03, S05, S07, S09, S08, S06, S10, S11, S12, S13, then S14 onward in any order.
+S00, S01, S02, S04, S03, S05, S07, S09, S08, S06, S10, S11, S12, S13, then S14, S15, S16, S17, S18, S19 and S20 in any order (all done by 2026-11-26), then the growth stages: S21, S22, S24, S23, S25.
+
+The growth stages are not taken one at a time but by package, several at once; `GROWTH_PLAN.md` section 10 gives the rounds. The order above is the order of their first packages.
 
 ### Two sessions at a time
 
@@ -151,6 +168,8 @@ Seat A is the main line. Seat B is the second worktree. A pair shares no files e
 
 If one seat runs ahead, take the next stage whose needs are done and whose files are free. Each brief lists the files it owns and has a "Runs beside" line.
 
+**Since 2026-12-13, in the cloud.** Seats do not apply (`WORKING_RULES.md`, section 0). For S21 to S25, up to four cloud sessions run at once, each on one package, on packages that own different files (`GROWTH_PLAN.md`, sections 3 and 10, and question 5 of section 11). Packages meet only in the shared lists and generated files that `GROWTH_PLAN.md` section 3 names, and that section says how to merge them.
+
 ### Where sessions stop for Emil
 
 Always, at the end of the stage: S09 (he looks at the editor), S11, S12 and S13.
@@ -164,6 +183,11 @@ Partway through, as the brief says:
 - S18, for the budget figure, and before any measurement on a real device.
 - S19, for the order of the packs, and once in each pack before it adds anything to shared code or data.
 - S20, before its first half.
+- S21, only if a shipped file would change, a number students see has no source, or a saved experiment no longer composes or plays.
+- S22, if a shipped document would change beyond the three fields Emil allowed.
+- S23, before any addition to shared code or a new glassware size; S23-cv-rate-law to ask whether C21 still stands; S23-green-chemistry with its design note.
+- S24, once per batch of designs, and in a build package if a number has no source or shared code turns out to be needed.
+- S25, at every package's design note, before anything is built.
 
 Only if something turns up:
 

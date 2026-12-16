@@ -53,7 +53,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/hot_plate_stirrer.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "643fa04a6ada4bdb71a5369f9215c67b356388d3c255c269486ee299200507ac",
+    "sourceHash": "20da7ecb4be5796cc257f6452f7f368cf34a00da56dbf8e15ddeef6d69f7b3de",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

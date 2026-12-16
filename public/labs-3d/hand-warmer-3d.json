@@ -1,0 +1,1670 @@
+{
+  "id": "hand-warmer-3d",
+  "title": "Designing an Effective Hand Warmer",
+  "description": "Find a foam cup calorimeter's heat capacity by mixing hot and cool water, then dissolve 5 g each of magnesium sulfate (twice), calcium chloride, ammonium nitrate and sodium acetate in 100 mL of water, read the highest or lowest temperature, and work out the heat each gave out or took in.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Work out a calorimeter's heat capacity from the temperatures of hot and cool water mixed in it.",
+    "Read a starting temperature and the highest or lowest temperature a dissolving solid reaches.",
+    "Work out the heat a dissolving gives out or takes in, counting the calorimeter as well as the water.",
+    "Choose a solid for a hand warmer, and one for a cold pack, from the evidence."
+  ],
+  "safetyNotes": [
+    "Wear splash goggles and protective gloves.",
+    "The hot plate and the hot water burn: touch only the knobs, and lift the hot beaker with a beaker holder.",
+    "Calcium chloride and ammonium nitrate irritate skin and eyes: handle them with the spatula, and wash your hands afterwards.",
+    "Keep ammonium nitrate away from heat and ignition sources, including the hot plate.",
+    "Pour the used solutions down the sink with plenty of water, as your teacher directs."
+  ],
+  "equipment": [
+    "analytical-balance",
+    "foam-cup-calorimeter",
+    "hot-plate-stirrer",
+    "lab-sink",
+    "probe-thermometer",
+    "graduated-cylinder",
+    "beaker-150ml",
+    "weigh-boat",
+    "spatula",
+    "distilled-water-bottle",
+    "reagent-bottle"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "analytical-balance-1",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "calorimeter-1",
+        "definitionId": "foam-cup-calorimeter",
+        "label": "Foam cup calorimeter",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "hot-plate-stirrer-1",
+        "definitionId": "hot-plate-stirrer",
+        "label": "Hot plate stirrer",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "lab-sink-1",
+        "definitionId": "lab-sink",
+        "label": "Sink",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        },
+        "x": 604,
+        "y": 0
+      },
+      {
+        "id": "probe-thermometer-1",
+        "definitionId": "probe-thermometer",
+        "label": "Probe thermometer",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder",
+        "label": "Graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "beaker-150ml-1",
+        "definitionId": "beaker-150ml",
+        "label": "150 mL beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "weigh-boat-1",
+        "definitionId": "weigh-boat",
+        "label": "Weighing boat",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "spatula-1",
+        "definitionId": "spatula",
+        "label": "Spatula",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "water-bottle-a",
+        "definitionId": "distilled-water-bottle",
+        "label": "Distilled water",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500,
+          "temperatureC": 20
+        }
+      },
+      {
+        "id": "water-bottle-b",
+        "definitionId": "distilled-water-bottle",
+        "label": "Distilled water",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500,
+          "temperatureC": 20
+        }
+      },
+      {
+        "id": "mgso4-jar",
+        "definitionId": "reagent-bottle",
+        "label": "Anhydrous magnesium sulfate",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Anhydrous magnesium sulfate",
+          "solutes": [
+            {
+              "id": "magnesium-sulfate",
+              "label": "Anhydrous magnesium sulfate",
+              "amount": 15,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder",
+          "massG": 15
+        }
+      },
+      {
+        "id": "cacl2-jar",
+        "definitionId": "reagent-bottle",
+        "label": "Anhydrous calcium chloride",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Anhydrous calcium chloride",
+          "solutes": [
+            {
+              "id": "calcium-chloride",
+              "label": "Anhydrous calcium chloride",
+              "amount": 10,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder",
+          "massG": 10
+        }
+      },
+      {
+        "id": "nh4no3-jar",
+        "definitionId": "reagent-bottle",
+        "label": "Ammonium nitrate",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Ammonium nitrate",
+          "solutes": [
+            {
+              "id": "ammonium-nitrate",
+              "label": "Ammonium nitrate",
+              "amount": 10,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder",
+          "massG": 10
+        }
+      },
+      {
+        "id": "naoac-jar",
+        "definitionId": "reagent-bottle",
+        "label": "Anhydrous sodium acetate",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Anhydrous sodium acetate",
+          "solutes": [
+            {
+              "id": "sodium-acetate",
+              "label": "Anhydrous sodium acetate",
+              "amount": 10,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder",
+          "massG": 10
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "safety-ppe",
+      "verb": "observe",
+      "label": "Put on goggles and gloves",
+      "parameters": {
+        "note": "Splash goggles and protective gloves go on before any water is heated or any solid is weighed.",
+        "tag": "safety-ppe-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put on goggles and gloves: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Put on goggles and gloves recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "safety-ppe-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "safety-ppe-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "safety-hot",
+      "verb": "observe",
+      "label": "Know what is hot",
+      "parameters": {
+        "note": "The hot plate's top and the heated water can burn. Touch only the knobs, and lift the hot beaker with a beaker holder.",
+        "tag": "safety-hot-recorded",
+        "inputMode": "text",
+        "inputLabel": "What on this bench can burn you, and how you will handle it"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Know what is hot: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Know what is hot recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "safety-hot-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "safety-hot-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare-solids",
+      "verb": "observe",
+      "label": "Compare the solids",
+      "parameters": {
+        "note": "Put the temperature changes and heats side by side. Do the two magnesium sulfate trials agree? Which solid would make the best hand warmer, and which a cold pack?",
+        "tag": "compare-solids-recorded",
+        "inputMode": "text",
+        "inputLabel": "Which solid for a hand warmer, which for a cold pack, and why"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Compare the solids: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Compare the solids recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "compare-solids-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "compare-solids-recorded"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "safety-ppe-node",
+    "nodes": [
+      {
+        "id": "safety-ppe-node",
+        "type": "observation",
+        "title": "Put on goggles and gloves",
+        "description": "Splash goggles and protective gloves go on before any water is heated or any solid is weighed.",
+        "actionId": "safety-ppe",
+        "config": {},
+        "validation": [
+          {
+            "id": "safety-ppe-node-done",
+            "type": "notebookEntry",
+            "label": "Put on goggles and gloves was completed.",
+            "notebookTag": "safety-ppe-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put on goggles and gloves complete.",
+          "retry": "Review Put on goggles and gloves and try again."
+        }
+      },
+      {
+        "id": "safety-hot-node",
+        "type": "observation",
+        "title": "Know what is hot",
+        "description": "The hot plate's top and the heated water can burn. Touch only the knobs, and lift the hot beaker with a beaker holder.",
+        "actionId": "safety-hot",
+        "config": {},
+        "validation": [
+          {
+            "id": "safety-hot-node-done",
+            "type": "notebookEntry",
+            "label": "Know what is hot was completed.",
+            "notebookTag": "safety-hot-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Know what is hot complete.",
+          "retry": "Review Know what is hot and try again."
+        }
+      },
+      {
+        "id": "compare-solids-node",
+        "type": "observation",
+        "title": "Compare the solids",
+        "description": "Put the temperature changes and heats side by side. Do the two magnesium sulfate trials agree? Which solid would make the best hand warmer, and which a cold pack?",
+        "actionId": "compare-solids",
+        "config": {},
+        "validation": [
+          {
+            "id": "compare-solids-node-done",
+            "type": "notebookEntry",
+            "label": "Compare the solids was completed.",
+            "notebookTag": "compare-solids-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Compare the solids complete.",
+          "retry": "Review Compare the solids and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "safety-ppe-node",
+        "to": "safety-hot-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "calibrate",
+      "techniqueId": "calorimeter-calibration-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-a"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "beaker-150ml-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "beaker-150ml-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              },
+              {
+                "sourceInstanceId": "beaker-150ml-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "beaker-150ml-1"
+              }
+            ]
+          },
+          "calorimeter-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "probe-thermometer-1",
+                "definitionId": "probe-thermometer",
+                "instanceId": "probe-thermometer-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              },
+              {
+                "sourceInstanceId": "beaker-150ml-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "beaker-150ml-1"
+              }
+            ]
+          },
+          "heated-liquid-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-150ml-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "beaker-150ml-1"
+              }
+            ]
+          },
+          "heating-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "hot-plate-stirrer-1",
+                "definitionId": "hot-plate-stirrer",
+                "instanceId": "hot-plate-stirrer-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "waterVolumeMl": 100,
+          "waterTemperatureC": 20,
+          "calorimeterConstantJPerC": 25
+        }
+      }
+    },
+    {
+      "instanceId": "weigh-mgso4-1",
+      "techniqueId": "weighing-3d_64f8cb29",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "mgso4-jar"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solidMassG": 5
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-mgso4-1",
+      "techniqueId": "temperature-change-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "calorimeter-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "hot-plate-stirrer-1",
+                "definitionId": "hot-plate-stirrer",
+                "instanceId": "hot-plate-stirrer-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-a"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "probe-thermometer-1",
+                "definitionId": "probe-thermometer",
+                "instanceId": "probe-thermometer-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "weighed-sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "waterVolumeMl": 100,
+          "waterTemperatureC": 20,
+          "idealExtremeC": 28.2,
+          "extremeKind": "peak",
+          "responseSeed": 12,
+          "seriesLabel": "Temperature, magnesium sulfate, trial 1",
+          "solutionLabel": "Magnesium sulfate solution",
+          "calorimeterConstantCalculationId": "calibrate--calorimeter-constant"
+        }
+      }
+    },
+    {
+      "instanceId": "weigh-mgso4-2",
+      "techniqueId": "weighing-3d_64f8cb29",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "mgso4-jar"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solidMassG": 5
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-mgso4-2",
+      "techniqueId": "temperature-change-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "calorimeter-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "hot-plate-stirrer-1",
+                "definitionId": "hot-plate-stirrer",
+                "instanceId": "hot-plate-stirrer-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-a"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "probe-thermometer-1",
+                "definitionId": "probe-thermometer",
+                "instanceId": "probe-thermometer-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "weighed-sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "waterVolumeMl": 100,
+          "waterTemperatureC": 20,
+          "idealExtremeC": 28.2,
+          "extremeKind": "peak",
+          "responseSeed": 13,
+          "seriesLabel": "Temperature, magnesium sulfate, trial 2",
+          "solutionLabel": "Magnesium sulfate solution",
+          "calorimeterConstantCalculationId": "calibrate--calorimeter-constant"
+        }
+      }
+    },
+    {
+      "instanceId": "weigh-cacl2",
+      "techniqueId": "weighing-3d_02f98c93",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "cacl2-jar"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solidMassG": 5
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-cacl2",
+      "techniqueId": "temperature-change-3d_7cd634c8",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "calorimeter-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "hot-plate-stirrer-1",
+                "definitionId": "hot-plate-stirrer",
+                "instanceId": "hot-plate-stirrer-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-b"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "probe-thermometer-1",
+                "definitionId": "probe-thermometer",
+                "instanceId": "probe-thermometer-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "weighed-sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "waterVolumeMl": 100,
+          "waterTemperatureC": 20,
+          "idealExtremeC": 27.9,
+          "extremeKind": "peak",
+          "responseSeed": 15,
+          "seriesLabel": "Temperature, calcium chloride",
+          "solutionLabel": "Calcium chloride solution",
+          "calorimeterConstantCalculationId": "calibrate--calorimeter-constant"
+        }
+      }
+    },
+    {
+      "instanceId": "weigh-nh4no3",
+      "techniqueId": "weighing-3d_4035bbce",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "nh4no3-jar"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solidMassG": 5
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-nh4no3",
+      "techniqueId": "temperature-change-3d_f3eec640",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "calorimeter-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "hot-plate-stirrer-1",
+                "definitionId": "hot-plate-stirrer",
+                "instanceId": "hot-plate-stirrer-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-b"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "probe-thermometer-1",
+                "definitionId": "probe-thermometer",
+                "instanceId": "probe-thermometer-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "weighed-sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "waterVolumeMl": 100,
+          "waterTemperatureC": 20,
+          "idealExtremeC": 16.5,
+          "extremeKind": "lowest",
+          "responseSeed": 16,
+          "seriesLabel": "Temperature, ammonium nitrate",
+          "solutionLabel": "Ammonium nitrate solution",
+          "calorimeterConstantCalculationId": "calibrate--calorimeter-constant"
+        }
+      }
+    },
+    {
+      "instanceId": "weigh-naoac",
+      "techniqueId": "weighing-3d_9ba2b6bd",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-1",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-1"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "reagent-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "naoac-jar"
+              }
+            ]
+          },
+          "solid-transfer-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "spatula-1",
+                "definitionId": "spatula",
+                "instanceId": "spatula-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "solidMassG": 5
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-naoac",
+      "techniqueId": "temperature-change-3d_f93442a2",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "calorimeter-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "hot-plate-stirrer-1",
+                "definitionId": "hot-plate-stirrer",
+                "instanceId": "hot-plate-stirrer-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-b"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "probe-thermometer-1",
+                "definitionId": "probe-thermometer",
+                "instanceId": "probe-thermometer-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "weighed-sample-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "weigh-boat-1",
+                "definitionId": "weigh-boat",
+                "instanceId": "weigh-boat-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "waterVolumeMl": 100,
+          "waterTemperatureC": 20,
+          "idealExtremeC": 22.3,
+          "extremeKind": "peak",
+          "responseSeed": 17,
+          "seriesLabel": "Temperature, sodium acetate",
+          "solutionLabel": "Sodium acetate solution",
+          "calorimeterConstantCalculationId": "calibrate--calorimeter-constant"
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "safety-ppe-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "safety-hot-node-to-calibrate",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "safety-hot-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "calibrate",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "calibrate-to-weigh-mgso4-1",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "calibrate",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "weigh-mgso4-1",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "weigh-mgso4-1-to-dissolve-mgso4-1",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "weigh-mgso4-1",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-mgso4-1",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dissolve-mgso4-1-to-weigh-mgso4-2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-mgso4-1",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "weigh-mgso4-2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "weigh-mgso4-2-to-dissolve-mgso4-2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "weigh-mgso4-2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-mgso4-2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dissolve-mgso4-2-to-weigh-cacl2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-mgso4-2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "weigh-cacl2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "weigh-cacl2-to-dissolve-cacl2",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "weigh-cacl2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-cacl2",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dissolve-cacl2-to-weigh-nh4no3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-cacl2",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "weigh-nh4no3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "weigh-nh4no3-to-dissolve-nh4no3",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "weigh-nh4no3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-nh4no3",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dissolve-nh4no3-to-weigh-naoac",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-nh4no3",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "weigh-naoac",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "weigh-naoac-to-dissolve-naoac",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "weigh-naoac",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-naoac",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "dissolve-naoac-to-compare-solids-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "dissolve-naoac",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "compare-solids-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

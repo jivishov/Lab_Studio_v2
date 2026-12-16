@@ -11,8 +11,8 @@ import { readPublic } from "./support/publicFiles";
 
 /**
  * A precipitate's mass worked out from amounts (composable 3D plan, stage S17, step 6, 2026-11-20; Emil's yes to all
- * four parts of `proposals/C3D_WORKED_OUT_MASS_DESIGN.md`). The shipped hard-water experiment types its mass and is
- * not changed; these tests turn the working out on in copies of it, through the Studio's own edits, and build them
+ * four parts of `proposals/C3D_WORKED_OUT_MASS_DESIGN.md`). The shipped hard-water experiment types its mass (fixed in
+ * the part, off the "Before you start" page, since 2026-12-15) and is not changed; these tests turn the working out on in copies of it, through the Studio's own edits, and build them
  * the way the Studio does (with the parts library's declarations). The shipped sulfate experiment works its mass out
  * since the fidelity review of S00-S20 sourced the barium chloride's strength (M12, 2026-11-27).
  *
@@ -186,8 +186,11 @@ describe("a typed mass with amounts kept", () => {
     expect(warnings(result)).toEqual(["The setup field \"Hardness of the sample, as calcium carbonate\" is on the \"Before you start\" page but sets nothing: the precipitate mass is typed."]);
   });
 
-  it("leaves the shipped experiment's list entry without a worked-out mass, and its mass on the page", () => {
+  it("leaves the shipped experiment's list entry without a worked-out mass, and its mass fixed off the page", () => {
+    // Since Emil's answers of 2026-12-15 (item 4) the precipitate's mass is a fixed value in the part, not a field
+    // on the "Before you start" page, which students see.
     expect("workedOut" in shipped.summary).toBe(false);
-    expect(lab3DDefaults(shipped.summary)[MASS]).toBe("0.0075");
+    expect(lab3DDefaults(shipped.summary)).not.toHaveProperty(MASS);
+    expect(massIn(shipped)).toBe(0.0075);
   });
 });

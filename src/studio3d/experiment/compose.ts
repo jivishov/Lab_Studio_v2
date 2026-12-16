@@ -15,10 +15,11 @@ import { withOffset, type Lab3DPart, type Lab3DSetupField, type Lab3DSetupTarget
 import { equipmentById } from "../../equipment/catalog";
 import type { BuildDiagnostic } from "./build";
 import { catalogueTechnique, resolvePart as libraryPart, type Catalogue } from "./catalogue";
-import { kindText } from "./words";
+import { kindName, kindText } from "./words";
 import {
   namesRecordedBefore,
   needLandingProblems,
+  needsRead,
   recordText,
   resolveReference,
   workedOutReaction,
@@ -39,6 +40,7 @@ import {
   type ResultReference,
 } from "./document";
 import { expandLabStep, readsRecord, type ExpandedLabStep } from "./labSteps";
+import { ownHolders, seatOnOwnHolders, type PartSeating } from "./holders";
 import type { PartChoices, ResolvePart } from "./partChoices";
 import type { PartSetting } from "./partSheet";
 import { stoppersHandedOn } from "./stoppers";
@@ -242,6 +244,8 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
   /** The settings worked out from amounts (S17), and the parts whose amounts are kept but unused (the mass is typed). */
   const workedOut: Lab3DWorkedOut[] = [];
   const inertAmounts = new Set<string>();
+  /** Each part's own seating, so each seated item starts on its own part's holder (S11 friction 15, `holders.ts`). */
+  const seatings: PartSeating[] = [];
   for (const part of document.parts) {
     const name = partName(part);
     const at = { instanceId: part.instanceId };
@@ -262,6 +266,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
       continue;
     }
     const itemsById = new Map(technique.initialState.equipment.map((entry) => [entry.id, entry]));
+    seatings.push({ instanceId: part.instanceId, name, items: part.items, equipment: technique.initialState.equipment });
     for (const [from, to] of Object.entries(part.items)) {
       const source = itemsById.get(from);
       const target = benchById.get(to);
@@ -287,7 +292,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     }
     const slots = contract.configurationSlots;
     /** The results the part reads, as the parts library declares them; a need's own sentence says when one is missing. */
-    const needs = new Map((declared?.(part.part)?.needs ?? []).map((need) => [need.slot, need]));
+    const needs = new Map(needsRead(declared?.(part.part)?.needs ?? [], part.formula).map((need) => [need.slot, need]));
     /** The setting the part may work out from amounts (S17); it is worked out when the part holds amounts and no value typed for it. */
     const worked = declared?.(part.part)?.workedOut;
     /** The part's settings that have limits (M7): a value outside them, or a setup field that lets one go outside, is refused. */
@@ -473,6 +478,14 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
   const crossPairs = pairs.filter(([from, to]) => !(isNode(from) && isNode(to)));
   const stopId = (stop: Stop) => (isNode(stop) ? stop.nodeId : stop.instanceId);
   const steps = groups.flatMap((group) => expanded.get(group)!);
+  /** The bench the run starts from: the holders ordered so each seated item starts on its own part's holder. */
+  const seated = seatOnOwnHolders(bench, ownHolders(seatings, bench));
+  const labelOf = (id: string) => benchById.get(id)?.label ?? id;
+  for (const item of seated.misseated) {
+    const kind = kindName(benchById.get(item.holderId)!.definitionId);
+    const startsOn = item.startsOn !== undefined ? labelOf(item.startsOn) : "nothing";
+    warning(`${labelOf(item.childId)} starts on ${startsOn}, not on ${labelOf(item.holderId)}, where ${item.part} seats it: a run seats it on the first ${kind} with room, and no order of the bench changes that. Share it with the part that uses ${startsOn}, or keep one ${kind} on the bench.`, { instanceId: item.instanceId });
+  }
   const source = {
     id: document.id,
     title: document.title,
@@ -482,7 +495,7 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     safetyNotes: document.safetyNotes,
     equipment: [...new Set(bench.map((entry) => entry.definitionId))],
     techniques: [],
-    initialState: { equipment: bench },
+    initialState: { equipment: seated.bench },
     ...(chromatographyModels.length ? { chromatographyModels } : {}),
     ...(titrationModels.length ? { titrationModels } : {}),
     ...(kineticsModels.length ? { kineticsModels } : {}),
@@ -511,6 +524,10 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     setup: [...fields.values()],
     rules: document.rules,
     ...(workedOut.length ? { workedOut } : {}),
+    // The library's fields (S22-library), only where the document has them; they never reach the compiled lab.
+    ...(document.topic !== undefined ? { topic: document.topic } : {}),
+    ...(document.minutes !== undefined ? { minutes: document.minutes } : {}),
+    ...(document.level !== undefined ? { level: document.level } : {}),
   };
   return { problems, composed: { source, summary } };
 };

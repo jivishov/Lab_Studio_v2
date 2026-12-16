@@ -311,7 +311,9 @@ describe("which inputs can take another part's result", () => {
     expect(offered.map((entry) => entry.id)).toEqual(["drying-3d", "hard-water-calculation-3d", "photometer-reading-3d",
       "photometer-transmittance-3d", "timed-reading-3d", "peroxide-sample-3d", "peroxide-sample-standardized-3d",
       "standardization-mean-3d", "standardization-mean-of-trials-3d", "sample-mean-3d", "sample-mean-of-trials-3d",
-      "constant-mass-drying-3d", "temperature-change-practice", "temperature-change-3d"]);
+      "constant-mass-drying-3d", "temperature-change-practice", "temperature-change-3d",
+      // S24-parts-1 (2026-12-14): Calculate from Earlier Results' preset, whose six inputs take any earlier result.
+      "result-calculation-3d"]);
     for (const { id, needs } of offered) {
       const technique = await resolvePart(lib, id, {});
       for (const need of needs) {

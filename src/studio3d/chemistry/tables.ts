@@ -42,7 +42,8 @@ export interface Substance {
   source: string;
 }
 
-export type SubstanceState = "dissolved" | "solid" | "gas";
+/** "liquid" is a pure liquid that is not dissolved in anything: the water a neutralization makes (S24-build-2). */
+export type SubstanceState = "dissolved" | "solid" | "gas" | "liquid";
 
 export interface ReactionTerm {
   /** A substance id from `SUBSTANCES`. */

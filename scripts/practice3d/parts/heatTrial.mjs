@@ -38,8 +38,10 @@ const built = equilibriumPart({
     { itemId: BATH, label: "the hot water bath" },
     { itemId: THERMOMETER, label: "the thermometer" },
   ],
+  // Observation only: a default that names the heat change would give away what an experiment may ask the student to
+  // work out, and claim a statement the experiment may not make (the fidelity review of 2026-12-14, F8).
   words: stressWords("heated cobalt-chloride trial",
-    "Heating the stated endothermic equilibrium qualitatively favors the blue chloride complex; no temperature threshold or equilibrium constant is assigned."),
+    "The colour in the hot water bath is qualitative evidence; no temperature threshold or equilibrium constant is assigned."),
   materials: [
     { id: "mixture", label: "the stock", type: "contents", accepts: ["liquid", "solution"],
       defaultValue: liquid("Cobalt chloride in ethanol", 25, "equilibrium-violet", "solution"), items: [STOCK] },

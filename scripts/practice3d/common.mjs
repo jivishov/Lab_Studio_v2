@@ -135,6 +135,18 @@ export const printedLabel = (kind, words) =>
   ({ kind, reason: `its model has “${words}” written on it, which is not what it holds here` });
 
 /**
+ * The contents names written on the stock bottles modelled in S23-models-1 (2026-12-14), each true of its own
+ * definition: `printedLabels(...kinds)` leaves those kinds out of a job whose item holds something else.
+ */
+const PRINTED_ON = {
+  "rubbing-alcohol-bottle": "Rubbing alcohol",
+  "unknown-acid-bottle": "Unknown acid",
+  "distilled-water-bottle-1l": "Distilled water",
+  "distilled-water-bottle-2l": "Distilled water",
+};
+export const printedLabels = (...kinds) => kinds.map((kind) => printedLabel(kind, PRINTED_ON[kind]));
+
+/**
  * A kind a job sheet leaves out because it holds less than the job's item starts with, in the words the sheets use
  * (S19, the qualitative pack, 2026-11-25): "it holds 30 mL, and the bottle of acid starts with 120 mL".
  */

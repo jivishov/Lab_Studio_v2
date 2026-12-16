@@ -1,5 +1,5 @@
 import { applyPreset, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, item, node, printedLabel, technique, tooSmall } from "../common.mjs";
+import { action, emptyContents, item, node, printedLabel, printedLabels, technique, tooSmall } from "../common.mjs";
 
 /**
  * Mix a Dilution from Measured Volumes, a generic part (stage S19, the colour and absorbance pack, 2026-11-22). It
@@ -289,6 +289,7 @@ export const dilutionPart = (variant) => {
     excludes: [
       printedLabel("distilled-water-bottle", "Distilled water"),
       printedLabel("propanol-bottle", "2-Propanol"),
+      ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle", "distilled-water-bottle-2l"),
       // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
       tooSmall("dropper-bottle", 30, "the bottle of stock starts with 40 mL"),
     ],
@@ -312,6 +313,8 @@ export const dilutionPart = (variant) => {
         label: "the wash bottle of water",
         excludes: [
           printedLabel("propanol-bottle", "2-Propanol"),
+          // The water itself may come in the 2 L bottle of distilled water (S23-models-1).
+          ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle"),
           tooSmall("reagent-bottle", 250, WASH_STARTS),
           tooSmall("sample-bottle", 125, WASH_STARTS),
           tooSmall("volumetric-flask", 100, WASH_STARTS),

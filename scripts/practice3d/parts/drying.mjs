@@ -12,7 +12,7 @@ import { action, evidenceEffect, item, node, technique, zeroEmptyBalance } from 
  * sink, sets the oven, and dries the assembly in two timed stages (the door opened, and closed again as soon
  * as the hot glass is out, the glass moved with tongs onto a heat-safe pad, the solid broken up between
  * them), lets it cool, weighs it, records it, and works out the precipitate's mass by difference, which
- * Calculate Hardness (Pack 3) takes as its one precipitate mass.
+ * Calculate from a Precipitate's Mass (Pack 3's Calculate Hardness) takes as its one precipitate mass.
  *
  * Pack 3 (decided 2026-10-10, `proposals/PACK3_ATOMIZATION.md`): the watch glass and the assembly read to 0.0001 g
  * (decision 9), and the paper's mass is read through the slot `filterPaperMassMeasurementId`, `filter-paper-mass`
@@ -281,6 +281,9 @@ export const dryingSteps = ({ flask }, constantMass = false) => {
       watchGlassMassMeasurementId: "watch-glass-mass",
       filterPaperMassMeasurementId: "{{config.filterPaperMassMeasurementId}}",
       tolerance: 0.001,
+      // The reducer writes this template's record with the step's own unit (`params.unit`), so the notebook reads
+      // "0.0121 g", not "0.0121 " (S12 4, Emil's answers of 2026-12-15).
+      unit: "g",
     }, { evidence: ["calculate"], success: "Precipitate mass worked out." }),
   ];
 
@@ -435,7 +438,8 @@ const built = partFrom(template, {
     slot: "filterPaperMassMeasurementId", kind: "measurement", unit: "g", label: "the dry filter paper's mass, weighed before filtering",
     standIn: "note-paper-mass",
   }],
-  // The calculation's record carries no unit (the reducer writes none for this template); the grams are the masses it subtracts.
+  // The calculation's record carries the step's unit, grams, the unit of the masses it subtracts (the reducer writes the
+  // step's own `unit` for this template; the step had none until 2026-12-15, S12 4).
   results: [
     { name: "watch-glass-mass", kind: "measurement", unit: "g", label: "the empty watch glass's mass", actionId: "weigh-glass" },
     { name: "combined-mass", kind: "measurement", unit: "g", label: "the watch glass, paper and dry solid's mass", actionId: "weigh-combined" },

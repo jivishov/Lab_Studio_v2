@@ -1,0 +1,283 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "separate-sand-salt-iron",
+  "title": "Separate Sand, Salt and Iron Filings",
+  "description": "Weigh a mixture of sand, salt and iron filings, take out the iron with a magnet, dissolve the salt in water, filter off the sand, and evaporate the water to get the salt back. Weigh each part and work out the mixture's percent composition. Draft: only the weighing and the dissolving compose; the magnet, the filtering of sand and the evaporation need new runtime steps (gap G10).",
+  "audience": "Introductory chemistry students",
+  "topic": "Separation",
+  "minutes": 60,
+  "level": "Introductory",
+  "learningGoals": [
+    "Choose a separation for each part of a mixture from a property: magnetism, solubility in water, boiling point",
+    "Separate a mixture of three solids and recover each one",
+    "Weigh each recovered part and work out the percent composition",
+    "Explain why the recovered masses do not add up exactly to the starting mass"
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles.",
+    "Keep the magnet wrapped in its paper so the iron filings can be wiped off it.",
+    "Evaporate the salt water gently: if it spits, turn the heat down. Lift the hot dish only with tongs.",
+    "Put the sand and iron in the solid waste and the salt in its labelled beaker, as your teacher directs."
+  ],
+  "bench": [
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "weigh-boat-1",
+      "definitionId": "weigh-boat",
+      "label": "Weighing boat",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "mixture-jar",
+      "definitionId": "reagent-bottle",
+      "label": "Sand, salt and iron mixture",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Sand, salt and iron mixture",
+        "solutes": [
+          {
+            "id": "sand",
+            "label": "Sand",
+            "amount": 8,
+            "unit": "g"
+          },
+          {
+            "id": "sodium-chloride",
+            "label": "Sodium chloride",
+            "amount": 8,
+            "unit": "g"
+          },
+          {
+            "id": "iron",
+            "label": "Iron filings",
+            "amount": 4,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid",
+        "massG": 20
+      }
+    },
+    {
+      "id": "spatula-1",
+      "definitionId": "spatula",
+      "label": "Spatula",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "beaker-250ml-1",
+      "definitionId": "beaker-250ml",
+      "label": "250 mL beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "water-bottle-1",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "stirring-rod-1",
+      "definitionId": "stirring-rod",
+      "label": "Stirring rod",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Wash bottle",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "weigh-mixture",
+      "title": "Weigh the mixture",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "mixture-jar",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "mixtureMassG"
+        }
+      },
+      "words": {
+        "solid": "mixture"
+      }
+    },
+    {
+      "instanceId": "dissolve-salt",
+      "title": "Dissolve the salt",
+      "part": "dissolving-3d",
+      "items": {
+        "beaker-250ml-1": "beaker-250ml-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "water-bottle-1": "water-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "soluteId": "sodium-chloride",
+        "solventVolumeMl": 20,
+        "solutionObservation": "The salt has dissolved; the sand (and the iron, until the magnet step exists) stays at the bottom."
+      },
+      "words": {
+        "solid": "salt",
+        "solvent": "water"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "plan",
+      "title": "Plan the separation",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "put-on-goggles",
+          "title": "Put on your eye protection",
+          "description": "Put on splash-proof goggles before you start.",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "Eye protection",
+            "inputOptions": [
+              "Goggles on"
+            ]
+          }
+        },
+        {
+          "kind": "record",
+          "id": "plan-separation",
+          "title": "Plan the order",
+          "description": "Sand, salt and iron differ in three properties: only iron is attracted to a magnet, only salt dissolves in water, and water boils away while salt does not. Plan the order of your separations, and say why the magnet comes first.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your plan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "not-yet",
+      "title": "What this draft cannot do yet",
+      "after": "dissolve-salt",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "separation-missing",
+          "title": "Take out the iron, filter the sand, evaporate the water (not yet possible)",
+          "description": "Placeholder in the draft: no step pulls iron out of a solid mixture with a magnet, the filtering part takes only a precipitate, and the evaporating part dries a solvent without heat. See plan/designs/separate-sand-salt-iron.md, gap G10."
+        },
+        {
+          "kind": "record",
+          "id": "percent-composition",
+          "title": "Work out the percent composition",
+          "description": "Percent of each = its recovered mass ÷ the mixture's mass × 100. Draft: unmarked until G1.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Percent iron, sand and salt"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "mixtureMassG",
+      "label": "Mixture to weigh (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 5,
+      "min": 2,
+      "max": 10,
+      "help": "About this much mixture is weighed out. The jar's mixture is 40 % sand, 40 % salt and 20 % iron by mass, the teacher's choice."
+    }
+  ],
+  "rules": []
+}

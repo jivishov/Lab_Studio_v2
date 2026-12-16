@@ -3,6 +3,7 @@ import { assessBundledTechniqueCatalogPolicy } from "../data/bundledCatalogPolic
 import type { TechniqueDefinition } from "../domain/types";
 import { validateTechniqueDefinition } from "../domain/validation";
 import { packNumber } from "./packs";
+import { HELD_FROM_3D, STANDS_IN_3D } from "./standIns";
 
 /**
  * The 3D practice versions (Pack 2 decision 1A, 2026-10-05; `proposals/PACK2_ATOMIZATION.md`).
@@ -83,6 +84,9 @@ const loadPracticeTechnique = (summary: PracticeSummary): Promise<TechniqueDefin
   return load;
 };
 
+/** The practice version that plays in place of a 2D technique (`standIns.ts`), else the id itself. */
+const playedAs = (id: string): string => STANDS_IN_3D[id] ?? id;
+
 /** Whether an id is in the 2D catalogue (`public/techniques/index.json`); false when it cannot be read. */
 const inCatalogue = async (id: string): Promise<boolean> =>
   (await loadBundledTechniqueSummaries().catch(() => [])).some((summary) => summary.id === id);
@@ -90,18 +94,25 @@ const inCatalogue = async (id: string): Promise<boolean> =>
 /**
  * A technique for the 3D routes: a practice version by its id, else the bundled technique. Without the
  * practice list only a catalogue technique can be told apart, so anything else is reported unavailable.
+ * A 2D technique with a 3D version standing in for it opens that version, and one held from 3D gives its
+ * reason; neither reads the 2D file (`standIns.ts`, Emil's answers of 2026-12-15, item 3).
  */
 export const load3DTechnique = async (id: string): Promise<TechniqueDefinition> => {
+  const held = HELD_FROM_3D[id];
+  if (held) throw new Error(held);
   const list = await loadPracticeSummaries().catch(() => undefined);
-  const practice = list?.find((entry) => entry.id === id);
+  const practice = list?.find((entry) => entry.id === playedAs(id));
   if (practice) return loadPracticeTechnique(practice);
-  if (!list && !(await inCatalogue(id))) throw new Error("The list of 3D practice techniques could not be loaded. Reload the page to try again.");
+  if (playedAs(id) !== id || (!list && !(await inCatalogue(id)))) throw new Error("The list of 3D practice techniques could not be loaded. Reload the page to try again.");
   return loadBundledTechnique(id);
 };
 
-/** The practice summary for an id, if it is one; rejects when the practice list cannot be read. */
+/**
+ * The practice summary for an id, if it is one, or for the 3D version standing in for a 2D technique;
+ * rejects when the practice list cannot be read.
+ */
 export const practiceSummary = async (id: string): Promise<PracticeSummary | undefined> =>
-  (await loadPracticeSummaries()).find((entry) => entry.id === id);
+  (await loadPracticeSummaries()).find((entry) => entry.id === playedAs(id));
 
 /**
  * The 2D technique that plays the same steps, or undefined when there is none to offer. A practice version
@@ -111,7 +122,7 @@ export const practiceSummary = async (id: string): Promise<PracticeSummary | und
  */
 export const fallback2DTechniqueId = async (id: string): Promise<string | undefined> => {
   const list = await loadPracticeSummaries().catch(() => undefined);
-  const practice = list?.find((entry) => entry.id === id);
+  const practice = list?.find((entry) => entry.id === playedAs(id));
   if (practice) return practice.basedOn;
   return (await inCatalogue(id)) ? id : undefined;
 };

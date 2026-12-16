@@ -67,7 +67,10 @@ const unstopper = {
     success: "The stopper is out and on the bench.",
   }),
   node: node("unstopper-tube", "Take the stopper out",
-    `The {{word.sample}} is in the {{item.${TUBE}}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.`),
+    // The tube by its kind, not its label: the label is the sample material's, which an experiment that hands the
+    // tube on from a dilution never chooses, so "the 5 micromolar crystal violet" named a tube not on its bench
+    // (the fidelity review of 2026-12-14, F1).
+    `The {{word.sample}} is in its {{noun.${TUBE}}}, still stoppered. Take the stopper out and set it on the bench before you pour from it.`),
 };
 
 /**

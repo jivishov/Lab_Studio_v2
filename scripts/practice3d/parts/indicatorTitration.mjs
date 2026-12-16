@@ -1,5 +1,5 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, item, node, printedLabel, technique, tooSmall } from "../common.mjs";
+import { action, emptyContents, item, node, printedLabel, printedLabels, technique, tooSmall } from "../common.mjs";
 import {
   ANALYTE_BOTTLE, BURETTE, CYLINDER, ENDPOINT_SETTINGS, ENDPOINT_SLOTS, FLASK, FUNNEL, INDICATOR, INDICATOR_PH_SETTINGS, INDICATOR_PH_SLOTS,
   PH_METER, SODIUM_HYDROXIDE, STAND, TITRANT_BOTTLE, UNKNOWN_ACID, WASH, WASTE, acidBaseTrialBench, materialOf, titrationTrial,
@@ -68,7 +68,9 @@ const definition = technique({
   id: "indicator-titration-3d",
   title: "Titrate an Acid to an Indicator Endpoint",
   learningGoal: "Titrate a measured acid with the base in the burette to the first lasting faint pink, read the pH at that endpoint, and work out the acid's molarity.",
-  equipment: acidBaseTrialBench(item(ANALYTE_BOTTLE, "sample-bottle", "Unknown acid", { ...emptyContents(), ...UNKNOWN_ACID })),
+  // The bottle's name is a wording input: the vinegar's trials said "the unknown acid" (the fidelity review of
+  // 2026-12-14, F1). Its default is the name the part always had, so an experiment that leaves it is made as before.
+  equipment: acidBaseTrialBench(item(ANALYTE_BOTTLE, "sample-bottle", "{{word.analyte}}", { ...emptyContents(), ...UNKNOWN_ACID })),
   actions: trial.actions,
   nodes: trial.nodes,
   edges: trial.edges,
@@ -124,7 +126,9 @@ const built = partFrom(template, {
     { itemId: TITRANT_BOTTLE, label: "the bottle of titrant" },
     // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
     { itemId: ANALYTE_BOTTLE, label: "the bottle of acid",
-      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle of acid starts with 120 mL"), tooSmall("volumetric-flask", 100, "the bottle of acid starts with 120 mL")] },
+      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"),
+        // "Unknown acid" is true of a bottle of acid of unknown concentration, so that bottle may serve (S23-models-1).
+        ...printedLabels("rubbing-alcohol-bottle", "distilled-water-bottle-2l"), tooSmall("dropper-bottle", 30, "the bottle of acid starts with 120 mL"), tooSmall("volumetric-flask", 100, "the bottle of acid starts with 120 mL")] },
     { itemId: CYLINDER, label: "the cylinder the acid is measured in" },
     { itemId: INDICATOR, label: "the indicator's dropper bottle" },
     { itemId: PH_METER, label: "the pH meter" },
@@ -132,7 +136,7 @@ const built = partFrom(template, {
     { itemId: WASH, label: "the wash bottle" },
     { itemId: WASTE, label: "the waste beaker" },
   ],
-  words: [],
+  words: [{ id: "analyte", label: "the name on the bottle of acid, as the steps name it", defaultValue: "Unknown acid" }],
   materials: [
     { id: "titrant", label: "the titrant", type: "contents", accepts: ["solution"], defaultValue: materialOf(SODIUM_HYDROXIDE), items: [TITRANT_BOTTLE] },
     { id: "acid", label: "the acid", type: "contents", accepts: ["solution"], defaultValue: materialOf(UNKNOWN_ACID), items: [ANALYTE_BOTTLE] },

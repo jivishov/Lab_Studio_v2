@@ -1996,7 +1996,8 @@
         "combinedMassMeasurementId": "final-combined-mass",
         "watchGlassMassMeasurementId": "watch-glass-mass",
         "filterPaperMassMeasurementId": "{{config.filterPaperMassMeasurementId}}",
-        "tolerance": 0.001
+        "tolerance": 0.001,
+        "unit": "g"
       },
       "prerequisites": [],
       "stateChanges": [

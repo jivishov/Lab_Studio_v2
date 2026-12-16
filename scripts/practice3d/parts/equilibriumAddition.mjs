@@ -1,3 +1,4 @@
+import { printedLabels } from "../common.mjs";
 import { REAGENT, STOCK, equilibriumPart, item, liquid, reagentStress, stressSettings, stressSlots, stressWords } from "./equilibriumSteps.mjs";
 
 /**
@@ -24,7 +25,7 @@ const built = equilibriumPart({
   settings: stressSettings,
   jobs: [
     { itemId: STOCK, label: "the beaker of stock" },
-    { itemId: REAGENT, label: "the reagent added" },
+    { itemId: REAGENT, label: "the reagent added", excludes: printedLabels("unknown-acid-bottle") },
   ],
   words: stressWords("prepared iron-thiocyanate stock",
     "The stock contains about 20 mL 0.10 M KSCN, 20 mL water, and exactly five drops of 0.20 M Fe(NO3)3; no drop volume is invented."),

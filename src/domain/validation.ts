@@ -1841,6 +1841,14 @@ const validateThermalActionParameters = (
       if (residue !== undefined && !(isNumber(residue) ? residue > 0 : typeof residue === "string" && residue.startsWith("{{config."))) {
         errors.push(`${path}.parameters.residueMassG must be a positive number or a configuration reference.`);
       }
+      // The substance the residue is (Lab Studio 3D's heated-residue settings, approved by Emil on 2026-12-15): named
+      // by both settings, and only where the step sets the residue's mass. A step without them is checked as before.
+      const { residueSoluteId, residueSoluteLabel } = input.parameters;
+      if (residueSoluteId !== undefined || residueSoluteLabel !== undefined) {
+        requireString(errors, residueSoluteId, `${path}.parameters.residueSoluteId`);
+        requireString(errors, residueSoluteLabel, `${path}.parameters.residueSoluteLabel`);
+        if (residue === undefined) errors.push(`${path}.parameters.residueSoluteId names a residue only where residueMassG sets its mass.`);
+      }
       if (input.parameters.heatIntensity === undefined) errors.push(`${path}.parameters.heatIntensity is required for heating over the burner.`);
       return;
     }
@@ -2350,6 +2358,26 @@ export const validateActionDefinition = (
       }
     }
     requireString(errors, input.parameters.dataSeriesId, `${path}.parameters.dataSeriesId`);
+  }
+  // A record step that reads its value off a recorded series may hold the value to the series' last point with a
+  // tolerance (Lab Studio 3D fidelity review F7, approved by Emil on 2026-12-15; the runtime's `record` verb applies
+  // it). Only the pair is checked: a step without a tolerance is validated as before.
+  if (
+    actionVerb === "record" &&
+    isObject(input.parameters) &&
+    input.parameters.sourceDataSeriesId !== undefined &&
+    input.parameters.tolerance !== undefined
+  ) {
+    if (
+      requireString(errors, input.parameters.sourceDataSeriesId, `${path}.parameters.sourceDataSeriesId`) &&
+      context.dataSeriesIds &&
+      !context.dataSeriesIds.has(input.parameters.sourceDataSeriesId)
+    ) {
+      errors.push(`${path}.parameters.sourceDataSeriesId must reference an authored data series.`);
+    }
+    if (!(isNumber(input.parameters.tolerance) && input.parameters.tolerance >= 0)) {
+      errors.push(`${path}.parameters.tolerance must be a non-negative number.`);
+    }
   }
   if (isObject(input.parameters) && input.parameters.template === "initialRateMlPerS") {
     if (

@@ -1,0 +1,350 @@
+{
+  "id": "prepared-stock-3d",
+  "title": "Measure Out a Prepared Stock",
+  "learningGoal": "Measure a stock the teacher prepared in a graduated cylinder and pour it into a beaker for the trials.",
+  "requiredEquipment": [
+    "reagent-bottle",
+    "graduated-cylinder-25ml",
+    "beaker-250ml"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "stock-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "Cobalt chloride in ethanol",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Cobalt chloride in ethanol",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "equilibrium-violet",
+          "volumeMl": 100
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-25ml",
+        "label": "25 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "stock-beaker-1",
+        "definitionId": "beaker-250ml",
+        "label": "Stock beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "measure-stock",
+      "verb": "measureVolume",
+      "label": "Measure the stock",
+      "parameters": {
+        "sourceDefinitionId": "reagent-bottle",
+        "sourceInstanceId": "stock-bottle-1",
+        "targetDefinitionId": "graduated-cylinder-25ml",
+        "targetInstanceId": "graduated-cylinder-1",
+        "measurementId": "measure-stock-measurement",
+        "volumeMl": "{{config.stockVolumeMl}}",
+        "tolerance": 0.5
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the stock: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The volume is measured.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume",
+        "measurement"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the stock",
+        "type": "pourInto",
+        "sourceDefinitionId": "reagent-bottle",
+        "targetDefinitionId": "graduated-cylinder-25ml",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-25ml",
+        "liquid-source": "reagent-bottle"
+      }
+    },
+    {
+      "id": "pour-stock",
+      "verb": "transfer",
+      "label": "Pour it into the stock beaker",
+      "parameters": {
+        "sourceDefinitionId": "graduated-cylinder-25ml",
+        "sourceInstanceId": "graduated-cylinder-1",
+        "targetDefinitionId": "beaker-250ml",
+        "targetInstanceId": "stock-beaker-1",
+        "volumeMl": "{{config.stockVolumeMl}}"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour it into the stock beaker: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The liquid is in the stock beaker.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour it into the stock beaker",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder-25ml",
+        "targetDefinitionId": "beaker-250ml",
+        "valueParameter": "volumeMl"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder-25ml",
+        "receiving-vessel": "beaker-250ml"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "measure-stock-node",
+    "nodes": [
+      {
+        "id": "measure-stock-node",
+        "type": "action",
+        "title": "Measure the stock",
+        "description": "Measure {{config.stockVolumeMl}} mL of the cobalt chloride in ethanol in the 25 mL graduated cylinder; read the bottom of the meniscus at eye level.",
+        "actionId": "measure-stock",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-stock-node-done",
+            "type": "actionEvidence",
+            "label": "Action measure-stock was completed.",
+            "actionId": "measure-stock"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the stock complete.",
+          "retry": "Review Measure the stock and try again."
+        }
+      },
+      {
+        "id": "pour-stock-node",
+        "type": "action",
+        "title": "Pour it into the stock beaker",
+        "description": "Pour the measured stock into the stock beaker.",
+        "actionId": "pour-stock",
+        "config": {},
+        "validation": [
+          {
+            "id": "pour-stock-node-done",
+            "type": "actionEvidence",
+            "label": "Action pour-stock was completed.",
+            "actionId": "pour-stock"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour it into the stock beaker complete.",
+          "retry": "Review Pour it into the stock beaker and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "measure-stock-node",
+        "to": "pour-stock-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "prepared-stock-3d-success",
+      "type": "actionEvidence",
+      "label": "Action pour-stock was completed.",
+      "actionId": "pour-stock"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "equilibrium"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "measure-stock-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "pour-stock-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "variable-volume-measuring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-25ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "liquid-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "reagent-bottle"
+        ],
+        "sourceInstanceIds": [
+          "stock-bottle-1"
+        ]
+      },
+      {
+        "roleId": "measured-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-25ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "receiving-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-250ml"
+        ],
+        "sourceInstanceIds": [
+          "stock-beaker-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "stockVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 25
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [],
+      "requiredValidationRuleIds": [
+        "prepared-stock-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": []
+  }
+}

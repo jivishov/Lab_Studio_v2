@@ -54,6 +54,26 @@
       "bytes": 39920
     },
     {
+      "id": "brass-color-depth-comparison",
+      "file": "brass-color-depth-comparison.glb",
+      "triangles": 9546,
+      "draws": 4,
+      "vertices": 9786,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 51372
+    },
+    {
+      "id": "brass-fume-hood-digestion",
+      "file": "brass-fume-hood-digestion.glb",
+      "triangles": 23647,
+      "draws": 23,
+      "vertices": 15648,
+      "materials": 8,
+      "textures": 0,
+      "bytes": 170928
+    },
+    {
       "id": "buchner-funnel",
       "file": "buchner-funnel.glb",
       "triangles": 25260,
@@ -238,6 +258,16 @@
       "bytes": 5680
     },
     {
+      "id": "data-collection-interface",
+      "file": "data-collection-interface.glb",
+      "triangles": 4128,
+      "draws": 12,
+      "vertices": 2786,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 39448
+    },
+    {
       "id": "distilled-water-bottle",
       "file": "distilled-water-bottle.glb",
       "triangles": 19540,
@@ -246,6 +276,26 @@
       "materials": 5,
       "textures": 0,
       "bytes": 129112
+    },
+    {
+      "id": "distilled-water-bottle-1l",
+      "file": "distilled-water-bottle-1l.glb",
+      "triangles": 20678,
+      "draws": 6,
+      "vertices": 13785,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 134236
+    },
+    {
+      "id": "distilled-water-bottle-2l",
+      "file": "distilled-water-bottle-2l.glb",
+      "triangles": 23448,
+      "draws": 6,
+      "vertices": 15403,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 146968
     },
     {
       "id": "dropper-bottle",
@@ -396,6 +446,16 @@
       "bytes": 39016
     },
     {
+      "id": "hand-warmer-calorimeter",
+      "file": "hand-warmer-calorimeter.glb",
+      "triangles": 5292,
+      "draws": 6,
+      "vertices": 3394,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 42760
+    },
+    {
       "id": "heat-safe-pad",
       "file": "heat-safe-pad.glb",
       "triangles": 108,
@@ -446,6 +506,16 @@
       "bytes": 119492
     },
     {
+      "id": "luer-lock-syringe-locked",
+      "file": "luer-lock-syringe-locked.glb",
+      "triangles": 16997,
+      "draws": 11,
+      "vertices": 12231,
+      "materials": 6,
+      "textures": 0,
+      "bytes": 127064
+    },
+    {
       "id": "magnet",
       "file": "magnet.glb",
       "triangles": 1094,
@@ -454,6 +524,26 @@
       "materials": 5,
       "textures": 0,
       "bytes": 14796
+    },
+    {
+      "id": "magnetic-stir-bar",
+      "file": "magnetic-stir-bar.glb",
+      "triangles": 1920,
+      "draws": 1,
+      "vertices": 1144,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 15772
+    },
+    {
+      "id": "marble-chips",
+      "file": "marble-chips.glb",
+      "triangles": 822,
+      "draws": 1,
+      "vertices": 1428,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 19896
     },
     {
       "id": "melting-point-apparatus",
@@ -496,6 +586,16 @@
       "bytes": 22772
     },
     {
+      "id": "permanent-marker",
+      "file": "permanent-marker.glb",
+      "triangles": 1948,
+      "draws": 4,
+      "vertices": 1177,
+      "materials": 3,
+      "textures": 0,
+      "bytes": 17816
+    },
+    {
       "id": "ph-meter",
       "file": "ph-meter.glb",
       "triangles": 6644,
@@ -534,6 +634,16 @@
       "materials": 3,
       "textures": 0,
       "bytes": 51276
+    },
+    {
+      "id": "polystyrene-cup-8oz",
+      "file": "polystyrene-cup-8oz.glb",
+      "triangles": 5984,
+      "draws": 1,
+      "vertices": 3368,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 37228
     },
     {
       "id": "probe-thermometer",
@@ -634,6 +744,16 @@
       "materials": 1,
       "textures": 0,
       "bytes": 10548
+    },
+    {
+      "id": "rubbing-alcohol-bottle",
+      "file": "rubbing-alcohol-bottle.glb",
+      "triangles": 17063,
+      "draws": 4,
+      "vertices": 11320,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 109936
     },
     {
       "id": "sample-bottle",
@@ -746,6 +866,16 @@
       "bytes": 8736
     },
     {
+      "id": "stopwatch",
+      "file": "stopwatch.glb",
+      "triangles": 3388,
+      "draws": 9,
+      "vertices": 2395,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 36296
+    },
+    {
       "id": "test-tube",
       "file": "test-tube.glb",
       "triangles": 3280,
@@ -774,6 +904,16 @@
       "materials": 4,
       "textures": 0,
       "bytes": 77124
+    },
+    {
+      "id": "unknown-acid-bottle",
+      "file": "unknown-acid-bottle.glb",
+      "triangles": 17310,
+      "draws": 6,
+      "vertices": 11727,
+      "materials": 5,
+      "textures": 0,
+      "bytes": 115976
     },
     {
       "id": "vacuum-source",
@@ -844,6 +984,26 @@
       "materials": 1,
       "textures": 0,
       "bytes": 4348
+    },
+    {
+      "id": "wire-gauze",
+      "file": "wire-gauze.glb",
+      "triangles": 2852,
+      "draws": 3,
+      "vertices": 3070,
+      "materials": 2,
+      "textures": 0,
+      "bytes": 37212
+    },
+    {
+      "id": "wooden-calorimeter-cover",
+      "file": "wooden-calorimeter-cover.glb",
+      "triangles": 2996,
+      "draws": 1,
+      "vertices": 1794,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 21392
     }
   ]
 }

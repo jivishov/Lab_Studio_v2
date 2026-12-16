@@ -5,26 +5,25 @@ nail's sizes). Pushed across through the hole in the 60 mL syringe's plunger rod
 the flange and holds the plunger out (luer_lock_syringe.py, `luer-lock-syringe-plunger-hole`).
 
 Modelled upright with its origin at the point, so it seats point first along the hole; off the hand it lies on
-the bench (`benchRest`), along the bench's depth, as the stirring rod lies.
+the bench (`benchRest`), along the bench's depth, as the stirring rod lies. Its sizes and shape are in `_syringes.py`
+(moved there unchanged, S23-models-1, 2026-12-14), which the locked syringe shares.
 """
-from labeq.geometry import lathe, make_obj, new_root, rounded
+from equipment._syringes import NAIL, nail_mesh
+from labeq.geometry import make_obj, new_root
 
 DEFINITION_ID = 'locking-nail'
 THUMB_ELEVATION_DEG = 35
 
-L, SHANK_R, HEAD_R, HEAD_T, POINT = 63.5, 1.67, 3.55, 1.2, 4.5
-
 
 def build(coll, M):
     root = new_root('Locking_nail_8d', coll)
-    prof = rounded([(0.0, 0.0), (0.25, 0.0), (SHANK_R, POINT), (SHANK_R, L - HEAD_T - 0.8), (SHANK_R + 0.35, L - HEAD_T),
-                    (HEAD_R, L - HEAD_T), (HEAD_R, L), (0.0, L)], [0, 0, 0.6, 0.4, 0.2, 0.25, 0.4, 0])
-    make_obj('Nail', lathe(prof, segs=24), coll, M['Brushed stainless'], root, uv='box')
+    make_obj('Nail', nail_mesh(), coll, M['Brushed stainless'], root, uv='box')
+    L, head_r = NAIL['L'], NAIL['head_r']
     registry = {
-        'footprintMm': {'shape': 'rect', 'width': 2 * HEAD_R, 'depth': L},
+        'footprintMm': {'shape': 'rect', 'width': 2 * head_r, 'depth': L},
         'grip': {'heightMm': L * 0.7},
         'graduations': None,
-        'benchRest': {'rollDeg': -90.0, 'liftMm': HEAD_R, 'shiftMm': [0.0, -L / 2]},
+        'benchRest': {'rollDeg': -90.0, 'liftMm': head_r, 'shiftMm': [0.0, -L / 2]},
         'anchors': {},
         'displays': [],
         'states': {},

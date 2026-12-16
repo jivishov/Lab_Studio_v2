@@ -6,6 +6,11 @@ Each JSON file here is one 3D experiment, written as a document (stage S07, 2026
 `public/labs-3d/documents/<id>.json`. After editing a document, run `npm run practice3d:build`; `npm run
 practice3d:check` fails while a shipped file is out of date.
 
+Each document also names its `topic`, about how many `minutes` it takes and its `level`, for the 3D home page's
+library (S22-library, 2026-12-14). The topic and level come from the fixed lists in `document.ts`. The minutes are
+about 20 seconds for each different step the automatic player takes and about 3 seconds for each repeat (such as one
+more burette addition), rounded up to the next 5 minutes. They never reach the compiled lab.
+
 JSON has no comments, so the notes the old lab modules kept beside their values are kept here. Where a number was
 worked out from others, it is written in the document as the result. If one of the others changes, work the number
 out again by hand.
@@ -28,6 +33,11 @@ lab with the same id is not read.
   draw back an overshoot (2026-10-10). The sample volume can be set from 5 to 25 mL.
 - Each part has a short title for the step card and the intro (2026-10-10).
 - Every setup field has a proposed default that the teacher approves or changes (E0 choice B, 2026-10-10).
+- The precipitate's mass, 0.0075 g, is fixed in the precipitation part's `values` and is not a setup field (Emil's
+  answers of 2026-12-15, item 4, the treatment F2 and F4 of the fidelity review of 2026-12-14 gave the other
+  experiments). The "Before you start" page is one students see, and the mass is what they weigh. It stays the same
+  whatever sample volume is set; the teacher notes (`src/studio3d/teacherNotes.json`) say so. The default is the one
+  the field had, so the run is unchanged.
 
 Numbers worked out by hand:
 
@@ -53,9 +63,13 @@ decision 9). It runs the 2D lab's six parts in the 2D lab's order, as 3D parts, 
 2D lab with the same id is not read.
 
 - The first four parts are `intro-filtration-demo`'s, with its bench, setup fields and rules. A document stands on
-  its own, so this one repeats them: a fix to any of them is made in both documents.
+  its own, so this one repeats them: a fix to any of them is made in both documents. The fixed precipitate mass of
+  2026-12-15 is one such fix.
 - Then come Dry and Weigh and Calculate Hardness. The analytical balance reads to 0.0001 g from Filtration's paper on
   (decision 9), so the default run reaches 375 mg/L.
+- Since Emil's answers of 2026-12-15 (S12 1) the parts library calls Precipitation "Precipitate in Portions and Test
+  for Completeness" and Calculate Hardness "Calculate from a Precipitate's Mass"; the notes here keep the names they
+  were written with. Each part's own title in this document is unchanged.
 
 Results one part reads from another:
 

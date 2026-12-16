@@ -1,0 +1,2473 @@
+{
+  "id": "beers-law-calibration-practice",
+  "title": "Beer's Law Calibration",
+  "learningGoal": "Prepare a dye standard, measure transmittance, and convert it to absorbance evidence.",
+  "requiredEquipment": [
+    "sample-bottle-1l",
+    "graduated-cylinder-10ml",
+    "test-tube",
+    "wash-bottle",
+    "rubber-stopper-set",
+    "cuvette",
+    "spectrophotometer",
+    "beaker-150ml",
+    "beral-pipette"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "sample-bottle-1",
+        "definitionId": "sample-bottle-1l",
+        "label": "Blue dye stock (1 L stock)",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Blue dye stock",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "blue-dye-solution",
+          "volumeMl": 1000
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-10ml",
+        "label": "10 mL graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "prepared-receiver-1",
+        "definitionId": "test-tube",
+        "label": "Standard tube",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      },
+      {
+        "id": "rubber-stopper-set-1",
+        "definitionId": "rubber-stopper-set",
+        "label": "Tube stopper",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "cuvette-1",
+        "definitionId": "cuvette",
+        "label": "Standard cuvette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "spectrophotometer-1",
+        "definitionId": "spectrophotometer",
+        "label": "Spectrophotometer",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "blank-source-1",
+        "definitionId": "sample-bottle-1l",
+        "label": "Teacher-approved blank source (1 L stock)",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Teacher-approved blank",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 1000
+        }
+      },
+      {
+        "id": "blank-cuvette-1",
+        "definitionId": "cuvette",
+        "label": "Blank cuvette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "blank-beaker-1",
+        "definitionId": "beaker-150ml",
+        "label": "Blank beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "blank-pipette-1",
+        "definitionId": "beral-pipette",
+        "label": "Blank pipette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "standard-pipette-1",
+        "definitionId": "beral-pipette",
+        "label": "Standard pipette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "place-spectrophotometer",
+      "verb": "place",
+      "label": "Place the spectrophotometer",
+      "parameters": {
+        "equipmentInstanceId": "spectrophotometer-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Place the spectrophotometer: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The spectrophotometer is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Place the spectrophotometer",
+        "type": "dragToZone",
+        "sourceDefinitionId": "spectrophotometer",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.photometer",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer"
+      }
+    },
+    {
+      "id": "measure-stock",
+      "verb": "measureVolume",
+      "label": "Measure the stock aliquot",
+      "parameters": {
+        "sourceInstanceId": "sample-bottle-1",
+        "targetInstanceId": "graduated-cylinder-1",
+        "measurementId": "stock-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the stock aliquot: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The stock aliquot is measured in the cylinder.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the stock aliquot",
+        "type": "pourInto",
+        "sourceDefinitionId": "sample-bottle-1l",
+        "targetDefinitionId": "graduated-cylinder-10ml"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-10ml",
+        "liquid-source": "sample-bottle-1l"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.stockAliquotVolumeMl}}"
+      }
+    },
+    {
+      "id": "transfer-stock",
+      "verb": "transfer",
+      "label": "Transfer the measured stock aliquot",
+      "parameters": {
+        "sourceInstanceId": "graduated-cylinder-1",
+        "targetInstanceId": "prepared-receiver-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Transfer the measured stock aliquot: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The measured stock is in the standard tube.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Transfer the measured stock aliquot",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.transfer.measured-liquid",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder-10ml",
+        "receiving-vessel": "test-tube"
+      },
+      "volume": {
+        "source": "measurement",
+        "referenceId": "stock-volume"
+      }
+    },
+    {
+      "id": "measure-water",
+      "verb": "measureVolume",
+      "label": "Measure the dilution water",
+      "parameters": {
+        "sourceInstanceId": "wash-bottle-1",
+        "targetInstanceId": "graduated-cylinder-1",
+        "measurementId": "water-volume"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Measure the dilution water: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The water is measured in the cylinder.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "measureVolume"
+      ],
+      "interaction": {
+        "accessibleLabel": "Measure the dilution water",
+        "type": "pourInto",
+        "sourceDefinitionId": "wash-bottle",
+        "targetDefinitionId": "graduated-cylinder-10ml"
+      },
+      "atomId": "atom.measure.variable-volume",
+      "equipmentRoleBindings": {
+        "variable-volume-measuring-device": "graduated-cylinder-10ml",
+        "liquid-source": "wash-bottle"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.waterVolumeMl}}"
+      }
+    },
+    {
+      "id": "dilute-standard",
+      "verb": "dilute",
+      "label": "Dilute the standard to its final volume",
+      "parameters": {
+        "sourceInstanceId": "graduated-cylinder-1",
+        "targetInstanceId": "prepared-receiver-1",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "keepVisualState": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Dilute the standard to its final volume: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The standard is at its final volume.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "dilute"
+      ],
+      "interaction": {
+        "accessibleLabel": "Dilute the standard to its final volume",
+        "type": "pourInto",
+        "sourceDefinitionId": "graduated-cylinder-10ml",
+        "targetDefinitionId": "test-tube"
+      },
+      "atomId": "atom.dilute.record-resulting-final-volume",
+      "equipmentRoleBindings": {
+        "measured-solvent-source": "graduated-cylinder-10ml",
+        "receiving-vessel": "test-tube"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": "{{config.finalVolumeMl}}",
+        "outputMeasurementId": "final-volume"
+      }
+    },
+    {
+      "id": "stopper-tube",
+      "verb": "place",
+      "label": "Stopper the standard tube",
+      "parameters": {
+        "equipmentDefinitionId": "rubber-stopper-set",
+        "sourceDefinitionId": "rubber-stopper-set",
+        "targetDefinitionId": "test-tube",
+        "snapZoneId": "test-tube-stopper-seat",
+        "enforceInstanceIdentity": true,
+        "sourceInstanceId": "rubber-stopper-set-1",
+        "targetInstanceId": "prepared-receiver-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Stopper the standard tube: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The standard tube is stoppered.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Stopper the standard tube",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "rubber-stopper-set",
+        "targetDefinitionId": "test-tube",
+        "snapZoneId": "test-tube-stopper-seat"
+      },
+      "atomId": "atom.place.stopper-vessel",
+      "equipmentRoleBindings": {
+        "vessel-stopper": "rubber-stopper-set",
+        "final-volume-vessel": "test-tube"
+      }
+    },
+    {
+      "id": "invert-to-mix",
+      "verb": "mix",
+      "label": "Invert the standard tube to mix",
+      "parameters": {
+        "mixOperation": "invert",
+        "vesselInstanceId": "prepared-receiver-1",
+        "sourceInstanceId": "prepared-receiver-1",
+        "vesselDefinitionId": "test-tube",
+        "inversions": 10,
+        "tag": "standard-mixed-by-inversion",
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "test-tube",
+        "attachmentChildDefinitionId": "rubber-stopper-set",
+        "attachmentSnapZoneId": "test-tube-stopper-seat",
+        "attachmentParentInstanceId": "prepared-receiver-1",
+        "attachmentChildInstanceId": "rubber-stopper-set-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Invert the standard tube to mix: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The standard is mixed.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "mix"
+      ],
+      "interaction": {
+        "accessibleLabel": "Invert the standard tube to mix",
+        "type": "recordNotebook",
+        "valueParameter": "tag"
+      },
+      "atomId": "atom.mix.invert-stoppered-vessel",
+      "equipmentRoleBindings": {
+        "final-volume-vessel": "test-tube",
+        "vessel-stopper": "rubber-stopper-set"
+      }
+    },
+    {
+      "id": "set-wavelength",
+      "verb": "observe",
+      "label": "Set the wavelength and percent-transmittance mode",
+      "parameters": {
+        "photometerInstanceId": "spectrophotometer-1",
+        "measurementId": "wavelength",
+        "configurationQuantity": "measurement wavelength",
+        "inputMode": "numeric",
+        "inputRole": "teacherConfiguration",
+        "inputRequired": false,
+        "inputLabel": "Approved measurement wavelength (nm)",
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "configuredValue": "{{config.wavelengthNm}}",
+        "unit": "nm",
+        "photometricMode": "percentTransmittance",
+        "tag": "generic-photometer-configured"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Set the wavelength and percent-transmittance mode: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The wavelength and percent-transmittance mode are set.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe"
+      ],
+      "interaction": {
+        "accessibleLabel": "Set the wavelength and percent-transmittance mode",
+        "type": "readInstrument",
+        "sourceDefinitionId": "spectrophotometer",
+        "stationId": "spectrophotometer"
+      },
+      "atomId": "atom.observe.configure-photometer",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer"
+      }
+    },
+    {
+      "id": "pour-blank",
+      "verb": "transfer",
+      "label": "Pour a working portion of the blank into a beaker",
+      "parameters": {
+        "sourceInstanceId": "blank-source-1",
+        "targetInstanceId": "blank-beaker-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Pour a working portion of the blank into a beaker: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "A working portion of the blank is in the beaker.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Pour a working portion of the blank into a beaker",
+        "type": "pourInto",
+        "sourceDefinitionId": "sample-bottle-1l",
+        "targetDefinitionId": "beaker-150ml"
+      },
+      "atomId": "atom.transfer.working-portion",
+      "equipmentRoleBindings": {
+        "liquid-source": "sample-bottle-1l",
+        "working-portion-vessel": "beaker-150ml"
+      },
+      "volume": {
+        "source": "literal",
+        "valueMl": 20
+      }
+    },
+    {
+      "id": "draw-blank",
+      "verb": "transfer",
+      "label": "Draw the blank into a Beral pipette",
+      "parameters": {
+        "sourceInstanceId": "blank-beaker-1",
+        "targetInstanceId": "blank-pipette-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Draw the blank into a Beral pipette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The blank pipette is filled.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Draw the blank into a Beral pipette",
+        "type": "pourInto",
+        "sourceDefinitionId": "beaker-150ml",
+        "targetDefinitionId": "beral-pipette"
+      },
+      "atomId": "atom.transfer.draw-into-transfer-pipette",
+      "equipmentRoleBindings": {
+        "pipette-liquid-source": "beaker-150ml",
+        "transfer-pipette": "beral-pipette"
+      },
+      "volume": {
+        "source": "target-fill-fraction",
+        "fraction": 1
+      }
+    },
+    {
+      "id": "fill-blank-cuvette",
+      "verb": "transfer",
+      "label": "Fill the blank cuvette",
+      "parameters": {
+        "sourceInstanceId": "blank-pipette-1",
+        "targetInstanceId": "blank-cuvette-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Fill the blank cuvette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The blank cuvette is about three-quarters full.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Fill the blank cuvette",
+        "type": "pourInto",
+        "sourceDefinitionId": "beral-pipette",
+        "targetDefinitionId": "cuvette"
+      },
+      "atomId": "atom.transfer.fill-cuvette",
+      "equipmentRoleBindings": {
+        "sample-source": "beral-pipette",
+        "photometer-sample-holder": "cuvette"
+      },
+      "volume": {
+        "source": "target-fill-fraction",
+        "fraction": 0.75
+      }
+    },
+    {
+      "id": "blank-optical-faces",
+      "verb": "observe",
+      "label": "Record the blank cuvette's optical-face rule",
+      "parameters": {
+        "cuvetteInstanceId": "blank-cuvette-1",
+        "requiresStudentNote": true,
+        "inputMode": "text",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Describe the optical-face rule used for the blank cuvette",
+        "tag": "blank-optical-faces"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the blank cuvette's optical-face rule: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The blank cuvette's optical-face rule is in the notebook.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record the blank cuvette's optical-face rule",
+        "type": "recordNotebook",
+        "valueParameter": "tag"
+      },
+      "atomId": "atom.observe.prepare-cuvette-optical-faces",
+      "equipmentRoleBindings": {
+        "photometer-sample-holder": "cuvette"
+      }
+    },
+    {
+      "id": "insert-blank",
+      "verb": "place",
+      "label": "Insert the blank cuvette",
+      "parameters": {
+        "equipmentInstanceId": "blank-cuvette-1",
+        "targetInstanceId": "spectrophotometer-1",
+        "snapZoneId": "spectrophotometer-cuvette-slot"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Insert the blank cuvette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The blank is in the cuvette slot.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Insert the blank cuvette",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "cuvette",
+        "targetDefinitionId": "spectrophotometer",
+        "snapZoneId": "spectrophotometer-cuvette-slot"
+      },
+      "atomId": "atom.place.insert-cuvette",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer",
+        "photometer-sample-holder": "cuvette"
+      }
+    },
+    {
+      "id": "zero-on-blank",
+      "verb": "observe",
+      "label": "Blank the spectrophotometer",
+      "parameters": {
+        "photometerInstanceId": "spectrophotometer-1",
+        "cuvetteInstanceId": "blank-cuvette-1",
+        "wavelengthMeasurementId": "wavelength",
+        "photometerOperation": "zero",
+        "tag": "generic-photometer-blanked"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Blank the spectrophotometer: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The spectrophotometer is zeroed on the blank.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe"
+      ],
+      "interaction": {
+        "accessibleLabel": "Blank the spectrophotometer",
+        "type": "readInstrument",
+        "sourceDefinitionId": "spectrophotometer",
+        "stationId": "spectrophotometer"
+      },
+      "atomId": "atom.observe.blank-photometer",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer",
+        "photometer-sample-holder": "cuvette"
+      }
+    },
+    {
+      "id": "remove-blank",
+      "verb": "place",
+      "label": "Remove the blank cuvette",
+      "parameters": {
+        "equipmentInstanceId": "blank-cuvette-1",
+        "equipmentDefinitionId": "cuvette",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Remove the blank cuvette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The blank cuvette is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Remove the blank cuvette",
+        "type": "dragToZone",
+        "sourceDefinitionId": "cuvette",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.remove-cuvette",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer",
+        "photometer-sample-holder": "cuvette"
+      }
+    },
+    {
+      "id": "unstopper-tube",
+      "verb": "place",
+      "label": "Remove the stopper",
+      "parameters": {
+        "equipmentDefinitionId": "rubber-stopper-set",
+        "sourceDefinitionId": "rubber-stopper-set",
+        "location": "workbench",
+        "requiredAttachmentState": "attached",
+        "attachmentParentDefinitionId": "test-tube",
+        "attachmentChildDefinitionId": "rubber-stopper-set",
+        "attachmentSnapZoneId": "test-tube-stopper-seat",
+        "attachmentParentInstanceId": "prepared-receiver-1",
+        "attachmentChildInstanceId": "rubber-stopper-set-1",
+        "enforceInstanceIdentity": true,
+        "sourceInstanceId": "rubber-stopper-set-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Remove the stopper: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The stopper is out and on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Remove the stopper",
+        "type": "dragToZone",
+        "sourceDefinitionId": "rubber-stopper-set",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.remove-stopper",
+      "equipmentRoleBindings": {
+        "final-volume-vessel": "test-tube",
+        "vessel-stopper": "rubber-stopper-set"
+      }
+    },
+    {
+      "id": "draw-standard",
+      "verb": "transfer",
+      "label": "Draw the standard into a fresh Beral pipette",
+      "parameters": {
+        "sourceInstanceId": "prepared-receiver-1",
+        "targetInstanceId": "standard-pipette-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Draw the standard into a fresh Beral pipette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The standard pipette is filled.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Draw the standard into a fresh Beral pipette",
+        "type": "pourInto",
+        "sourceDefinitionId": "test-tube",
+        "targetDefinitionId": "beral-pipette"
+      },
+      "atomId": "atom.transfer.draw-into-transfer-pipette",
+      "equipmentRoleBindings": {
+        "pipette-liquid-source": "test-tube",
+        "transfer-pipette": "beral-pipette"
+      },
+      "volume": {
+        "source": "target-fill-fraction",
+        "fraction": 1
+      }
+    },
+    {
+      "id": "fill-standard-cuvette",
+      "verb": "transfer",
+      "label": "Fill the standard cuvette",
+      "parameters": {
+        "sourceInstanceId": "standard-pipette-1",
+        "targetInstanceId": "cuvette-1"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Fill the standard cuvette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The standard cuvette is about three-quarters full.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "transfer"
+      ],
+      "interaction": {
+        "accessibleLabel": "Fill the standard cuvette",
+        "type": "pourInto",
+        "sourceDefinitionId": "beral-pipette",
+        "targetDefinitionId": "cuvette"
+      },
+      "atomId": "atom.transfer.fill-cuvette",
+      "equipmentRoleBindings": {
+        "sample-source": "beral-pipette",
+        "photometer-sample-holder": "cuvette"
+      },
+      "volume": {
+        "source": "target-fill-fraction",
+        "fraction": 0.75
+      }
+    },
+    {
+      "id": "standard-optical-faces",
+      "verb": "observe",
+      "label": "Record the standard cuvette's optical-face rule",
+      "parameters": {
+        "cuvetteInstanceId": "cuvette-1",
+        "requiresStudentNote": true,
+        "inputMode": "text",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Describe the optical-face rule used for the standard cuvette",
+        "tag": "standard-optical-faces"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the standard cuvette's optical-face rule: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The standard cuvette's optical-face rule is in the notebook.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record the standard cuvette's optical-face rule",
+        "type": "recordNotebook",
+        "valueParameter": "tag"
+      },
+      "atomId": "atom.observe.prepare-cuvette-optical-faces",
+      "equipmentRoleBindings": {
+        "photometer-sample-holder": "cuvette"
+      }
+    },
+    {
+      "id": "insert-standard",
+      "verb": "place",
+      "label": "Insert the standard cuvette",
+      "parameters": {
+        "equipmentInstanceId": "cuvette-1",
+        "targetInstanceId": "spectrophotometer-1",
+        "snapZoneId": "spectrophotometer-cuvette-slot"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Insert the standard cuvette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The standard is in the cuvette slot.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Insert the standard cuvette",
+        "type": "snapIntoTarget",
+        "sourceDefinitionId": "cuvette",
+        "targetDefinitionId": "spectrophotometer",
+        "snapZoneId": "spectrophotometer-cuvette-slot"
+      },
+      "atomId": "atom.place.insert-cuvette",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer",
+        "photometer-sample-holder": "cuvette"
+      }
+    },
+    {
+      "id": "read-percent-transmittance",
+      "verb": "observe",
+      "label": "Read the standard's percent transmittance",
+      "parameters": {
+        "photometerInstanceId": "spectrophotometer-1",
+        "cuvetteInstanceId": "cuvette-1",
+        "wavelengthMeasurementId": "wavelength",
+        "requiresZeroNotebookTag": "generic-photometer-blanked",
+        "photometerOperation": "read",
+        "measurementId": "percent-transmittance",
+        "photometricQuantity": "percentTransmittance",
+        "teacherPreparedReading": "{{config.samplePercentTransmittance}}",
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputRequired": true,
+        "inputLabel": "Percent transmittance shown by the spectrophotometer (%T)",
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "inputMax": 100,
+        "unit": "%T"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the standard's percent transmittance: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The standard's percent transmittance is read.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe"
+      ],
+      "interaction": {
+        "accessibleLabel": "Read the standard's percent transmittance",
+        "type": "readInstrument",
+        "sourceDefinitionId": "spectrophotometer",
+        "stationId": "spectrophotometer"
+      },
+      "atomId": "atom.observe.read-photometer",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer",
+        "photometer-sample-holder": "cuvette"
+      }
+    },
+    {
+      "id": "record-percent-transmittance",
+      "verb": "record",
+      "label": "Record the standard's percent transmittance",
+      "parameters": {
+        "measurementId": "percent-transmittance",
+        "unit": "%T"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the standard's percent transmittance: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The percent transmittance is in the notebook.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "record"
+      ],
+      "interaction": {
+        "accessibleLabel": "Record the standard's percent transmittance",
+        "type": "recordNotebook",
+        "valueParameter": "measurementId"
+      },
+      "atomId": "atom.record.photometer-reading",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer",
+        "photometer-sample-holder": "cuvette"
+      }
+    },
+    {
+      "id": "remove-standard",
+      "verb": "place",
+      "label": "Remove the standard cuvette",
+      "parameters": {
+        "equipmentInstanceId": "cuvette-1",
+        "equipmentDefinitionId": "cuvette",
+        "location": "workbench"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Remove the standard cuvette: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The standard cuvette is on the bench.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "place"
+      ],
+      "interaction": {
+        "accessibleLabel": "Remove the standard cuvette",
+        "type": "dragToZone",
+        "sourceDefinitionId": "cuvette",
+        "stationId": "workbench"
+      },
+      "atomId": "atom.place.remove-cuvette",
+      "equipmentRoleBindings": {
+        "photometer-instrument": "spectrophotometer",
+        "photometer-sample-holder": "cuvette"
+      }
+    },
+    {
+      "id": "calculate-absorbance",
+      "verb": "calculate",
+      "label": "Calculate absorbance from the recorded transmittance",
+      "parameters": {
+        "calculationId": "absorbance",
+        "template": "absorbanceFromPercentT",
+        "percentTransmittanceMeasurementId": "percent-transmittance"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Calculate absorbance from the recorded transmittance: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The standard's absorbance is calculated.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [],
+      "interaction": {
+        "accessibleLabel": "Calculate absorbance from the recorded transmittance",
+        "type": "submitCalculation",
+        "valueParameter": "calculationId"
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "place-spectrophotometer-node",
+    "nodes": [
+      {
+        "id": "place-spectrophotometer-node",
+        "type": "action",
+        "title": "Place the spectrophotometer",
+        "description": "Place the spectrophotometer on the bench.",
+        "actionId": "place-spectrophotometer",
+        "config": {},
+        "validation": [
+          {
+            "id": "place-spectrophotometer-node-done",
+            "type": "actionEvidence",
+            "label": "Action place-spectrophotometer was completed.",
+            "actionId": "place-spectrophotometer"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Place the spectrophotometer complete.",
+          "retry": "Review Place the spectrophotometer and try again."
+        }
+      },
+      {
+        "id": "measure-stock-node",
+        "type": "action",
+        "title": "Measure the stock aliquot",
+        "description": "Pour the blue dye stock into the 10 mL graduated cylinder up to the {{config.stockAliquotVolumeMl}} mL line.",
+        "actionId": "measure-stock",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-stock-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the stock aliquot was recorded.",
+            "measurementId": "stock-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the stock aliquot complete.",
+          "retry": "Review Measure the stock aliquot and try again."
+        }
+      },
+      {
+        "id": "transfer-stock-node",
+        "type": "action",
+        "title": "Transfer the stock aliquot",
+        "description": "Pour all of the measured stock from the cylinder into the standard tube.",
+        "actionId": "transfer-stock",
+        "config": {},
+        "validation": [
+          {
+            "id": "transfer-stock-node-done",
+            "type": "actionEvidence",
+            "label": "Action transfer-stock was completed.",
+            "actionId": "transfer-stock"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Transfer the stock aliquot complete.",
+          "retry": "Review Transfer the stock aliquot and try again."
+        }
+      },
+      {
+        "id": "measure-water-node",
+        "type": "action",
+        "title": "Measure the dilution water",
+        "description": "Measure {{config.waterVolumeMl}} mL of deionized water in the same cylinder.",
+        "actionId": "measure-water",
+        "config": {},
+        "validation": [
+          {
+            "id": "measure-water-node-done",
+            "type": "measurementRecorded",
+            "label": "Measure the dilution water was recorded.",
+            "measurementId": "water-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Measure the dilution water complete.",
+          "retry": "Review Measure the dilution water and try again."
+        }
+      },
+      {
+        "id": "dilute-standard-node",
+        "type": "action",
+        "title": "Dilute the standard",
+        "description": "Pour the water into the standard tube, to a total of {{config.finalVolumeMl}} mL.",
+        "actionId": "dilute-standard",
+        "config": {},
+        "validation": [
+          {
+            "id": "dilute-standard-node-done",
+            "type": "measurementRecorded",
+            "label": "Dilute the standard was recorded.",
+            "measurementId": "final-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Dilute the standard complete.",
+          "retry": "Review Dilute the standard and try again."
+        }
+      },
+      {
+        "id": "stopper-tube-node",
+        "type": "action",
+        "title": "Stopper the standard tube",
+        "description": "Twist the rubber stopper gently into the mouth of the standard tube.",
+        "actionId": "stopper-tube",
+        "config": {},
+        "validation": [
+          {
+            "id": "stopper-tube-node-done",
+            "type": "actionEvidence",
+            "label": "Action stopper-tube was completed.",
+            "actionId": "stopper-tube"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Stopper the standard tube complete.",
+          "retry": "Review Stopper the standard tube and try again."
+        }
+      },
+      {
+        "id": "invert-to-mix-node",
+        "type": "action",
+        "title": "Invert to mix",
+        "description": "Holding the stopper in place, turn the standard tube upside down and back about ten times, so the standard is uniform.",
+        "actionId": "invert-to-mix",
+        "config": {},
+        "validation": [
+          {
+            "id": "invert-to-mix-node-done",
+            "type": "notebookEntry",
+            "label": "Invert to mix was completed.",
+            "notebookTag": "standard-mixed-by-inversion"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Invert to mix complete.",
+          "retry": "Review Invert to mix and try again."
+        }
+      },
+      {
+        "id": "set-wavelength-node",
+        "type": "observation",
+        "title": "Set the wavelength",
+        "description": "Set the spectrophotometer to {{config.wavelengthNm}} nm, the wavelength your teacher approved, in percent-transmittance mode.",
+        "actionId": "set-wavelength",
+        "config": {},
+        "validation": [
+          {
+            "id": "set-wavelength-node-done",
+            "type": "measurementRecorded",
+            "label": "Set the wavelength was recorded.",
+            "measurementId": "wavelength"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Set the wavelength complete.",
+          "retry": "Review Set the wavelength and try again."
+        }
+      },
+      {
+        "id": "pour-blank-node",
+        "type": "action",
+        "title": "Pour the blank into a beaker",
+        "description": "Pour about 20 mL of the blank from its bottle into the 150 mL beaker. Never put a pipette into a stock bottle.",
+        "actionId": "pour-blank",
+        "config": {},
+        "validation": [
+          {
+            "id": "pour-blank-node-done",
+            "type": "actionEvidence",
+            "label": "Action pour-blank was completed.",
+            "actionId": "pour-blank"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Pour the blank into a beaker complete.",
+          "retry": "Review Pour the blank into a beaker and try again."
+        }
+      },
+      {
+        "id": "draw-blank-node",
+        "type": "action",
+        "title": "Draw the blank into a pipette",
+        "description": "Squeeze the blank pipette, dip its tip into the beaker, and release to draw up the blank.",
+        "actionId": "draw-blank",
+        "config": {},
+        "validation": [
+          {
+            "id": "draw-blank-node-done",
+            "type": "actionEvidence",
+            "label": "Action draw-blank was completed.",
+            "actionId": "draw-blank"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Draw the blank into a pipette complete.",
+          "retry": "Review Draw the blank into a pipette and try again."
+        }
+      },
+      {
+        "id": "fill-blank-cuvette-node",
+        "type": "action",
+        "title": "Fill the blank cuvette",
+        "description": "Deliver the blank from its pipette into the blank cuvette, about three-quarters full.",
+        "actionId": "fill-blank-cuvette",
+        "config": {},
+        "validation": [
+          {
+            "id": "fill-blank-cuvette-node-done",
+            "type": "actionEvidence",
+            "label": "Action fill-blank-cuvette was completed.",
+            "actionId": "fill-blank-cuvette"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Fill the blank cuvette complete.",
+          "retry": "Review Fill the blank cuvette and try again."
+        }
+      },
+      {
+        "id": "blank-optical-faces-node",
+        "type": "observation",
+        "title": "Record the blank cuvette's optical-face rule",
+        "description": "Write down the rule you followed for the blank cuvette: which faces you held, which you wiped, and which faced the light path.",
+        "actionId": "blank-optical-faces",
+        "config": {},
+        "validation": [
+          {
+            "id": "blank-optical-faces-node-done",
+            "type": "notebookEntry",
+            "label": "Record the blank cuvette's optical-face rule was completed.",
+            "notebookTag": "blank-optical-faces"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the blank cuvette's optical-face rule complete.",
+          "retry": "Review Record the blank cuvette's optical-face rule and try again."
+        }
+      },
+      {
+        "id": "insert-blank-node",
+        "type": "action",
+        "title": "Insert the blank cuvette",
+        "description": "Put the blank cuvette into the spectrophotometer's cuvette slot.",
+        "actionId": "insert-blank",
+        "config": {},
+        "validation": [
+          {
+            "id": "insert-blank-node-done",
+            "type": "actionEvidence",
+            "label": "Action insert-blank was completed.",
+            "actionId": "insert-blank"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Insert the blank cuvette complete.",
+          "retry": "Review Insert the blank cuvette and try again."
+        }
+      },
+      {
+        "id": "zero-on-blank-node",
+        "type": "observation",
+        "title": "Blank the spectrophotometer",
+        "description": "With the blank in the slot, zero the spectrophotometer.",
+        "actionId": "zero-on-blank",
+        "config": {},
+        "validation": [
+          {
+            "id": "zero-on-blank-node-done",
+            "type": "actionEvidence",
+            "label": "Action zero-on-blank was completed.",
+            "actionId": "zero-on-blank"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Blank the spectrophotometer complete.",
+          "retry": "Review Blank the spectrophotometer and try again."
+        }
+      },
+      {
+        "id": "remove-blank-node",
+        "type": "action",
+        "title": "Remove the blank cuvette",
+        "description": "Take the blank cuvette out of the spectrophotometer and set it on the bench.",
+        "actionId": "remove-blank",
+        "config": {},
+        "validation": [
+          {
+            "id": "remove-blank-node-done",
+            "type": "actionEvidence",
+            "label": "Action remove-blank was completed.",
+            "actionId": "remove-blank"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Remove the blank cuvette complete.",
+          "retry": "Review Remove the blank cuvette and try again."
+        }
+      },
+      {
+        "id": "unstopper-tube-node",
+        "type": "action",
+        "title": "Remove the stopper",
+        "description": "Take the stopper out of the standard tube and set it on the bench, just before drawing the standard.",
+        "actionId": "unstopper-tube",
+        "config": {},
+        "validation": [
+          {
+            "id": "unstopper-tube-node-done",
+            "type": "actionEvidence",
+            "label": "Action unstopper-tube was completed.",
+            "actionId": "unstopper-tube"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Remove the stopper complete.",
+          "retry": "Review Remove the stopper and try again."
+        }
+      },
+      {
+        "id": "draw-standard-node",
+        "type": "action",
+        "title": "Draw the standard into a pipette",
+        "description": "With a fresh Beral pipette, draw up the diluted standard from the standard tube.",
+        "actionId": "draw-standard",
+        "config": {},
+        "validation": [
+          {
+            "id": "draw-standard-node-done",
+            "type": "actionEvidence",
+            "label": "Action draw-standard was completed.",
+            "actionId": "draw-standard"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Draw the standard into a pipette complete.",
+          "retry": "Review Draw the standard into a pipette and try again."
+        }
+      },
+      {
+        "id": "fill-standard-cuvette-node",
+        "type": "action",
+        "title": "Fill the standard cuvette",
+        "description": "Deliver the standard from its pipette into the standard cuvette, about three-quarters full.",
+        "actionId": "fill-standard-cuvette",
+        "config": {},
+        "validation": [
+          {
+            "id": "fill-standard-cuvette-node-done",
+            "type": "actionEvidence",
+            "label": "Action fill-standard-cuvette was completed.",
+            "actionId": "fill-standard-cuvette"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Fill the standard cuvette complete.",
+          "retry": "Review Fill the standard cuvette and try again."
+        }
+      },
+      {
+        "id": "standard-optical-faces-node",
+        "type": "observation",
+        "title": "Record the standard cuvette's optical-face rule",
+        "description": "Write down the rule you followed for the standard cuvette: which faces you held, which you wiped, and which faced the light path.",
+        "actionId": "standard-optical-faces",
+        "config": {},
+        "validation": [
+          {
+            "id": "standard-optical-faces-node-done",
+            "type": "notebookEntry",
+            "label": "Record the standard cuvette's optical-face rule was completed.",
+            "notebookTag": "standard-optical-faces"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the standard cuvette's optical-face rule complete.",
+          "retry": "Review Record the standard cuvette's optical-face rule and try again."
+        }
+      },
+      {
+        "id": "insert-standard-node",
+        "type": "action",
+        "title": "Insert the standard cuvette",
+        "description": "Put the standard cuvette into the spectrophotometer's cuvette slot.",
+        "actionId": "insert-standard",
+        "config": {},
+        "validation": [
+          {
+            "id": "insert-standard-node-done",
+            "type": "actionEvidence",
+            "label": "Action insert-standard was completed.",
+            "actionId": "insert-standard"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Insert the standard cuvette complete.",
+          "retry": "Review Insert the standard cuvette and try again."
+        }
+      },
+      {
+        "id": "read-percent-transmittance-node",
+        "type": "observation",
+        "title": "Read the percent transmittance",
+        "description": "Read the percent transmittance the spectrophotometer shows for the standard, and enter it.",
+        "actionId": "read-percent-transmittance",
+        "config": {},
+        "validation": [
+          {
+            "id": "read-percent-transmittance-node-done",
+            "type": "measurementRecorded",
+            "label": "Read the percent transmittance was recorded.",
+            "measurementId": "percent-transmittance"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the percent transmittance complete.",
+          "retry": "Review Read the percent transmittance and try again."
+        }
+      },
+      {
+        "id": "record-percent-transmittance-node",
+        "type": "observation",
+        "title": "Record the percent transmittance",
+        "description": "Record the standard's percent transmittance in your notebook.",
+        "actionId": "record-percent-transmittance",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-percent-transmittance-node-done",
+            "type": "measurementRecorded",
+            "label": "Record the percent transmittance was recorded.",
+            "measurementId": "percent-transmittance"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the percent transmittance complete.",
+          "retry": "Review Record the percent transmittance and try again."
+        }
+      },
+      {
+        "id": "remove-standard-node",
+        "type": "action",
+        "title": "Remove the standard cuvette",
+        "description": "Take the standard cuvette out of the spectrophotometer and set it on the bench.",
+        "actionId": "remove-standard",
+        "config": {},
+        "validation": [
+          {
+            "id": "remove-standard-node-done",
+            "type": "actionEvidence",
+            "label": "Action remove-standard was completed.",
+            "actionId": "remove-standard"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Remove the standard cuvette complete.",
+          "retry": "Review Remove the standard cuvette and try again."
+        }
+      },
+      {
+        "id": "calculate-absorbance-node",
+        "type": "action",
+        "title": "Calculate absorbance",
+        "description": "Calculate the standard's absorbance from the percent transmittance you recorded.",
+        "actionId": "calculate-absorbance",
+        "config": {},
+        "validation": [
+          {
+            "id": "calculate-absorbance-node-done",
+            "type": "actionEvidence",
+            "label": "Action calculate-absorbance was completed.",
+            "actionId": "calculate-absorbance"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Calculate absorbance complete.",
+          "retry": "Review Calculate absorbance and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "place-spectrophotometer-node",
+        "to": "measure-stock-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "measure-stock-node",
+        "to": "transfer-stock-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "transfer-stock-node",
+        "to": "measure-water-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "measure-water-node",
+        "to": "dilute-standard-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "dilute-standard-node",
+        "to": "stopper-tube-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "stopper-tube-node",
+        "to": "invert-to-mix-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "invert-to-mix-node",
+        "to": "set-wavelength-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "set-wavelength-node",
+        "to": "pour-blank-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "pour-blank-node",
+        "to": "draw-blank-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "draw-blank-node",
+        "to": "fill-blank-cuvette-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "fill-blank-cuvette-node",
+        "to": "blank-optical-faces-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "blank-optical-faces-node",
+        "to": "insert-blank-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "insert-blank-node",
+        "to": "zero-on-blank-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "zero-on-blank-node",
+        "to": "remove-blank-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "remove-blank-node",
+        "to": "unstopper-tube-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "unstopper-tube-node",
+        "to": "draw-standard-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "draw-standard-node",
+        "to": "fill-standard-cuvette-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "fill-standard-cuvette-node",
+        "to": "standard-optical-faces-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "standard-optical-faces-node",
+        "to": "insert-standard-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "insert-standard-node",
+        "to": "read-percent-transmittance-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "read-percent-transmittance-node",
+        "to": "record-percent-transmittance-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "record-percent-transmittance-node",
+        "to": "remove-standard-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "remove-standard-node",
+        "to": "calculate-absorbance-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "beers-law-calibration-practice-success",
+      "type": "actionEvidence",
+      "label": "Action calculate-absorbance was completed.",
+      "actionId": "calculate-absorbance"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "practice-3d",
+      "spectroscopy",
+      "beers-law"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "place-spectrophotometer-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "calculate-absorbance-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "photometer-instrument",
+        "required": true,
+        "allowedDefinitionIds": [
+          "spectrophotometer"
+        ],
+        "sourceInstanceIds": [
+          "spectrophotometer-1"
+        ]
+      },
+      {
+        "roleId": "variable-volume-measuring-device",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-10ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "liquid-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "sample-bottle-1l",
+          "wash-bottle"
+        ],
+        "sourceInstanceIds": [
+          "sample-bottle-1",
+          "wash-bottle-1",
+          "blank-source-1"
+        ]
+      },
+      {
+        "roleId": "measured-solvent-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "graduated-cylinder-10ml"
+        ],
+        "sourceInstanceIds": [
+          "graduated-cylinder-1"
+        ]
+      },
+      {
+        "roleId": "receiving-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "prepared-receiver-1"
+        ]
+      },
+      {
+        "roleId": "vessel-stopper",
+        "required": true,
+        "allowedDefinitionIds": [
+          "rubber-stopper-set"
+        ],
+        "sourceInstanceIds": [
+          "rubber-stopper-set-1"
+        ]
+      },
+      {
+        "roleId": "final-volume-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "prepared-receiver-1"
+        ]
+      },
+      {
+        "roleId": "working-portion-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-150ml"
+        ],
+        "sourceInstanceIds": [
+          "blank-beaker-1"
+        ]
+      },
+      {
+        "roleId": "pipette-liquid-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-150ml",
+          "test-tube"
+        ],
+        "sourceInstanceIds": [
+          "blank-beaker-1",
+          "prepared-receiver-1"
+        ]
+      },
+      {
+        "roleId": "transfer-pipette",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beral-pipette"
+        ],
+        "sourceInstanceIds": [
+          "blank-pipette-1",
+          "standard-pipette-1"
+        ]
+      },
+      {
+        "roleId": "sample-source",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beral-pipette"
+        ],
+        "sourceInstanceIds": [
+          "blank-pipette-1",
+          "standard-pipette-1"
+        ]
+      },
+      {
+        "roleId": "photometer-sample-holder",
+        "required": true,
+        "allowedDefinitionIds": [
+          "cuvette"
+        ],
+        "sourceInstanceIds": [
+          "blank-cuvette-1",
+          "cuvette-1"
+        ]
+      }
+    ],
+    "modelSlots": [],
+    "configurationSlots": [
+      {
+        "id": "stockAliquotVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 4
+      },
+      {
+        "id": "waterVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 6
+      },
+      {
+        "id": "finalVolumeMl",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 10
+      },
+      {
+        "id": "wavelengthNm",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 630
+      },
+      {
+        "id": "samplePercentTransmittance",
+        "valueType": "number",
+        "required": true,
+        "defaultValue": 77
+      }
+    ],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "percent-transmittance",
+        "kind": "measurement",
+        "actionId": "read-percent-transmittance",
+        "referenceId": "percent-transmittance"
+      },
+      {
+        "id": "absorbance",
+        "kind": "calculation",
+        "actionId": "calculate-absorbance",
+        "referenceId": "absorbance"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "percent-transmittance",
+        "absorbance"
+      ],
+      "requiredValidationRuleIds": [
+        "beers-law-calibration-practice-success"
+      ]
+    },
+    "catalogDisposition": "standalone-practice",
+    "legacyActionEffects": [
+      {
+        "actionId": "calculate-absorbance",
+        "effect": {
+          "classes": [
+            "calculation-analysis"
+          ],
+          "targets": [
+            {
+              "domain": "analysis"
+            },
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
