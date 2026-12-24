@@ -9,7 +9,9 @@ issues, F1 to F16. Emil asked for every issue to be fixed in one consolidated ve
 - **Fixes:** one commit per issue, or per tightly linked pair, after the merges. Each message starts `[fix F<n>]`.
 - **The package branches are unchanged.** They stay open as the review record; this branch replaces them for merging.
 - **Not touched:** 2D files (`src/player`, `src/studio`, `src/styles/app.css`, `public/techniques`, `public/labs`) and
-  shared code (`src/runtime`, `src/domain`, `src/equipment`). `git diff --name-only 3279ace HEAD` lists none of them.
+  shared code (`src/runtime`, `src/domain`, `src/equipment`). `git diff --name-only 3279ace a87741f` lists none of them.
+  (Update 2026-12-15: Emil's answers approved additions to shared code, made after `a87741f`; 2D files are still
+  untouched. See the last section.)
 
 ## Checks
 
@@ -198,7 +200,11 @@ independent of the water would need a change in `src/runtime`, which is shared c
 
 **Golden.** `sha256` of standardize-naoh-with-khp: the action's tolerance changed. The end state is unchanged.
 
-### F7. The final gas volume is never checked. NOT FIXED.
+### F7. The final gas volume is never checked. Fixed on 2026-12-15.
+
+**Update 2026-12-15.** Emil approved the addition below, and it is built as written in `56cf51c`: the record step
+refuses a reading farther than 0.5 mL from the series' last point. See "Emil's answers of 2026-12-15" at the end. The
+text below is the record of 2026-12-14.
 
 **What was wrong.** In the molar volume experiment, `read-final-volume` is a free typed reading. The molar volume
 calculation marks the arithmetic on whatever the student typed.
@@ -378,17 +384,22 @@ shows these resolutions:
 
 ## New findings
 
-- **N1: two more 2D techniques open in 3D since PR #9 (note 2).** The 3D home now offers Beer's Law Calibration
-  (with teacher setup) and Titration Curve Analysis. shelfRoutes.test.ts fails until each has a play, or is held off
-  the 3D home. Beer's Law Calibration may not be completable in 3D: its settings have no defaults and its cuvette
-  defects are open (D4 exception 6). Its content is 2D, outside this work.
-- **N2: the base demos' setup pages.** `hard-water-demo` and `intro-filtration-demo` still show "precipitateMassG
-  (the model's value)" on their setup pages. This predates the day's work, and their fingerprints are pinned from
-  S00, so it was left alone.
+- **N1: two more 2D techniques open in 3D since PR #9 (note 2).** *Answered 2026-12-15 (item 3): Beer's Law
+  Calibration plays from a 3D version, Titration Curve Analysis is held from 3D, and shelfRoutes.test.ts passes. See
+  "Emil's answers of 2026-12-15".* The 3D home now offers Beer's Law Calibration (with teacher setup) and Titration
+  Curve Analysis. shelfRoutes.test.ts fails until each has a play, or is held off the 3D home. Beer's Law Calibration
+  may not be completable in 3D: its settings have no defaults and its cuvette defects are open (D4 exception 6). Its
+  content is 2D, outside this work.
+- **N2: the base demos' setup pages.** *Answered 2026-12-15 (item 4): the field is gone, and no fingerprint moved.*
+  `hard-water-demo` and `intro-filtration-demo` still show "precipitateMassG (the model's value)" on their setup pages.
+  This predates the day's work, and their fingerprints are pinned from S00, so it was left alone.
 - **N3: the board's unknown State.** `BOARD.md` reports "unknown State" for `status/S24-build-1.md`, `-2` and `-3`
   ("done, waiting for Emil's review"). The status files are the packages' record, so they were not changed.
 
 ## For Emil
+
+*Emil answered items 1 to 4 and 8 on 2026-12-15; see "Emil's answers of 2026-12-15" below. Items 5, 6 and 7 are
+unchanged.*
 
 1. **F7: the `record` check against a series**, in `src/runtime/reducer.ts` and `src/domain/validation.ts`, as
    written above. Until then the final gas reading is unchecked.
@@ -406,3 +417,176 @@ shows these resolutions:
    when those drafts compose to their final steps.
 8. **The shared-code questions from PR #1's body** are unchanged: G4, G11, the two heating settings, the wave 5
    runtime additions, and S12 1 and S12 4.
+
+## Emil's answers of 2026-12-15
+
+Emil answered the five questions of PR #14's "What you still need to decide" (the numbering below is that list's: 1 F7,
+2 the cobalt stock, 3 N1, 4 N2, 5 PR #1's shared-code questions, which are item 8 above). His words:
+
+> "I didn't understand the problem of the F7, so go with your recommendations. For cobalt chloride, it should
+> experiments in both experiments, student should use the teacher's stock solution. Number 3, bears low calibration
+> and titration curve analysis. If it's possible to fix without fixing the 2D content, go ahead. Make it independent
+> from 2d. Items 4 and 5, go with your recommendations."
+
+That is his yes to the shared-code changes below, each as an addition: existing 2D and 3D behaviour is the same unless a
+new optional field is set. No 2D content or 2D UI changed: `git diff --name-only a87741f HEAD` lists nothing under
+`src/player`, `src/studio`, `src/styles/app.css`, `public/techniques` or `public/labs`. No 2D lab or technique sets any
+of the new fields, so none of the new runtime paths can run in 2D.
+
+Every commit message starts `[answers 2026-12-15]`. Every fingerprint named is in
+`src/studio3d/__tests__/golden/labs.json`; values are the first eight hex digits.
+
+### 1. F7: the final gas reading is checked
+
+- **Done** in `56cf51c`, as recommended above.
+  - `src/runtime/reducer.ts`, the `record` verb: when the action names a recorded series (`sourceDataSeriesId`) and
+    gives a number `tolerance`, a supplied value farther than the tolerance from the series' last point is refused
+    with the normal error feedback.
+  - `src/domain/validation.ts`: with both fields present, the series must be an authored data series and the
+    tolerance a non-negative number.
+  - `scripts/practice3d/parts/gasCollection.mjs`: 0.5 mL, half the 1 mL reading step. The model's last point is
+    40 mL; 41 is refused and 40 accepted.
+  - The molar-volume teacher note no longer says the reading is unchecked; the design note has a dated update.
+- **Tests:** `src/runtime/__tests__/seriesReadingTolerance.test.ts` (new, 6 tests) and
+  `src/studio3d/__tests__/sharedRuntimeAdditions.test.ts` (new).
+- **Golden:** molar-volume-of-hydrogen `sha256` c700e902 to 06e1080c (the read action carries the tolerance). The end
+  state is unchanged.
+
+### 2. Cobalt chloride: students use the teacher's stock
+
+- **Done** in `438c33a`, with no shared code.
+  - In equilibrium-rainbow-display-3d and le-chatelier-cobalt-chloride, students measure from a reagent bottle,
+    "Teacher-prepared cobalt-chloride stock", holding 2 g CoCl2·6H2O in 25 mL of 95% ethanol, the same stock the
+    removed make-the-stock steps made (the 2D source's numbers). The solid's vial and the weigh and dissolve steps are
+    gone.
+  - A new 3D-only part, Measure Out a Prepared Stock (`scripts/practice3d/parts/preparedStock.mjs`,
+    `prepared-stock-3d`): the measure and pour of Dissolve a Solid for an Equilibrium Mixture, with no solid.
+  - Safety notes 1, 3 and 5 and the safety confirmation say students handle cobalt(II) chloride only as the teacher's
+    stock, never as the solid, always with gloves. The hazards (H350i, H360F, H341, H317, H334) and the flames-off rule
+    for ethanol are kept. The descriptions, model answers, teacher notes, the Le Chatelier design note and its draft
+    follow.
+  - `0b6759b` (review fixes R1 and R3): the new part no longer offers the 500 mL distilled-water bottle, whose model
+    has "Distilled water" written on it, and the Le Chatelier draft's ice-water bath takes the shipped look, so its
+    bench matches the shipped one.
+- **Golden:**
+  - equilibrium-rainbow-display-3d: steps 87 to 85, bench items 35 to 34, `sha256` 7b511f50 to da761a19, `endState`
+    1b23e139 to 58df4e14.
+  - le-chatelier-cobalt-chloride: steps 23 to 21, bench items 14 to 13, `sha256` ffdba374 to 3787081f, `endState`
+    c86917c4 to a8adad3c.
+  - Both because the stock-making steps and the solid left the bench. `0b6759b` moved none.
+
+### 3. Beer's Law Calibration and Titration Curve Analysis, independent of 2D
+
+- **Done** in `3ba0a18`, with no 2D content, 2D UI or shared code changed.
+  - Beer's Law Calibration plays in 3D from its own 3D version, `beers-law-calibration-practice`
+    (`scripts/practice3d/beersLawCalibrationPractice.mjs`, 24 steps, Pack 3). It keeps the 2D steps in order and fixes
+    the cuvette defects in the 3D copy: the cuvettes are seated in the spectrophotometer's slot and taken out (D4
+    exception 6), filled with a Beral pipette from a beaker (D4 exception 7), and the standard tube is stoppered and
+    inverted (D4 exception 11). Its settings have defaults (D4 exception 3): Blue #1's 4 mL stock plus 6 mL water,
+    630 nm and 77 %T, the values `parts/photometerTransmittance.mjs` already uses (C22).
+  - `src/studio3d/standIns.ts` names the stand-in and the hold. `#/3d/technique/beers-law-calibration` opens the 3D
+    version. Neither route reads a 2D file.
+  - Titration Curve Analysis is held from 3D: its route shows a 3D-owned reason and an "Open the 2D version" link,
+    and the Studio's library marks both 2D versions "Not yet in 3D" (a new optional `notIn3D` field in
+    `src/studio3d/studio/techniqueCatalog.ts`).
+- **Tests:** `pack3Practice.test.ts` plays the new version to the end and checks the routes read no 2D file.
+  `shelfRoutes.test.ts` expects eight practice versions, and passes again (N1).
+- **Golden:** none changed; no 3D lab changed.
+- **Not done: Titration Curve Analysis does not play in 3D.** A version true to the 2D needs a pH paper atom and a
+  beaker in the burette's receiving spot (`ring-stand-burette-receiver`, a shared zone), neither of which this answer
+  approved, and its titrant goes in one drop at a time where the 3D bench has the student type each addition (C23).
+  `plan/designs/gap-titration-curve-analysis.md` asks Emil three questions; it recommends a 3D experiment of Record an
+  Indicator-Free pH Curve and Calculate from Earlier Results, in the 250 mL Erlenmeyer flask, with no shared change.
+
+### 4. The precipitate mass leaves the two base demos' setup pages
+
+- **Done** in `389b70a`. hard-water-demo and intro-filtration-demo lose "Precipitate mass (the model's value)" and its
+  help. The precipitation part holds the fixed 0.0075 g, the old default. The teacher notes say the mass is a fixed
+  model value that does not follow the sample volume, without giving the number (the notes are on the student route).
+  `0b6759b` (R2) makes the teacher-notes test check a default still on the page (the dry paper's 0.553 g).
+- **Golden:** none changed. The fixed value equals the old default, and the composed labs are byte-identical.
+- **Not done:** hard-water-demo still lets the teacher set the sample volume while the precipitate mass is fixed, so a
+  different volume gives a different hardness; the teacher note says so. Fixing the volume (as F2 did for
+  hard-water-analysis-3d) or using the S17 worked-out mass would change the experiment, and neither was asked.
+
+### 5. PR #1's shared-code questions (item 8 above)
+
+- **G4, the liquid pour that reacts.** Runtime built in `d43c6dc`: with `thermalResponseMode: "reaction"`, the pour
+  averages the two temperatures, makes the calorimeter's curve from that temperature, and leaves the cup at the
+  curve's last point; it is refused if the starting or peak temperature is missing. The curve-writing lines are one
+  helper, `withTemperatureResponse`, which the dissolution path calls with exactly its old output. Tests:
+  `src/runtime/__tests__/reactionPour.test.ts` (new, 4 tests). Golden: none changed. **Not done:** the parts-library
+  variant Mix Two Solutions in a Calorimeter, and moving the enthalpy-of-neutralization draft onto it; it is a new
+  catalogue part with its own files and tests, left as the next build package's first job (`389f301`, dated notes in
+  `gap-mix-solutions-calorimeter.md` and `enthalpy-of-neutralization.md`).
+- **The two heating settings.** Built in `596f51e`: `heat-crucible` takes optional `residueSoluteId` and
+  `residueSoluteLabel`, so the residue holds that substance alone at `residueMassG`; validation requires both to be
+  non-empty and `residueMassG` present. The general Heat a Solid to Constant Mass passes them. The hydrate records
+  1.2785 g of copper(II) sulfate, the bicarbonate 1.2617 g of sodium carbonate; `src/studio3d/check/conservation.ts`
+  declares the change. Tests: `src/runtime/__tests__/heatedResidue.test.ts` (new, 4 tests). Golden:
+  percent-water-in-a-hydrate `sha256` 0f354287 to d292f7de and `endState` f4ed780b to dd871e74 (the residue);
+  heating-sodium-hydrogen-carbonate `sha256` 3a374a40 to 6d4f93db (it names its residue).
+- **G11, a blue solid look and an ice-bath tint.** Built in `0973893`: `blue-crystalline-solid` and `ice-water-bath`
+  added to `src/equipment/visualStateRegistry.json` (97 to 99 states), each colour taken from an existing entry. The
+  hydrate is blue until heated; Cool an Equilibrium Mixture and Le Chatelier's bath draw paler than the hot bath. No
+  existing state changed, and no 2D file uses either id as a look. Golden: percent-water-in-a-hydrate `sha256`
+  d292f7de to 234f0bea and `endState` dd871e74 to 6cb343cc; heating-sodium-hydrogen-carbonate `sha256` 6d4f93db to
+  b3790a48; le-chatelier-cobalt-chloride `sha256` 94dec991 to ffdba374 and `endState` 20a91da2 to c86917c4.
+- **The wave 5 runtime additions.** Recorded in `77dc88e`, documents only: `plan/designs/README.md` has a Wave 5 table
+  giving, for each candidate, the note it has and the design note it waits for. **Not done:** nothing is built, as
+  recommended: each wave 5 package first writes a design note listing its shared-code additions, for Emil's answer
+  (stage S25).
+- **S12 1 and S12 4.** Done in `1bd4851`: the precipitation part is "Precipitate in Portions and Test for
+  Completeness" and the calculation part "Calculate from a Precipitate's Mass"; the drying part's by-difference step
+  has `unit: "g"`. Golden (the unit; the renames move no fingerprint), `sha256` and `endState`:
+  hard-water-demo 5c37b0ab to 8cde13f6 and cc9c5eed to 93363087; hard-water-analysis-3d d2d7576a to ee374aa0 and
+  4c223af7 to b0810bbf; determine-sulfate-in-water 5eb3c56e to 153dc6c0 and c3f9b6ef to f589a82a;
+  limiting-reactant-calcium-carbonate 241bd1a0 to 09c3572b and 67419ea8 to 0948f58f; quick-ache-relief-3d 3f202b48
+  to 709f4d88 and 551c5c45 to d43c3c36.
+
+### The review fixes
+
+A verifier read the ten commits above and found four points, fixed in `0b6759b`:
+- R1: the prepared-stock part offered the "Distilled water" bottle (see item 2).
+- R2: the teacher-notes test no longer checked a default still on the page (see item 4).
+- R3: the Le Chatelier draft's bath look (see item 2).
+- R4: `plan/NEXT_SESSION.md` still said G4, G11, the heated residue and wave 5 waited on Emil. It now lists what is
+  open: G4's mixing part and the wave 5 design notes.
+
+### Checks
+
+Run on `0b6759b`, under the repository's validation policy:
+
+| Check | Result |
+|---|---|
+| `npx tsc -p tsconfig.app.json --noEmit` | exit 0 |
+| `npm run practice3d:check` | exit 0 |
+| `npm run c3d:check` | 29 of 29 experiments complete (exit 0) |
+| `npm run c3d:check -- --parts` | 391 ok, 8 FAIL: the base's 8 small-cylinder offers (note 1). R1 removed one ok row. |
+| `UPDATE_GOLDEN=1 npx vitest run ... goldenLabs.test.ts` | 4 passed; no fingerprint changed by `0b6759b` |
+| `npm run registries:check`, `npm run capabilities:check` | exit 0, exit 0 |
+| `compose-check.mjs` on `plan/designs/` | 12 drafts, 0 problems |
+| `npx vitest run` on 34 named files | 34 passed, 492 tests |
+| `src/runtime/__tests__/runtime.test.ts` | 6 failed, 42 passed: the same 6 fail on `a87741f` |
+
+The 34 files are the seventeen listed above, plus sharedRuntimeAdditions, pack2Practice, pack3Practice, milestoneA and
+workedOutMass (src/studio3d); seriesReadingTolerance, reactionPour, heatedResidue, handWarmerRuntime,
+handWarmerInquiry, handWarmerCalculations and cycle11Kinetics (src/runtime); validation (src/domain); and
+f07VisualStateRegistry, registries, cycle06VisualPrecedence and runtimeAssignedStates (src/equipment). The six
+runtime.test.ts failures (configuration gates, dilution final volume, photometric results, open chamber,
+percent-transmittance evidence, photometric operations after Studio prefixes) predate this work: the same six fail with
+the base `reducer.ts` and `validation.ts`. Item 3 had one browser look (its setup page and the held route); nothing else
+was looked at in a browser.
+
+### Still open after these answers
+
+- Titration Curve Analysis in 3D: `plan/designs/gap-titration-curve-analysis.md`, three questions for Emil.
+- G4's Mix Two Solutions in a Calorimeter part, the next build package's first job.
+- Each wave 5 candidate's design note (`plan/designs/README.md`, Wave 5).
+- hard-water-demo's sample volume against its fixed precipitate (item 4).
+- Pre-existing, outside these answers: Dissolve a Solid for an Equilibrium Mixture (`solidMixture.mjs`, its liquid's
+  bottle) and Make an Equilibrium Mixture (`equilibriumMixture.mjs`, its second bottle) still offer the 500 mL
+  distilled-water bottle. In the first the liquid can be water (the copper chloride stock), so the offer can be true.
+  The second's default is the bromothymol blue indicator, so its offer may be the R1 fault. Left for a parts-library
+  package, since it changes catalogue offers that no answer covered.
+- Items 5, 6 and 7 of "For Emil" above are unchanged.
