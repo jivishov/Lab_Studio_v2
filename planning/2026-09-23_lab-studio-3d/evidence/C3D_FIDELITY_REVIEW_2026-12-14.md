@@ -520,7 +520,9 @@ Every commit message starts `[answers 2026-12-15]`. Every fingerprint named is i
   `src/runtime/__tests__/reactionPour.test.ts` (new, 4 tests). Golden: none changed. **Not done:** the parts-library
   variant Mix Two Solutions in a Calorimeter, and moving the enthalpy-of-neutralization draft onto it; it is a new
   catalogue part with its own files and tests, left as the next build package's first job (`389f301`, dated notes in
-  `gap-mix-solutions-calorimeter.md` and `enthalpy-of-neutralization.md`).
+  `gap-mix-solutions-calorimeter.md` and `enthalpy-of-neutralization.md`). *Answered 2026-12-24 (Emil: "Also build the
+  calorimeter mixing part"): built in `d9e0b19`, and the draft ships on it in `52c300d`. See "Emil's answers of
+  2026-12-24", item 3.*
 - **The two heating settings.** Built in `596f51e`: `heat-crucible` takes optional `residueSoluteId` and
   `residueSoluteLabel`, so the residue holds that substance alone at `residueMassG`; validation requires both to be
   non-empty and `residueMassG` present. The general Heat a Solid to Constant Mass passes them. The hydrate records
@@ -583,7 +585,8 @@ was looked at in a browser.
 ### Still open after these answers
 
 - Titration Curve Analysis in 3D: `plan/designs/gap-titration-curve-analysis.md`, three questions for Emil.
-- G4's Mix Two Solutions in a Calorimeter part, the next build package's first job.
+- ~~G4's Mix Two Solutions in a Calorimeter part, the next build package's first job.~~ Done 2026-12-24 in `d9e0b19`,
+  and the enthalpy of neutralization ships on it in `52c300d` (Emil's answers of 2026-12-24, item 3).
 - Each wave 5 candidate's design note (`plan/designs/README.md`, Wave 5).
 - ~~hard-water-demo's sample volume against its fixed precipitate (item 4).~~ Done 2026-12-24 in `567f53f` (Emil's
   answers of 2026-12-24, item 1).
@@ -638,3 +641,52 @@ the review's last pre-existing point. Every commit message starts `[answers 2026
   offers), and the rainbow document naming its second liquid as water. That is a larger change than R1's, so it is
   left as a question.
 
+### 3. Mix Two Solutions in a Calorimeter, and the Enthalpy of Neutralization ships
+
+Emil: "Also build the calorimeter mixing part" (G4's part, `plan/designs/gap-mix-solutions-calorimeter.md`). This
+item is recorded here too.
+
+- **Done** in `d9e0b19` (the part) and `52c300d` (the experiment), with no further shared code: the part uses the
+  runtime's `thermalResponseMode` "reaction" of `d43c6dc`, approved on 2026-12-15. No 2D content or 2D UI changed.
+  - Mix Two Solutions in a Calorimeter (`solution-mixing-practice`, and its preset `solution-mixing-3d`) is a variant
+    of Measure a Temperature Change on Dissolving, made by the same code, as Collect a Gas and Read its Volume is made
+    from Collect a Gas in a Syringe: `temperatureChange.mjs` is a factory, and `solutionMixing.mjs` makes the
+    variant. The first solution is measured and poured into the cup and read; the second is measured in the same
+    cylinder and poured in at once, which starts the calorimeter's curve; the student reads the highest (or lowest)
+    temperature and works out the heat from both volumes. Its defaults, played alone, are the enthalpy of
+    neutralization's. `measureWater` in `calorimetrySteps.mjs` takes an optional bottle and line, and writes what it
+    wrote before without them; Measure a Temperature Change on Dissolving's two files are unchanged.
+  - The enthalpy draft moves onto it: the base no longer goes through the weighing boat's job, and the heat counts
+    both volumes (100 g). Calculate from Earlier Results reads the heat: ΔH = −(the heat) ÷ 0.0500 mol ÷ 1000, within
+    0.5 kJ/mol. The automatic player finishes it in 39 steps with no findings, at ΔH −55.7 kJ/mol, so it ships as
+    `scripts/practice3d/experiments/enthalpy-of-neutralization.json`, with a teacher note and an acceptance entry.
+  - F2 and F4: its "Before you start" page is empty. The draft's two fields were the cup's true heat capacity (the
+    calibration's answer) and where the temperature heads (whose help gave ΔH away); both are fixed in the parts'
+    values, as in `hand-warmer-3d`. The volumes, the starting temperature and the cup's heat capacity are fixed
+    because the rise is set for them; the teacher note says so without the numbers.
+  - The design's four decisions are taken as recommended, under Emil's standing instruction: ΔH −55.82 kJ/mol (the
+    CODATA key values) behind the rise, the cup's 25 J/°C kept and said to be drawn, the mixing part built in the
+    parts library, and the safety text with F12's correction.
+- **Tests:** the parts catalogue, acceptance, experiment-edits and lab3d pins for the part; connections, for the
+  part's two forms with a need (the part commit left it unchanged, and `52c300d` corrects it); acceptance and teacher
+  notes for the experiment; and a new case in `sharedRuntimeAdditions.test.ts`: the base's pour starts the curve from
+  the acid's 20 °C, and ΔH follows the student's heat.
+- **Golden:** one new entry, enthalpy-of-neutralization (`sha256` d1a19379, `endState` 58c94298, 39 steps, 9 bench
+  items). No other fingerprint changed.
+- **Browser:** one look at 1536 x 864 on the experiment: the intro page and its teacher note read as written, there is
+  no setup page, the bench shows the cup, the stirrer and the sink on the bench and the three bottles and the cylinder
+  on the shelf, and no page or console error.
+- **Checks** (Emil's list B1), on `52c300d`: `npx tsc -p tsconfig.app.json --noEmit` exit 0; `npm run practice3d:check`
+  exit 0; `npm run c3d:check` 30 of 30 experiments complete; `npm run c3d:check -- --parts` 398 ok and the base's same
+  8 FAIL (the small-cylinder offers), the 7 new rows all ok; the golden update as above; `npm run registries:check` and
+  `npm run capabilities:check` exit 0; `npx vitest run` on 16 named files (catalogue, acceptance, connections,
+  teacherNotes, lab3d, home, library, experimentEdits, handWarmer, goldenLabs, sharedRuntimeAdditions and formula in
+  `src/studio3d`; reactionPour, handWarmerRuntime, handWarmerInquiry and handWarmerCalculations in `src/runtime`):
+  16 passed, 200 tests. No shared code changed, so no other runtime, domain or equipment test file was run.
+- **Not done:**
+  - After mixing, the bench lists the cup as holding the acid and the base ("1.00 M hydrochloric acid + 1.00 M sodium
+    hydroxide"), not sodium chloride solution: the runtime's liquid pour does not rename what it makes. Naming it
+    would need the pour to read a label setting in `src/runtime`, which no answer approved. The teacher note lists it.
+  - The CODATA values behind the rise (−285.830 and −230.015 kJ/mol) are still cited from memory: the NIST WebBook
+    could not be reached from this session.
+  - The Hess's law draft's reaction 3 can now use the mixing part; it was not moved.

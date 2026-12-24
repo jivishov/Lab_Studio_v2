@@ -92,15 +92,21 @@ before you build it.
        At most three sessions run at once, to spare the usage limit.
      - Emil answered the shared-code questions on 2026-12-15 (`../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`,
        "Emil's answers of 2026-12-15"). G11's two looks and the heated-residue settings are built, and so is G4's
-       runtime addition. Still open: G4's Mix Two Solutions in a Calorimeter part, the next build package's first
-       job (runtime built 2026-12-15; `designs/gap-mix-solutions-calorimeter.md`); and the wave 5 candidates, each
-       waiting for its design note (`designs/README.md`, Wave 5).
+       runtime addition. Still open: ~~G4's Mix Two Solutions in a Calorimeter part, the next build package's first
+       job (runtime built 2026-12-15; `designs/gap-mix-solutions-calorimeter.md`)~~ (built 2026-12-24, below); and
+       the wave 5 candidates, each waiting for its design note (`designs/README.md`, Wave 5).
      - Waiting on Emil, item 3 of 2026-12-15: Titration Curve Analysis in 3D (`designs/gap-titration-curve-analysis.md`;
        held from 3D meanwhile). Beer's Law Calibration plays in 3D from its own 3D version.
      - **DONE 2026-12-24 (Emil's answers of that date, item 1: "Fix the hard-water volume like hard-water analysis").**
        hard-water-demo's sample volume is fixed at its 20 mL default and off the setup page, as F2 did for
        hard-water-analysis-3d (`567f53f`; `../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of
        2026-12-24"). No longer open.
+     - **DONE 2026-12-24 (Emil's answers of that date, item 3: "Also build the calorimeter mixing part").** G4's
+       Mix Two Solutions in a Calorimeter is built (`d9e0b19`, `solution-mixing-3d`), and the Enthalpy of
+       Neutralization ships on it (`52c300d`; 30 experiments now ship). No longer open. Left from it: the cup is listed
+       as holding the acid and the base after mixing (renaming the product is shared code, not approved); the
+       design's CODATA values are still cited from memory; the Hess's law draft's reaction 3 can now use the part
+       (`../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of 2026-12-24", item 3).
      - Open, a question: Make an Equilibrium Mixture still offers the 500 mL distilled-water bottle for its second
        liquid, whose default is bromothymol blue. R1's fix cannot be copied, because the shipped rainbow's
        thiocyanate stock pours water from that bottle; removing the offer only where the liquid is not water needs an
