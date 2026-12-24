@@ -505,9 +505,11 @@ Every commit message starts `[answers 2026-12-15]`. Every fingerprint named is i
   model value that does not follow the sample volume, without giving the number (the notes are on the student route).
   `0b6759b` (R2) makes the teacher-notes test check a default still on the page (the dry paper's 0.553 g).
 - **Golden:** none changed. The fixed value equals the old default, and the composed labs are byte-identical.
-- **Not done:** hard-water-demo still lets the teacher set the sample volume while the precipitate mass is fixed, so a
-  different volume gives a different hardness; the teacher note says so. Fixing the volume (as F2 did for
+- **Not done** then: hard-water-demo still let the teacher set the sample volume while the precipitate mass is fixed,
+  so a different volume gave a different hardness; the teacher note said so. Fixing the volume (as F2 did for
   hard-water-analysis-3d) or using the S17 worked-out mass would change the experiment, and neither was asked.
+  *Answered 2026-12-24 (Emil: "Fix the hard-water volume like hard-water analysis"): the volume is fixed as F2 did,
+  in `567f53f`. See "Emil's answers of 2026-12-24".*
 
 ### 5. PR #1's shared-code questions (item 8 above)
 
@@ -583,10 +585,56 @@ was looked at in a browser.
 - Titration Curve Analysis in 3D: `plan/designs/gap-titration-curve-analysis.md`, three questions for Emil.
 - G4's Mix Two Solutions in a Calorimeter part, the next build package's first job.
 - Each wave 5 candidate's design note (`plan/designs/README.md`, Wave 5).
-- hard-water-demo's sample volume against its fixed precipitate (item 4).
+- ~~hard-water-demo's sample volume against its fixed precipitate (item 4).~~ Done 2026-12-24 in `567f53f` (Emil's
+  answers of 2026-12-24, item 1).
 - Pre-existing, outside these answers: Dissolve a Solid for an Equilibrium Mixture (`solidMixture.mjs`, its liquid's
   bottle) and Make an Equilibrium Mixture (`equilibriumMixture.mjs`, its second bottle) still offer the 500 mL
   distilled-water bottle. In the first the liquid can be water (the copper chloride stock), so the offer can be true.
   The second's default is the bromothymol blue indicator, so its offer may be the R1 fault. Left for a parts-library
-  package, since it changes catalogue offers that no answer covered.
+  package, since it changes catalogue offers that no answer covered. *Tried 2026-12-24 and not changed: the shipped
+  Equilibrium Rainbow Display's iron-thiocyanate stock pours distilled water from that bottle as its second liquid,
+  so R1's fix cannot be copied. See "Emil's answers of 2026-12-24".*
 - Items 5, 6 and 7 of "For Emil" above are unchanged.
+
+## Emil's answers of 2026-12-24
+
+Emil, 2026-12-24: "Fix the hard-water volume like hard-water analysis", "Go ahead with the titration curve analysis pH
+paper atom" and "Also build the calorimeter mixing part". This section records item 1, and a check made beside it on
+the review's last pre-existing point. Every commit message starts `[answers 2026-12-24]`.
+
+### 1. hard-water-demo's sample volume is fixed
+
+- **Done** in `567f53f`, as F2 did for hard-water-analysis-3d (`c833add`), with no shared code.
+  - The "Sample volume" field leaves the "Before you start" page. Its default goes into Measure Liquid Volume's
+    values: `targetVolumeMl` 20 and `pourVolumeMl` 19, the pour still 1 mL under the line. The precipitate's mass
+    (0.0075 g) and the sample volume are both fixed, so every run gives the same hardness, 375 mg/L as CaCO3.
+  - The receiving-flask rule adds up the reagent alone, plus 57.25 mL: the fixed 20 mL sample and the 37.25 mL it
+    added before. It still names the flask, and the experiment check finds it enough (the run puts 57.05 mL in the
+    flask besides the reagent). Its message no longer tells the teacher to lower the sample.
+  - intro-filtration-demo keeps its sample volume as a classroom value: it works nothing out from the volume and the
+    mass. `scripts/practice3d/experiments/README.md` records why the two documents differ here, and the new rule
+    amount.
+  - The teacher note says the sample volume is fixed too, without giving the number, as the notes do.
+- **Tests:** lab3d, ruleLimits, milestoneA, workedOutMass, experimentEdits, experimentSetup and teacherNotes follow.
+  Milestone A's rebuild keeps the part's 20 mL line and 19 mL pour; its saved S11 record has the sample volume taken
+  off the page with the Studio's own change, which takes the record's flask rule with it, so the record is compared
+  with the shipped experiment less that rule. The worked-out-mass tests put the sample volume back on the page in
+  their copies with the Studio's edits. The field examples of experimentEdits and experimentSetup read
+  intro-filtration-demo, which still has the field.
+- **Golden:** none changed. The composed lab is byte-identical; only the document and the index changed.
+- **Browser:** one look at 1536 x 864: the setup page lists no sample volume, the intro's teacher note reads as
+  written, and no page or console error.
+
+### Make an Equilibrium Mixture's second bottle: not changed
+
+- R1's fix (`0b6759b`) added `printedLabel("distilled-water-bottle", "Distilled water")` to the stock job's excludes
+  in `preparedStock.mjs`, since that part's stock is never water. The same line in the second liquid's job of
+  `equilibriumMixture.mjs` stops `npm run practice3d:build`: the shipped Equilibrium Rainbow Display's "Make the
+  thiocyanate solution" binds the part's second liquid to the distilled-water bottle, because that stock is 20 mL of
+  0.10 M KSCN and then 20 mL of water. There the label is true.
+- A part's excludes cannot depend on what the item holds (`PartExclusion` in `src/studio3d/experiment/partSheet.ts`
+  is a kind and a reason). So the offer stays, and the acceptance pin is unchanged. Removing it only where the liquid
+  is not water needs an exclusion that knows the liquid, in 3D code (`partSheet.ts`, `specialise.ts` and the Studio's
+  offers), and the rainbow document naming its second liquid as water. That is a larger change than R1's, so it is
+  left as a question.
+

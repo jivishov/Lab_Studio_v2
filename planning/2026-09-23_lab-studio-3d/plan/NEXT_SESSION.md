@@ -97,6 +97,14 @@ before you build it.
        waiting for its design note (`designs/README.md`, Wave 5).
      - Waiting on Emil, item 3 of 2026-12-15: Titration Curve Analysis in 3D (`designs/gap-titration-curve-analysis.md`;
        held from 3D meanwhile). Beer's Law Calibration plays in 3D from its own 3D version.
+     - **DONE 2026-12-24 (Emil's answers of that date, item 1: "Fix the hard-water volume like hard-water analysis").**
+       hard-water-demo's sample volume is fixed at its 20 mL default and off the setup page, as F2 did for
+       hard-water-analysis-3d (`567f53f`; `../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of
+       2026-12-24"). No longer open.
+     - Open, a question: Make an Equilibrium Mixture still offers the 500 mL distilled-water bottle for its second
+       liquid, whose default is bromothymol blue. R1's fix cannot be copied, because the shipped rainbow's
+       thiocyanate stock pours water from that bottle; removing the offer only where the liquid is not water needs an
+       exclusion that knows the liquid (3D code). Same section of the fidelity review.
 
   When this list is empty, stop and ask Emil for the next item.
 - **Open, but waiting on Emil or parked:** 5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20
