@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-eb361ce6",
+  "version": "catalogue-fnv1a-cae91b8d",
   "parts": [
     {
       "schemaVersion": 1,
@@ -12311,6 +12311,10 @@
               "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
             },
             {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
               "kind": "rubbing-alcohol-bottle",
               "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
             },
@@ -12329,7 +12333,6 @@
           ],
           "kind": "reagent-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "naoh-bottle",
             "reagent-bottle",
             "sample-bottle",

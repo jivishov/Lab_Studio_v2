@@ -63,6 +63,9 @@ describe("For the teacher, on the intro page", () => {
     expect(screen.getByText("Sodium carbonate added (mL)")).toBeTruthy();
     expect(screen.queryByText("Precipitate mass (the model's value) (g)")).toBeNull();
     expect(screen.queryByText(/0\.0075/)).toBeNull();
+    // A value that is still on the setup page is named, and its default (the dry paper's 0.553 g) is not given.
+    expect(screen.getByText("Dry filter paper's mass (g)")).toBeTruthy();
+    expect(screen.queryByText(/0\.553/)).toBeNull();
   });
 
   it("says plainly when nothing is recorded about what is left out", () => {

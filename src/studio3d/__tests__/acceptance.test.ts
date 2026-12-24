@@ -760,7 +760,6 @@ const PARTS: Record<string, ExpectedPart> = {
   // The answers of 2026-12-15: Measure Out a Prepared Stock, Dissolve a Solid's measure and pour with no solid, and
   // its offers.
   ...eachKind("ok", "Measure Out a Prepared Stock", "prepared-stock-3d", [
-    "stock-bottle-1 as distilled-water-bottle",
     "stock-bottle-1 as naoh-bottle",
     "stock-bottle-1 as sample-bottle",
     "stock-bottle-1 as sample-bottle-1l",

@@ -90,8 +90,11 @@ before you build it.
      - round 5, started 2026-12-14 18:40 UTC after the usage limit reset: S24-build-3 (hydrate, baking soda, Le
        Chatelier's cold trial) and S22-examples with S22-teacher-notes; S23-models-1 lands its six held models.
        At most three sessions run at once, to spare the usage limit.
-     - Waiting on Emil, shared code: G4's liquid-pour heat (#7), G11's blue solid look and the heated-residue
-       settings (#11), and wave 5 (density, magnesium oxide, sand/salt/iron).
+     - Emil answered the shared-code questions on 2026-12-15 (`../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`,
+       "Emil's answers of 2026-12-15"). G11's two looks and the heated-residue settings are built, and so is G4's
+       runtime addition. Still open: G4's Mix Two Solutions in a Calorimeter part, the next build package's first
+       job (runtime built 2026-12-15; `designs/gap-mix-solutions-calorimeter.md`); and the wave 5 candidates, each
+       waiting for its design note (`designs/README.md`, Wave 5).
      - Waiting on Emil, item 3 of 2026-12-15: Titration Curve Analysis in 3D (`designs/gap-titration-curve-analysis.md`;
        held from 3D meanwhile). Beer's Law Calibration plays in 3D from its own 3D version.
 
