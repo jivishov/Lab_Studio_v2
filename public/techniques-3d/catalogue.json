@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-cae91b8d",
+  "version": "catalogue-fnv1a-957bf78a",
   "parts": [
     {
       "schemaVersion": 1,
@@ -12445,6 +12445,397 @@
         "initialState/equipment/#stock-bottle-1/label": "{{material.stock}}",
         "process/nodes/#measure-stock-node/description": "Measure {{config.stockVolumeMl}} mL of the {{item.stock-bottle-1}} in the {{item.graduated-cylinder-1}}; read the bottom of the meniscus at eye level.",
         "process/nodes/#pour-stock-node/description": "Pour the measured stock into the {{item.stock-beaker-1}}."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "solution-mixing",
+      "generic": true,
+      "title": "Mix Two Solutions in a Calorimeter",
+      "description": "Pour a measured solution into a stirred foam cup calorimeter and read its temperature, pour a measured second solution in at once to react, record the highest (or lowest) temperature, and work out the heat from both volumes.",
+      "family": "calorimetry",
+      "basedOn": "hand-warmer-calorimetry",
+      "techniqueId": "solution-mixing-practice",
+      "file": "solution-mixing-practice.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "calorimeter-1",
+          "label": "the foam cup calorimeter",
+          "kind": "foam-cup-calorimeter",
+          "allowedKinds": [
+            "foam-cup-calorimeter"
+          ]
+        },
+        {
+          "itemId": "hot-plate-stirrer-1",
+          "label": "the hot plate stirrer",
+          "kind": "hot-plate-stirrer",
+          "allowedKinds": [
+            "hot-plate-stirrer"
+          ]
+        },
+        {
+          "itemId": "probe-thermometer-1",
+          "label": "the probe thermometer",
+          "kind": "probe-thermometer",
+          "allowedKinds": [
+            "probe-thermometer"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "label": "the cylinder both solutions are measured in",
+          "excludes": [
+            {
+              "kind": "graduated-cylinder-10ml",
+              "reason": "it holds 10 mL, and the part measures 50 mL of each solution"
+            },
+            {
+              "kind": "graduated-cylinder-25ml",
+              "reason": "it holds 25 mL, and the part measures 50 mL of each solution"
+            }
+          ],
+          "kind": "graduated-cylinder",
+          "allowedKinds": [
+            "graduated-cylinder"
+          ]
+        },
+        {
+          "itemId": "first-bottle-1",
+          "label": "the bottle of the first solution, poured into the cup first",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of the first solution starts with 250 mL"
+            },
+            {
+              "kind": "sample-bottle",
+              "reason": "it holds 125 mL, and the bottle of the first solution starts with 250 mL"
+            },
+            {
+              "kind": "volumetric-flask",
+              "reason": "it holds 100 mL, and the bottle of the first solution starts with 250 mL"
+            }
+          ],
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "naoh-bottle",
+            "reagent-bottle",
+            "sample-bottle-1l",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "second-bottle-1",
+          "label": "the bottle of the second solution, poured in to react",
+          "excludes": [
+            {
+              "kind": "distilled-water-bottle",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "propanol-bottle",
+              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "rubbing-alcohol-bottle",
+              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "unknown-acid-bottle",
+              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "distilled-water-bottle-2l",
+              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
+            },
+            {
+              "kind": "dropper-bottle",
+              "reason": "it holds 30 mL, and the bottle of the second solution starts with 250 mL"
+            },
+            {
+              "kind": "sample-bottle",
+              "reason": "it holds 125 mL, and the bottle of the second solution starts with 250 mL"
+            },
+            {
+              "kind": "volumetric-flask",
+              "reason": "it holds 100 mL, and the bottle of the second solution starts with 250 mL"
+            }
+          ],
+          "kind": "reagent-bottle",
+          "allowedKinds": [
+            "naoh-bottle",
+            "reagent-bottle",
+            "sample-bottle-1l",
+            "wash-bottle"
+          ]
+        },
+        {
+          "itemId": "lab-sink-1",
+          "label": "the sink the used water goes down",
+          "kind": "lab-sink",
+          "allowedKinds": [
+            "lab-sink"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "first",
+          "label": "the first solution, as the steps name it",
+          "defaultValue": "hydrochloric acid"
+        },
+        {
+          "id": "second",
+          "label": "the second solution, as the steps name it",
+          "defaultValue": "sodium hydroxide solution"
+        },
+        {
+          "id": "extreme",
+          "label": "which temperature is read: highest, or lowest for a reaction that cools the solution",
+          "defaultValue": "highest"
+        }
+      ],
+      "materials": [],
+      "settings": [
+        {
+          "slot": "firstVolumeMl",
+          "label": "First solution measured",
+          "unit": "mL",
+          "min": 0,
+          "help": "The line the first solution is poured to in the cylinder; it must fit in the cylinder, and with the second in the cup. The enthalpy of neutralization uses 50.0 mL.",
+          "valueType": "number",
+          "defaultValue": 50
+        },
+        {
+          "slot": "secondVolumeMl",
+          "label": "Second solution measured",
+          "unit": "mL",
+          "min": 0,
+          "help": "The line the second solution is poured to in the same cylinder. The enthalpy of neutralization uses 50.0 mL.",
+          "valueType": "number",
+          "defaultValue": 50
+        },
+        {
+          "slot": "solutionTemperatureC",
+          "label": "Starting temperature of the solutions",
+          "unit": "°C",
+          "help": "The bottles' solutions on this bench, both at the same temperature, a simulator setting, not a reading. 20 °C is drawn, not from a source.",
+          "valueType": "number",
+          "defaultValue": 20
+        },
+        {
+          "slot": "idealExtremeC",
+          "label": "Where the temperature heads",
+          "unit": "°C",
+          "help": "The temperature the simulator's curve heads for; the reading stops a little short of it as the cup cools. For 50.0 mL each of 1.00 M hydrochloric acid and 1.00 M sodium hydroxide from 20 °C in a 25 J/°C cup, the CODATA key values' −55.82 kJ/mol give 26.3 °C.",
+          "valueType": "number",
+          "defaultValue": 26.3
+        },
+        {
+          "slot": "extremeKind",
+          "label": "Which reading",
+          "help": "\"peak\" for a reaction that warms the solution, \"lowest\" for one that cools it; match the word \"extreme\" to it.",
+          "valueType": "string",
+          "defaultValue": "peak"
+        },
+        {
+          "slot": "responseSeed",
+          "label": "Curve's noise pattern",
+          "help": "Any whole number; two trials of the same solutions read slightly differently with different numbers.",
+          "valueType": "number",
+          "defaultValue": 12
+        },
+        {
+          "slot": "seriesLabel",
+          "label": "Name of the readings",
+          "help": "How the notebook names this trial's temperatures.",
+          "valueType": "string",
+          "defaultValue": "Temperature, acid and base"
+        },
+        {
+          "slot": "givenCalorimeterConstantJPerC",
+          "label": "Calorimeter's heat capacity (played alone)",
+          "unit": "J/°C",
+          "min": 0,
+          "help": "Only when the part is played alone; in an experiment Find a Calorimeter's Heat Capacity works it out.",
+          "valueType": "number",
+          "defaultValue": 25
+        }
+      ],
+      "needs": [
+        {
+          "slot": "calorimeterConstantCalculationId",
+          "kind": "calculation",
+          "unit": "J/°C",
+          "label": "the calorimeter's heat capacity",
+          "standIn": "take-constant",
+          "defaultValue": "calorimeter-constant"
+        }
+      ],
+      "results": [
+        {
+          "name": "start-temperature",
+          "kind": "measurement",
+          "unit": "°C",
+          "label": "the starting temperature",
+          "actionId": "record-start"
+        },
+        {
+          "name": "extreme-temperature",
+          "kind": "measurement",
+          "unit": "°C",
+          "label": "the highest or lowest temperature",
+          "actionId": "record-extreme"
+        },
+        {
+          "name": "temperature-change",
+          "kind": "calculation",
+          "unit": "°C",
+          "label": "the temperature change",
+          "actionId": "calculate-change"
+        },
+        {
+          "name": "reaction-heat",
+          "kind": "calculation",
+          "unit": "J",
+          "label": "the heat the solution and cup took in",
+          "actionId": "calculate-heat"
+        }
+      ],
+      "handsOn": {},
+      "capacity": [
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "firstVolumeMl"
+          ]
+        },
+        {
+          "itemId": "graduated-cylinder-1",
+          "slots": [
+            "secondVolumeMl"
+          ]
+        },
+        {
+          "itemId": "calorimeter-1",
+          "slots": [
+            "firstVolumeMl",
+            "secondVolumeMl"
+          ]
+        }
+      ],
+      "values": {
+        "firstVolumeMl": 50,
+        "secondVolumeMl": 50,
+        "solutionTemperatureC": 20,
+        "idealExtremeC": 26.3,
+        "extremeKind": "peak",
+        "responseSeed": 12,
+        "seriesLabel": "Temperature, acid and base",
+        "givenCalorimeterConstantJPerC": 25
+      },
+      "presets": [
+        {
+          "id": "solution-mixing-3d",
+          "composable": true,
+          "choices": {
+            "dropSteps": [
+              "note-constant",
+              "take-constant"
+            ],
+            "dropSlots": [
+              "givenCalorimeterConstantJPerC"
+            ]
+          },
+          "file": "solution-mixing-3d.json",
+          "settings": [
+            "firstVolumeMl",
+            "secondVolumeMl",
+            "solutionTemperatureC",
+            "idealExtremeC",
+            "extremeKind",
+            "responseSeed",
+            "seriesLabel"
+          ],
+          "needs": [
+            "calorimeterConstantCalculationId"
+          ],
+          "results": [
+            "start-temperature",
+            "extreme-temperature",
+            "temperature-change",
+            "reaction-heat"
+          ]
+        }
+      ],
+      "templates": {
+        "actions/#measure-first/label": "Measure the {{word.first}}",
+        "actions/#measure-first/stateChanges/0": "Measure the {{word.first}}: changes the named equipment and contents only.",
+        "actions/#measure-first/feedback/success": "The {{word.first}} is measured.",
+        "actions/#measure-first/interaction/accessibleLabel": "Measure the {{word.first}}",
+        "actions/#pour-first/label": "Pour the {{word.first}} into the calorimeter",
+        "actions/#pour-first/stateChanges/0": "Pour the {{word.first}} into the calorimeter: changes the named equipment and contents only.",
+        "actions/#pour-first/feedback/success": "The {{word.first}} is in the calorimeter.",
+        "actions/#pour-first/interaction/accessibleLabel": "Pour the {{word.first}} into the calorimeter",
+        "actions/#stir/feedback/success": "The {{word.first}} is stirring gently, without splashing.",
+        "actions/#thermometer-in/feedback/success": "The probe's tip is in the {{word.first}}, clear of the cup's wall and floor.",
+        "actions/#measure-second/label": "Measure the {{word.second}}",
+        "actions/#measure-second/stateChanges/0": "Measure the {{word.second}}: changes the named equipment and contents only.",
+        "actions/#measure-second/feedback/success": "The {{word.second}} is measured.",
+        "actions/#measure-second/interaction/accessibleLabel": "Measure the {{word.second}}",
+        "actions/#pour-second/label": "Pour the {{word.second}} in",
+        "actions/#pour-second/stateChanges/0": "Pour the {{word.second}} in: changes the named equipment and contents only.",
+        "actions/#pour-second/interaction/accessibleLabel": "Pour the {{word.second}} in",
+        "actions/#calculate-heat/formula/inputs/first/label": "the {{word.first}}'s volume",
+        "actions/#calculate-heat/formula/inputs/second/label": "the {{word.second}}'s volume",
+        "process/nodes/#calorimeter-on-stirrer-node/description": "With the heat off, stand the {{noun.calorimeter-1}} on the {{noun.hot-plate-stirrer-1}}'s top.",
+        "process/nodes/#measure-first-node/title": "Measure the {{word.first}}",
+        "process/nodes/#measure-first-node/description": "Pour {{item.first-bottle-1}} into the {{noun.graduated-cylinder-1}} up to the {{config.firstVolumeMl}} mL line.",
+        "process/nodes/#measure-first-node/validation/#measure-first-node-done/label": "Measure the {{word.first}} was recorded.",
+        "process/nodes/#measure-first-node/feedback/success": "Measure the {{word.first}} complete.",
+        "process/nodes/#measure-first-node/feedback/retry": "Review Measure the {{word.first}} and try again.",
+        "process/nodes/#pour-first-node/title": "Pour in the {{word.first}}",
+        "process/nodes/#pour-first-node/description": "Pour all of it into the {{noun.calorimeter-1}}'s inner cup.",
+        "process/nodes/#pour-first-node/feedback/success": "Pour in the {{word.first}} complete.",
+        "process/nodes/#pour-first-node/feedback/retry": "Review Pour in the {{word.first}} and try again.",
+        "process/nodes/#stir-node/description": "Drop the stir bar into the {{word.first}}, put the cover on, and set the stirrer to a gentle speed that does not splash. The heat stays off.",
+        "process/nodes/#thermometer-in-node/description": "Push the {{noun.probe-thermometer-1}} through the hole in the cover until its tip is in the {{word.first}}, clear of the cup's wall and floor.",
+        "process/nodes/#measure-second-node/title": "Measure the {{word.second}}",
+        "process/nodes/#measure-second-node/description": "Pour {{item.second-bottle-1}} into the same {{noun.graduated-cylinder-1}} up to the {{config.secondVolumeMl}} mL line.",
+        "process/nodes/#measure-second-node/validation/#measure-second-node-done/label": "Measure the {{word.second}} was recorded.",
+        "process/nodes/#measure-second-node/feedback/success": "Measure the {{word.second}} complete.",
+        "process/nodes/#measure-second-node/feedback/retry": "Review Measure the {{word.second}} and try again.",
+        "process/nodes/#pour-second-node/title": "Pour in the {{word.second}}",
+        "process/nodes/#pour-second-node/description": "Lift the cover a little and pour all of the {{word.second}} into the {{word.first}} at once, then put the cover back. Keep stirring.",
+        "process/nodes/#pour-second-node/feedback/success": "Pour in the {{word.second}} complete.",
+        "process/nodes/#pour-second-node/feedback/retry": "Review Pour in the {{word.second}} and try again.",
+        "process/nodes/#read-extreme-node/description": "Watch the probe's window: the temperature changes, turns, and drifts back. Find the {{word.extreme}} temperature it reached.",
+        "process/nodes/#record-extreme-node/description": "Write down the {{word.extreme}} temperature, to 0.1 °C.",
+        "process/nodes/#calculate-change-node/description": "Work out the temperature change: the {{word.extreme}} temperature minus the starting temperature, in °C. It is negative when the mixture cooled.",
+        "process/nodes/#thermometer-out-node/description": "Pull the {{noun.probe-thermometer-1}} out of the cover, rinse its tip, and lay it on the bench.",
+        "process/nodes/#empty-calorimeter-node/description": "Lift the {{noun.calorimeter-1}} off the stirrer, take out the stir bar, and pour the solution down the sink with plenty of water, as your teacher directs. Rinse and dry the inner cup."
       }
     }
   ]

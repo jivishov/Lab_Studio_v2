@@ -400,7 +400,9 @@ describe("The parts library in experiment mode", () => {
       // The temperature and time pack (S19 pack 9, 2026-11-26).
       // S24-parts-1 (2026-12-14): Collect a Gas and Read its Volume.
       ["Kinetics", ["gas-collection-3d", "gas-volume-3d"]],
-      ["Calorimetry", ["calorimeter-calibration-3d", "temperature-change-practice", "temperature-change-3d"]],
+      // The answers of 2026-12-24, item 3: Mix Two Solutions in a Calorimeter.
+      ["Calorimetry", ["calorimeter-calibration-3d", "temperature-change-practice", "temperature-change-3d", "solution-mixing-practice",
+        "solution-mixing-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
     // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part
@@ -976,8 +978,10 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // (2026-12-14) added 11, 3 with a choice, as Heat and Reweigh a Carbonate Mixture: the solid's container and the
     // two recovery containers. Cool an Equilibrium Mixture added 4, none with a choice, as Heat an Equilibrium Mixture.
     // The answers of 2026-12-15: Measure Out a Prepared Stock added 3, all with a choice, as Dissolve a Solid for an
-    // Equilibrium Mixture's: the bottle, the cylinder and the beaker.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 128, all: 327 });
+    // Equilibrium Mixture's: the bottle, the cylinder and the beaker. The answers of 2026-12-24 (item 3): Mix Two
+    // Solutions in a Calorimeter added 7, 2 with a choice: the two solutions' bottles. Its cylinder is the 100 mL one
+    // only, since the 10 and 25 mL ones cannot hold its 50 mL.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 130, all: 334 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {

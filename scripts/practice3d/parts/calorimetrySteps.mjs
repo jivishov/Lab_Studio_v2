@@ -67,19 +67,22 @@ export const waterSlots = [
 /**
  * Measure the water in the cylinder (`measurementId` keeps the volume for the calculations). `liquid` names what is
  * measured (S24-parts-2, G9: Measure a Temperature Change on Dissolving names its liquid); the calibration's is water.
+ * `from` measures from another bottle, to another line (Emil's answers of 2026-12-24, item 3: Mix Two Solutions in a
+ * Calorimeter measures its two solutions from their own bottles); without it the step is as it shipped.
  */
-export const measureWater = (id, label, measurementId, liquid = "water") => ({
+export const measureWater = (id, label, measurementId, liquid = "water",
+  { source = WATER, sourceKind = "distilled-water-bottle", volumeMl = "{{config.waterVolumeMl}}" } = {}) => ({
   ...action(id, "measureVolume", label, {
-    sourceInstanceId: WATER,
+    sourceInstanceId: source,
     targetInstanceId: CYLINDER,
     measurementId,
   }, {
     atomId: "atom.measure.variable-volume",
-    interaction: { type: "pourInto", sourceDefinitionId: "distilled-water-bottle", targetDefinitionId: "graduated-cylinder" },
-    roles: { "variable-volume-measuring-device": "graduated-cylinder", "liquid-source": "distilled-water-bottle" },
+    interaction: { type: "pourInto", sourceDefinitionId: sourceKind, targetDefinitionId: "graduated-cylinder" },
+    roles: { "variable-volume-measuring-device": "graduated-cylinder", "liquid-source": sourceKind },
     success: `The ${liquid} is measured.`,
   }),
-  volume: { source: "literal", valueMl: "{{config.waterVolumeMl}}" },
+  volume: { source: "literal", valueMl: volumeMl },
 });
 
 /** Pour a measured portion from `source` into `target`; `extra` adds parameters (the mixing's calorimeter constant). */

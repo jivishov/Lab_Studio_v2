@@ -114,6 +114,8 @@ const TWINS = [
   { module: "./parts/coolTrial.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   // The answers of 2026-12-15: Measure Out a Prepared Stock, the teacher's cobalt-chloride stock poured out.
   { module: "./parts/preparedStock.mjs", basedOn: "equilibrium-rainbow-inquiry" },
+  // The answers of 2026-12-24, item 3: Mix Two Solutions in a Calorimeter (gap G4 of the first design batch).
+  { module: "./parts/solutionMixing.mjs", basedOn: "hand-warmer-calorimetry" },
 ];
 
 /**

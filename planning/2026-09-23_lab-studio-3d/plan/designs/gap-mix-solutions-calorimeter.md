@@ -77,3 +77,33 @@ variant Mix Two Solutions in a Calorimeter, was not built in the same package af
 with its own technique files in `public/techniques-3d`, its own entries in the catalogue, acceptance and experiment-edit
 tests, and its own settings, which is more than the answers package set out to do. It is the next build package's
 first job, as described above; the enthalpy draft still stops at the mixing step until it exists.
+
+## Update (Emil's answers of 2026-12-24, item 3): the part is built
+
+Emil, 2026-12-24: "Also build the calorimeter mixing part." Mix Two Solutions in a Calorimeter is built as this note
+describes, with no further shared code. `scripts/practice3d/parts/temperatureChange.mjs` is now a factory, as
+`gasCollection.mjs` became for Collect a Gas and Read its Volume, and `solutionMixing.mjs` makes the variant
+(`solution-mixing-practice`, played alone, and its preset `solution-mixing-3d`, which an experiment composes after the
+calibration). Measure a Temperature Change on Dissolving's two files are unchanged.
+
+- The steps: the calorimeter on the stirrer; the first solution measured in the cylinder from its own bottle and poured
+  into the cup; stirred; the probe in; the starting temperature read and recorded; the second solution measured in the
+  same cylinder from its own bottle and poured in at once (`atom.transfer.measured-liquid`, with
+  `thermalResponseMode` "reaction" and the dissolving's curve settings); the highest (or lowest) temperature read and
+  recorded; the stirrer off; the change; the heat, ((first + second) × 1.00 g/mL × 4.184 J/(g·°C) + the cup's heat
+  capacity) × the change, within 5 J; the probe out; the solution down the sink. Played alone, the teacher's heat
+  capacity stands in for the calibration's, as in the dissolving part.
+- Its defaults, played alone, are the enthalpy of neutralization's (`enthalpy-of-neutralization.md`): 50.0 mL of
+  1.00 M hydrochloric acid, then 50.0 mL of 1.00 M sodium hydroxide, from 20 °C, heading for 26.3 °C. Wording inputs
+  name the two solutions in the steps (`first`, `second`) and which temperature is read (`extreme`).
+- Jobs: the two bottles are offered as the dissolving part's water bottle is, less the bottles printed with another
+  liquid's name; the 10 and 25 mL cylinders are left out, since 50 mL of each solution is measured.
+- `calorimetrySteps.mjs`'s `measureWater` takes an optional source bottle and line; without them it writes what it
+  wrote before.
+- Not built: the cylinder is not rinsed between the two solutions (the runtime carries none of the first into the
+  second), and the second solution's own temperature is not read: both start at the bench's one temperature, as
+  this note planned.
+
+Checks: `npm run c3d:check -- --parts` plays the part alone and with each bottle it offers: 7 new ok rows (18 steps
+each), and the same 8 known failures as before. The parts catalogue, acceptance, experiment-edits and lab3d tests
+follow.

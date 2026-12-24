@@ -68,10 +68,12 @@ const OUT_OF_PRACTICE_LIST = ["weighing", "making-solution", "dilution", "dissol
   // S24-parts-1 (2026-12-14): built on Calculate Hardness, the endpoint titration and the marble lab, which play in 2D.
   "result-calculation", "weighed-standard-titration", "gas-volume",
   // S24-parts-2 (2026-12-14): built on the carbonate heating lab, which plays in 2D.
-  "heat-to-constant-mass"];
+  "heat-to-constant-mass",
+  // The answers of 2026-12-24 (item 3): built on the Hand Warmer lab, which plays in 2D.
+  "solution-mixing"];
 
 describe("D8 twins", () => {
-  it("lists the sixty twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
+  it("lists the sixty-three twins the labs compose, each a composable copy of a practice version or a Pack 1 original", async () => {
     // Pack 3a adds Dry and Weigh's and Calculate Hardness's, in the practice list's order (2026-10-10), and Paper
     // Chromatography's two trials, water then 2-propanol, both from its one module (2026-10-11). Stage S19 adds Heat and
     // Reweigh's, in the practice list's order, and the weighing and solutions pack's four after Measure Liquid Volume;
@@ -88,7 +90,8 @@ describe("D8 twins", () => {
     // Equilibrium Mixture's after Stress an Equilibrium Mixture's. S24-parts-1 (2026-12-14) adds Calculate from Earlier
     // Results', Standardize a Titrant against a Weighed Solid's and Collect a Gas and Read its Volume's last, and
     // S24-parts-2 (2026-12-14) Heat a Solid to Constant Mass's and Cool an Equilibrium Mixture's after them; the answers of
-    // 2026-12-15 Measure Out a Prepared Stock's last.
+    // 2026-12-15 Measure Out a Prepared Stock's last, and the answers of 2026-12-24 Mix Two Solutions in a Calorimeter's
+    // default and its preset after it.
     expect(twins.map((twin) => twin.id)).toEqual(["transfer-3d","hard-water-precipitation-3d", "filtration-3d", "drying-3d",
       "thermal-decomposition-mass-loss-3d", "paper-chromatography-water-3d", "paper-chromatography-propanol-3d", "hard-water-calculation-3d",
       "measuring-volume-3d", "weighing-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d",
@@ -101,7 +104,7 @@ describe("D8 twins", () => {
       "property-test-3d", "liquid-extraction-3d", "solvent-recovery-3d", "equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
       "equilibrium-portion-3d", "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d", "gas-collection-3d", "calorimeter-calibration-3d",
       "temperature-change-practice", "temperature-change-3d", "result-calculation-3d", "weighed-standard-titration-3d", "gas-volume-3d",
-      "heat-to-constant-mass-3d", "cool-trial-3d", "prepared-stock-3d"]);
+      "heat-to-constant-mass-3d", "cool-trial-3d", "prepared-stock-3d", "solution-mixing-practice", "solution-mixing-3d"]);
     for (const twin of twins) {
       const raw = readRepoJson(`public/techniques-3d/${twin.file}`) as TechniqueDefinition;
       expect(validateTechniqueDefinition(raw).errors ?? []).toEqual([]);

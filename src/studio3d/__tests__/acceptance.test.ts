@@ -774,6 +774,13 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-beaker-1 as side-arm-filter-flask",
     "stock-beaker-1 as volumetric-flask",
   ], "completes in 2 steps", []),
+  // The answers of 2026-12-24, item 3: Mix Two Solutions in a Calorimeter, Measure a Temperature Change on Dissolving's
+  // trial with a second measured solution poured in to react (gap G4). The 10 and 25 mL cylinders are left out, since
+  // 50 mL of each solution is measured; each solution's bottle is offered as the water's bottle is, less the bottles
+  // printed with another liquid's name.
+  ...eachKind("ok", "Mix Two Solutions in a Calorimeter", "solution-mixing-practice",
+    ["first-bottle-1", "second-bottle-1"].flatMap((bottle) => ["naoh-bottle", "sample-bottle-1l", "wash-bottle"].map((kind) => `${bottle} as ${kind}`)),
+    "completes in 18 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
