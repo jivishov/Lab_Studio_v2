@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveLiquidStyle } from "../../equipment/liquidRendering/styles";
 import { resolveSolidStyle } from "../../equipment/solidRendering";
 import { getInitialEquipment, performRuntimeAction } from "../../runtime";
-import { playTo } from "../check/autoPlay";
+import { autoPlay, playTo } from "../check/autoPlay";
 import { buildShippedExperiment, shippedModelAnswers } from "../check/shipped";
 import { readPublic } from "./support/publicFiles";
 
@@ -82,5 +82,31 @@ describe("G11: the shared registry's blue crystalline solid and ice-water bath",
     expect(hot.contents.visualState).toBe("clear-liquid");
     expect(resolveLiquidStyle(ice.contents).fill).toBe("rgba(232, 250, 255, 0.46)");
     expect(resolveLiquidStyle(ice.contents).fill).not.toBe(resolveLiquidStyle(hot.contents).fill);
+  }, 60_000);
+});
+
+describe("G4: the enthalpy of neutralization pours its base in to react", () => {
+  it("starts the calorimeter's curve from the acid's temperature when the base goes in, and marks ΔH from the student's heat", async () => {
+    // Emil's answers of 2026-12-24, item 3: Mix Two Solutions in a Calorimeter's second pour carries
+    // `thermalResponseMode` "reaction", approved on 2026-12-15.
+    const { lab, answers } = await built("enthalpy-of-neutralization");
+    const pour = lab.actions.find((action) => action.parameters.thermalResponseMode === "reaction")!;
+    expect(pour.id).toBe("neutralize--pour-second");
+    const before = playTo(lab, { actionId: pour.id }, { answers });
+    const cup = (state: typeof before) => state.equipmentInstances.find((instance) => instance.id === "calorimeter-1")!.contents;
+    expect([cup(before).volumeMl, cup(before).temperatureC]).toEqual([50, 20]);
+    const after = performRuntimeAction(lab, before, { actionId: pour.id, verb: "transfer" });
+    const curve = after.dataSeries.find((series) => series.id === pour.parameters.dataSeriesId)!;
+    expect(curve.metadata?.initialTemperatureC).toBe(20);
+    expect(Math.max(...curve.points.map((point) => point.y))).toBe(26.3);
+    expect(cup(after).volumeMl).toBe(100);
+    expect(cup(after).temperatureC).toBe(curve.points.at(-1)!.y);
+
+    const end = autoPlay(lab, { answers }).state;
+    const value = (id: string) => end.calculations.find((calculation) => calculation.id === id)?.value;
+    expect(value("neutralize--temperature-change")).toBeCloseTo(6.3, 6);
+    // ΔH = −(the heat) ÷ 0.0500 mol ÷ 1000: the cup's heat capacity as the calibration found it, the 100 g of solution.
+    expect(value("enthalpy--calculated-result")).toBeCloseTo(-value("neutralize--reaction-heat")! / 50, 6);
+    expect(value("enthalpy--calculated-result")).toBeCloseTo(-55.69, 2);
   }, 60_000);
 });

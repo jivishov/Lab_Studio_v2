@@ -144,7 +144,9 @@ const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromato
   // S24-build-2 (2026-12-14): design batches 1 and 2, with the parts S24-parts-1 built.
   "standardize-naoh-with-khp", "molar-volume-of-hydrogen", "le-chatelier-cobalt-chloride",
   // S24-build-3 (2026-12-14): design batch 2, with the parts S24-parts-2 built.
-  "percent-water-in-a-hydrate", "heating-sodium-hydrogen-carbonate"];
+  "percent-water-in-a-hydrate", "heating-sodium-hydrogen-carbonate",
+  // Emil's answers of 2026-12-24, item 3: design batch 1, with Mix Two Solutions in a Calorimeter (gap G4).
+  "enthalpy-of-neutralization"];
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const check = process.argv.includes("--check");

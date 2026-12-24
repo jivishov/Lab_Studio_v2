@@ -145,6 +145,9 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Which Equation Describes Heating Sodium Hydrogen Carbonate? (heating-sodium-hydrogen-carbonate): completes in 41 steps",
     findings: [],
   },
+  // Emil's answers of 2026-12-24, item 3: design batch 1, with Mix Two Solutions in a Calorimeter (G4) and Calculate
+  // from Earlier Results (G1).
+  "enthalpy-of-neutralization": { line: "ok   Enthalpy of Neutralization (enthalpy-of-neutralization): completes in 39 steps", findings: [] },
 };
 
 /** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */

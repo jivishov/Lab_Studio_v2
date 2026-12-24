@@ -128,3 +128,31 @@ Emil approved the runtime addition G4 asked for, and it is built: a liquid poure
 (`gap-mix-solutions-calorimeter.md`). The part that uses it, Mix Two Solutions in a Calorimeter, is not built yet, so
 the draft is unchanged: it still composes with 0 problems and still stops at the mixing step. Building the part and
 moving the draft onto it is the next build package's job.
+
+## Update (Emil's answers of 2026-12-24, item 3): built on the mixing part, and shipped
+
+Emil, 2026-12-24: "Also build the calorimeter mixing part." Mix Two Solutions in a Calorimeter (`solution-mixing-3d`,
+`gap-mix-solutions-calorimeter.md`) is built, and the draft is moved onto it. The four decisions above were taken as
+recommended, under Emil's standing instruction ("For other changes, go with the best recommendation without asking"):
+ΔH −55.82 kJ/mol behind the rise, the cup's 25 J/°C kept and said to be drawn, the mixing part built in the parts
+library, and the safety text as written (with F12's correction).
+
+- Part 2 is now Mix Two Solutions in a Calorimeter: the acid's bottle is its first solution's, the base's its
+  second's, 50.0 mL each in the same cylinder, from 20 °C, heading for 26.3 °C. The base no longer goes through the
+  weighing boat's job, and the heat counts both volumes, 100 g.
+- Part 3, Calculate from Earlier Results, reads that heat: ΔH = −(the heat) ÷ 0.0500 mol ÷ 1000, within 0.5 kJ/mol.
+  The 100 g constant has gone from the formula; the mixing part's heat already holds it.
+- F2 and F4 of the fidelity review of 2026-12-14: nothing is on the "Before you start" page. The cup's true heat
+  capacity is the calibration's answer, and where the temperature heads gives ΔH away, so both are fixed in the
+  parts' values, as in `hand-warmer-3d`.
+- The CODATA key values are still not read from the table itself: the NIST WebBook could not be reached from this
+  session. The two values, −285.830 and −230.015 kJ/mol, agree with the table as the builder knows it, but a reading of
+  the published table (or of the NIST-JANAF or NBS tables that reproduce it) is still owed, as this note asked.
+- Not done, and one more thing left out: the runtime's liquid pour does not rename what it makes, so after mixing the
+  bench lists the cup as holding the acid and the base ("1.00 M hydrochloric acid + 1.00 M sodium hydroxide"), not
+  sodium chloride solution. Naming the product would need the pour to read a label setting, in `src/runtime`, which
+  no answer approved. The teacher note says so.
+
+The automatic player finishes the experiment in 39 steps with no findings: the calibration gives 23.6 J/°C from its
+rounded readings, the mixture reads 26.3 °C from 20.0 °C, the heat is 2,784 J, and ΔH −55.7 kJ/mol. It ships as
+`scripts/practice3d/experiments/enthalpy-of-neutralization.json`, with its teacher note and acceptance entry.

@@ -201,5 +201,12 @@
     "benchItems": 11,
     "completedSteps": 41,
     "endState": "613bafc666c0819504cbdb0a8c64d6f4edb26e76fcf6275bd3435bdb94f25141"
+  },
+  "enthalpy-of-neutralization": {
+    "sha256": "d1a1937923c599cd3866507be030b3ecb0367d31a6b14ca32ff879205980b3a1",
+    "steps": 39,
+    "benchItems": 9,
+    "completedSteps": 39,
+    "endState": "58c9429867bf681fe687ac67bcc6522bd485228914f9fd1db31f498dc2bbfff8"
   }
 }

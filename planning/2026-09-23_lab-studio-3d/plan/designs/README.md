@@ -169,3 +169,14 @@ solution of sodium hydroxide (−44.51 kJ/mol) and sodium chloride's solubility;
 sulfate, cobalt(II) chloride, sodium hydroxide and burning magnesium. Values taken from the repository (the runtime's
 molar masses of water and sodium hydrogen carbonate, the rainbow display's cobalt amounts, the heating experiment's
 settings) are named where used.
+
+## Item 3 of Emil's answers of 2026-12-24 (G4 built; the enthalpy of neutralization ships)
+
+- **G4 built:** Mix Two Solutions in a Calorimeter (`solution-mixing-3d`, `gap-mix-solutions-calorimeter.md`), on the
+  runtime's reaction pour of 2026-12-15. No further shared code.
+- `enthalpy-of-neutralization` is moved onto it and ships as a 3D experiment: the automatic player finishes it in 39
+  steps with no findings, at ΔH −55.7 kJ/mol. Its "Before you start" page is empty (F2 and F4). The note's update says
+  what changed. Its CODATA values are still cited from memory: the NIST WebBook could not be reached from the session
+  that built it.
+- Not done: the Hess's law draft's reaction 3 (`hess-law-sodium-hydroxide.md`) can now use the mixing part, but it was
+  not moved; that is its own package.

@@ -342,6 +342,27 @@
         "planning/2026-09-23_lab-studio-3d/plan/designs/heating-sodium-hydrogen-carbonate.md",
         "scripts/practice3d/experiments/heating-sodium-hydrogen-carbonate.json"
       ]
+    },
+    "enthalpy-of-neutralization": {
+      "studentsDo": "Students find a foam cup calorimeter's heat capacity by mixing 50 mL of hot water into 50 mL of cool water, then measure 50.0 mL of 1.00 M hydrochloric acid into the cup and read its temperature, pour in 50.0 mL of 1.00 M sodium hydroxide at once, read the highest temperature the reaction reaches, work out the heat the solution and the cup took in, and work out the enthalpy change per mole of water formed.",
+      "leftOut": [
+        "Measuring the base's starting temperature separately and averaging it with the acid's: both solutions start at the bench's one temperature.",
+        "Extrapolating the cooling curve back to the moment of mixing: the reading is the highest temperature the probe shows.",
+        "The solution's own density and specific heat: the mixture is taken as water, 1.00 g per mL and 4.184 J/(g·°C).",
+        "A second acid, a weak one, for comparison: one acid and one base only.",
+        "Rinsing the cylinder between the acid and the base: the same cylinder measures both, and none of the acid is carried into the base.",
+        "What forms: after mixing, the bench lists the cup as holding the acid and the base, not sodium chloride solution.",
+        "A rise that follows the amounts: the temperature heads for the model's value for these amounts, set from the accepted enthalpy of neutralization, so the volumes, the starting temperature and the cup's heat capacity are fixed in the experiment and are not classroom values.",
+        "The calibration's timed reading and stopwatch: the mixture of hot and cool water is read once it stops changing.",
+        "The stir bar: stirring is a step on the card, and the bar is not drawn."
+      ],
+      "sources": [
+        "planning/2026-09-23_lab-studio-3d/plan/designs/enthalpy-of-neutralization.md",
+        "planning/2026-09-23_lab-studio-3d/plan/designs/gap-mix-solutions-calorimeter.md",
+        "scripts/practice3d/parts/temperatureChange.mjs",
+        "scripts/practice3d/parts/calorimeterCalibration.mjs",
+        "scripts/practice3d/experiments/enthalpy-of-neutralization.json"
+      ]
     }
   }
 }

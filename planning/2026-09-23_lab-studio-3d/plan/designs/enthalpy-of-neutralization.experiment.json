@@ -194,34 +194,30 @@
       "values": {
         "waterVolumeMl": 50,
         "waterTemperatureC": 20,
-        "calorimeterConstantJPerC": {
-          "setup": "calorimeterConstantJPerC"
-        }
+        "calorimeterConstantJPerC": 25
       }
     },
     {
       "instanceId": "neutralize",
-      "part": "temperature-change-3d",
+      "part": "solution-mixing-3d",
       "title": "Mix the acid and the base",
       "items": {
         "calorimeter-1": "calorimeter-1",
         "hot-plate-stirrer-1": "hot-plate-stirrer-1",
         "probe-thermometer-1": "probe-thermometer-1",
         "graduated-cylinder-1": "graduated-cylinder-1",
-        "lab-sink-1": "lab-sink-1",
-        "water-bottle-1": "acid-bottle-1",
-        "weigh-boat-1": "base-bottle-1"
+        "first-bottle-1": "acid-bottle-1",
+        "second-bottle-1": "base-bottle-1",
+        "lab-sink-1": "lab-sink-1"
       },
       "values": {
-        "waterVolumeMl": 50,
-        "waterTemperatureC": 20,
-        "idealExtremeC": {
-          "setup": "idealExtremeC"
-        },
+        "firstVolumeMl": 50,
+        "secondVolumeMl": 50,
+        "solutionTemperatureC": 20,
+        "idealExtremeC": 26.3,
         "extremeKind": "peak",
         "responseSeed": 12,
         "seriesLabel": "Temperature, acid and base",
-        "solutionLabel": "Sodium chloride solution",
         "calorimeterConstantCalculationId": {
           "from": {
             "part": "calibrate",
@@ -230,7 +226,8 @@
         }
       },
       "words": {
-        "solid": "sodium hydroxide solution",
+        "first": "hydrochloric acid",
+        "second": "sodium hydroxide solution",
         "extreme": "highest"
       }
     },
@@ -243,20 +240,14 @@
         "firstCalculationId": {
           "from": {
             "part": "neutralize",
-            "output": "temperature-change"
-          }
-        },
-        "secondCalculationId": {
-          "from": {
-            "part": "calibrate",
-            "output": "calorimeter-constant"
+            "output": "reaction-heat"
           }
         },
         "calculationTolerance": 0.5
       },
       "words": {
         "step": "Work out ΔH per mole of water formed",
-        "question": "50.0 mL of 1.00 M acid and 50.0 mL of 1.00 M base make 0.0500 mol of water. The heat the solution and the cup took in is (100 g × 4.184 J/(g·°C) + the calorimeter's heat capacity) × the temperature change. ΔH = −(that heat) ÷ 0.0500 mol ÷ 1000, in kJ/mol. Enter it.",
+        "question": "50.0 mL of 1.00 M hydrochloric acid and 50.0 mL of 1.00 M sodium hydroxide react one to one and make 0.0500 mol of water. The reaction gave out the heat the solution and the cup took in, so ΔH = −(that heat) ÷ 0.0500 mol ÷ 1000, in kJ/mol. Enter it.",
         "inputLabel": "ΔH of neutralization (kJ/mol)",
         "done": "ΔH is within tolerance."
       },
@@ -271,26 +262,7 @@
                   "number": -1
                 },
                 {
-                  "op": "add",
-                  "args": [
-                    {
-                      "op": "mul",
-                      "args": [
-                        {
-                          "constant": "solutionMass"
-                        },
-                        {
-                          "constant": "c"
-                        }
-                      ]
-                    },
-                    {
-                      "input": "calorimeter"
-                    }
-                  ]
-                },
-                {
-                  "input": "change"
+                  "input": "heat"
                 }
               ]
             },
@@ -308,30 +280,16 @@
           ]
         },
         "inputs": {
-          "change": {
+          "heat": {
             "need": "firstCalculationId",
-            "label": "the temperature change"
-          },
-          "calorimeter": {
-            "need": "secondCalculationId",
-            "label": "the calorimeter's heat capacity"
+            "label": "the heat the solution and the cup took in"
           }
         },
         "constants": {
-          "solutionMass": {
-            "value": 100,
-            "label": "Mass of the mixed solution (g)",
-            "source": "50.0 mL of acid and 50.0 mL of base, each taken as 1.00 g/mL, as the calorimetry parts take water (scripts/practice3d/parts/calorimetrySteps.mjs)"
-          },
-          "c": {
-            "value": 4.184,
-            "label": "Specific heat of the solution (J/(g·°C))",
-            "source": "Water's, as the calorimetry parts use it (scripts/practice3d/parts/calorimetrySteps.mjs); the solution is taken as water"
-          },
           "waterMoles": {
             "value": 0.05,
             "label": "Water formed (mol)",
-            "source": "50.0 mL × 1.00 mol/L of either reactant, which react one to one"
+            "source": "50.0 mL × 1.00 mol/L of either reactant, which react one to one (H+ + OH− → H2O)"
           }
         },
         "unit": "kJ/mol"
@@ -365,27 +323,6 @@
       ]
     }
   ],
-  "setup": [
-    {
-      "id": "calorimeterConstantJPerC",
-      "label": "The cup's true heat capacity",
-      "unit": "J/°C",
-      "kind": "number",
-      "defaultValue": 25,
-      "min": 0,
-      "max": 100,
-      "help": "The hand-warmer experiment's figure (drawn, not from a source)."
-    },
-    {
-      "id": "idealExtremeC",
-      "label": "Where the temperature heads",
-      "unit": "°C",
-      "kind": "number",
-      "defaultValue": 26.3,
-      "min": 20,
-      "max": 40,
-      "help": "20 °C plus the rise: 0.0500 mol × 55.82 kJ/mol ÷ (100 g × 4.184 J/(g·°C) + 25 J/°C) = 6.29 °C."
-    }
-  ],
+  "setup": [],
   "rules": []
 }

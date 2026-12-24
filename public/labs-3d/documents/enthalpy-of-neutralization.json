@@ -1,0 +1,328 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "enthalpy-of-neutralization",
+  "title": "Enthalpy of Neutralization",
+  "description": "Calibrate a foam cup calorimeter, mix 50.0 mL of 1.00 M hydrochloric acid with 50.0 mL of 1.00 M sodium hydroxide in it, record the temperature rise, and work out the enthalpy change per mole of water formed.",
+  "audience": "Introductory chemistry students",
+  "topic": "Thermochemistry",
+  "minutes": 15,
+  "level": "Introductory",
+  "learningGoals": [
+    "Find a calorimeter's heat capacity",
+    "Measure a temperature rise on mixing an acid and a base",
+    "Work out the heat taken in by the solution and the cup",
+    "Work out the enthalpy of neutralization in kJ/mol"
+  ],
+  "safetyNotes": [
+    "Wear eye protection and gloves.",
+    "Sodium hydroxide at 1.00 M is corrosive: it can burn skin and damage eyes. Hydrochloric acid at 1.00 M can irritate skin and damage eyes. Rinse any splash with plenty of water and tell your teacher.",
+    "The hot plate and the hot water burn: touch only the knobs, and lift the hot beaker with a beaker holder.",
+    "Wipe up spills at once.",
+    "The mixture is salt water: pour it down the sink with plenty of water, as your teacher directs."
+  ],
+  "bench": [
+    {
+      "id": "calorimeter-1",
+      "definitionId": "foam-cup-calorimeter",
+      "label": "Foam cup calorimeter",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "hot-plate-stirrer-1",
+      "definitionId": "hot-plate-stirrer",
+      "label": "Hot plate stirrer",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "lab-sink-1",
+      "definitionId": "lab-sink",
+      "label": "Sink",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "probe-thermometer-1",
+      "definitionId": "probe-thermometer",
+      "label": "Probe thermometer",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder",
+      "label": "Graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "beaker-150ml-1",
+      "definitionId": "beaker-150ml",
+      "label": "150 mL beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "water-bottle-1",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500,
+        "temperatureC": 20
+      }
+    },
+    {
+      "id": "acid-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "1.00 M hydrochloric acid",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "1.00 M hydrochloric acid",
+        "solutes": [
+          {
+            "id": "hydrochloric-acid",
+            "label": "Hydrochloric acid",
+            "amount": 0.25,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 250,
+        "concentration": {
+          "value": 1,
+          "unit": "M"
+        },
+        "temperatureC": 20
+      }
+    },
+    {
+      "id": "base-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "1.00 M sodium hydroxide",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "1.00 M sodium hydroxide",
+        "solutes": [
+          {
+            "id": "sodium-hydroxide",
+            "label": "Sodium hydroxide",
+            "amount": 0.25,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 250,
+        "concentration": {
+          "value": 1,
+          "unit": "M"
+        },
+        "temperatureC": 20
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "calibrate",
+      "part": "calorimeter-calibration-3d",
+      "title": "Find the calorimeter's heat capacity",
+      "items": {
+        "calorimeter-1": "calorimeter-1",
+        "hot-plate-stirrer-1": "hot-plate-stirrer-1",
+        "probe-thermometer-1": "probe-thermometer-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "lab-sink-1": "lab-sink-1",
+        "water-bottle-1": "water-bottle-1",
+        "beaker-150ml-1": "beaker-150ml-1"
+      },
+      "values": {
+        "waterVolumeMl": 50,
+        "waterTemperatureC": 20,
+        "calorimeterConstantJPerC": 25
+      }
+    },
+    {
+      "instanceId": "neutralize",
+      "part": "solution-mixing-3d",
+      "title": "Mix the acid and the base",
+      "items": {
+        "calorimeter-1": "calorimeter-1",
+        "hot-plate-stirrer-1": "hot-plate-stirrer-1",
+        "probe-thermometer-1": "probe-thermometer-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "first-bottle-1": "acid-bottle-1",
+        "second-bottle-1": "base-bottle-1",
+        "lab-sink-1": "lab-sink-1"
+      },
+      "values": {
+        "firstVolumeMl": 50,
+        "secondVolumeMl": 50,
+        "solutionTemperatureC": 20,
+        "idealExtremeC": 26.3,
+        "extremeKind": "peak",
+        "responseSeed": 12,
+        "seriesLabel": "Temperature, acid and base",
+        "calorimeterConstantCalculationId": {
+          "from": {
+            "part": "calibrate",
+            "output": "calorimeter-constant"
+          }
+        }
+      },
+      "words": {
+        "first": "hydrochloric acid",
+        "second": "sodium hydroxide solution",
+        "extreme": "highest"
+      }
+    },
+    {
+      "instanceId": "enthalpy",
+      "part": "result-calculation-3d",
+      "title": "Work out ΔH per mole of water",
+      "items": {},
+      "values": {
+        "firstCalculationId": {
+          "from": {
+            "part": "neutralize",
+            "output": "reaction-heat"
+          }
+        },
+        "calculationTolerance": 0.5
+      },
+      "words": {
+        "step": "Work out ΔH per mole of water formed",
+        "question": "50.0 mL of 1.00 M hydrochloric acid and 50.0 mL of 1.00 M sodium hydroxide react one to one and make 0.0500 mol of water. The reaction gave out the heat the solution and the cup took in, so ΔH = −(that heat) ÷ 0.0500 mol ÷ 1000, in kJ/mol. Enter it.",
+        "inputLabel": "ΔH of neutralization (kJ/mol)",
+        "done": "ΔH is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "number": -1
+                },
+                {
+                  "input": "heat"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "constant": "waterMoles"
+                },
+                {
+                  "number": 1000
+                }
+              ]
+            }
+          ]
+        },
+        "inputs": {
+          "heat": {
+            "need": "firstCalculationId",
+            "label": "the heat the solution and the cup took in"
+          }
+        },
+        "constants": {
+          "waterMoles": {
+            "value": 0.05,
+            "label": "Water formed (mol)",
+            "source": "50.0 mL × 1.00 mol/L of either reactant, which react one to one (H+ + OH− → H2O)"
+          }
+        },
+        "unit": "kJ/mol"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "safety",
+      "title": "Safety first",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "safety-ppe",
+          "title": "Put on goggles and gloves",
+          "description": "Goggles and gloves go on before you pour the acid or the base. Both are 1.00 M: the sodium hydroxide can burn skin, and both can damage eyes."
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "title": "Clean up",
+      "after": "enthalpy",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "clean-up",
+          "title": "Clean up",
+          "description": "The mixture is salt water. Pour it down the sink with plenty of water, as your teacher directs, and rinse the cup."
+        }
+      ]
+    }
+  ],
+  "setup": [],
+  "rules": []
+}

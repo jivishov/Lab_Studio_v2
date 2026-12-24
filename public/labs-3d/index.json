@@ -3694,5 +3694,50 @@
     "topic": "Stoichiometry and gravimetry",
     "minutes": 15,
     "level": "Introductory"
+  },
+  {
+    "id": "enthalpy-of-neutralization",
+    "title": "Enthalpy of Neutralization",
+    "description": "Calibrate a foam cup calorimeter, mix 50.0 mL of 1.00 M hydrochloric acid with 50.0 mL of 1.00 M sodium hydroxide in it, record the temperature rise, and work out the enthalpy change per mole of water formed.",
+    "file": "enthalpy-of-neutralization.json",
+    "parts": [
+      {
+        "instanceId": "safety",
+        "title": "Safety first",
+        "nodeIds": [
+          "safety-ppe-node"
+        ]
+      },
+      {
+        "instanceId": "calibrate",
+        "techniqueId": "calorimeter-calibration-3d",
+        "title": "Find the calorimeter's heat capacity",
+        "techniqueTitle": "Find a Calorimeter's Heat Capacity"
+      },
+      {
+        "instanceId": "neutralize",
+        "techniqueId": "solution-mixing-3d",
+        "title": "Mix the acid and the base",
+        "techniqueTitle": "Mix Two Solutions in a Calorimeter"
+      },
+      {
+        "instanceId": "enthalpy",
+        "techniqueId": "result-calculation-3d_b67cb791",
+        "title": "Work out ΔH per mole of water",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "result",
+        "title": "Clean up",
+        "nodeIds": [
+          "clean-up-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Thermochemistry",
+    "minutes": 15,
+    "level": "Introductory"
   }
 ]

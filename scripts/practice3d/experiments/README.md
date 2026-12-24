@@ -161,3 +161,26 @@ Numbers worked out by hand (the design's):
   follow the sample volume.
 - The expected answer at the defaults is 0.0121 × 96.06 ÷ 233.39 × 1,000,000 ÷ 20 = 249.01 mg/L, with a tolerance of
   0.5 mg/L.
+
+## enthalpy-of-neutralization
+
+Enthalpy of Neutralization (Emil's answers of 2026-12-24, item 3; candidate 11 of the growth plan, design
+`planning/2026-09-23_lab-studio-3d/plan/designs/enthalpy-of-neutralization.md`). Find a Calorimeter's Heat Capacity,
+then Mix Two Solutions in a Calorimeter (gap G4), then Calculate from Earlier Results (G1). The document is the
+design's draft as it composes on the parts library, with no change.
+
+- Nothing is on the "Before you start" page (F2 and F4 of the fidelity review of 2026-12-14): the volumes, the starting
+  temperature and the cup's true heat capacity are fixed in the parts' `values`, because the rise is set for them, and
+  the cup's heat capacity and where the temperature heads are what the students work out.
+- The base's temperature is not read: both solutions start at 20 °C, as the design leaves out averaging two.
+
+Numbers worked out by hand (the design's):
+
+- `idealExtremeC` is 26.3 °C: 20 °C plus 0.0500 mol × 55,815 J/mol ÷ (100 g × 4.184 J/(g·°C) + 25 J/°C) = 6.29 °C.
+  55.815 kJ/mol is the enthalpy of neutralization from the CODATA Key Values for Thermodynamics (Cox, Wagman and
+  Medvedev, 1989): ΔfH° of H2O(l) −285.830 kJ/mol less that of OH⁻(aq), −230.015 kJ/mol, with H⁺(aq) 0 by convention.
+  25 J/°C is the calibration's own value (drawn, not from a source, as in `hand-warmer-3d`).
+- 0.0500 mol of water, the formula's constant: 50.0 mL × 1.00 mol/L of either reactant, which react one to one. A
+  change to either volume or concentration needs this and `idealExtremeC` worked out again.
+- The answer's tolerance is 0.5 kJ/mol, judged from the student's own heat. The automatic player's run reads 26.3 °C
+  from 20.0 °C and works out −55.7 kJ/mol.
