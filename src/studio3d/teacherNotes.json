@@ -14,7 +14,7 @@
     "hard-water-demo": {
       "studentsDo": "Students measure a hard-water sample, pour it into a beaker, precipitate its calcium as calcium carbonate and filter it, as in Precipitate and Filter Calcium Carbonate; then they dry and weigh the solid on a watch glass and calculate the water's hardness in mg/L as CaCO3.",
       "leftOut": [
-        "A precipitate that follows the sample: the calcium carbonate's mass is a fixed model value, the same whatever sample volume is set, so a different sample volume gives a different hardness. It is not a classroom value on the setup page, because the students weigh it and work out the hardness from it."
+        "A precipitate that follows the sample: the calcium carbonate's mass is a fixed model value, so the sample volume is fixed too, and every run gives the same hardness. Neither is a classroom value on the setup page, because the students measure the sample, weigh the solid and work out the hardness from them."
       ],
       "sources": [
         "scripts/practice3d/experiments/hard-water-demo.json",

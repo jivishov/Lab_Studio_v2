@@ -46,14 +46,16 @@ describe("a rule about a vessel", () => {
   it("is refused when it adds less than the steps put in the vessel, and taken when it adds at least that", async () => {
     const { build } = await library();
     const document = await shippedDocument("hard-water-demo");
-    // The shipped rule adds 37.25 mL: what the run puts in the flask (37.05 mL) and the 0.2 mL overshoot a level may have.
+    // The shipped rule adds 57.25 mL: the fixed 20 mL sample (Emil's answers of 2026-12-24, item 1), what the run puts
+    // in the flask besides it and the reagent (37.05 mL) and the 0.2 mL overshoot a level may have.
     expect(checkExperiment(builtOf(await build(document))).findings.filter((finding) => finding.kind === "rule-short")).toEqual([]);
-    // The amount the rule had until 2026-11-27, written before the paper's wetting water reached the flask.
-    document.rules = document.rules.map((rule, index) => (index === 0 ? { ...rule, plus: 32.25 } : rule));
+    // The amount the rule had until 2026-11-27, written before the paper's wetting water reached the flask (32.25 mL),
+    // with the fixed sample added.
+    document.rules = document.rules.map((rule, index) => (index === 0 ? { ...rule, plus: 52.25 } : rule));
     const short = checkExperiment(builtOf(await build(document))).findings.filter((finding) => finding.kind === "rule-short");
     expect(short).toHaveLength(1);
     expect(short[0]).toMatchObject({ severity: "error" });
-    expect(short[0].message).toContain("adds 32.25 mL to Sample volume and Sodium carbonate added, but the steps put 37.05 mL more than that into the Receiving flask");
-    expect(short[0].message).toContain("Make the amount added at least 37.05.");
+    expect(short[0].message).toContain("adds 52.25 mL to Sodium carbonate added, but the steps put 57.05 mL more than that into the Receiving flask");
+    expect(short[0].message).toContain("Make the amount added at least 57.05.");
   });
 });

@@ -68,6 +68,18 @@ describe("For the teacher, on the intro page", () => {
     expect(screen.queryByText(/0\.553/)).toBeNull();
   });
 
+  it("leaves hard water's fixed sample volume off its classroom values", () => {
+    // Since the answers of 2026-12-24 (item 1) hard water's sample volume is fixed, like its precipitate's mass, so
+    // the fixed mass always gives the same hardness; Precipitate and Filter keeps its sample volume on the page.
+    render(<TeacherNotes summary={entry("hard-water-demo")} />);
+    expect(screen.queryByText("Sample volume (mL)")).toBeNull();
+    expect(screen.getByText("Dry filter paper's mass (g)")).toBeTruthy();
+    expect(screen.getByText(/the sample volume is fixed too/)).toBeTruthy();
+    cleanup();
+    render(<TeacherNotes summary={entry("intro-filtration-demo")} />);
+    expect(screen.getByText("Sample volume (mL)")).toBeTruthy();
+  });
+
   it("says plainly when nothing is recorded about what is left out", () => {
     render(<TeacherNotes summary={entry("weigh-dissolve-sodium-carbonate")} />);
     expect(screen.getByText(NO_LEFT_OUT_RECORD)).toBeTruthy();

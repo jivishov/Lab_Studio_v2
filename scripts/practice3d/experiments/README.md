@@ -65,6 +65,17 @@ decision 9). It runs the 2D lab's six parts in the 2D lab's order, as 3D parts, 
 - The first four parts are `intro-filtration-demo`'s, with its bench, setup fields and rules. A document stands on
   its own, so this one repeats them: a fix to any of them is made in both documents. The fixed precipitate mass of
   2026-12-15 is one such fix.
+- One fix is made here only. Since Emil's answers of 2026-12-24 (item 1, "Fix the hard-water volume like hard-water
+  analysis") the sample volume is fixed in Measure Liquid Volume's `values` (`targetVolumeMl` 20, `pourVolumeMl` 19:
+  the pour still stops 1 mL under the line) and is not a setup field, as F2 of the fidelity review of 2026-12-14 fixed
+  `hard-water-analysis-3d`'s aliquot. This experiment works out the hardness from the precipitate's fixed mass and
+  the sample volume, so a volume the teacher could change gave a different hardness from the same solid.
+  `intro-filtration-demo` works nothing out from the two, so its sample volume stays a classroom value. The default
+  is the one the field had, so the run is unchanged.
+- The first rule therefore adds up the reagent alone, and its `plus` is 57.25 mL: the fixed 20 mL sample and the
+  37.25 mL that `intro-filtration-demo`'s first rule adds (worked out in its section above). It still names the
+  receiving flask, so the experiment check still compares it with what the run puts in (57.05 mL besides the
+  reagent).
 - Then come Dry and Weigh and Calculate Hardness. The analytical balance reads to 0.0001 g from Filtration's paper on
   (decision 9), so the default run reaches 375 mg/L.
 - Since Emil's answers of 2026-12-15 (S12 1) the parts library calls Precipitation "Precipitate in Portions and Test

@@ -206,27 +206,6 @@
     ],
     "setup": [
       {
-        "id": "sampleVolumeMl",
-        "label": "Sample volume",
-        "unit": "mL",
-        "kind": "number",
-        "defaultValue": 20,
-        "min": 5,
-        "max": 25,
-        "help": "The line the student fills the 25 mL cylinder to: poured to 1 mL below it, then drop by drop.",
-        "targets": [
-          {
-            "instanceId": "measuring-volume",
-            "slotId": "targetVolumeMl"
-          },
-          {
-            "instanceId": "measuring-volume",
-            "slotId": "pourVolumeMl",
-            "offset": -1
-          }
-        ]
-      },
-      {
         "id": "transferObservation",
         "label": "Observation after the transfer",
         "kind": "text",
@@ -350,12 +329,11 @@
     "rules": [
       {
         "fields": [
-          "sampleVolumeMl",
           "reagentVolumeMl"
         ],
-        "plus": 37.25,
+        "plus": 57.25,
         "atMost": 250,
-        "message": "The sample, the reagent and the rinses must fit in the 250 mL receiving flask: lower the sample or the reagent.",
+        "message": "The reagent, the 20 mL sample and the rinses must fit in the 250 mL receiving flask: lower the reagent.",
         "vessel": "erlenmeyer-flask-250ml-1"
       },
       {

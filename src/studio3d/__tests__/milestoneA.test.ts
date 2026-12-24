@@ -17,6 +17,7 @@ import {
   confirmConnection,
   exposeBenchVolume,
   exposeValue,
+  removeRule,
   renamePart,
   setExperimentInfo,
   setFieldWords,
@@ -135,8 +136,10 @@ const rebuild = async (): Promise<ExperimentDocument> => {
   // 6. The "Before you start" page, in the worksheet's order: each value ticked "The teacher can change this before
   //    class" (with the parts library's words, as the inspector offers them), then the field's name, unit, limits
   //    and help as the worksheet has them, typed into the boxes under "Name, unit, limits and help"
-  //    (`setFieldWords`, which refuses what those boxes refuse). A value worked out from a field (the pour, 1 mL
-  //    under the line; the drying part's paper mass, the filtration's) is set from it.
+  //    (`setFieldWords`, which refuses what those boxes refuse). A value worked out from a field (the drying part's
+  //    paper mass, the filtration's) is set from it. The sample volume is not on the page since Emil's answers of
+  //    2026-12-24 (item 1): the measuring part keeps the 20 mL line and the 19 mL pour it was added with, the values
+  //    the shipped experiment fixes, so the precipitate's fixed mass always gives the same hardness.
   const sheet = new Map(worksheet.setup.map((field) => [field.id, field]));
   const expose = async (part: string, slot: string, worksheetField: string) => {
     const entry = catalogueTechnique(catalogue, part)!;
@@ -149,8 +152,6 @@ const rebuild = async (): Promise<ExperimentDocument> => {
     change((current) => setFieldWords(current, current.setup.at(-1)!.id, { label, unit, min, max, help }));
   };
   const fieldFor = (label: string) => document.setup.find((field) => field.label === label)!.id;
-  await expose("measuring-volume-3d", "targetVolumeMl", "sampleVolumeMl");
-  change((current) => workOutFrom(current, partId("measuring-volume-3d"), "pourVolumeMl", fieldFor("Sample volume"), -1));
   await expose("transfer-3d", "transferObservation", "transferObservation");
   change((current) => exposeBenchVolume(current, itemDoing("hard-water-precipitation-3d", "reagent-beaker-1"), { label: "Working portion" }));
   tidy("workingPortionMl");
@@ -162,9 +163,9 @@ const rebuild = async (): Promise<ExperimentDocument> => {
   await expose("drying-3d", "watchGlassMassG", "watchGlassMassG");
   await expose("drying-3d", "firstDryingMinutes", "firstDryingMinutes");
 
-  // 7. The two rules checked before class.
+  // 7. The two rules checked before class. The fixed 20 mL sample is in the first rule's amount added.
   change((current) => addRule(current, {
-    fields: [fieldFor("Sample volume"), fieldFor("Sodium carbonate added")], plus: 37.25, atMost: 250,
+    fields: [fieldFor("Sodium carbonate added")], plus: 57.25, atMost: 250,
     message: worksheet.rules[0].message, vessel: itemDoing("filtration-3d", "erlenmeyer-flask-250ml-1"),
   }));
   change((current) => addRule(current, {
@@ -208,11 +209,10 @@ describe("Milestone A: the shipped hard-water experiment rebuilt in the Studio",
       "The starting bench holds the same items in another order, from the 1st place on: the 2nd item the run uses (sample-bottle) in the first experiment, the 1st item the run uses (graduated-cylinder-25ml) in the second.",
     ]);
     // The Studio names a new field after the value it sets (a slot's own id, or a bench item and what it holds), and
-    // two of the shipped file's fields have hand-written ids. The page shows the id as a grey tag, so these are
-    // reported apart.
+    // one of the shipped file's fields has a hand-written id (two until the sample volume left the page on
+    // 2026-12-24). The page shows the id as a grey tag, so it is reported apart.
     expect(result.fieldIds).toEqual([
-      "Setup field 1 (“Sample volume”) is called “sampleVolumeMl” in the first experiment and “targetVolumeMl” in the second.",
-      "Setup field 3 (“Sodium carbonate working portion”) is called “workingPortionMl” in the first experiment and “reagent-beaker-1-volume” in the second.",
+      "Setup field 2 (“Sodium carbonate working portion”) is called “workingPortionMl” in the first experiment and “reagent-beaker-1-volume” in the second.",
     ]);
   });
 
@@ -233,24 +233,26 @@ describe("Milestone A: the experiments the Studio saved in the browser pass", ()
   const saved = async (tag: "before" | "after") => JSON.parse(await readFile(
     join(process.cwd(), "planning", "2026-09-23_lab-studio-3d", "evidence", `S11_browser_rebuild_${tag}.experiment.json`), "utf8")) as ExperimentDocument;
 
-  it("after the fixes, is the shipped experiment apart from names and the flask rule M7 changed, and plays to the same end", async () => {
+  it("after the fixes, is the shipped experiment apart from names and the flask rule, and plays to the same end", async () => {
     // The saved experiment is a record of what the Studio saved in S11, and is kept as it was saved. Since Emil's
     // answers of 2026-12-15 (item 4) the shipped experiment fixes the precipitate's mass in the part and has no field
     // for it on the "Before you start" page; the record still has the field, so it is taken off the page here with
     // the Studio's own change ("The teacher can change this before class" unticked), which keeps its value.
-    const after = await build(unexposeValue(await saved("after"), "hard-water-precipitation", "precipitateMassG"));
-    const result = sameExperiment(built.shipped, after);
-    // Since M7 of the fidelity review of S00-S20 (2026-11-27) the shipped receiving-flask rule adds 37.25 mL, what the
-    // run puts in the flask besides the sample and the reagent, not the 32.25 mL typed by hand, and names the 250 mL
-    // flask it guards (the 15th bench item). The record keeps the old rule: these are its only two differences, its
-    // message is the same, and a rule limits only the setup page, so both play to the same end (test triage,
-    // 2026-11-28, group 8).
-    expect(result.differences).toEqual([
-      "Rule 1: “plus” is 37.25 in the first experiment and 32.25 in the second.",
-      "Rule 1: “vessel” is “item 15” in the first experiment and not set in the second.",
-    ]);
+    const record = unexposeValue(await saved("after"), "hard-water-precipitation", "precipitateMassG");
+    // Since Emil's answers of 2026-12-24 (item 1) the sample volume is fixed too, and is taken off the page the same
+    // way: the line first, then the pour worked out from it, which keep 20 mL and 19 mL. A rule goes with a field it
+    // adds up, so the record's receiving-flask rule goes too. That rule was the record's only difference from the
+    // shipped experiment besides names: since M7 of the fidelity review of S00-S20 (2026-11-27) the shipped rule adds
+    // what the run puts in the flask besides the fields, not the 32.25 mL typed by hand, and names the 250 mL flask
+    // it guards (test triage, 2026-11-28, group 8). So the record is compared with the shipped experiment without
+    // that rule. A rule limits only the setup page, so both play to the same end.
+    const unpaged = unexposeValue(unexposeValue(record, "measuring-volume", "targetVolumeMl"), "measuring-volume", "pourVolumeMl");
+    expect(unpaged.rules.map((rule) => rule.message)).toEqual([worksheet.rules[1].message]);
+    const after = await build(unpaged);
+    const result = sameExperiment(await build(removeRule(worksheet, 0)), after);
+    expect(result.differences).toEqual([]);
     expect(result.wording).toEqual([]);
-    expect(result.same).toBe(false);
+    expect(result.same).toBe(true);
     expect(result.fieldIds).toEqual(sameExperiment(built.shipped, built.rebuilt).fieldIds);
     const played = { shipped: autoPlay(built.shipped.lab, { answers: {} }), after: autoPlay(after.lab, { answers: {} }) };
     expect(played.after.stop).toBeUndefined();

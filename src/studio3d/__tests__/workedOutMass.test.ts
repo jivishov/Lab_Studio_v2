@@ -13,7 +13,9 @@ import { readPublic } from "./support/publicFiles";
  * A precipitate's mass worked out from amounts (composable 3D plan, stage S17, step 6, 2026-11-20; Emil's yes to all
  * four parts of `proposals/C3D_WORKED_OUT_MASS_DESIGN.md`). The shipped hard-water experiment types its mass (fixed in
  * the part, off the "Before you start" page, since 2026-12-15) and is not changed; these tests turn the working out on in copies of it, through the Studio's own edits, and build them
- * the way the Studio does (with the parts library's declarations). The shipped sulfate experiment works its mass out
+ * the way the Studio does (with the parts library's declarations). Since Emil's answers of 2026-12-24 (item 1) its
+ * sample volume is fixed and off the page too, so the copies first put it back on the page, as it was, with the
+ * Studio's own edits. The shipped sulfate experiment works its mass out
  * since the fidelity review of S00-S20 sourced the barium chloride's strength (M12, 2026-11-27).
  *
  * - The Studio offers the switch on the precipitation part, with the reaction's sourced defaults and the sample
@@ -27,8 +29,13 @@ const PART = "hard-water-precipitation";
 const MASS = "precipitateMassG";
 /** The calculating part's result, as the build names it. */
 const RESULT = "hard-water-calculation--hardness-mg-l";
+/** The measuring part's line, as the "Before you start" page holds it in the copies: the Studio names it after the slot. */
+const SAMPLE = "targetVolumeMl";
 
 let catalogue: Catalogue;
+/** The shipped hard-water experiment, with its sample volume fixed. */
+let shippedHardWater: ExperimentDocument;
+/** A copy with the sample volume on the "Before you start" page, as the shipped one had it until 2026-12-24. */
 let hardWater: ExperimentDocument;
 let sulfate: ExperimentDocument;
 let shipped: BuiltExperiment;
@@ -59,11 +66,23 @@ const viewOf = (document: ExperimentDocument) => {
 /** The experiment with the switch turned on, as the Studio's "Work the mass out from amounts" does it. */
 const turnedOn = (document: ExperimentDocument) => startWorkingOut(document, PART, MASS, viewOf(document).starting);
 
+/**
+ * The sample volume put on the "Before you start" page with the Studio's own edits: the measuring part's line ticked
+ * "The teacher can change this before class", with the words and limits the shipped field had, and the pour worked
+ * out from it, 1 mL under the line.
+ */
+const withSampleOnPage = (document: ExperimentDocument): ExperimentDocument => {
+  const shown = exposeValue(document, "measuring-volume", SAMPLE, { label: "Sample volume", unit: "mL", min: 5, max: 25,
+    help: "The line the student fills the 25 mL cylinder to: poured to 1 mL below it, then drop by drop." });
+  return workOutFrom(shown, "measuring-volume", "pourVolumeMl", SAMPLE, -1);
+};
+
 beforeAll(async () => {
   catalogue = await loadCatalogue(readPublic);
-  hardWater = await readPublic("labs-3d/documents", "hard-water-demo.json") as ExperimentDocument;
+  shippedHardWater = await readPublic("labs-3d/documents", "hard-water-demo.json") as ExperimentDocument;
+  hardWater = withSampleOnPage(shippedHardWater);
   sulfate = await readPublic("labs-3d/documents", "determine-sulfate-in-water.json") as ExperimentDocument;
-  shipped = await built(hardWater);
+  shipped = await built(shippedHardWater);
 });
 
 describe("the Studio's switch", () => {
@@ -72,8 +91,10 @@ describe("the Studio's switch", () => {
     expect(view).toMatchObject({ slot: MASS, words: "worked out from the amounts above", on: false, held: false, typed: 0.0075 });
     expect(view.reaction.id).toBe("calcium-carbonate-precipitation");
     // The sample volume is the field the measuring part fills the cylinder to.
-    expect(view.starting).toEqual({ sampleMgL: 375, reagentMolL: 0.5, sampleVolumeMl: { setup: "sampleVolumeMl" } });
+    expect(view.starting).toEqual({ sampleMgL: 375, reagentMolL: 0.5, sampleVolumeMl: { setup: SAMPLE } });
     expect(view.result).toEqual({ ok: true, massG: 0.0075 });
+    // In the shipped experiment the line is a fixed value, not a field, so none is suggested and the teacher types it.
+    expect(viewOf(shippedHardWater).starting).toEqual({ sampleMgL: 375, reagentMolL: 0.5 });
     // No other part of the shipped experiment has a mass to work out.
     for (const part of hardWater.parts.filter((entry) => entry.instanceId !== PART)) {
       expect(workedOutView(hardWater, part.instanceId, catalogueTechnique(catalogue, part.part)!), part.instanceId).toBeUndefined();
@@ -84,7 +105,7 @@ describe("the Studio's switch", () => {
     const on = turnedOn(hardWater);
     const part = on.parts.find((entry) => entry.instanceId === PART)!;
     expect(MASS in part.values).toBe(false);
-    expect(part.amounts).toEqual({ sampleMgL: 375, reagentMolL: 0.5, sampleVolumeMl: { setup: "sampleVolumeMl" } });
+    expect(part.amounts).toEqual({ sampleMgL: 375, reagentMolL: 0.5, sampleVolumeMl: { setup: SAMPLE } });
     expect(on.setup.map((field) => field.id)).not.toContain(MASS);
     expect(documentShapeProblems(on)).toEqual([]);
     expect(viewOf(on)).toMatchObject({ on: true, held: true, result: { ok: true, massG: 0.0075 } });
@@ -99,7 +120,7 @@ describe("the Studio's switch", () => {
     const on = turnedOn(hardWater);
     const [hardness, , volume] = viewOf(on).amounts;
     expect(hardness).toMatchObject({ slot: "sampleMgL", place: "amounts", value: 375, text: { label: "Hardness of the sample, as calcium carbonate", unit: "mg/L" } });
-    expect(volume).toMatchObject({ slot: "sampleVolumeMl", value: 20, field: { id: "sampleVolumeMl" }, sharedUses: 2 });
+    expect(volume).toMatchObject({ slot: "sampleVolumeMl", value: 20, field: { id: SAMPLE }, sharedUses: 2 });
     // On the page, changed there, and off it again with the value it had.
     const shown = exposeValue(on, PART, "sampleMgL", hardness.text, "amounts");
     const field = viewOf(shown).amounts[0].field!;
@@ -110,8 +131,8 @@ describe("the Studio's switch", () => {
     expect(kept.parts.find((entry) => entry.instanceId === PART)!.amounts!.sampleMgL).toBe(500);
     expect(kept.setup.map((entry) => entry.id)).not.toContain("sampleMgL");
     // Following another field, and the field going with the part.
-    const followed = workOutFrom(on, PART, "sampleMgL", "sampleVolumeMl", 0, "amounts");
-    expect(followed.parts.find((entry) => entry.instanceId === PART)!.amounts!.sampleMgL).toEqual({ setup: "sampleVolumeMl" });
+    const followed = workOutFrom(on, PART, "sampleMgL", SAMPLE, 0, "amounts");
+    expect(followed.parts.find((entry) => entry.instanceId === PART)!.amounts!.sampleMgL).toEqual({ setup: SAMPLE });
     expect(removePart(shown, PART).setup.map((entry) => entry.id)).not.toContain("sampleMgL");
   });
 });
@@ -133,10 +154,10 @@ describe("building an experiment that works the mass out", () => {
 
   it("follows the sample volume the teacher sets on the 'Before you start' page", async () => {
     const on = turnedOn(hardWater);
-    expect(massIn(await built(on, { sampleVolumeMl: "10" }))).toBe(0.0038);
-    expect(massIn(await built(on, { sampleVolumeMl: "25" }))).toBe(0.0094);
-    // The typed mass does not: the problem the stage is for.
-    expect(massIn(await built(hardWater, { sampleVolumeMl: "10" }))).toBe(0.0075);
+    expect(massIn(await built(on, { [SAMPLE]: "10" }))).toBe(0.0038);
+    expect(massIn(await built(on, { [SAMPLE]: "25" }))).toBe(0.0094);
+    // The typed mass does not: the problem the stage is for, and why the shipped experiment fixes the volume.
+    expect(massIn(await built(hardWater, { [SAMPLE]: "10" }))).toBe(0.0075);
   });
 
   it("refuses when the reagent runs out first, in the Studio and on the 'Before you start' page", async () => {
@@ -178,7 +199,7 @@ describe("a typed mass with amounts kept", () => {
     const shown = exposeValue(on, PART, "sampleMgL", viewOf(on).amounts[0].text, "amounts");
     const typed = stopWorkingOut(shown, PART, MASS, 0.0081);
     expect(viewOf(typed)).toMatchObject({ on: false, held: true, typed: 0.0081, result: { ok: true, massG: 0.0075 } });
-    const result = await build(typed, { sampleVolumeMl: "10" });
+    const result = await build(typed, { [SAMPLE]: "10" });
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(massIn(result.built)).toBe(0.0081);
@@ -186,11 +207,14 @@ describe("a typed mass with amounts kept", () => {
     expect(warnings(result)).toEqual(["The setup field \"Hardness of the sample, as calcium carbonate\" is on the \"Before you start\" page but sets nothing: the precipitate mass is typed."]);
   });
 
-  it("leaves the shipped experiment's list entry without a worked-out mass, and its mass fixed off the page", () => {
+  it("leaves the shipped experiment's list entry without a worked-out mass, and its mass and sample volume fixed off the page", () => {
     // Since Emil's answers of 2026-12-15 (item 4) the precipitate's mass is a fixed value in the part, not a field
-    // on the "Before you start" page, which students see.
+    // on the "Before you start" page, which students see; since those of 2026-12-24 (item 1) the sample volume is
+    // too, so the fixed mass always gives the same hardness.
     expect("workedOut" in shipped.summary).toBe(false);
     expect(lab3DDefaults(shipped.summary)).not.toHaveProperty(MASS);
     expect(massIn(shipped)).toBe(0.0075);
+    expect(shippedHardWater.setup.some((field) => field.unit === "mL" && /sample/i.test(field.label))).toBe(false);
+    expect(shippedHardWater.parts.find((entry) => entry.instanceId === "measuring-volume")!.values).toEqual({ targetVolumeMl: 20, pourVolumeMl: 19 });
   });
 });

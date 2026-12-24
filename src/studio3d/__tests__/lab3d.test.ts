@@ -315,9 +315,11 @@ describe("Pack 3a 3D lab: Determine Water Hardness", () => {
       "drying", "hard-water-calculation"]);
     expect(hardWater.parts.map((part) => part.techniqueId)).toEqual(["measuring-volume-3d", "transfer-3d", "hard-water-precipitation-3d",
       "filtration-3d", "drying-3d", "hard-water-calculation-3d"]);
-    expect(hardWaterDefaults).toMatchObject({ sampleVolumeMl: "20", paperMassG: "0.553", watchGlassMassG: "30" });
-    // Since the answers of 2026-12-15 the precipitate's mass is fixed in the experiment, off the setup page (N2).
+    expect(hardWaterDefaults).toMatchObject({ paperMassG: "0.553", watchGlassMassG: "30" });
+    // Since the answers of 2026-12-15 the precipitate's mass is fixed in the experiment, off the setup page (N2), and
+    // since those of 2026-12-24 (item 1) the sample volume too, so the fixed mass always gives the same hardness.
     expect(hardWaterDefaults).not.toHaveProperty("precipitateMassG");
+    expect(hardWaterDefaults).not.toHaveProperty("sampleVolumeMl");
     expect(readRepoJson("public/labs/index.json").some((entry: { id: string }) => entry.id === hardWater.id)).toBe(true);
   });
 
@@ -379,14 +381,15 @@ describe("Pack 3a 3D lab: Determine Water Hardness", () => {
     expect(corrected.completedNodes).toHaveLength(59);
   });
 
-  it("carries the teacher's values into the hardness", async () => {
-    // The precipitate's fixed 0.0075 g in 25 mL is 300 mg/L, with the paper and the watch glass as the teacher set
-    // them (the precipitate's mass is no longer a classroom value since the answers of 2026-12-15).
-    const values = { ...hardWaterDefaults, sampleVolumeMl: "25", paperMassG: "0.912", watchGlassMassG: "31.2" };
+  it("carries the teacher's paper and watch glass through to the same hardness", async () => {
+    // The precipitate's fixed 0.0075 g in the fixed 20 mL is 375 mg/L, with the paper and the watch glass as the
+    // teacher set them (the precipitate's mass is no longer a classroom value since the answers of 2026-12-15, and
+    // the sample volume since those of 2026-12-24).
+    const values = { ...hardWaterDefaults, paperMassG: "0.912", watchGlassMassG: "31.2" };
     const { lab } = await labs3d.loadLab3D(hardWater, values);
     const state = completes(lab);
     expect(state.completedNodes).toHaveLength(59);
-    expect(hardnessOf(state)?.expected).toBeCloseTo(300, 6);
+    expect(hardnessOf(state)?.expected).toBeCloseTo(375, 6);
   });
 });
 

@@ -1269,7 +1269,9 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
 
   it("rewrites a \"Before you start\" field's name, unit, limits and help, and takes empty ones off", async () => {
     // The page took the parts library's words ("The line the sample is measured to"); the worksheet's are its own.
-    const document = frozen(await shipped("hard-water-demo"));
+    // Since Emil's answers of 2026-12-24 (item 1) hard water's sample volume is fixed and off its page; Precipitate and
+    // Filter Calcium Carbonate, whose page hard water's repeats, still has the field.
+    const document = frozen(await shipped("intro-filtration-demo"));
     const sample = document.setup[0]!;
     expect(sample).toMatchObject({ id: "sampleVolumeMl", label: "Sample volume", unit: "mL", min: 5, max: 25, defaultValue: 20 });
     const worded = frozen(setFieldWords(document, sample.id, { label: "  Water sample  ", unit: " mL ", min: 10, max: 25, help: "  From the tap. " }));
@@ -1294,7 +1296,8 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
 
   it("renames a field whose start a file put outside its limits, and checks the start again only when the limits change", async () => {
     // A rename used to be refused as "outside the new limits" though the limits were the ones the field already had.
-    const shippedDocument = await shipped("hard-water-demo");
+    // The sample volume is on Precipitate and Filter's page, no longer on hard water's (2026-12-24).
+    const shippedDocument = await shipped("intro-filtration-demo");
     const outside = frozen({ ...shippedDocument, setup: shippedDocument.setup.map((field, index) => (index === 0 ? { ...field, defaultValue: 30 } : field)) });
     const sample = outside.setup[0]!;
     expect(sample).toMatchObject({ min: 5, max: 25, defaultValue: 30 });
