@@ -116,6 +116,9 @@ const TWINS = [
   { module: "./parts/preparedStock.mjs", basedOn: "equilibrium-rainbow-inquiry" },
   // The answers of 2026-12-24, item 3: Mix Two Solutions in a Calorimeter (gap G4 of the first design batch).
   { module: "./parts/solutionMixing.mjs", basedOn: "hand-warmer-calorimetry" },
+  // The answers of 2026-12-24, item 2: Screen a Solution with pH Paper, on the pH paper atom (plan/designs/gap-ph-paper-atom.md),
+  // the pH paper screen Titration Curve Analysis makes before its curve run.
+  { module: "./parts/phPaperScreen.mjs", basedOn: "titration-curve-analysis" },
 ];
 
 /**

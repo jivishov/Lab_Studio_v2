@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-957bf78a",
+  "version": "catalogue-fnv1a-32c12cac",
   "parts": [
     {
       "schemaVersion": 1,
@@ -12836,6 +12836,91 @@
         "process/nodes/#calculate-change-node/description": "Work out the temperature change: the {{word.extreme}} temperature minus the starting temperature, in °C. It is negative when the mixture cooled.",
         "process/nodes/#thermometer-out-node/description": "Pull the {{noun.probe-thermometer-1}} out of the cover, rinse its tip, and lay it on the bench.",
         "process/nodes/#empty-calorimeter-node/description": "Lift the {{noun.calorimeter-1}} off the stirrer, take out the stir bar, and pour the solution down the sink with plenty of water, as your teacher directs. Rinse and dry the inner cup."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "ph-paper-screen",
+      "generic": true,
+      "title": "Screen a Solution with pH Paper",
+      "description": "Dip a fresh strip of universal indicator paper into a portion of a solution, then read its colour against the chart and record the pH as a whole number.",
+      "family": "titration",
+      "basedOn": "titration-curve-analysis",
+      "techniqueId": "ph-paper-screen-3d",
+      "file": "ph-paper-screen-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "ph-paper-strip-1",
+          "label": "the strip of pH paper",
+          "kind": "ph-paper-strip",
+          "allowedKinds": [
+            "ph-paper-strip"
+          ]
+        },
+        {
+          "itemId": "screen-beaker-1",
+          "label": "the vessel holding the portion screened",
+          "kind": "beaker-100ml",
+          "allowedKinds": [
+            "beaker-100ml",
+            "beaker-150ml",
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "solution",
+          "label": "the solution screened",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "Unknown acid",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-liquid",
+            "volumeMl": 25
+          },
+          "items": [
+            "screen-beaker-1"
+          ]
+        }
+      ],
+      "settings": [
+        {
+          "slot": "phModelSolution",
+          "label": "Which of the titration's solutions the vessel holds",
+          "help": "analyte (the solution titrated, here the unknown acid) or titrant (the solution in the burette, here the sodium hydroxide). The strip shows the pH the titration model gives that solution, read to a whole pH unit.",
+          "valueType": "string",
+          "defaultValue": "analyte"
+        }
+      ],
+      "needs": [],
+      "results": [
+        {
+          "name": "ph-paper-reading",
+          "kind": "measurement",
+          "unit": "pH",
+          "label": "the pH read off the strip, a whole number",
+          "actionId": "read-strip"
+        }
+      ],
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#screen-beaker-1/label": "{{material.solution}}",
+        "process/nodes/#dip-strip-node/description": "Hold a fresh {{item.ph-paper-strip-1}} by one end and dip the other end briefly into the {{item.screen-beaker-1}} in the {{noun.screen-beaker-1}}. Lay the strip on the white tile; use a new strip for each solution."
       }
     }
   ]

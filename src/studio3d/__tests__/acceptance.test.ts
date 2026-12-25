@@ -784,6 +784,15 @@ const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Mix Two Solutions in a Calorimeter", "solution-mixing-practice",
     ["first-bottle-1", "second-bottle-1"].flatMap((bottle) => ["naoh-bottle", "sample-bottle-1l", "wash-bottle"].map((kind) => `${bottle} as ${kind}`)),
     "completes in 18 steps", []),
+  // The answers of 2026-12-24, item 2: Screen a Solution with pH Paper, the pH paper atom (dip a strip, read its
+  // colour as a whole pH). Its vessel is offered as each beaker or Erlenmeyer flask that holds the 25 mL portion; the
+  // test tube is not offered, since it cannot hold 25 mL.
+  ...eachKind("ok", "Screen a Solution with pH Paper", "ph-paper-screen-3d", [
+    "screen-beaker-1 as beaker-150ml",
+    "screen-beaker-1 as beaker-250ml",
+    "screen-beaker-1 as erlenmeyer-flask-125ml",
+    "screen-beaker-1 as erlenmeyer-flask-250ml",
+  ], "completes in 2 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

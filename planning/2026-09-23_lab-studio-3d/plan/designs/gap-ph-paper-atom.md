@@ -58,9 +58,13 @@ that pH as a whole number. It is a screen: a rough pH before a measurement, not 
    150 and 250 mL beakers, the 125 and 250 mL Erlenmeyer flasks and the test tube). A small portion of the solution
    is screened in one of these, never the stock bottle, which the paper would contaminate.
 
-7. **The model**, `tools/blender/equipment/ph_paper_strip.py`: a strip 7 × 65 × 0.18 mm, modelled upright as it is
-   held to dip, its lower 20 mm a separate part (`Strip_pad`). The paper is drawn in the same yellow as the dispenser's
-   roll (`Pencil lacquer yellow`), as the dry paper is. Off the hand it lies flat on a white tile (`benchRest`,
+7. **The model**, `tools/blender/equipment/ph_paper_strip.py`: a strip 8 × 65 × 0.18 mm, modelled upright as it is
+   held to dip, its lower 20 mm a separate part (`Strip_pad`). Strips torn from a roll are about 7 to 8 mm wide; 8 mm
+   is the width of the roll in the repository's own pH paper dispenser (`ph_paper.py`, `PAPER_W`), so the strip is the
+   paper torn off that roll, and its thickness is the chromatography strip's paper (`CHROMATOGRAPHY_STRIP`). The paper
+   has its own material, `Universal indicator paper`: the dispenser roll's yellow (`Pencil lacquer yellow`'s base
+   colour, as the dry paper is) with the filter paper's matt finish, listed in `viewerMaterials.json` with the paper
+   role; the viewer's paper role keeps that colour rather than the white of filter paper (`look/materials.ts`). Off the hand it lies flat on a white tile (`benchRest`,
    `restsOn: "white-tile"`), as the chromatography strip does, which is also where its colour is read: against white.
    Nothing about a result is in the model. The registry names the pad (`indicatorPad`), and the viewer draws the pad
    in the chart's colour for the pH the runtime records on the strip.
@@ -68,10 +72,17 @@ that pH as a whole number. It is a screen: a rough pH before a measurement, not 
 8. **The viewer.** The bench draws the pad in the colour of the strip's reading (`BenchEngine`), and the step card of
    a reading step shows the chart, 0 to 14 with the colours, beside a swatch of the strip, as the student holds the
    strip against the chart. The dip is drawn as the scoop's and the pipette's dip are: the strip goes down into the
-   vessel and back.
+   vessel and back: the end goes 10 mm in, which a 25 mL portion in a 100 mL beaker covers, and the pad takes the
+   colour while it is down. The carry does it too: the strip let go over the vessel runs the dip, through the same
+   release order as the mouse and the hand (`useBenchCarry`).
 
-9. **A reusable part**, Screen a Solution with pH Paper (`ph-paper-screen-practice`): a strip on its tile and a
-   beaker with a portion of the solution; dip, then read and record. Its defaults are Titration Curve Analysis's acid.
+9. **A reusable part**, Screen a Solution with pH Paper (`ph-paper-screen-3d`, part `ph-paper-screen`, in the
+   titration family; `scripts/practice3d/parts/phPaperScreen.mjs`): a fresh strip on the shelf and a 100 mL beaker on
+   the bench with a 25 mL portion of the solution (Titration Curve Analysis's `analyteVolumeMl`); dip, then read and
+   record. Its defaults are Titration Curve Analysis's acid, with a copy of that technique's model,
+   `curve-unknown-acid`; the setting `phModelSolution` says whether the vessel holds the titration's analyte or its
+   titrant. The vessel can be any of the role's beakers and Erlenmeyer flasks; the test tube is in the role but not
+   offered here, since it holds 20 mL and the portion is 25 mL.
 
 ## The colour chart and its sources
 
