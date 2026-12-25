@@ -51,3 +51,55 @@ settings (its own weak-acid model is CH3COOH at 0.08 M with Ka 1.8 × 10⁻⁵) 
 3. **The form.** A 3D experiment built from the two parts above, listed with the other experiments, or a practice
    version that stands in for the 2D technique, as Beer's Law Calibration's does? *Recommendation:* the experiment. It
    reuses parts that already play, and the curve the student builds is the point of the lab.
+
+## Checked 2026-12-25: the formal trial does not take this model's numbers; not built
+
+For the second half of Emil's item 2 of 2026-12-24 ("Go ahead with the titration curve analysis pH paper atom"). The
+pH paper atom and its part are built (`gap-ph-paper-atom.md`). Questions 1 and 3 above are taken as recommended, under
+Emil's standing instruction: the 250 mL Erlenmeyer flask, with no change to `ring-stand-burette-receiver`, and an
+experiment built from parts. The experiment was to be the pH paper screen of the acid and of the base, then Record an
+Indicator-Free pH Curve (`formal-ph-curve-3d`), then a step recording the equivalence volume, then Calculate from
+Earlier Results for the molarity, with `curve-unknown-acid`'s numbers. **It is not built**, because the formal trial
+cannot take those numbers without a shared-code change, which no answer approves.
+
+**Why.** The formal trial checks its model against one of three pairings written into the shared runtime,
+`formalPhVolumeContexts` in `src/runtime/titrationProcedure.ts`. Every formal operation refuses a model whose formula,
+role, strength, molarity or Ka differs from its pairing's (relative tolerance 1 × 10⁻⁹). The only weak-acid pairing,
+`weak-acid-strong-base`, is CH3COOH at 0.08 M with Ka 1.8 × 10⁻⁵ and 0.1 M NaOH. `curve-unknown-acid` is 0.099 M with
+Ka 1.753 × 10⁻⁵, so the trial refuses it. The pairing is a setting (`contextId`), but only those three values exist.
+
+**Checked by running it**, with the c3d check's own compose, build and automatic player on scratch copies of the
+shipped titration curves document (nothing in the repository changed):
+- the weak-acid pairing with its own model: completes in 182 steps;
+- the same pairing with the model's molarity and Ka set to `curve-unknown-acid`'s: stops at "Read the initial burette
+  level", refused: "The bound chemistry model does not match the selected formal context identity, orientation,
+  strength, or configured value.";
+- with a fourth pairing added to a scratch copy of the runtime (CH3COOH 0.099 M, Ka 1.753 × 10⁻⁵; NaOH 0.1 M):
+  completes in 187 steps. Nothing else stops it: the 25 mL aliquot is within the trial's 10 to 25 mL, and 1.2 × 24.75
+  = 29.7 mL is within its 50 mL.
+
+**Question for Emil.**
+- *A.* Add that fourth pairing to `formalPhVolumeContexts`: one entry, an addition. The three pairings already there
+  and every shipped 2D and 3D lab stay unchanged, since none names the new one. The 3D version then has the 2D
+  technique's numbers: equivalence 24.75 mL, molarity 0.099 M marked within 0.005 M.
+- *B.* No shared code: titrate the formal trial's own weak-acid pairing, the shipped titration curves experiment's
+  model (CH3COOH 0.08 M, Ka 1.8 × 10⁻⁵, 0.1 M NaOH). Equivalence 20.00 mL, molarity 0.080 M. The strips read the same
+  (acid pH 2.92, read as 3; base 13), but the 3D numbers then differ from the 2D technique's.
+- *Recommendation:* A. It is one entry, it keeps the lab's own unknown, and B would put a second set of numbers on the
+  same lab.
+
+**Found while checking, for whoever builds it (all 3D code, no further shared change):**
+- An experiment's own record step with a typed number writes a notebook entry, not a measurement (`expandLabStep` in
+  `src/studio3d/experiment/labSteps.ts`), so Calculate from Earlier Results cannot read it. The equivalence volume needs
+  a small part of its own that records the typed volume as a measurement, as the pH paper part's reading step does.
+  The 2D technique does not check the equivalence volume either; it marks the molarity on the student's own volume
+  (`acidBaseMolarityFromEquivalenceVolume`), as Calculate from Earlier Results does.
+- `formal-ph-curve-3d` declares no results, so the formula takes the 25 mL aliquot and 0.100 M NaOH as constants with
+  their sources, unless the part declares its aliquot as a result.
+- `load3DTechnique` in `src/studio3d/practice.ts` loads the 2D file for any id that is neither held nor stood in for,
+  and `STANDS_IN_3D` maps a 2D technique only to a practice version in `public/techniques-3d`. Taking Titration Curve
+  Analysis off `HELD_FROM_3D` therefore needs a new mapping, from the 2D id to the 3D experiment, in the same files, so
+  that the 3D route, the home, the shelf and the Studio's library show the experiment and never read the 2D file.
+
+Until Emil answers, the 3D route still shows the reason and offers the 2D version (`HELD_FROM_3D`), and the pH paper
+part, Screen a Solution with pH Paper, plays on its own in the parts library.
