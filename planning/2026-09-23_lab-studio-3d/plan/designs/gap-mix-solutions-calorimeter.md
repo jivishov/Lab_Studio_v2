@@ -87,8 +87,10 @@ describes, with no further shared code. `scripts/practice3d/parts/temperatureCha
 calibration). Measure a Temperature Change on Dissolving's two files are unchanged.
 
 - The steps: the calorimeter on the stirrer; the first solution measured in the cylinder from its own bottle and poured
-  into the cup; stirred; the probe in; the starting temperature read and recorded; the second solution measured in the
-  same cylinder from its own bottle and poured in at once (`atom.transfer.measured-liquid`, with
+  into the cup; stirred; the probe in; the starting temperature read and recorded; the second solution measured in a
+  second cylinder of its own (*changed 2026-12-25, the verifiers' C3: it was "the same cylinder", unrinsed, whose film
+  of acid would neutralise some of the base outside the cup; bench practice uses a separate cylinder*) from its own
+  bottle and poured in at once (`atom.transfer.measured-liquid`, with
   `thermalResponseMode` "reaction" and the dissolving's curve settings); the highest (or lowest) temperature read and
   recorded; the stirrer off; the change; the heat, ((first + second) × 1.00 g/mL × 4.184 J/(g·°C) + the cup's heat
   capacity) × the change, within 5 J; the probe out; the solution down the sink. Played alone, the teacher's heat

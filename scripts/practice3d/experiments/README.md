@@ -167,7 +167,9 @@ Numbers worked out by hand (the design's):
 Enthalpy of Neutralization (Emil's answers of 2026-12-24, item 3; candidate 11 of the growth plan, design
 `planning/2026-09-23_lab-studio-3d/plan/designs/enthalpy-of-neutralization.md`). Find a Calorimeter's Heat Capacity,
 then Mix Two Solutions in a Calorimeter (gap G4), then Calculate from Earlier Results (G1). The document is the
-design's draft as it composes on the parts library, with no change.
+design's draft as it composes on the parts library, with one change: a second 100 mL graduated cylinder
+(`graduated-cylinder-2`, "Second graduated cylinder") measures the base, so the base is never measured in the acid's
+unrinsed cylinder (the verifiers' C3 of 2026-12-25; the mixing part's second solution has a cylinder of its own).
 
 - Nothing is on the "Before you start" page (F2 and F4 of the fidelity review of 2026-12-14): the volumes, the starting
   temperature and the cup's true heat capacity are fixed in the parts' `values`, because the rise is set for them, and

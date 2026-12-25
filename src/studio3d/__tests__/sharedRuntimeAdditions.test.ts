@@ -94,6 +94,10 @@ describe("G4: the enthalpy of neutralization pours its base in to react", () => 
     const { lab, answers } = await built("enthalpy-of-neutralization");
     const pour = lab.actions.find((action) => action.parameters.thermalResponseMode === "reaction")!;
     expect(pour.id).toBe("neutralize--pour-second");
+    // The verifiers' C3 of 2026-12-25: the base is measured in a cylinder of its own, never the acid's unrinsed one.
+    const measured = (id: string) => lab.actions.find((action) => action.id === id)!.parameters.targetInstanceId;
+    expect([measured("neutralize--measure-first"), measured("neutralize--measure-second"), pour.parameters.sourceInstanceId])
+      .toEqual(["graduated-cylinder-1", "graduated-cylinder-2", "graduated-cylinder-2"]);
     const before = playTo(lab, { actionId: pour.id }, { answers });
     const cup = (state: typeof before) => state.equipmentInstances.find((instance) => instance.id === "calorimeter-1")!.contents;
     expect([cup(before).volumeMl, cup(before).temperatureC]).toEqual([50, 20]);

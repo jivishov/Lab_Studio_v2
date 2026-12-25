@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-92e6fdf9",
+  "version": "catalogue-fnv1a-626c4e04",
   "parts": [
     {
       "schemaVersion": 1,
@@ -12485,7 +12485,25 @@
         },
         {
           "itemId": "graduated-cylinder-1",
-          "label": "the cylinder both solutions are measured in",
+          "label": "the cylinder the first solution is measured in",
+          "excludes": [
+            {
+              "kind": "graduated-cylinder-10ml",
+              "reason": "it holds 10 mL, and the part measures 50 mL of each solution"
+            },
+            {
+              "kind": "graduated-cylinder-25ml",
+              "reason": "it holds 25 mL, and the part measures 50 mL of each solution"
+            }
+          ],
+          "kind": "graduated-cylinder",
+          "allowedKinds": [
+            "graduated-cylinder"
+          ]
+        },
+        {
+          "itemId": "second-cylinder-1",
+          "label": "the cylinder the second solution is measured in, not the first's",
           "excludes": [
             {
               "kind": "graduated-cylinder-10ml",
@@ -12633,7 +12651,7 @@
           "label": "Second solution measured",
           "unit": "mL",
           "min": 0,
-          "help": "The line the second solution is poured to in the same cylinder. The enthalpy of neutralization uses 50.0 mL.",
+          "help": "The line the second solution is poured to in its own cylinder; it must fit in that cylinder. The enthalpy of neutralization uses 50.0 mL.",
           "valueType": "number",
           "defaultValue": 50
         },
@@ -12733,7 +12751,7 @@
           ]
         },
         {
-          "itemId": "graduated-cylinder-1",
+          "itemId": "second-cylinder-1",
           "slots": [
             "secondVolumeMl"
           ]
@@ -12812,7 +12830,7 @@
         "actions/#calculate-heat/formula/inputs/second/label": "the {{word.second}}'s volume",
         "process/nodes/#calorimeter-on-stirrer-node/description": "With the heat off, stand the {{noun.calorimeter-1}} on the {{noun.hot-plate-stirrer-1}}'s top.",
         "process/nodes/#measure-first-node/title": "Measure the {{word.first}}",
-        "process/nodes/#measure-first-node/description": "Pour {{item.first-bottle-1}} into the {{noun.graduated-cylinder-1}} up to the {{config.firstVolumeMl}} mL line.",
+        "process/nodes/#measure-first-node/description": "Pour {{item.first-bottle-1}} into the {{item.graduated-cylinder-1}} up to the {{config.firstVolumeMl}} mL line.",
         "process/nodes/#measure-first-node/validation/#measure-first-node-done/label": "Measure the {{word.first}} was recorded.",
         "process/nodes/#measure-first-node/feedback/success": "Measure the {{word.first}} complete.",
         "process/nodes/#measure-first-node/feedback/retry": "Review Measure the {{word.first}} and try again.",
@@ -12823,7 +12841,7 @@
         "process/nodes/#stir-node/description": "Drop the stir bar into the {{word.first}}, put the cover on, and set the stirrer to a gentle speed that does not splash. The heat stays off.",
         "process/nodes/#thermometer-in-node/description": "Push the {{noun.probe-thermometer-1}} through the hole in the cover until its tip is in the {{word.first}}, clear of the cup's wall and floor.",
         "process/nodes/#measure-second-node/title": "Measure the {{word.second}}",
-        "process/nodes/#measure-second-node/description": "Pour {{item.second-bottle-1}} into the same {{noun.graduated-cylinder-1}} up to the {{config.secondVolumeMl}} mL line.",
+        "process/nodes/#measure-second-node/description": "Pour {{item.second-bottle-1}} into the {{item.second-cylinder-1}} up to the {{config.secondVolumeMl}} mL line.",
         "process/nodes/#measure-second-node/validation/#measure-second-node-done/label": "Measure the {{word.second}} was recorded.",
         "process/nodes/#measure-second-node/feedback/success": "Measure the {{word.second}} complete.",
         "process/nodes/#measure-second-node/feedback/retry": "Review Measure the {{word.second}} and try again.",

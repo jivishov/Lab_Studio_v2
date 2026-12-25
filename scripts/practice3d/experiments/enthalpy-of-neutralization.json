@@ -93,6 +93,20 @@
       }
     },
     {
+      "id": "graduated-cylinder-2",
+      "definitionId": "graduated-cylinder",
+      "label": "Second graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
       "id": "beaker-150ml-1",
       "definitionId": "beaker-150ml",
       "label": "150 mL beaker",
@@ -206,6 +220,7 @@
         "hot-plate-stirrer-1": "hot-plate-stirrer-1",
         "probe-thermometer-1": "probe-thermometer-1",
         "graduated-cylinder-1": "graduated-cylinder-1",
+        "second-cylinder-1": "graduated-cylinder-2",
         "first-bottle-1": "acid-bottle-1",
         "second-bottle-1": "base-bottle-1",
         "lab-sink-1": "lab-sink-1"

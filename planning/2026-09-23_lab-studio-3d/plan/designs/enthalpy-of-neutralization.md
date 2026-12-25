@@ -138,7 +138,9 @@ recommended, under Emil's standing instruction ("For other changes, go with the 
 library, and the safety text as written (with F12's correction).
 
 - Part 2 is now Mix Two Solutions in a Calorimeter: the acid's bottle is its first solution's, the base's its
-  second's, 50.0 mL each in the same cylinder, from 20 °C, heading for 26.3 °C. The base no longer goes through the
+  second's, 50.0 mL each, the acid in the first cylinder and the base in a second one (*changed 2026-12-25, the
+  verifiers' C3: it was the same cylinder, unrinsed; the bench now has a second 100 mL graduated cylinder*), from
+  20 °C, heading for 26.3 °C. The base no longer goes through the
   weighing boat's job, and the heat counts both volumes, 100 g.
 - Part 3, Calculate from Earlier Results, reads that heat: ΔH = −(the heat) ÷ 0.0500 mol ÷ 1000, within 0.5 kJ/mol.
   The 100 g constant has gone from the formula; the mixing part's heat already holds it.

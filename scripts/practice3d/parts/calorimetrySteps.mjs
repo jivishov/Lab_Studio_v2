@@ -68,13 +68,14 @@ export const waterSlots = [
  * Measure the water in the cylinder (`measurementId` keeps the volume for the calculations). `liquid` names what is
  * measured (S24-parts-2, G9: Measure a Temperature Change on Dissolving names its liquid); the calibration's is water.
  * `from` measures from another bottle, to another line (Emil's answers of 2026-12-24, item 3: Mix Two Solutions in a
- * Calorimeter measures its two solutions from their own bottles); without it the step is as it shipped.
+ * Calorimeter measures its two solutions from their own bottles), and into another cylinder (`target`; the verifiers'
+ * C3 of 2026-12-25: its second solution has a cylinder of its own); without it the step is as it shipped.
  */
 export const measureWater = (id, label, measurementId, liquid = "water",
-  { source = WATER, sourceKind = "distilled-water-bottle", volumeMl = "{{config.waterVolumeMl}}" } = {}) => ({
+  { source = WATER, sourceKind = "distilled-water-bottle", volumeMl = "{{config.waterVolumeMl}}", target = CYLINDER } = {}) => ({
   ...action(id, "measureVolume", label, {
     sourceInstanceId: source,
-    targetInstanceId: CYLINDER,
+    targetInstanceId: target,
     measurementId,
   }, {
     atomId: "atom.measure.variable-volume",

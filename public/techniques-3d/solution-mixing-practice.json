@@ -69,6 +69,20 @@
         }
       },
       {
+        "id": "second-cylinder-1",
+        "definitionId": "graduated-cylinder",
+        "label": "Second graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
         "id": "first-bottle-1",
         "definitionId": "reagent-bottle",
         "label": "1.00 M hydrochloric acid",
@@ -635,7 +649,7 @@
       "label": "Measure the sodium hydroxide solution",
       "parameters": {
         "sourceInstanceId": "second-bottle-1",
-        "targetInstanceId": "graduated-cylinder-1",
+        "targetInstanceId": "second-cylinder-1",
         "measurementId": "second-volume"
       },
       "prerequisites": [],
@@ -690,7 +704,7 @@
       "verb": "transfer",
       "label": "Pour the sodium hydroxide solution in",
       "parameters": {
-        "sourceInstanceId": "graduated-cylinder-1",
+        "sourceInstanceId": "second-cylinder-1",
         "targetInstanceId": "calorimeter-1",
         "thermalResponseMode": "reaction",
         "idealPeakTemperatureC": "{{config.idealExtremeC}}",
@@ -1286,7 +1300,7 @@
         "id": "measure-first-node",
         "type": "action",
         "title": "Measure the hydrochloric acid",
-        "description": "Pour 1.00 M hydrochloric acid into the cylinder up to the {{config.firstVolumeMl}} mL line.",
+        "description": "Pour 1.00 M hydrochloric acid into the graduated cylinder up to the {{config.firstVolumeMl}} mL line.",
         "actionId": "measure-first",
         "config": {},
         "validation": [
@@ -1412,7 +1426,7 @@
         "id": "measure-second-node",
         "type": "action",
         "title": "Measure the sodium hydroxide solution",
-        "description": "Pour 1.00 M sodium hydroxide into the same cylinder up to the {{config.secondVolumeMl}} mL line.",
+        "description": "Pour 1.00 M sodium hydroxide into the second graduated cylinder up to the {{config.secondVolumeMl}} mL line.",
         "actionId": "measure-second",
         "config": {},
         "validation": [
@@ -1823,7 +1837,8 @@
           "graduated-cylinder"
         ],
         "sourceInstanceIds": [
-          "graduated-cylinder-1"
+          "graduated-cylinder-1",
+          "second-cylinder-1"
         ]
       },
       {
@@ -1844,7 +1859,8 @@
           "graduated-cylinder"
         ],
         "sourceInstanceIds": [
-          "graduated-cylinder-1"
+          "graduated-cylinder-1",
+          "second-cylinder-1"
         ]
       },
       {

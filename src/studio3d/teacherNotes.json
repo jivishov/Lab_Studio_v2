@@ -350,7 +350,6 @@
         "Extrapolating the cooling curve back to the moment of mixing: the reading is the highest temperature the probe shows.",
         "The solution's own density and specific heat: the mixture is taken as water, 1.00 g per mL and 4.184 J/(g·°C).",
         "A second acid, a weak one, for comparison: one acid and one base only.",
-        "Rinsing the cylinder between the acid and the base: the same cylinder measures both, and none of the acid is carried into the base.",
         "What forms: after mixing, the bench lists the cup as holding the acid and the base, not sodium chloride solution.",
         "A rise that follows the amounts: the temperature heads for the model's value for these amounts, set from the accepted enthalpy of neutralization, so the volumes, the starting temperature and the cup's heat capacity are fixed in the experiment and are not classroom values.",
         "The calibration's timed reading and stopwatch: the mixture of hot and cool water is read once it stops changing.",

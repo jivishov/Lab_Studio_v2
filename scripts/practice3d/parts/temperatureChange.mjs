@@ -39,9 +39,12 @@ const MAGNESIUM_SULFATE = {
 
 // Mix Two Solutions in a Calorimeter (Emil's answers of 2026-12-24, item 3; gap G4, `plan/designs/gap-mix-solutions-
 // calorimeter.md`): the first solution's bottle and the second's. The first is measured and poured into the cup and
-// read; the second is measured in the same cylinder and poured in to react.
+// read; the second is measured in a cylinder of its own and poured in to react. Its own cylinder, not the first's
+// unrinsed (the verifiers' C3 of 2026-12-25): the film of acid left in the first would neutralise some of the base
+// outside the calorimeter, so bench practice measures the second solution in a separate cylinder.
 const FIRST = "first-bottle-1";
 const SECOND = "second-bottle-1";
+const SECOND_CYLINDER = "second-cylinder-1";
 const FIRST_SOLUTION = "{{word.first}}";
 const SECOND_SOLUTION = "{{word.second}}";
 
@@ -98,7 +101,7 @@ const stirrer = (id, label, stirLevel, success) => action(id, "observe", label, 
  * The part, made from a variant: Measure a Temperature Change on Dissolving with none. With `mixing` it is Mix Two
  * Solutions in a Calorimeter (Emil's answers of 2026-12-24, item 3; gap G4): in place of the water and the weighed
  * solid, a first solution measured in the cylinder and poured into the cup, its starting temperature read, then a
- * second solution measured in the same cylinder and poured in at once to react. The pour starts the calorimeter's
+ * second solution measured in a second cylinder and poured in at once to react. The pour starts the calorimeter's
  * curve (the runtime's `thermalResponseMode` "reaction"); the student reads its highest (or lowest) temperature and
  * works out the heat from both volumes, ((first + second) × 1.00 g/mL × 4.184 + the cup's heat capacity) × the
  * change. Both solutions start at the bench's one starting temperature, as the design leaves out averaging two.
@@ -107,6 +110,7 @@ const temperatureChangePart = ({ mixing = false } = {}) => {
 const equipment = mixing
   ? [
     ...sharedEquipment().filter((entry) => entry.id !== WATER && entry.id !== SINK),
+    item(SECOND_CYLINDER, "graduated-cylinder", "Second graduated cylinder"),
     item(FIRST, "reagent-bottle", "1.00 M hydrochloric acid", solution("1.00 M hydrochloric acid", "hydrochloric-acid", "Hydrochloric acid")),
     item(SECOND, "reagent-bottle", "1.00 M sodium hydroxide", solution("1.00 M sodium hydroxide", "sodium-hydroxide", "Sodium hydroxide")),
     ...sharedEquipment().filter((entry) => entry.id === SINK),
@@ -210,8 +214,8 @@ const firstLiquid = mixing
 const start = mixing
   ? [
     measureWater("measure-second", `Measure the ${SECOND_SOLUTION}`, "second-volume", SECOND_SOLUTION,
-      { source: SECOND, sourceKind: "reagent-bottle", volumeMl: "{{config.secondVolumeMl}}" }),
-    pourMeasured("pour-second", `Pour the ${SECOND_SOLUTION} in`, CYLINDER, "graduated-cylinder", CAL, CAL_KIND, "second-volume",
+      { source: SECOND, sourceKind: "reagent-bottle", volumeMl: "{{config.secondVolumeMl}}", target: SECOND_CYLINDER }),
+    pourMeasured("pour-second", `Pour the ${SECOND_SOLUTION} in`, SECOND_CYLINDER, "graduated-cylinder", CAL, CAL_KIND, "second-volume",
       "The two solutions are mixing and reacting; the probe follows the temperature.", reactionCurve),
   ]
   : [{
@@ -276,7 +280,7 @@ const actions = [
 const firstLiquidNodes = mixing
   ? [
     node("measure-first", `Measure the ${FIRST_SOLUTION}`,
-      `Pour {{item.${FIRST}}} into the {{noun.${CYLINDER}}} up to the {{config.firstVolumeMl}} mL line.`, { measurementId: "first-volume" }),
+      `Pour {{item.${FIRST}}} into the {{item.${CYLINDER}}} up to the {{config.firstVolumeMl}} mL line.`, { measurementId: "first-volume" }),
     node("pour-first", `Pour in the ${FIRST_SOLUTION}`, `Pour all of it into the {{noun.${CAL}}}'s inner cup.`),
     node("stir", "Stir gently",
       `Drop the stir bar into the ${FIRST_SOLUTION}, put the cover on, and set the stirrer to a gentle speed that does not splash. The heat stays off.`),
@@ -294,7 +298,7 @@ const firstLiquidNodes = mixing
 const startNodes = mixing
   ? [
     node("measure-second", `Measure the ${SECOND_SOLUTION}`,
-      `Pour {{item.${SECOND}}} into the same {{noun.${CYLINDER}}} up to the {{config.secondVolumeMl}} mL line.`, { measurementId: "second-volume" }),
+      `Pour {{item.${SECOND}}} into the {{item.${SECOND_CYLINDER}}} up to the {{config.secondVolumeMl}} mL line.`, { measurementId: "second-volume" }),
     node("pour-second", `Pour in the ${SECOND_SOLUTION}`,
       `Lift the cover a little and pour all of the ${SECOND_SOLUTION} into the ${FIRST_SOLUTION} at once, then put the cover back. Keep stirring.`),
   ]
@@ -399,7 +403,10 @@ if (mixing) {
     family: "calorimetry",
     jobs: [
       ...sharedJobs.filter((job) => job.itemId !== CYLINDER && job.itemId !== WATER && job.itemId !== SINK),
-      { itemId: CYLINDER, label: "the cylinder both solutions are measured in",
+      { itemId: CYLINDER, label: "the cylinder the first solution is measured in",
+        excludes: [tooSmall("graduated-cylinder-10ml", 10, "the part measures 50 mL of each solution"),
+          tooSmall("graduated-cylinder-25ml", 25, "the part measures 50 mL of each solution")] },
+      { itemId: SECOND_CYLINDER, label: "the cylinder the second solution is measured in, not the first's",
         excludes: [tooSmall("graduated-cylinder-10ml", 10, "the part measures 50 mL of each solution"),
           tooSmall("graduated-cylinder-25ml", 25, "the part measures 50 mL of each solution")] },
       { itemId: FIRST, label: "the bottle of the first solution, poured into the cup first",
@@ -416,7 +423,7 @@ if (mixing) {
     materials: [],
     capacity: [
       { itemId: CYLINDER, slots: ["firstVolumeMl"] },
-      { itemId: CYLINDER, slots: ["secondVolumeMl"] },
+      { itemId: SECOND_CYLINDER, slots: ["secondVolumeMl"] },
       { itemId: CAL, slots: ["firstVolumeMl", "secondVolumeMl"] },
     ],
     values: {
@@ -437,7 +444,7 @@ if (mixing) {
       { slot: "firstVolumeMl", label: "First solution measured", unit: "mL", min: 0,
         help: "The line the first solution is poured to in the cylinder; it must fit in the cylinder, and with the second in the cup. The enthalpy of neutralization uses 50.0 mL." },
       { slot: "secondVolumeMl", label: "Second solution measured", unit: "mL", min: 0,
-        help: "The line the second solution is poured to in the same cylinder. The enthalpy of neutralization uses 50.0 mL." },
+        help: "The line the second solution is poured to in its own cylinder; it must fit in that cylinder. The enthalpy of neutralization uses 50.0 mL." },
       { slot: "solutionTemperatureC", label: "Starting temperature of the solutions", unit: "°C",
         help: "The bottles' solutions on this bench, both at the same temperature, a simulator setting, not a reading. 20 °C is drawn, not from a source." },
       ...extremeSettings("For 50.0 mL each of 1.00 M hydrochloric acid and 1.00 M sodium hydroxide from 20 °C in a 25 J/°C cup, the CODATA key values' −55.82 kJ/mol give 26.3 °C."),

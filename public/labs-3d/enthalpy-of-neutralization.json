@@ -100,6 +100,20 @@
         }
       },
       {
+        "id": "graduated-cylinder-2",
+        "definitionId": "graduated-cylinder",
+        "label": "Second graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
         "id": "beaker-150ml-1",
         "definitionId": "beaker-150ml",
         "label": "150 mL beaker",
@@ -502,6 +516,11 @@
                 "sourceInstanceId": "graduated-cylinder-1",
                 "definitionId": "graduated-cylinder",
                 "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "second-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-2"
               }
             ]
           },
@@ -525,6 +544,11 @@
                 "sourceInstanceId": "graduated-cylinder-1",
                 "definitionId": "graduated-cylinder",
                 "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "second-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-2"
               }
             ]
           },

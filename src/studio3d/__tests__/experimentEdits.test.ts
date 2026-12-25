@@ -986,8 +986,9 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // Solutions in a Calorimeter added 7, 2 with a choice: the two solutions' bottles. Its cylinder is the 100 mL one
     // only, since the 10 and 25 mL ones cannot hold its 50 mL. Item 2: Screen a Solution with pH Paper added 2, 1 with a
     // choice: the vessel of the portion screened (a beaker or an Erlenmeyer flask); the strip is the strip. The
-    // verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper added the same 2, 1 with a choice.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 132, all: 338 });
+    // verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper added the same 2, 1 with a choice. Their C3:
+    // Mix Two Solutions in a Calorimeter's second cylinder added 1 with no choice, as its first cylinder.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 132, all: 339 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {
