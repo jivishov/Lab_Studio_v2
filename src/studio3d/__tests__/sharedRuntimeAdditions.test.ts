@@ -6,6 +6,8 @@ import { resolveSolidStyle } from "../../equipment/solidRendering";
 import { getInitialEquipment, performRuntimeAction } from "../../runtime";
 import { autoPlay, playTo } from "../check/autoPlay";
 import { buildShippedExperiment, shippedModelAnswers } from "../check/shipped";
+import { v1EquipmentCatalog } from "../../equipment/catalog";
+import { studio3dEquipmentCatalog } from "../equipment3d/catalogue3d";
 import { readPublic } from "./support/publicFiles";
 
 /**
@@ -160,5 +162,14 @@ describe("the pH paper atom (Emil, 2026-12-24): each form of the screen reads th
       })
       .map((file) => `${folder}/${file}`));
     expect(both).toEqual([]);
+  });
+
+  it("offers the strip in the 3D Studio's equipment lists, though the catalogue 2D lists leaves it out", () => {
+    // The verifiers' S2 of 2026-12-25: the strip is kept out of `v1EquipmentCatalog`, which the 2D Teacher Studio and
+    // the Studio assistant list (`src/runtime/__tests__/phPaperScreen.test.ts` holds that list to its state before the
+    // strip). The 3D Studio's library and its "Add equipment" list read every kind, the strip last.
+    const ids = studio3dEquipmentCatalog.map((definition) => definition.id);
+    expect(v1EquipmentCatalog.some((definition) => definition.id === "ph-paper-strip")).toBe(false);
+    expect(ids).toEqual([...v1EquipmentCatalog.map((definition) => definition.id), "ph-paper-strip"]);
   });
 });

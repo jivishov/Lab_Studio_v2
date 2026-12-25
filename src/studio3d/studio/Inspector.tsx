@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { resolveActionInteraction } from "../../domain/interactions";
 import type { EdgeConditionType, ProcessEdge, ProcessNode, ProcessNodeType, TechniqueDefinition, ValidationRule, ValidationType } from "../../domain/types";
-import { equipmentById, v1EquipmentCatalog } from "../../equipment/catalog";
+import { equipmentById } from "../../equipment/catalog";
 import { actionInputField } from "../../runtime/actionInputs";
 import type { StudioDiagnostic } from "../../studio/studioReadiness";
 import { collectStudioEquipmentIds } from "../../studio/studioValidation";
 import { configurationSlots } from "../../data/techniqueConfiguration";
 import { createStudioIdAllocator } from "../../studio/studioTransactions";
 import { currentWorkflowInstance, workflowConfigurationBlocker, workflowNeedsConfiguration, workflowSourceId } from "../../studio/workflowConfiguration";
+import { studio3dEquipmentCatalog } from "../equipment3d/catalogue3d";
 import { equipment3dReadiness } from "../equipment3d/readiness";
 import { Icon } from "../ui/Icon";
 import { ProvenanceChip } from "../ui/ProvenanceChip";
@@ -488,7 +489,7 @@ const SetupTab = ({ studio }: { studio: Studio3DController }) => {
         <div className="s3d-row">
           <select aria-label="Equipment to add" disabled={disabled} value={adding} onChange={(e) => setAdding(e.target.value)}>
             <option value="">Add equipment…</option>
-            {v1EquipmentCatalog.filter((e) => !draft.equipment.includes(e.id)).map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
+            {studio3dEquipmentCatalog.filter((e) => !draft.equipment.includes(e.id)).map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
           </select>
           <button type="button" className="s3d-button" disabled={disabled || !adding}
             onClick={() => { commit(`Add ${equipmentById.get(adding)?.label ?? adding}`, [{ type: "addEquipment", definitionId: adding }]); setAdding(""); }}><Icon name="plus" />Add</button>

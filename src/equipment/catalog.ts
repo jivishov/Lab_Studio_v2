@@ -721,14 +721,6 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     "measurable",
     "recordable",
   ], 0, 0, ["empty", "liquid", "solution"]),
-  // Made for the 3D player only (the pH paper atom, approved by Emil on 2026-12-24): a 3D model, no 2D picture. One
-  // strip of universal indicator paper, torn off before the lab; single-use, it keeps the colour of the solution it was
-  // dipped in. `ph-paper` is the dispenser box, whose display shows a teacher-prepared reading.
-  equipment("ph-paper-strip", "pH paper strip", "measurement", [
-    "draggable",
-    "measurable",
-    "recordable",
-  ], 0, 0, ["empty"], [], { threeDOnly: true }),
   equipment("permanent-marker", "Permanent marker", "tool", ["draggable", "recordable"], 0, 0, [
     "empty",
   ]),
@@ -783,7 +775,28 @@ for (const [id, baseId] of Object.entries(stockBottleVariants)) {
   });
 }
 
-export const equipmentById = new Map(v1EquipmentCatalog.map((item) => [item.id, item]));
+/**
+ * Kinds made for the 3D player that 2D never lists. `v1EquipmentCatalog` above is the list the 2D Teacher Studio's
+ * equipment list, the Studio assistant's catalogue search and the 2D shelf read, so a kind kept here leaves them as they
+ * were (the verifiers' S2 of 2026-12-25). The runtime, its validation and the 3D player find it through `equipmentById`,
+ * and the 3D Studio lists it beside the catalogue (`src/studio3d/equipment3d/catalogue3d.ts`). The 10 mL cylinder, the
+ * 125 mL Erlenmeyer flask and the 100 mL beaker (S15) are 3D-only too, but stay in `v1EquipmentCatalog`, as they have
+ * since 2026-11-16.
+ */
+export const threeDOnlyEquipmentExtension: EquipmentDefinition[] = [
+  // Made for the 3D player only (the pH paper atom, approved by Emil on 2026-12-24): a 3D model, no 2D picture. One
+  // strip of universal indicator paper, torn off before the lab; single-use, it keeps the colour of the solution it was
+  // dipped in. `ph-paper` is the dispenser box, whose display shows a teacher-prepared reading.
+  equipment("ph-paper-strip", "pH paper strip", "measurement", [
+    "draggable",
+    "measurable",
+    "recordable",
+  ], 0, 0, ["empty"], [], { threeDOnly: true }),
+];
+
+export const equipmentById = new Map(
+  [...v1EquipmentCatalog, ...threeDOnlyEquipmentExtension].map((item) => [item.id, item]),
+);
 
 export const createEquipmentInstance = (
   definitionId: string,

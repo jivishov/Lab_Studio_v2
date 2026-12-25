@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { v1EquipmentCatalog } from "../../equipment/catalog";
+import { studio3dEquipmentCatalog } from "../equipment3d/catalogue3d";
 import registryJson from "../equipment3d/registry.json";
 import {
   equipment3dEntry,
@@ -22,7 +23,9 @@ describe("equipment3d registry", () => {
   });
 
   it("gives every kind made for the 3D player only a model, since it has no 2D picture (S15)", () => {
-    const threeDOnly = v1EquipmentCatalog.filter((definition) => definition.threeDOnly).map((definition) => definition.id);
+    // The S15 sizes are in the catalogue 2D lists, the pH paper strip only in the 3D Studio's (the verifiers' S2).
+    const threeDOnly = studio3dEquipmentCatalog.filter((definition) => definition.threeDOnly).map((definition) => definition.id);
+    expect(threeDOnly).toContain("ph-paper-strip");
     expect(equipment3dReadiness(threeDOnly)).toEqual({ ready: true, missing: [] });
   });
 

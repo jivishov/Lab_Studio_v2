@@ -17,6 +17,7 @@ import { emptyContents } from "../../domain/types";
 import type { AcidBaseTitrationModel, ActionDefinition, ContentState, RuntimeState, TechniqueDefinition } from "../../domain/types";
 import { isPhPaperReadingAccepted, phPaperReading, universalIndicatorBand } from "../../domain/universalIndicator";
 import { validateTechniqueDefinition } from "../../domain/validation";
+import { equipmentById, groupedEquipment, threeDOnlyEquipmentExtension, v1EquipmentCatalog } from "../../equipment/catalog";
 import { createRuntimeState, performRuntimeAction } from "../index";
 
 /** Titration Curve Analysis's model, as the 2D technique ships it (`public/techniques/titration-curve-analysis.json`). */
@@ -311,5 +312,39 @@ describe("the validation", () => {
       expect.stringContaining("tolerance must be a non-negative number of pH units"),
       expect.stringContaining("phPaperInstanceId cannot be combined with sourceDataSeriesId"),
     ]));
+  });
+});
+
+describe("the strip is kept out of the 2D catalogue (the verifiers' S2 of 2026-12-25)", () => {
+  // `v1EquipmentCatalog`, in order, at 07191f4, the base before the strip: the list the 2D Teacher Studio's equipment
+  // list, the Studio assistant's catalogue search and the 2D shelf read. The strip is in `threeDOnlyEquipmentExtension`.
+  const before = [
+    "brass-fume-hood-digestion", "brass-color-depth-comparison", "analytical-balance", "beaker-250ml",
+    "graduated-cylinder", "graduated-cylinder-10ml", "graduated-cylinder-25ml", "test-tube", "volumetric-flask",
+    "burette-50ml", "ring-stand-clamp", "erlenmeyer-flask-125ml", "erlenmeyer-flask-250ml", "ph-meter",
+    "dropper-bottle", "phenolphthalein-dropper", "waste-beaker", "filter-paper", "chromatography-paper",
+    "chromatography-chamber", "capillary-spotter", "metric-ruler", "pencil", "ring-stand", "funnel", "funnel-stand",
+    "wash-bottle", "drying-oven", "watch-glass", "marble-chips", "rubber-stopper-delivery-tube", "gas-syringe",
+    "stopwatch", "thermometer", "probe-thermometer", "hot-plate-stirrer", "magnetic-stir-bar", "crucible-with-lid",
+    "crucible-tongs", "clay-triangle", "wire-gauze", "bunsen-burner", "reagent-bottle", "distilled-water-bottle",
+    "propanol-bottle", "rubbing-alcohol-bottle", "unknown-acid-bottle", "naoh-bottle", "sample-bottle",
+    "separatory-funnel", "sample-rack", "small-vial", "reagent-tray", "luer-lock-syringe", "locking-nail",
+    "luer-lock-syringe-locked", "cuvette", "spectrophotometer", "rubber-stopper-set", "beaker-100ml", "beaker-150ml",
+    "polystyrene-cup-8oz", "wooden-calorimeter-cover", "weigh-boat", "hand-warmer-calorimeter", "foam-cup-calorimeter",
+    "buchner-funnel", "side-arm-filter-flask", "vacuum-source", "conductivity-tester", "melting-point-apparatus",
+    "ph-paper", "permanent-marker", "magnet", "data-collection-interface", "graduated-pipette-10ml", "beral-pipette",
+    "pipette-pump", "spatula", "scoopula", "stirring-rod", "heat-safe-pad", "lab-sink", "sample-bottle-1l",
+    "reagent-bottle-1l", "distilled-water-bottle-1l", "distilled-water-bottle-2l",
+  ];
+
+  it("leaves the list 2D reads as it was before the strip", () => {
+    expect(v1EquipmentCatalog.map((definition) => definition.id)).toEqual(before);
+    expect(Object.values(groupedEquipment).flat().map((definition) => definition.id).sort()).toEqual([...before].sort());
+  });
+
+  it("lets the runtime, its validation and the 3D player find the strip, after every kind 2D lists", () => {
+    expect(threeDOnlyEquipmentExtension.map((definition) => definition.id)).toEqual(["ph-paper-strip"]);
+    expect([...equipmentById.keys()]).toEqual([...before, "ph-paper-strip"]);
+    expect(equipmentById.get("ph-paper-strip")).toMatchObject({ label: "pH paper strip", category: "measurement", threeDOnly: true });
   });
 });
