@@ -6,6 +6,11 @@ Each JSON file here is one 3D experiment, written as a document (stage S07, 2026
 `public/labs-3d/documents/<id>.json`. After editing a document, run `npm run practice3d:build`; `npm run
 practice3d:check` fails while a shipped file is out of date.
 
+Each document also names its `topic`, about how many `minutes` it takes and its `level`, for the 3D home page's
+library (S22-library, 2026-12-14). The topic and level come from the fixed lists in `document.ts`. The minutes are
+about 20 seconds for each different step the automatic player takes and about 3 seconds for each repeat (such as one
+more burette addition), rounded up to the next 5 minutes. They never reach the compiled lab.
+
 JSON has no comments, so the notes the old lab modules kept beside their values are kept here. Where a number was
 worked out from others, it is written in the document as the result. If one of the others changes, work the number
 out again by hand.
@@ -28,6 +33,11 @@ lab with the same id is not read.
   draw back an overshoot (2026-10-10). The sample volume can be set from 5 to 25 mL.
 - Each part has a short title for the step card and the intro (2026-10-10).
 - Every setup field has a proposed default that the teacher approves or changes (E0 choice B, 2026-10-10).
+- The precipitate's mass, 0.0075 g, is fixed in the precipitation part's `values` and is not a setup field (Emil's
+  answers of 2026-12-15, item 4, the treatment F2 and F4 of the fidelity review of 2026-12-14 gave the other
+  experiments). The "Before you start" page is one students see, and the mass is what they weigh. It stays the same
+  whatever sample volume is set; the teacher notes (`src/studio3d/teacherNotes.json`) say so. The default is the one
+  the field had, so the run is unchanged.
 
 Numbers worked out by hand:
 
@@ -53,9 +63,24 @@ decision 9). It runs the 2D lab's six parts in the 2D lab's order, as 3D parts, 
 2D lab with the same id is not read.
 
 - The first four parts are `intro-filtration-demo`'s, with its bench, setup fields and rules. A document stands on
-  its own, so this one repeats them: a fix to any of them is made in both documents.
+  its own, so this one repeats them: a fix to any of them is made in both documents. The fixed precipitate mass of
+  2026-12-15 is one such fix.
+- One fix is made here only. Since Emil's answers of 2026-12-24 (item 1, "Fix the hard-water volume like hard-water
+  analysis") the sample volume is fixed in Measure Liquid Volume's `values` (`targetVolumeMl` 20, `pourVolumeMl` 19:
+  the pour still stops 1 mL under the line) and is not a setup field, as F2 of the fidelity review of 2026-12-14 fixed
+  `hard-water-analysis-3d`'s aliquot. This experiment works out the hardness from the precipitate's fixed mass and
+  the sample volume, so a volume the teacher could change gave a different hardness from the same solid.
+  `intro-filtration-demo` works nothing out from the two, so its sample volume stays a classroom value. The default
+  is the one the field had, so the run is unchanged.
+- The first rule therefore adds up the reagent alone, and its `plus` is 57.25 mL: the fixed 20 mL sample and the
+  37.25 mL that `intro-filtration-demo`'s first rule adds (worked out in its section above). It still names the
+  receiving flask, so the experiment check still compares it with what the run puts in (57.05 mL besides the
+  reagent).
 - Then come Dry and Weigh and Calculate Hardness. The analytical balance reads to 0.0001 g from Filtration's paper on
   (decision 9), so the default run reaches 375 mg/L.
+- Since Emil's answers of 2026-12-15 (S12 1) the parts library calls Precipitation "Precipitate in Portions and Test
+  for Completeness" and Calculate Hardness "Calculate from a Precipitate's Mass"; the notes here keep the names they
+  were written with. Each part's own title in this document is unchanged.
 
 Results one part reads from another:
 
@@ -136,3 +161,61 @@ Numbers worked out by hand (the design's):
   follow the sample volume.
 - The expected answer at the defaults is 0.0121 × 96.06 ÷ 233.39 × 1,000,000 ÷ 20 = 249.01 mg/L, with a tolerance of
   0.5 mg/L.
+
+## enthalpy-of-neutralization
+
+Enthalpy of Neutralization (Emil's answers of 2026-12-24, item 3; candidate 11 of the growth plan, design
+`planning/2026-09-23_lab-studio-3d/plan/designs/enthalpy-of-neutralization.md`). Find a Calorimeter's Heat Capacity,
+then Mix Two Solutions in a Calorimeter (gap G4), then Calculate from Earlier Results (G1). The document is the
+design's draft as it composes on the parts library, with one change: a second 100 mL graduated cylinder
+(`graduated-cylinder-2`, "Second graduated cylinder") measures the base, so the base is never measured in the acid's
+unrinsed cylinder (the verifiers' C3 of 2026-12-25; the mixing part's second solution has a cylinder of its own).
+
+- Nothing is on the "Before you start" page (F2 and F4 of the fidelity review of 2026-12-14): the volumes, the starting
+  temperature and the cup's true heat capacity are fixed in the parts' `values`, because the rise is set for them, and
+  the cup's heat capacity and where the temperature heads are what the students work out.
+- The base's temperature is not read: both solutions start at 20 °C, as the design leaves out averaging two.
+
+Numbers worked out by hand (the design's):
+
+- `idealExtremeC` is 26.3 °C: 20 °C plus 0.0500 mol × 55,815 J/mol ÷ (100 g × 4.184 J/(g·°C) + 25 J/°C) = 6.29 °C.
+  55.815 kJ/mol is the enthalpy of neutralization from the CODATA Key Values for Thermodynamics (Cox, Wagman and
+  Medvedev, 1989): ΔfH° of H2O(l) −285.830 kJ/mol less that of OH⁻(aq), −230.015 kJ/mol, with H⁺(aq) 0 by convention.
+  25 J/°C is the calibration's own value (drawn, not from a source, as in `hand-warmer-3d`).
+- 0.0500 mol of water, the formula's constant: 50.0 mL × 1.00 mol/L of either reactant, which react one to one. A
+  change to either volume or concentration needs this and `idealExtremeC` worked out again.
+- The answer's tolerance is 0.5 kJ/mol, judged from the student's own heat. The automatic player's run reads 26.3 °C
+  from 20.0 °C and works out −55.7 kJ/mol.
+
+## titration-curve-analysis-3d
+
+Titration Curve Analysis in 3D (Emil, 2026-12-25, option A of
+`planning/2026-09-23_lab-studio-3d/plan/designs/gap-titration-curve-analysis.md`), which the 3D routes play in place of
+the 2D technique `titration-curve-analysis` (`src/studio3d/standIns.ts`, `PLAYED_AS_EXPERIMENT_3D`). Screen a Solution
+with pH Paper for the acid and Screen the Titrant with pH Paper for the base, Prepare a Burette, Record an
+Indicator-Free pH Curve on the runtime's pairing `curve-unknown-acid-strong-base`, Read the Equivalence Volume off a pH
+Curve, then Calculate from Earlier Results for the acid's molarity. The chemistry is the 2D technique's model
+`curve-unknown-acid` (0.099 M CH3COOH, Ka 1.753 × 10⁻⁵ from the NIST source it names, 0.1 M NaOH), read from
+`public/techniques/titration-curve-analysis.json` when the document was written; every model slot of every part is bound
+to the document's one copy of it.
+
+- The titration is in the 250 mL Erlenmeyer flask, the burette's receiving spot as it is, not in the 2D technique's
+  beaker (the design note's question 1, taken as recommended).
+- Nothing is on the "Before you start" page (F2 and F4 of the fidelity review of 2026-12-14): the acid, its 25 mL
+  portion and the titrant are fixed, because the formula's constants and the model are set for them.
+- The bench labels of the cylinder and the waste beaker are Record an Indicator-Free pH Curve's own, as in the titration
+  curves experiment, because its steps name those items by their part labels. The sample bottle is named by the part's
+  word `sample`, "Unknown acid".
+- The equivalence volume is the student's reading and is not marked, as in the 2D technique; the molarity is. The
+  document's model answer for it, 24.75 mL, is what the automatic player types.
+
+Numbers worked out by hand:
+
+- The equivalence volume: 0.099 mol/L × 25.0 mL ÷ 0.100 mol/L = 24.75 mL, one to one (the model's stoichiometric ratio).
+  The curve may be finished only past 1.2 × 24.75 = 29.7 mL, within the 50 mL burette.
+- The formula: molarity = the equivalence volume × 0.100 M ÷ 25 mL. Its constants are the model's titrant molarity
+  (and the 2D bottle's 0.100 M NaOH) and the formal part's 25 mL sample (the 2D technique's `analyteVolumeMl`), since
+  Record an Indicator-Free pH Curve declares no results. 24.75 mL gives 0.099 M, marked within 0.005 M, the 2D
+  technique's tolerance. A change to the sample volume needs the constant changed with it.
+- The strips: the model's pH of the acid, 2.88 (the curve's first point), reads as 3 (orange); of the 0.100 M base, 13
+  (purple).

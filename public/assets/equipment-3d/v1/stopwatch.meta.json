@@ -1,0 +1,73 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "stopwatch",
+  "model": "stopwatch.glb",
+  "thumbnail": "thumbs/stopwatch.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 68.0,
+      "depth": 108.0
+    },
+    "grip": {
+      "heightMm": 9.0
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [
+      {
+        "id": "main",
+        "policy": "teacher-prepared-reading",
+        "centreMm": [
+          0.0,
+          25.0,
+          19.2
+        ],
+        "sizeMm": [
+          42.0,
+          17.0
+        ],
+        "normalMm": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -34.0,
+        -55.4,
+        0.0
+      ],
+      "max": [
+        34.0,
+        58.0,
+        19.2
+      ]
+    },
+    "triangles": 3420,
+    "materials": [
+      "Black phenolic knob",
+      "Black rubber",
+      "Display glass",
+      "Instrument housing dark grey",
+      "Keypad membrane"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/stopwatch.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "64e5a42eb338913b58fbccf05d275c104c4419560340e411dbc0810115c50636",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

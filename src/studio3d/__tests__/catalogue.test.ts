@@ -96,6 +96,26 @@ describe("the parts library", () => {
       "gas-collection generic",
       "calorimeter-calibration generic",
       "temperature-change generic",
+      // S24-parts-1 (2026-12-14): Calculate from Earlier Results.
+      "result-calculation generic",
+      // S24-parts-1: Standardize a Titrant against a Weighed Solid.
+      "weighed-standard-titration generic",
+      // S24-parts-1: Collect a Gas and Read its Volume.
+      "gas-volume generic",
+      // S24-parts-2 (2026-12-14): Heat a Solid to Constant Mass.
+      "heat-to-constant-mass generic",
+      // S24-parts-2: Cool an Equilibrium Mixture.
+      "cool-trial generic",
+      // The answers of 2026-12-15: Measure Out a Prepared Stock.
+      "prepared-stock generic",
+      // The answers of 2026-12-24, item 3: Mix Two Solutions in a Calorimeter.
+      "solution-mixing generic",
+      // The answers of 2026-12-24, item 2: Screen a Solution with pH Paper.
+      "ph-paper-screen generic",
+      // The verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper.
+      "ph-paper-screen-titrant generic",
+      // Emil, 2026-12-25 (Titration Curve Analysis in 3D): Read the Equivalence Volume off a pH Curve.
+      "equivalence-volume generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -167,8 +187,15 @@ describe("the parts library", () => {
     // metal dissolved in acid. The temperature and time pack (2026-11-26) four: Collect a Gas in a Syringe and Find a
     // Calorimeter's Heat Capacity one each, their defaults; Measure a Temperature Change on Dissolving two: its default
     // and its preset. The fidelity review of S00-S20 (M13, 2026-11-27) one: Keep a Portion of an Equilibrium Mixture's
-    // default (test triage, 2026-11-28, group 9).
-    expect(techniques).toHaveLength(80);
+    // default (test triage, 2026-11-28, group 9). S24-parts-1 (2026-12-14) two: Calculate from Earlier Results' default
+    // and its preset; and one each: the defaults of Standardize a Titrant against a Weighed Solid and of Collect a Gas
+    // and Read its Volume. S24-parts-2 (2026-12-14) two: Heat a Solid to Constant Mass's default and its preset; and
+    // one: Cool an Equilibrium Mixture's default. The answers of 2026-12-15 one: Measure Out a Prepared Stock's default.
+    // The answers of 2026-12-24 two: Mix Two Solutions in a Calorimeter's default and its preset; and one, item 2:
+    // Screen a Solution with pH Paper's default. The verifiers' S3 and C2 of 2026-12-25 one: Screen the Titrant with
+    // pH Paper's default. Titration Curve Analysis in 3D (2026-12-25) one: Read the Equivalence Volume off a pH Curve's
+    // default.
+    expect(techniques).toHaveLength(93);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

@@ -15,18 +15,154 @@ before you build it.
   session: `START_HERE.md`, "In the cloud, from 2026-12-13". The laptop copy of this folder is no longer kept up
   to date. Below, "this computer", "Seat A" and laptop paths describe the laptop as it was.
 - **Work a session may take without Emil**, in this order (a session he names an item for does that item instead):
-  1. Once, by the first cloud session, before anything else: run the setup in `START_HERE.md` and confirm that
-     `npx tsc -p tsconfig.app.json --noEmit` and `npm run practice3d:check` pass on Linux. As far as the records
-     show, the code has only been built and checked on Windows. Write the result here, with the Node and npm
-     versions and anything `npm install` changed.
-  2. For Emil item 7 of `../evidence/C3D_VERIFICATION_2026-11-30.md`: correct
+  1. **DONE 2026-12-14 by the first cloud session (branch `claude/charming-goldberg-z0j7tc`): both pass on
+     Linux.** Once, by the first cloud session, before anything else: run the setup in `START_HERE.md` and confirm
+     that `npx tsc -p tsconfig.app.json --noEmit` and `npm run practice3d:check` pass on Linux. As far as the
+     records show, the code has only been built and checked on Windows. Write the result here, with the Node and
+     npm versions and anything `npm install` changed.
+     **Result**, at `70ebb37`, on Linux x86_64 with Node 24.22.3 (`/opt/node24/bin`), npm 11.19.1 and Python
+     3.13.18, after the setup steps of `START_HERE.md` exactly as written:
+     - `npx tsc -p tsconfig.app.json --noEmit` exits 0 (TypeScript 7.0.2).
+     - `npm run practice3d:check` exits 0 and names no stale file. On Node 24 it prints one `ExperimentalWarning`
+       (for `--experimental-loader`), not the two that `WORKING_RULES.md` mentions; the other came from type
+       stripping on the laptop's Node 23.3.
+     - The other quick checks of "How to check work" below were run too: `registries:check`,
+       `capabilities:check` and `c3d:costs:check` exit 0; `content:check` exits 1 with `violations: 22` (21
+       `action/source-trace-missing`, 1 `alias/label-collision`), the baseline, none from a 3D path. No test was
+       run (validation policy).
+     - `npm install` added 155 packages in 18 seconds, with no error. Compared with
+       `reference/LAPTOP_PACKAGES_2026-12-13.txt` it got no new major version, and newer minor or patch versions
+       of eight packages: @mediapipe/tasks-vision 1.4.0 (laptop 1.2.3), @playwright/test 1.66.0 (1.65.1),
+       @types/node 26.6.12 (26.6.11), @vitejs/plugin-react 6.3.1 (6.3.0), jsdom 31.3.0 (31.0.1), lucide-react
+       1.91.0 (1.83.0), playcanvas 2.24.4 (2.24.3) and vite 8.4.2 (8.4.0). The other sixteen match the laptop.
+       It also writes `package-lock.json`, which git does not ignore: leave it uncommitted (the repository keeps
+       no lockfile; item 17).
+     - After the `* -text` step the checkout stayed clean: `git status` showed only `package-lock.json`.
+     - Found while setting up: this session was opened on `claude/charming-goldberg-z0j7tc`, a branch the cloud
+       made from `main` and the only branch it may push to. `main`'s head (`1d28429`) is an ancestor of
+       `claude/lab-studio-3d`, so a fast-forward made the branch identical to `claude/lab-studio-3d` before any
+       change (`START_HERE.md`, note of 2026-12-14 under "Landing work").
+     - `VITE_STUDIO_3D_V1` was not set in this session's environment (step 2 of `START_HERE.md` is a setting
+       only Emil can add). None of these checks needs it, and `.env.development.local` covers the dev server.
+     - Not tried: Blender (not installed) and a browser look. Chrome is at `/usr/bin/google-chrome`, as
+       `START_HERE.md` says.
+  2. **DONE 2026-12-14 by the first cloud session (same branch and pull request as item 1).** The instructions
+     file has a dated note at its top saying what changed and why. Section 6 opens each part from its S19
+     experiment with "Preview from here", with a table of the four experiment files and part titles, and says how to
+     open the Notebook in the preview (the N key, since the preview hides the Notebook button). The two counts of
+     test files say 88. The file was also out of date in three expectations, now corrected in looks 1 and 2: the
+     burette drains through its stopcock in its clamp (`ffbd437`), the pH curve part reads the burette and picks the
+     equivalence volume to 0.01 mL (`ec2031e`), and the Notebook keeps two decimal places for a burette reading (F2,
+     `d083de6`). Every button name and part title in the new steps was checked against the code and the
+     experiment files. Nothing was run in a browser. The verification note's item 7 is marked corrected.
+     For Emil item 7 of `../evidence/C3D_VERIFICATION_2026-11-30.md`: correct
      `OPUS_VERIFICATION_INSTRUCTIONS_2026-11-29.md` in this folder (its route `#/3d/technique/<id>` does not open
      library parts, and `src/studio3d` has 88 test files, not 89). Open a library part as that note's Part B did:
      Studio 3D, "Open…", "Open a file…", the experiment file from `../evidence/` (`S19_*.experiment.json`), then
      "Preview from here" on the part (`../evidence/C3D_SPOT_CHECK_2026-11-30.mjs`, around line 185).
-  3. Item 8 below, the S11 and S12 frictions, one at a time. Each is a 3D change under the standing instruction of
-     2026-11-24 (take the best recommendation and record it as a `DECISIONS.md` row). A fix that needs code shared
-     with 2D (`src/runtime`, `src/domain`, `src/player`) waits for Emil.
+  3. **DONE 2026-12-14 by the first cloud session (same branch and pull request), apart from two questions for
+     Emil.** Item 8 below, the S11 and S12 frictions, one at a time. Each is a 3D change under the standing
+     instruction of 2026-11-24 (take the best recommendation and record it as a `DECISIONS.md` row). A fix that needs
+     code shared with 2D (`src/runtime`, `src/domain`, `src/player`) waits for Emil.
+     Built, one commit each, with no shipped file changed (`tsc` and `practice3d:check` exit 0 after each; tests
+     written, not run): S11 9, 11, 12, 13 and 15, and S12 3, 6, 7, 9 and 10. Decided with no change: S12 2. Already
+     done before: S12 8 (H5). Waiting for Emil, because each changes shipped files: S12 1 (the library's titles) and
+     S12 4 (the unit of the mass by difference); neither needs shared code. Questions and recommendations are under
+     item 8. Nothing was looked at in a browser.
+
+  4. **The growth plan, `GROWTH_PLAN.md`** (Emil, 2026-12-14: "Implement the plan with your best judgement.").
+     Take its packages in the order of its section 10, one package per session, each named in the session's pull
+     request title. Before taking one, check `status/S2*.md` and the open pull requests: a package that has a status
+     file or a pull request is taken. Wave 1 (S21, shipping the 18 saved S19 experiments) was started on 2026-12-14
+     by the first cloud session, and shipped the same day in four commits: 22 experiments now ship, each complete
+     under the automatic player, with its fingerprint and no other shipped file changed (`status/S21-*.md`). The
+     browser looks followed (`../evidence/C3D_S21_PREP_LOOK_EVIDENCE.md`, `tools/look.cjs`), with two layout fixes.
+     Wave 1 is done. Package sessions started by the first cloud session, each with its own branch and pull request:
+     - round 1 and 2: S21-prep-board (#2), S21-prep-blender (the model pipeline runs in the cloud with bpy from
+       PyPI), S24-designs-1 (#3) and S22-library (#4);
+     - round 3, started 2026-12-14 13:00 UTC: S24-build-1 (limiting reactant and vinegar), S24-parts-1 (the general
+       calculating part and gaps G2 to G4), S24-designs-2 (candidates 2, 3, 12, 15, 18, 21) and S23-models-1 (the
+       14 catalogue items without a 3D model). Design batch 1 was taken as its notes recommend (DECISIONS).
+     - pull requests so far: #2 briefs and recipes; #3 design batch 1; #4 library page; #5 limiting reactant and
+       vinegar; #6 design batch 2; #7 parts G1 to G3 (G4 needs a runtime addition); #8 Blender in the cloud; #9 ten
+       new 3D models (six more being landed); #10 KHP, molar volume of hydrogen and Le Chatelier; #11 parts G6, G8
+       and G9 (G11 and the heated residue need shared code). Design batch 2 was taken as recommended (DECISIONS).
+     - round 5, started 2026-12-14 18:40 UTC after the usage limit reset: S24-build-3 (hydrate, baking soda, Le
+       Chatelier's cold trial) and S22-examples with S22-teacher-notes; S23-models-1 lands its six held models.
+       At most three sessions run at once, to spare the usage limit.
+     - Emil answered the shared-code questions on 2026-12-15 (`../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`,
+       "Emil's answers of 2026-12-15"). G11's two looks and the heated-residue settings are built, and so is G4's
+       runtime addition. Still open: ~~G4's Mix Two Solutions in a Calorimeter part, the next build package's first
+       job (runtime built 2026-12-15; `designs/gap-mix-solutions-calorimeter.md`)~~ (built 2026-12-24, below); and
+       the wave 5 candidates, each waiting for its design note (`designs/README.md`, Wave 5).
+     - Waiting on Emil, question A or B of 2026-12-25 (below): Titration Curve Analysis in 3D
+       (`designs/gap-titration-curve-analysis.md`; held from 3D meanwhile). Beer's Law Calibration plays in 3D from its
+       own 3D version. *The note's three questions are settled: question 2 answered by Emil on 2026-12-24 (the pH paper
+       atom, built), questions 1 and 3 taken as recommended under his standing instruction (titrate in the 250 mL
+       Erlenmeyer flask, with no change to `ring-stand-burette-receiver`; build an experiment from parts). What blocks
+       it now is the formal trial's model check, question A or B in the next entries.*
+     - **DONE 2026-12-24 (Emil's answers of that date, item 1: "Fix the hard-water volume like hard-water analysis").**
+       hard-water-demo's sample volume is fixed at its 20 mL default and off the setup page, as F2 did for
+       hard-water-analysis-3d (`567f53f`; `../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of
+       2026-12-24"). No longer open.
+     - **DONE 2026-12-24 (Emil's answers of that date, item 3: "Also build the calorimeter mixing part").** G4's
+       Mix Two Solutions in a Calorimeter is built (`d9e0b19`, `solution-mixing-3d`), and the Enthalpy of
+       Neutralization ships on it (`52c300d`; 30 experiments now ship). No longer open. Left from it: the cup is listed
+       as holding the acid and the base after mixing (renaming the product is shared code, not approved); the
+       design's CODATA values are still cited from memory; the Hess's law draft's reaction 3 can now use the part
+       (`../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of 2026-12-24", item 3).
+     - **DONE 2026-12-25 (Emil's answers of 2026-12-24, item 2, first half: "Go ahead with the titration curve
+       analysis pH paper atom").** The pH paper atom is built: the bench operation `dip-ph-paper` in shared code
+       (`52cf5ea`), the strip's 3D model, its colour on the bench and its dip (`36aaecf`), and the part Screen a
+       Solution with pH Paper (`b59c42c`, `ph-paper-screen-3d`; `designs/gap-ph-paper-atom.md`). No golden fingerprint
+       changed. Left from the first half: the chart's bands to be checked against the pages themselves (read from
+       search summaries; `../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of 2026-12-24", item 2).
+     - **Open, a question for Emil (A or B): the second half of item 2, Titration Curve Analysis in 3D, is not
+       built.** Its note's questions 1 and 3 are taken as recommended under Emil's standing instruction: titrate in the
+       250 mL Erlenmeyer flask, with no change to `ring-stand-burette-receiver`; build an experiment from parts (the
+       acid screened with Screen a Solution with pH Paper, the base with Screen the Titrant with pH Paper, then Record
+       an Indicator-Free pH Curve, a step recording the equivalence volume, and Calculate from Earlier Results). What
+       blocks it: `formal-ph-curve-3d` checks its model against `formalPhVolumeContexts` (`src/runtime/
+       titrationProcedure.ts`), which refuses CH3COOH at 0.099 M with Ka 1.753 × 10⁻⁵ (`curve-unknown-acid`); its only
+       weak-acid pairing is 0.08 M with Ka 1.8 × 10⁻⁵. A (recommended): add that one pairing, an addition to shared
+       code; B: titrate the trial's own 0.08 M acid, so the 3D numbers differ from the 2D's (equivalence 20.00 mL,
+       not 24.75 mL). Details and the runs: `designs/gap-titration-curve-analysis.md`, "Checked 2026-12-25".
+     - **DONE 2026-12-25 (the verifiers' findings on the work of 2026-12-24).** S1, S3 and C2: the pH paper part is
+       made in two forms, Screen a Solution with pH Paper (the analyte, the unknown acid) and Screen the Titrant with pH
+       Paper (`ph-paper-screen-titrant-3d`, 0.100 M sodium hydroxide), so the solution the strip reads and what the
+       beaker holds are chosen together and are no teacher's setting (`e1623d7`). C4: the dispenser lid's older chart
+       (pH 9 blue) is recorded, and no shipped bench has both the dispenser and a strip (same commit; *the lid remade
+       2026-12-25 in `24436f2`, below*). C3: Mix Two
+       Solutions in a Calorimeter measures its second solution in a cylinder of its own, and the Enthalpy of
+       Neutralization's bench has a second 100 mL cylinder (`195e477`; its fingerprint changed). C1 and C5: these
+       records. S2 is a question (next entry). *S2 fixed for the strip 2026-12-25 (`27456d1`; next entry).*
+     - **DONE 2026-12-25 for the strip (the verifiers' S2; `27456d1`), with no 2D edit.** The pH paper strip left
+       `v1EquipmentCatalog`, the list the 2D Teacher Studio's equipment list and the Studio assistant's search read: it
+       is defined in `threeDOnlyEquipmentExtension` (`src/equipment/catalog.ts`, within the pH paper approval), and
+       `equipmentById`, which the runtime, its validation and the 3D player read, adds it. `v1EquipmentCatalog` is
+       byte-identical to 07191f4's, and a test holds its ids to the base's. The 3D Studio's library and "Add equipment"
+       list read `studio3dEquipmentCatalog` (`src/studio3d/equipment3d/catalogue3d.ts`) and still offer it. Fidelity
+       review, "The verifiers' S2 of 2026-12-25".
+     - Open, a question left from S2: the 10 mL cylinder, the 125 mL Erlenmeyer flask and the 100 mL beaker (S15) are
+       still offered by those 2D lists, though they have no 2D picture. Moving them into `threeDOnlyEquipmentExtension`
+       would take them out of 2D's list as the strip was, but it changes 2D's list from the base, which no approval
+       covers. Should they move?
+     - **DONE 2026-12-25 (the verifiers' C4; `24436f2`).** The pH paper dispenser's lid prints the universal
+       indicator chart: a swatch for each whole pH from 0 to 14 with its number, each in its band's shade, which the
+       generator (`ph_paper.py`, `BANDS`) copies from `UNIVERSAL_INDICATOR_BANDS`. There are seven new print materials,
+       `pH chart red` to `pH chart purple`. The model was built with bpy 5.2.2 and its review render inspected; packs
+       4, 5, 7 and 8 validate. `phPaperLid.test.ts` holds the copy to the chart and the packed model to the copy. The
+       temporary test that kept the dispenser and a strip off the same bench is gone. No fingerprint changed.
+       Fidelity review, "The verifiers' C4 of 2026-12-25".
+     - **DONE 2026-12-25 (`27e9f7c`; Emil: "Make the bottle offer depend on the liquid").** A bottle with a contents
+       name printed on its model is offered for a job only when the job's liquid is that liquid, by substance identity
+       (`src/studio3d/chemistry/liquidNames.json`). The printed names come from the models: the registry's
+       `printedName`, read from each generator's `write_name`. The rule replaces every static `printedLabel`
+       exclusion. The five parts no longer offer the 500 mL distilled water bottle for their default liquids, and offer
+       it once the teacher names the liquid distilled or deionised water. The two titrations' "Rinse water" wash
+       bottles lost it too. The shipped rainbow's thiocyanate stock states its water and keeps its bottle (its
+       fingerprint changed). The Studio refuses to change a liquid that a printed bottle holds. Fidelity review,
+       "Emil's request of 2026-12-25".
 
   When this list is empty, stop and ask Emil for the next item.
 - **Open, but waiting on Emil or parked:** 5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20
@@ -120,19 +256,58 @@ before you build it.
 8. **Frictions carried over from S11 and S12** (fidelity review of S00-S20, section 3 item 9, 2026-11-27). Each slows
    a teacher or a student; none blocks. Details and where each fix belongs are in the repo's
    `evidence/C3D_S11_FRICTION.md` and `evidence/C3D_S12_GAPS.md`.
-   - S11 9: fields on the "Before you start" page keep the order they were ticked in; no move up or down.
-   - S11 11: no button puts a shelf item on the bench (item inspector, beside "Return to shelf").
-   - S11 12: making two values follow one field needs a trick (a part's Values section: "Same as a field").
-   - S11 13: a part's cards show only in the Flow view (cosmetic).
-   - S11 15: an unshared item seated on a holder lands on another part's holder (the composition,
-     `src/studio3d/experiment/`).
-   - S12 1-4: the parts library's hard-water titles; ids that keep the library's names; the sample named three
-     times; a mass by difference with no unit in the notebook.
-   - S12 6-9: no Notebook in the Studio's preview; guided mode does not point to the tongs or the scoop; the
-     notebook showed a balance reading to three decimals (addressed by the review's H5, `readingText.ts`); the step
-     card names the expected item by its kind, not its bench label.
-   - S12 10: a new experiment's id was set by hand at shipping (each new experiment now gets its own id, the
-     review's M1; shipping still sets the final id).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 9: fields on the "Before you
+     start" page keep the order they were ticked in; no move up or down. Each field now has up and down buttons
+     (`moveSetupField`).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 11: no button puts a shelf
+     item on the bench (item inspector, beside "Return to shelf"). A shelf item now shows "Put on the bench", which
+     leaves its spot to the bench's plan (`shelfItemToBench`).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 12: making two values follow
+     one field needs a trick (a part's Values section: "Same as a field"). The Values section now offers "Same as a
+     field on the page" (`followField`). S12 3 below is the Materials section's version and is not covered by this.
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 13: a part's cards show only
+     in the Flow view (cosmetic). The Starting bench view's inspector now lists the run order above the items
+     (`RunList`).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S11 15: an unshared item seated
+     on a holder lands on another part's holder (the composition, `src/studio3d/experiment/`). The composition now
+     orders the holders of a kind so the runtime's guess finds each item's own part's holder (`holders.ts`); no
+     shipped file changes, and the check warns when no order can do it.
+   - **DONE 2026-12-15 (Emil's answers of that date, item 5: "go with your recommendations").** The two parts are
+     renamed as recommended below; the parts library and each shipped experiment's `techniqueTitle` changed, no
+     golden fingerprint did. Asked 2026-12-14: S12 1: the parts library's hard-water titles. Renaming them changes shipped files (content, B4), so it needs your yes. **Question:** rename the two
+     generic parts? **Recommendation: yes,** in the 3D part modules only: in `scripts/practice3d/parts/precipitation.mjs`
+     the default of its `title` word, "Hard-Water Calcium Carbonate Precipitation", becomes "Precipitate in Portions
+     and Test for Completeness", and its description says "a reagent" for "sodium carbonate"; in `calculation.mjs`
+     "Calculate Hardness" becomes "Calculate from a Precipitate's Mass", and its description names hardness only as
+     the example. Then `npm run practice3d:build`. Students see nothing new, since each part in an experiment has its
+     own title; the parts library and each shipped experiment's `techniqueTitle` change. The 2D technique and the
+     atom registry keep their names.
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date): no change.** S12 2: ids that keep
+     the library's names. Nobody sees a part's id, and renaming one would mean rewriting every reference to it.
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 3: the sample named three
+     times. A material's change now carries to the later parts that hold the same liquid (`sameLiquidLater`).
+   - **DONE 2026-12-15 (Emil's answers of that date, item 5: "go with your recommendations").** The drying part's
+     step has `unit: "g"` and its comment is corrected; the golden fingerprints of the five experiments that dry a
+     precipitate changed (their composed definition and end state). Asked 2026-12-14: S12 4: a mass by difference
+     with no unit in the notebook. No shared code is needed: for this calculation the runtime writes the step's own `unit` parameter,
+     and the drying part's step has none (`reducer.ts`, the calculation's unit, `String(params.unit ?? "")`). Adding
+     it changes shipped files (the drying part, the parts library and the experiments that use it), so it needs your
+     yes. **Question:** give the drying part's "by difference" step `unit: "g"`? **Recommendation: yes,** on that
+     step in `scripts/practice3d/parts/drying.mjs`, correcting the comment there that says the reducer writes no
+     unit, then `npm run practice3d:build`. The notebook should then read "0.0121 g", not "0.0121 ".
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 6: no Notebook in the
+     Studio's preview. The preview toolbar now has Notebook and the controls help (`PreviewPanels`).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 7: guided mode does not point
+     to the tongs or the scoop. The Bench list now marks both "needed now", and the beacon leads to the tongs while
+     they are on the shelf (`stepToolDefinitionIds`, `handlingToolId`).
+   - **DONE before this session (the fidelity review's H5).** S12 8: the notebook showed a balance reading to three
+     decimals (addressed by the review's H5, `readingText.ts`: a reading keeps the places it was taken to).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 9: the step card names the
+     expected item by its kind, not its bench label. It now names the item the step names, or the only one of its
+     kind, by its label (`endpoint` in `stepRules.ts`).
+   - **DONE 2026-12-14 (first cloud session; `DECISIONS.md` row of that date).** S12 10: a new experiment's id was
+     set by hand at shipping (each new experiment now gets its own id, the review's M1; shipping still sets the final
+     id). "About this experiment" now has an Id field and "Use the title" (`setExperimentId`).
 
 ### Added 2026-11-29: left after the fidelity review and the test triage
 

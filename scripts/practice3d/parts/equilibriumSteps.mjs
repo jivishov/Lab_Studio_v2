@@ -25,6 +25,8 @@ export const SOLID = "solid-reagent-1";
 export const TUBE = "trial-tube-1";
 export const REAGENT = "stress-reagent-1";
 export const BATH = "hot-bath-1";
+/** Cool an Equilibrium Mixture's bath (S24-parts-2, G8). */
+export const COLD_BATH = "cold-bath-1";
 export const THERMOMETER = "thermometer-1";
 export const SYRINGE = "syringe-1";
 export const NAIL = "locking-nail-1";
@@ -165,8 +167,8 @@ export const reagentStress = (label, target, targetKind, description) => ({
   node: node("add-reagent", label, description),
 });
 
-/** Put the thermometer by the bath for checking it (`place-thermometer`). */
-export const placeThermometer = () => ({
+/** Put the thermometer by the bath for checking it (`place-thermometer`); `bath` is the bath's item (G8, the cold bath). */
+export const placeThermometer = (bath = BATH) => ({
   action: action("place-thermometer", "place", "Put the thermometer in the bath", {
     equipmentInstanceId: THERMOMETER,
     equipmentDefinitionId: "thermometer",
@@ -179,7 +181,7 @@ export const placeThermometer = () => ({
     success: "The thermometer is ready for checking the bath.",
   }),
   node: node("place-thermometer", "Put the thermometer in the bath",
-    `Set the {{item.${THERMOMETER}}} on the bench by the {{item.${BATH}}} so you can check the bath's temperature.`),
+    `Set the {{item.${THERMOMETER}}} on the bench by the {{item.${bath}}} so you can check the bath's temperature.`),
 });
 
 /** Stand the test tube in the hot bath (`stress-cobalt-hot`); the tube's mixture turns the set colour. */
@@ -199,6 +201,30 @@ export const heatInBath = () => ({
   }),
   node: node("heat-in-bath", "Stand the test tube in the hot water bath",
     `Stand the {{item.${TUBE}}} in the {{item.${BATH}}} and watch its colour. {{word.stressNote}}`),
+});
+
+/**
+ * Stand the test tube in a cold bath (S24-parts-2, 2026-12-14; gap G8 of the second design batch,
+ * `plan/designs/le-chatelier-cobalt-chloride.md`): the hot bath's step with the bath named by the sheet's word
+ * (`{{word.bath}}`, "ice-water bath" by default). As in the hot bath, the runtime's stress takes the colour from the
+ * part's settings and sets no temperature.
+ */
+export const coolInBath = () => ({
+  action: action("cool-in-bath", "stressEquilibrium", "Stand the test tube in the {{word.bath}}", {
+    sourceDefinitionId: "test-tube",
+    sourceInstanceId: TUBE,
+    targetDefinitionId: "beaker-250ml",
+    targetInstanceId: COLD_BATH,
+    ...stressResult(TUBE, "test-tube"),
+  }, {
+    atomId: "atom.stressEquilibrium.thermal-stress",
+    evidence: ["observation"],
+    interaction: { type: "placeInInstrument", sourceDefinitionId: "test-tube", targetDefinitionId: "beaker-250ml", stationId: "beaker-250ml" },
+    roles: { "equilibrium-vessel": "test-tube", "thermal-bath": "beaker-250ml", "immersed-probe-instrument": "thermometer" },
+    success: "The tube is in the {{word.bath}} and the colour is seen.",
+  }),
+  node: node("cool-in-bath", "Stand the test tube in the {{word.bath}}",
+    `Stand the {{item.${TUBE}}} in the {{item.${COLD_BATH}}} and watch its colour. {{word.stressNote}}`),
 });
 
 /** A learner's record in the notebook: a choice, or their own words (`options` left out). */

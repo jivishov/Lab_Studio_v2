@@ -1,0 +1,49 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "marble-chips",
+  "model": "marble-chips.glb",
+  "thumbnail": "thumbs/marble-chips.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "circle",
+      "radius": 25.8
+    },
+    "grip": {
+      "heightMm": 8.0
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -19.79,
+        -20.09,
+        0.0
+      ],
+      "max": [
+        23.76,
+        17.12,
+        15.15
+      ]
+    },
+    "triangles": 822,
+    "materials": [
+      "Marble calcite"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/marble_chips.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "ced65d102b208f0290ea7d816b3d4328e76c3f401541b4576479fcd5bfbd92ad",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "magnetic-stir-bar",
+  "model": "magnetic-stir-bar.glb",
+  "thumbnail": "thumbs/magnetic-stir-bar.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 25.4,
+      "depth": 8.6
+    },
+    "grip": {
+      "heightMm": 3.95
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -12.7,
+        -4.3,
+        0.0
+      ],
+      "max": [
+        12.7,
+        4.3,
+        8.6
+      ]
+    },
+    "triangles": 1920,
+    "materials": [
+      "Polypropylene rack white"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/magnetic_stir_bar.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "e23f1fbcc7e17ebdf7d451a169af35c146a9a3f26395f8d665dc523f4458da75",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

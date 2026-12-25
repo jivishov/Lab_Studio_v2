@@ -1,4 +1,4 @@
-import { action, emptyContents, item, node, printedLabel, tooSmall } from "../common.mjs";
+import { action, emptyContents, item, node, tooSmall } from "../common.mjs";
 
 /**
  * Steps the two calorimetry parts share (S19 pack 9, temperature and time, 2026-11-26, C57): Find a Calorimeter's
@@ -44,10 +44,10 @@ export const sharedJobs = [
   { itemId: PLATE, label: "the hot plate stirrer" },
   { itemId: THERMOMETER, label: "the probe thermometer" },
   { itemId: CYLINDER, label: "the cylinder the water is measured in" },
-  // The bottle starts with a fixed 250 mL, so the smaller kinds are left out, and a bottle printed with another
-  // liquid's name cannot hold the water (the fidelity review of S00-S20, H3).
-  { itemId: WATER, label: "the bottle of distilled water", excludes: [printedLabel("propanol-bottle", "2-Propanol"),
-    ...[["dropper-bottle", 30], ["sample-bottle", 125], ["volumetric-flask", 100]].map(([kind, holdsMl]) => tooSmall(kind, holdsMl, "the bottle starts with 250 mL of water"))] },
+  // The bottle starts with a fixed 250 mL, so the smaller kinds are left out (the fidelity review of S00-S20, H3). A
+  // bottle printed with another liquid's name cannot hold the water: the printed-name rule leaves it out (2026-12-25).
+  { itemId: WATER, label: "the bottle of distilled water",
+    excludes: [["dropper-bottle", 30], ["sample-bottle", 125], ["volumetric-flask", 100]].map(([kind, holdsMl]) => tooSmall(kind, holdsMl, "the bottle starts with 250 mL of water")) },
   { itemId: SINK, label: "the sink the used water goes down" },
 ];
 
@@ -63,19 +63,26 @@ export const waterSlots = [
   { id: "waterTemperatureC", valueType: "number", required: true },
 ];
 
-/** Measure the water in the cylinder (`measurementId` keeps the volume for the calculations). */
-export const measureWater = (id, label, measurementId) => ({
+/**
+ * Measure the water in the cylinder (`measurementId` keeps the volume for the calculations). `liquid` names what is
+ * measured (S24-parts-2, G9: Measure a Temperature Change on Dissolving names its liquid); the calibration's is water.
+ * `from` measures from another bottle, to another line (Emil's answers of 2026-12-24, item 3: Mix Two Solutions in a
+ * Calorimeter measures its two solutions from their own bottles), and into another cylinder (`target`; the verifiers'
+ * C3 of 2026-12-25: its second solution has a cylinder of its own); without it the step is as it shipped.
+ */
+export const measureWater = (id, label, measurementId, liquid = "water",
+  { source = WATER, sourceKind = "distilled-water-bottle", volumeMl = "{{config.waterVolumeMl}}", target = CYLINDER } = {}) => ({
   ...action(id, "measureVolume", label, {
-    sourceInstanceId: WATER,
-    targetInstanceId: CYLINDER,
+    sourceInstanceId: source,
+    targetInstanceId: target,
     measurementId,
   }, {
     atomId: "atom.measure.variable-volume",
-    interaction: { type: "pourInto", sourceDefinitionId: "distilled-water-bottle", targetDefinitionId: "graduated-cylinder" },
-    roles: { "variable-volume-measuring-device": "graduated-cylinder", "liquid-source": "distilled-water-bottle" },
-    success: "The water is measured.",
+    interaction: { type: "pourInto", sourceDefinitionId: sourceKind, targetDefinitionId: "graduated-cylinder" },
+    roles: { "variable-volume-measuring-device": "graduated-cylinder", "liquid-source": sourceKind },
+    success: `The ${liquid} is measured.`,
   }),
-  volume: { source: "literal", valueMl: "{{config.waterVolumeMl}}" },
+  volume: { source: "literal", valueMl: volumeMl },
 });
 
 /** Pour a measured portion from `source` into `target`; `extra` adds parameters (the mixing's calorimeter constant). */
@@ -93,7 +100,7 @@ export const pourMeasured = (id, label, source, sourceKind, target, targetKind, 
   volume: { source: "measurement", referenceId: measurementId },
 });
 
-export const thermometerIn = (id = "thermometer-in") => action(id, "place", "Put the probe in through the cover", {
+export const thermometerIn = (id = "thermometer-in", liquid = "water") => action(id, "place", "Put the probe in through the cover", {
   equipmentDefinitionId: PROBE_KIND,
   equipmentInstanceId: THERMOMETER,
   targetDefinitionId: CAL_KIND,
@@ -104,11 +111,11 @@ export const thermometerIn = (id = "thermometer-in") => action(id, "place", "Put
   atomId: "atom.place.assemble-calorimeter",
   interaction: { type: "snapIntoTarget", sourceDefinitionId: PROBE_KIND, targetDefinitionId: CAL_KIND, snapZoneId: "foam-cup-calorimeter-probe-hole" },
   roles: { "calorimeter-vessel": CAL_KIND, "immersed-probe-instrument": PROBE_KIND },
-  success: "The probe's tip is in the water, clear of the cup's wall and floor.",
+  success: `The probe's tip is in the ${liquid}, clear of the cup's wall and floor.`,
 });
 
-export const thermometerInNode = (id = "thermometer-in") => node(id, "Put the probe in",
-  `Push the {{noun.${THERMOMETER}}} through the hole in the cover until its tip is in the water, clear of the cup's wall and floor.`);
+export const thermometerInNode = (id = "thermometer-in", liquid = "water") => node(id, "Put the probe in",
+  `Push the {{noun.${THERMOMETER}}} through the hole in the cover until its tip is in the ${liquid}, clear of the cup's wall and floor.`);
 
 /** Read the probe in `vessel` and keep what it shows, as `kind` evidence (stable, or the extreme of a curve). */
 export const readTemperature = (id, label, vessel, vesselKind, evidenceId, kind, extra = {}, atomId = "atom.observe.read-immersed-probe") =>

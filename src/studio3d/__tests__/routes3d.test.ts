@@ -23,6 +23,11 @@ describe("Lab Studio 3D routes", () => {
     }
   });
 
+  it("opens the 3D experiment that plays in place of a 2D technique, so the 2D file is never read (2026-12-25)", () => {
+    expect(parseStudio3DRoute(["technique", "titration-curve-analysis"])).toEqual({ view: "play", labId: "titration-curve-analysis-3d" });
+    expect(parseStudio3DRoute(["technique", "beers-law-calibration"])).toEqual({ view: "technique", techniqueId: "beers-law-calibration" });
+  });
+
   it("falls back to the 3D home for unknown or incomplete paths", () => {
     expect(parseStudio3DRoute([])).toEqual({ view: "home" });
     expect(parseStudio3DRoute(["unknown"])).toEqual({ view: "home" });

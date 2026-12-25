@@ -1,0 +1,698 @@
+{
+  "id": "enthalpy-of-neutralization",
+  "title": "Enthalpy of Neutralization",
+  "description": "Calibrate a foam cup calorimeter, mix 50.0 mL of 1.00 M hydrochloric acid with 50.0 mL of 1.00 M sodium hydroxide in it, record the temperature rise, and work out the enthalpy change per mole of water formed.",
+  "audience": "Introductory chemistry students",
+  "learningGoals": [
+    "Find a calorimeter's heat capacity",
+    "Measure a temperature rise on mixing an acid and a base",
+    "Work out the heat taken in by the solution and the cup",
+    "Work out the enthalpy of neutralization in kJ/mol"
+  ],
+  "safetyNotes": [
+    "Wear eye protection and gloves.",
+    "Sodium hydroxide at 1.00 M is corrosive: it can burn skin and damage eyes. Hydrochloric acid at 1.00 M can irritate skin and damage eyes. Rinse any splash with plenty of water and tell your teacher.",
+    "The hot plate and the hot water burn: touch only the knobs, and lift the hot beaker with a beaker holder.",
+    "Wipe up spills at once.",
+    "The mixture is salt water: pour it down the sink with plenty of water, as your teacher directs."
+  ],
+  "equipment": [
+    "foam-cup-calorimeter",
+    "hot-plate-stirrer",
+    "lab-sink",
+    "probe-thermometer",
+    "graduated-cylinder",
+    "beaker-150ml",
+    "distilled-water-bottle",
+    "reagent-bottle"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "calorimeter-1",
+        "definitionId": "foam-cup-calorimeter",
+        "label": "Foam cup calorimeter",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "hot-plate-stirrer-1",
+        "definitionId": "hot-plate-stirrer",
+        "label": "Hot plate stirrer",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "lab-sink-1",
+        "definitionId": "lab-sink",
+        "label": "Sink",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "probe-thermometer-1",
+        "definitionId": "probe-thermometer",
+        "label": "Probe thermometer",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder",
+        "label": "Graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "graduated-cylinder-2",
+        "definitionId": "graduated-cylinder",
+        "label": "Second graduated cylinder",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "beaker-150ml-1",
+        "definitionId": "beaker-150ml",
+        "label": "150 mL beaker",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "water-bottle-1",
+        "definitionId": "distilled-water-bottle",
+        "label": "Distilled water",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "Distilled water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500,
+          "temperatureC": 20
+        }
+      },
+      {
+        "id": "acid-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "1.00 M hydrochloric acid",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "1.00 M hydrochloric acid",
+          "solutes": [
+            {
+              "id": "hydrochloric-acid",
+              "label": "Hydrochloric acid",
+              "amount": 0.25,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 250,
+          "concentration": {
+            "value": 1,
+            "unit": "M"
+          },
+          "temperatureC": 20
+        }
+      },
+      {
+        "id": "base-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "1.00 M sodium hydroxide",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "1.00 M sodium hydroxide",
+          "solutes": [
+            {
+              "id": "sodium-hydroxide",
+              "label": "Sodium hydroxide",
+              "amount": 0.25,
+              "unit": "mol"
+            }
+          ],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 250,
+          "concentration": {
+            "value": 1,
+            "unit": "M"
+          },
+          "temperatureC": 20
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "safety-ppe",
+      "verb": "observe",
+      "label": "Put on goggles and gloves",
+      "parameters": {
+        "note": "Goggles and gloves go on before you pour the acid or the base. Both are 1.00 M: the sodium hydroxide can burn skin, and both can damage eyes.",
+        "tag": "safety-ppe-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put on goggles and gloves: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Put on goggles and gloves recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "safety-ppe-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "safety-ppe-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clean-up",
+      "verb": "observe",
+      "label": "Clean up",
+      "parameters": {
+        "note": "The mixture is salt water. Pour it down the sink with plenty of water, as your teacher directs, and rinse the cup.",
+        "tag": "clean-up-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Clean up: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Clean up recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "clean-up-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "clean-up-recorded"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "safety-ppe-node",
+    "nodes": [
+      {
+        "id": "safety-ppe-node",
+        "type": "observation",
+        "title": "Put on goggles and gloves",
+        "description": "Goggles and gloves go on before you pour the acid or the base. Both are 1.00 M: the sodium hydroxide can burn skin, and both can damage eyes.",
+        "actionId": "safety-ppe",
+        "config": {},
+        "validation": [
+          {
+            "id": "safety-ppe-node-done",
+            "type": "notebookEntry",
+            "label": "Put on goggles and gloves was completed.",
+            "notebookTag": "safety-ppe-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put on goggles and gloves complete.",
+          "retry": "Review Put on goggles and gloves and try again."
+        }
+      },
+      {
+        "id": "clean-up-node",
+        "type": "observation",
+        "title": "Clean up",
+        "description": "The mixture is salt water. Pour it down the sink with plenty of water, as your teacher directs, and rinse the cup.",
+        "actionId": "clean-up",
+        "config": {},
+        "validation": [
+          {
+            "id": "clean-up-node-done",
+            "type": "notebookEntry",
+            "label": "Clean up was completed.",
+            "notebookTag": "clean-up-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Clean up complete.",
+          "retry": "Review Clean up and try again."
+        }
+      }
+    ],
+    "edges": []
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "calibrate",
+      "techniqueId": "calorimeter-calibration-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "water-bottle-1",
+                "definitionId": "distilled-water-bottle",
+                "instanceId": "water-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "beaker-150ml-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "beaker-150ml-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              },
+              {
+                "sourceInstanceId": "beaker-150ml-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "beaker-150ml-1"
+              }
+            ]
+          },
+          "calorimeter-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "probe-thermometer-1",
+                "definitionId": "probe-thermometer",
+                "instanceId": "probe-thermometer-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              },
+              {
+                "sourceInstanceId": "beaker-150ml-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "beaker-150ml-1"
+              }
+            ]
+          },
+          "heated-liquid-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "beaker-150ml-1",
+                "definitionId": "beaker-150ml",
+                "instanceId": "beaker-150ml-1"
+              }
+            ]
+          },
+          "heating-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "hot-plate-stirrer-1",
+                "definitionId": "hot-plate-stirrer",
+                "instanceId": "hot-plate-stirrer-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "waterVolumeMl": 50,
+          "waterTemperatureC": 20,
+          "calorimeterConstantJPerC": 25
+        }
+      }
+    },
+    {
+      "instanceId": "neutralize",
+      "techniqueId": "solution-mixing-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "calorimeter-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "stirring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "hot-plate-stirrer-1",
+                "definitionId": "hot-plate-stirrer",
+                "instanceId": "hot-plate-stirrer-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "second-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-2"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "first-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "acid-bottle-1"
+              },
+              {
+                "sourceInstanceId": "second-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "base-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-1"
+              },
+              {
+                "sourceInstanceId": "second-cylinder-1",
+                "definitionId": "graduated-cylinder",
+                "instanceId": "graduated-cylinder-2"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "probe-thermometer-1",
+                "definitionId": "probe-thermometer",
+                "instanceId": "probe-thermometer-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "calorimeter-1",
+                "definitionId": "foam-cup-calorimeter",
+                "instanceId": "calorimeter-1"
+              }
+            ]
+          },
+          "waste-drain": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "lab-sink-1",
+                "definitionId": "lab-sink",
+                "instanceId": "lab-sink-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "firstVolumeMl": 50,
+          "secondVolumeMl": 50,
+          "solutionTemperatureC": 20,
+          "idealExtremeC": 26.3,
+          "extremeKind": "peak",
+          "responseSeed": 12,
+          "seriesLabel": "Temperature, acid and base",
+          "calorimeterConstantCalculationId": "calibrate--calorimeter-constant"
+        }
+      }
+    },
+    {
+      "instanceId": "enthalpy",
+      "techniqueId": "result-calculation-3d_b67cb791",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "firstCalculationId": "neutralize--reaction-heat",
+          "calculationTolerance": 0.5
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "safety-ppe-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "safety-ppe-node-to-calibrate",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "safety-ppe-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "calibrate",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "calibrate-to-neutralize",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "calibrate",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "neutralize",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "neutralize-to-enthalpy",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "neutralize",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "enthalpy",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "enthalpy-to-clean-up-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "enthalpy",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "clean-up-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

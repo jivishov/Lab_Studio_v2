@@ -1,0 +1,187 @@
+{
+  "id": "equivalence-volume-3d",
+  "title": "Read the Equivalence Volume off a pH Curve",
+  "learningGoal": "Find the equivalence point of a recorded pH curve, the middle of its steepest rise, and record the titrant volume there.",
+  "requiredEquipment": [],
+  "initialState": {
+    "equipment": []
+  },
+  "actions": [
+    {
+      "id": "record-equivalence-volume",
+      "verb": "record",
+      "label": "Record the equivalence volume",
+      "parameters": {
+        "measurementId": "equivalence-volume",
+        "label": "Equivalence volume",
+        "unit": "mL",
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "Equivalence volume identified from the recorded curve (mL)",
+        "inputRequired": true,
+        "inputMin": 0,
+        "inputMinExclusive": true,
+        "inputMax": 50,
+        "inputStep": 0.01,
+        "studentValueRequired": true
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Record the equivalence volume: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The equivalence volume is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "record",
+        "notebook"
+      ]
+    }
+  ],
+  "process": {
+    "startNodeId": "record-equivalence-volume-node",
+    "nodes": [
+      {
+        "id": "record-equivalence-volume-node",
+        "type": "observation",
+        "title": "Record the equivalence volume",
+        "description": "Find the steepest rise on your pH curve, where the pH changes most for each millilitre of titrant added, and read the titrant volume at its middle. Record that volume to 0.01 mL.",
+        "actionId": "record-equivalence-volume",
+        "config": {},
+        "validation": [
+          {
+            "id": "record-equivalence-volume-node-done",
+            "type": "measurementRecorded",
+            "label": "Record the equivalence volume was recorded.",
+            "measurementId": "equivalence-volume"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Record the equivalence volume complete.",
+          "retry": "Review Record the equivalence volume and try again."
+        }
+      }
+    ],
+    "edges": []
+  },
+  "successCriteria": [
+    {
+      "id": "equivalence-volume-3d-success",
+      "type": "actionEvidence",
+      "label": "Action record-equivalence-volume was completed.",
+      "actionId": "record-equivalence-volume"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "titration",
+      "acid-base",
+      "ph-curve"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "record-equivalence-volume-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "record-equivalence-volume-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [],
+    "modelSlots": [],
+    "configurationSlots": [],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "equivalence-volume",
+        "kind": "measurement",
+        "actionId": "record-equivalence-volume",
+        "referenceId": "equivalence-volume"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "equivalence-volume"
+      ],
+      "requiredValidationRuleIds": [
+        "equivalence-volume-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "record-equivalence-volume",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

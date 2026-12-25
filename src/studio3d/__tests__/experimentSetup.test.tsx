@@ -10,10 +10,12 @@ import type { ExperimentController } from "../studio/experiment/useExperimentDra
 /**
  * The experiment's "Before you start" page in the Studio, as a teacher rebuilding the shipped hard-water experiment by
  * hand needed it (stage S11 of the composable 3D plan, 2026-11-11): the worksheet's own words and limits for each
- * field, and the rules the page checks. It is drawn from the shipped experiment; each change is caught as the document it would make, or the reason
- * it was refused.
+ * field, and the rules the page checks. It is drawn from a shipped experiment; each change is caught as the document it would make, or the reason
+ * it was refused. Since Emil's answers of 2026-12-24 (item 1) hard water's sample volume is fixed and off its page,
+ * so the page drawn is Precipitate and Filter Calcium Carbonate's, which hard water's first four parts repeat with
+ * the sample volume and the two rules it had.
  */
-const shipped = JSON.parse(readFileSync(join(process.cwd(), "public", "labs-3d", "documents", "hard-water-demo.json"), "utf8")) as ExperimentDocument;
+const shipped = JSON.parse(readFileSync(join(process.cwd(), "public", "labs-3d", "documents", "intro-filtration-demo.json"), "utf8")) as ExperimentDocument;
 
 /** A stand-in for the experiment controller: the document, and each change asked of it, kept or refused. */
 const controllerFor = (document: ExperimentDocument) => {

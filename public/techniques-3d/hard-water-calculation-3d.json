@@ -1,6 +1,6 @@
 {
   "id": "hard-water-calculation-3d",
-  "title": "Calculate Hardness",
+  "title": "Calculate from a Precipitate's Mass",
   "learningGoal": "Calculate a water sample's hardness in mg/L as CaCO3 from the precipitate's mass and the sample's volume.",
   "requiredEquipment": [
     "graduated-cylinder-25ml",

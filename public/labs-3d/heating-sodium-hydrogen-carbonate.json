@@ -1,0 +1,828 @@
+{
+  "id": "heating-sodium-hydrogen-carbonate",
+  "title": "Which Equation Describes Heating Sodium Hydrogen Carbonate?",
+  "description": "Heat a weighed sample of sodium hydrogen carbonate (baking soda) to constant mass, and use the mass of solid left to decide which of three balanced equations describes the reaction.",
+  "audience": "Introductory chemistry students",
+  "learningGoals": [
+    "Heat a solid to constant mass safely, with the lid askew and tongs for the hot crucible",
+    "Predict the mass of solid each balanced equation would leave from a given sample",
+    "Compare the measured mass with the predictions and choose the equation the evidence supports"
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles.",
+    "Heat with the lid askew: the solid gives off carbon dioxide and steam.",
+    "Move the hot crucible only with crucible tongs, cool it on the heat-safe pad, and never put it on the balance warm.",
+    "The white solid left irritates the eyes: keep it in its labelled beaker, as your teacher directs."
+  ],
+  "equipment": [
+    "heat-safe-pad",
+    "analytical-balance",
+    "crucible-with-lid",
+    "small-vial",
+    "ring-stand",
+    "clay-triangle",
+    "bunsen-burner",
+    "crucible-tongs",
+    "beaker-250ml"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "heat-safe-pad-1",
+        "definitionId": "heat-safe-pad",
+        "label": "Heat-safe pad",
+        "location": "workbench",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analytical-balance-a",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance A",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analytical-balance-b",
+        "definitionId": "analytical-balance",
+        "label": "Analytical balance B",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "crucible-1",
+        "definitionId": "crucible-with-lid",
+        "label": "Crucible with lid",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "sample-vial-1",
+        "definitionId": "small-vial",
+        "label": "Sodium hydrogen carbonate",
+        "location": "shelf",
+        "contents": {
+          "kind": "solid",
+          "label": "Sodium hydrogen carbonate",
+          "solutes": [
+            {
+              "id": "sodium-bicarbonate",
+              "label": "Sodium hydrogen carbonate",
+              "amount": 2.5,
+              "unit": "g"
+            }
+          ],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "powder",
+          "massG": 2.5
+        }
+      },
+      {
+        "id": "ring-stand-1",
+        "definitionId": "ring-stand",
+        "label": "Ring stand",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "clay-triangle-1",
+        "definitionId": "clay-triangle",
+        "label": "Clay triangle",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "bunsen-burner-1",
+        "definitionId": "bunsen-burner",
+        "label": "Bunsen burner",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "crucible-tongs-1",
+        "definitionId": "crucible-tongs",
+        "label": "Crucible tongs",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "unused-sample-recovery-1",
+        "definitionId": "beaker-250ml",
+        "label": "Unused Sample — unheated",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "heated-product-recovery-1",
+        "definitionId": "beaker-250ml",
+        "label": "Product Made from Heating Samples",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "put-on-goggles",
+      "verb": "observe",
+      "label": "Put on your eye protection",
+      "parameters": {
+        "note": "Put on splash-proof goggles before you start.",
+        "tag": "put-on-goggles-recorded",
+        "inputMode": "choice",
+        "inputLabel": "Eye protection",
+        "inputOptions": [
+          "Goggles on"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put on your eye protection: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Put on your eye protection recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "put-on-goggles-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "put-on-goggles-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "predict-masses",
+      "verb": "observe",
+      "label": "Predict the mass each equation leaves",
+      "parameters": {
+        "note": "For a 2.000 g sample, work out the mass of solid each equation would leave. NaHCO3 84.007 g/mol, Na2CO3 105.988 g/mol, NaOH 39.997 g/mol, Na2O 61.979 g/mol. A: 2 NaHCO3(s) → Na2CO3(s) + H2O(g) + CO2(g); B: NaHCO3(s) → NaOH(s) + CO2(g); C: 2 NaHCO3(s) → Na2O(s) + H2O(g) + 2 CO2(g).",
+        "tag": "predict-masses-recorded",
+        "inputMode": "text",
+        "inputLabel": "The mass each equation predicts"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Predict the mass each equation leaves: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Predict the mass each equation leaves recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "predict-masses-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "predict-masses-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "predict-equation",
+      "verb": "observe",
+      "label": "Choose your prediction",
+      "parameters": {
+        "note": "Which equation do you expect the evidence to support?",
+        "tag": "predict-equation-recorded",
+        "inputMode": "choice",
+        "inputLabel": "Your prediction",
+        "inputOptions": [
+          "A: 2 NaHCO3(s) → Na2CO3(s) + H2O(g) + CO2(g)",
+          "B: NaHCO3(s) → NaOH(s) + CO2(g)",
+          "C: 2 NaHCO3(s) → Na2O(s) + H2O(g) + 2 CO2(g)"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Choose your prediction: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Choose your prediction recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "predict-equation-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "predict-equation-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "choose-equation",
+      "verb": "observe",
+      "label": "Choose the equation",
+      "parameters": {
+        "note": "Compare your percent with each equation's prediction: A leaves 63.1 %, B 47.6 % and C 36.9 % of the sample. Which equation does your evidence support?",
+        "tag": "choose-equation-recorded",
+        "inputMode": "choice",
+        "inputLabel": "The equation the evidence supports",
+        "inputOptions": [
+          "A: 2 NaHCO3(s) → Na2CO3(s) + H2O(g) + CO2(g)",
+          "B: NaHCO3(s) → NaOH(s) + CO2(g)",
+          "C: 2 NaHCO3(s) → Na2O(s) + H2O(g) + 2 CO2(g)"
+        ]
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Choose the equation: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Choose the equation recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "choose-equation-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "choose-equation-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "explain",
+      "verb": "observe",
+      "label": "Explain your choice",
+      "parameters": {
+        "note": "Say how far your result is from the equation you chose, and why it is not exactly the same.",
+        "tag": "explain-recorded",
+        "inputMode": "text",
+        "inputLabel": "Your explanation"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Explain your choice: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Explain your choice recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "explain-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "explain-recorded"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "put-on-goggles-node",
+    "nodes": [
+      {
+        "id": "put-on-goggles-node",
+        "type": "observation",
+        "title": "Put on your eye protection",
+        "description": "Put on splash-proof goggles before you start.",
+        "actionId": "put-on-goggles",
+        "config": {},
+        "validation": [
+          {
+            "id": "put-on-goggles-node-done",
+            "type": "notebookEntry",
+            "label": "Put on your eye protection was completed.",
+            "notebookTag": "put-on-goggles-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put on your eye protection complete.",
+          "retry": "Review Put on your eye protection and try again."
+        }
+      },
+      {
+        "id": "predict-masses-node",
+        "type": "observation",
+        "title": "Predict the mass each equation leaves",
+        "description": "For a 2.000 g sample, work out the mass of solid each equation would leave. NaHCO3 84.007 g/mol, Na2CO3 105.988 g/mol, NaOH 39.997 g/mol, Na2O 61.979 g/mol. A: 2 NaHCO3(s) → Na2CO3(s) + H2O(g) + CO2(g); B: NaHCO3(s) → NaOH(s) + CO2(g); C: 2 NaHCO3(s) → Na2O(s) + H2O(g) + 2 CO2(g).",
+        "actionId": "predict-masses",
+        "config": {},
+        "validation": [
+          {
+            "id": "predict-masses-node-done",
+            "type": "notebookEntry",
+            "label": "Predict the mass each equation leaves was completed.",
+            "notebookTag": "predict-masses-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Predict the mass each equation leaves complete.",
+          "retry": "Review Predict the mass each equation leaves and try again."
+        }
+      },
+      {
+        "id": "predict-equation-node",
+        "type": "observation",
+        "title": "Choose your prediction",
+        "description": "Which equation do you expect the evidence to support?",
+        "actionId": "predict-equation",
+        "config": {},
+        "validation": [
+          {
+            "id": "predict-equation-node-done",
+            "type": "notebookEntry",
+            "label": "Choose your prediction was completed.",
+            "notebookTag": "predict-equation-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Choose your prediction complete.",
+          "retry": "Review Choose your prediction and try again."
+        }
+      },
+      {
+        "id": "choose-equation-node",
+        "type": "observation",
+        "title": "Choose the equation",
+        "description": "Compare your percent with each equation's prediction: A leaves 63.1 %, B 47.6 % and C 36.9 % of the sample. Which equation does your evidence support?",
+        "actionId": "choose-equation",
+        "config": {},
+        "validation": [
+          {
+            "id": "choose-equation-node-done",
+            "type": "notebookEntry",
+            "label": "Choose the equation was completed.",
+            "notebookTag": "choose-equation-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Choose the equation complete.",
+          "retry": "Review Choose the equation and try again."
+        }
+      },
+      {
+        "id": "explain-node",
+        "type": "observation",
+        "title": "Explain your choice",
+        "description": "Say how far your result is from the equation you chose, and why it is not exactly the same.",
+        "actionId": "explain",
+        "config": {},
+        "validation": [
+          {
+            "id": "explain-node-done",
+            "type": "notebookEntry",
+            "label": "Explain your choice was completed.",
+            "notebookTag": "explain-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Explain your choice complete.",
+          "retry": "Review Explain your choice and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "put-on-goggles-node",
+        "to": "predict-masses-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "predict-masses-node",
+        "to": "predict-equation-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      },
+      {
+        "from": "choose-equation-node",
+        "to": "explain-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "heat-bicarbonate",
+      "techniqueId": "heat-to-constant-mass-3d_b1ff7379",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "balance-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analytical-balance-a",
+                "definitionId": "analytical-balance",
+                "instanceId": "analytical-balance-a"
+              }
+            ]
+          },
+          "weighed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-1"
+              }
+            ]
+          },
+          "solid-reagent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "working-sample-portion-1",
+                "definitionId": "small-vial",
+                "instanceId": "sample-vial-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-1"
+              }
+            ]
+          },
+          "recovery-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "unused-sample-recovery-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "unused-sample-recovery-1"
+              },
+              {
+                "sourceInstanceId": "heated-product-recovery-1",
+                "definitionId": "beaker-250ml",
+                "instanceId": "heated-product-recovery-1"
+              }
+            ]
+          },
+          "thermal-support": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ring-stand-1",
+                "definitionId": "ring-stand",
+                "instanceId": "ring-stand-1"
+              },
+              {
+                "sourceInstanceId": "clay-triangle-1",
+                "definitionId": "clay-triangle",
+                "instanceId": "clay-triangle-1"
+              }
+            ]
+          },
+          "thermal-heating-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "bunsen-burner-1",
+                "definitionId": "bunsen-burner",
+                "instanceId": "bunsen-burner-1"
+              }
+            ]
+          },
+          "dried-assembly": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-with-lid-1",
+                "definitionId": "crucible-with-lid",
+                "instanceId": "crucible-1"
+              }
+            ]
+          },
+          "cooling-surface": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "heat-safe-pad-1",
+                "definitionId": "heat-safe-pad",
+                "instanceId": "heat-safe-pad-1"
+              }
+            ]
+          },
+          "cooling-tool": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "crucible-tongs-1",
+                "definitionId": "crucible-tongs",
+                "instanceId": "crucible-tongs-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "crucibleMassG": 25,
+          "sampleMassG": 2,
+          "residueMassG": 1.2617,
+          "warmMinutes": 2,
+          "heatingMinutes": 10,
+          "heatingIntensity": "strong"
+        }
+      }
+    },
+    {
+      "instanceId": "percent-left",
+      "techniqueId": "result-calculation-3d_1551e285",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "firstMeasurementId": "heat-bicarbonate--empty-crucible-mass",
+          "secondMeasurementId": "heat-bicarbonate--loaded-crucible-mass",
+          "thirdMeasurementId": "heat-bicarbonate--final-cooled-crucible-mass",
+          "calculationTolerance": 0.1
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "put-on-goggles-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "predict-equation-node-to-heat-bicarbonate",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "predict-equation-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "heat-bicarbonate",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "heat-bicarbonate-to-percent-left",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "heat-bicarbonate",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "percent-left",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "percent-left-to-choose-equation-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "percent-left",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "choose-equation-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

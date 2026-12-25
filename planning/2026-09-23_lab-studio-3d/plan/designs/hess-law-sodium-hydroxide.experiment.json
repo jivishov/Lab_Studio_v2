@@ -1,0 +1,447 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "hess-law-sodium-hydroxide",
+  "title": "Hess's Law with Sodium Hydroxide",
+  "description": "Measure the heat of three reactions in a foam cup calorimeter: solid sodium hydroxide dissolving in water, solid sodium hydroxide reacting with hydrochloric acid, and sodium hydroxide solution reacting with hydrochloric acid. Show that the first and third add up to the second. Draft: the third reaction mixes two solutions (gap G4) and the second names its liquid water (gap G9).",
+  "audience": "General chemistry students",
+  "topic": "Thermochemistry",
+  "minutes": 60,
+  "level": "Standard",
+  "learningGoals": [
+    "Work out a calorimeter's heat capacity from the temperatures of hot and cool water mixed in it",
+    "Measure the heat given out by three reactions of sodium hydroxide",
+    "Work out the enthalpy change per mole of sodium hydroxide for each",
+    "Show that the enthalpy change of a reaction is the same whichever route is taken (Hess's law)"
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles and gloves.",
+    "Solid sodium hydroxide burns skin and eyes and soaks up water from the air: handle the pellets only with the spatula, keep the jar closed, and rinse any spill on skin with plenty of water.",
+    "Sodium hydroxide solution at 1.00 M is corrosive: it can burn skin and damage eyes. The hydrochloric acid solutions can irritate skin and damage eyes. Rinse any splash with plenty of water and tell your teacher.",
+    "The hot plate and the hot water burn: touch only the knobs, and lift the hot beaker with a beaker holder.",
+    "The mixtures are salt water: pour them down the sink with plenty of water, as your teacher directs."
+  ],
+  "bench": [
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "calorimeter-1",
+      "definitionId": "foam-cup-calorimeter",
+      "label": "Foam cup calorimeter",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "hot-plate-stirrer-1",
+      "definitionId": "hot-plate-stirrer",
+      "label": "Hot plate stirrer",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "lab-sink-1",
+      "definitionId": "lab-sink",
+      "label": "Sink",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      },
+      "x": 604,
+      "y": 0
+    },
+    {
+      "id": "probe-thermometer-1",
+      "definitionId": "probe-thermometer",
+      "label": "Probe thermometer",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder",
+      "label": "Graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "beaker-150ml-1",
+      "definitionId": "beaker-150ml",
+      "label": "150 mL beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "weigh-boat-1",
+      "definitionId": "weigh-boat",
+      "label": "Weighing boat",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "spatula-1",
+      "definitionId": "spatula",
+      "label": "Spatula",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "water-bottle-a",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500,
+        "temperatureC": 20
+      }
+    },
+    {
+      "id": "naoh-jar",
+      "definitionId": "reagent-bottle",
+      "label": "Sodium hydroxide pellets",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Sodium hydroxide pellets",
+        "solutes": [
+          {
+            "id": "sodium-hydroxide",
+            "label": "Sodium hydroxide",
+            "amount": 10,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "granular-solid",
+        "massG": 10
+      }
+    },
+    {
+      "id": "hcl-bottle",
+      "definitionId": "reagent-bottle",
+      "label": "0.500 M hydrochloric acid",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.500 M hydrochloric acid",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 250,
+        "temperatureC": 20,
+        "concentration": {
+          "value": 0.5,
+          "unit": "M"
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "calibrate",
+      "title": "Find the calorimeter's heat capacity",
+      "part": "calorimeter-calibration-3d",
+      "items": {
+        "calorimeter-1": "calorimeter-1",
+        "hot-plate-stirrer-1": "hot-plate-stirrer-1",
+        "probe-thermometer-1": "probe-thermometer-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "lab-sink-1": "lab-sink-1",
+        "water-bottle-1": "water-bottle-a",
+        "beaker-150ml-1": "beaker-150ml-1"
+      },
+      "values": {
+        "waterVolumeMl": 100,
+        "waterTemperatureC": 20,
+        "calorimeterConstantJPerC": {
+          "setup": "calorimeterConstantJPerC"
+        }
+      }
+    },
+    {
+      "instanceId": "weigh-naoh-1",
+      "title": "Weigh the sodium hydroxide, reaction 1",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "naoh-jar",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "naohMassG"
+        }
+      },
+      "words": {
+        "solid": "sodium hydroxide"
+      }
+    },
+    {
+      "instanceId": "dissolve-naoh",
+      "title": "Reaction 1: dissolve it in water",
+      "part": "temperature-change-3d",
+      "items": {
+        "calorimeter-1": "calorimeter-1",
+        "hot-plate-stirrer-1": "hot-plate-stirrer-1",
+        "probe-thermometer-1": "probe-thermometer-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "lab-sink-1": "lab-sink-1",
+        "water-bottle-1": "water-bottle-a",
+        "weigh-boat-1": "weigh-boat-1"
+      },
+      "values": {
+        "waterVolumeMl": 100,
+        "waterTemperatureC": 20,
+        "idealExtremeC": {
+          "setup": "reaction1PeakC"
+        },
+        "extremeKind": "peak",
+        "responseSeed": 21,
+        "seriesLabel": "Temperature, reaction 1",
+        "solutionLabel": "Sodium hydroxide solution",
+        "calorimeterConstantCalculationId": {
+          "from": {
+            "part": "calibrate",
+            "output": "calorimeter-constant"
+          }
+        }
+      },
+      "words": {
+        "solid": "sodium hydroxide",
+        "extreme": "highest"
+      }
+    },
+    {
+      "instanceId": "weigh-naoh-2",
+      "title": "Weigh the sodium hydroxide, reaction 2",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "naoh-jar",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "naohMassG"
+        }
+      },
+      "words": {
+        "solid": "sodium hydroxide"
+      }
+    },
+    {
+      "instanceId": "naoh-into-acid",
+      "title": "Reaction 2: dissolve it in hydrochloric acid",
+      "part": "temperature-change-3d",
+      "items": {
+        "calorimeter-1": "calorimeter-1",
+        "hot-plate-stirrer-1": "hot-plate-stirrer-1",
+        "probe-thermometer-1": "probe-thermometer-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "lab-sink-1": "lab-sink-1",
+        "water-bottle-1": "hcl-bottle",
+        "weigh-boat-1": "weigh-boat-1"
+      },
+      "values": {
+        "waterVolumeMl": 100,
+        "waterTemperatureC": 20,
+        "idealExtremeC": {
+          "setup": "reaction2PeakC"
+        },
+        "extremeKind": "peak",
+        "responseSeed": 22,
+        "seriesLabel": "Temperature, reaction 2",
+        "solutionLabel": "Sodium chloride solution",
+        "calorimeterConstantCalculationId": {
+          "from": {
+            "part": "calibrate",
+            "output": "calorimeter-constant"
+          }
+        }
+      },
+      "words": {
+        "solid": "sodium hydroxide",
+        "extreme": "highest",
+        "liquid": "hydrochloric acid"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "before",
+      "title": "Before you start",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "put-on-goggles",
+          "title": "Put on your eye protection",
+          "description": "Put on splash-proof goggles before you start. Put on gloves too: solid sodium hydroxide burns skin.",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "Eye protection",
+            "inputOptions": [
+              "Goggles on"
+            ]
+          }
+        },
+        {
+          "kind": "record",
+          "id": "write-equations",
+          "title": "Write the three equations",
+          "description": "Write balanced equations for: (1) NaOH(s) dissolving in water; (2) NaOH(s) reacting with HCl(aq); (3) NaOH(aq) reacting with HCl(aq). Show how (1) and (3) add up to (2).",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The three equations"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reaction-3",
+      "title": "Reaction 3 and Hess's law",
+      "after": "naoh-into-acid",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "reaction-3-missing",
+          "title": "Reaction 3: mix the two solutions (not yet possible)",
+          "description": "Placeholder in the draft: no part pours a measured second solution (50.0 mL of 1.00 M NaOH) into 50.0 mL of 1.00 M HCl in the calorimeter and counts both in the heat. See plan/designs/hess-law-sodium-hydroxide.md, gap G4."
+        },
+        {
+          "kind": "record",
+          "id": "enthalpies",
+          "title": "Work out the three enthalpy changes",
+          "description": "For each reaction: ΔH = −heat ÷ moles of sodium hydroxide, in kJ/mol. Moles = mass ÷ 40.00 g/mol for reactions 1 and 2, and 0.0500 mol for reaction 3. Draft: unmarked until G1.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "ΔH1, ΔH2 and ΔH3 in kJ/mol"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "hess-check",
+          "title": "Check Hess's law",
+          "description": "Add ΔH1 and ΔH3 and compare the sum with ΔH2: work out the percent difference. Draft: unmarked until G1.",
+          "input": {
+            "inputMode": "numeric",
+            "inputLabel": "Percent difference (%)"
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "calorimeterConstantJPerC",
+      "label": "The calorimeter's heat capacity (the model's value)",
+      "unit": "J/°C",
+      "kind": "number",
+      "defaultValue": 25,
+      "min": 0,
+      "max": 100,
+      "help": "How much heat the simulator's cup takes up per °C, which the students work out. 25 J/°C is the hand warmer's figure, drawn, not from a source."
+    },
+    {
+      "id": "naohMassG",
+      "label": "Sodium hydroxide for each solid reaction (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 2,
+      "min": 1,
+      "max": 3,
+      "help": "2.00 g is 0.0500 mol (39.997 g/mol), the same amount as the hydrochloric acid in reaction 2 and as each solution in reaction 3."
+    },
+    {
+      "id": "reaction1PeakC",
+      "label": "Reaction 1: where the temperature heads",
+      "unit": "°C",
+      "kind": "number",
+      "defaultValue": 25,
+      "help": "2.00 g of NaOH in 100 mL from 20 °C in a 25 J/°C cup: 0.0500 mol × 44.51 kJ/mol ÷ (418.4 + 25) J/°C = 5.0 °C, so 25.0 °C."
+    },
+    {
+      "id": "reaction2PeakC",
+      "label": "Reaction 2: where the temperature heads",
+      "unit": "°C",
+      "kind": "number",
+      "defaultValue": 31.3,
+      "help": "2.00 g of NaOH in 100 mL of 0.500 M HCl: 0.0500 mol × (44.51 + 55.82) kJ/mol ÷ 443.4 J/°C = 11.3 °C, so 31.3 °C."
+    }
+  ],
+  "rules": []
+}

@@ -631,6 +631,14 @@
       },
       "words": {
         "mixNote": "Stir the 20 mL of 0.10 M KSCN and 20 mL of water together before the iron(III) nitrate goes in."
+      },
+      "materials": {
+        "second": {
+          "label": "Distilled water",
+          "kind": "liquid",
+          "visualState": "clear-liquid",
+          "solutes": []
+        }
       }
     },
     {

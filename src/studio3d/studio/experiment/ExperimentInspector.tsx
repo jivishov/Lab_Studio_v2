@@ -9,7 +9,7 @@ import { CommitField, InspectorShell, Section, type InspectorTab } from "../Insp
 import { Thumbnail } from "../LibraryPanel";
 import { SlotControl, SlotField } from "../SetupSlotsForm";
 import {
-  addRule, exposeValue, movePart, removeBenchItem, removePart, removeRule, removeStepGroup, renamePart, setExperimentInfo, setFieldWords, setSetupField,
+  addRule, exposeValue, followField, movePart, moveSetupField, removeBenchItem, removePart, removeRule, removeStepGroup, renamePart, setExperimentId, setExperimentInfo, setFieldWords, setSetupField, slugOf,
   startingValue, startWorkingOut, stopWorkingOut, unexposeValue, unusedBenchItems, workOutFrom, type FieldWords, type SetupFieldText,
 } from "./experimentEdits";
 import { RunStatusChip } from "./ExperimentFlow";
@@ -17,7 +17,7 @@ import { FormulaSection } from "./FormulaSection";
 import { ConnectionsSection, EquipmentSection, MaterialsSection, WordingSection } from "./PartSections";
 import { checkItems, plural, runCards, runVerdict, type CheckItem, type RunCard } from "./experimentFlowModel";
 import { sharedItems } from "./partEquipment";
-import { changeValue, fieldUses, limitsText, parseValue, partValueRows, rowText, workedOutView, type PartValueRow, type WorkedOutView } from "./partValues";
+import { changeValue, fieldUses, followableFields, limitsText, parseValue, partValueRows, rowText, workedOutView, type PartValueRow, type WorkedOutView } from "./partValues";
 import type { ExperimentController } from "./useExperimentDraft";
 
 /**
@@ -109,6 +109,30 @@ const WorkOutFrom = ({ experiment, part, row }: { experiment: ExperimentControll
   );
 };
 
+/**
+ * A value set from a field already on the "Before you start" page, as the field holds it (S11 friction 12): two parts
+ * that read one value follow one field, where ticking "The teacher can change this before class" in the second part
+ * would make a second field.
+ */
+const FollowField = ({ experiment, part, partTitle, row }: { experiment: ExperimentController; part: DocumentPart; partTitle: string; row: PartValueRow }) => {
+  const fields = followableFields(experiment.document, row);
+  if (!fields.length) return null;
+  const label = rowText(row).label;
+  const follow = (fieldId: string) => {
+    const field = fields.find((entry) => entry.id === fieldId);
+    if (field) experiment.edit(`Set ${label} of ${partTitle} from ${field.label}`, (current) => followField(current, part.instanceId, row.slot, field.id, row.place ?? "values"));
+  };
+  return (
+    <label className="s3d-follow">
+      <span>Same as a field on the page</span>
+      <select value="" onChange={(event) => follow(event.target.value)}>
+        <option value="">Choose a field…</option>
+        {fields.map((field) => <option key={field.id} value={field.id}>{field.label}</option>)}
+      </select>
+    </label>
+  );
+};
+
 const ValueRowView = ({ experiment, part, partTitle, row, aside }: {
   experiment: ExperimentController; part: DocumentPart; partTitle: string; row: PartValueRow; aside?: ReactNode;
 }) => {
@@ -143,6 +167,7 @@ const ValueRowView = ({ experiment, part, partTitle, row, aside }: {
         <input type="checkbox" checked={Boolean(row.field)} disabled={!row.field && Boolean(cannotShow)} onChange={(event) => show(event.target.checked)} />
         <span>The teacher can change this before class</span>
       </label>
+      <FollowField experiment={experiment} part={part} partTitle={partTitle} row={row} />
       {row.role === "setting" && row.valueType === "number" ? <WorkOutFrom experiment={experiment} part={part} row={row} /> : null}
     </SlotField>
   );
@@ -371,6 +396,26 @@ const ItemInspector = ({ experiment, bench, cards, id }: { experiment: Experimen
   return <StartingItemInspector source={bench} instanceId={id} about={about} />;
 };
 
+/** The experiment's parts and lab steps in the order they run, each opening its own inspector. */
+const RunList = ({ experiment, cards }: { experiment: ExperimentController; cards: RunCard[] }) => (
+  <>
+    <div className="s3d-eyebrow">Run order</div>
+    {cards.length === 0 ? <p className="s3d-small">No parts yet. Add one from the library, or drag it onto the canvas.</p> : null}
+    <ol className="s3d-outline">
+      {cards.map((card, index) => (
+        <li key={card.id}>
+          <button type="button" onClick={() => experiment.setSelection({ kind: card.kind, id: card.id })}>
+            <span className="s3d-count">{index + 1}</span>
+            <Icon name={card.kind === "part" ? "cards" : "list"} />
+            <span className="s3d-outline__title">{card.title}</span>
+            <RunStatusChip status={card.status} />
+          </button>
+        </li>
+      ))}
+    </ol>
+  </>
+);
+
 /** With nothing selected: the experiment's parts and lab steps in the order they run, and the items they share. */
 const RunOutline = ({ experiment, cards }: { experiment: ExperimentController; cards: RunCard[] }) => {
   const titleOf = (instanceId: string) => cards.find((card) => card.id === instanceId)?.title ?? instanceId;
@@ -380,20 +425,7 @@ const RunOutline = ({ experiment, cards }: { experiment: ExperimentController; c
     <>
       <div className="s3d-eyebrow">Experiment</div>
       <div className="s3d-ins-title">{experiment.document.title}</div>
-      <div className="s3d-eyebrow">Run order</div>
-      {cards.length === 0 ? <p className="s3d-small">No parts yet. Add one from the library, or drag it onto the canvas.</p> : null}
-      <ol className="s3d-outline">
-        {cards.map((card, index) => (
-          <li key={card.id}>
-            <button type="button" onClick={() => experiment.setSelection({ kind: card.kind, id: card.id })}>
-              <span className="s3d-count">{index + 1}</span>
-              <Icon name={card.kind === "part" ? "cards" : "list"} />
-              <span className="s3d-outline__title">{card.title}</span>
-              <RunStatusChip status={card.status} />
-            </button>
-          </li>
-        ))}
-      </ol>
+      <RunList experiment={experiment} cards={cards} />
       {shared.length ? (
         <>
           <div className="s3d-eyebrow">Shared equipment</div>
@@ -433,7 +465,7 @@ const RunOutline = ({ experiment, cards }: { experiment: ExperimentController; c
   );
 };
 
-const SetupFieldView = ({ experiment, field }: { experiment: ExperimentController; field: DocumentSetupField }) => {
+const SetupFieldView = ({ experiment, field, index, count }: { experiment: ExperimentController; field: DocumentSetupField; index: number; count: number }) => {
   const id = `xsetup-${field.id}`;
   const uses = fieldUses(experiment.document, field.id);
   const text: SetupFieldText = {
@@ -455,6 +487,15 @@ const SetupFieldView = ({ experiment, field }: { experiment: ExperimentControlle
           onCommit={(value) => experiment.edit(`Set ${field.label} to ${String(value)}${field.unit ? ` ${field.unit}` : ""}`,
             (current) => setSetupField(current, field.id, { defaultValue: value as number | string }))} />
       </SlotField>
+      {count > 1 ? (
+        // The page lists its fields in the order they were ticked; these put them in the worksheet's order (S11 friction 9).
+        <div className="s3d-fieldorder">
+          <button type="button" className="s3d-button s3d-button--icon s3d-button--quiet" disabled={index === 0} aria-label={`Move ${field.label} up the page`} title="Up the page"
+            onClick={() => experiment.edit(`Move ${field.label} up the “Before you start” page`, (current) => moveSetupField(current, field.id, index - 1))}><Icon name="chevron-up" /></button>
+          <button type="button" className="s3d-button s3d-button--icon s3d-button--quiet" disabled={index === count - 1} aria-label={`Move ${field.label} down the page`} title="Down the page"
+            onClick={() => experiment.edit(`Move ${field.label} down the “Before you start” page`, (current) => moveSetupField(current, field.id, index + 1))}><Icon name="chevron-down" /></button>
+        </div>
+      ) : null}
       <details className="s3d-fieldwords">
         <summary>Name, unit, limits and help</summary>
         <div className="s3d-fieldwords__body" key={refused}>
@@ -598,10 +639,18 @@ const RulesEditor = ({ experiment }: { experiment: ExperimentController }) => {
 /** The experiment's own page when no part is selected: what it is about, and the "Before you start" page. */
 export const ExperimentSetup = ({ experiment }: { experiment: ExperimentController }) => {
   const { document, edit } = experiment;
+  const titleId = slugOf(document.title, document.id);
+  const setId = (id: string) => edit(`Give the experiment the id ${id.trim()}`, (current) => setExperimentId(current, id));
   return (
     <>
       <Section title="About this experiment">
         <CommitField label="Title" value={document.title} onCommit={(title) => edit(`Rename the experiment to ${title.trim()}`, (current) => setExperimentInfo(current, { title }))} />
+        {/* The name it ships under, so it need not be set by hand at shipping (S12 friction 10). */}
+        <CommitField label="Id" mono value={document.id} onCommit={setId} />
+        <p className="s3d-small">
+          Students never see it. The experiment ships as “{document.id}.json”, so each experiment needs its own.
+          {titleId !== document.id ? <> <button type="button" className="s3d-link" onClick={() => setId(titleId)}>Use the title: {titleId}</button></> : null}
+        </p>
         <CommitField label="Description" multiline value={document.description} onCommit={(description) => edit("Edit the description", (current) => setExperimentInfo(current, { description }))} />
         <CommitField label="Audience" value={document.audience} onCommit={(audience) => edit("Edit the audience", (current) => setExperimentInfo(current, { audience }))} />
         <CommitField label="Learning goals (one per line)" multiline value={document.learningGoals.join("\n")}
@@ -614,7 +663,7 @@ export const ExperimentSetup = ({ experiment }: { experiment: ExperimentControll
           ? <p className="s3d-small">Nothing is set before class yet. Tick “The teacher can change this before class” beside a part's value to put it here.</p>
           : <p className="s3d-small">What the teacher sees before class, with the values the experiment starts from.</p>}
         <div className="s3d-setup-form">
-          {document.setup.map((field) => <SetupFieldView key={field.id} experiment={experiment} field={field} />)}
+          {document.setup.map((field, index) => <SetupFieldView key={field.id} experiment={experiment} field={field} index={index} count={document.setup.length} />)}
         </div>
         {document.setup.length || document.rules.length ? <RulesEditor experiment={experiment} /> : null}
       </Section>
@@ -695,7 +744,9 @@ export const ExperimentInspector = ({ experiment, tab, onTab, onToast, onPreview
   const selected = card?.kind === "part" ? <PartInspector key={card.id} experiment={experiment} card={card} cards={cards} onToast={onToast} {...(onPreview ? { onPreview } : {})} />
     : card?.kind === "group" ? <GroupInspector key={card.id} experiment={experiment} card={card} cards={cards} onToast={onToast} {...(onPreview ? { onPreview } : {})} />
       : selection?.kind === "item" && bench ? <ItemInspector key={selection.id} experiment={experiment} bench={bench} cards={cards} id={selection.id} />
-        : showInventory && bench ? <StartingInventory source={bench} />
+        // The Starting bench view lists the parts too, so a part (and the items it uses) opens without going back to the
+        // Flow view (S11 friction 13).
+        : showInventory && bench ? <><RunList experiment={experiment} cards={cards} /><StartingInventory source={bench} /></>
           : <RunOutline experiment={experiment} cards={cards} />;
   return (
     <InspectorShell tab={tab} onTab={onTab} {...(onSheetHeight ? { onSheetHeight } : {})} warn={cards.some((entry) => entry.status.tone === "err")}

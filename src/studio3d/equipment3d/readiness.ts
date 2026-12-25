@@ -60,6 +60,9 @@ export const parseEquipment3DRegistry = (json: unknown): Equipment3DRegistry => 
     if (entry.emptyMassG !== undefined && !(typeof entry.emptyMassG === "number" && entry.emptyMassG > 0)) {
       fail(`${at}.emptyMassG`, "a positive number of grams");
     }
+    if (entry.printedName !== undefined && !(typeof entry.printedName === "string" && entry.printedName.trim())) {
+      fail(`${at}.printedName`, "a non-empty string");
+    }
     if (!isRecord(entry.provenance) || typeof entry.provenance.sourceHash !== "string") {
       fail(`${at}.provenance.sourceHash`, "a string");
     }

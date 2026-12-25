@@ -1,6 +1,8 @@
 import { definiteEquipmentLabel } from "../../../domain/equipmentLabels";
 import { equipmentById } from "../../../equipment/catalog";
-import type { CatalogueFile, CatalogueJob, CatalogueTechnique } from "../../experiment/catalogue";
+import { jobForLiquid, type CatalogueFile, type CatalogueJob, type CatalogueTechnique } from "../../experiment/catalogue";
+import type { ContentsMaterial } from "../../experiment/partChoices";
+import type { PartContentsMaterial } from "../../experiment/partSheet";
 import { isSetupValue, type DocumentBenchItem, type DocumentPart, type ExperimentDocument } from "../../experiment/document";
 import { listText } from "../../experiment/words";
 import { assignJob, capital, kindName, newItemForJob, setupValueOf } from "./experimentEdits";
@@ -35,6 +37,20 @@ export interface JobRow {
 export const usersOf = (document: ExperimentDocument, benchId: string): DocumentPart[] =>
   document.parts.filter((part) => Object.values(part.items).includes(benchId));
 
+/**
+ * A part's job as it stands in the document (2026-12-25): with the liquid its item holds there, the teacher's material
+ * over the preset's and the part's own (else what the item holds in the part as written), so a bottle with a contents
+ * name written on it is offered only for the liquid it names, and refused for any other with the reason
+ * (`jobForLiquid`). A job with no such bottle among its kinds is the catalogue's.
+ */
+export const jobInDocument = (part: DocumentPart, entry: CatalogueTechnique, job: CatalogueJob): CatalogueJob => {
+  if (!job.labelledKinds?.length) return job;
+  const input = entry.part.materials.find((material): material is PartContentsMaterial => material.type === "contents" && material.items.includes(job.itemId));
+  if (!input) return jobForLiquid(job);
+  const chosen = (from: Record<string, unknown> | undefined) => from?.[input.id] as Partial<ContentsMaterial> | undefined;
+  return jobForLiquid(job, { ...input.defaultValue, ...chosen(entry.preset?.choices.materials), ...chosen(part.materials) });
+};
+
 /** A job the parts library does not declare (it should declare every one): the item's own kind, and only that. */
 const undeclaredJob = (itemId: string, item: DocumentBenchItem | undefined): CatalogueJob => ({
   itemId, label: itemId, kind: item?.definitionId ?? itemId, allowedKinds: item ? [item.definitionId] : [],
@@ -60,7 +76,7 @@ const itemChoiceLabel = (document: ExperimentDocument, part: DocumentPart, item:
 export const jobRows = (document: ExperimentDocument, instanceId: string, entry: CatalogueTechnique, titleOf: (instanceId: string) => string): JobRow[] => {
   const part = document.parts.find((candidate) => candidate.instanceId === instanceId);
   if (!part) return [];
-  const declared = entry.part.jobs.filter((job) => job.itemId in part.items);
+  const declared = entry.part.jobs.filter((job) => job.itemId in part.items).map((job) => jobInDocument(part, entry, job));
   const rest = Object.keys(part.items).filter((itemId) => !declared.some((job) => job.itemId === itemId));
   return [...declared.map((job) => job.itemId), ...rest].map((itemId) => {
     const benchId = part.items[itemId];

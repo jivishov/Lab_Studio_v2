@@ -1,0 +1,61 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "brass-fume-hood-digestion",
+  "model": "brass-fume-hood-digestion.glb",
+  "thumbnail": "thumbs/brass-fume-hood-digestion.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "rect",
+      "width": 610.0,
+      "depth": 560.0
+    },
+    "grip": {
+      "heightMm": 450.0
+    },
+    "graduations": null,
+    "abilities": [
+      "side-station",
+      "back-of-bench"
+    ],
+    "anchors": {},
+    "displays": [],
+    "states": {}
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -305.0,
+        -280.0,
+        0.0
+      ],
+      "max": [
+        305.0,
+        280.0,
+        980.0
+      ]
+    },
+    "triangles": 23647,
+    "materials": [
+      "Black epoxy resin",
+      "Black powder coat",
+      "Borosilicate glass",
+      "Borosilicate glass thick",
+      "Brushed stainless",
+      "Instrument housing light grey",
+      "Polypropylene rack white",
+      "White enamel print"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/brass_fume_hood_digestion.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "c19a278e4fe08fe1cdf99e6adef43c73a1ac3bd1f5e597f912250a2dca57b955",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

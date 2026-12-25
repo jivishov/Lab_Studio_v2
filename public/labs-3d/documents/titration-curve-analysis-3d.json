@@ -1,0 +1,471 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "titration-curve-analysis-3d",
+  "title": "Titration Curve Analysis",
+  "description": "Screen an unknown acid and the sodium hydroxide titrant with pH paper, titrate 25 mL of the acid with 0.100 M sodium hydroxide with no indicator, reading the pH after every addition, then read the equivalence volume off your curve and work out the acid's molarity.",
+  "audience": "Chemistry students",
+  "topic": "Acids and bases",
+  "minutes": 25,
+  "level": "Standard",
+  "learningGoals": [
+    "Screen an acid and a base with pH paper",
+    "Prepare and condition a burette",
+    "Record the pH curve of an acid titrated with a strong base, with no indicator",
+    "Read the equivalence volume off the curve, at the middle of its steepest rise",
+    "Work out the acid's molarity from the equivalence volume"
+  ],
+  "safetyNotes": [
+    "Wear eye protection.",
+    "Sodium hydroxide solution at 0.100 M can irritate the eyes and skin: rinse any splash with plenty of water and tell your teacher.",
+    "Keep the burette clamped upright, and fill it below eye level through the funnel.",
+    "Wipe up spills at once.",
+    "Put the titration waste in the waste beaker; your teacher disposes of it."
+  ],
+  "bench": [
+    {
+      "id": "ph-paper-strip-1",
+      "definitionId": "ph-paper-strip",
+      "label": "pH paper strip for the acid",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "acid-portion-1",
+      "definitionId": "beaker-100ml",
+      "label": "Portion of unknown acid",
+      "location": "workbench",
+      "contents": {
+        "kind": "solution",
+        "label": "Unknown acid",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 25
+      }
+    },
+    {
+      "id": "ph-paper-strip-2",
+      "definitionId": "ph-paper-strip",
+      "label": "pH paper strip for the base",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "base-portion-1",
+      "definitionId": "beaker-100ml",
+      "label": "Portion of 0.100 M sodium hydroxide",
+      "location": "workbench",
+      "contents": {
+        "kind": "solution",
+        "label": "0.100 M sodium hydroxide",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 25,
+        "concentration": {
+          "value": 0.1,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "ring-stand-1",
+      "definitionId": "ring-stand-clamp",
+      "label": "Ring stand and burette clamp",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "burette-1",
+      "definitionId": "burette-50ml",
+      "label": "50 mL burette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "titration-flask-1",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Titration flask",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "funnel-1",
+      "definitionId": "funnel",
+      "label": "Burette filling funnel",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "titrant-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "0.100 M sodium hydroxide",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.100 M sodium hydroxide",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 250,
+        "concentration": {
+          "value": 0.1,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "waste-beaker-1",
+      "definitionId": "waste-beaker",
+      "label": "Teacher-directed titration waste receiver",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "analyte-bottle-1",
+      "definitionId": "sample-bottle",
+      "label": "Unknown acid",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Unknown acid",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 125
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder for the configured 10-25 mL aliquot",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "ph-meter-1",
+      "definitionId": "ph-meter",
+      "label": "pH meter and probe",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Deionized-water wash bottle",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "screen-acid",
+      "part": "ph-paper-screen-3d",
+      "title": "Screen the acid with pH paper",
+      "items": {
+        "ph-paper-strip-1": "ph-paper-strip-1",
+        "screen-beaker-1": "acid-portion-1"
+      },
+      "values": {},
+      "models": {
+        "curve-unknown-acid": "curve-unknown-acid"
+      }
+    },
+    {
+      "instanceId": "screen-base",
+      "part": "ph-paper-screen-titrant-3d",
+      "title": "Screen the base with pH paper",
+      "items": {
+        "ph-paper-strip-1": "ph-paper-strip-2",
+        "screen-beaker-1": "base-portion-1"
+      },
+      "values": {},
+      "models": {
+        "curve-unknown-acid": "curve-unknown-acid"
+      }
+    },
+    {
+      "instanceId": "burette-preparation",
+      "part": "burette-preparation-3d",
+      "title": "Prepare the burette",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "funnel-1": "funnel-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "conditioningVolumeMl": 1
+      },
+      "materials": {
+        "titrant": {
+          "label": "0.100 M sodium hydroxide",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "ph-curve",
+      "part": "formal-ph-curve-3d",
+      "title": "Record the pH curve",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "analyte-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "aliquotMl": 25,
+        "contextId": "curve-unknown-acid-strong-base",
+        "formalContextModelId": "curve-unknown-acid",
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 5,
+        "rinseVolumeMl": 2,
+        "maximumDeliveryMl": 50,
+        "stabilityDeltaPh": 0.12,
+        "stabilityConsecutiveReadings": 2,
+        "minimumPostSteepRegionMl": 6,
+        "minimumEquivalenceMultiple": 1.2
+      },
+      "models": {
+        "formal-strong-acid-strong-base-model": "curve-unknown-acid",
+        "formal-weak-acid-strong-base-model": "curve-unknown-acid",
+        "formal-weak-base-strong-acid-model": "curve-unknown-acid"
+      },
+      "words": {
+        "sample": "Unknown acid"
+      },
+      "materials": {
+        "titrant": {
+          "label": "0.100 M sodium hydroxide",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        },
+        "sample": {
+          "label": "Unknown acid",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "equivalence",
+      "part": "equivalence-volume-3d",
+      "title": "Read the equivalence volume off the curve",
+      "items": {},
+      "values": {}
+    },
+    {
+      "instanceId": "molarity",
+      "part": "result-calculation-3d",
+      "title": "Work out the acid's molarity",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "equivalence",
+            "output": "equivalence-volume"
+          }
+        },
+        "calculationTolerance": 0.005
+      },
+      "words": {
+        "step": "Work out the unknown acid's molarity",
+        "question": "The acid and the sodium hydroxide react one to one. Your equivalence volume ÷ 1000 × 0.100 mol/L is the moles of sodium hydroxide added up to the equivalence point, which equal the moles of acid in the 25.0 mL you titrated. Divide them by 0.0250 L and enter the acid's molarity.",
+        "inputLabel": "Unknown acid molarity (M)",
+        "done": "The acid's molarity is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "input": "equivalence"
+                },
+                {
+                  "constant": "titrantMolarity"
+                }
+              ]
+            },
+            {
+              "constant": "acidVolume"
+            }
+          ]
+        },
+        "inputs": {
+          "equivalence": {
+            "need": "firstMeasurementId",
+            "label": "the equivalence volume read off the curve"
+          }
+        },
+        "constants": {
+          "titrantMolarity": {
+            "value": 0.1,
+            "label": "Sodium hydroxide's molarity (M)",
+            "source": "Titration Curve Analysis's model curve-unknown-acid (titrantMolarityM 0.1) and its bottle, 0.100 M NaOH (public/techniques/titration-curve-analysis.json); the runtime's pairing curve-unknown-acid-strong-base titrates 0.1 M NaOH"
+          },
+          "acidVolume": {
+            "value": 25,
+            "label": "Unknown acid titrated (mL)",
+            "source": "Record an Indicator-Free pH Curve's sample in this experiment, its aliquotMl of 25 mL, which is Titration Curve Analysis's 25 mL of acid (analyteVolumeMl, and its measure step's volumeMl)"
+          }
+        },
+        "unit": "M"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "safety",
+      "title": "Safety first",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "safety-ppe",
+          "title": "Put on goggles",
+          "description": "Goggles go on before you touch the acid or the sodium hydroxide. Even at 0.100 M sodium hydroxide can irritate the eyes; rinse any splash with plenty of water and tell your teacher."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Clean up",
+      "after": "molarity",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "clean-up",
+          "title": "Clean up",
+          "description": "Pour the sodium hydroxide left in the burette and the portions left from the pH paper screens into the waste beaker, as your teacher directs, and put the used pH paper strips in the bin. Rinse the burette and the flask with water."
+        }
+      ]
+    }
+  ],
+  "setup": [],
+  "rules": [],
+  "titrationModels": [
+    {
+      "id": "curve-unknown-acid",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.099,
+      "analyteVolumeMl": 25,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ],
+  "modelAnswers": {
+    "equivalence--record-equivalence-volume": "24.75"
+  }
+}

@@ -1,5 +1,5 @@
 import { useMemo, useState, type KeyboardEvent } from "react";
-import { v1EquipmentCatalog } from "../../equipment/catalog";
+import { studio3dEquipmentCatalog } from "../equipment3d/catalogue3d";
 import type { StudioArtifactKind } from "../../studio/studioArtifact";
 import { studioTemplates, type StudioTemplate } from "../../studio/studioState";
 import { equipment3dAssetUrl, equipment3dEntry } from "../equipment3d/readiness";
@@ -143,7 +143,7 @@ export const LibraryPanel = ({ artifactKind, view, techniques, loading, readOnly
 
   const templates = useMemo(() => genericTemplates.filter((t) => matches(q, t.title, t.description, t.verb)), [q]);
   const techniqueList = useMemo(() => techniques.filter((t) => matches(q, t.title, t.id, t.description)), [q, techniques]);
-  const equipment = useMemo(() => v1EquipmentCatalog.filter((e) => matches(q, e.label, e.id, e.category)), [q]);
+  const equipment = useMemo(() => studio3dEquipmentCatalog.filter((e) => matches(q, e.label, e.id, e.category)), [q]);
   const publishedTemplates = useMemo(() => techniqueTemplates.filter((t) => matches(q, t.title, t.techniqueId)), [q]);
   const partFamilies = useMemo(() => (parts?.families ?? [])
     .map((family) => ({ ...family, cards: family.cards.filter((c) => matches(q, c.title, c.description, family.label)) }))

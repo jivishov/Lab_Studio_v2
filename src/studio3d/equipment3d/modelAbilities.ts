@@ -51,6 +51,8 @@ export const DERIVED_MODEL_ABILITIES = [
   "show-spots",
   /** Has a seat that takes a paper strip (an anchor whose zone accepts a model with `stripFace`). */
   "hang-strip",
+  /** A strip of pH paper whose dipped end takes the indicator's colour (`indicatorPad`). */
+  "show-indicator",
 ] as const;
 
 export type DerivedModelAbility = (typeof DERIVED_MODEL_ABILITIES)[number];
@@ -92,6 +94,7 @@ const derived =(entry: Equipment3DEntry, entryFor: EntryLookup): Record<DerivedM
     "rest-on-support": Boolean(entry.requiresSupport),
     "hold-in-seat": zones.length > 0,
     "show-spots": Boolean(entry.stripFace),
+    "show-indicator": Boolean(entry.indicatorPad),
     "hang-strip": stripSeatOf(entry, entryFor) !== undefined,
   };
 };
@@ -183,6 +186,7 @@ const BENCH_OPERATION_NEEDS: NeedTable = {
   "set-flame": [["burnerInstanceId", "burner", "heat-on"]],
   "heat-crucible": [["burnerInstanceId", "burner", "heat-on"]],
   "turn-off-burner": [["burnerInstanceId", "burner", "heat-on"]],
+  "dip-ph-paper": [["sourceInstanceId", "strip", "show-indicator"], ["vesselInstanceId", "vessel", "hold-liquid"]],
 };
 
 /**
@@ -291,6 +295,7 @@ export const ABILITY_WORDS: Readonly<Record<ModelAbility, string>> = {
   "rest-on-support": "stand in its support",
   "hold-in-seat": "take an item in a seat",
   "show-spots": "show spots and bands on a strip",
+  "show-indicator": "take the indicator's colour on a dipped strip",
   "hang-strip": "hang a paper strip",
   "stir-with": "stir",
   "side-station": "stand at the side of the bench",

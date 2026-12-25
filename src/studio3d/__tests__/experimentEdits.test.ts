@@ -24,9 +24,11 @@ import {
   EditRefused,
   exposeBenchVolume,
   exposeValue,
+  followField,
   jobRefusal,
   liquidLooks,
   movePart,
+  moveSetupField,
   newItemForJob,
   newPartId,
   placeOnCanvas,
@@ -35,7 +37,9 @@ import {
   removeRule,
   removeStepGroup,
   renamePart,
+  sameLiquidLater,
   setContentsMaterial,
+  setExperimentId,
   setExperimentInfo,
   setFieldWords,
   setFormula,
@@ -43,6 +47,7 @@ import {
   setSetupField,
   setValue,
   setWord,
+  slugOf,
   substanceId,
   unexposeBenchVolume,
   unexposeValue,
@@ -59,7 +64,7 @@ import { formulaDraft, formulaInputs, readFormula, type FormulaDraft } from "../
 import { capacityWarnings, chooseForJob, jobRows, jobsWithChoice, listText, sharedItems, takenOver } from "../studio/experiment/partEquipment";
 import { amountText, contentsFill, lookName, materialRows, wordRows } from "../studio/experiment/partMaterials";
 import { madePart, partFamilies, type MadePart } from "../studio/experiment/partsLibrary";
-import { changeValue, fieldUses, FORMULA_TOLERANCE_LABEL, limitsText, parseValue, partValueRows, rowText, settingText } from "../studio/experiment/partValues";
+import { changeValue, fieldUses, followableFields, FORMULA_TOLERANCE_LABEL, limitsText, parseValue, partValueRows, rowText, settingText } from "../studio/experiment/partValues";
 import type { ExperimentCheck } from "../studio/experiment/useExperimentDraft";
 import { readPublic } from "./support/publicFiles";
 
@@ -294,7 +299,7 @@ describe("The experiment canvas's cards", () => {
     expect(unchecked.map((card) => [card.kind, card.id, card.title, card.eyebrow])).toEqual([
       ["part", "measuring-volume", "Measure the sample", "Measure Liquid Volume"],
       ["part", "transfer", "Transfer the sample", "Transfer Liquid"],
-      ["part", "hard-water-precipitation", "Precipitate the calcium", "Hard-Water Calcium Carbonate Precipitation"],
+      ["part", "hard-water-precipitation", "Precipitate the calcium", "Precipitate in Portions and Test for Completeness"],
       ["part", "filtration", "Filter the precipitate", "Filter a Precipitate"],
     ]);
     // Nothing is claimed before the first check; the cards stand in a row.
@@ -365,10 +370,13 @@ describe("The parts library in experiment mode", () => {
     expect(families.map((family) => [family.label, family.cards.map((card) => card.id)])).toEqual([
       ["Measurement", ["transfer-3d", "measuring-volume-3d", "making-solution-3d", "dilution-3d", "dissolving-3d", "measured-dilution-3d",
         // The brass pack (S19 pack 8, 2026-11-26).
-        "measured-dilution-molar-3d", "measured-portion-3d", "quantitative-transfer-3d", "dissolving-in-acid-3d"]],
+        "measured-dilution-molar-3d", "measured-portion-3d", "quantitative-transfer-3d", "dissolving-in-acid-3d",
+        // S24-parts-1 (2026-12-14): Calculate from Earlier Results.
+        "result-calculation-3d"]],
       ["Gravimetry", ["hard-water-precipitation-3d", "drying-3d", "hard-water-calculation-3d", "constant-mass-drying-3d"]],
       ["Filtration", ["filtration-3d", "vacuum-filtration-3d"]],
-      ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d"]],
+      // S24-parts-2 (2026-12-14): Heat a Solid to Constant Mass.
+      ["Thermal decomposition", ["thermal-decomposition-mass-loss-3d", "heat-to-constant-mass-3d"]],
       ["Chromatography", ["paper-chromatography-water-3d", "paper-chromatography-propanol-3d"]],
       ["Weighing", ["weighing-3d"]],
       ["Spectrophotometry", ["photometer-blank-3d", "photometer-reading-3d", "photometer-transmittance-3d", "timed-reaction-3d",
@@ -376,16 +384,31 @@ describe("The parts library in experiment mode", () => {
       ["Titration", ["burette-preparation-3d", "permanganate-standardization-3d", "peroxide-sample-3d",
         "peroxide-sample-standardized-3d", "standardization-mean-3d", "standardization-mean-of-trials-3d", "sample-mean-3d",
         "sample-mean-of-trials-3d", "indicator-titration-3d", "ph-curve-titration-3d", "drop-count-practice-3d",
-        "formal-ph-curve-3d"]],
+        "formal-ph-curve-3d",
+        // S24-parts-1 (2026-12-14): Standardize a Titrant against a Weighed Solid.
+        "weighed-standard-titration-3d",
+        // The answers of 2026-12-24, item 2: Screen a Solution with pH Paper.
+        "ph-paper-screen-3d",
+        // The verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper.
+        "ph-paper-screen-titrant-3d",
+        // Titration Curve Analysis in 3D (2026-12-25): Read the Equivalence Volume off a pH Curve.
+        "equivalence-volume-3d"]],
       // The qualitative tests pack (S19, 2026-11-25).
       ["Qualitative analysis", ["water-test-3d", "solvent-test-3d", "dry-test-3d", "property-test-3d"]],
       // The extraction and recovery pack (S19 pack 7, 2026-11-26).
       ["Separation", ["liquid-extraction-3d", "solvent-recovery-3d"]],
       ["Equilibrium", ["equilibrium-mixture-3d", "solid-equilibrium-mixture-3d", "equilibrium-addition-3d", "equilibrium-trial-3d",
-        "equilibrium-portion-3d", "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d"]],
+        "equilibrium-portion-3d", "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d",
+        // S24-parts-2 (2026-12-14): Cool an Equilibrium Mixture.
+        "cool-trial-3d",
+        // The answers of 2026-12-15: Measure Out a Prepared Stock.
+        "prepared-stock-3d"]],
       // The temperature and time pack (S19 pack 9, 2026-11-26).
-      ["Kinetics", ["gas-collection-3d"]],
-      ["Calorimetry", ["calorimeter-calibration-3d", "temperature-change-practice", "temperature-change-3d"]],
+      // S24-parts-1 (2026-12-14): Collect a Gas and Read its Volume.
+      ["Kinetics", ["gas-collection-3d", "gas-volume-3d"]],
+      // The answers of 2026-12-24, item 3: Mix Two Solutions in a Calorimeter.
+      ["Calorimetry", ["calorimeter-calibration-3d", "temperature-change-practice", "temperature-change-3d", "solution-mixing-practice",
+        "solution-mixing-3d"]],
     ]);
     const cards = new Map(families.flatMap((family) => family.cards).map((card) => [card.id, card]));
     // Every shipped part has a composable preset (S19 made Heat and Reweigh's), so no card is unavailable; a part
@@ -954,8 +977,23 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // review of S00-S20 added 7, none with a choice: Prepare a Burette's filling funnel (M11, 2026-11-27); Keep a
     // Portion of an Equilibrium Mixture's stock beaker and comparison test tube (M13, 2026-11-27); and the pump on the
     // pipette of Count Drops, Standardize the Permanganate, Titrate a Hydrogen Peroxide Sample and Titrate an Acid and
-    // Record its pH Curve (M11, 2026-11-28) (test triage, 2026-11-28, group 9).
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 114, all: 288 });
+    // Record its pH Curve (M11, 2026-11-28) (test triage, 2026-11-28, group 9). S24-parts-1 (2026-12-14) added 15, 6
+    // with a choice: Standardize a Titrant against a Weighed Solid's titrant bottle, standard's container, spatula, water
+    // bottle, indicator and wash bottle. Calculate from Earlier Results has no jobs. Collect a Gas and Read its Volume
+    // added 6, 2 with a choice, as Collect a Gas in a Syringe: the acid's bottle and the weighing boat. S24-parts-2
+    // (2026-12-14) added 11, 3 with a choice, as Heat and Reweigh a Carbonate Mixture: the solid's container and the
+    // two recovery containers. Cool an Equilibrium Mixture added 4, none with a choice, as Heat an Equilibrium Mixture.
+    // The answers of 2026-12-15: Measure Out a Prepared Stock added 3, all with a choice, as Dissolve a Solid for an
+    // Equilibrium Mixture's: the bottle, the cylinder and the beaker. The answers of 2026-12-24 (item 3): Mix Two
+    // Solutions in a Calorimeter added 7, 2 with a choice: the two solutions' bottles. Its cylinder is the 100 mL one
+    // only, since the 10 and 25 mL ones cannot hold its 50 mL. Item 2: Screen a Solution with pH Paper added 2, 1 with a
+    // choice: the vessel of the portion screened (a beaker or an Erlenmeyer flask); the strip is the strip. The
+    // verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper added the same 2, 1 with a choice. Their C3:
+    // Mix Two Solutions in a Calorimeter's second cylinder added 1 with no choice, as its first cylinder. The bottle
+    // offer that depends on the liquid (2026-12-25): the "Rinse water" wash bottles of Titrate an Acid to an Indicator
+    // Endpoint and Standardize a Titrant against a Weighed Solid had the distilled water bottle as their one other
+    // kind, and rinse water is not known to be distilled water, so 2 fewer jobs have a choice.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 130, all: 339 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {
@@ -994,6 +1032,31 @@ describe("Experiment mode's equipment choices and result connections", () => {
     const rinse = materialIn(catalogue, "hard-water-precipitation-3d", "rinseWater");
     expect(() => setContentsMaterial(filled, "hard-water-precipitation", rinse, { label: "Water", kind: "solution" })).toThrow(/^The rinse water can be a liquid, not a solution\.$/);
     expect(() => setContentsMaterial(filled, "hard-water-precipitation", rinse, { label: "  " })).toThrow(/^The rinse water needs a name\.$/);
+  });
+
+  it("names the sample once: the later parts that hold the same liquid follow (S12 friction 3)", async () => {
+    // The sample was named three times, in the measuring, the transfer and the precipitation.
+    const { catalogue } = await library();
+    const document = frozen(await shipped("hard-water-demo"));
+    const sample = (entryId: string) => materialIn(catalogue, entryId, "sampleLiquid");
+    const along = sameLiquidLater(document, "measuring-volume", sample("measuring-volume-3d"), catalogue);
+    expect(along.map((later) => [later.part.instanceId, later.input.id])).toEqual([["transfer", "sampleLiquid"], ["hard-water-precipitation", "sampleLiquid"]]);
+    const named = setContentsMaterial(document, "measuring-volume", sample("measuring-volume-3d"), { label: "Sulfate sample" }, catalogue);
+    const labelIn = (current: ExperimentDocument, instanceId: string) =>
+      (current.parts.find((part) => part.instanceId === instanceId)!.materials as Record<string, { label: string }> | undefined)?.sampleLiquid?.label;
+    expect(["measuring-volume", "transfer", "hard-water-precipitation"].map((id) => labelIn(named, id))).toEqual(["Sulfate sample", "Sulfate sample", "Sulfate sample"]);
+    // The rinse water shares the wash bottle but is another liquid, so it keeps its name.
+    expect(named.parts.find((part) => part.instanceId === "hard-water-precipitation")!.materials).not.toHaveProperty("rinseWater");
+    // Without the parts library, only the part itself.
+    expect(labelIn(setContentsMaterial(document, "measuring-volume", sample("measuring-volume-3d"), { label: "Sulfate sample" }), "transfer")).toBeUndefined();
+    // The default again takes every choice away.
+    const back = setContentsMaterial(named, "measuring-volume", sample("measuring-volume-3d"), sample("measuring-volume-3d").defaultValue, catalogue);
+    expect(back.parts.filter((part) => part.materials)).toEqual([]);
+
+    // A part the teacher named otherwise does not follow, and nor does a part after it that receives only from it.
+    const tap = setContentsMaterial(document, "transfer", sample("transfer-3d"), { label: "Tap water" });
+    const renamed = setContentsMaterial(tap, "measuring-volume", sample("measuring-volume-3d"), { label: "Sulfate sample" }, catalogue);
+    expect(["measuring-volume", "transfer", "hard-water-precipitation"].map((id) => labelIn(renamed, id))).toEqual(["Sulfate sample", "Tap water", undefined]);
   });
 
   it("names what a part's steps make, and the steps and the solid the student collects carry the name (S12)", async () => {
@@ -1222,7 +1285,9 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
 
   it("rewrites a \"Before you start\" field's name, unit, limits and help, and takes empty ones off", async () => {
     // The page took the parts library's words ("The line the sample is measured to"); the worksheet's are its own.
-    const document = frozen(await shipped("hard-water-demo"));
+    // Since Emil's answers of 2026-12-24 (item 1) hard water's sample volume is fixed and off its page; Precipitate and
+    // Filter Calcium Carbonate, whose page hard water's repeats, still has the field.
+    const document = frozen(await shipped("intro-filtration-demo"));
     const sample = document.setup[0]!;
     expect(sample).toMatchObject({ id: "sampleVolumeMl", label: "Sample volume", unit: "mL", min: 5, max: 25, defaultValue: 20 });
     const worded = frozen(setFieldWords(document, sample.id, { label: "  Water sample  ", unit: " mL ", min: 10, max: 25, help: "  From the tap. " }));
@@ -1247,7 +1312,8 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
 
   it("renames a field whose start a file put outside its limits, and checks the start again only when the limits change", async () => {
     // A rename used to be refused as "outside the new limits" though the limits were the ones the field already had.
-    const shippedDocument = await shipped("hard-water-demo");
+    // The sample volume is on Precipitate and Filter's page, no longer on hard water's (2026-12-24).
+    const shippedDocument = await shipped("intro-filtration-demo");
     const outside = frozen({ ...shippedDocument, setup: shippedDocument.setup.map((field, index) => (index === 0 ? { ...field, defaultValue: 30 } : field)) });
     const sample = outside.setup[0]!;
     expect(sample).toMatchObject({ min: 5, max: 25, defaultValue: 30 });
@@ -1255,6 +1321,52 @@ describe("What rebuilding the shipped hard water needed (S11)", () => {
     expect(renamed.setup[0]).toMatchObject({ label: "Water sample", min: 5, max: 25, defaultValue: 30 });
     expect(() => setFieldWords(outside, sample.id, { label: "Water sample", unit: "mL", min: 5, max: 28 })).toThrow(/starts at 30, outside the new limits/);
     expect(setFieldWords(outside, sample.id, { label: "Water sample", unit: "mL", min: 5, max: 30 }).setup[0]).toMatchObject({ max: 30 });
+  });
+
+  it("moves a field up or down the \"Before you start\" page, keeping its words, limits and rules (S11 friction 9)", async () => {
+    const document = frozen(await shipped("hard-water-demo"));
+    const ids = document.setup.map((field) => field.id);
+    expect(ids.length).toBeGreaterThan(2);
+    const last = ids.at(-1)!;
+    const moved = frozen(moveSetupField(document, last, 0));
+    expect(moved.setup.map((field) => field.id)).toEqual([last, ...ids.slice(0, -1)]);
+    expect(moved.setup[0]).toEqual(document.setup.at(-1));
+    expect(moved.rules).toEqual(document.rules);
+    expect((await (await library()).check(moved)).diagnostics).toEqual([]);
+    // Down one, past the end, and to where it already is.
+    expect(moveSetupField(document, ids[0]!, 1).setup.map((field) => field.id)).toEqual([ids[1], ids[0], ...ids.slice(2)]);
+    expect(moveSetupField(document, ids[0]!, 99).setup.map((field) => field.id)).toEqual([...ids.slice(1), ids[0]]);
+    expect(moveSetupField(document, ids[1]!, 1)).toBe(document);
+    expect(() => moveSetupField(document, "nothing", 0)).toThrow(/has no field "nothing"/);
+  });
+
+  it("sets a value from a field already on the page, so two parts follow one field (S11 friction 12)", async () => {
+    // The filtration and drying parts both read the dry filter paper's mass from one field. Ticking the box in the
+    // drying part made a second field; the S11 rebuild used "Work it out from" with an amount of 0.
+    const document = frozen(await shipped("hard-water-demo"));
+    const plain = frozen(unexposeValue(document, "drying", "paperMassG"));
+    expect(typeof plain.parts.find((part) => part.instanceId === "drying")!.values.paperMassG).toBe("number");
+    const row = { slot: "paperMassG", role: "setting" as const, text: { label: "Dry filter paper's mass", unit: "g" }, valueType: "number" as const, value: 0.5, sharedUses: 0 };
+    // The precipitate's mass is fixed in the experiment, not a field, since the answers of 2026-12-15.
+    expect(followableFields(plain, row).map((field) => field.id)).toEqual(["paperMassG", "watchGlassMassG"]);
+    expect(followField(plain, "drying", "paperMassG", "paperMassG")).toEqual(document);
+    expect(followableFields(plain, { ...row, field: plain.setup.find((field) => field.id === "paperMassG")! })).toEqual([]);
+    expect(followableFields(plain, { ...row, valueType: "boolean" })).toEqual([]);
+
+    // A text value follows a text field; the field it followed before goes when nothing else uses it.
+    const noted = frozen(unexposeValue(document, "hard-water-precipitation", "precipitateObservation"));
+    expect(followableFields(noted, { ...row, slot: "precipitateObservation", text: { label: "Observation" }, valueType: "string", value: "cloudy" }).map((field) => field.id))
+      .toEqual(["transferObservation", "completenessObservation"]);
+    const followed = followField(noted, "hard-water-precipitation", "precipitateObservation", "transferObservation");
+    expect(followed.parts.find((part) => part.instanceId === "hard-water-precipitation")!.values.precipitateObservation).toEqual({ setup: "transferObservation" });
+    const moved = followField(document, "hard-water-precipitation", "completenessObservation", "transferObservation");
+    expect(moved.setup.map((field) => field.id)).not.toContain("completenessObservation");
+    expect(followField(followed, "hard-water-precipitation", "precipitateObservation", "transferObservation")).toBe(followed);
+
+    // Only a field of the value's own kind.
+    expect(() => followField(document, "drying", "watchGlassMassG", "transferObservation")).toThrow(/is not text/);
+    expect(() => followField(document, "transfer", "transferObservation", "paperMassG")).toThrow(/is not a number/);
+    expect(() => followField(document, "drying", "paperMassG", "nothing")).toThrow(/has no field "nothing"/);
   });
 });
 
@@ -1269,4 +1381,107 @@ describe("a new experiment's id (the fidelity review of S00-S20, M1)", () => {
     expect(matchResults(results, { id: second.id, fingerprint: "b" })).toBe("other");
     expect(matchResults(results, { id: first.id, fingerprint: "b" })).toBe("changed");
   });
+
+  it("takes the id the experiment ships under, so it is not set by hand at shipping (S12 friction 10)", () => {
+    const named = frozen(setExperimentInfo(blankExperiment(), { title: "Determine Sulfate in Water" }));
+    const titled = setExperimentId(named, ` ${slugOf(named.title, named.id)} `);
+    expect(titled).toEqual({ ...named, id: "determine-sulfate-in-water" });
+    expect(experimentFileName(titled)).toBe("determine-sulfate-in-water.experiment.json");
+    expect(setExperimentId(titled, "determine-sulfate-in-water")).toBe(titled);
+    for (const bad of ["", "Determine-Sulfate", "sulfate--water", "-sulfate", "sulfate_water", "sulfate water"]) {
+      expect(() => setExperimentId(named, bad)).toThrow(/lower-case letters and digits, in words joined by single hyphens/);
+    }
+  });
+});
+
+/*
+ * The bottle offer that depends on the liquid (2026-12-25, Emil: "Make the bottle offer depend on the liquid"): a
+ * bottle with a contents name written on its model is offered for a job only while the job's liquid is that liquid,
+ * and the Studio checks again whenever the teacher changes the liquid (`experiment/printedLabels.ts`).
+ */
+describe("The bottle offer that depends on the liquid", () => {
+  const RAINBOW = "equilibrium-rainbow-display-3d";
+  const secondOf = (catalogue: Catalogue) =>
+    catalogueTechnique(catalogue, "equilibrium-mixture-3d")!.part.materials.find((input) => input.id === "second") as PartContentsMaterial;
+  const WATER = { label: "Distilled water", kind: "liquid", visualState: "clear-liquid" } as const;
+  const KSCN = { label: "0.10 M KSCN", kind: "solution", visualState: "clear-solution" } as const;
+  const bottleRow = (document: ExperimentDocument, instanceId: string, catalogue: Catalogue) =>
+    jobRows(document, instanceId, catalogueTechnique(catalogue, "equilibrium-mixture-3d")!, (id) => id)
+      .find((row) => row.job.itemId === "second-liquid-1")!;
+
+  it("offers the distilled water bottle for the second liquid only while that liquid is water", async () => {
+    const { catalogue, toAdd } = await library();
+    const document = frozen(addPart(described(), await toAdd("equilibrium-mixture-3d")));
+    const instanceId = document.parts[0].instanceId;
+    // The default second liquid is bromothymol blue: the bottle marked "Distilled water" is not offered, and a teacher
+    // who asks for it reads why.
+    const indicator = bottleRow(document, instanceId, catalogue);
+    expect(indicator.job.allowedKinds).not.toContain("distilled-water-bottle");
+    expect(indicator.choices!.map((choice) => choice.value)).not.toContain("new:distilled-water-bottle");
+    expect(jobRefusal(document.parts[0], indicator.job, "distilled-water-bottle"))
+      .toMatch(/^A distilled water bottle cannot be "the bottle of the second liquid" in .*\(its model has “Distilled water” written on it, and what it holds here, “Bromothymol blue indicator”, is not known to be that\); it can be /);
+    expect(() => newItemForJob(document, instanceId, indicator.job, "distilled-water-bottle")).toThrow(EditRefused);
+
+    // Named distilled water, or deionised water (the same substance), the bottle is offered and can be chosen.
+    for (const label of ["Distilled water", "Deionised water", "deionized  WATER"]) {
+      const water = setContentsMaterial(document, instanceId, secondOf(catalogue), { ...WATER, label }, catalogue);
+      const row = bottleRow(water, instanceId, catalogue);
+      expect(row.job.allowedKinds, label).toContain("distilled-water-bottle");
+      expect(row.choices!.map((choice) => choice.value), label).toContain("new:distilled-water-bottle");
+    }
+    // A liquid that is only near the name is not water: rinse water, a hard water sample, plain "water".
+    for (const label of ["Rinse water", "Hard water sample", "Water"]) {
+      const other = setContentsMaterial(document, instanceId, secondOf(catalogue), { ...WATER, label }, catalogue);
+      expect(bottleRow(other, instanceId, catalogue).job.allowedKinds, label).not.toContain("distilled-water-bottle");
+    }
+  }, 120_000);
+
+  it("checks the bottle again when the teacher changes the liquid, and refuses one its name would make false", async () => {
+    const { catalogue, toAdd, check } = await library();
+    const added = addPart(described(), await toAdd("equilibrium-mixture-3d"));
+    const instanceId = added.parts[0].instanceId;
+    const water = setContentsMaterial(added, instanceId, secondOf(catalogue), WATER, catalogue);
+    const bottled = frozen(chooseForJob(water, instanceId, bottleRow(water, instanceId, catalogue).job, "new:distilled-water-bottle"));
+    const bottle = bottled.bench.find((item) => item.id === bottled.parts[0].items["second-liquid-1"])!;
+    expect(bottle.definitionId).toBe("distilled-water-bottle");
+    expect(bottle.contents.label).toBe("Distilled water");
+    expect((await check(bottled)).diagnostics.filter((entry) => entry.severity === "error")).toEqual([]);
+    // The thiocyanate in that bottle would be a false label: refused, with what to do instead.
+    expect(() => setContentsMaterial(bottled, instanceId, secondOf(catalogue), KSCN, catalogue)).toThrow(
+      "“Distilled water bottle” is a distilled water bottle with “Distilled water” written on it, and 0.10 M KSCN is not known to be that, "
+      + "so it cannot hold it. Choose another bottle for the second liquid first, then change the liquid.",
+    );
+    // Deionised water is water, so it may stay.
+    expect(() => setContentsMaterial(bottled, instanceId, secondOf(catalogue), { ...WATER, label: "Deionised water" }, catalogue)).not.toThrow();
+    // With another bottle first, the liquid can change.
+    const reagentBottle = chooseForJob(bottled, instanceId, bottleRow(bottled, instanceId, catalogue).job, "new:reagent-bottle");
+    const kscn = setContentsMaterial(reagentBottle, instanceId, secondOf(catalogue), KSCN, catalogue);
+    expect(kscn.bench.find((item) => item.id === kscn.parts[0].items["second-liquid-1"])!.contents.label).toBe("0.10 M KSCN");
+    // A document that says otherwise, written outside the Studio, is an error in the check: the part refuses the bottle,
+    // and the bench item is a bottle whose name is not what it holds.
+    const forged: ExperimentDocument = {
+      ...bottled,
+      parts: bottled.parts.map((part) => ({ ...part, materials: { second: KSCN } })),
+      bench: bottled.bench.map((item) => (item.id === bottle.id ? { ...item, contents: { ...item.contents, ...KSCN } } : item)),
+    };
+    const errors = (await check(forged)).diagnostics.filter((entry) => entry.severity === "error").map((entry) => entry.message);
+    expect(errors.some((message) => /distilled-water-bottle cannot do the job of "second-liquid-1" here \(its model has “Distilled water” written on it/.test(message))).toBe(true);
+    expect(errors).toContain("The bench item “Distilled water bottle” is a distilled water bottle with “Distilled water” written on it, but it holds 0.10 M KSCN.");
+  }, 120_000);
+
+  it("keeps the shipped rainbow's water bottle for its thiocyanate solution, whose second liquid is stated as water", async () => {
+    const { catalogue, check } = await library();
+    const rainbow = await shipped(RAINBOW);
+    const iron = rainbow.parts.find((part) => part.instanceId === "iron-stock")!;
+    const bottle = rainbow.bench.find((item) => item.id === iron.items["second-liquid-1"])!;
+    expect(bottle.definitionId).toBe("distilled-water-bottle");
+    expect(iron.materials).toEqual({ second: { ...WATER, solutes: [] } });
+    expect(bottleRow(rainbow, "iron-stock", catalogue).job.allowedKinds).toContain("distilled-water-bottle");
+    expect((await check(rainbow)).diagnostics.filter((entry) => entry.severity === "error")).toEqual([]);
+    // Without the statement the part's own second liquid, bromothymol blue, would be in the bottle: refused.
+    const { materials: _stated, ...unstated } = iron;
+    const without = { ...rainbow, parts: rainbow.parts.map((part) => (part === iron ? unstated : part)) };
+    const errors = (await check(without)).diagnostics.filter((entry) => entry.severity === "error").map((entry) => entry.message);
+    expect(errors.join(" ")).toMatch(/distilled-water-bottle cannot do the job of "second-liquid-1" here \(its model has “Distilled water” written on it, and what it holds here, “Bromothymol blue indicator”, is not known to be that\)/);
+  }, 120_000);
 });

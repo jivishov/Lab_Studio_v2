@@ -2,7 +2,8 @@
 
 Written 2026-11-09 by Claude Fable 5.2 for Claude Opus 5.5 sessions.
 
-**Since 2026-11-26 every stage is done. Start with `NEXT_SESSION.md` for what is left.**
+**Since 2026-11-26 every stage is done. Start with `NEXT_SESSION.md` for what is left. Since 2026-12-14 the next
+work is `GROWTH_PLAN.md`: more experiments, parts and atoms, built by several cloud sessions at once.**
 
 This folder is the whole plan. Do not rely on memory, on an earlier conversation, or on another session's scratchpad. If something is not written here or in the repository, assume nobody knows it.
 
@@ -41,6 +42,7 @@ Older text in this folder still names laptop paths, the two "seats" and the lapt
 ### Landing work
 
 - Work on a branch of your own, made from `claude/lab-studio-3d`. If `git branch --show-current` prints `claude/lab-studio-3d` itself, make one before your first commit: `git switch -c claude/c3d-<short-name>`. Never commit to `claude/lab-studio-3d` or `main` directly. Commit as `WORKING_RULES.md` says.
+- *Note, 2026-12-14, from the first cloud session:* the cloud may give a session a branch of its own name and allow it to push only there (that session had `claude/charming-goldberg-z0j7tc`). Use that name instead of `claude/c3d-<short-name>`. That branch had been made from `main`. If yours was too, check `git merge-base --is-ancestor HEAD origin/claude/lab-studio-3d` (after `git fetch origin claude/lab-studio-3d`). If that succeeds and the branch has no commits of its own, `git merge --ff-only origin/claude/lab-studio-3d` makes it the 3D branch. Otherwise stop and ask Emil.
 - Push your branch after every commit. A session can be cut off by a usage limit without warning, and work that is only in its clone is lost with it.
 - When a piece of work is done and checked, open a pull request from your branch into `claude/lab-studio-3d`, never into `main`. If the pull request button offers only `main` as the base, change the base to `claude/lab-studio-3d` on GitHub before anything is merged, or give Emil the branch name and let him open it. Emil reviews and merges.
 - Put the record in the same pull request as the work: the status file or `NEXT_SESSION.md`, and a `DECISIONS.md` row for anything Emil decided.
@@ -49,8 +51,9 @@ Older text in this folder still names laptop paths, the two "seats" and the lapt
 
 ### Tools in the cloud
 
-- **Python** is `python3` where this plan says `py -3.13` (the laptop has 3.13; check the cloud's with `python3 --version`). Not yet tried with the Blender scripts.
-- **Blender** 5.2 or later is needed only for model work (`tools/blender/`). It is not in the cloud image, and Ubuntu's own package is too old. Add `download.blender.org` to the environment's allowed domains and install the Linux build of Blender 5.2 from there. Not yet tried; until it is, leave model changes for the laptop or ask Emil.
+- **Python** is `python3` where this plan says `py -3.13` (the laptop has 3.13; check the cloud's with `python3 --version`). The cloud's is 3.13.18, and it runs the Blender scripts (2026-12-14, below).
+- **Blender** 5.2 or later is needed only for model work (`tools/blender/`). It is not in the cloud image, and Ubuntu's own package is too old. Add `download.blender.org` to the environment's allowed domains and install the Linux build of Blender 5.2 from there. Not tried, and not needed: see the next item.
+- **Blender in the cloud** (2026-12-14, S21-prep-blender): the Blender program is not needed. Blender's Python module from PyPI runs the model scripts: `python3 -m venv <scratch>/bpyenv && <scratch>/bpyenv/bin/pip install "bpy==5.2.2"`, then `<scratch>/bpyenv/bin/python tools/blender/build_equipment3d.py -- --only <id>` in place of `blender -b --factory-startup -P ...`. `pack_models.py` needs gltfpack at `node_modules/gltfpack/cli.js` (`npm i gltfpack`), and `validate_equipment3d.py` runs with plain `python3`. Two unchanged models rebuilt this way had the same geometry as the committed ones, and pack 1 validated. Expect a rebuilt GLB's bytes to differ even with no change (Blender exports triangles in a varying order), and expect a `sourceHash` change for most models (70 of 75 are older than the generator). Keep the venv (about 1 GB) out of the repository and delete it after. Exact commands, timings and caveats: `../evidence/C3D_S21_PREP_BLENDER_EVIDENCE.md`.
 - **A browser look:** Chrome is at `/usr/bin/google-chrome` (also in `CHROME_PATH`), and Playwright can use it through `executablePath`. A cloud machine probably has no graphics card, so expect the 3D bench to draw in software, slowly: judge text and layout there, never speed. Not yet tried. A browser look still needs the brief's or Emil's word (`WORKING_RULES.md`, section 2). The desktop app's browser pane and the webcam do not exist in the cloud.
 
 ## The goal, in Emil's words
@@ -74,6 +77,7 @@ Three 3D experiments ship and play. Each was written by hand as a script, by a d
 - `START_HERE.md`: this file. Read it at the start of every session.
 - `WORKING_RULES.md`: the rules for the repository, the checks you may run, and how to hand work over. Read it at the start of every session.
 - `PLAN.md`: the target design, the stages, their order, and which can run side by side.
+- `GROWTH_PLAN.md`: since 2026-12-14, the plan for growing the product: its waves, its packages and how several cloud sessions work at once.
 - `DECISIONS_FOR_EMIL.md`: what Emil has decided, what still needs his yes, and my recommendation for each.
 - `stages/`: one brief per stage. A brief says why the stage exists, what to read first, what to build, which checks to run and what "done" means.
 - `status/`: one status file per stage. This is the live record. Keep yours current as you work.

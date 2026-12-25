@@ -88,6 +88,16 @@
 .s3d-field__meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; }
 .s3d-field__error { margin: 0; font-size: 12px; color: var(--error); }
 .s3d-field--compact label { font-size: 11px; }
+/* The universal indicator chart beside a dipped strip of pH paper (the pH paper atom, 2026-12-24). */
+.s3d-ph-chart { display: grid; gap: 6px; margin: 0; }
+.s3d-ph-chart__strip { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
+.s3d-ph-chart__pad { width: 14px; height: 28px; border-radius: 2px; border: 1px solid var(--line-strong); flex: none; }
+/* The dry paper: the model's 'Universal indicator paper' base colour, linear (0.86, 0.6, 0.04), in sRGB. */
+.s3d-ph-chart__pad.is-dry { background: #efcb38; }
+.s3d-ph-chart__scale { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 2px; margin: 0; padding: 0; list-style: none; }
+.s3d-ph-chart__scale li { display: grid; gap: 2px; justify-items: center; min-width: 0; }
+.s3d-ph-chart__swatch { width: 100%; height: 16px; border-radius: 2px; }
+.s3d-ph-chart__ph { font: 10px var(--font-mono); color: var(--ink-2); }
 .s3d-kv { display: grid; gap: 6px; margin: 0; font-size: 12px; }
 .s3d-kv > div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; }
 .s3d-kv dt { color: var(--muted); }
@@ -137,6 +147,7 @@
 /* One column no wider than the card: a wide child can no longer widen every row and have the card clip them (F4). */
 .s3d-step__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 0 14px 12px; min-height: 0; overflow-x: hidden; overflow-y: auto; }
 .s3d-step__title { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600; }
+.s3d-step__kind { justify-self: start; }
 /* The HUD theme's scan line on a new step (stepHud.css); the Light theme has none. */
 .s3d-step__scan { display: none; }
 /* One segment a step. The gaps shrink as steps are added (--s3d-steps, set by StepCard), so together they never take more

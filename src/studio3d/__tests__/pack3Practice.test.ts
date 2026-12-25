@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { assessBundledTechniqueCatalogPolicy } from "../../data/bundledCatalogPolicyBoundary";
 import { applyTechniqueConfiguration } from "../../data/techniqueConfiguration";
 import { resolveActionInteraction } from "../../domain/interactions";
@@ -10,7 +10,10 @@ import { runtimeToScene, type SceneItem } from "../adapters/runtimeToScene";
 import { attemptStep, autoPlay } from "../check/autoPlay";
 import { stepFlow } from "../player/stepRules";
 import { solventDepthAboveStripMm, withDerived3D } from "../prepared3d";
+import { EXPERIMENT_IN_PLACE_REASON, HELD_FROM_3D, PLAYED_AS_EXPERIMENT_3D, STANDS_IN_3D } from "../standIns";
+import { describeTechnique } from "../studio/techniqueCatalog";
 import { shelfObserver } from "./shelfLayout";
+import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
 import { readRepoJson } from "./support/publicFiles";
 
 /**
@@ -26,6 +29,8 @@ const catalogue = readRepoJson("public/techniques/index.json") as Array<{ id: st
  * Each practice version's setup, and the student's written answers. The automatic player reads the ruler off the
  * developed strip and works out the hardness itself (S02). The water trial's bands overlap, so its quality is given
  * as the student would record it; the player's first choice would be "Resolved", which the step does not grade.
+ * Beer's Law Calibration (Emil's answers of 2026-12-15, item 3) plays on its own defaults, and the student notes how
+ * each cuvette is held.
  */
 const PLAYS: Record<string, { config: Record<string, string>; answers?: Record<string, string> }> = {
   "paper-chromatography-practice": {
@@ -34,6 +39,13 @@ const PLAYS: Record<string, { config: Record<string, string>; answers?: Record<s
   },
   "hard-water-calculation-practice": {
     config: { sampleVolumeMl: "20", watchGlassMassG: "30", paperMassG: "0.553", combinedMassG: "30.5605", calculationTolerance: "0.5" },
+  },
+  "beers-law-calibration-practice": {
+    config: {},
+    answers: {
+      "blank-optical-faces": "Held by the frosted faces; the clear faces wiped and kept in the light path.",
+      "standard-optical-faces": "Held by the frosted faces; the clear faces wiped and kept in the light path.",
+    },
   },
 };
 
@@ -72,6 +84,50 @@ describe("Pack 3 3D practice versions", () => {
   it.each(Object.keys(PLAYS))("%s plays to completion", (id) => {
     const { technique, state } = playTo(id);
     expect(state.completedNodes).toHaveLength(technique.process.nodes.length);
+  });
+});
+
+describe("Beer's Law Calibration, the 3D version standing in for the 2D technique", () => {
+  const id = "beers-law-calibration-practice";
+
+  it("stands in for the 2D technique the stand-in table names, which the Studio marks not in 3D, as it does the one played as an experiment", () => {
+    for (const [original, standIn] of Object.entries(STANDS_IN_3D)) {
+      expect(listed.find((entry) => entry.id === standIn)?.basedOn).toBe(original);
+    }
+    // Titration Curve Analysis plays as a 3D experiment of its own since 2026-12-25; none is held back now.
+    const experiments = readRepoJson("public/labs-3d/index.json") as Array<{ id: string }>;
+    expect(PLAYED_AS_EXPERIMENT_3D).toEqual({ "titration-curve-analysis": "titration-curve-analysis-3d" });
+    for (const experiment of Object.values(PLAYED_AS_EXPERIMENT_3D)) expect(experiments.map((entry) => entry.id)).toContain(experiment);
+    expect(HELD_FROM_3D).toEqual({});
+    for (const original of [...Object.keys(STANDS_IN_3D), ...Object.keys(PLAYED_AS_EXPERIMENT_3D), ...Object.keys(HELD_FROM_3D)]) {
+      const technique = readRepoJson(`public/techniques/${original}.json`) as TechniqueDefinition;
+      expect(describeTechnique(technique)).toMatchObject({ status: "no3d", notIn3D: expect.any(String) });
+    }
+    expect(describeTechnique(readRepoJson("public/techniques/titration-curve-analysis.json") as TechniqueDefinition).notIn3D).toBe(EXPERIMENT_IN_PLACE_REASON);
+    expect(describeTechnique(load(id)).status).toBe("ready");
+  });
+
+  describe("on the 3D route", () => {
+    afterEach(releaseBundledFiles);
+
+    it("opens the 3D version for the 2D id, and refuses the technique played as an experiment, without reading either 2D file", async () => {
+      const { fetched } = await useBundledFiles();
+      const practice = await import("../practice");
+      expect((await practice.load3DTechnique("beers-law-calibration")).id).toBe(id);
+      expect(await practice.practiceSummary("beers-law-calibration")).toMatchObject({ id, pack: 3, basedOn: "beers-law-calibration" });
+      expect(await practice.fallback2DTechniqueId("beers-law-calibration")).toBe("beers-law-calibration");
+      await expect(practice.load3DTechnique("titration-curve-analysis")).rejects.toThrow("#/3d/play/titration-curve-analysis-3d");
+      expect(fetched.filter((path) => !path.startsWith("techniques-3d/"))).toEqual([]);
+    });
+  });
+
+  it("dilutes 4 mL of stock to 10 mL, reads the teacher's 77 %T at 630 nm, and works out the absorbance", () => {
+    const { state } = playTo(id);
+    expect(Object.fromEntries(state.measurements.map((entry) => [entry.id, entry.value]))).toMatchObject({
+      "stock-volume": 4, "water-volume": 6, "final-volume": 10, wavelength: 630, "percent-transmittance": 77 });
+    // A = -log10(T) = -log10(0.77) = 0.1135.
+    expect(state.calculations.find((entry) => entry.id === "absorbance")).toMatchObject({ passed: true });
+    expect(state.calculations.find((entry) => entry.id === "absorbance")?.value).toBeCloseTo(0.1135, 4);
   });
 });
 

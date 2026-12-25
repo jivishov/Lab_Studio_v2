@@ -1,5 +1,5 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, item, node, printedLabel, technique } from "../common.mjs";
+import { action, emptyContents, item, node, technique } from "../common.mjs";
 
 /**
  * The shared steps of the qualitative test parts (stage S19, the qualitative tests pack, 2026-11-25): a small portion
@@ -269,7 +269,7 @@ export const qualitativePart = ({ id, techniqueId, title, learningGoal, descript
     description,
     family: "qualitative-analysis",
     jobs: [
-      { itemId: SAMPLE, label: "the vial of solid sample", excludes: [printedLabel("distilled-water-bottle", "Distilled water")] },
+      { itemId: SAMPLE, label: "the vial of solid sample" },
       { itemId: TUBE, label: "the test tube the test is done in" },
       { itemId: SPATULA, label: "the spatula" },
       ...(liquid ? [{ itemId: LIQUID, label: "the bottle of test liquid", ...(liquid.excludes ? { excludes: liquid.excludes } : {}) }] : []),

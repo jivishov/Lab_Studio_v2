@@ -45,6 +45,26 @@
       "citation": "Santa Monica College, Chemistry 11, Experiment 7, \"Gravimetric Analysis\" of an unknown sulfate (Online Chemistry Lab Manual, LibreTexts), procedure step 4; the same strength in \"Gravimetric Determination of Sulfate in an Unknown Solution\" (an analytical-chemistry handout, tsfx.edu.au), procedure step 3. A general chemistry course is the level of AP Chemistry (the fidelity review of S00-S20, M12, 2026-11-27)",
       "url": "https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/General_Chemistry_Labs/Online_Chemistry_Lab_Manual/Chem_11_Experiments/07:_Gravimetric_Analysis_(Experiment)",
       "says": "25 mL of 0.1 M barium chloride is added slowly, in excess, to the hot sulfate solution; the second handout uses 50.0 mL of 0.10 M barium chloride for each sample."
+    },
+    "khp-standardization": {
+      "citation": "Truman State University, CHEM 222 laboratory manual, \"Titration of the Weak Acid Potassium Hydrogen Phthalate (KHP)\"; the same equation in Mercer University's CHM 111 \"Standardization of NaOH\". Found by web search on 2026-12-14; the pages could not be opened from the cloud session, so the equation was checked against the search's summary of them",
+      "url": "https://chemlab.truman.edu/files/2015/07/khp.pdf",
+      "says": "KHP, a monoprotic acid, is dissolved in water and titrated with sodium hydroxide to the phenolphthalein endpoint: KHC8H4O4 + NaOH -> KNaC8H4O4 + H2O, one mole of base for each mole of KHP."
+    },
+    "magnesium-hydrochloric-acid": {
+      "citation": "University of Colorado Boulder, Lecture Demonstration Manual, General Chemistry, S115 \"Stoichiometry - Limiting Reagents: Mg + HCl\". Found by web search on 2026-12-14; the page could not be opened from the cloud session, so the equation was checked against the search's summary of it",
+      "url": "https://www.colorado.edu/lab/lecture-demo-manual/general-reactions/s115-stoichiometry-limiting-reagents-mg-hcl",
+      "says": "Mg(s) + 2 HCl(aq) -> MgCl2(aq) + H2(g): solid magnesium in hydrochloric acid gives dissolved magnesium chloride and hydrogen gas."
+    },
+    "copper-sulfate-hydrate": {
+      "citation": "Los Medanos College, Chemistry 6 and Chemistry 7 Combined Laboratory Manual (LibreTexts), Experiment 605, \"Hydrates\". Found by web search on 2026-12-14; the page could not be opened from the cloud session, so the equation was checked against the search's summary of it",
+      "url": "https://chem.libretexts.org/Courses/Los_Medanos_College/Chemistry_6_and_Chemistry_7_Combined_Laboratory_Manual_(Los_Medanos_College)/01:_Experiments/1.05:_Experiment_605_Hydrates_1_2_1",
+      "says": "Heating converts blue copper(II) sulfate pentahydrate to white anhydrous copper(II) sulfate: CuSO4·5H2O(s) -> CuSO4(s) + 5 H2O(g). From the water lost and the salt left, students find the mole ratio, 5 to 1."
+    },
+    "sodium-hydrogen-carbonate-heating": {
+      "citation": "Los Medanos College, Chemistry 6 and Chemistry 7 Combined Laboratory Manual (LibreTexts), Experiment 604, \"Thermal Decomposition of Sodium Bicarbonate\"; the same equation, with sodium oxide as the candidate it is tested against, in College of Alameda, Chem 1A, Experiment 7, \"Thermal Decomposition of Sodium Bicarbonate\". Found by web search on 2026-12-14; the pages could not be opened from the cloud session, so the equation was checked against the search's summary of them",
+      "url": "https://alameda.edu/hubfs/Chem-1A-Exp.-7-Decomposition-of-Sodium-Carbonate.pdf",
+      "says": "Heated, solid sodium hydrogen carbonate gives solid sodium carbonate, steam and carbon dioxide: 2 NaHCO3(s) -> Na2CO3(s) + H2O(g) + CO2(g). Students tell it from the other candidates by the mass of solid left."
     }
   },
   "reactions": [
@@ -114,6 +134,71 @@
       },
       "equationSource": "epa-375-3",
       "statesSource": "openstax-solubility"
+    },
+    {
+      "id": "khp-neutralization",
+      "name": "Potassium hydrogen phthalate neutralizes sodium hydroxide, one to one",
+      "reactants": [
+        { "substance": "potassium-hydrogen-phthalate", "coefficient": 1, "state": "dissolved" },
+        { "substance": "sodium-hydroxide", "coefficient": 1, "state": "dissolved" }
+      ],
+      "products": [
+        { "substance": "potassium-sodium-phthalate", "coefficient": 1, "state": "dissolved" },
+        { "substance": "water", "coefficient": 1, "state": "liquid" }
+      ],
+      "spectators": "Potassium and sodium ions take no part: they stay dissolved, as potassium sodium phthalate. Only the hydrogen phthalate ion's acidic hydrogen and the hydroxide ion react, to water.",
+      "modelNote": "Standardize Sodium Hydroxide with KHP plays from its titration model, not from this rule; the rule records the one-to-one ratio its formula uses.",
+      "equationSource": "khp-standardization",
+      "statesSource": "khp-standardization"
+    },
+    {
+      "id": "magnesium-hydrochloric-acid",
+      "name": "Magnesium dissolves in hydrochloric acid, giving hydrogen gas",
+      "reactants": [
+        { "substance": "magnesium", "coefficient": 1, "state": "solid" },
+        { "substance": "hydrogen-chloride", "coefficient": 2, "state": "dissolved" }
+      ],
+      "products": [
+        { "substance": "magnesium-chloride", "coefficient": 1, "state": "dissolved" },
+        { "substance": "hydrogen", "coefficient": 1, "state": "gas" }
+      ],
+      "spectators": "Chloride ions take no part: they stay dissolved, as magnesium chloride. Only Mg + 2 H+ -> Mg2+ + H2 happens.",
+      "modelNote": "Molar Volume of Hydrogen plays from its gas syringe model, not from this rule; the rule records the one mole of hydrogen for each mole of magnesium that its formula uses.",
+      "equationSource": "magnesium-hydrochloric-acid",
+      "statesSource": "magnesium-hydrochloric-acid"
+    },
+    {
+      "id": "copper-sulfate-pentahydrate-dehydration",
+      "name": "Heating copper(II) sulfate pentahydrate drives off its water",
+      "reactants": [
+        { "substance": "copper-sulfate-pentahydrate", "coefficient": 1, "state": "solid" }
+      ],
+      "products": [
+        { "substance": "copper-sulfate", "coefficient": 1, "state": "solid" },
+        { "substance": "water", "coefficient": 5, "state": "gas" }
+      ],
+      "spectators": "None: the whole solid loses its water.",
+      "condition": "Only on heating; gentle heating, since strong heating breaks the anhydrous salt down further.",
+      "modelNote": "Percent Water in a Hydrate plays from its own setup value for the mass after heating, not from this rule; the rule records the five waters its formula finds.",
+      "equationSource": "copper-sulfate-hydrate",
+      "statesSource": "copper-sulfate-hydrate"
+    },
+    {
+      "id": "sodium-hydrogen-carbonate-decomposition",
+      "name": "Heating sodium hydrogen carbonate leaves sodium carbonate",
+      "reactants": [
+        { "substance": "sodium-hydrogen-carbonate", "coefficient": 2, "state": "solid" }
+      ],
+      "products": [
+        { "substance": "sodium-carbonate", "coefficient": 1, "state": "solid" },
+        { "substance": "water", "coefficient": 1, "state": "gas" },
+        { "substance": "carbon-dioxide", "coefficient": 1, "state": "gas" }
+      ],
+      "spectators": "None: the whole solid breaks down.",
+      "condition": "Only on heating.",
+      "modelNote": "Which Equation Describes Heating Sodium Hydrogen Carbonate? plays from its own setup value for the mass after heating, not from this rule, and asks students which equation holds; the two wrong candidates it offers are never rules.",
+      "equationSource": "sodium-hydrogen-carbonate-heating",
+      "statesSource": "sodium-hydrogen-carbonate-heating"
     }
   ]
 }

@@ -1,0 +1,759 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "limiting-reactant-calcium-carbonate",
+  "title": "Limiting Reactant: Calcium Chloride and Sodium Carbonate",
+  "description": "Weigh calcium chloride and sodium carbonate, dissolve and mix them, filter, dry and weigh the calcium carbonate that forms, and use the masses to find the limiting reactant, the theoretical yield and the percent yield.",
+  "audience": "Introductory chemistry students",
+  "learningGoals": [
+    "Weigh two solids on an analytical balance",
+    "Dissolve each and mix the solutions to form a precipitate",
+    "Test the clear liquid to find which reactant ran out",
+    "Filter by suction and dry the solid to constant mass",
+    "Work out the theoretical yield from the limiting reactant",
+    "Work out the percent yield"
+  ],
+  "safetyNotes": [
+    "Wear splash-proof goggles; the solutions can irritate the eyes and are harmful if swallowed.",
+    "Check the filter flask is held under the funnel before you pour, and pull the hose off before you switch the pump off.",
+    "The oven runs at 110 to 120 °C: handle the watch glass with crucible tongs, and never weigh it warm.",
+    "Pour the filtrate down the sink with plenty of water, and put the paper and solid in the solid waste."
+  ],
+  "bench": [
+    {
+      "id": "analytical-balance-1",
+      "definitionId": "analytical-balance",
+      "label": "Analytical balance",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Wash bottle",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    },
+    {
+      "id": "stirring-rod-1",
+      "definitionId": "stirring-rod",
+      "label": "Stirring rod",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "beral-pipette-1",
+      "definitionId": "beral-pipette",
+      "label": "Dropping pipette (carbonate)",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vacuum-source-1",
+      "definitionId": "vacuum-source",
+      "label": "Vacuum pump",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "drying-oven-1",
+      "definitionId": "drying-oven",
+      "label": "Drying oven",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "heat-safe-pad-1",
+      "definitionId": "heat-safe-pad",
+      "label": "Heat-safe pad",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "lab-sink-1",
+      "definitionId": "lab-sink",
+      "label": "Sink",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "crucible-tongs-1",
+      "definitionId": "crucible-tongs",
+      "label": "Crucible tongs",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "carbonate-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Sodium carbonate",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Sodium carbonate",
+        "massG": 10,
+        "solutes": [
+          {
+            "id": "sodium-carbonate",
+            "label": "Sodium carbonate",
+            "amount": 10,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder"
+      }
+    },
+    {
+      "id": "chloride-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "Calcium chloride",
+      "location": "shelf",
+      "contents": {
+        "kind": "solid",
+        "label": "Calcium chloride",
+        "massG": 10,
+        "solutes": [
+          {
+            "id": "calcium-chloride",
+            "label": "Calcium chloride",
+            "amount": 10,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "powder"
+      }
+    },
+    {
+      "id": "spatula-1",
+      "definitionId": "spatula",
+      "label": "Spatula",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "weigh-boat-1",
+      "definitionId": "weigh-boat",
+      "label": "Weighing boat",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "water-bottle-1",
+      "definitionId": "distilled-water-bottle",
+      "label": "Distilled water",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 100
+      }
+    },
+    {
+      "id": "carbonate-beaker-1",
+      "definitionId": "beaker-250ml",
+      "label": "Sodium carbonate beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "practice-beaker-1",
+      "definitionId": "beaker-250ml",
+      "label": "Calcium chloride beaker",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "buchner-funnel-1",
+      "definitionId": "buchner-funnel",
+      "label": "Buchner funnel",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "filter-flask-1",
+      "definitionId": "side-arm-filter-flask",
+      "label": "Side-arm filter flask",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "filter-paper-p",
+      "definitionId": "filter-paper",
+      "label": "Filter paper",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "watch-glass-p",
+      "definitionId": "watch-glass",
+      "label": "Watch glass",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "weigh-carbonate",
+      "title": "Weigh the sodium carbonate",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "carbonate-bottle-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "carbonateMassG"
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-carbonate",
+      "title": "Dissolve the sodium carbonate",
+      "part": "dissolving-3d",
+      "items": {
+        "beaker-250ml-1": "carbonate-beaker-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "water-bottle-1": "water-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "soluteId": "sodium-carbonate",
+        "solventVolumeMl": 20,
+        "solutionObservation": "Clear and colourless, with no solid left"
+      }
+    },
+    {
+      "instanceId": "weigh-chloride",
+      "title": "Weigh the calcium chloride",
+      "part": "weighing-3d",
+      "items": {
+        "analytical-balance-1": "analytical-balance-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "reagent-bottle-1": "chloride-bottle-1",
+        "spatula-1": "spatula-1"
+      },
+      "values": {
+        "solidMassG": {
+          "setup": "chlorideMassG"
+        }
+      }
+    },
+    {
+      "instanceId": "dissolve-chloride",
+      "title": "Dissolve the calcium chloride",
+      "part": "dissolving-3d",
+      "items": {
+        "beaker-250ml-1": "practice-beaker-1",
+        "weigh-boat-1": "weigh-boat-1",
+        "water-bottle-1": "water-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "soluteId": "calcium-chloride",
+        "solventVolumeMl": 20,
+        "solutionObservation": "Clear and colourless, with no solid left"
+      }
+    },
+    {
+      "instanceId": "precipitate",
+      "title": "Mix the two solutions",
+      "part": "hard-water-precipitation-3d",
+      "items": {
+        "beaker-250ml-1": "practice-beaker-1",
+        "reagent-beaker-1": "carbonate-beaker-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "beral-pipette-1": "beral-pipette-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "reagentVolumeMl": {
+          "setup": "practiceReagentMl"
+        },
+        "precipitateMassG": {
+          "setup": "practicePrecipitateMassG"
+        },
+        "precipitateObservation": {
+          "setup": "precipitateObservation"
+        },
+        "completenessObservation": {
+          "setup": "completenessObservation"
+        }
+      }
+    },
+    {
+      "instanceId": "filter",
+      "title": "Filter the calcium carbonate",
+      "part": "vacuum-filtration-3d",
+      "items": {
+        "beaker-250ml-1": "practice-beaker-1",
+        "stirring-rod-1": "stirring-rod-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "buchner-funnel-1": "buchner-funnel-1",
+        "side-arm-filter-flask-1": "filter-flask-1",
+        "filter-paper-1": "filter-paper-p",
+        "vacuum-source-1": "vacuum-source-1",
+        "wash-bottle-1": "wash-bottle-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        }
+      }
+    },
+    {
+      "instanceId": "dry",
+      "title": "Dry and weigh the calcium carbonate",
+      "part": "constant-mass-drying-3d",
+      "items": {
+        "drying-oven-1": "drying-oven-1",
+        "buchner-funnel-1": "buchner-funnel-1",
+        "filter-paper-1": "filter-paper-p",
+        "side-arm-filter-flask-1": "filter-flask-1",
+        "analytical-balance-1": "analytical-balance-1",
+        "heat-safe-pad-1": "heat-safe-pad-1",
+        "lab-sink-1": "lab-sink-1",
+        "watch-glass-1": "watch-glass-p",
+        "crucible-tongs-1": "crucible-tongs-1",
+        "scoopula-1": "spatula-1"
+      },
+      "values": {
+        "paperMassG": {
+          "setup": "paperMassG"
+        },
+        "watchGlassMassG": {
+          "setup": "glassMassG"
+        },
+        "firstDryingMinutes": {
+          "setup": "firstDryingMinutes"
+        },
+        "filterPaperMassMeasurementId": {
+          "from": {
+            "part": "filter",
+            "output": "filter-paper-mass"
+          }
+        }
+      }
+    },
+    {
+      "instanceId": "percent-yield",
+      "part": "result-calculation-3d",
+      "title": "Work out the percent yield",
+      "items": {},
+      "values": {
+        "firstMeasurementId": {
+          "from": {
+            "part": "weigh-chloride",
+            "output": "solid-mass"
+          }
+        },
+        "firstCalculationId": {
+          "from": {
+            "part": "dry",
+            "output": "precipitate-mass"
+          }
+        },
+        "calculationTolerance": 0.5
+      },
+      "words": {
+        "step": "Work out the percent yield",
+        "question": "Calcium chloride is the limiting reactant, so the theoretical yield is the calcium chloride's mass ÷ 110.98 g/mol × 100.09 g/mol. Percent yield = the dry calcium carbonate's mass ÷ that theoretical yield × 100. Enter it.",
+        "inputLabel": "Percent yield (%)",
+        "done": "The percent yield is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "input": "dry"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "chloride"
+                        },
+                        {
+                          "constant": "calciumChloride"
+                        }
+                      ]
+                    },
+                    {
+                      "constant": "calciumCarbonate"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "number": 100
+            }
+          ]
+        },
+        "inputs": {
+          "dry": {
+            "need": "firstCalculationId",
+            "label": "the dry calcium carbonate's mass"
+          },
+          "chloride": {
+            "need": "firstMeasurementId",
+            "label": "the calcium chloride's mass"
+          }
+        },
+        "constants": {
+          "calciumChloride": {
+            "value": 110.984,
+            "label": "Molar mass of calcium chloride, CaCl2 (g/mol)",
+            "source": "src/studio3d/chemistry/substances.json (IUPAC 2007 atomic weights), the value the theoretical-yield step marks against"
+          },
+          "calciumCarbonate": {
+            "value": 100.0869,
+            "label": "Molar mass of calcium carbonate, CaCO3 (g/mol)",
+            "source": "src/studio3d/chemistry/substances.json (IUPAC 2007 atomic weights), the value the theoretical-yield step marks against"
+          }
+        },
+        "unit": "%"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "predict",
+      "title": "Predict",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "safety-ppe",
+          "title": "Put on goggles",
+          "description": "Splash goggles go on before you weigh either solid."
+        },
+        {
+          "kind": "record",
+          "id": "predict-limiting",
+          "title": "Predict the limiting reactant",
+          "description": "Na2CO3 + CaCl2 → CaCO3 + 2 NaCl. You will weigh about 2.04 g of sodium carbonate (105.99 g/mol) and about 2.01 g of calcium chloride (110.98 g/mol). Which runs out first?",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "The reactant that runs out first",
+            "inputOptions": [
+              "Calcium chloride",
+              "Sodium carbonate",
+              "Neither: they are equal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "title": "Theoretical yield and percent yield",
+      "after": "dry",
+      "steps": [
+        {
+          "kind": "calculation",
+          "id": "theoretical-yield",
+          "title": "Calculate the theoretical yield",
+          "description": "Work out the moles of each reactant from the masses you weighed. The one with fewer moles is the limiting reactant, and it gives the same number of moles of calcium carbonate (100.09 g/mol). Enter that mass in grams.",
+          "parameters": {
+            "calculationId": "theoretical-caco3",
+            "template": "calciumCarbonateTheoreticalMass",
+            "sodiumCarbonateMassMeasurementId": {
+              "from": {
+                "part": "weigh-carbonate",
+                "output": "solid-mass"
+              }
+            },
+            "calciumChlorideMassMeasurementId": {
+              "from": {
+                "part": "weigh-chloride",
+                "output": "solid-mass"
+              }
+            },
+            "tolerance": 0.001,
+            "unit": "g",
+            "inputMode": "numeric",
+            "inputRole": "studentResponse",
+            "inputLabel": "Theoretical mass of calcium carbonate (g)",
+            "requireStudentValue": true
+          }
+        },
+        {
+          "kind": "record",
+          "id": "check-limiting",
+          "title": "Check your prediction",
+          "description": "The drop test showed no new cloudiness when more carbonate met the clear liquid, so no calcium was left. Say which reactant was limiting and whether that matches your prediction.",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "The limiting reactant",
+            "inputOptions": [
+              "Calcium chloride",
+              "Sodium carbonate"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Explain and clean up",
+      "after": "percent-yield",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "yield-reason",
+          "title": "Why is it below 100%?",
+          "description": "Your percent yield is below 100%. Write one reason some calcium carbonate was lost or not formed.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "One reason the yield is below 100%"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "clean-up",
+          "title": "Clean up",
+          "description": "Pour the filtrate down the sink with plenty of water, put the paper and solid in the solid waste, and wash and dry the watch glass."
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "carbonateMassG",
+      "label": "Sodium carbonate to weigh (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 2.037,
+      "min": 0.5,
+      "max": 10,
+      "help": "The practice preparation's figure (public/techniques/hard-water-practice-preparation.json)."
+    },
+    {
+      "id": "chlorideMassG",
+      "label": "Calcium chloride to weigh (planned)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 2.006,
+      "min": 0.5,
+      "max": 10,
+      "help": "The practice preparation's figure: a little less than the carbonate's moles, so all the calcium precipitates."
+    },
+    {
+      "id": "practiceReagentMl",
+      "label": "Carbonate solution poured into the chloride",
+      "unit": "mL",
+      "kind": "number",
+      "defaultValue": 19,
+      "min": 5,
+      "max": 19,
+      "help": "All of the 20 mL but the last millilitre, which the dropping pipette takes for the test for completeness."
+    },
+    {
+      "id": "practicePrecipitateMassG",
+      "label": "Calcium carbonate formed (the model's value)",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 1.71,
+      "min": 0.1,
+      "max": 2,
+      "help": "The calcium carbonate the practice mixture gives. It is never shown to the student as a measurement."
+    },
+    {
+      "id": "paperMassG",
+      "label": "Dry filter paper's mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 0.553,
+      "min": 0.1,
+      "max": 2,
+      "help": "What the balance shows for each dry 9 cm paper."
+    },
+    {
+      "id": "glassMassG",
+      "label": "Watch glass's mass",
+      "unit": "g",
+      "kind": "number",
+      "defaultValue": 30.214,
+      "min": 1,
+      "max": 100,
+      "help": "What the balance shows for the clean, dry watch glass (the practice watch glass's figure)."
+    },
+    {
+      "id": "firstDryingMinutes",
+      "label": "First drying stage",
+      "unit": "min",
+      "kind": "number",
+      "defaultValue": 12,
+      "min": 10,
+      "max": 15,
+      "help": "Dry within 10 to 15 minutes; the second stage is 5 minutes, and so is the constant-mass check."
+    },
+    {
+      "id": "precipitateObservation",
+      "label": "Observation after the first portion",
+      "kind": "text",
+      "defaultValue": "A white precipitate forms where the carbonate meets the calcium."
+    },
+    {
+      "id": "completenessObservation",
+      "label": "Observation at the drop test",
+      "kind": "text",
+      "defaultValue": "No new cloudiness where the drop meets the clear liquid."
+    }
+  ],
+  "rules": []
+}

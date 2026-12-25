@@ -130,9 +130,11 @@ export const zeroEmptyBalance = (id, balanceInstanceId, decimals = 4) => [
     { notebookTag: `${id}-done` }),
 ];
 
-/** A kind a job sheet leaves out because its model has a contents name written on it that its item does not hold. */
-export const printedLabel = (kind, words) =>
-  ({ kind, reason: `its model has “${words}” written on it, which is not what it holds here` });
+/*
+ * A kind whose model has a contents name written on it ("Distilled water") is not excluded in a sheet: since 2026-12-25
+ * the parts library offers it only for the liquid it names, from the models' printed names
+ * (`src/studio3d/experiment/printedLabels.ts`), so `printedLabel` and `printedLabels` are gone.
+ */
 
 /**
  * A kind a job sheet leaves out because it holds less than the job's item starts with, in the words the sheets use

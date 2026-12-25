@@ -1,0 +1,91 @@
+{
+  "schema": "lab-studio-3d/equipment-meta@1",
+  "definitionId": "rubbing-alcohol-bottle",
+  "model": "rubbing-alcohol-bottle.glb",
+  "thumbnail": "thumbs/rubbing-alcohol-bottle.png",
+  "registry": {
+    "footprintMm": {
+      "shape": "circle",
+      "radius": 32.0
+    },
+    "grip": {
+      "heightMm": 48.4
+    },
+    "pour": {
+      "lipMm": [
+        -13.8,
+        0.0,
+        118.0
+      ],
+      "tiltDeg": 110.0,
+      "style": "pour"
+    },
+    "fill": {
+      "innerProfileMm": [
+        [
+          0.0,
+          1.5
+        ],
+        [
+          27.8,
+          1.5
+        ],
+        [
+          30.8,
+          3.5
+        ],
+        [
+          30.8,
+          89.2
+        ],
+        [
+          12.8,
+          104.8
+        ],
+        [
+          12.8,
+          118.0
+        ]
+      ],
+      "capacityMl": 250,
+      "meniscus": "concave"
+    },
+    "graduations": null,
+    "anchors": {},
+    "displays": [],
+    "states": {
+      "closure": "open"
+    }
+  },
+  "build": {
+    "boundsMm": {
+      "min": [
+        -32.0,
+        -32.1,
+        0.03
+      ],
+      "max": [
+        32.0,
+        32.0,
+        118.0
+      ]
+    },
+    "triangles": 17063,
+    "materials": [
+      "Blue print ink",
+      "LDPE natural"
+    ],
+    "scenery": false
+  },
+  "provenance": {
+    "blender": "5.2.2",
+    "generator": "tools/blender/equipment/rubbing_alcohol_bottle.py",
+    "library": "tools/blender/labeq",
+    "sourceHash": "afe405f5acc1a4efd289de5431e3fe9bced70cc96d600546071724a286a35917",
+    "markingFont": {
+      "family": "Inter",
+      "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
+      "licence": "SIL Open Font License 1.1 (Blender license/license.md, Fonts)"
+    }
+  }
+}

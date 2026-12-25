@@ -48,7 +48,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/locking_nail.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "c1312d65e2f7e37fcbb821c643d8f40eaee82d81c65f05038fbc7a301a555a97",
+    "sourceHash": "e8bbdf87bfd977fb2ffdc918edaf70455ac5882c3e33dbfe9450c006c98eac20",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

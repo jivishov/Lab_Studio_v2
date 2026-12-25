@@ -2,8 +2,9 @@ import { applyPreset, partFrom } from "../../../src/studio3d/experiment/speciali
 import { action, evidenceEffect, item, node, technique } from "../common.mjs";
 
 /**
- * Hard-Water Calcium Carbonate Precipitation, a generic part (stage S04, 2026-11-10;
- * `proposals/C3D_GENERIC_PARTS_DESIGN.md`). Before, the practice version (PACK2_ATOMIZATION.md, "Precipitation";
+ * Precipitate in Portions and Test for Completeness, a generic part (stage S04, 2026-11-10;
+ * `proposals/C3D_GENERIC_PARTS_DESIGN.md`). Its title was "Hard-Water Calcium Carbonate Precipitation" until Emil's
+ * answers of 2026-12-15 (S12 1): the part precipitates whatever its words and materials name. Before, the practice version (PACK2_ATOMIZATION.md, "Precipitation";
  * decisions 6 and 7) and its twin were written for one bench.
  *
  * The sample is already in the beaker. The rod stands in it; the reagent goes in three portions while the rod
@@ -217,7 +218,7 @@ const built = partFrom(template, {
   schemaVersion: 1,
   id: "precipitation",
   techniqueId: "hard-water-precipitation-practice",
-  description: "Add sodium carbonate in portions while stirring, then test that precipitation is complete.",
+  description: "Add a reagent in portions while stirring, then test that precipitation is complete.",
   family: "gravimetry",
   jobs: [
     { itemId: VESSEL, label: "the beaker the precipitate forms in" },
@@ -227,7 +228,7 @@ const built = partFrom(template, {
     { itemId: BOTTLE, label: "the bottle of rinse water" },
   ],
   words: [
-    { id: "title", label: "the part's title", defaultValue: "Hard-Water Calcium Carbonate Precipitation" },
+    { id: "title", label: "the part's title", defaultValue: "Precipitate in Portions and Test for Completeness" },
     { id: "sample", label: "the sample, as the steps name it", defaultValue: "hard-water sample" },
     { id: "reagent", label: "the reagent, as the steps name it", defaultValue: "sodium carbonate solution" },
     { id: "reagentName", label: "the reagent in a word", defaultValue: "carbonate" },

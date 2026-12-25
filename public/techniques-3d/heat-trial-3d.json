@@ -194,7 +194,7 @@
         "resultVisualState": "{{config.resultLook}}",
         "resultColorName": "{{config.resultColour}}",
         "resultLabel": "heated cobalt-chloride trial",
-        "note": "Heating the stated endothermic equilibrium qualitatively favors the blue chloride complex; no temperature threshold or equilibrium constant is assigned.",
+        "note": "The colour in the hot water bath is qualitative evidence; no temperature threshold or equilibrium constant is assigned.",
         "preserveSource": true
       },
       "prerequisites": [],
@@ -292,7 +292,7 @@
         "id": "heat-in-bath-node",
         "type": "action",
         "title": "Stand the test tube in the hot water bath",
-        "description": "Stand the test tube in the hot water bath and watch its colour. Heating the stated endothermic equilibrium qualitatively favors the blue chloride complex; no temperature threshold or equilibrium constant is assigned.",
+        "description": "Stand the test tube in the hot water bath and watch its colour. The colour in the hot water bath is qualitative evidence; no temperature threshold or equilibrium constant is assigned.",
         "actionId": "heat-in-bath",
         "config": {},
         "validation": [

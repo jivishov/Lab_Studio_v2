@@ -23,6 +23,14 @@ const formalPhVolumeContexts: Record<string, {
     analyte: { formula: "NH3", role: "base", strength: "weak", molarityM: 0.075, equilibriumConstant: 0.000018 },
     titrant: { formula: "HCl", role: "acid", strength: "strong", molarityM: 0.1 },
   },
+  // Titration Curve Analysis's unknown acid, for its Lab Studio 3D experiment (Emil, 2026-12-25, option A of
+  // planning/2026-09-23_lab-studio-3d/plan/designs/gap-titration-curve-analysis.md): the 2D technique's model
+  // `curve-unknown-acid` (public/techniques/titration-curve-analysis.json), Ka from the NIST source it names. An addition:
+  // no 2D technique or lab names this pairing.
+  "curve-unknown-acid-strong-base": {
+    analyte: { formula: "CH3COOH", role: "acid", strength: "weak", molarityM: 0.099, equilibriumConstant: 1.753e-5 },
+    titrant: { formula: "NaOH", role: "base", strength: "strong", molarityM: 0.1 },
+  },
 };
 
 /** Shared atomic titration operations. Only authored graph edges can be selected by a decision. */

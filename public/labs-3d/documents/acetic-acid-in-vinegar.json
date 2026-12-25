@@ -1,0 +1,664 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "acetic-acid-in-vinegar",
+  "title": "Acetic Acid in Vinegar",
+  "description": "Titrate three measured portions of white vinegar with 0.100 M sodium hydroxide to the phenolphthalein endpoint, average the acetic acid molarity, and compare it with the label's 5% acidity.",
+  "audience": "Introductory chemistry students",
+  "topic": "Acids and bases",
+  "minutes": 70,
+  "level": "Standard",
+  "learningGoals": [
+    "Prepare and condition a burette",
+    "Titrate a weak acid to the phenolphthalein endpoint, three times",
+    "Work out the acid's molarity from the volume of base delivered",
+    "Average replicate trials",
+    "Express the result as grams of acetic acid per 100 mL and compare it with the label"
+  ],
+  "safetyNotes": [
+    "Wear eye protection.",
+    "Sodium hydroxide solution at 0.100 M can irritate the eyes and skin: rinse any splash with plenty of water and tell your teacher.",
+    "Keep the burette clamped upright, and fill it below eye level through the funnel.",
+    "Wipe up spills at once.",
+    "Put the titration waste in the waste beaker; your teacher disposes of it."
+  ],
+  "bench": [
+    {
+      "id": "ring-stand-1",
+      "definitionId": "ring-stand-clamp",
+      "label": "Ring stand and burette clamp",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "burette-1",
+      "definitionId": "burette-50ml",
+      "label": "50 mL burette",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "titration-flask-1",
+      "definitionId": "erlenmeyer-flask-250ml",
+      "label": "Titration flask",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "funnel-1",
+      "definitionId": "funnel",
+      "label": "Burette filling funnel",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "titrant-bottle-1",
+      "definitionId": "reagent-bottle",
+      "label": "0.100 M NaOH",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "0.100 M NaOH",
+        "solutes": [
+          {
+            "id": "sodium-hydroxide",
+            "label": "Sodium hydroxide",
+            "amount": 0.05,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 500,
+        "concentration": {
+          "value": 0.1,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "waste-beaker-1",
+      "definitionId": "waste-beaker",
+      "label": "Titration waste",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "vinegar-bottle-1",
+      "definitionId": "sample-bottle",
+      "label": "Vinegar",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "White vinegar",
+        "solutes": [
+          {
+            "id": "acetic-acid",
+            "label": "Acetic acid",
+            "amount": 0.099912,
+            "unit": "mol"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 120,
+        "concentration": {
+          "value": 0.8326,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "graduated-cylinder-1",
+      "definitionId": "graduated-cylinder-10ml",
+      "label": "10 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "indicator-dropper-1",
+      "definitionId": "phenolphthalein-dropper",
+      "label": "Phenolphthalein",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "Phenolphthalein indicator",
+        "solutes": [
+          {
+            "id": "phenolphthalein",
+            "label": "Phenolphthalein",
+            "amount": 0.03,
+            "unit": "g"
+          }
+        ],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "indicator-solution",
+        "volumeMl": 30
+      }
+    },
+    {
+      "id": "ph-meter-1",
+      "definitionId": "ph-meter",
+      "label": "pH meter",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "wash-bottle-1",
+      "definitionId": "wash-bottle",
+      "label": "Wash bottle",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Deionized water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 500
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "burette-preparation",
+      "part": "burette-preparation-3d",
+      "title": "Prepare the burette",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "funnel-1": "funnel-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "conditioningVolumeMl": 1
+      },
+      "materials": {
+        "titrant": {
+          "label": "0.100 M NaOH",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": [
+            {
+              "id": "sodium-hydroxide",
+              "label": "Sodium hydroxide",
+              "amount": 0.05,
+              "unit": "mol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instanceId": "trial-1",
+      "part": "indicator-titration-3d",
+      "title": "Titrate the vinegar, trial 1",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "vinegar-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "aliquotVolumeMl": {
+          "setup": "aliquotVolumeMl"
+        },
+        "indicatorVolumeMl": 0.1,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "words": {
+        "analyte": "Vinegar"
+      },
+      "models": {
+        "unknown-acid-naoh": "vinegar-naoh"
+      },
+      "materials": {
+        "titrant": {
+          "label": "0.100 M NaOH",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": [
+            {
+              "id": "sodium-hydroxide",
+              "label": "Sodium hydroxide",
+              "amount": 0.05,
+              "unit": "mol"
+            }
+          ]
+        },
+        "acid": {
+          "label": "White vinegar",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": [
+            {
+              "id": "acetic-acid",
+              "label": "Acetic acid",
+              "amount": 0.099912,
+              "unit": "mol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instanceId": "trial-2",
+      "part": "indicator-titration-3d",
+      "title": "Titrate the vinegar, trial 2",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "vinegar-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "aliquotVolumeMl": {
+          "setup": "aliquotVolumeMl"
+        },
+        "indicatorVolumeMl": 0.1,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "words": {
+        "analyte": "Vinegar"
+      },
+      "models": {
+        "unknown-acid-naoh": "vinegar-naoh"
+      },
+      "materials": {
+        "titrant": {
+          "label": "0.100 M NaOH",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": [
+            {
+              "id": "sodium-hydroxide",
+              "label": "Sodium hydroxide",
+              "amount": 0.05,
+              "unit": "mol"
+            }
+          ]
+        },
+        "acid": {
+          "label": "White vinegar",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": [
+            {
+              "id": "acetic-acid",
+              "label": "Acetic acid",
+              "amount": 0.099912,
+              "unit": "mol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instanceId": "trial-3",
+      "part": "indicator-titration-3d",
+      "title": "Titrate the vinegar, trial 3",
+      "items": {
+        "ring-stand-1": "ring-stand-1",
+        "burette-1": "burette-1",
+        "titration-flask-1": "titration-flask-1",
+        "titrant-bottle-1": "titrant-bottle-1",
+        "analyte-bottle-1": "vinegar-bottle-1",
+        "graduated-cylinder-1": "graduated-cylinder-1",
+        "indicator-dropper-1": "indicator-dropper-1",
+        "ph-meter-1": "ph-meter-1",
+        "funnel-1": "funnel-1",
+        "wash-bottle-1": "wash-bottle-1",
+        "waste-beaker-1": "waste-beaker-1"
+      },
+      "values": {
+        "aliquotVolumeMl": {
+          "setup": "aliquotVolumeMl"
+        },
+        "indicatorVolumeMl": 0.1,
+        "tipPurgeMl": 0.2,
+        "maximumIncrementMl": 1,
+        "endpointWindowMl": 0.05,
+        "persistenceSeconds": 5,
+        "rinseVolumeMl": 2,
+        "indicatorStartPh": 8.2,
+        "indicatorStrongPh": 10
+      },
+      "words": {
+        "analyte": "Vinegar"
+      },
+      "models": {
+        "unknown-acid-naoh": "vinegar-naoh"
+      },
+      "materials": {
+        "titrant": {
+          "label": "0.100 M NaOH",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": [
+            {
+              "id": "sodium-hydroxide",
+              "label": "Sodium hydroxide",
+              "amount": 0.05,
+              "unit": "mol"
+            }
+          ]
+        },
+        "acid": {
+          "label": "White vinegar",
+          "kind": "solution",
+          "visualState": "clear-solution",
+          "solutes": [
+            {
+              "id": "acetic-acid",
+              "label": "Acetic acid",
+              "amount": 0.099912,
+              "unit": "mol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "instanceId": "acidity",
+      "part": "result-calculation-3d",
+      "title": "Work out the vinegar's acidity",
+      "items": {},
+      "values": {
+        "firstCalculationId": {
+          "from": {
+            "part": "trial-1",
+            "output": "acid-molarity"
+          }
+        },
+        "secondCalculationId": {
+          "from": {
+            "part": "trial-2",
+            "output": "acid-molarity"
+          }
+        },
+        "thirdCalculationId": {
+          "from": {
+            "part": "trial-3",
+            "output": "acid-molarity"
+          }
+        },
+        "calculationTolerance": 0.01
+      },
+      "words": {
+        "step": "Work out the grams of acetic acid per 100 mL",
+        "question": "Turn the vinegar's mean molarity into grams of acetic acid per 100 mL: the mean of the three trials' molarities × 60.05 g/mol ÷ 10. (60.05 g/mol is acetic acid's molar mass; 100 mL is a tenth of a litre.) Enter it.",
+        "inputLabel": "Acetic acid (g per 100 mL)",
+        "done": "The vinegar's acidity is within tolerance."
+      },
+      "formula": {
+        "tree": {
+          "op": "div",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "add",
+                      "args": [
+                        {
+                          "input": "trial1"
+                        },
+                        {
+                          "input": "trial2"
+                        },
+                        {
+                          "input": "trial3"
+                        }
+                      ]
+                    },
+                    {
+                      "number": 3
+                    }
+                  ]
+                },
+                {
+                  "constant": "aceticAcidMolarMass"
+                }
+              ]
+            },
+            {
+              "number": 10
+            }
+          ]
+        },
+        "inputs": {
+          "trial1": {
+            "need": "firstCalculationId",
+            "label": "the first trial's acetic acid molarity"
+          },
+          "trial2": {
+            "need": "secondCalculationId",
+            "label": "the second trial's acetic acid molarity"
+          },
+          "trial3": {
+            "need": "thirdCalculationId",
+            "label": "the third trial's acetic acid molarity"
+          }
+        },
+        "constants": {
+          "aceticAcidMolarMass": {
+            "value": 60.05,
+            "label": "Molar mass of acetic acid, CH3COOH (g/mol)",
+            "source": "src/studio3d/chemistry/substances.json, acetic acid, worked out from the IUPAC 2007 atomic weights in atomicMasses.json: 2 × 12.0107 + 4 × 1.00794 + 2 × 15.9994 = 60.052, rounded to 60.05"
+          }
+        },
+        "unit": "g per 100 mL"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "safety",
+      "title": "Safety first",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "safety-ppe",
+          "title": "Put on goggles",
+          "description": "Goggles go on before you touch the sodium hydroxide. Even at 0.100 M it can irritate the eyes; rinse any splash with plenty of water and tell your teacher."
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "title": "Work out the vinegar's acidity",
+      "after": "trial-3",
+      "steps": [
+        {
+          "kind": "calculation",
+          "id": "mean-molarity",
+          "title": "Average the three trials",
+          "description": "Add the three trials' acetic acid molarities and divide by three. Enter the mean.",
+          "parameters": {
+            "calculationId": "mean-acetic-acid-molarity",
+            "template": "meanOfCalculations",
+            "calculationIds": [
+              {
+                "from": {
+                  "part": "trial-1",
+                  "output": "acid-molarity"
+                }
+              },
+              {
+                "from": {
+                  "part": "trial-2",
+                  "output": "acid-molarity"
+                }
+              },
+              {
+                "from": {
+                  "part": "trial-3",
+                  "output": "acid-molarity"
+                }
+              }
+            ],
+            "unit": "M",
+            "tolerance": 0.0005,
+            "inputMode": "numeric",
+            "inputRole": "studentResponse",
+            "inputLabel": "Mean acetic acid molarity (M)",
+            "requireStudentValue": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare with the label",
+      "after": "acidity",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "percent-acidity",
+          "title": "Compare with the label",
+          "description": "The label says 5% acidity, which means 5 g of acetic acid per 100 mL. Write how close your figure is, and one reason it might differ.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "How your figure compares with the label"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "clean-up",
+          "title": "Clean up",
+          "description": "Pour the titration waste and the NaOH left in the burette into the waste beaker, as your teacher directs. Rinse the burette with water."
+        }
+      ]
+    }
+  ],
+  "setup": [
+    {
+      "id": "aliquotVolumeMl",
+      "label": "Vinegar in each trial",
+      "kind": "number",
+      "defaultValue": 5,
+      "unit": "mL",
+      "min": 3,
+      "max": 5,
+      "help": "Measured in the 10 mL cylinder. The sodium hydroxide that more than 5 mL takes would not fit in the 50 mL burette."
+    }
+  ],
+  "rules": [],
+  "titrationModels": [
+    {
+      "id": "vinegar-naoh",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.8326,
+      "analyteVolumeMl": 5,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ],
+  "modelAnswers": {
+    "percent-acidity": "My figure, 5.00 g of acetic acid per 100 mL, is the same as the label's 5% acidity. It could differ if the vinegar was not measured exactly, or if a trial went past the first lasting faint pink."
+  }
+}

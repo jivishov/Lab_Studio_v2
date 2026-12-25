@@ -507,5 +507,22 @@
       "test-tube"
     ],
     "rationale": "An open vessel whose liquid a transfer pipette draws up: a working portion in a beaker, or a prepared sample in a test tube. A stock bottle is never one. Decided by the teacher on 2026-09-26 for transmittance-dilution (a simulator-generated technique with no dated plan), so no source example is cited."
+  },
+  {
+    "id": "ph-screen-vessel",
+    "label": "Vessel holding a portion of solution screened with pH paper",
+    "kind": "vessel",
+    "constraints": {
+      "holdsPortionNotStock": true
+    },
+    "allowedEquipmentIds": [
+      "beaker-100ml",
+      "beaker-150ml",
+      "beaker-250ml",
+      "erlenmeyer-flask-125ml",
+      "erlenmeyer-flask-250ml",
+      "test-tube"
+    ],
+    "rationale": "A small portion of the solution is screened in its own vessel, so the paper never contaminates the stock bottle. Decided by the teacher on 2026-12-24 (Lab Studio 3D, the pH paper atom)."
   }
 ]

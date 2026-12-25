@@ -12,7 +12,7 @@ import { CORNERS, clampBox, resizeBox, type Corner, type PanelBox, type PanelId,
 import { measurementProvenance, notebookProvenance } from "./provenance";
 import { measurementPlaces, readingText } from "./readingText";
 import { SharedResultsContext } from "./sharedResults";
-import { currentStepEquipmentIds, currentStepInstanceIds } from "./stepRules";
+import { currentStepEquipmentIds, currentStepInstanceIds, stepToolDefinitionIds } from "./stepRules";
 import type { Player3DController } from "./usePlayer3D";
 
 /**
@@ -151,12 +151,14 @@ export const FloatPanel = ({ id, label, className, controls, head, collapsedHead
 };
 
 /**
- * What the current step needs from the shelf, guided mode only, as the 2D shelf marks it (§5.10). Where the step
- * names one item of a kind, only that one is needed now (decided 2026-10-05).
+ * What the current step needs from the shelf, guided mode only, as the 2D shelf marks it (§5.10), and the tools it is
+ * handled or done with (S12 friction 7). Where the step names one item of a kind, only that one is needed now
+ * (decided 2026-10-05).
  */
 const neededOnShelf = (player: Player3DController): ((item: { instanceId: string; definitionId: string }) => boolean) => {
   if (!player.showGuidance) return () => false;
-  const needed = new Set(currentStepEquipmentIds(player.interaction, player.toolTransfer?.toolDefinitionId));
+  const needed = new Set([...currentStepEquipmentIds(player.interaction, player.toolTransfer?.toolDefinitionId),
+    ...stepToolDefinitionIds(player.runtime.expectedAction?.parameters)]);
   const named = new Set(currentStepInstanceIds(player.runtime.expectedAction?.parameters));
   const namedKinds = new Set(player.runtime.state.equipmentInstances.filter((i) => named.has(i.id)).map((i) => i.definitionId));
   return (item) => needed.has(item.definitionId) && (!namedKinds.has(item.definitionId) || named.has(item.instanceId));

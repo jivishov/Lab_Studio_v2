@@ -22,7 +22,7 @@ import { StepClock } from "./StepClock";
 import { guideItemId } from "../adapters/guideTargets";
 import { hasAbility } from "../equipment3d/modelAbilities";
 import { drawnItem, fillLevelMm } from "../adapters/runtimeToScene";
-import { readingVesselId } from "./stepRules";
+import { handlingToolId, readingVesselId } from "./stepRules";
 import { usePlayer3D, type Player3DController } from "./usePlayer3D";
 import type { Lab3DPartLabel } from "../labs3d";
 
@@ -60,6 +60,18 @@ const windowSize = () => ({ width: window.innerWidth, height: window.innerHeight
 /** Under reduced motion, how long a filter's portion takes to drain before the next can go in (the drawn drain's time). */
 const REDUCED_MOTION_DRAIN_MS = 2600;
 
+/**
+ * What the Studio's preview toolbar drives besides the run: the notebook and the controls help, whose buttons are in
+ * the player's top bar, which the preview hides (S12 friction 6, decided 2026-12-14).
+ */
+export interface PreviewPanels {
+  notebookOpen: boolean;
+  /** Guided mode's step is to record in the notebook, so its button shows the dot it shows in the top bar. */
+  notebookDue: boolean;
+  toggleNotebook: () => void;
+  openHelp: () => void;
+}
+
 export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fallbackHash, backHref, variant = "full", focusNodeId, focusVersion, startState, onPlayer, simulationId, parts }: {
   definition: RuntimeDefinition;
   /** The definition before teacher setup, for provenance chips (see usePlayer3D). */
@@ -75,8 +87,8 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
   focusVersion?: number;
   /** Start from this state, and Restart returns to it (S09: "Preview from here" on a part of an experiment). */
   startState?: RuntimeState;
-  /** The Studio's preview toolbar drives restart, mode and step through the controller. */
-  onPlayer?: (player: Player3DController) => void;
+  /** The Studio's preview toolbar drives restart, mode and step through the controller, and the notebook and help through `panels`. */
+  onPlayer?: (player: Player3DController, panels: PreviewPanels) => void;
   /** A standalone technique: its title opens the switcher between the 3D simulations. */
   simulationId?: string;
   /** A 3D experiment (D8): each compiled node's part, which the step card names. */
@@ -84,7 +96,14 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
 }) => {
   const player = usePlayer3D(definition, "guided", authoredDefinition, { nodeId: focusNodeId, version: focusVersion, state: startState });
   // The Studio's preview Restart also stops the camera tracks, as the player's own Restart does.
-  useEffect(() => { onPlayer?.({ ...player, restart: () => { stopHandControl(); player.restart(); } }); });
+  useEffect(() => {
+    onPlayer?.({ ...player, restart: () => { stopHandControl(); player.restart(); } }, {
+      notebookOpen,
+      notebookDue: player.showGuidance && player.flow.interaction?.type === "recordNotebook",
+      toggleNotebook: () => setNotebookOpen((v) => !v),
+      openHelp: () => setHelpOpen(true),
+    });
+  });
   const { runtime, scene, flow, showGuidance } = player;
   const [engine, setEngine] = useState<BenchEngine>();
   const [prefs, setPrefs] = useState(readPrefs);
@@ -350,6 +369,18 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
         || run.operation === "heat-crucible") {
         await engine.animateContentsChange(run.vesselId, { before: run.before, after: run.after }, seconds);
       }
+      else if (run.toolId && run.dipped) {
+        // A strip of pH paper (the pH paper atom, 2026-12-24): held over the vessel, its end lowered into the solution,
+        // where it takes the colour the runtime has recorded on it, then raised and set back down.
+        engine.holdOver(run.toolId, run.vesselId);
+        await pause(400);
+        // About 10 mm of its end goes into the solution; the paper soaks the colour up the rest of its 20 mm pad.
+        await engine.dipHeld(true, 10);
+        await engine.sync(run.dipped);
+        await pause(700);
+        await engine.dipHeld(false);
+        engine.holdOver(null);
+      }
       else if (run.toolId) {
         engine.holdOver(run.toolId, run.vesselId);
         await pause(700);
@@ -393,6 +424,7 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
   // Guidance in the world (guided only, G-7): the beacon marks the expected source, then the
   // expected target while something is being carried (§5.9). A step done with a tool (the spatula,
   // decided 2026-09-25) marks the tool, then the source to dip it into, then the target.
+  // A step handled with tongs marks them first while they are on the shelf (S12 friction 7).
   // The instance the step names, else the first of its kind; one still on the shelf is marked on its tier
   // (the shelf in place of the tray, decided 2026-10-11; guideItemId).
   const present = useMemo(() => [...scene.bench, ...scene.tray], [scene]);
@@ -406,7 +438,15 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
   const pipette = player.pipetteStep;
   const drawn = (id?: string) => (id && present.some((i) => i.instanceId === id) ? id : undefined);
   const drawIds = pipette?.kind === "draw" ? { tool: drawn(pipette.toolInstanceId), liquid: drawn(pipette.otherInstanceId) } : undefined;
-  const beaconId = drawIds ? (!carry.carrying ? drawIds.tool : carry.carriedDefinitionId === pipette!.toolDefinitionId ? drawIds.liquid : undefined)
+  // A step whose item is handled with a tool wants the tool on the bench (the crucible tongs; S12 friction 7): while
+  // it is still on the shelf, the beacon marks it, and nothing while something is carried.
+  const handling = handlingToolId(runtime.expectedAction?.parameters);
+  const shelfToolId = useMemo(() => {
+    const id = handling ? guideItemId(scene, handling) : undefined;
+    return id && scene.tray.some((item) => item.instanceId === id) ? id : undefined;
+  }, [handling, scene]);
+  const beaconId = shelfToolId ? (carry.carrying ? undefined : shelfToolId)
+    : drawIds ? (!carry.carrying ? drawIds.tool : carry.carriedDefinitionId === pipette!.toolDefinitionId ? drawIds.liquid : undefined)
     : !tool ? (carry.carrying ? expectedTargetId : expectedSourceId)
     : !carry.carrying ? toolId
       : carry.carriedDefinitionId !== tool.toolDefinitionId ? undefined
@@ -1166,6 +1206,7 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
     : chrom?.operation === "develop" ? "Leave the chamber closed: click it or use Leave it to develop, and the clock runs. Right-drag to look around."
     : chrom ? "Leave the strip flat: use Let it dry, and the clock runs. Right-drag to look around."
     : player.benchOp?.operation === "precipitation-drop-test" ? "Drag the dropping pipette onto the beaker and let go to add one drop, or use Add a drop in the step card. Right-drag to look around."
+    : player.benchOp?.operation === "dip-ph-paper" ? "Drag the strip of pH paper over the solution and let go to dip its end, or use Dip the strip in the step card. Right-drag to look around."
     : flow.canConfirm ? "Drag an item where it goes and let go; or use Source, Target and Confirm. Right-drag to look around."
       : player.runtime.expectedAction?.parameters.balanceOperation === "zero" ? "Press TARE on the balance, or Tare in the step card. Right-drag to look around."
       : "Fill in the step card, then record. Right-drag to look around.";

@@ -1,5 +1,5 @@
 import { CYLINDER, FIRST, SOLID, STOCK, addSolid, equilibriumPart, item, liquid, measure, mix, pour, solid } from "./equilibriumSteps.mjs";
-import { printedLabel, tooSmall } from "../common.mjs";
+import { tooSmall } from "../common.mjs";
 
 /**
  * Dissolve a Solid for an Equilibrium Mixture (stage S19, the qualitative tests pack, 2026-11-25): a liquid measured in
@@ -39,10 +39,12 @@ const built = equilibriumPart({
   ],
   jobs: [
     { itemId: FIRST, label: "the bottle of the liquid",
-      excludes: [printedLabel("propanol-bottle", "2-Propanol"), tooSmall("dropper-bottle", 30, "the bottle starts with 100 mL")] },
+      excludes: [tooSmall("dropper-bottle", 30, "the bottle starts with 100 mL")] },
     { itemId: SOLID, label: "the vial of the solid" },
     { itemId: CYLINDER, label: "the 25 mL graduated cylinder", excludes: [{ kind: "graduated-cylinder-10ml", reason: "it holds 10 mL, and the student measures up to 25 mL in one go" }] },
-    { itemId: STOCK, label: "the beaker the stock is made in", excludes: [{ kind: "funnel-stand", reason: "a funnel holds no stock" }] },
+    { itemId: STOCK, label: "the beaker the stock is made in", excludes: [{ kind: "funnel-stand", reason: "a funnel holds no stock" },
+      { kind: "polystyrene-cup-8oz", reason: "a foam cup is a calorimeter's, not a vessel to make up and keep a stock in" },
+      { kind: "hand-warmer-calorimeter", reason: "the calorimeter stand is fixed apparatus, not a beaker" }] },
   ],
   words: [
     { id: "mixtureLabel", label: "what the stock is called", defaultValue: "cobalt-chloride ethanol stock" },

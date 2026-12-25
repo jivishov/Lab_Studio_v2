@@ -882,6 +882,19 @@ const validateActionContract15 = (
   if (benchSpec && isObject(input.interaction) && input.interaction.type !== "recordNotebook") errors.push(`${path} bench operation must use the recordNotebook process control.`);
   if (typeof input.atomId === "string" && benchOperationAtomIds.has(input.atomId) && !benchSpec) errors.push(`${path} atom "${input.atomId}" requires its bench operation.`);
   if (benchSpec) requireString(errors, stringRecordField(input.parameters, "tag"), `${path}.parameters.tag`);
+  // The pH paper screen (Lab Studio 3D, approved by Emil on 2026-12-24): the strip, the vessel of the solution, and which
+  // of the titration model's two solutions it holds; the model id is checked against the experiment's models below.
+  const phModelSolution = isObject(input.parameters) ? input.parameters.phModelSolution : undefined;
+  if (benchOperation === "dip-ph-paper") {
+    requireString(errors, stringRecordField(input.parameters, "sourceInstanceId"), `${path}.parameters.sourceInstanceId`);
+    requireString(errors, stringRecordField(input.parameters, "vesselInstanceId"), `${path}.parameters.vesselInstanceId`);
+    requireString(errors, stringRecordField(input.parameters, "titrationModelId"), `${path}.parameters.titrationModelId`);
+    if (phModelSolution !== "analyte" && phModelSolution !== "titrant" && !(typeof phModelSolution === "string" && configuredSlotReference.test(phModelSolution))) {
+      errors.push(`${path}.parameters.phModelSolution must be "analyte", "titrant" or a "{{config.<slot>}}" reference.`);
+    }
+  } else if (phModelSolution !== undefined) {
+    errors.push(`${path}.parameters.phModelSolution is legal only on the dip-ph-paper bench operation.`);
+  }
   // A mixture filtered in portions (Pack 2 decision 4): a positive portion, on filter actions, judged on its tag.
   if (isObject(input.parameters) && input.parameters.pourPortionMl !== undefined) {
     const portion = input.parameters.pourPortionMl;
@@ -1841,6 +1854,14 @@ const validateThermalActionParameters = (
       if (residue !== undefined && !(isNumber(residue) ? residue > 0 : typeof residue === "string" && residue.startsWith("{{config."))) {
         errors.push(`${path}.parameters.residueMassG must be a positive number or a configuration reference.`);
       }
+      // The substance the residue is (Lab Studio 3D's heated-residue settings, approved by Emil on 2026-12-15): named
+      // by both settings, and only where the step sets the residue's mass. A step without them is checked as before.
+      const { residueSoluteId, residueSoluteLabel } = input.parameters;
+      if (residueSoluteId !== undefined || residueSoluteLabel !== undefined) {
+        requireString(errors, residueSoluteId, `${path}.parameters.residueSoluteId`);
+        requireString(errors, residueSoluteLabel, `${path}.parameters.residueSoluteLabel`);
+        if (residue === undefined) errors.push(`${path}.parameters.residueSoluteId names a residue only where residueMassG sets its mass.`);
+      }
       if (input.parameters.heatIntensity === undefined) errors.push(`${path}.parameters.heatIntensity is required for heating over the burner.`);
       return;
     }
@@ -2350,6 +2371,38 @@ export const validateActionDefinition = (
       }
     }
     requireString(errors, input.parameters.dataSeriesId, `${path}.parameters.dataSeriesId`);
+  }
+  // A record step that reads its value off a recorded series may hold the value to the series' last point with a
+  // tolerance (Lab Studio 3D fidelity review F7, approved by Emil on 2026-12-15; the runtime's `record` verb applies
+  // it). Only the pair is checked: a step without a tolerance is validated as before.
+  if (
+    actionVerb === "record" &&
+    isObject(input.parameters) &&
+    input.parameters.sourceDataSeriesId !== undefined &&
+    input.parameters.tolerance !== undefined
+  ) {
+    if (
+      requireString(errors, input.parameters.sourceDataSeriesId, `${path}.parameters.sourceDataSeriesId`) &&
+      context.dataSeriesIds &&
+      !context.dataSeriesIds.has(input.parameters.sourceDataSeriesId)
+    ) {
+      errors.push(`${path}.parameters.sourceDataSeriesId must reference an authored data series.`);
+    }
+    if (!(isNumber(input.parameters.tolerance) && input.parameters.tolerance >= 0)) {
+      errors.push(`${path}.parameters.tolerance must be a non-negative number.`);
+    }
+  }
+  // A pH read off a dipped strip of pH paper (Lab Studio 3D, approved by Emil on 2026-12-24; the runtime's `record` verb
+  // marks it against the strip): a record step that names the strip, with a tolerance in pH units, and no series.
+  if (isObject(input.parameters) && input.parameters.phPaperInstanceId !== undefined) {
+    requireString(errors, input.parameters.phPaperInstanceId, `${path}.parameters.phPaperInstanceId`);
+    if (actionVerb !== "record") errors.push(`${path}.parameters.phPaperInstanceId is legal only on record actions.`);
+    if (!(isNumber(input.parameters.tolerance) && input.parameters.tolerance >= 0)) {
+      errors.push(`${path}.parameters.tolerance must be a non-negative number of pH units where phPaperInstanceId is set.`);
+    }
+    if (input.parameters.sourceDataSeriesId !== undefined) {
+      errors.push(`${path}.parameters.phPaperInstanceId cannot be combined with sourceDataSeriesId.`);
+    }
   }
   if (isObject(input.parameters) && input.parameters.template === "initialRateMlPerS") {
     if (

@@ -44,6 +44,9 @@
     "Filter paper": {
       "role": "paper"
     },
+    "Universal indicator paper": {
+      "role": "paper"
+    },
     "Instrument housing light grey": {
       "role": "plastic-opaque"
     },
@@ -143,8 +146,32 @@
     "Black print ink": {
       "role": "print"
     },
+    "pH chart red": {
+      "role": "print"
+    },
+    "pH chart orange": {
+      "role": "print"
+    },
+    "pH chart yellow": {
+      "role": "print"
+    },
+    "pH chart green": {
+      "role": "print"
+    },
+    "pH chart blue-green": {
+      "role": "print"
+    },
+    "pH chart blue": {
+      "role": "print"
+    },
+    "pH chart purple": {
+      "role": "print"
+    },
     "Polystyrene ruler clear": {
       "role": "plastic-clear"
+    },
+    "Marble calcite": {
+      "role": "plastic-opaque"
     }
   }
 }

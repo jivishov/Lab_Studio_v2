@@ -1,5 +1,5 @@
 import { applyPreset, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, item, node, printedLabel, technique, tooSmall } from "../common.mjs";
+import { action, emptyContents, item, node, technique, tooSmall } from "../common.mjs";
 
 /**
  * Dilute a Stock Solution, a generic part (stage S19, the weighing and solutions pack, 2026-11-22). The steps are Pack
@@ -318,8 +318,6 @@ const built = partFrom(template, {
       itemId: STOCK,
       label: "the bottle of stock solution",
       excludes: [
-        printedLabel("distilled-water-bottle", "Distilled water"),
-        printedLabel("propanol-bottle", "2-Propanol"),
         // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
         tooSmall("dropper-bottle", 30, "the bottle of stock starts with 100 mL"),
       ],
@@ -331,7 +329,7 @@ const built = partFrom(template, {
       itemId: WASH,
       label: "the wash bottle of water for filling",
       excludes: [
-        printedLabel("propanol-bottle", "2-Propanol"),
+        // The water itself may come in the 2 L bottle of distilled water (S23-models-1).
         tooSmall("reagent-bottle", 250, WASH_STARTS),
         tooSmall("sample-bottle", 125, WASH_STARTS),
         // A liquid source since C19 (2026-11-22), for a solution made up in it.

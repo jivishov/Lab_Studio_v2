@@ -6,6 +6,7 @@ import { Studio3D } from "./studio/Studio3D";
 import { useStudio3DTheme } from "./ui/theme";
 import "./styles/studio3d.css";
 import "./styles/studio3d-studio.css";
+import "./styles/library.css";
 // The HUD theme last, so it wins a tie with the light rules (hud.css).
 import "./styles/hud.css";
 

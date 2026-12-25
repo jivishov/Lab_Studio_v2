@@ -141,7 +141,8 @@ const tune = (src: THREE.Material, T: BenchTextures, enclosureGlass: boolean, en
       const m = toPhysical(src);
       Object.assign(m, { roughness: 0.93, metalness: 0, normalMap: T.paperN, sheen: 0.45, sheenRoughness: 0.85, specularIntensity: 0.35 });
       m.normalScale = new THREE.Vector2(0.7, 0.7);
-      m.color.setRGB(0.8, 0.8, 0.78);
+      // Universal indicator paper keeps the model's own yellow (the pH paper atom, 2026-12-24); filter paper is white.
+      if (!/indicator paper/i.test(name)) m.color.setRGB(0.8, 0.8, 0.78);
       m.sheenColor = new THREE.Color(0.9, 0.9, 0.9);
       return m;
     }

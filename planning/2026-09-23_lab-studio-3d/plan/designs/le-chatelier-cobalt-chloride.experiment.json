@@ -1,0 +1,448 @@
+{
+  "format": "lab-studio-experiment",
+  "formatVersion": 1,
+  "id": "le-chatelier-cobalt-chloride",
+  "title": "Le Chatelier's Principle with Cobalt Chloride",
+  "description": "Pour out the teacher's violet cobalt(II) chloride stock in ethanol, then stress portions of it by adding water, adding chloride as hydrochloric acid, warming in a hot water bath, and cooling in an ice-water bath. Explain each colour change between the pink hydrated cobalt ion and the blue tetrachlorocobaltate(II) ion with Le Chatelier's principle.",
+  "audience": "General chemistry students studying dynamic equilibrium and Le Chatelier's principle",
+  "topic": "Equilibrium",
+  "minutes": 40,
+  "level": "Standard",
+  "learningGoals": [
+    "Write the cobalt(II) chloride equilibrium and say which side is pink and which is blue",
+    "Predict, then observe, how adding water, adding chloride, warming and cooling shift the equilibrium",
+    "Use the colour change to decide whether the forward reaction takes in or gives out heat",
+    "Keep an unstressed portion to compare each trial against"
+  ],
+  "safetyNotes": [
+    "Splash-proof goggles are mandatory. Wear gloves whenever you handle the cobalt(II) chloride stock; for the other solutions the source procedure makes gloves optional.",
+    "Some solutions can cause skin burns and eye damage. Wash skin contact with copious water.",
+    "Turn off all flames before handling the cobalt(II) chloride stock: it is made in 95% ethanol. The hot water bath is heated on a hot plate, never over a flame.",
+    "12 M HCl requires teacher approval and small, dropwise additions while stirring. It causes severe skin burns and eye damage and may irritate the airways.",
+    "You handle cobalt(II) chloride only as the stock solution your teacher prepared, never as the solid, and always with gloves. Cobalt(II) chloride may cause cancer, may damage fertility and is suspected of causing genetic damage. It may cause an allergic skin reaction, and asthma or breathing difficulty if breathed in. Only instructor-configured disposal procedures are represented; no drain-disposal rule is assumed."
+  ],
+  "bench": [
+    {
+      "id": "cylinder-25ml",
+      "definitionId": "graduated-cylinder-25ml",
+      "label": "25 mL graduated cylinder",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "cobalt-stock-bottle",
+      "definitionId": "reagent-bottle",
+      "label": "Teacher-prepared cobalt-chloride stock",
+      "location": "workbench",
+      "contents": {
+        "kind": "solution",
+        "label": "Cobalt-chloride stock: 2 g CoCl2·6H2O in 25 mL 95% ethanol",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "equilibrium-violet",
+        "volumeMl": 100
+      }
+    },
+    {
+      "id": "water-dropper",
+      "definitionId": "dropper-bottle",
+      "label": "Distilled water dropper",
+      "location": "shelf",
+      "contents": {
+        "kind": "liquid",
+        "label": "Distilled water",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 15
+      }
+    },
+    {
+      "id": "cobalt-hcl",
+      "definitionId": "dropper-bottle",
+      "label": "12 M HCl",
+      "location": "shelf",
+      "contents": {
+        "kind": "solution",
+        "label": "12 M HCl",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-solution",
+        "volumeMl": 15,
+        "concentration": {
+          "value": 12,
+          "unit": "M"
+        }
+      }
+    },
+    {
+      "id": "beaker-cobalt-stock",
+      "definitionId": "beaker-250ml",
+      "label": "Cobalt-chloride stock beaker",
+      "location": "workbench",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "hot-water-bath",
+      "definitionId": "beaker-250ml",
+      "label": "Teacher-configured hot-water bath",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "hot-water bath; temperature recorded by student",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "clear-liquid",
+        "volumeMl": 180
+      }
+    },
+    {
+      "id": "ice-water-bath",
+      "definitionId": "beaker-250ml",
+      "label": "Ice-water bath",
+      "location": "workbench",
+      "contents": {
+        "kind": "liquid",
+        "label": "ice-water bath; temperature recorded by student",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "wet",
+        "visualState": "ice-water-bath",
+        "volumeMl": 180
+      }
+    },
+    {
+      "id": "thermometer",
+      "definitionId": "thermometer",
+      "label": "Bath thermometer",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-cobalt-stock",
+      "definitionId": "test-tube",
+      "label": "Cobalt-chloride stock comparison",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-cobalt-water",
+      "definitionId": "test-tube",
+      "label": "Cobalt-chloride water trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-cobalt-chloride",
+      "definitionId": "test-tube",
+      "label": "Cobalt-chloride HCl trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-cobalt-hot",
+      "definitionId": "test-tube",
+      "label": "Cobalt-chloride hot-bath trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    },
+    {
+      "id": "tube-cobalt-cold",
+      "definitionId": "test-tube",
+      "label": "Cobalt-chloride ice-bath trial",
+      "location": "shelf",
+      "contents": {
+        "kind": "empty",
+        "label": "empty",
+        "solutes": [],
+        "contamination": [],
+        "wetState": "dry",
+        "visualState": "empty"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "instanceId": "cobalt-stock",
+      "title": "Pour out the teacher's stock",
+      "part": "prepared-stock-3d",
+      "items": {
+        "stock-bottle-1": "cobalt-stock-bottle",
+        "graduated-cylinder-1": "cylinder-25ml",
+        "stock-beaker-1": "beaker-cobalt-stock"
+      },
+      "values": {
+        "stockVolumeMl": 25
+      },
+      "materials": {
+        "stock": {
+          "label": "Teacher-prepared cobalt-chloride stock",
+          "kind": "solution",
+          "visualState": "equilibrium-violet",
+          "solutes": []
+        }
+      }
+    },
+    {
+      "instanceId": "cobalt-portion",
+      "title": "Keep a portion of the stock to compare",
+      "part": "equilibrium-portion-3d",
+      "items": {
+        "stock-beaker-1": "beaker-cobalt-stock",
+        "trial-tube-1": "tube-cobalt-stock"
+      },
+      "values": {
+        "portionVolumeMl": 3
+      }
+    },
+    {
+      "instanceId": "cobalt-water",
+      "title": "Add water",
+      "part": "equilibrium-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-cobalt-stock",
+        "trial-tube-1": "tube-cobalt-water",
+        "stress-reagent-1": "water-dropper"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "cobalt-chloride",
+        "stressType": "concentration",
+        "resultLook": "equilibrium-pink",
+        "resultColour": "pink"
+      },
+      "words": {
+        "resultLabel": "water-stressed cobalt-chloride trial",
+        "stressNote": "Adding water qualitatively favors the pink hydrated cobalt complex; color remains qualitative."
+      }
+    },
+    {
+      "instanceId": "cobalt-chloride",
+      "title": "Add chloride as 12 M hydrochloric acid",
+      "part": "equilibrium-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-cobalt-stock",
+        "trial-tube-1": "tube-cobalt-chloride",
+        "stress-reagent-1": "cobalt-hcl"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "cobalt-chloride",
+        "stressType": "concentration",
+        "resultLook": "equilibrium-blue",
+        "resultColour": "blue"
+      },
+      "words": {
+        "resultLabel": "hydrochloric-acid-stressed cobalt-chloride trial",
+        "stressNote": "Concentrated hydrochloric acid adds chloride, which qualitatively favors the blue tetrachlorocobaltate(II) complex; color remains qualitative."
+      }
+    },
+    {
+      "instanceId": "cobalt-hot",
+      "title": "Warm a portion in the hot bath",
+      "part": "heat-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-cobalt-stock",
+        "trial-tube-1": "tube-cobalt-hot",
+        "hot-bath-1": "hot-water-bath",
+        "thermometer-1": "thermometer"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "cobalt-chloride",
+        "stressType": "temperature",
+        "resultLook": "equilibrium-blue",
+        "resultColour": "blue"
+      },
+      "words": {
+        "resultLabel": "heated cobalt-chloride trial",
+        "stressNote": "Heating the stated endothermic equilibrium qualitatively favors the blue chloride complex; no temperature threshold or equilibrium constant is assigned."
+      }
+    },
+    {
+      "instanceId": "cobalt-cold",
+      "title": "Cobalt chloride in the ice-water bath",
+      "part": "cool-trial-3d",
+      "items": {
+        "stock-beaker-1": "beaker-cobalt-stock",
+        "trial-tube-1": "tube-cobalt-cold",
+        "cold-bath-1": "ice-water-bath",
+        "thermometer-1": "thermometer"
+      },
+      "values": {
+        "portionVolumeMl": 3,
+        "systemId": "cobalt-chloride",
+        "stressType": "temperature",
+        "resultLook": "equilibrium-pink",
+        "resultColour": "pink"
+      },
+      "words": {
+        "bath": "ice-water bath",
+        "resultLabel": "cooled cobalt-chloride trial",
+        "stressNote": "Cooling the stated endothermic equilibrium qualitatively favors the pink hydrated cobalt complex; no temperature threshold or equilibrium constant is assigned."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "safety",
+      "title": "Safety and predictions",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "confirm-safety",
+          "title": "Confirm required safety conditions",
+          "description": "Splash-proof goggles are on; all flames are off before the stock in 95% ethanol is opened; cobalt(II) chloride is handled only as the teacher's stock, with gloves; the 12 M HCl will be added in small, dropwise portions; disposal is your teacher's.",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "Confirm required safety conditions",
+            "inputOptions": [
+              "Required safety conditions reviewed"
+            ]
+          }
+        },
+        {
+          "kind": "record",
+          "id": "write-equilibrium",
+          "title": "Write the equilibrium",
+          "description": "The equilibrium is [Co(H2O)6]2+ (pink) + 4 Cl− ⇌ [CoCl4]2− (blue) + 6 H2O. Copy it, and mark which side is pink and which is blue.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The equilibrium"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "predict-cobalt-stresses",
+          "title": "Predict the cobalt-chloride responses",
+          "description": "Predict which way the equilibrium shifts, and the colour you expect, when you add water, add chloride, warm a portion, and cool one.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your predictions"
+          }
+        },
+        {
+          "kind": "approval",
+          "id": "approve-cobalt-stresses",
+          "title": "Obtain teacher approval for cobalt-chloride work",
+          "description": "Teacher approval covers the dropwise 12 M HCl and sets the bath conditions; disposal remains instructor-configured.",
+          "option": "Teacher approved cobalt-chloride",
+          "tag": "cobalt-teacher-approval"
+        }
+      ]
+    },
+    {
+      "id": "bath-conditions",
+      "title": "The baths",
+      "after": "cobalt-cold",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "check-bath-conditions",
+          "title": "Record the teacher-configured bath conditions",
+          "description": "Record the temperatures of the hot and the ice-water baths your teacher gives, and their uncertainty. The glass thermometer by the baths has no scale you can read on screen, so take the temperature from your teacher; the simulator does not impose invented temperature thresholds.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The bath temperature your teacher gives and its uncertainty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cobalt-evidence",
+      "title": "Explain the evidence",
+      "after": "cobalt-cold",
+      "steps": [
+        {
+          "kind": "record",
+          "id": "cobalt-record-stress-observation",
+          "title": "Record each stress and what you saw",
+          "description": "For each tube, record the stress, the colour before and after, and compare it with the unstressed portion.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "The stresses and what you saw"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "cobalt-record-explanation",
+          "title": "Explain each shift",
+          "description": "Explain each colour change with Le Chatelier's principle. Do not infer an exact concentration from color intensity.",
+          "input": {
+            "inputMode": "text",
+            "inputLabel": "Your explanation"
+          }
+        },
+        {
+          "kind": "record",
+          "id": "cobalt-heat-direction",
+          "title": "Decide which way heat flows",
+          "description": "Warming turned the mixture blue and cooling turned it pink. Is the forward reaction (pink to blue) endothermic or exothermic?",
+          "input": {
+            "inputMode": "choice",
+            "inputLabel": "The forward reaction is",
+            "inputOptions": [
+              "Endothermic: it takes in heat",
+              "Exothermic: it gives out heat"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "setup": [],
+  "rules": []
+}

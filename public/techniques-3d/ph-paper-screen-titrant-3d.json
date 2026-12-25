@@ -1,0 +1,371 @@
+{
+  "id": "ph-paper-screen-titrant-3d",
+  "title": "Screen the Titrant with pH Paper",
+  "learningGoal": "Dip a strip of universal indicator paper into the titrant and read its colour against the chart as a rough pH.",
+  "requiredEquipment": [
+    "ph-paper-strip",
+    "beaker-100ml"
+  ],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "ph-paper-strip-1",
+        "definitionId": "ph-paper-strip",
+        "label": "pH paper strip",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "screen-beaker-1",
+        "definitionId": "beaker-100ml",
+        "label": "0.100 M sodium hydroxide",
+        "location": "workbench",
+        "contents": {
+          "kind": "solution",
+          "label": "0.100 M sodium hydroxide",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 25,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "dip-strip",
+      "verb": "observe",
+      "label": "Dip a strip of pH paper",
+      "parameters": {
+        "benchOperation": "dip-ph-paper",
+        "sourceDefinitionId": "ph-paper-strip",
+        "sourceInstanceId": "ph-paper-strip-1",
+        "vesselDefinitionId": "beaker-100ml",
+        "vesselInstanceId": "screen-beaker-1",
+        "titrationModelId": "curve-unknown-acid",
+        "phModelSolution": "titrant",
+        "tag": "ph-paper-dipped"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Dip a strip of pH paper: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The end of the strip has changed colour.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook"
+      ],
+      "interaction": {
+        "accessibleLabel": "Dip a strip of pH paper",
+        "type": "recordNotebook",
+        "valueParameter": "tag"
+      },
+      "atomId": "atom.observe.dip-ph-paper-strip",
+      "equipmentRoleBindings": {
+        "dipped-ph-paper-strip": "ph-paper-strip",
+        "ph-screen-vessel": "beaker-100ml"
+      }
+    },
+    {
+      "id": "read-strip",
+      "verb": "record",
+      "label": "Read the strip against the chart",
+      "parameters": {
+        "measurementId": "ph-paper-reading",
+        "label": "pH from the pH paper",
+        "unit": "pH",
+        "inputMode": "numeric",
+        "inputRole": "studentResponse",
+        "inputLabel": "pH of the closest colour on the chart",
+        "inputMin": 0,
+        "inputMax": 14,
+        "inputStep": 1,
+        "inputRequired": true,
+        "studentValueRequired": true,
+        "phPaperInstanceId": "ph-paper-strip-1",
+        "tolerance": 1
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Read the strip against the chart: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "The pH from the strip is recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "record",
+        "notebook"
+      ]
+    }
+  ],
+  "process": {
+    "startNodeId": "dip-strip-node",
+    "nodes": [
+      {
+        "id": "dip-strip-node",
+        "type": "action",
+        "title": "Dip a strip of pH paper",
+        "description": "Hold a fresh pH paper strip by one end and dip the other end briefly into the 0.100 M sodium hydroxide in the beaker. Lay the strip on the white tile; use a new strip for each solution.",
+        "actionId": "dip-strip",
+        "config": {},
+        "validation": [
+          {
+            "id": "dip-strip-node-done",
+            "type": "notebookEntry",
+            "label": "Dip a strip of pH paper was completed.",
+            "notebookTag": "ph-paper-dipped"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Dip a strip of pH paper complete.",
+          "retry": "Review Dip a strip of pH paper and try again."
+        }
+      },
+      {
+        "id": "read-strip-node",
+        "type": "observation",
+        "title": "Read the strip",
+        "description": "Hold the strip against the colour chart, find the colour closest to its wet end, and record that pH as a whole number. It is a rough pH, not a measurement.",
+        "actionId": "read-strip",
+        "config": {},
+        "validation": [
+          {
+            "id": "read-strip-node-done",
+            "type": "notebookEntry",
+            "label": "Read the strip was completed.",
+            "notebookTag": "ph-paper-reading"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Read the strip complete.",
+          "retry": "Review Read the strip and try again."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "dip-strip-node",
+        "to": "read-strip-node",
+        "label": "Next",
+        "condition": {
+          "type": "validationPassed"
+        }
+      }
+    ]
+  },
+  "successCriteria": [
+    {
+      "id": "ph-paper-screen-titrant-3d-success",
+      "type": "actionEvidence",
+      "label": "Action read-strip was completed.",
+      "actionId": "read-strip"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "id": "wrong-order",
+      "when": "current node expects a different action",
+      "message": "That action is out of sequence for the current technique step.",
+      "recovery": "Check the process map and perform the highlighted step first."
+    },
+    {
+      "id": "missing-source",
+      "when": "source equipment or contents are missing",
+      "message": "The selected source does not contain the material required for this action.",
+      "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+    },
+    {
+      "id": "overflow",
+      "when": "target capacity would be exceeded",
+      "message": "The target equipment cannot hold the requested volume.",
+      "recovery": "Use a larger container or transfer a smaller measured amount."
+    }
+  ],
+  "resetBehavior": "resetTechnique",
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-05T00:00:00.000Z",
+    "tags": [
+      "technique",
+      "twin-3d",
+      "acid-base",
+      "ph-paper",
+      "screen"
+    ]
+  },
+  "composition": {
+    "schemaVersion": 1,
+    "ports": [
+      {
+        "id": "entry",
+        "kind": "entry",
+        "nodeId": "dip-strip-node",
+        "label": "Entry"
+      },
+      {
+        "id": "exit",
+        "kind": "exit",
+        "nodeId": "read-strip-node",
+        "label": "Exit"
+      }
+    ],
+    "equipmentRoles": [
+      {
+        "roleId": "dipped-ph-paper-strip",
+        "required": true,
+        "allowedDefinitionIds": [
+          "ph-paper-strip"
+        ],
+        "sourceInstanceIds": [
+          "ph-paper-strip-1"
+        ]
+      },
+      {
+        "roleId": "ph-screen-vessel",
+        "required": true,
+        "allowedDefinitionIds": [
+          "beaker-100ml"
+        ],
+        "sourceInstanceIds": [
+          "screen-beaker-1"
+        ]
+      }
+    ],
+    "modelSlots": [
+      {
+        "id": "curve-unknown-acid",
+        "kind": "titration",
+        "sourceModelId": "curve-unknown-acid",
+        "required": true
+      }
+    ],
+    "configurationSlots": [],
+    "approvalGates": [],
+    "variants": [],
+    "evidenceOutputs": [
+      {
+        "id": "ph-paper-reading",
+        "kind": "notebook",
+        "actionId": "read-strip",
+        "referenceId": "ph-paper-reading"
+      }
+    ],
+    "completion": {
+      "exitPortIds": [
+        "exit"
+      ],
+      "requiredEvidenceOutputIds": [
+        "ph-paper-reading"
+      ],
+      "requiredValidationRuleIds": [
+        "ph-paper-screen-titrant-3d-success"
+      ]
+    },
+    "catalogDisposition": "composable",
+    "legacyActionEffects": [
+      {
+        "actionId": "read-strip",
+        "effect": {
+          "classes": [
+            "evidence-recording"
+          ],
+          "targets": [
+            {
+              "domain": "evidence"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "titrationModels": [
+    {
+      "id": "curve-unknown-acid",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.099,
+      "analyteVolumeMl": 25,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ]
+}

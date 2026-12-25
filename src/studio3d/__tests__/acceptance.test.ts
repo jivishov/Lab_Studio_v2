@@ -6,6 +6,11 @@ import { checkPart, STAND_IN_ANSWER, standInAnswers } from "../check/checkPart";
 import { isDeclaredChange, KNOWN_GAPS, knownGap, ledgerChanges, ledgerOf } from "../check/conservation";
 import { buildShippedExperiment, judgeExperiments, judgeParts, report, type JudgedSubject } from "../check/shipped";
 import { hasAbility } from "../equipment3d/modelAbilities";
+import { loadCatalogue, resolvePart } from "../experiment/catalogue";
+import { resolveDocumentParts } from "../experiment/compose";
+import type { ExperimentDocument } from "../experiment/document";
+import { kindNoun } from "../experiment/specialise";
+import type { Lab3DSummary } from "../labs3dSetup";
 import { modelAnswers } from "./support/modelAnswers";
 import { readPublic } from "./support/publicFiles";
 
@@ -32,6 +37,11 @@ const chromatographyMaterial = (instanceId: string) => [
   `warning vanishes ${instanceId}--spot-3-node`,
 ];
 
+// The experiments the growth plan ships (S21, 2026-12-14), saved during S19. Their only findings are branches the
+// automatic player did not take (a trial restarted, a tip refilled), which it cannot check by playing straight through:
+// these are pinned by kind and number, and any other kind, or a different number, fails the test.
+const unchecked = (count: number) => Array.from({ length: count }, () => "warning unchecked-path");
+
 const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   "intro-filtration-demo": {
     line: "ok   Precipitate and Filter Calcium Carbonate (intro-filtration-demo): completes in 33 steps",
@@ -51,7 +61,106 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
     line: "ok   Determine Sulfate in Water (determine-sulfate-in-water): completes in 60 steps",
     findings: [],
   },
+  // S21-titration.
+  "acid-base-endpoint-titration": {
+    line: "ok   Acid-Base Titration (acid-base-endpoint-titration): completes in 210 steps; 6 warnings",
+    findings: unchecked(6),
+  },
+  "beverage-acidity-titration": {
+    line: "ok   How Much Acid Is in Fruit Juice and Soft Drinks? (beverage-acidity-titration): completes in 1548 steps; 38 warnings",
+    findings: unchecked(38),
+  },
+  "hydrogen-peroxide-titration": {
+    line: "ok   Determine Hydrogen Peroxide by Redox Titration (hydrogen-peroxide-titration): completes in 1226 steps; 42 warnings",
+    findings: unchecked(42),
+  },
+  "acid-base-titration-curves": {
+    line: "ok   Exploring Acid-Base Titration Curves (acid-base-titration-curves): completes in 187 steps; 6 warnings",
+    findings: unchecked(6),
+  },
+  // S21-colour.
+  "blue1-calibration": { line: "ok   Blue #1 Calibration (blue1-calibration): completes in 107 steps", findings: [] },
+  "crystal-violet-calibration": { line: "ok   Crystal Violet Calibration (crystal-violet-calibration): completes in 66 steps", findings: [] },
+  "crystal-violet-standards": { line: "ok   Four Crystal Violet Standards (crystal-violet-standards): completes in 36 steps", findings: [] },
+  "crystal-violet-fading": { line: "ok   Crystal Violet Fading (crystal-violet-fading): completes in 108 steps", findings: [] },
+  "brass-colorimetry-3d": { line: "ok   Copper in Brass by Colorimetry (brass-colorimetry-3d): completes in 120 steps", findings: [] },
+  // S21-inquiry. "appears" and "vanishes" are the shared runtime's known accounting gaps (M14, `KNOWN_GAPS`), as in
+  // paper chromatography: a transfer that copies instead of sharing out, and a pour into a holding container that
+  // drops the pour's solid. "heavy-bench" is S18's provisional line, a warning that waits for the device measurement.
+  "hard-water-analysis-3d": {
+    line: "ok   What Makes Hard Water Hard? (hard-water-analysis-3d): completes in 240 steps; 1 warning",
+    findings: ["warning appears precipitate-practice--fill-dropping-pipette-node"],
+  },
+  "bonding-unknown-solids-3d": {
+    line: "ok   What's in That Bottle? Bonding in Unknown Solids (bonding-unknown-solids-3d): completes in 117 steps; 14 warnings",
+    findings: ["k2", "k3", "k4", "u1", "u2", "u3", "u4"].flatMap((sample) =>
+      [`warning vanishes water-${sample}--dispose-node`, `warning vanishes hexanes-${sample}--dispose-node`]),
+  },
+  // Since the answers of 2026-12-15 the cobalt-chloride stock is the teacher's, poured out of its bottle (Measure Out a
+  // Prepared Stock, two steps where Dissolve a Solid took four). It holds no undissolved solid, so the portions no
+  // longer carry the known "appears" gap (M14) the solid stock gave each of them.
+  "equilibrium-rainbow-display-3d": {
+    line: "ok   Equilibrium Rainbow Display (equilibrium-rainbow-display-3d): completes in 85 steps; 1 warning",
+    findings: ["warning heavy-bench -"],
+  },
+  "quick-ache-relief-3d": {
+    line: "ok   Separating the Components of Quick Ache Relief (quick-ache-relief-3d): completes in 122 steps; 1 warning",
+    findings: ["warning heavy-bench -"],
+  },
+  // S21-other.
+  "heat-carbonate-replicates": { line: "ok   Heat a Carbonate Mixture in Replicate (heat-carbonate-replicates): completes in 74 steps", findings: [] },
+  "weigh-dissolve-sodium-carbonate": { line: "ok   Weigh and Dissolve Sodium Carbonate (weigh-dissolve-sodium-carbonate): completes in 15 steps", findings: [] },
+  "weigh-make-dilute-sodium-carbonate": { line: "ok   Make and Dilute a Sodium Carbonate Solution (weigh-make-dilute-sodium-carbonate): completes in 33 steps", findings: [] },
+  "marble-statue-3d": { line: "ok   How Long Will That Marble Statue Last? (marble-statue-3d): completes in 54 steps", findings: [] },
+  "hand-warmer-3d": { line: "ok   Designing an Effective Hand Warmer (hand-warmer-3d): completes in 128 steps", findings: [] },
+  // S24-build-1, design batch 1. The limiting reactant's precipitation is hard water's practice half, with its
+  // known "appears" gap (M14) at the same step; the vinegar's are the titration part's untaken branches. Since
+  // S24-build-2 the limiting reactant's percent yield is marked by Calculate from Earlier Results: one step more.
+  "limiting-reactant-calcium-carbonate": {
+    line: "ok   Limiting Reactant: Calcium Chloride and Sodium Carbonate (limiting-reactant-calcium-carbonate): completes in 97 steps; 1 warning",
+    findings: ["warning appears precipitate--fill-dropping-pipette-node"],
+  },
+  // Since the fidelity review of 2026-12-14 (F11) the vinegar's grams per 100 mL are marked by Calculate from Earlier
+  // Results, as its design's draft has them: one step more.
+  "acetic-acid-in-vinegar": {
+    line: "ok   Acetic Acid in Vinegar (acetic-acid-in-vinegar): completes in 825 steps; 18 warnings",
+    findings: unchecked(18),
+  },
+  // S24-build-2, design batches 1 and 2. The KHP trials' findings are the titration trial's untaken branches.
+  "standardize-naoh-with-khp": {
+    line: "ok   Standardize Sodium Hydroxide with KHP (standardize-naoh-with-khp): completes in 634 steps; 18 warnings",
+    findings: unchecked(18),
+  },
+  "molar-volume-of-hydrogen": { line: "ok   Molar Volume of Hydrogen (molar-volume-of-hydrogen): completes in 21 steps", findings: [] },
+  // The rainbow display's cobalt parts; the cold trial (G8) added by S24-build-3. Since the answers of 2026-12-15 the
+  // stock is the teacher's, poured out of its bottle, as in the rainbow display: two steps fewer, and no "appears"
+  // gap (M14) at the portions, since the stock holds no undissolved solid.
+  "le-chatelier-cobalt-chloride": {
+    line: "ok   Le Chatelier's Principle with Cobalt Chloride (le-chatelier-cobalt-chloride): completes in 21 steps",
+    findings: [],
+  },
+  // S24-build-3, design batch 2, with Heat a Solid to Constant Mass (G6) and Calculate from Earlier Results (G1).
+  "percent-water-in-a-hydrate": { line: "ok   Percent Water in a Hydrate (percent-water-in-a-hydrate): completes in 41 steps", findings: [] },
+  "heating-sodium-hydrogen-carbonate": {
+    line: "ok   Which Equation Describes Heating Sodium Hydrogen Carbonate? (heating-sodium-hydrogen-carbonate): completes in 41 steps",
+    findings: [],
+  },
+  // Emil's answers of 2026-12-24, item 3: design batch 1, with Mix Two Solutions in a Calorimeter (G4) and Calculate
+  // from Earlier Results (G1).
+  "enthalpy-of-neutralization": { line: "ok   Enthalpy of Neutralization (enthalpy-of-neutralization): completes in 39 steps", findings: [] },
+  // Emil, 2026-12-25 (option A of plan/designs/gap-titration-curve-analysis.md): Titration Curve Analysis in 3D. Its
+  // findings are the titration curves experiment's: the formal trial's branches the automatic player does not take.
+  "titration-curve-analysis-3d": {
+    line: "ok   Titration Curve Analysis (titration-curve-analysis-3d): completes in 191 steps; 6 warnings",
+    findings: unchecked(6),
+  },
 };
+
+/** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */
+const listedFor = (subject: JudgedSubject, expected: string[]): string[] =>
+  expected.length > 0 && expected.every((entry) => entry === "warning unchecked-path")
+    ? subject.verdict.findings.map((finding) => `${finding.severity} ${finding.kind}`)
+    : listed(subject);
 
 interface ExpectedPart {
   line: string;
@@ -93,6 +202,12 @@ const eachKind = (
 // parts library's build refuses to offer it (`offersOnlyWhatFits` in `experiment/catalogue.ts`).
 const TEN_ML_CYLINDER = "graduated-cylinder-1 as graduated-cylinder-10ml";
 
+// A bottle with a contents name written on its model ("Distilled water") is offered only for the liquid it names
+// (`experiment/printedLabels.ts`, 2026-12-25): the 500 mL distilled water bottle is no longer offered where the item
+// holds another liquid by default, so it left the pins of the second liquid of Make an Equilibrium Mixture, the liquid
+// of Dissolve a Solid for an Equilibrium Mixture, the test liquid of Test a Solid in a Liquid, the reagents of Add a
+// Reagent to and Stress an Equilibrium Mixture, and the "Rinse water" wash bottles of Titrate an Acid to an Indicator
+// Endpoint and Standardize a Titrant against a Weighed Solid (rinse water is not known to be distilled water).
 const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Transfer Liquid", "transfer-practice", [
     { choice: TEN_ML_CYLINDER, status: "FAIL", result: "completes in 4 steps; 1 error", findings: ["error overfull -"] },
@@ -105,7 +220,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "beaker-250ml-1 as erlenmeyer-flask-250ml",
     "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 4 steps", []),
-  ...eachKind("ok", "Hard-Water Calcium Carbonate Precipitation", "hard-water-precipitation-practice", [
+  ...eachKind("ok", "Precipitate in Portions and Test for Completeness", "hard-water-precipitation-practice", [
     "reagent-beaker-1 as beaker-100ml",
     "reagent-beaker-1 as beaker-250ml",
     "wash-bottle-1 as distilled-water-bottle",
@@ -154,7 +269,7 @@ const PARTS: Record<string, ExpectedPart> = {
   },
   // Alone, its stand-in steps note the sample volume and work out the precipitate's mass, which other parts
   // record in an experiment. Its three items each allow one kind.
-  ...eachKind("ok", "Calculate Hardness", "hard-water-calculation-practice", [], "completes in 6 steps", []),
+  ...eachKind("ok", "Calculate from a Precipitate's Mass", "hard-water-calculation-practice", [], "completes in 6 steps", []),
   ...eachKind("ok", "Measure Liquid Volume", "measuring-volume-3d", [
     { choice: TEN_ML_CYLINDER, status: "FAIL", result: "stops after 1 steps; 2 errors",
       findings: ["error stops part--pour-below-line-node", "error overfull -"] },
@@ -187,11 +302,13 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-beaker-1 as beaker-100ml",
     "stock-beaker-1 as beaker-250ml",
     "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as distilled-water-bottle-2l",
     "wash-bottle-1 as sample-bottle-1l",
     "water-beaker-1 as beaker-100ml",
     "water-beaker-1 as beaker-250ml",
   ], "completes in 12 steps", []),
   ...eachKind("ok", "Dissolve a Solid", "dissolving-practice", [
+    "water-bottle-1 as distilled-water-bottle-2l",
     "water-bottle-1 as naoh-bottle",
     "water-bottle-1 as reagent-bottle",
     "water-bottle-1 as sample-bottle",
@@ -212,6 +329,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-bottle-1 as volumetric-flask",
     "stock-bottle-1 as wash-bottle",
     "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as distilled-water-bottle-2l",
     "wash-bottle-1 as sample-bottle-1l",
   ], "completes in 9 steps", []),
   // The brass pack (S19 pack 8, 2026-11-26): the same dilution worked out in mol/L, a measured portion poured into a
@@ -226,6 +344,7 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-bottle-1 as volumetric-flask",
     "stock-bottle-1 as wash-bottle",
     "wash-bottle-1 as distilled-water-bottle",
+    "wash-bottle-1 as distilled-water-bottle-2l",
     "wash-bottle-1 as sample-bottle-1l",
   ], "completes in 9 steps", []),
   ...eachKind("ok", "Pour a Measured Portion into a Test Tube", "measured-portion-practice", [
@@ -342,7 +461,7 @@ const PARTS: Record<string, ExpectedPart> = {
   // 25 mL of acid, a setting the teacher can lower, so it is offered and the Studio warns of it.
   ...eachKind("ok", "Titrate an Acid to an Indicator Endpoint", "indicator-titration-3d", [
     "titrant-bottle-1 as naoh-bottle",
-    ...["naoh-bottle", "reagent-bottle", "sample-bottle-1l"]
+    ...["naoh-bottle", "reagent-bottle", "sample-bottle-1l", "unknown-acid-bottle"]
       .map((kind) => `analyte-bottle-1 as ${kind}`),
     "analyte-bottle-1 as wash-bottle",
     { choice: TEN_ML_CYLINDER, status: "FAIL", result: "stops after 7 steps; 2 errors, 2 warnings", findings: [
@@ -353,7 +472,6 @@ const PARTS: Record<string, ExpectedPart> = {
     ] },
     "graduated-cylinder-1 as graduated-cylinder-25ml",
     "indicator-dropper-1 as dropper-bottle",
-    "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 203 steps; 6 warnings", [
     "warning unchecked-path part--check-tip-node",
     "warning unchecked-path part--deliver-decide-node",
@@ -457,7 +575,6 @@ const PARTS: Record<string, ExpectedPart> = {
     "sample-vial-1 as sample-bottle",
     "sample-vial-1 as sample-bottle-1l",
     "spatula-1 as scoopula",
-    "test-liquid-1 as distilled-water-bottle",
     "test-liquid-1 as naoh-bottle",
     "test-liquid-1 as reagent-bottle-1l",
   ], "completes in 4 steps", []),
@@ -503,13 +620,13 @@ const PARTS: Record<string, ExpectedPart> = {
     "beaker-250ml-1 as waste-beaker",
   ], "completes in 16 steps", []),
   ...eachKind("ok", "Make an Equilibrium Mixture", "equilibrium-mixture-3d", [
+    "first-liquid-1 as distilled-water-bottle-2l",
     "first-liquid-1 as naoh-bottle",
     "first-liquid-1 as reagent-bottle",
     "first-liquid-1 as sample-bottle",
     "first-liquid-1 as sample-bottle-1l",
     "first-liquid-1 as volumetric-flask",
     "first-liquid-1 as wash-bottle",
-    "second-liquid-1 as distilled-water-bottle",
     "second-liquid-1 as naoh-bottle",
     "second-liquid-1 as reagent-bottle",
     "second-liquid-1 as sample-bottle",
@@ -527,7 +644,6 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-beaker-1 as volumetric-flask",
   ], "completes in 5 steps", []),
   ...eachKind("ok", "Dissolve a Solid for an Equilibrium Mixture", "solid-equilibrium-mixture-3d", [
-    "first-liquid-1 as distilled-water-bottle",
     "first-liquid-1 as naoh-bottle",
     "first-liquid-1 as sample-bottle",
     "first-liquid-1 as sample-bottle-1l",
@@ -546,13 +662,11 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-beaker-1 as volumetric-flask",
   ], "completes in 4 steps", []),
   ...eachKind("ok", "Add a Reagent to an Equilibrium Mixture", "equilibrium-addition-3d", [
-    "stress-reagent-1 as distilled-water-bottle",
     "stress-reagent-1 as naoh-bottle",
     "stress-reagent-1 as reagent-bottle",
     "stress-reagent-1 as small-vial",
   ], "completes in 1 steps", []),
   ...eachKind("ok", "Stress an Equilibrium Mixture", "equilibrium-trial-3d", [
-    "stress-reagent-1 as distilled-water-bottle",
     "stress-reagent-1 as naoh-bottle",
     "stress-reagent-1 as reagent-bottle",
     "stress-reagent-1 as small-vial",
@@ -583,6 +697,7 @@ const PARTS: Record<string, ExpectedPart> = {
       findings: ["error stops part--measure-cool-water-node", "error overfull -"] },
     { choice: "graduated-cylinder-1 as graduated-cylinder-25ml", status: "FAIL", result: "stops after 0 steps; 2 errors",
       findings: ["error stops part--measure-cool-water-node", "error overfull -"] },
+    "water-bottle-1 as distilled-water-bottle-2l",
     "water-bottle-1 as naoh-bottle",
     "water-bottle-1 as reagent-bottle",
     "water-bottle-1 as sample-bottle-1l",
@@ -593,6 +708,7 @@ const PARTS: Record<string, ExpectedPart> = {
       findings: ["error stops part--measure-water-node", "error overfull -"] },
     { choice: "graduated-cylinder-1 as graduated-cylinder-25ml", status: "FAIL", result: "stops after 3 steps; 2 errors",
       findings: ["error stops part--measure-water-node", "error overfull -"] },
+    "water-bottle-1 as distilled-water-bottle-2l",
     "water-bottle-1 as naoh-bottle",
     "water-bottle-1 as reagent-bottle",
     "water-bottle-1 as sample-bottle-1l",
@@ -601,6 +717,98 @@ const PARTS: Record<string, ExpectedPart> = {
     "weigh-boat-1 as sample-bottle",
     "weigh-boat-1 as small-vial",
   ], "completes in 17 steps", []),
+  // S24-parts-1 (2026-12-14): Calculate from Earlier Results, played alone as a KHP standardization's mean. It has
+  // no bench items, so no other kinds.
+  ...eachKind("ok", "Calculate from Earlier Results", "result-calculation-practice", [], "completes in 7 steps", []),
+  // S24-parts-1 (2026-12-14): Standardize a Titrant against a Weighed Solid, one KHP trial: weighed, dissolved in the
+  // flask and titrated to the first lasting pink. The ways a titration trial does not take go unchecked, as in
+  // Titrate an Acid to an Indicator Endpoint. The 10 and 25 mL cylinders are left out, since 50 mL of water is measured.
+  // The 2 L water bottle of S23-models-1 is offered for the water; the rubbing-alcohol and unknown-acid bottles, whose
+  // printed labels are false here, are not (fidelity review 2026-12-14, F5).
+  ...eachKind("ok", "Standardize a Titrant against a Weighed Solid", "weighed-standard-titration-3d", [
+    "titrant-bottle-1 as naoh-bottle",
+    "reagent-bottle-1 as sample-bottle",
+    "reagent-bottle-1 as small-vial",
+    "spatula-1 as scoopula",
+    ...["distilled-water-bottle-2l", "naoh-bottle", "reagent-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
+      .map((kind) => `water-bottle-1 as ${kind}`),
+    "indicator-dropper-1 as dropper-bottle",
+  ], "completes in 207 steps; 6 warnings", [
+    "warning unchecked-path part--check-tip-node",
+    "warning unchecked-path part--deliver-decide-node",
+    "warning unchecked-path part--deliver-retry-dispose-node",
+    "warning unchecked-path part--deliver-retry-dispose-rinse-node",
+    "warning unchecked-path part--deliver-retry-dispose-discard-rinse-node",
+    "warning unchecked-path part--deliver-retry-reset-node",
+  ]),
+  // S24-parts-1 (2026-12-14): Collect a Gas and Read its Volume, Collect a Gas in a Syringe's run with the last gas
+  // volume read from the table in place of the rate; the same bottles and boats, read the same.
+  ...eachKind("ok", "Collect a Gas and Read its Volume", "gas-volume-3d", [
+    "acid-bottle-1 as naoh-bottle",
+    "acid-bottle-1 as sample-bottle",
+    "acid-bottle-1 as sample-bottle-1l",
+    "acid-bottle-1 as volumetric-flask",
+    "acid-bottle-1 as wash-bottle",
+    "weigh-boat-1 as reagent-bottle",
+    "weigh-boat-1 as sample-bottle",
+    "weigh-boat-1 as small-vial",
+  ], "completes in 11 steps", []),
+  // S24-parts-2 (2026-12-14): Heat a Solid to Constant Mass, Heat and Reweigh a Carbonate Mixture's run for any solid,
+  // with no calculation of its own (one step fewer); the same containers, played the same.
+  ...eachKind("ok", "Heat a Solid to Constant Mass", "heat-to-constant-mass-practice", [
+    "working-sample-portion-1 as reagent-bottle",
+    "working-sample-portion-1 as sample-bottle",
+    "unused-sample-recovery-1 as erlenmeyer-flask-125ml",
+    "unused-sample-recovery-1 as erlenmeyer-flask-250ml",
+    "heated-product-recovery-1 as erlenmeyer-flask-125ml",
+    "heated-product-recovery-1 as erlenmeyer-flask-250ml",
+  ], "completes in 35 steps", []),
+  // S24-parts-2 (2026-12-14): Cool an Equilibrium Mixture, Heat an Equilibrium Mixture's trial in an ice-water bath.
+  ...eachKind("ok", "Cool an Equilibrium Mixture", "cool-trial-3d", [], "completes in 3 steps", []),
+  // The answers of 2026-12-15: Measure Out a Prepared Stock, Dissolve a Solid's measure and pour with no solid, and
+  // its offers.
+  ...eachKind("ok", "Measure Out a Prepared Stock", "prepared-stock-3d", [
+    "stock-bottle-1 as naoh-bottle",
+    "stock-bottle-1 as sample-bottle",
+    "stock-bottle-1 as sample-bottle-1l",
+    "stock-bottle-1 as volumetric-flask",
+    "stock-bottle-1 as wash-bottle",
+    "graduated-cylinder-1 as graduated-cylinder",
+    "stock-beaker-1 as beaker-100ml",
+    "stock-beaker-1 as beaker-150ml",
+    "stock-beaker-1 as erlenmeyer-flask-125ml",
+    "stock-beaker-1 as erlenmeyer-flask-250ml",
+    "stock-beaker-1 as foam-cup-calorimeter",
+    "stock-beaker-1 as side-arm-filter-flask",
+    "stock-beaker-1 as volumetric-flask",
+  ], "completes in 2 steps", []),
+  // The answers of 2026-12-24, item 3: Mix Two Solutions in a Calorimeter, Measure a Temperature Change on Dissolving's
+  // trial with a second measured solution poured in to react (gap G4). The 10 and 25 mL cylinders are left out, since
+  // 50 mL of each solution is measured; each solution's bottle is offered as the water's bottle is, less the bottles
+  // printed with another liquid's name.
+  ...eachKind("ok", "Mix Two Solutions in a Calorimeter", "solution-mixing-practice",
+    ["first-bottle-1", "second-bottle-1"].flatMap((bottle) => ["naoh-bottle", "sample-bottle-1l", "wash-bottle"].map((kind) => `${bottle} as ${kind}`)),
+    "completes in 18 steps", []),
+  // The answers of 2026-12-24, item 2: Screen a Solution with pH Paper, the pH paper atom (dip a strip, read its
+  // colour as a whole pH). Its vessel is offered as each beaker or Erlenmeyer flask that holds the 25 mL portion; the
+  // test tube is not offered, since it cannot hold 25 mL.
+  ...eachKind("ok", "Screen a Solution with pH Paper", "ph-paper-screen-3d", [
+    "screen-beaker-1 as beaker-150ml",
+    "screen-beaker-1 as beaker-250ml",
+    "screen-beaker-1 as erlenmeyer-flask-125ml",
+    "screen-beaker-1 as erlenmeyer-flask-250ml",
+  ], "completes in 2 steps", []),
+  // The verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper, the same steps with the strip read from
+  // the model's titrant and the beaker starting with it, offered the same vessels.
+  ...eachKind("ok", "Screen the Titrant with pH Paper", "ph-paper-screen-titrant-3d", [
+    "screen-beaker-1 as beaker-150ml",
+    "screen-beaker-1 as beaker-250ml",
+    "screen-beaker-1 as erlenmeyer-flask-125ml",
+    "screen-beaker-1 as erlenmeyer-flask-250ml",
+  ], "completes in 2 steps", []),
+  // Titration Curve Analysis in 3D (2026-12-25): Read the Equivalence Volume off a pH Curve, one record step with no
+  // bench item. Played alone it takes Titration Curve Analysis's model answer.
+  ...eachKind("ok", "Read the Equivalence Volume off a pH Curve", "equivalence-volume-3d", [], "completes in 1 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
@@ -612,7 +820,7 @@ describe("S03 acceptance checks on the shipped 3D content", () => {
     for (const subject of subjects) {
       const expected = EXPERIMENTS[idOf(subject)];
       expect(formatVerdict(subject.name, subject.verdict)[0], subject.name).toBe(expected.line);
-      expect(listed(subject), subject.name).toEqual(expected.findings);
+      expect(listedFor(subject, expected.findings), subject.name).toEqual(expected.findings);
     }
     const printed = report(subjects);
     expect(printed.failed).toBe(false);
@@ -632,6 +840,54 @@ describe("S03 acceptance checks on the shipped 3D content", () => {
       expect(listed(subject).some((finding) => finding.includes("no-defaults")), subject.name).toBe(false);
     }
     expect(report(subjects).failed).toBe(true);
+  }, 120_000);
+});
+
+/**
+ * Names a step may give a bench item that are neither its bench label, its contents nor its kind, each true of what
+ * it names. Any other name a part brings with it, such as its default reagent, is a name the bench does not have.
+ */
+const TRUE_NAMES: Record<string, string> = {
+  "Approved rinse water": "the wash bottle's water, by its use",
+  "Instructor-designated waste container": "the waste beaker, by its use",
+  "Hot water bath": "the beaker of hot water the teacher set up",
+  "Teacher-approved blank": "the blank cuvette, by its use",
+  "Cobalt(II) chloride hexahydrate": "the vial of solid CoCl2·6H2O, by its name",
+  "Soda water and methyl red": "what the soda-water mixing beaker holds by then",
+};
+
+describe("step texts of the shipped experiments (the fidelity review of 2026-12-14, F1)", () => {
+  // A part names its items by its own labels unless the experiment chooses otherwise; a part's default reagent or
+  // stock left in place made "Add the 0.10 M HCl" of a trial that adds sodium hydroxide. Each item a step names must
+  // be the bench item's label or inside it, what that item holds, a name of its kind, a material the experiment
+  // chose for the part, or one of `TRUE_NAMES`.
+  it("name only what is on the experiment's bench", async () => {
+    const catalogue = await loadCatalogue(readPublic);
+    const summaries = (await readPublic("labs-3d", "index.json")) as Lab3DSummary[];
+    const wrong: string[] = [];
+    for (const { id } of summaries) {
+      const document = (await readPublic("labs-3d/documents", `${id}.json`)) as ExperimentDocument;
+      const bench = new Map(document.bench.map((entry) => [entry.id, entry]));
+      const { techniques, refusals } = await resolveDocumentParts(document, (part, choices) => resolvePart(catalogue, part, choices));
+      expect([...refusals.values()], id).toEqual([]);
+      for (const part of document.parts) {
+        const technique = techniques.get(part.instanceId)!;
+        const text = technique.process.nodes.map((node) => `${node.title}\n${node.description}`).join("\n").toLowerCase();
+        const chosen = new Set(Object.values(part.materials ?? {}).map((material) => String((material as { label?: unknown }).label ?? "").toLowerCase()));
+        for (const item of technique.initialState?.equipment ?? []) {
+          const onBench = bench.get(part.items[item.id]);
+          const name = item.label.trim().toLowerCase();
+          if (!onBench || !name || !text.includes(name)) continue;
+          const named = onBench.label.toLowerCase().includes(name)
+            || name === onBench.contents.label.trim().toLowerCase()
+            || new RegExp(`\\b${kindNoun(onBench.definitionId)}\\b`).test(name)
+            || chosen.has(name)
+            || TRUE_NAMES[item.label] !== undefined;
+          if (!named) wrong.push(`${id}, ${part.instanceId}: "${item.label}" names ${onBench.label}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
   }, 120_000);
 });
 

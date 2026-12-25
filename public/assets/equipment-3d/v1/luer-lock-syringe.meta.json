@@ -90,7 +90,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/luer_lock_syringe.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "2fe776482c2b749ded87f443feeba18c8d2b8d345104debe865ef9104b1a3aa7",
+    "sourceHash": "d4209d1273eff6b0c28db2573d1cd60061ca95ccef76144d9348ca564eb72281",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",

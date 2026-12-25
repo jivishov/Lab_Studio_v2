@@ -15,6 +15,7 @@ The registry (src/studio3d/equipment3d/registry.json) is regenerated from every
 public/assets/equipment-3d/v1/<id>.meta.json, so it can never drift from the generator.
 """
 import argparse
+import ast
 import json
 import struct
 import subprocess
@@ -63,6 +64,29 @@ def pack(def_id):
     print(f'{def_id}: {src.stat().st_size:,} -> {dst.stat().st_size:,} bytes')
 
 
+def printed_name(meta):
+    """The contents name a model has written on it, or None: the words of its generator's `write_name` call, the stock
+    bottles' reagent name (S23-models-1), joined by spaces ("Distilled water"). Read from the generator's source, so the
+    registry says what the model prints without a rebuild; the 3D Studio and the parts library offer such a bottle only
+    for the liquid it names (`src/studio3d/experiment/printedLabels.ts`, 2026-12-25). Only a literal list of
+    (text, height) pairs can be read, so any other `lines` argument stops the pack."""
+    generator = REPO / meta['provenance']['generator']
+    tree = ast.parse(generator.read_text(encoding='utf-8'), filename=str(generator))
+    names = []
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == 'write_name'):
+            continue
+        lines = node.args[2] if len(node.args) > 2 else next((k.value for k in node.keywords if k.arg == 'lines'), None)
+        try:
+            pairs = ast.literal_eval(lines)
+            names.append(' '.join(text for text, _height in pairs))
+        except (ValueError, TypeError, SyntaxError):
+            raise SystemExit(f'{generator.name}: write_name\'s lines are not a literal list of (text, height) pairs')
+    if len(names) > 1:
+        raise SystemExit(f'{generator.name}: write_name is called {len(names)} times; a model writes one contents name')
+    return names[0] if names else None
+
+
 def registry_entry(meta):
     reg = meta['registry']
     entry = {
@@ -76,6 +100,9 @@ def registry_entry(meta):
     }
     if meta['build'].get('scenery'):
         entry['scenery'] = True
+    printed = printed_name(meta)
+    if printed:
+        entry['printedName'] = printed
     return entry
 
 
