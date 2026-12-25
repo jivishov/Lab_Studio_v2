@@ -134,13 +134,18 @@ before you build it.
        (pH 9 blue) is recorded, and no shipped bench has both the dispenser and a strip (same commit). C3: Mix Two
        Solutions in a Calorimeter measures its second solution in a cylinder of its own, and the Enthalpy of
        Neutralization's bench has a second 100 mL cylinder (`195e477`; its fingerprint changed). C1 and C5: these
-       records. S2 is a question (next entry).
-     - Open, a question (the verifiers' S2 of 2026-12-25): the 2D Teacher Studio's equipment list and the Studio
-       assistant's equipment search list every catalogue entry, 3D-only ones too, so they offer the pH paper strip (and,
-       before it, the 10 mL cylinder, the 125 mL Erlenmeyer flask and the 100 mL beaker), which have no 2D picture.
-       Filtering `threeDOnly` there (`src/studio/TeacherStudio.tsx`, `src/assistant/studioPageAdapter.ts`) is a 2D
-       change, not approved. Should those lists leave out 3D-only items? `designs/gap-ph-paper-atom.md`, item 7 of
-       "What changes in shared code".
+       records. S2 is a question (next entry). *S2 fixed for the strip 2026-12-25 (`27456d1`; next entry).*
+     - **DONE 2026-12-25 for the strip (the verifiers' S2; `27456d1`), with no 2D edit.** The pH paper strip left
+       `v1EquipmentCatalog`, the list the 2D Teacher Studio's equipment list and the Studio assistant's search read: it
+       is defined in `threeDOnlyEquipmentExtension` (`src/equipment/catalog.ts`, within the pH paper approval), and
+       `equipmentById`, which the runtime, its validation and the 3D player read, adds it. `v1EquipmentCatalog` is
+       byte-identical to 07191f4's, and a test holds its ids to the base's. The 3D Studio's library and "Add equipment"
+       list read `studio3dEquipmentCatalog` (`src/studio3d/equipment3d/catalogue3d.ts`) and still offer it. Fidelity
+       review, "The verifiers' S2 of 2026-12-25".
+     - Open, a question left from S2: the 10 mL cylinder, the 125 mL Erlenmeyer flask and the 100 mL beaker (S15) are
+       still offered by those 2D lists, though they have no 2D picture. Moving them into `threeDOnlyEquipmentExtension`
+       would take them out of 2D's list as the strip was, but it changes 2D's list from the base, which no approval
+       covers. Should they move?
      - Open (the verifiers' C4 of 2026-12-25): remake the pH paper dispenser's lid swatches (`ph_paper.py`) from
        `UNIVERSAL_INDICATOR_BANDS`, in a model package, so the 3D player has one chart; until then keep the dispenser
        off any bench with a strip (a test checks the shipped benches).

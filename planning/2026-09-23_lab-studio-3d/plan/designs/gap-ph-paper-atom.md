@@ -174,5 +174,13 @@ for the base (purple; 12 is the blue swatch next to it).
    which is not approved, so it is a question for Emil: should those lists leave out 3D-only items? That would hide
    the earlier three too.
 
+   *Fixed for the strip 2026-12-25 (`27456d1`), with no 2D edit.* The strip is defined outside `v1EquipmentCatalog`,
+   in `threeDOnlyEquipmentExtension` in the same file, and `equipmentById` is built from both. The 2D lists, which
+   read `v1EquipmentCatalog` or `groupedEquipment`, are as they were at 07191f4, the base before the strip; the
+   runtime, its validation and the 3D player find the strip through `equipmentById`; and the 3D Studio's lists read
+   `studio3dEquipmentCatalog` (`src/studio3d/equipment3d/catalogue3d.ts`), the catalogue then the extension. A test in
+   `phPaperScreen.test.ts` holds `v1EquipmentCatalog`'s ids to the base's. The earlier three are unchanged, still in
+   the 2D lists: moving them would change 2D's list from the base, so that stays a question.
+
 Nothing changes for a step without these settings: the bench operations already shipped do what they did, and every
 record step without `phPaperInstanceId` is checked as before.

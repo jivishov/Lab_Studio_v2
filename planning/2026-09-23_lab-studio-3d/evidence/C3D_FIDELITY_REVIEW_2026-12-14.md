@@ -673,7 +673,9 @@ it, is the second half, and is not built here. The design note is `plan/designs/
     `src/domain/titrationModels.ts`; the chart, `src/domain/universalIndicator.ts`; the dip's and the reading's
     settings in `src/domain/validation.ts`; the dip and the reading check in `src/runtime/reducer.ts`; and the
     catalogue's `ph-paper-strip`, 3D only. A step without the new settings reaches none of the new code, and the
-    runtime test reads every shipped 2D and 3D technique and lab to show that none names them.
+    runtime test reads every shipped 2D and 3D technique and lab to show that none names them. *Moved 2026-12-25
+    (the verifiers' S2, `27456d1`): the strip is now defined outside `v1EquipmentCatalog`, the list 2D reads, and
+    only `equipmentById` adds it. See "The verifiers' S2 of 2026-12-25".*
   - **Chemistry.** The pH is the runtime's own: the titration model's pH for the analyte (the curve's starting point)
     or for the titrant, rounded to a whole unit and kept within 0 to 14. No new number. The strip is single-use (a
     second dip is refused), keeps its colour, and does not change the solution. The chart's bands (red 0-2, orange
@@ -830,7 +832,8 @@ files is in the diff.
   `calculateModelSolutionPh` in `src/domain/titrationModels.ts`; the chart `src/domain/universalIndicator.ts`; the
   dip's and the reading's validation in `src/domain/validation.ts`; the dip and the reading check in
   `src/runtime/reducer.ts`; the 3D-only catalogue item `ph-paper-strip` in `src/equipment/catalog.ts`; and the
-  runtime test `src/runtime/__tests__/phPaperScreen.test.ts`.
+  runtime test `src/runtime/__tests__/phPaperScreen.test.ts`. *Since `27456d1` (2026-12-25) the strip is in
+  `threeDOnlyEquipmentExtension`, outside `v1EquipmentCatalog`; see "The verifiers' S2 of 2026-12-25".*
 - **Titration Curve Analysis, questions 1 and 3 of its note,** taken as recommended under the standing instruction:
   titrate in the 250 mL Erlenmeyer flask, with no change to the shared zone `ring-stand-burette-receiver`; and build
   it as a 3D experiment from parts, not a practice stand-in.
@@ -843,7 +846,9 @@ files is in the diff.
     not blue-green), and that the blue-green shade is derived (the mean of two swatches of the 2D picture). A test
     checks that no shipped 3D bench has both the dispenser and a strip.
   - S2, recorded as a question: the 2D Teacher Studio's equipment list and the Studio assistant's search list 3D-only
-    catalogue items, now the strip too; filtering them is a 2D change.
+    catalogue items, now the strip too; filtering them is a 2D change. *Fixed for the strip 2026-12-25 in `27456d1`,
+    with no 2D edit: the strip left `v1EquipmentCatalog`, so those lists are as they were before it. The three S15
+    sizes are still listed there. See "The verifiers' S2 of 2026-12-25".*
   - C1: the records now say questions 1 and 3 are settled, and name the real blocker below.
 - **Commits:** `52cf5ea` (shared code), `36aaecf` (model, viewer, dip), `b59c42c` (the part), `fadf8d9` (a test
   correction), `1561cff` (records), `6ae8334` (Titration Curve Analysis checked, not built), `e1623d7` (S1, S3, C2,
@@ -985,7 +990,7 @@ unchanged. `jobsWithChoice` is 130 of 339 jobs, down from 132: the two wash bott
 
 | Check | Result |
 |---|---|
-| `npx tsc -p tsconfig.app.json --noEmit` | exit 0 |
+| `npx tsc -p tsconfig.app.json --noEmit` | exit 0 *(corrected 2026-12-25: it reported 9 errors in `printedLabels.test.ts`, at `27e9f7c` and at `c080af9`; fixed in `34508d6`)* |
 | `npm run practice3d:check` | exit 0 |
 | `npm run c3d:check` | 30 of 30 experiments complete (exit 0) |
 | `npm run c3d:check -- --parts` | 401 ok, 8 FAIL: the base's same 8 small-cylinder offers; the 7 rows above gone |
@@ -1010,3 +1015,98 @@ choice shows.
 - There was no page or console error.
 - The name field keeps the refused text until it is changed again. The swatch, the bottle and the document do not
   change. That is how the Studio's text fields treat every refused edit; it is not new.
+
+## The verifiers' S2 of 2026-12-25: the strip leaves the 2D lists
+
+The verifiers' S2 (recorded under "Emil's requests of 2026-12-24", item 2): adding the 3D-only `ph-paper-strip` to
+`v1EquipmentCatalog` put it in the 2D Teacher Studio's "Equipment catalog" list and in the Studio assistant's catalogue
+search (`studio_query_catalog`), which list that array as it is. That changed 2D, and filtering those lists would be a
+2D edit. Taken under Emil's standing instruction ("For other changes, go with the best recommendation without asking").
+Done in `27456d1`, with no 2D file edited and no shared code beyond the pH paper approval's catalogue entry; a type
+fix to a 3D test came first, in `34508d6`.
+
+### No mechanism to follow
+
+- `threeDOnly: true` (S15, `7072fbc`, 2026-11-16) marks a kind with no 2D picture. It keeps the kind out of the visual
+  catalogue's check, the compatibility baseline's counts and the capabilities manifest (which lists only kinds with a 2D
+  profile), but not out of `v1EquipmentCatalog`, so not out of the 2D lists. The 10 mL cylinder, the 125 mL Erlenmeyer
+  flask and the 100 mL beaker of S15 have been in the 2D Teacher Studio's list since then.
+- The 1 L and 2 L distilled water bottles are not 3D-only: they are stock sizes
+  (`src/equipment/stockBottleVariants.json`) that 2D lists and uses too.
+
+### The fix
+
+- **Who reads what.** 2D's lists read `v1EquipmentCatalog` (the Teacher Studio's "Equipment catalog", the assistant's
+  search, the node inspector's snap-zone list) or `groupedEquipment`, made from it (the 2D shelf). The runtime
+  (`reducer.ts`, `attachments.ts`, `interactionIntents.ts`, `titrationProcedure.ts`), its validation, the 3D player and
+  the parts library look kinds up in `equipmentById`. In 3D code, only the 3D Studio's library and its "Add equipment"
+  list read `v1EquipmentCatalog`.
+- **Why not a 3D-side file.** Shared code imports nothing from `src/studio3d`, and registering the strip into
+  `equipmentById` from 3D code when it loads would depend on import order: a runtime test or a build script that did
+  not load that file would refuse the strip. So the definition stays in `src/equipment/catalog.ts`, moved out of the
+  array into `threeDOnlyEquipmentExtension`, after the literal catalogue and its stock sizes, and `equipmentById` is
+  built from both. This is the small addition that takes the extra definitions, within the pH paper approval.
+- **What 2D sees.** `v1EquipmentCatalog` is byte-identical to 07191f4's, the base before the strip: 87 kinds, and the
+  JSON of the whole array is the same (sha256 `8eeb441e…` at both, in a scratch run). `groupedEquipment` is identical
+  too. `equipmentById` is the base's 87 keys in order, then the strip. 2D code that looks a kind up by id still
+  resolves the strip, as since `52cf5ea`; no 2D list is made from `equipmentById`, and no 2D content names the strip
+  (the runtime test reads every shipped technique and lab).
+- **The 3D Studio.** `src/studio3d/equipment3d/catalogue3d.ts` exports `studio3dEquipmentCatalog`, the catalogue then
+  the extension, which the library and the "Add equipment" list read. They still offer the strip, now last rather
+  than after "pH paper". The 3D bench, the runtime's dip and the two Screen parts are unchanged.
+- **The content scripts.** `checkContentConsistency.mjs` and `auditContentInventory.mjs` read the catalogue's source
+  between `export const v1EquipmentCatalog` and `export const equipmentById`. The extension sits in that span, so they
+  still resolve the strip's role binding: `npm run content:check` still reports the baseline's 22 violations.
+- **Left as it was:** the three S15 sizes stay in `v1EquipmentCatalog`, and so in the 2D lists. Moving them would
+  change 2D's list from the base, which no approval covers. That part of the question stays open (`NEXT_SESSION.md`).
+
+### Tests
+
+- `src/runtime/__tests__/phPaperScreen.test.ts`, a new block, "the strip is kept out of the 2D catalogue":
+  `v1EquipmentCatalog`'s ids, in order, are the base's 87 (listed in the test); `groupedEquipment` holds the same set;
+  `threeDOnlyEquipmentExtension` is the strip alone; `equipmentById` is the base's keys, then the strip.
+- `sharedRuntimeAdditions.test.ts`: the 3D Studio's list offers the strip, last, and `v1EquipmentCatalog` does not.
+- `equipment3dRegistry.test.ts`: the 3D-only readiness case reads the merged list and names the strip. Written, not
+  run: under CLAUDE.md it runs only when Emil asks.
+- `printedLabels.test.ts` (`34508d6`): its two fixture liquids typed as `ContentsMaterial`, so `tsc` passes. Its cases
+  are unchanged.
+
+### Checks (Emil's list B1), on `27456d1`
+
+| Check | Result |
+|---|---|
+| `npx tsc -p tsconfig.app.json --noEmit` | exit 0 (9 errors in `printedLabels.test.ts` before `34508d6`, there since `27e9f7c`) |
+| `npm run practice3d:check` | exit 0 |
+| `npm run c3d:check` | 30 of 30 experiments complete (exit 0) |
+| `npm run c3d:check -- --parts` | 401 ok, 8 FAIL: the base's same 8 small-cylinder offers; the two Screen parts' 10 rows ok |
+| `UPDATE_GOLDEN=1 npx vitest run ... goldenLabs.test.ts` | 4 passed; `golden/labs.json` unchanged |
+| `npm run registries:check`, `npm run capabilities:check`, `npm run c3d:costs:check` | exit 0 each; the manifest unchanged |
+| `npm run content:check` | 22 violations, the baseline |
+| `npx vitest run` on 7 shared-code files | 126 passed, 2 failed, 1 file did not load: the base's known failures only (below) |
+| `npx vitest run` on 7 3D files | 101 passed, 2 failed: modelAbilities' known 2 |
+
+The shared-code files: phPaperScreen (`src/runtime`, all passed), validation and atomRegistry (`src/domain`),
+attachmentSpots, visualCatalog and registries (`src/equipment`), and compatibilityBaseline (`src/test`). Their
+failures are the ones the base has: atomRegistry 1 (the liquid-inventory owner `sample-bottle-1l`), visualCatalog 1
+(`chromatography-chamber-open.svg`), and compatibilityBaseline, which does not load in this session ("The URL must be
+of scheme file", in `bundledLabHarness.ts`). The 3D files: sharedRuntimeAdditions, acceptance, lab3d, catalogue,
+printedLabels and modelAbilities (`src/studio3d`), with phPaperScreen again; modelAbilities' 2 are the fume hood's and
+the permanent marker's abilities, as on the base.
+
+**Browser:** one look at 1536 x 864 on port 5193, with the same script run against `c080af9` on port 5194 to compare
+(`evidence/renders/ANSWERS_2026-12-25_2a_2d_catalog_no_strip.jpg`, `ANSWERS_2026-12-25_2b_3d_library_strip.jpg`).
+
+- The 2D Teacher Studio's "Equipment catalog" list, on its Setup stage, has 87 kinds and no strip: "pH paper" is
+  followed by "Permanent marker". At `c080af9` it had 88, with "pH paper strip" after "pH paper". The render opens the
+  list in place.
+- In the 3D Studio, the library's Equipment tab finds seven kinds for "pH", the strip last, and lists 88 in all, the
+  strip last. The "Add equipment" list ends with the strip.
+- No page error. The 2D Studio's Setup stage logs about 60 console errors for an SVG circle and pattern given NaN; it
+  logs the same at `c080af9`, so they do not come from this change (2D UI, not touched). The 3D Studio logged nothing.
+
+**Fingerprints changed:** none.
+
+**Not done:**
+
+- The three S15 sizes are still in the 2D lists (above).
+- The 3D registry test was not run (CLAUDE.md).
