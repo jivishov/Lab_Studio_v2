@@ -157,8 +157,12 @@ refused at play (magnesium oxide) until its gaps are built.
   zone `ring-stand-burette-receiver`, and build an experiment from parts. What holds it now is the formal trial's
   model check (`formalPhVolumeContexts` refuses `curve-unknown-acid`'s 0.099 M acid): question A (add one pairing,
   recommended) or B (titrate the trial's own 0.08 M acid) for Emil, in the note's "Checked 2026-12-25".
+  *Built 2026-12-25 (Emil: "go with your recommendation", A): the pairing is added (`cc6455c`) and Titration Curve
+  Analysis plays in 3D as the experiment `titration-curve-analysis-3d` (`86263ca`), which `#/3d/technique/titration-
+  curve-analysis` opens; it is no longer held. The note's "Built 2026-12-25: option A".*
 
-Both are listed in `src/studio3d/standIns.ts`. The 2D files and the 2D player are unchanged.
+Both are listed in `src/studio3d/standIns.ts` (Titration Curve Analysis in `PLAYED_AS_EXPERIMENT_3D` since
+2026-12-25). The 2D files and the 2D player are unchanged.
 
 ## Sources cited from memory
 
@@ -184,7 +188,7 @@ settings) are named where used.
   two forms. The note's questions on the vessel and the form are taken as recommended under Emil's standing
   instruction (the 250 mL Erlenmeyer flask, no change to `ring-stand-burette-receiver`; an experiment from parts).
   It waits on question A or B: the formal trial refuses `curve-unknown-acid`'s numbers (the note, "Checked
-  2026-12-25").
+  2026-12-25"). *Built 2026-12-25 on A (`cc6455c`, `86263ca`); see item 3 of Emil's answers of 2026-12-15 above.*
 
 ## Item 3 of Emil's answers of 2026-12-24 (G4 built; the enthalpy of neutralization ships)
 

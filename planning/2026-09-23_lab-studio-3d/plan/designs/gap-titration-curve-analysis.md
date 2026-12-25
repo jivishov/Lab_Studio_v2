@@ -7,6 +7,10 @@ a new atom and a change to a shared bench zone, which item 3 did not approve. Un
 the reason and offers the 2D version, and the Studio's library marks it "Not yet in 3D"
 (`src/studio3d/standIns.ts`, `HELD_FROM_3D`). The 2D technique and the 2D player are unchanged.
 
+*Built 2026-12-25 (Emil: "go with your recommendation", option A): Titration Curve Analysis plays in 3D as the
+experiment `titration-curve-analysis-3d`, and it is no longer held from 3D. See "Built 2026-12-25: option A" at the
+end.*
+
 ## Why it does not play in 3D today
 
 The 2D technique has 12 steps: screen the acid and base with pH paper; measure 25 mL of the unknown acid and pour it
@@ -109,3 +113,43 @@ setting changed. The part is made in two forms, and the setting is gone: Screen 
 model's analyte, its beaker starting with the unknown acid, and Screen the Titrant with pH Paper
 (`ph-paper-screen-titrant-3d`) reads its titrant, its beaker starting with 0.100 M sodium hydroxide. The experiment
 screens the acid with the first and the base with the second (`gap-ph-paper-atom.md`, piece 9).
+
+## Built 2026-12-25: option A
+
+Emil, 2026-12-25, on the question above: "go with your recommendation", which is A. That is his yes to the one
+addition to shared code, and nothing more. Titration Curve Analysis now plays in 3D as an experiment of its own,
+`titration-curve-analysis-3d`, built from parts, with no 2D content, 2D UI or other shared code changed.
+
+- **The pairing** (`cc6455c`): `formalPhVolumeContexts` in `src/runtime/titrationProcedure.ts` gains a fourth entry,
+  `curve-unknown-acid-strong-base`: CH3COOH at 0.099 M with Ka 1.753 × 10⁻⁵, titrated with 0.1 M NaOH, the 2D model's
+  numbers. It is a pure addition: the three entries already there are byte-identical, and no 2D technique or lab names
+  the new one. A runtime test, `src/runtime/__tests__/formalCurveUnknownAcid.test.ts`, checks that it takes the 2D
+  model and finishes the curve past 1.2 × 24.75 mL, refuses the three shipped models, leaves the three shipped
+  pairings taking and refusing what they did, and is named by no 2D file.
+- **The experiment** (`86263ca`), in the order this note proposed:
+  1. Screen a Solution with pH Paper for the acid and Screen the Titrant with pH Paper for the base, each with its own
+     fresh strip and a 25 mL portion in a 100 mL beaker. The strips read 3 (orange; the model's pH 2.88) and 13
+     (purple).
+  2. Prepare a Burette, then Record an Indicator-Free pH Curve, set to the new pairing, in the 250 mL Erlenmeyer flask
+     (question 1). The part's three model slots are all bound to the document's one copy of `curve-unknown-acid`.
+  3. Read the Equivalence Volume off a pH Curve (`equivalence-volume-3d`, `scripts/practice3d/parts/equivalenceVolume.mjs`),
+     a new 3D part: the 2D technique's "Record equivalence volume" step as a measurement that a later part reads. As in
+     the 2D technique it is the student's reading and is not marked.
+  4. Calculate from Earlier Results for the acid's molarity: the equivalence volume × 0.100 M ÷ 25 mL, the two
+     constants with their sources (the formal part declares no results), marked within 0.005 M, the 2D tolerance.
+  The automatic player finishes it in 191 steps: the strips read 3 and 13, the curve finishes at 30.85 mL, the
+  equivalence volume is the document's model answer, 24.75 mL, and the molarity 0.099 M passes.
+- **Independence from 2D:** `src/studio3d/standIns.ts` maps the 2D id to the experiment (`PLAYED_AS_EXPERIMENT_3D`),
+  and `HELD_FROM_3D` is empty. `#/3d/technique/titration-curve-analysis` opens the experiment (`routes3d.ts`),
+  `load3DTechnique` refuses the 2D id without reading the 2D file, the 3D home and the simulation switcher list the
+  experiment with the others, and the Studio's library marks the 2D version "Not yet in 3D" with a note pointing to the
+  experiment. The build checks that the mapping names an experiment it ships.
+- **Shipping:** a teacher note (no reading, volume or molarity in it), an acceptance entry, the step texts naming what
+  is on the bench (F1; the formal part names its sample bottle by a new word whose default is its old label, so the
+  titration curves experiment is unchanged), nothing on the "Before you start" page (F2 and F4: the acid, its portion
+  and the titrant are fixed), and one new golden entry. No other fingerprint changed.
+- **Found while building:** the formal part's steps name its cylinder and waste beaker by its own labels, so the
+  experiment's bench uses those labels, as the titration curves experiment does. The burette is read to 0.05 mL, as
+  in that part; the equivalence volume is typed to 0.01 mL, as the curve's volumes are written.
+- **Not done:** the hover tag still reads "pH paper strip · empty" (the strip's colour is apparatus state); the pad
+  and the step card show the colour, as before.
