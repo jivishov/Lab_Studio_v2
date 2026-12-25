@@ -263,7 +263,8 @@ describe("steps without the settings are unchanged", () => {
     const folders = ["public/techniques", "public/labs", "public/techniques-3d", "public/labs-3d"];
     const offending: string[] = [];
     for (const folder of folders) {
-      for (const file of readdirSync(join(root, folder)).filter((name) => name.endsWith(".json"))) {
+      // The parts library's list (`catalogue.json`) is no step: it names the part's setting, `phModelSolution`.
+      for (const file of readdirSync(join(root, folder)).filter((name) => name.endsWith(".json") && `${folder}/${name}` !== "public/techniques-3d/catalogue.json")) {
         const text = readFileSync(join(root, folder, file), "utf8");
         // The part built on the atom (Screen a Solution with pH Paper) is the one 3D file that uses it.
         if (/"(?:benchOperation": "dip-ph-paper|phPaperInstanceId|phModelSolution)"/.test(text) && !file.startsWith("ph-paper-screen")) offending.push(`${folder}/${file}`);
@@ -271,7 +272,6 @@ describe("steps without the settings are unchanged", () => {
     }
     expect(offending).toEqual([]);
   });
-
 
   it("records any typed value on a record step with a tolerance but no strip, as before", () => {
     const free = technique([readStrip({ phPaperInstanceId: undefined })]);
