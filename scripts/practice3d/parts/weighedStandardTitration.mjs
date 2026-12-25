@@ -1,5 +1,5 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, evidenceEffect, item, node, printedLabel, printedLabels, technique, tooSmall } from "../common.mjs";
+import { action, emptyContents, evidenceEffect, item, node, technique, tooSmall } from "../common.mjs";
 import {
   ALIQUOT, BURETTE, CYLINDER, ENDPOINT_SETTINGS, ENDPOINT_SLOTS, FINAL, FLASK, FUNNEL, INDICATOR, INDICATOR_PH_SETTINGS, INDICATOR_PH_SLOTS,
   INITIAL, PHENOLPHTHALEIN, PH_METER, RINSE_WATER, SODIUM_HYDROXIDE, STAND, TITRANT_BOTTLE, WASH, WASTE, materialOf, preparedStand, titrantBottle,
@@ -225,11 +225,9 @@ const built = partFrom(template, {
     { itemId: STOCK, label: "the container the standard is taken from" },
     { itemId: SPATULA, label: "the tool that moves the standard" },
     { itemId: WATER, label: "the bottle of water the standard is dissolved in",
-      // The two printed-label bottles of S23-models-1 (fidelity review 2026-12-14, F5).
-      excludes: [
-        printedLabel("propanol-bottle", "2-Propanol"), ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle"),
-        tooSmall("dropper-bottle", 30, "the water bottle starts with 100 mL"),
-      ] },
+      // The two printed-label bottles of S23-models-1 (fidelity review 2026-12-14, F5) are left out by the printed-name
+      // rule since 2026-12-25: the water is not rubbing alcohol or the unknown acid.
+      excludes: [tooSmall("dropper-bottle", 30, "the water bottle starts with 100 mL")] },
     { itemId: CYLINDER, label: "the cylinder the water is measured in",
       excludes: [
         { kind: "graduated-cylinder-10ml", reason: "it holds 10 mL, and the student measures 50 mL of water in one go" },

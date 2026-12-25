@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-626c4e04",
+  "version": "catalogue-fnv1a-47fa1c52",
   "parts": [
     {
       "schemaVersion": 1,
@@ -43,7 +43,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         }
       ],
       "words": [
@@ -240,7 +248,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         }
       ],
       "words": [
@@ -593,7 +609,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         }
       ],
       "words": [],
@@ -1454,26 +1478,6 @@
           "label": "the bottle the sample is poured from",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "volumetric-flask",
               "reason": "it holds 100 mL, and the sample bottle starts with 120 mL"
             },
@@ -1489,7 +1493,19 @@
             "sample-bottle",
             "sample-bottle-1l",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Hard water sample",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "sample-portion-1",
@@ -1774,7 +1790,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "water-beaker-1",
@@ -1896,26 +1920,6 @@
           "label": "the bottle of stock solution",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of stock starts with 100 mL"
             }
@@ -1928,7 +1932,24 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Sodium carbonate solution",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "sodium-carbonate",
+                "label": "Sodium carbonate"
+              }
+            ]
+          }
         },
         {
           "itemId": "stock-beaker-1",
@@ -1961,18 +1982,6 @@
           "label": "the wash bottle of water for filling",
           "excludes": [
             {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
               "kind": "reagent-bottle",
               "reason": "it holds 250 mL, and the wash bottle starts with 500 mL of water"
             },
@@ -1999,7 +2008,19 @@
             "distilled-water-bottle-2l",
             "sample-bottle-1l",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "water-beaker-1",
@@ -2278,18 +2299,6 @@
           "label": "the bottle the water is measured from",
           "excludes": [
             {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the water bottle starts with 100 mL"
             }
@@ -2304,7 +2313,19 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Distilled water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "graduated-cylinder-1",
@@ -2336,7 +2357,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         }
       ],
       "words": [
@@ -2566,26 +2595,6 @@
           "label": "the bottle of stock solution",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of stock starts with 40 mL"
             }
@@ -2598,24 +2607,31 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Crystal violet solution",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "crystal-violet",
+                "label": "Crystal violet",
+                "amount": 0.000001,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "wash-bottle-1",
           "label": "the wash bottle of water",
           "excludes": [
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
             {
               "kind": "reagent-bottle",
               "reason": "it holds 250 mL, and the wash bottle starts with 500 mL of water"
@@ -2643,7 +2659,19 @@
             "distilled-water-bottle-2l",
             "sample-bottle-1l",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "tube-stopper-1",
@@ -2944,26 +2972,6 @@
           "label": "the bottle of stock solution",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of stock starts with 40 mL"
             }
@@ -2976,24 +2984,31 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "0.400 M copper(II) standard",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "copper-ii",
+                "label": "Copper(II)",
+                "amount": 0.016,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "wash-bottle-1",
           "label": "the wash bottle of water",
           "excludes": [
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
             {
               "kind": "reagent-bottle",
               "reason": "it holds 250 mL, and the wash bottle starts with 500 mL of water"
@@ -3021,7 +3036,19 @@
             "distilled-water-bottle-2l",
             "sample-bottle-1l",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "tube-stopper-1",
@@ -3322,26 +3349,6 @@
           "label": "the bottle or flask the portion is measured from",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of stock starts with 40 mL"
             }
@@ -3354,7 +3361,26 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "0.400 M copper(II) standard",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "copper-ii",
+                "label": "Copper(II)",
+                "amount": 0.016,
+                "unit": "mol"
+              }
+            ]
+          }
         }
       ],
       "words": [
@@ -3609,7 +3635,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "water-beaker-1",
@@ -3752,26 +3786,6 @@
           "label": "the bottle the acid is measured from",
           "excludes": [
             {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the acid bottle starts with 100 mL"
             }
@@ -3784,7 +3798,19 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Nitric acid, 15.8 M",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "graduated-cylinder-1",
@@ -3812,7 +3838,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         }
       ],
       "words": [
@@ -4755,26 +4789,6 @@
           "label": "the bottle of the first solution",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 40 mL"
             }
@@ -4787,32 +4801,31 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "25.0 micromolar crystal violet",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "crystal-violet",
+                "label": "Crystal violet",
+                "amount": 0.000001,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "second-solution-bottle-1",
           "label": "the bottle of the second solution",
           "excludes": [
-            {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
             {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 40 mL"
@@ -4826,7 +4839,19 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "0.200 M sodium hydroxide",
+            "kind": "solution",
+            "solutes": []
+          }
         },
         {
           "itemId": "first-cylinder-1",
@@ -5408,26 +5433,6 @@
           "label": "the bottle of iron(II) standard",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of iron(II) standard starts with 100 mL"
             }
@@ -5440,32 +5445,31 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "0.100 M Fe(NH4)2(SO4)2 solution",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "iron-ii",
+                "label": "Fe2+",
+                "amount": 0.01,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "acid-bottle-1",
           "label": "the bottle of sulfuric acid",
           "excludes": [
-            {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
             {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of sulfuric acid starts with 100 mL"
@@ -5479,7 +5483,26 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "6 M sulfuric acid",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "sulfuric-acid",
+                "label": "H2SO4",
+                "amount": 0.6,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "graduated-cylinder-1",
@@ -5522,7 +5545,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "waste-beaker-1",
@@ -5733,28 +5764,6 @@
         {
           "itemId": "analyte-bottle-1",
           "label": "the bottle of hydrogen peroxide sample",
-          "excludes": [
-            {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            }
-          ],
           "kind": "sample-bottle",
           "allowedKinds": [
             "dropper-bottle",
@@ -5764,32 +5773,31 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Assigned H2O2 Sample A (label claim 3.0%)",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "hydrogen-peroxide-a",
+                "label": "H2O2",
+                "amount": 0.0264,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "acid-bottle-1",
           "label": "the bottle of sulfuric acid",
           "excludes": [
-            {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
             {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of sulfuric acid starts with 100 mL"
@@ -5803,7 +5811,26 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "6 M sulfuric acid",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "sulfuric-acid",
+                "label": "H2SO4",
+                "amount": 0.6,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "graduated-pipette-1",
@@ -5836,7 +5863,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "waste-beaker-1",
@@ -6303,22 +6338,6 @@
           "label": "the bottle of acid",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of acid starts with 120 mL"
             },
@@ -6335,7 +6354,26 @@
             "sample-bottle-1l",
             "unknown-acid-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Acetic acid of unknown learner-facing concentration",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "acetic-acid",
+                "label": "Acetic acid",
+                "amount": 0.011904,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "graduated-cylinder-1",
@@ -6377,9 +6415,16 @@
           "label": "the wash bottle",
           "kind": "wash-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Rinse water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "waste-beaker-1",
@@ -6622,26 +6667,6 @@
           "label": "the bottle of acid",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of acid starts with 100 mL"
             }
@@ -6654,7 +6679,19 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Teacher-assigned beverage A; identity and state required",
+            "kind": "solution",
+            "solutes": []
+          }
         },
         {
           "itemId": "graduated-pipette-1",
@@ -6704,7 +6741,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "waste-beaker-1",
@@ -6908,26 +6953,6 @@
           "label": "the bottle of acid",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of acid starts with 50 mL"
             }
@@ -6940,7 +6965,19 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "0.10 M HCl",
+            "kind": "solution",
+            "solutes": []
+          }
         },
         {
           "itemId": "titrant-bottle-1",
@@ -6982,7 +7019,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "waste-beaker-1",
@@ -7190,26 +7235,6 @@
           "label": "the bottle of sample",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of sample starts with 125 mL"
             },
@@ -7225,7 +7250,19 @@
             "sample-bottle",
             "sample-bottle-1l",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Configured formal-trial analyte; identity is supplied by the selected context model",
+            "kind": "solution",
+            "solutes": []
+          }
         },
         {
           "itemId": "graduated-cylinder-1",
@@ -7260,7 +7297,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "waste-beaker-1",
@@ -7517,7 +7562,15 @@
           "allowedKinds": [
             "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Deionized water",
+            "kind": "liquid",
+            "solutes": []
+          }
         }
       ],
       "words": [],
@@ -7886,27 +7939,23 @@
         {
           "itemId": "sample-vial-1",
           "label": "the vial of solid sample",
-          "excludes": [
-            {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-1l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            }
-          ],
           "kind": "small-vial",
           "allowedKinds": [
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
             "small-vial"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-1l",
+            "distilled-water-bottle-2l"
+          ],
+          "holds": {
+            "label": "Known sample K1",
+            "kind": "solid",
+            "solutes": []
+          }
         },
         {
           "itemId": "test-tube-1",
@@ -7934,7 +7983,15 @@
             "naoh-bottle",
             "reagent-bottle",
             "reagent-bottle-1l"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Distilled water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "conductivity-tester-1",
@@ -8094,27 +8151,23 @@
         {
           "itemId": "sample-vial-1",
           "label": "the vial of solid sample",
-          "excludes": [
-            {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-1l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            }
-          ],
           "kind": "small-vial",
           "allowedKinds": [
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
             "small-vial"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-1l",
+            "distilled-water-bottle-2l"
+          ],
+          "holds": {
+            "label": "Known sample K1",
+            "kind": "solid",
+            "solutes": []
+          }
         },
         {
           "itemId": "test-tube-1",
@@ -8138,11 +8191,18 @@
           "label": "the bottle of test liquid",
           "kind": "reagent-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "naoh-bottle",
             "reagent-bottle",
             "reagent-bottle-1l"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Hexanes",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "waste-beaker-1",
@@ -8267,27 +8327,23 @@
         {
           "itemId": "sample-vial-1",
           "label": "the vial of solid sample",
-          "excludes": [
-            {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-1l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            }
-          ],
           "kind": "small-vial",
           "allowedKinds": [
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
             "small-vial"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-1l",
+            "distilled-water-bottle-2l"
+          ],
+          "holds": {
+            "label": "Known sample K1",
+            "kind": "solid",
+            "solutes": []
+          }
         },
         {
           "itemId": "test-tube-1",
@@ -8399,27 +8455,23 @@
         {
           "itemId": "sample-vial-1",
           "label": "the vial of solid sample",
-          "excludes": [
-            {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-1l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            }
-          ],
           "kind": "small-vial",
           "allowedKinds": [
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
             "small-vial"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-1l",
+            "distilled-water-bottle-2l"
+          ],
+          "holds": {
+            "label": "Known sample K1",
+            "kind": "solid",
+            "solutes": []
+          }
         },
         {
           "itemId": "test-tube-1",
@@ -9099,18 +9151,6 @@
           "label": "the bottle of the first liquid",
           "excludes": [
             {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 100 mL"
             }
@@ -9125,32 +9165,25 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Distilled water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "second-liquid-1",
           "label": "the bottle of the second liquid",
-          "excludes": [
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            }
-          ],
           "kind": "dropper-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "dropper-bottle",
             "naoh-bottle",
             "reagent-bottle",
@@ -9158,7 +9191,19 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Bromothymol blue indicator",
+            "kind": "solution",
+            "solutes": []
+          }
         },
         {
           "itemId": "graduated-cylinder-1",
@@ -9339,36 +9384,31 @@
           "label": "the bottle of the liquid",
           "excludes": [
             {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 100 mL"
             }
           ],
           "kind": "reagent-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "naoh-bottle",
             "reagent-bottle",
             "sample-bottle",
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "95% ethanol",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "solid-reagent-1",
@@ -9561,20 +9601,22 @@
         {
           "itemId": "stress-reagent-1",
           "label": "the reagent added",
-          "excludes": [
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            }
-          ],
           "kind": "dropper-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "dropper-bottle",
             "naoh-bottle",
             "reagent-bottle",
             "small-vial"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "0.20 M Fe(NO3)3",
+            "kind": "solution",
+            "solutes": []
+          }
         }
       ],
       "words": [
@@ -9709,20 +9751,22 @@
         {
           "itemId": "stress-reagent-1",
           "label": "the reagent added as the stress",
-          "excludes": [
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            }
-          ],
           "kind": "dropper-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "dropper-bottle",
             "naoh-bottle",
             "reagent-bottle",
             "small-vial"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "0.10 M HCl",
+            "kind": "solution",
+            "solutes": []
+          }
         }
       ],
       "words": [
@@ -10321,26 +10365,6 @@
           "label": "the bottle of acid",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of acid starts with 100 mL"
             }
@@ -10353,7 +10377,26 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "4 M hydrochloric acid",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "hydrochloric-acid",
+                "label": "Hydrochloric acid",
+                "amount": 0.4,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "graduated-cylinder-1",
@@ -10549,18 +10592,6 @@
           "label": "the bottle of distilled water",
           "excludes": [
             {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 250 mL of water"
             },
@@ -10581,7 +10612,19 @@
             "reagent-bottle",
             "sample-bottle-1l",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Distilled water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "lab-sink-1",
@@ -10725,18 +10768,6 @@
           "label": "the bottle of distilled water",
           "excludes": [
             {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 250 mL of water"
             },
@@ -10757,7 +10788,19 @@
             "reagent-bottle",
             "sample-bottle-1l",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Distilled water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "lab-sink-1",
@@ -11277,18 +11320,6 @@
           "label": "the bottle of water the standard is dissolved in",
           "excludes": [
             {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the water bottle starts with 100 mL"
             }
@@ -11303,7 +11334,19 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Distilled water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "graduated-cylinder-1",
@@ -11353,9 +11396,16 @@
           "label": "the wash bottle",
           "kind": "wash-bottle",
           "allowedKinds": [
-            "distilled-water-bottle",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle"
+          ],
+          "holds": {
+            "label": "Rinse water",
+            "kind": "liquid",
+            "solutes": []
+          }
         },
         {
           "itemId": "waste-beaker-1",
@@ -11626,26 +11676,6 @@
           "label": "the bottle of acid",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of acid starts with 100 mL"
             }
@@ -11658,7 +11688,26 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "4 M hydrochloric acid",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "hydrochloric-acid",
+                "label": "Hydrochloric acid",
+                "amount": 0.4,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "graduated-cylinder-1",
@@ -12307,26 +12356,6 @@
           "label": "the bottle of the prepared stock",
           "excludes": [
             {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle starts with 100 mL"
             }
@@ -12339,7 +12368,19 @@
             "sample-bottle-1l",
             "volumetric-flask",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "Cobalt chloride in ethanol",
+            "kind": "solution",
+            "solutes": []
+          }
         },
         {
           "itemId": "graduated-cylinder-1",
@@ -12524,26 +12565,6 @@
           "label": "the bottle of the first solution, poured into the cup first",
           "excludes": [
             {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of the first solution starts with 250 mL"
             },
@@ -12562,32 +12583,31 @@
             "reagent-bottle",
             "sample-bottle-1l",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "1.00 M hydrochloric acid",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "hydrochloric-acid",
+                "label": "Hydrochloric acid",
+                "amount": 0.25,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "second-bottle-1",
           "label": "the bottle of the second solution, poured in to react",
           "excludes": [
-            {
-              "kind": "distilled-water-bottle",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "propanol-bottle",
-              "reason": "its model has “2-Propanol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "rubbing-alcohol-bottle",
-              "reason": "its model has “Rubbing alcohol” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "unknown-acid-bottle",
-              "reason": "its model has “Unknown acid” written on it, which is not what it holds here"
-            },
-            {
-              "kind": "distilled-water-bottle-2l",
-              "reason": "its model has “Distilled water” written on it, which is not what it holds here"
-            },
             {
               "kind": "dropper-bottle",
               "reason": "it holds 30 mL, and the bottle of the second solution starts with 250 mL"
@@ -12607,7 +12627,26 @@
             "reagent-bottle",
             "sample-bottle-1l",
             "wash-bottle"
-          ]
+          ],
+          "labelledKinds": [
+            "distilled-water-bottle",
+            "distilled-water-bottle-2l",
+            "propanol-bottle",
+            "rubbing-alcohol-bottle",
+            "unknown-acid-bottle"
+          ],
+          "holds": {
+            "label": "1.00 M sodium hydroxide",
+            "kind": "solution",
+            "solutes": [
+              {
+                "id": "sodium-hydroxide",
+                "label": "Sodium hydroxide",
+                "amount": 0.25,
+                "unit": "mol"
+              }
+            ]
+          }
         },
         {
           "itemId": "lab-sink-1",

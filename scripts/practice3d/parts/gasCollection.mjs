@@ -1,5 +1,5 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, evidenceEffect, item, node, printedLabel, printedLabels, technique, tooSmall } from "../common.mjs";
+import { action, emptyContents, evidenceEffect, item, node, technique, tooSmall } from "../common.mjs";
 
 /**
  * Collect a Gas in a Syringe, a generic part (S19 pack 9, temperature and time, 2026-11-26, C53). One timed run of a
@@ -285,9 +285,7 @@ return partFrom(template, {
     { itemId: FLASK, label: "the flask the reaction runs in" },
     { itemId: STOPPER, label: "the stopper with its delivery tube" },
     { itemId: ACID_BOTTLE, label: "the bottle of acid",
-      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"),
-        ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle", "distilled-water-bottle-2l"),
-        tooSmall("dropper-bottle", 30, "the bottle of acid starts with 100 mL")] },
+      excludes: [tooSmall("dropper-bottle", 30, "the bottle of acid starts with 100 mL")] },
     { itemId: CYLINDER, label: "the cylinder the acid is measured in",
       excludes: [tooSmall("graduated-cylinder-10ml", 10, "the run measures 50 mL of acid"),
         tooSmall("graduated-cylinder-25ml", 25, "the run measures 50 mL of acid")] },

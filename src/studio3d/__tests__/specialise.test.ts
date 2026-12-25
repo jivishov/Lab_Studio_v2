@@ -124,17 +124,19 @@ describe("generic parts (S04)", () => {
   }, 240_000);
 
   it("leave no default wording, material or old equipment name in what a student reads", async () => {
+    // The rinse is named "Distilled water", not a made-up liquid, because its bottle is the distilled water bottle: a
+    // bottle with a contents name written on it holds only that liquid (`printedLabels.ts`, 2026-12-25).
     const { part: transferPart, sheet: transferSheet } = PARTS.transfer;
     const transferChoices: PartChoices = {
       items: { "beaker-250ml-1": "erlenmeyer-flask-250ml", "wash-bottle-1": "distilled-water-bottle" },
       labels: { "beaker-250ml-1": "Flask F", "graduated-cylinder-1": "Cylinder C", "wash-bottle-1": "Bottle B" },
       words: { sample: "zorbleck" },
-      materials: { sampleLiquid: { label: "Quorvane fluid" }, rinseWater: { label: "Plimsoll rinse" } },
+      materials: { sampleLiquid: { label: "Quorvane fluid" }, rinseWater: { label: "Distilled water" } },
     };
     const transfer = specialise(transferPart, transferSheet, transferChoices);
     const transferText = studentText(transfer);
     for (const gone of [/sample/i, /beaker/i, /hard water/i, /deionized/i, /wash bottle/i, /graduated cylinder/i]) expect(transferText).not.toMatch(gone);
-    for (const kept of ["zorbleck", "flask", "Flask F", "Cylinder C", "Bottle B", "Quorvane fluid", "Plimsoll rinse"]) expect(transferText).toContain(kept);
+    for (const kept of ["zorbleck", "flask", "Flask F", "Cylinder C", "Bottle B", "Quorvane fluid", "Distilled water"]) expect(transferText).toContain(kept);
     expect(kindNoun("erlenmeyer-flask-250ml")).toBe("flask");
     // "0.100 M NaOH" ends in a formula, so the noun comes from the id, not "naoh" (the fidelity review of S00-S20, M5).
     expect(kindNoun("naoh-bottle")).toBe("bottle");
@@ -148,7 +150,7 @@ describe("generic parts (S04)", () => {
       materials: {
         sampleLiquid: { label: "Zorbleck liquid" },
         reagentSolution: { label: "Quaxium wash" },
-        rinseWater: { label: "Plimsoll rinse" },
+        rinseWater: { label: "Distilled water" },
         product: { substance: "Florium quaxide", soluteId: "florium-quaxide" },
       },
     };
@@ -157,7 +159,7 @@ describe("generic parts (S04)", () => {
     for (const gone of [/hard.water/i, /calcium/i, /carbonate/i, /sodium/i, /white/i, /deionized/i, /sample/i, /wash bottle/i, /stirring rod/i, /dropping pipette/i]) {
       expect(precipitationText).not.toMatch(gone);
     }
-    for (const kept of ["Glorp Test", "zorbleck", "quaxium wash", "quaxide", "florium", "mauve", "Zorbleck liquid", "Plimsoll rinse", "Vessel V", "Rod R"]) {
+    for (const kept of ["Glorp Test", "zorbleck", "quaxium wash", "quaxide", "florium", "mauve", "Zorbleck liquid", "Distilled water", "Vessel V", "Rod R"]) {
       expect(precipitationText).toContain(kept);
     }
     // The working beaker is labelled with what it holds.
@@ -194,10 +196,10 @@ describe("generic parts (S04)", () => {
         choices: {
           items: { "beaker-250ml-1": "erlenmeyer-flask-250ml", "wash-bottle-1": "distilled-water-bottle" },
           labels: { "beaker-250ml-1": "Flask F", "filter-paper-1": "Paper P", "wash-bottle-1": "Bottle B" },
-          materials: { rinseWater: { label: "Plimsoll rinse" } },
+          materials: { rinseWater: { label: "Distilled water" } },
         },
         gone: [/beaker/i, /deionized/i, /wash bottle/i],
-        kept: ["flask", "Flask F", "Paper P", "Bottle B", "Plimsoll rinse"],
+        kept: ["flask", "Flask F", "Paper P", "Bottle B", "Distilled water"],
       },
       {
         id: "drying",

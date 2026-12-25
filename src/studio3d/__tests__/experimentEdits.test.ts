@@ -987,8 +987,11 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // only, since the 10 and 25 mL ones cannot hold its 50 mL. Item 2: Screen a Solution with pH Paper added 2, 1 with a
     // choice: the vessel of the portion screened (a beaker or an Erlenmeyer flask); the strip is the strip. The
     // verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper added the same 2, 1 with a choice. Their C3:
-    // Mix Two Solutions in a Calorimeter's second cylinder added 1 with no choice, as its first cylinder.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 132, all: 339 });
+    // Mix Two Solutions in a Calorimeter's second cylinder added 1 with no choice, as its first cylinder. The bottle
+    // offer that depends on the liquid (2026-12-25): the "Rinse water" wash bottles of Titrate an Acid to an Indicator
+    // Endpoint and Standardize a Titrant against a Weighed Solid had the distilled water bottle as their one other
+    // kind, and rinse water is not known to be distilled water, so 2 fewer jobs have a choice.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 130, all: 339 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {
@@ -1387,4 +1390,96 @@ describe("a new experiment's id (the fidelity review of S00-S20, M1)", () => {
       expect(() => setExperimentId(named, bad)).toThrow(/lower-case letters and digits, in words joined by single hyphens/);
     }
   });
+});
+
+/*
+ * The bottle offer that depends on the liquid (2026-12-25, Emil: "Make the bottle offer depend on the liquid"): a
+ * bottle with a contents name written on its model is offered for a job only while the job's liquid is that liquid,
+ * and the Studio checks again whenever the teacher changes the liquid (`experiment/printedLabels.ts`).
+ */
+describe("The bottle offer that depends on the liquid", () => {
+  const RAINBOW = "equilibrium-rainbow-display-3d";
+  const secondOf = (catalogue: Catalogue) =>
+    catalogueTechnique(catalogue, "equilibrium-mixture-3d")!.part.materials.find((input) => input.id === "second") as PartContentsMaterial;
+  const WATER = { label: "Distilled water", kind: "liquid", visualState: "clear-liquid" } as const;
+  const KSCN = { label: "0.10 M KSCN", kind: "solution", visualState: "clear-solution" } as const;
+  const bottleRow = (document: ExperimentDocument, instanceId: string, catalogue: Catalogue) =>
+    jobRows(document, instanceId, catalogueTechnique(catalogue, "equilibrium-mixture-3d")!, (id) => id)
+      .find((row) => row.job.itemId === "second-liquid-1")!;
+
+  it("offers the distilled water bottle for the second liquid only while that liquid is water", async () => {
+    const { catalogue, toAdd } = await library();
+    const document = frozen(addPart(described(), await toAdd("equilibrium-mixture-3d")));
+    const instanceId = document.parts[0].instanceId;
+    // The default second liquid is bromothymol blue: the bottle marked "Distilled water" is not offered, and a teacher
+    // who asks for it reads why.
+    const indicator = bottleRow(document, instanceId, catalogue);
+    expect(indicator.job.allowedKinds).not.toContain("distilled-water-bottle");
+    expect(indicator.choices!.map((choice) => choice.value)).not.toContain("new:distilled-water-bottle");
+    expect(jobRefusal(document.parts[0], indicator.job, "distilled-water-bottle"))
+      .toMatch(/^A distilled water bottle cannot be "the bottle of the second liquid" in .*\(its model has “Distilled water” written on it, and what it holds here, “Bromothymol blue indicator”, is not known to be that\); it can be /);
+    expect(() => newItemForJob(document, instanceId, indicator.job, "distilled-water-bottle")).toThrow(EditRefused);
+
+    // Named distilled water, or deionised water (the same substance), the bottle is offered and can be chosen.
+    for (const label of ["Distilled water", "Deionised water", "deionized  WATER"]) {
+      const water = setContentsMaterial(document, instanceId, secondOf(catalogue), { ...WATER, label }, catalogue);
+      const row = bottleRow(water, instanceId, catalogue);
+      expect(row.job.allowedKinds, label).toContain("distilled-water-bottle");
+      expect(row.choices!.map((choice) => choice.value), label).toContain("new:distilled-water-bottle");
+    }
+    // A liquid that is only near the name is not water: rinse water, a hard water sample, plain "water".
+    for (const label of ["Rinse water", "Hard water sample", "Water"]) {
+      const other = setContentsMaterial(document, instanceId, secondOf(catalogue), { ...WATER, label }, catalogue);
+      expect(bottleRow(other, instanceId, catalogue).job.allowedKinds, label).not.toContain("distilled-water-bottle");
+    }
+  }, 120_000);
+
+  it("checks the bottle again when the teacher changes the liquid, and refuses one its name would make false", async () => {
+    const { catalogue, toAdd, check } = await library();
+    const added = addPart(described(), await toAdd("equilibrium-mixture-3d"));
+    const instanceId = added.parts[0].instanceId;
+    const water = setContentsMaterial(added, instanceId, secondOf(catalogue), WATER, catalogue);
+    const bottled = frozen(chooseForJob(water, instanceId, bottleRow(water, instanceId, catalogue).job, "new:distilled-water-bottle"));
+    const bottle = bottled.bench.find((item) => item.id === bottled.parts[0].items["second-liquid-1"])!;
+    expect(bottle.definitionId).toBe("distilled-water-bottle");
+    expect(bottle.contents.label).toBe("Distilled water");
+    expect((await check(bottled)).diagnostics.filter((entry) => entry.severity === "error")).toEqual([]);
+    // The thiocyanate in that bottle would be a false label: refused, with what to do instead.
+    expect(() => setContentsMaterial(bottled, instanceId, secondOf(catalogue), KSCN, catalogue)).toThrow(
+      "“Distilled water bottle” is a distilled water bottle with “Distilled water” written on it, and 0.10 M KSCN is not known to be that, "
+      + "so it cannot hold it. Choose another bottle for the second liquid first, then change the liquid.",
+    );
+    // Deionised water is water, so it may stay.
+    expect(() => setContentsMaterial(bottled, instanceId, secondOf(catalogue), { ...WATER, label: "Deionised water" }, catalogue)).not.toThrow();
+    // With another bottle first, the liquid can change.
+    const reagentBottle = chooseForJob(bottled, instanceId, bottleRow(bottled, instanceId, catalogue).job, "new:reagent-bottle");
+    const kscn = setContentsMaterial(reagentBottle, instanceId, secondOf(catalogue), KSCN, catalogue);
+    expect(kscn.bench.find((item) => item.id === kscn.parts[0].items["second-liquid-1"])!.contents.label).toBe("0.10 M KSCN");
+    // A document that says otherwise, written outside the Studio, is an error in the check: the part refuses the bottle,
+    // and the bench item is a bottle whose name is not what it holds.
+    const forged: ExperimentDocument = {
+      ...bottled,
+      parts: bottled.parts.map((part) => ({ ...part, materials: { second: KSCN } })),
+      bench: bottled.bench.map((item) => (item.id === bottle.id ? { ...item, contents: { ...item.contents, ...KSCN } } : item)),
+    };
+    const errors = (await check(forged)).diagnostics.filter((entry) => entry.severity === "error").map((entry) => entry.message);
+    expect(errors.some((message) => /distilled-water-bottle cannot do the job of "second-liquid-1" here \(its model has “Distilled water” written on it/.test(message))).toBe(true);
+    expect(errors).toContain("The bench item “Distilled water bottle” is a distilled water bottle with “Distilled water” written on it, but it holds 0.10 M KSCN.");
+  }, 120_000);
+
+  it("keeps the shipped rainbow's water bottle for its thiocyanate solution, whose second liquid is stated as water", async () => {
+    const { catalogue, check } = await library();
+    const rainbow = await shipped(RAINBOW);
+    const iron = rainbow.parts.find((part) => part.instanceId === "iron-stock")!;
+    const bottle = rainbow.bench.find((item) => item.id === iron.items["second-liquid-1"])!;
+    expect(bottle.definitionId).toBe("distilled-water-bottle");
+    expect(iron.materials).toEqual({ second: { ...WATER, solutes: [] } });
+    expect(bottleRow(rainbow, "iron-stock", catalogue).job.allowedKinds).toContain("distilled-water-bottle");
+    expect((await check(rainbow)).diagnostics.filter((entry) => entry.severity === "error")).toEqual([]);
+    // Without the statement the part's own second liquid, bromothymol blue, would be in the bottle: refused.
+    const { materials: _stated, ...unstated } = iron;
+    const without = { ...rainbow, parts: rainbow.parts.map((part) => (part === iron ? unstated : part)) };
+    const errors = (await check(without)).diagnostics.filter((entry) => entry.severity === "error").map((entry) => entry.message);
+    expect(errors.join(" ")).toMatch(/distilled-water-bottle cannot do the job of "second-liquid-1" here \(its model has “Distilled water” written on it, and what it holds here, “Bromothymol blue indicator”, is not known to be that\)/);
+  }, 120_000);
 });

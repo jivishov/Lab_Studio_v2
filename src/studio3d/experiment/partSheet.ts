@@ -57,7 +57,10 @@ export interface PartJob {
   label: string;
   /**
    * Kinds the registries would allow for the job but the part's steps cannot use, each with the reason a teacher
-   * reads (S05, 2026-11-10): a dropping pipette cannot reach a 20 mL line in a 100 mL cylinder.
+   * reads (S05, 2026-11-10): a dropping pipette cannot reach a 20 mL line in a 100 mL cylinder. A kind whose model
+   * has a contents name written on it ("Distilled water") is not excluded here: whether it may do the job depends on
+   * the liquid the item holds, which a teacher can change, so `jobKinds` decides it from the models' printed names and
+   * that liquid (`printedLabels.ts`, 2026-12-25).
    */
   excludes?: PartExclusion[];
   /**
@@ -82,6 +85,11 @@ export interface PartJobAlternative {
   set: Record<string, unknown>;
 }
 
+/**
+ * A kind a job leaves out whatever the item holds, with the reason. For a kind with a contents name on its model the
+ * printed-name rule decides instead (`printedRefusal` in `printedLabels.ts`): the Studio shows its refusals beside
+ * these, as excludes of the job for the liquid it holds (`jobForLiquid` in `catalogue.ts`).
+ */
 export interface PartExclusion {
   kind: string;
   reason: string;

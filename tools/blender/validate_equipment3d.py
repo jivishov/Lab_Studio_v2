@@ -34,6 +34,8 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
 REPO = TOOLS.parent.parent
+sys.path.insert(0, str(TOOLS))
+from pack_models import printed_name  # noqa: E402  (the pack step's reading of a generator's write_name)
 ASSETS = REPO / 'public' / 'assets' / 'equipment-3d' / 'v1'
 EQ3D = REPO / 'src' / 'studio3d' / 'equipment3d'
 REGISTRY = EQ3D / 'registry.json'
@@ -252,9 +254,13 @@ def main():
         # 8. registry equals meta
         if meta_path.is_file():
             meta = json.loads(meta_path.read_text(encoding='utf-8'))
-            expected = {k: v for k, v in entry.items() if k not in ('definitionId', 'model', 'thumbnail', 'provenance', 'scenery', 'boundsMm')}
+            expected = {k: v for k, v in entry.items() if k not in ('definitionId', 'model', 'thumbnail', 'provenance', 'scenery', 'boundsMm', 'printedName')}
             if meta['registry'] != expected or entry.get('boundsMm') != meta['build'].get('boundsMm'):
                 errors.append(f'{where} registry entry differs from meta.json: run pack_models.py --registry-only')
+            # the contents name the generator writes on the model (2026-12-25), which the Studio offers it by
+            if entry.get('printedName') != printed_name(meta):
+                errors.append(f'{where} registry printedName {entry.get("printedName")!r} is not what the generator '
+                              f'writes ({printed_name(meta)!r}): run pack_models.py --registry-only')
             if meta['provenance']['sourceHash'] != entry.get('provenance', {}).get('sourceHash'):
                 errors.append(f'{where} registry provenance hash differs from meta.json')
 

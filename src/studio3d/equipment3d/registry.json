@@ -1281,7 +1281,8 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/distilled_water_bottle.py",
         "sourceHash": "4c1b4da246db8c864954354b8c47dac2f7a43d430a273ce076d28bac235f97e8"
-      }
+      },
+      "printedName": "Distilled water"
     },
     {
       "definitionId": "distilled-water-bottle-1l",
@@ -1363,7 +1364,8 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/distilled_water_bottle_1l.py",
         "sourceHash": "5d42496d3de86b17953aa50e778ac143e7b536df8fa92a3769064ef2330cbfe1"
-      }
+      },
+      "printedName": "Distilled water"
     },
     {
       "definitionId": "distilled-water-bottle-2l",
@@ -1445,7 +1447,8 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/distilled_water_bottle_2l.py",
         "sourceHash": "095c67e7e8d92dd37b8477ace985597019e6e2432309147beba2e9ff973dc020"
-      }
+      },
+      "printedName": "Distilled water"
     },
     {
       "definitionId": "dropper-bottle",
@@ -3711,7 +3714,8 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/propanol_bottle.py",
         "sourceHash": "87d3cbf25bf8bad5489b50c564447334173a651c82022cc1934b7b186e2ed6a7"
-      }
+      },
+      "printedName": "2-Propanol"
     },
     {
       "definitionId": "reagent-bottle",
@@ -4235,7 +4239,8 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/rubbing_alcohol_bottle.py",
         "sourceHash": "afe405f5acc1a4efd289de5431e3fe9bced70cc96d600546071724a286a35917"
-      }
+      },
+      "printedName": "RUBBING ALCOHOL"
     },
     {
       "definitionId": "sample-bottle",
@@ -5274,7 +5279,8 @@
         "blender": "5.2.2",
         "generator": "tools/blender/equipment/unknown_acid_bottle.py",
         "sourceHash": "375100088911877f02140c401f7e37a4c315efbbe97ee2c7be80c89fd56d29fe"
-      }
+      },
+      "printedName": "Unknown acid"
     },
     {
       "definitionId": "vacuum-source",

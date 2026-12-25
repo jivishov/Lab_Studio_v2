@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "rule": "What a liquid is, by name (2026-12-25, for the bottles with a contents name written on them; experiment/printedLabels.ts). A liquid is one of these when its name, with letter case and spacing ignored, is exactly one of the entry's names; any other name is not known, and no part of a name is matched alone. An entry with a substance is that substance of the chemistry table (substances.json) and nothing else, so a liquid with solutes in it is not that entry. Only a liquid or a solution has an identity here; a solid, a mixture or an empty vessel has none.",
+  "liquids": [
+    {
+      "id": "water",
+      "substance": "water",
+      "names": ["Distilled water", "Deionized water", "Deionised water"],
+      "why": "Distilled and deionized water are both water (H2O, the chemistry table's id water), made pure in two ways; a lab keeps either in a bottle marked Distilled water or in a wash bottle. These are the names the parts and the shipped experiments give it, with the British spelling. Plain 'water' is left out: it does not say the water is purified (tap water is a dilute solution), and a hard water sample, soda water, rinse water or a water bath is not this entry either."
+    },
+    {
+      "id": "2-propanol",
+      "names": ["2-Propanol"],
+      "why": "The name written on propanol-bottle (tools/blender/equipment/propanol_bottle.py), and the paper chromatography propanol trial's liquid."
+    },
+    {
+      "id": "rubbing-alcohol",
+      "names": ["Rubbing alcohol"],
+      "why": "The name written on rubbing-alcohol-bottle (tools/blender/equipment/rubbing_alcohol_bottle.py). A mixture sold under that name, so it is no substance of the chemistry table."
+    },
+    {
+      "id": "unknown-acid",
+      "names": ["Unknown acid", "Acetic acid of unknown learner-facing concentration"],
+      "why": "The name written on unknown-acid-bottle (tools/blender/equipment/unknown_acid_bottle.py): the acid of unknown concentration a student titrates, with no acid named. The 2D titration-endpoint technique keeps its 'Acetic acid of unknown learner-facing concentration' in that bottle (public/techniques/titration-endpoint.json, unknown-acid-bottle-1), and Titration Curve Analysis names its acid 'Unknown acid' (public/techniques/titration-curve-analysis.json)."
+    }
+  ]
+}

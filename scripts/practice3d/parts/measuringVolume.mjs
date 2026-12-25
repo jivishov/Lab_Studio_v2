@@ -1,5 +1,5 @@
 import { asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, evidenceEffect, item, node, printedLabel, printedLabels, technique, tooSmall } from "../common.mjs";
+import { action, emptyContents, evidenceEffect, item, node, technique, tooSmall } from "../common.mjs";
 
 /**
  * Measure Liquid Volume, a generic part (stage S05, 2026-11-10; `proposals/C3D_GENERIC_PARTS_DESIGN.md`). It has no
@@ -164,9 +164,6 @@ const built = partFrom(template, {
       label: "the bottle the sample is poured from",
       // Their models have a contents name written on the bottle (tools/blender/equipment/), false for a sample.
       excludes: [
-        printedLabel("distilled-water-bottle", "Distilled water"),
-        printedLabel("propanol-bottle", "2-Propanol"),
-        ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle", "distilled-water-bottle-2l"),
         // A liquid source since C19 (2026-11-22), for a solution made up in it.
         tooSmall("volumetric-flask", 100, "the sample bottle starts with 120 mL"),
         // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.

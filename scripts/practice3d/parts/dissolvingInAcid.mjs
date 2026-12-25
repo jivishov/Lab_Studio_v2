@@ -1,4 +1,4 @@
-import { emptyContents, printedLabel, printedLabels, tooSmall } from "../common.mjs";
+import { emptyContents, tooSmall } from "../common.mjs";
 import { dissolvingPart } from "./dissolving.mjs";
 
 /**
@@ -43,9 +43,6 @@ const built = dissolvingPart({
   solidWord: "brass",
   solventWord: "nitric acid",
   bottleExcludes: [
-    printedLabel("propanol-bottle", "2-Propanol"),
-    printedLabel("distilled-water-bottle", "Distilled water"),
-    ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle", "distilled-water-bottle-2l"),
     tooSmall("dropper-bottle", 30, "the acid bottle starts with 100 mL"),
   ],
   cylinderExcludes: [],

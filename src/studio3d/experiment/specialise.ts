@@ -16,6 +16,7 @@ import { equipmentById } from "../../equipment/catalog";
 import { canShow, stepNeeds, type AbilityNeed } from "../equipment3d/modelAbilities";
 import { reactionForming } from "../chemistry/workedOut";
 import { equipment3dEntry } from "../equipment3d/readiness";
+import { jobLiquid, printedName, printedRefusal } from "./printedLabels";
 import type { ContentsMaterial, FormulaChoice, MaterialChoice, PartChoices, ProductMaterial } from "./partChoices";
 import type { PartJob, PartJobAlternative, PartNeed, PartPreset, PartRecordKind, PartSheet } from "./partSheet";
 
@@ -416,17 +417,32 @@ const alternativeFor = (part: TechniqueDefinition, sheet: PartSheet, job: PartJo
     ? undefined
     : job.alternatives?.find((alternative) => alternativeKinds(part, sheet.id, job.itemId, alternative).includes(kind));
 
-/**
- * The kinds a part's sheet offers for a job: `allowedKinds` and those its alternatives allow, without those the sheet
- * excludes, each for a reason the registries do not record (a dropping pipette that cannot reach a 100 mL cylinder's
- * liquid). Sorted by id.
- */
-export const jobKinds = (part: TechniqueDefinition, sheet: PartSheet | undefined, itemId: string): string[] => {
+/** `allowedKinds` and those the job's alternatives allow, without those the sheet excludes. Sorted by id. */
+const sheetKinds = (part: TechniqueDefinition, sheet: PartSheet | undefined, itemId: string): string[] => {
   const job = sheet?.jobs.find((entry) => entry.itemId === itemId);
   const excluded = new Set((job?.excludes ?? []).map((entry) => entry.kind));
   const others = (job?.alternatives ?? []).flatMap((alternative) => alternativeKinds(part, sheet!.id, itemId, alternative));
   return [...new Set([...allowedKinds(part, itemId), ...others])].filter((kind) => !excluded.has(kind)).sort();
 };
+
+/**
+ * The kinds a part's sheet offers for a job: `allowedKinds` and those its alternatives allow, without those the sheet
+ * excludes, each for a reason the registries do not record (a dropping pipette that cannot reach a 100 mL cylinder's
+ * liquid), and without a kind whose model has another liquid's name written on it than the liquid the item holds
+ * (`printedRefusal`, 2026-12-25). The liquid is the part's own, or with `materials` the teacher's material choice.
+ * Sorted by id.
+ */
+export const jobKinds = (part: TechniqueDefinition, sheet: PartSheet | undefined, itemId: string, materials?: PartChoices["materials"]): string[] => {
+  const liquid = jobLiquid(part, sheet, itemId, materials);
+  return sheetKinds(part, sheet, itemId).filter((kind) => !printedRefusal(kind, liquid));
+};
+
+/**
+ * The kinds the sheet would offer for a job that have a contents name written on their model, whatever the item
+ * holds: the ones `jobKinds` offers only for the liquid that name is (2026-12-25). Sorted by id.
+ */
+export const jobLabelledKinds = (part: TechniqueDefinition, sheet: PartSheet | undefined, itemId: string): string[] =>
+  sheetKinds(part, sheet, itemId).filter((kind) => printedName(kind) !== undefined);
 
 /** Rewrites, by item, every kind the part names for an item whose kind changes. Throws where it cannot tell. */
 const rewriteKinds = (technique: TechniqueDefinition, part: TechniqueDefinition, change: Record<string, string>): void => {
@@ -851,15 +867,23 @@ const withUnstopper = (technique: TechniqueDefinition, sheet: PartSheet, templat
 /** The part's default technique with normalised choices applied. The id is the part's; callers name the result. */
 const apply = (part: TechniqueDefinition, sheet: PartSheet, choices: PartChoices): TechniqueDefinition => {
   if (sheet.techniqueId !== part.id) throw new Error(`The sheet "${sheet.id}" describes "${sheet.techniqueId}", not "${part.id}".`);
+  for (const [id, value] of Object.entries(choices.materials ?? {})) checkMaterial(sheet, id, value);
   for (const [itemId, kind] of Object.entries(choices.items ?? {})) {
     if (!sheet.jobs.some((job) => job.itemId === itemId)) throw new Error(`${sheet.id}: "${itemId}" is not one of the part's jobs, so its kind cannot change.`);
-    const allowed = jobKinds(part, sheet, itemId);
+    const allowed = jobKinds(part, sheet, itemId, choices.materials);
     if (!allowed.includes(kind)) {
-      const excluded = sheet.jobs.find((job) => job.itemId === itemId)?.excludes?.find((entry) => entry.kind === kind);
-      throw new Error(`${sheet.id}: a ${kind} cannot do the job of "${itemId}" here${excluded ? ` (${excluded.reason})` : ""}; it can be ${allowed.join(", ")}.`);
+      const excluded = sheet.jobs.find((job) => job.itemId === itemId)?.excludes?.find((entry) => entry.kind === kind)?.reason
+        ?? printedRefusal(kind, jobLiquid(part, sheet, itemId, choices.materials));
+      throw new Error(`${sheet.id}: a ${kind} cannot do the job of "${itemId}" here${excluded ? ` (${excluded})` : ""}; it can be ${allowed.join(", ")}.`);
     }
   }
-  for (const [id, value] of Object.entries(choices.materials ?? {})) checkMaterial(sheet, id, value);
+  // A job keeping the part's own kind holds the teacher's liquid too: a bottle with another liquid's name on it is false.
+  for (const job of sheet.jobs) {
+    if (choices.items?.[job.itemId] !== undefined) continue;
+    const kind = benchItem(part, job.itemId, sheet.id).definitionId;
+    const refusal = printedRefusal(kind, jobLiquid(part, sheet, job.itemId, choices.materials));
+    if (refusal) throw new Error(`${sheet.id}: the ${kind} doing the job of "${job.itemId}" cannot stay (${refusal}); choose another kind for it.`);
+  }
 
   // A kind only an alternative allows changes the part first: its role, the step that uses the item, and the templates.
   let base = part;

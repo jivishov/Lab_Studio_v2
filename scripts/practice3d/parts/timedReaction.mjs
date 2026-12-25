@@ -1,5 +1,5 @@
 import { applyPreset, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, evidenceEffect, item, node, printedLabel, printedLabels, technique, tooSmall } from "../common.mjs";
+import { action, emptyContents, evidenceEffect, item, node, technique, tooSmall } from "../common.mjs";
 import { blankingSteps, insertCuvette, PHOTOMETER } from "./photometerSteps.mjs";
 
 /**
@@ -222,13 +222,9 @@ const built = partFrom(template, {
     { itemId: TUBE, label: "the test tube the reaction runs in" },
     // The 30 mL dropper bottle and 250 mL NaOH bottle (S19, the qualitative pack, 2026-11-25) are too small here.
     { itemId: FIRST_BOTTLE, label: "the bottle of the first solution",
-      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"),
-        ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle", "distilled-water-bottle-2l"),
-        tooSmall("dropper-bottle", 30, "the bottle starts with 40 mL")] },
+      excludes: [tooSmall("dropper-bottle", 30, "the bottle starts with 40 mL")] },
     { itemId: SECOND_BOTTLE, label: "the bottle of the second solution",
-      excludes: [printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"),
-        ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle", "distilled-water-bottle-2l"),
-        tooSmall("dropper-bottle", 30, "the bottle starts with 40 mL")] },
+      excludes: [tooSmall("dropper-bottle", 30, "the bottle starts with 40 mL")] },
     { itemId: FIRST_CYLINDER, label: "the cylinder the first solution is measured in" },
     { itemId: SECOND_CYLINDER, label: "the cylinder the second solution is measured in" },
     { itemId: PIPETTE, label: "the pipette the portion is drawn with" },

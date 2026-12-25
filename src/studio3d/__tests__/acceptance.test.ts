@@ -196,6 +196,12 @@ const eachKind = (
 // parts library's build refuses to offer it (`offersOnlyWhatFits` in `experiment/catalogue.ts`).
 const TEN_ML_CYLINDER = "graduated-cylinder-1 as graduated-cylinder-10ml";
 
+// A bottle with a contents name written on its model ("Distilled water") is offered only for the liquid it names
+// (`experiment/printedLabels.ts`, 2026-12-25): the 500 mL distilled water bottle is no longer offered where the item
+// holds another liquid by default, so it left the pins of the second liquid of Make an Equilibrium Mixture, the liquid
+// of Dissolve a Solid for an Equilibrium Mixture, the test liquid of Test a Solid in a Liquid, the reagents of Add a
+// Reagent to and Stress an Equilibrium Mixture, and the "Rinse water" wash bottles of Titrate an Acid to an Indicator
+// Endpoint and Standardize a Titrant against a Weighed Solid (rinse water is not known to be distilled water).
 const PARTS: Record<string, ExpectedPart> = {
   ...eachKind("ok", "Transfer Liquid", "transfer-practice", [
     { choice: TEN_ML_CYLINDER, status: "FAIL", result: "completes in 4 steps; 1 error", findings: ["error overfull -"] },
@@ -460,7 +466,6 @@ const PARTS: Record<string, ExpectedPart> = {
     ] },
     "graduated-cylinder-1 as graduated-cylinder-25ml",
     "indicator-dropper-1 as dropper-bottle",
-    "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 203 steps; 6 warnings", [
     "warning unchecked-path part--check-tip-node",
     "warning unchecked-path part--deliver-decide-node",
@@ -564,7 +569,6 @@ const PARTS: Record<string, ExpectedPart> = {
     "sample-vial-1 as sample-bottle",
     "sample-vial-1 as sample-bottle-1l",
     "spatula-1 as scoopula",
-    "test-liquid-1 as distilled-water-bottle",
     "test-liquid-1 as naoh-bottle",
     "test-liquid-1 as reagent-bottle-1l",
   ], "completes in 4 steps", []),
@@ -617,7 +621,6 @@ const PARTS: Record<string, ExpectedPart> = {
     "first-liquid-1 as sample-bottle-1l",
     "first-liquid-1 as volumetric-flask",
     "first-liquid-1 as wash-bottle",
-    "second-liquid-1 as distilled-water-bottle",
     "second-liquid-1 as naoh-bottle",
     "second-liquid-1 as reagent-bottle",
     "second-liquid-1 as sample-bottle",
@@ -635,7 +638,6 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-beaker-1 as volumetric-flask",
   ], "completes in 5 steps", []),
   ...eachKind("ok", "Dissolve a Solid for an Equilibrium Mixture", "solid-equilibrium-mixture-3d", [
-    "first-liquid-1 as distilled-water-bottle",
     "first-liquid-1 as naoh-bottle",
     "first-liquid-1 as sample-bottle",
     "first-liquid-1 as sample-bottle-1l",
@@ -654,13 +656,11 @@ const PARTS: Record<string, ExpectedPart> = {
     "stock-beaker-1 as volumetric-flask",
   ], "completes in 4 steps", []),
   ...eachKind("ok", "Add a Reagent to an Equilibrium Mixture", "equilibrium-addition-3d", [
-    "stress-reagent-1 as distilled-water-bottle",
     "stress-reagent-1 as naoh-bottle",
     "stress-reagent-1 as reagent-bottle",
     "stress-reagent-1 as small-vial",
   ], "completes in 1 steps", []),
   ...eachKind("ok", "Stress an Equilibrium Mixture", "equilibrium-trial-3d", [
-    "stress-reagent-1 as distilled-water-bottle",
     "stress-reagent-1 as naoh-bottle",
     "stress-reagent-1 as reagent-bottle",
     "stress-reagent-1 as small-vial",
@@ -727,7 +727,6 @@ const PARTS: Record<string, ExpectedPart> = {
     ...["distilled-water-bottle-2l", "naoh-bottle", "reagent-bottle", "sample-bottle", "sample-bottle-1l", "volumetric-flask", "wash-bottle"]
       .map((kind) => `water-bottle-1 as ${kind}`),
     "indicator-dropper-1 as dropper-bottle",
-    "wash-bottle-1 as distilled-water-bottle",
   ], "completes in 207 steps; 6 warnings", [
     "warning unchecked-path part--check-tip-node",
     "warning unchecked-path part--deliver-decide-node",

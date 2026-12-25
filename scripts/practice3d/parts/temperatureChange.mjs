@@ -1,5 +1,5 @@
 import { applyPreset, asComposable, partFrom } from "../../../src/studio3d/experiment/specialise.ts";
-import { action, emptyContents, item, node, printedLabel, printedLabels, technique, tooSmall } from "../common.mjs";
+import { action, emptyContents, item, node, technique, tooSmall } from "../common.mjs";
 import {
   CAL, CAL_KIND, CYLINDER, PLATE, SINK, WATER, WATER_CONSTANTS, calculationEffect, formulaStep, measureWater,
   pourMeasured, readTemperature, recordTemperature, recordTemperatureNode, sharedEquipment, sharedJobs, thermometerIn,
@@ -58,13 +58,10 @@ const solution = (label, soluteId, soluteLabel) => ({
   temperatureC: "{{config.solutionTemperatureC}}",
 });
 
-// A bottle of solution: none printed with another liquid's name, none smaller than the 250 mL it starts with (as the
-// bottle of distilled water's job leaves them out, `calorimetrySteps.mjs`).
-const bottleExcludes = (startsWith) => [
-  printedLabel("distilled-water-bottle", "Distilled water"), printedLabel("propanol-bottle", "2-Propanol"),
-  ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle", "distilled-water-bottle-2l"),
-  ...[["dropper-bottle", 30], ["sample-bottle", 125], ["volumetric-flask", 100]].map(([kind, holdsMl]) => tooSmall(kind, holdsMl, startsWith)),
-];
+// A bottle of solution: none smaller than the 250 mL it starts with (as the bottle of distilled water's job leaves them
+// out, `calorimetrySteps.mjs`). None printed with another liquid's name either: the printed-name rule (2026-12-25).
+const bottleExcludes = (startsWith) =>
+  [["dropper-bottle", 30], ["sample-bottle", 125], ["volumetric-flask", 100]].map(([kind, holdsMl]) => tooSmall(kind, holdsMl, startsWith));
 
 // The curve the second solution's pour starts (the runtime's `thermalResponseMode` "reaction", commit d43c6dc, approved
 // by Emil on 2026-12-15): the same function and settings as the dissolving's tipped-in solid, from the temperature the

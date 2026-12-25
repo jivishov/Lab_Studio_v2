@@ -5,6 +5,8 @@ import type { AmountId } from "../../chemistry/workedOut";
 import { catalogueTechnique, type CatalogueFile, type CatalogueJob, type CatalogueTechnique } from "../../experiment/catalogue";
 import { connectionProblem, declaredIn, suggestConnections } from "../../experiment/connections";
 import { kindName, kindText } from "../../experiment/words";
+import { liquidIdentity } from "../../chemistry/liquids";
+import { printedName, printedRefusal } from "../../experiment/printedLabels";
 import type { ContentsMaterial, FormulaChoice } from "../../experiment/partChoices";
 import type { PartContentsMaterial, PartProductMaterial, PartWord } from "../../experiment/partSheet";
 import { stoppersHandedOn } from "../../experiment/stoppers";
@@ -807,6 +809,14 @@ export const setContentsMaterial = (document: ExperimentDocument, instanceId: st
   if (merged.kind && !input.accepts.includes(merged.kind)) refuse(`${capital(input.label)} can be ${orList(input.accepts.map((kind) => `a ${kind}`))}, not a ${merged.kind}.`);
   if (merged.visualState && !liquidStyleKeys().includes(merged.visualState)) {
     refuse(`The Studio cannot draw a liquid that looks "${merged.visualState}"; choose one of the looks it offers.`);
+  }
+  // A bottle with a contents name written on it holds only the liquid that name is (2026-12-25): the bench item doing
+  // a job this material fills does not stay silently false; the teacher gives the job another bottle first.
+  for (const itemId of input.items) {
+    const item = document.bench.find((candidate) => candidate.id === part.items[itemId]);
+    if (!item || !printedRefusal(item.definitionId, merged)) continue;
+    const known = liquidIdentity(merged) !== undefined;
+    refuse(`“${item.label}” is ${kindText(item.definitionId)} with “${printedName(item.definitionId)}” written on it, and ${merged.label} is ${known ? "not that" : "not known to be that"}, so it cannot hold it. Choose another bottle for ${input.label} first, then change the liquid.`);
   }
   const { [input.id]: old, ...others } = (part.materials ?? {}) as Record<string, unknown>;
   const before = { ...input.defaultValue, ...(old as Partial<ContentsMaterial> | undefined) };

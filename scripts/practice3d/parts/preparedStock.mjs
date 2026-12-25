@@ -1,5 +1,5 @@
 import { CYLINDER, STOCK, equilibriumPart, item, liquid, measure, pour } from "./equilibriumSteps.mjs";
-import { printedLabel, printedLabels, tooSmall } from "../common.mjs";
+import { tooSmall } from "../common.mjs";
 
 /**
  * Measure Out a Prepared Stock (the answers of 2026-12-15: Emil, "For cobalt chloride, it should experiments in both
@@ -36,7 +36,7 @@ const built = equilibriumPart({
   ],
   jobs: [
     { itemId: BOTTLE, label: "the bottle of the prepared stock",
-      excludes: [printedLabel("propanol-bottle", "2-Propanol"), printedLabel("distilled-water-bottle", "Distilled water"), ...printedLabels("rubbing-alcohol-bottle", "unknown-acid-bottle", "distilled-water-bottle-2l"), tooSmall("dropper-bottle", 30, "the bottle starts with 100 mL")] },
+      excludes: [tooSmall("dropper-bottle", 30, "the bottle starts with 100 mL")] },
     { itemId: CYLINDER, label: "the 25 mL graduated cylinder", excludes: [{ kind: "graduated-cylinder-10ml", reason: "it holds 10 mL, and the student measures up to 25 mL in one go" }] },
     { itemId: STOCK, label: "the beaker the stock is poured into", excludes: [{ kind: "funnel-stand", reason: "a funnel holds no stock" },
       { kind: "polystyrene-cup-8oz", reason: "a foam cup is a calorimeter's, not a vessel to keep a stock in" },

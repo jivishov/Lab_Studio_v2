@@ -4,7 +4,9 @@ import { equipmentById } from "../../equipment/catalog";
 import { stableValueFingerprint } from "../../experimentComposer/fingerprint";
 import type { PartChoices } from "./partChoices";
 import type { PartJob, PartNeed, PartPreset, PartSetting, PartSheet } from "./partSheet";
-import { jobKinds, presetOf, specialise } from "./specialise";
+import type { LiquidLike } from "../chemistry/liquids";
+import { jobLiquid, liquidOf, printedRefusal } from "./printedLabels";
+import { jobKinds, jobLabelledKinds, presetOf, specialise } from "./specialise";
 
 /**
  * The parts library (stage S05 of the composable 3D plan, 2026-11-10; `planning/2026-09-23_lab-studio-3d/proposals/
@@ -20,8 +22,18 @@ export type PublicReader = (folder: string, file: string) => Promise<unknown>;
 export interface CatalogueJob extends PartJob {
   /** The kind the part's own item is: the default. */
   kind: string;
-  /** Every kind the job may be, the default among them, after the sheet's exclusions. */
+  /**
+   * Every kind the job may be, the default among them, after the sheet's exclusions and, for a kind with a contents
+   * name written on its model, only when the item's default liquid is that liquid (`printedLabels.ts`).
+   */
   allowedKinds: string[];
+  /**
+   * The kinds with a contents name written on their model that the job may be when its item holds the liquid that name
+   * is (2026-12-25): with `holds`, what `jobForLiquid` reads to offer them for another liquid. Absent when there are none.
+   */
+  labelledKinds?: string[];
+  /** What the item starts holding in the part as written, by name, kind and solutes; only beside `labelledKinds`. */
+  holds?: LiquidLike;
 }
 
 export interface CatalogueSetting extends PartSetting {
@@ -137,7 +149,12 @@ export const cataloguePart = (part: TechniqueDefinition, sheet: PartSheet, based
     techniqueId: sheet.techniqueId,
     file: `${part.id}.json`,
     composable: isComposable(part),
-    jobs: offersOnlyWhatFits(part, sheet.id, sheet.jobs.map((job) => ({ ...job, kind: kindOf(job.itemId), allowedKinds: jobKinds(part, sheet, job.itemId) }))),
+    jobs: offersOnlyWhatFits(part, sheet.id, sheet.jobs.map((job) => {
+      const labelledKinds = jobLabelledKinds(part, sheet, job.itemId);
+      const holds = liquidOf(jobLiquid(part, sheet, job.itemId));
+      return { ...job, kind: kindOf(job.itemId), allowedKinds: jobKinds(part, sheet, job.itemId),
+        ...(labelledKinds.length ? { labelledKinds, ...(holds ? { holds } : {}) } : {}) };
+    })),
     words: sheet.words,
     materials: sheet.materials,
     settings: sheet.settings.map((setting) => ({ ...setting, valueType: slots.get(setting.slot)!.valueType, defaultValue: startingValue(setting.slot) })),
@@ -211,6 +228,24 @@ export const catalogueTechniques = (catalogue: CatalogueFile): CatalogueTechniqu
 /** The technique the catalogue names by this id, or undefined. A part's own id is not a technique id. */
 export const catalogueTechnique = (catalogue: CatalogueFile, id: string): CatalogueTechnique | undefined =>
   catalogueTechniques(catalogue).find((entry) => entry.id === id);
+
+/**
+ * A job as it stands when its item holds `liquid` (2026-12-25): its kinds with each kind that has a contents name
+ * written on its model offered only for the liquid that name is, and the reason beside each one refused, for the
+ * Studio to show (`jobRefusal`). The job's own `holds` when no liquid is given. A job with no such kinds is itself.
+ * The result is for showing and choosing; the sheet the library specialises with keeps the catalogue's job.
+ */
+export const jobForLiquid = (job: CatalogueJob, liquid: LiquidLike | undefined = job.holds): CatalogueJob => {
+  const labelled = job.labelledKinds ?? [];
+  if (!labelled.length) return job;
+  const refusals = labelled.flatMap((kind) => {
+    const reason = printedRefusal(kind, liquid);
+    return reason ? [{ kind, reason }] : [];
+  });
+  const refused = new Set(refusals.map((entry) => entry.kind));
+  const allowedKinds = [...new Set([...job.allowedKinds.filter((kind) => !labelled.includes(kind)), ...labelled.filter((kind) => !refused.has(kind))])].sort();
+  return { ...job, allowedKinds, excludes: [...(job.excludes ?? []).filter((entry) => !labelled.includes(entry.kind)), ...refusals] };
+};
 
 const isObj = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const LISTS = ["jobs", "words", "materials", "settings", "needs", "results", "capacity", "presets"] as const;

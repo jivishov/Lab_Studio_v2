@@ -16,6 +16,7 @@ import { equipmentById } from "../../equipment/catalog";
 import type { BuildDiagnostic } from "./build";
 import { catalogueTechnique, resolvePart as libraryPart, type Catalogue } from "./catalogue";
 import { kindName, kindText } from "./words";
+import { printedName, printedRefusal } from "./printedLabels";
 import {
   namesRecordedBefore,
   needLandingProblems,
@@ -223,6 +224,12 @@ const checkAndCompose = (document: ExperimentDocument, techniqueFor: TechniqueFo
     contents: { ...entry.contents, ...(entry.contents.volumeMl !== undefined
       ? { volumeMl: Number(fill(entry.contents.volumeMl, { itemId: entry.id, contents: "volumeMl" }, `The bench item "${entry.label}"'s starting volume`)) } : {}) } as ContentState,
   }));
+
+  // A bottle with a contents name written on its model holds that liquid or nothing (2026-12-25, `printedLabels.ts`).
+  for (const entry of document.bench) {
+    if (entry.contents.kind === "empty" || !printedRefusal(entry.definitionId, entry.contents)) continue;
+    problem(`The bench item “${entry.label}” is ${kindText(entry.definitionId)} with “${printedName(entry.definitionId)}” written on it, but it holds ${entry.contents.label}.`);
+  }
 
   /** Each part composed so far, as its results are named once compiled. */
   const producers = new Map<string, Producer>();
