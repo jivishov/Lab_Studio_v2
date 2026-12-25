@@ -144,16 +144,15 @@ before you build it.
      - Open (the verifiers' C4 of 2026-12-25): remake the pH paper dispenser's lid swatches (`ph_paper.py`) from
        `UNIVERSAL_INDICATOR_BANDS`, in a model package, so the 3D player has one chart; until then keep the dispenser
        off any bench with a strip (a test checks the shipped benches).
-     - Open, a question: five parts offer the 500 mL bottle printed "Distilled water" for a liquid whose default is not
-       water (listed by `npm run c3d:check -- --parts`; corrected 2026-12-25 by the verifiers' C5, which found the
-       last three): Make an Equilibrium Mixture's second liquid (bromothymol blue), Dissolve a Solid for an Equilibrium
-       Mixture's liquid (95% ethanol), Test a Solid in a Liquid's test liquid (hexanes), Add a Reagent to an
-       Equilibrium Mixture's reagent (0.20 M Fe(NO3)3) and Stress an Equilibrium Mixture's reagent (0.10 M HCl). In
-       each, water can sometimes be the liquid, so the offer can be true. R1's static exclusion cannot be copied into
-       the first, because the shipped rainbow's thiocyanate stock pours water from that bottle; no shipped document
-       binds the bottle in the last three, so a static exclusion would build there, but would also remove an offer that
-       is true when the liquid is water. A liquid-aware exclusion (3D code: `partSheet.ts`, `specialise.ts`, the
-       Studio's offers) would cover all five. Same section of the fidelity review.
+     - **DONE 2026-12-25 (`27e9f7c`; Emil: "Make the bottle offer depend on the liquid").** A bottle with a contents
+       name printed on its model is offered for a job only when the job's liquid is that liquid, by substance identity
+       (`src/studio3d/chemistry/liquidNames.json`). The printed names come from the models: the registry's
+       `printedName`, read from each generator's `write_name`. The rule replaces every static `printedLabel`
+       exclusion. The five parts no longer offer the 500 mL distilled water bottle for their default liquids, and offer
+       it once the teacher names the liquid distilled or deionised water. The two titrations' "Rinse water" wash
+       bottles lost it too. The shipped rainbow's thiocyanate stock states its water and keeps its bottle (its
+       fingerprint changed). The Studio refuses to change a liquid that a printed bottle holds. Fidelity review,
+       "Emil's request of 2026-12-25".
 
   When this list is empty, stop and ask Emil for the next item.
 - **Open, but waiting on Emil or parked:** 5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20

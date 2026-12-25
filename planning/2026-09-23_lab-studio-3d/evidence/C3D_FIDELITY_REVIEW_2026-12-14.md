@@ -610,7 +610,8 @@ was looked at in a browser.
   (`equilibrium-trial-3d`, its reagent, default 0.10 M HCl); the first one's default is 95% ethanol. So five parts in
   all. No shipped document binds the bottle in the last three, so R1's static exclusion would build there, but water
   can fairly be a test liquid or a stress reagent, so it would also remove an offer that is sometimes true. The
-  question is a liquid-aware exclusion for all five.*
+  question is a liquid-aware exclusion for all five.* *Done 2026-12-25 in `27e9f7c` (Emil: "Make the bottle offer depend on the liquid"): the
+  offer now depends on the liquid in all five, by one rule. See "Emil's request of 2026-12-25".*
 - Items 5, 6 and 7 of "For Emil" above are unchanged.
 
 ## Emil's answers of 2026-12-24
@@ -655,7 +656,7 @@ three, with the verifiers' fixes of 2026-12-25 and the final checks, is the next
   is a kind and a reason). So the offer stays, and the acceptance pin is unchanged. Removing it only where the liquid
   is not water needs an exclusion that knows the liquid, in 3D code (`partSheet.ts`, `specialise.ts` and the Studio's
   offers), and the rainbow document naming its second liquid as water. That is a larger change than R1's, so it is
-  left as a question.
+  left as a question. *Done 2026-12-25 in `27e9f7c`, as described here: see "Emil's request of 2026-12-25".*
 
 ### 2. The pH paper atom: dip a strip, read its colour
 
@@ -924,3 +925,88 @@ touches the changed code: atomRegistry 1 (the liquid-inventory
 owner `sample-bottle-1l`), visualCatalog 1 (`chromatography-chamber-open.svg`), modelAbilities 2 (the fume hood's and
 the permanent marker's abilities). The new and changed test files this round: `phPaperScreen.test.ts`,
 `sharedRuntimeAdditions.test.ts`, catalogue, acceptance, lab3d and experimentEdits, all passing.
+
+## Emil's request of 2026-12-25
+
+Emil, 2026-12-25: "Make the bottle offer depend on the liquid". Taken under his standing instruction ("For other
+changes, go with the best recommendation without asking"). Done in `27e9f7c`, all in 3D code: no shared code, no 2D
+content or 2D UI.
+
+### The rule
+
+- A bottle whose 3D model has a contents name written on it does a job only when the job's liquid is that liquid. Six
+  models print one: the three distilled water bottles ("Distilled water"), the 2-propanol bottle ("2-Propanol"), the
+  rubbing alcohol bottle ("RUBBING ALCOHOL") and the unknown acid bottle ("Unknown acid").
+- **The list comes from the models.** The pack step reads each generator's `write_name` call and writes the words into
+  the registry as `printedName` (`tools/blender/pack_models.py`, regenerated with `--registry-only`). The validator
+  checks that each entry matches its generator (`validate_equipment3d.py`, check 8). No generator was edited, so no
+  source hash changed. `validate_equipment3d.py` passes for the five bottles that are in a pack: packs 3, 4, 5 and 6.
+  The 2-propanol bottle is in no pack's inventory.
+- **Identity, not loose text** (`src/studio3d/chemistry/liquidNames.json`, `liquids.ts`). A liquid's name must match an
+  entry exactly, ignoring only case and spacing. Only a liquid or solution with no solutes can match a substance
+  entry. "Distilled water", "Deionized water" and "Deionised water" are the chemistry table's `water`. Plain
+  "Water" is not, because it can be tap, hard or soda water. Rinse water, hard water and a water bath are not
+  either. The unknown acid entry also takes the name 2D gives the acid in `unknown-acid-bottle-1`, "Acetic acid of
+  unknown learner-facing concentration". An unknown liquid, an empty item or a missing liquid is never offered a
+  printed bottle.
+- **One mechanism.** The sheets' fixed `printedLabel` exclusions are gone from `common.mjs` and the 22 part modules
+  that used them, R1's in `preparedStock.mjs` included. The rule does that work now. The catalogue keeps, beside each
+  such job, `labelledKinds` and `holds` (the default liquid) so that the Studio can decide again for another
+  liquid.
+- **Where it is checked:**
+  - `jobKinds` reads the teacher's materials. `specialise` refuses a printed bottle for another liquid, and refuses a
+    part's own printed bottle when the teacher's liquid would make its name false.
+  - The experiment check refuses any bench item whose printed name is not what it holds.
+  - In the Studio, a job's list follows the part's liquid as the document has it (`jobInDocument`). Renaming a liquid
+    that a printed bottle holds is refused, with the reason and what to do: "Choose another bottle for the second
+    liquid first, then change the liquid."
+- **The rainbow** (step 2 of the request): its thiocyanate stock now states its second liquid as distilled water
+  (`materials.second`), so it keeps the bottle. The S19 evidence copy, which `equilibriumRainbow.test.ts` builds,
+  states it too.
+
+### What changed in the offers
+
+`npm run c3d:check -- --parts`: 401 ok and the base's 8 FAIL, down from 408 ok. Exactly 7 rows went, each the 500 mL
+distilled water bottle, and nothing was added:
+
+- the five parts this review left open: Make an Equilibrium Mixture's second liquid (bromothymol blue), Dissolve a
+  Solid for an Equilibrium Mixture's liquid (95% ethanol), Test a Solid in a Liquid's test liquid (hexanes), and the
+  reagents of Add a Reagent to and Stress an Equilibrium Mixture (0.20 M Fe(NO3)3 and 0.10 M HCl). Each is offered
+  again once the teacher names that liquid as distilled or deionised water.
+- the wash bottles of Titrate an Acid to an Indicator Endpoint and Standardize a Titrant against a Weighed Solid. Both
+  hold "Rinse water", which 2D calls "Approved rinse water" without saying it is distilled water. These parts have no
+  material input for it, so the teacher cannot restore this offer. Saying that rinse water is distilled water would
+  be new chemistry.
+
+The unknown acid bottle is still offered for the indicator titration's analyte, and preparedStock's offers are
+unchanged. `jobsWithChoice` is 130 of 339 jobs, down from 132: the two wash bottles now have one kind each.
+
+### Checks (Emil's list B1), on `27e9f7c`
+
+| Check | Result |
+|---|---|
+| `npx tsc -p tsconfig.app.json --noEmit` | exit 0 |
+| `npm run practice3d:check` | exit 0 |
+| `npm run c3d:check` | 30 of 30 experiments complete (exit 0) |
+| `npm run c3d:check -- --parts` | 401 ok, 8 FAIL: the base's same 8 small-cylinder offers; the 7 rows above gone |
+| `UPDATE_GOLDEN=1 npx vitest run ... goldenLabs.test.ts` | 4 passed; only equilibrium-rainbow-display-3d's sha256 changed (`da761a19…` to `40023a70…`), its 85 steps, 34 bench items and end state unchanged |
+| `npm run registries:check`, `npm run capabilities:check` | exit 0 each |
+| `validate_equipment3d.py` for the five packed printed bottles | PASS (packs 3, 4, 5, 6) |
+| `npx vitest run` on 17 files | 17 passed, 227 tests (the rainbow's failed once, on the S19 evidence copy, and passed once that copy stated its water) |
+| every experiment document (`evidence/`, `plan/designs/`, `scripts/practice3d/experiments/`) | 65 built with no printed-name refusal (a scratch scan, not kept) |
+
+The 17 files are printedLabels (new), specialise, acceptance, experimentEdits, catalogue, experimentDocument,
+experimentBuild, equilibriumRainbow, connections, chemistry, library, sameExperiment, experimentExamples, lab3d,
+startingItemInspector, experimentSetup and equipment3dRegistry (`src/studio3d/__tests__`). The registry test ran in a
+batch by mistake: under CLAUDE.md it runs only when Emil asks. It passed.
+
+**Browser:** one look at 1536 x 864 on port 5191, in the 3D Studio, with a new experiment and Make an Equilibrium
+Mixture (`evidence/renders/ANSWERS_2026-12-25_1a` to `1c`). The renders open the job's list in place so that every
+choice shows.
+
+- With bromothymol blue, the second liquid's list has no distilled water bottle.
+- Named "Distilled water", the list offers the distilled water bottle and its 2 L size.
+- With that bottle chosen, renaming the liquid "0.10 M KSCN" is refused with the message above.
+- There was no page or console error.
+- The name field keeps the refused text until it is changed again. The swatch, the bottle and the document do not
+  change. That is how the Studio's text fields treat every refused edit; it is not new.
