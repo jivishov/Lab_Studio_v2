@@ -95,9 +95,12 @@ before you build it.
        runtime addition. Still open: ~~G4's Mix Two Solutions in a Calorimeter part, the next build package's first
        job (runtime built 2026-12-15; `designs/gap-mix-solutions-calorimeter.md`)~~ (built 2026-12-24, below); and
        the wave 5 candidates, each waiting for its design note (`designs/README.md`, Wave 5).
-     - Waiting on Emil, item 3 of 2026-12-15: Titration Curve Analysis in 3D (`designs/gap-titration-curve-analysis.md`;
-       held from 3D meanwhile). Beer's Law Calibration plays in 3D from its own 3D version. *Its question 2 is
-       answered (item 2 of 2026-12-24, below): the pH paper atom is built.*
+     - Waiting on Emil, question A or B of 2026-12-25 (below): Titration Curve Analysis in 3D
+       (`designs/gap-titration-curve-analysis.md`; held from 3D meanwhile). Beer's Law Calibration plays in 3D from its
+       own 3D version. *The note's three questions are settled: question 2 answered by Emil on 2026-12-24 (the pH paper
+       atom, built), questions 1 and 3 taken as recommended under his standing instruction (titrate in the 250 mL
+       Erlenmeyer flask, with no change to `ring-stand-burette-receiver`; build an experiment from parts). What blocks
+       it now is the formal trial's model check, question A or B in the next entries.*
      - **DONE 2026-12-24 (Emil's answers of that date, item 1: "Fix the hard-water volume like hard-water analysis").**
        hard-water-demo's sample volume is fixed at its 20 mL default and off the setup page, as F2 did for
        hard-water-analysis-3d (`567f53f`; `../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of
@@ -112,15 +115,45 @@ before you build it.
        analysis pH paper atom").** The pH paper atom is built: the bench operation `dip-ph-paper` in shared code
        (`52cf5ea`), the strip's 3D model, its colour on the bench and its dip (`36aaecf`), and the part Screen a
        Solution with pH Paper (`b59c42c`, `ph-paper-screen-3d`; `designs/gap-ph-paper-atom.md`). No golden fingerprint
-       changed. **Next, the second half:** Titration Curve Analysis in 3D, screening its acid and base with the part
-       (`phModelSolution` "analyte", then a second copy with "titrant"); its note's questions 1 (the vessel) and 3 (the
-       form) are still to be settled. Left from the first half: the chart's bands to be checked against the pages
-       themselves (read from search summaries; `../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of
-       2026-12-24", item 2).
-     - Open, a question: Make an Equilibrium Mixture still offers the 500 mL distilled-water bottle for its second
-       liquid, whose default is bromothymol blue. R1's fix cannot be copied, because the shipped rainbow's
-       thiocyanate stock pours water from that bottle; removing the offer only where the liquid is not water needs an
-       exclusion that knows the liquid (3D code). Same section of the fidelity review.
+       changed. Left from the first half: the chart's bands to be checked against the pages themselves (read from
+       search summaries; `../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of 2026-12-24", item 2).
+     - **Open, a question for Emil (A or B): the second half of item 2, Titration Curve Analysis in 3D, is not
+       built.** Its note's questions 1 and 3 are taken as recommended under Emil's standing instruction: titrate in the
+       250 mL Erlenmeyer flask, with no change to `ring-stand-burette-receiver`; build an experiment from parts (the
+       acid screened with Screen a Solution with pH Paper, the base with Screen the Titrant with pH Paper, then Record
+       an Indicator-Free pH Curve, a step recording the equivalence volume, and Calculate from Earlier Results). What
+       blocks it: `formal-ph-curve-3d` checks its model against `formalPhVolumeContexts` (`src/runtime/
+       titrationProcedure.ts`), which refuses CH3COOH at 0.099 M with Ka 1.753 × 10⁻⁵ (`curve-unknown-acid`); its only
+       weak-acid pairing is 0.08 M with Ka 1.8 × 10⁻⁵. A (recommended): add that one pairing, an addition to shared
+       code; B: titrate the trial's own 0.08 M acid, so the 3D numbers differ from the 2D's (equivalence 20.00 mL,
+       not 24.75 mL). Details and the runs: `designs/gap-titration-curve-analysis.md`, "Checked 2026-12-25".
+     - **DONE 2026-12-25 (the verifiers' findings on the work of 2026-12-24).** S1, S3 and C2: the pH paper part is
+       made in two forms, Screen a Solution with pH Paper (the analyte, the unknown acid) and Screen the Titrant with pH
+       Paper (`ph-paper-screen-titrant-3d`, 0.100 M sodium hydroxide), so the solution the strip reads and what the
+       beaker holds are chosen together and are no teacher's setting (`e1623d7`). C4: the dispenser lid's older chart
+       (pH 9 blue) is recorded, and no shipped bench has both the dispenser and a strip (same commit). C3: Mix Two
+       Solutions in a Calorimeter measures its second solution in a cylinder of its own, and the Enthalpy of
+       Neutralization's bench has a second 100 mL cylinder (`195e477`; its fingerprint changed). C1 and C5: these
+       records. S2 is a question (next entry).
+     - Open, a question (the verifiers' S2 of 2026-12-25): the 2D Teacher Studio's equipment list and the Studio
+       assistant's equipment search list every catalogue entry, 3D-only ones too, so they offer the pH paper strip (and,
+       before it, the 10 mL cylinder, the 125 mL Erlenmeyer flask and the 100 mL beaker), which have no 2D picture.
+       Filtering `threeDOnly` there (`src/studio/TeacherStudio.tsx`, `src/assistant/studioPageAdapter.ts`) is a 2D
+       change, not approved. Should those lists leave out 3D-only items? `designs/gap-ph-paper-atom.md`, item 7 of
+       "What changes in shared code".
+     - Open (the verifiers' C4 of 2026-12-25): remake the pH paper dispenser's lid swatches (`ph_paper.py`) from
+       `UNIVERSAL_INDICATOR_BANDS`, in a model package, so the 3D player has one chart; until then keep the dispenser
+       off any bench with a strip (a test checks the shipped benches).
+     - Open, a question: five parts offer the 500 mL bottle printed "Distilled water" for a liquid whose default is not
+       water (listed by `npm run c3d:check -- --parts`; corrected 2026-12-25 by the verifiers' C5, which found the
+       last three): Make an Equilibrium Mixture's second liquid (bromothymol blue), Dissolve a Solid for an Equilibrium
+       Mixture's liquid (95% ethanol), Test a Solid in a Liquid's test liquid (hexanes), Add a Reagent to an
+       Equilibrium Mixture's reagent (0.20 M Fe(NO3)3) and Stress an Equilibrium Mixture's reagent (0.10 M HCl). In
+       each, water can sometimes be the liquid, so the offer can be true. R1's static exclusion cannot be copied into
+       the first, because the shipped rainbow's thiocyanate stock pours water from that bottle; no shipped document
+       binds the bottle in the last three, so a static exclusion would build there, but would also remove an offer that
+       is true when the liquid is water. A liquid-aware exclusion (3D code: `partSheet.ts`, `specialise.ts`, the
+       Studio's offers) would cover all five. Same section of the fidelity review.
 
   When this list is empty, stop and ask Emil for the next item.
 - **Open, but waiting on Emil or parked:** 5 (needs a student laptop), 6 (parked), 10 and the Notebook look of 20

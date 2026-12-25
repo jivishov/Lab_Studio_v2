@@ -35,7 +35,7 @@ would add a bottle each of 1.00 M hydrochloric acid and 1.00 M sodium hydroxide.
 | 3 | Measure a Temperature Change (`temperature-change-3d`) | reaction 1: 100 mL of water in the cup, the pellets in, the start and highest temperatures, the heat | cup, stirrer, thermometer, cylinder, sink, water, boat | composes, right |
 | 4 | Weigh a Solid (`weighing-3d`) | weighs about 2.00 g again | as part 2 | composes, right |
 | 5 | Measure a Temperature Change (`temperature-change-3d`) | reaction 2: 100 mL of 0.500 M hydrochloric acid in the cup, the pellets in, the temperatures, the heat | as part 3, with the acid bottle in the water bottle's job | composes, but its words say "water" (G9) |
-| 6 | Mix two solutions in the calorimeter | reaction 3: 50.0 mL of 1.00 M HCl and 50.0 mL of 1.00 M NaOH | | missing (G4) |
+| 6 | Mix two solutions in the calorimeter | reaction 3: 50.0 mL of 1.00 M HCl and 50.0 mL of 1.00 M NaOH | | available: G4 built 2026-12-24 as Mix Two Solutions in a Calorimeter (`solution-mixing-3d`, `d9e0b19`); this draft is not yet moved onto it |
 | 7 | The three ΔH values and the Hess check | free text and a number in the draft | | needs G1 |
 
 ## Every number a student sees, and its source

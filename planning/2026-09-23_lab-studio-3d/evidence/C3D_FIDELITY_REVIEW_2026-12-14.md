@@ -586,7 +586,12 @@ was looked at in a browser.
 
 - Titration Curve Analysis in 3D: `plan/designs/gap-titration-curve-analysis.md`, three questions for Emil. *Question
   2 answered 2026-12-24 ("Go ahead with the titration curve analysis pH paper atom"): the atom and its part are built
-  (`52cf5ea`, `36aaecf`, `b59c42c`; "Emil's answers of 2026-12-24", item 2). The experiment itself is next.*
+  (`52cf5ea`, `36aaecf`, `b59c42c`; "Emil's answers of 2026-12-24", item 2). Questions 1 and 3 taken as recommended
+  under Emil's standing instruction: titrate in the 250 mL Erlenmeyer flask, with no change to
+  `ring-stand-burette-receiver`; build an experiment from parts. The experiment is not built: the formal trial checks
+  its model against `formalPhVolumeContexts` (`src/runtime/titrationProcedure.ts`), which refuses CH3COOH at
+  0.099 M with Ka 1.753 × 10⁻⁵. Question for Emil: A, add that one pairing (recommended), or B, titrate the trial's
+  own 0.08 M acid (the note's "Checked 2026-12-25" section).*
 - ~~G4's Mix Two Solutions in a Calorimeter part, the next build package's first job.~~ Done 2026-12-24 in `d9e0b19`,
   and the enthalpy of neutralization ships on it in `52c300d` (Emil's answers of 2026-12-24, item 3).
 - Each wave 5 candidate's design note (`plan/designs/README.md`, Wave 5).
@@ -598,14 +603,23 @@ was looked at in a browser.
   The second's default is the bromothymol blue indicator, so its offer may be the R1 fault. Left for a parts-library
   package, since it changes catalogue offers that no answer covered. *Tried 2026-12-24 and not changed: the shipped
   Equilibrium Rainbow Display's iron-thiocyanate stock pours distilled water from that bottle as its second liquid,
-  so R1's fix cannot be copied. See "Emil's answers of 2026-12-24".*
+  so R1's fix cannot be copied. See "Emil's answers of 2026-12-24".* *Corrected 2026-12-25 (the verifiers' C5): three
+  more parts offer that bottle for a default liquid that is not water, as `npm run c3d:check -- --parts` lists: Test a
+  Solid in a Liquid (`solvent-test-3d`, its test liquid, default hexanes), Add a Reagent to an Equilibrium Mixture
+  (`equilibrium-addition-3d`, its reagent, default 0.20 M Fe(NO3)3) and Stress an Equilibrium Mixture
+  (`equilibrium-trial-3d`, its reagent, default 0.10 M HCl); the first one's default is 95% ethanol. So five parts in
+  all. No shipped document binds the bottle in the last three, so R1's static exclusion would build there, but water
+  can fairly be a test liquid or a stress reagent, so it would also remove an offer that is sometimes true. The
+  question is a liquid-aware exclusion for all five.*
 - Items 5, 6 and 7 of "For Emil" above are unchanged.
 
 ## Emil's answers of 2026-12-24
 
 Emil, 2026-12-24: "Fix the hard-water volume like hard-water analysis", "Go ahead with the titration curve analysis pH
-paper atom" and "Also build the calorimeter mixing part". This section records item 1, and a check made beside it on
-the review's last pre-existing point. Every commit message starts `[answers 2026-12-24]`.
+paper atom" and "Also build the calorimeter mixing part". This section records items 1 to 3, and a check made beside
+item 1 on the review's last pre-existing point. Every commit message starts `[answers 2026-12-24]`. The summary of all
+three, with the verifiers' fixes of 2026-12-25 and the final checks, is the next section, "Emil's requests of
+2026-12-24".
 
 ### 1. hard-water-demo's sample volume is fixed
 
@@ -676,7 +690,10 @@ it, is the second half, and is not built here. The design note is `plan/designs/
     shows the chart, 0 to 14, beside the strip's pad and its colour's name.
   - **The part**, Screen a Solution with pH Paper (`ph-paper-screen-3d`, titration family): a fresh strip on the shelf
     and a 25 mL portion of Titration Curve Analysis's unknown acid in a 100 mL beaker on the bench, with a copy of
-    that technique's model, `curve-unknown-acid`. The setting `phModelSolution` says whether the vessel holds the
+    that technique's model, `curve-unknown-acid`. (*Changed 2026-12-25, the verifiers' S1, S3 and C2: the setting
+    below is gone; the part is made in two forms, the second Screen the Titrant with pH Paper,
+    `ph-paper-screen-titrant-3d`, so the solution read and the beaker's contents are chosen together. See "Emil's
+    requests of 2026-12-24".*) The setting `phModelSolution` said whether the vessel holds the
     analyte or the titrant. With the defaults the strip reads 3 (orange); with the titrant, 13 (purple). The vessel is
     offered as each beaker and Erlenmeyer flask of the role; the test tube, which holds 20 mL, is not.
 - **Tests:** a new runtime test, `src/runtime/__tests__/phPaperScreen.test.ts` (19 cases: the pH from the model, the
@@ -706,7 +723,12 @@ it, is the second half, and is not built here. The design note is `plan/designs/
   10 failures, the same 10 as on the base (runtime 6, modelAbilities 2, atomRegistry 1, visualCatalog 1).
 - **Not done:**
   - Titration Curve Analysis in 3D, the second half of the item, which will screen its acid and base with this part.
-    Questions 1 and 3 of its note (the vessel and the form) were not answered beside this one.
+    Questions 1 and 3 of its note are taken as recommended under Emil's standing instruction: titrate in the 250 mL
+    Erlenmeyer flask, with no change to `ring-stand-burette-receiver`; build an experiment from parts. It is not
+    built: `formal-ph-curve-3d` checks its model against `formalPhVolumeContexts` (`src/runtime/
+    titrationProcedure.ts`), which refuses CH3COOH at 0.099 M with Ka 1.753 × 10⁻⁵. Emil's question: A, add that one
+    pairing (recommended), or B, titrate the trial's own 0.08 M acid (`plan/designs/gap-titration-curve-analysis.md`,
+    "Checked 2026-12-25"; `6ae8334`).
   - The chart's bands were read from search summaries of the three pages, not the pages: Save My Exams could not be
     reached from this session, and Wikipedia and Science Notes are not allowed by its network settings. The note asks
     for them to be checked against the pages.
@@ -724,7 +746,8 @@ item is recorded here too.
     of Measure a Temperature Change on Dissolving, made by the same code, as Collect a Gas and Read its Volume is made
     from Collect a Gas in a Syringe: `temperatureChange.mjs` is a factory, and `solutionMixing.mjs` makes the
     variant. The first solution is measured and poured into the cup and read; the second is measured in the same
-    cylinder and poured in at once, which starts the calorimeter's curve; the student reads the highest (or lowest)
+    cylinder (*a cylinder of its own since 2026-12-25, the verifiers' C3*) and poured in at once, which starts the
+    calorimeter's curve; the student reads the highest (or lowest)
     temperature and works out the heat from both volumes. Its defaults, played alone, are the enthalpy of
     neutralization's. `measureWater` in `calorimetrySteps.mjs` takes an optional bottle and line, and writes what it
     wrote before without them; Measure a Temperature Change on Dissolving's two files are unchanged.

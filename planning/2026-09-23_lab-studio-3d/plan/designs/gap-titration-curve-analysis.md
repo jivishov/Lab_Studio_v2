@@ -103,3 +103,9 @@ shipped titration curves document (nothing in the repository changed):
 
 Until Emil answers, the 3D route still shows the reason and offers the 2D version (`HELD_FROM_3D`), and the pH paper
 part, Screen a Solution with pH Paper, plays on its own in the parts library.
+
+*Added 2026-12-25 (the verifiers' S3 and C2):* the base's screen is no longer a second copy of that part with its
+setting changed. The part is made in two forms, and the setting is gone: Screen a Solution with pH Paper reads the
+model's analyte, its beaker starting with the unknown acid, and Screen the Titrant with pH Paper
+(`ph-paper-screen-titrant-3d`) reads its titrant, its beaker starting with 0.100 M sodium hydroxide. The experiment
+screens the acid with the first and the base with the second (`gap-ph-paper-atom.md`, piece 9).

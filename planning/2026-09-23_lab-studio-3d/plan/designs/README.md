@@ -151,9 +151,12 @@ refused at play (magnesium oxide) until its gaps are built.
 
 - Beer's Law Calibration plays in 3D from its own 3D version, `scripts/practice3d/beersLawCalibrationPractice.mjs`
   (Pack 3 in the simulation switcher); `#/3d/technique/beers-law-calibration` opens it.
-- Titration Curve Analysis is held from 3D until Emil answers `gap-titration-curve-analysis.md`: a faithful version
-  needs a pH paper atom and a beaker in the burette's receiving spot, a shared zone. The note recommends an
-  experiment of two parts that already play, in the Erlenmeyer flask, with no shared change.
+- Titration Curve Analysis is held from 3D (`gap-titration-curve-analysis.md`). *Brought up to date 2026-12-25:* its
+  three questions are settled. The pH paper atom is built (Emil, 2026-12-24), and questions 1 and 3 are taken as
+  recommended under his standing instruction: titrate in the 250 mL Erlenmeyer flask, with no change to the shared
+  zone `ring-stand-burette-receiver`, and build an experiment from parts. What holds it now is the formal trial's
+  model check (`formalPhVolumeContexts` refuses `curve-unknown-acid`'s 0.099 M acid): question A (add one pairing,
+  recommended) or B (titrate the trial's own 0.08 M acid) for Emil, in the note's "Checked 2026-12-25".
 
 Both are listed in `src/studio3d/standIns.ts`. The 2D files and the 2D player are unchanged.
 
@@ -175,9 +178,13 @@ settings) are named where used.
 - **Built:** the pH paper atom (`gap-ph-paper-atom.md`): dip a strip of universal indicator paper into a solution
   (the bench operation `dip-ph-paper`), then read its colour against the chart as a whole pH. Shared code as the note
   lists it, each an addition; the strip's 3D model; and the part Screen a Solution with pH Paper
-  (`ph-paper-screen-3d`), whose defaults are Titration Curve Analysis's acid.
+  (`ph-paper-screen-3d`), whose defaults are Titration Curve Analysis's acid, with its second form, Screen the
+  Titrant with pH Paper (`ph-paper-screen-titrant-3d`, 2026-12-25, the verifiers' S3 and C2).
 - Next: Titration Curve Analysis in 3D (`gap-titration-curve-analysis.md`), which screens its acid and base with the
-  part. The note's questions on the vessel and the form are still open.
+  two forms. The note's questions on the vessel and the form are taken as recommended under Emil's standing
+  instruction (the 250 mL Erlenmeyer flask, no change to `ring-stand-burette-receiver`; an experiment from parts).
+  It waits on question A or B: the formal trial refuses `curve-unknown-acid`'s numbers (the note, "Checked
+  2026-12-25").
 
 ## Item 3 of Emil's answers of 2026-12-24 (G4 built; the enthalpy of neutralization ships)
 
