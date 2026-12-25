@@ -170,6 +170,15 @@ sulfate, cobalt(II) chloride, sodium hydroxide and burning magnesium. Values tak
 molar masses of water and sodium hydrogen carbonate, the rainbow display's cobalt amounts, the heating experiment's
 settings) are named where used.
 
+## Item 2 of Emil's answers of 2026-12-24 (the pH paper atom)
+
+- **Built:** the pH paper atom (`gap-ph-paper-atom.md`): dip a strip of universal indicator paper into a solution
+  (the bench operation `dip-ph-paper`), then read its colour against the chart as a whole pH. Shared code as the note
+  lists it, each an addition; the strip's 3D model; and the part Screen a Solution with pH Paper
+  (`ph-paper-screen-3d`), whose defaults are Titration Curve Analysis's acid.
+- Next: Titration Curve Analysis in 3D (`gap-titration-curve-analysis.md`), which screens its acid and base with the
+  part. The note's questions on the vessel and the form are still open.
+
 ## Item 3 of Emil's answers of 2026-12-24 (G4 built; the enthalpy of neutralization ships)
 
 - **G4 built:** Mix Two Solutions in a Calorimeter (`solution-mixing-3d`, `gap-mix-solutions-calorimeter.md`), on the

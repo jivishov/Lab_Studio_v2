@@ -584,7 +584,9 @@ was looked at in a browser.
 
 ### Still open after these answers
 
-- Titration Curve Analysis in 3D: `plan/designs/gap-titration-curve-analysis.md`, three questions for Emil.
+- Titration Curve Analysis in 3D: `plan/designs/gap-titration-curve-analysis.md`, three questions for Emil. *Question
+  2 answered 2026-12-24 ("Go ahead with the titration curve analysis pH paper atom"): the atom and its part are built
+  (`52cf5ea`, `36aaecf`, `b59c42c`; "Emil's answers of 2026-12-24", item 2). The experiment itself is next.*
 - ~~G4's Mix Two Solutions in a Calorimeter part, the next build package's first job.~~ Done 2026-12-24 in `d9e0b19`,
   and the enthalpy of neutralization ships on it in `52c300d` (Emil's answers of 2026-12-24, item 3).
 - Each wave 5 candidate's design note (`plan/designs/README.md`, Wave 5).
@@ -640,6 +642,76 @@ the review's last pre-existing point. Every commit message starts `[answers 2026
   is not water needs an exclusion that knows the liquid, in 3D code (`partSheet.ts`, `specialise.ts` and the Studio's
   offers), and the rainbow document naming its second liquid as water. That is a larger change than R1's, so it is
   left as a question.
+
+### 2. The pH paper atom: dip a strip, read its colour
+
+Emil: "Go ahead with the titration curve analysis pH paper atom" (question 2 of
+`plan/designs/gap-titration-curve-analysis.md`). This item is recorded here too. It is the first half of the item:
+the atom, its model and a part that plays it. Titration Curve Analysis itself, which screens its acid and base with
+it, is the second half, and is not built here. The design note is `plan/designs/gap-ph-paper-atom.md`.
+
+- **Done** in `52cf5ea` (shared code), `36aaecf` (the 3D model, the bench's colour and the dip), `b59c42c` (the part)
+  and `fadf8d9` (a test correction). No 2D content or 2D UI changed.
+  - **Shared code, each an addition** (Emil's yes covers this atom and what it strictly needs): the bench operation
+    `dip-ph-paper` and its atom `atom.observe.dip-ph-paper-strip`, with two roles (`dipped-ph-paper-strip`,
+    `ph-screen-vessel`) and the regenerated registries and `docs/atomic-steps.md`; `calculateModelSolutionPh` in
+    `src/domain/titrationModels.ts`; the chart, `src/domain/universalIndicator.ts`; the dip's and the reading's
+    settings in `src/domain/validation.ts`; the dip and the reading check in `src/runtime/reducer.ts`; and the
+    catalogue's `ph-paper-strip`, 3D only. A step without the new settings reaches none of the new code, and the
+    runtime test reads every shipped 2D and 3D technique and lab to show that none names them.
+  - **Chemistry.** The pH is the runtime's own: the titration model's pH for the analyte (the curve's starting point)
+    or for the titrant, rounded to a whole unit and kept within 0 to 14. No new number. The strip is single-use (a
+    second dip is refused), keeps its colour, and does not change the solution. The chart's bands (red 0-2, orange
+    3-4, yellow 5-6, green 7, blue-green 8-9, blue 10-12, purple 13-14) are from Save My Exams, the RSC and
+    Wikipedia, and its shades are measured from the repository's 2D pH paper picture; the note records both. The
+    reading step accepts any pH the chart shows in the strip's colour, or one within 1 pH unit, the chart's
+    resolution; the note says why no wider.
+  - **The model**, `tools/blender/equipment/ph_paper_strip.py`: 8 x 65 x 0.18 mm, its lower 20 mm a separate pad,
+    in a new material, `Universal indicator paper` (the dispenser roll's yellow, matt). No colour of a result is in
+    it: the registry names the pad (`indicatorPad`), and the bench tints it from `phPaperReading`. 3,376 bytes, 24
+    triangles; the `--review` Cycles render was inspected (a matt pale-yellow strip).
+  - **The viewer.** The bench draws the pad in the chart's colour for the strip's reading; the dip is drawn as the
+    pipette's is, the strip held over the vessel and lowered 10 mm; the carry dips it when the strip is let go over the
+    vessel (`useBenchCarry`, the same release order as the mouse and the hand); the step card of the reading step
+    shows the chart, 0 to 14, beside the strip's pad and its colour's name.
+  - **The part**, Screen a Solution with pH Paper (`ph-paper-screen-3d`, titration family): a fresh strip on the shelf
+    and a 25 mL portion of Titration Curve Analysis's unknown acid in a 100 mL beaker on the bench, with a copy of
+    that technique's model, `curve-unknown-acid`. The setting `phModelSolution` says whether the vessel holds the
+    analyte or the titrant. With the defaults the strip reads 3 (orange); with the titrant, 13 (purple). The vessel is
+    offered as each beaker and Erlenmeyer flask of the role; the test tube, which holds 20 mL, is not.
+- **Tests:** a new runtime test, `src/runtime/__tests__/phPaperScreen.test.ts` (19 cases: the pH from the model, the
+  dip and its refusals, the reading and its tolerance, the chart, unchanged steps and labs, the validation); the 3D
+  registry test (the strip's entry) and the model abilities test (`show-indicator`, the dip's needs); and the parts
+  library's pins (catalogue, lab3d, experimentEdits, acceptance).
+- **Golden:** none changed (`golden/labs.json` is byte-identical): no shipped lab uses the atom. Other generated
+  files that changed, each by its script: the atom and role registries and `docs/atomic-steps.md` (one atom, two
+  roles added), `src/studio3d/equipment3d/registry.json` and `modelCosts.json` (one entry each added, nothing else
+  changed), and `public/techniques-3d/catalogue.json` with the new `ph-paper-screen-3d.json`. The capabilities
+  manifest is unchanged, since it leaves out 3D-only equipment.
+- **Browser:** one look at 1536 x 864 on port 5185, the part alone in a one-part experiment opened by a share link (a
+  library part has no route of its own). The strip waits on the shelf with the guide's beacon; "Dip the strip" with
+  the strip still there is refused ("The strip is still on the shelf."); carried from the shelf it is set down on its
+  white tile; "Dip the strip" then holds it over the beaker and lowers its end into the acid, the pad turns orange,
+  and the reading step shows the chart and "The strip: orange". No page or console error. The second press of "Dip
+  the strip" was made as a click on the button itself, since Playwright's wait for the button to stand still timed out
+  under the software renderer; the first press, and the carry, used the mouse.
+- **Checks** (Emil's list B1): `npx tsc -p tsconfig.app.json --noEmit` exit 0; `npm run practice3d:check` exit 0;
+  `npm run c3d:check` 30 of 30 experiments complete; `npm run c3d:check -- --parts` 403 ok (the 5 new rows all ok)
+  and the base's same 8 FAIL (the small-cylinder offers); the golden update as above; `npm run registries:check`,
+  `npm run capabilities:check` and `npm run c3d:costs:check` current; `validate_equipment3d.py --pack 5` PASS (39
+  definitions, 2,580,800 bytes). `npx vitest run` on 18 named files (phPaperScreen, runtime, seriesReadingTolerance,
+  cycle09Titration and endpointPhRuntime in `src/runtime`; validation, titrationModels, atomRegistry and
+  bundledCatalogPolicy in `src/domain`; registries and visualCatalog in `src/equipment`; modelAbilities,
+  equipment3dRegistry, catalogue, experimentEdits, lab3d, acceptance and connections in `src/studio3d`): 376 tests,
+  10 failures, the same 10 as on the base (runtime 6, modelAbilities 2, atomRegistry 1, visualCatalog 1).
+- **Not done:**
+  - Titration Curve Analysis in 3D, the second half of the item, which will screen its acid and base with this part.
+    Questions 1 and 3 of its note (the vessel and the form) were not answered beside this one.
+  - The chart's bands were read from search summaries of the three pages, not the pages: Save My Exams could not be
+    reached from this session, and Wikipedia and Science Notes are not allowed by its network settings. The note asks
+    for them to be checked against the pages.
+  - The bench's hover tag names the strip "pH paper strip · empty", as it names any item by its contents; the strip's
+    reading is apparatus state, not contents, so the tag does not show its colour. The step card and the pad do.
 
 ### 3. Mix Two Solutions in a Calorimeter, and the Enthalpy of Neutralization ships
 

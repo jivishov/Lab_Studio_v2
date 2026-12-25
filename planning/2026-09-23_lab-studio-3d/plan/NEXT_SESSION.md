@@ -96,7 +96,8 @@ before you build it.
        job (runtime built 2026-12-15; `designs/gap-mix-solutions-calorimeter.md`)~~ (built 2026-12-24, below); and
        the wave 5 candidates, each waiting for its design note (`designs/README.md`, Wave 5).
      - Waiting on Emil, item 3 of 2026-12-15: Titration Curve Analysis in 3D (`designs/gap-titration-curve-analysis.md`;
-       held from 3D meanwhile). Beer's Law Calibration plays in 3D from its own 3D version.
+       held from 3D meanwhile). Beer's Law Calibration plays in 3D from its own 3D version. *Its question 2 is
+       answered (item 2 of 2026-12-24, below): the pH paper atom is built.*
      - **DONE 2026-12-24 (Emil's answers of that date, item 1: "Fix the hard-water volume like hard-water analysis").**
        hard-water-demo's sample volume is fixed at its 20 mL default and off the setup page, as F2 did for
        hard-water-analysis-3d (`567f53f`; `../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of
@@ -107,6 +108,15 @@ before you build it.
        as holding the acid and the base after mixing (renaming the product is shared code, not approved); the
        design's CODATA values are still cited from memory; the Hess's law draft's reaction 3 can now use the part
        (`../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of 2026-12-24", item 3).
+     - **DONE 2026-12-25 (Emil's answers of 2026-12-24, item 2, first half: "Go ahead with the titration curve
+       analysis pH paper atom").** The pH paper atom is built: the bench operation `dip-ph-paper` in shared code
+       (`52cf5ea`), the strip's 3D model, its colour on the bench and its dip (`36aaecf`), and the part Screen a
+       Solution with pH Paper (`b59c42c`, `ph-paper-screen-3d`; `designs/gap-ph-paper-atom.md`). No golden fingerprint
+       changed. **Next, the second half:** Titration Curve Analysis in 3D, screening its acid and base with the part
+       (`phModelSolution` "analyte", then a second copy with "titrant"); its note's questions 1 (the vessel) and 3 (the
+       form) are still to be settled. Left from the first half: the chart's bands to be checked against the pages
+       themselves (read from search summaries; `../evidence/C3D_FIDELITY_REVIEW_2026-12-14.md`, "Emil's answers of
+       2026-12-24", item 2).
      - Open, a question: Make an Equilibrium Mixture still offers the 500 mL distilled-water bottle for its second
        liquid, whose default is bromothymol blue. R1's fix cannot be copied, because the shipped rainbow's
        thiocyanate stock pours water from that bottle; removing the offer only where the liquid is not water needs an
