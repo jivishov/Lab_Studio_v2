@@ -267,9 +267,11 @@ describe("steps without the settings are unchanged", () => {
       for (const file of readdirSync(join(root, folder)).filter((name) => name.endsWith(".json"))) {
         const text = readFileSync(join(root, folder, file), "utf8");
         // The part built on the atom, in its two forms (Screen a Solution with pH Paper, Screen the Titrant with pH
-        // Paper), is the only 3D content that uses it. The parts library's list names neither setting, since the
-        // solution screened is each form's own and no teacher's setting (the verifiers' S1 and S3 of 2026-12-25).
-        if (/"(?:benchOperation": "dip-ph-paper|phPaperInstanceId|phModelSolution)"/.test(text) && !file.startsWith("ph-paper-screen")) offending.push(`${folder}/${file}`);
+        // Paper), and the one experiment that composes them, Titration Curve Analysis in 3D (2026-12-25), are the only
+        // 3D content that uses it. The parts library's list names neither setting, since the solution screened is each
+        // form's own and no teacher's setting (the verifiers' S1 and S3 of 2026-12-25).
+        const usesAtom = file.startsWith("ph-paper-screen") || (folder === "public/labs-3d" && file === "titration-curve-analysis-3d.json");
+        if (/"(?:benchOperation": "dip-ph-paper|phPaperInstanceId|phModelSolution)"/.test(text) && !usesAtom) offending.push(`${folder}/${file}`);
       }
     }
     expect(offending).toEqual([]);

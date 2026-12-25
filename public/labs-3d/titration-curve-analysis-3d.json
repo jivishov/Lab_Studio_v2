@@ -1,0 +1,873 @@
+{
+  "id": "titration-curve-analysis-3d",
+  "title": "Titration Curve Analysis",
+  "description": "Screen an unknown acid and the sodium hydroxide titrant with pH paper, titrate 25 mL of the acid with 0.100 M sodium hydroxide with no indicator, reading the pH after every addition, then read the equivalence volume off your curve and work out the acid's molarity.",
+  "audience": "Chemistry students",
+  "learningGoals": [
+    "Screen an acid and a base with pH paper",
+    "Prepare and condition a burette",
+    "Record the pH curve of an acid titrated with a strong base, with no indicator",
+    "Read the equivalence volume off the curve, at the middle of its steepest rise",
+    "Work out the acid's molarity from the equivalence volume"
+  ],
+  "safetyNotes": [
+    "Wear eye protection.",
+    "Sodium hydroxide solution at 0.100 M can irritate the eyes and skin: rinse any splash with plenty of water and tell your teacher.",
+    "Keep the burette clamped upright, and fill it below eye level through the funnel.",
+    "Wipe up spills at once.",
+    "Put the titration waste in the waste beaker; your teacher disposes of it."
+  ],
+  "equipment": [
+    "ph-paper-strip",
+    "beaker-100ml",
+    "ring-stand-clamp",
+    "burette-50ml",
+    "erlenmeyer-flask-250ml",
+    "funnel",
+    "reagent-bottle",
+    "waste-beaker",
+    "sample-bottle",
+    "graduated-cylinder-25ml",
+    "ph-meter",
+    "wash-bottle"
+  ],
+  "techniques": [],
+  "initialState": {
+    "equipment": [
+      {
+        "id": "ph-paper-strip-1",
+        "definitionId": "ph-paper-strip",
+        "label": "pH paper strip for the acid",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "acid-portion-1",
+        "definitionId": "beaker-100ml",
+        "label": "Portion of unknown acid",
+        "location": "workbench",
+        "contents": {
+          "kind": "solution",
+          "label": "Unknown acid",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 25
+        }
+      },
+      {
+        "id": "ph-paper-strip-2",
+        "definitionId": "ph-paper-strip",
+        "label": "pH paper strip for the base",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "base-portion-1",
+        "definitionId": "beaker-100ml",
+        "label": "Portion of 0.100 M sodium hydroxide",
+        "location": "workbench",
+        "contents": {
+          "kind": "solution",
+          "label": "0.100 M sodium hydroxide",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 25,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "ring-stand-1",
+        "definitionId": "ring-stand-clamp",
+        "label": "Ring stand and burette clamp",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "burette-1",
+        "definitionId": "burette-50ml",
+        "label": "50 mL burette",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "titration-flask-1",
+        "definitionId": "erlenmeyer-flask-250ml",
+        "label": "Titration flask",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "funnel-1",
+        "definitionId": "funnel",
+        "label": "Burette filling funnel",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "titrant-bottle-1",
+        "definitionId": "reagent-bottle",
+        "label": "0.100 M sodium hydroxide",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "0.100 M sodium hydroxide",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 250,
+          "concentration": {
+            "value": 0.1,
+            "unit": "M"
+          }
+        }
+      },
+      {
+        "id": "waste-beaker-1",
+        "definitionId": "waste-beaker",
+        "label": "Teacher-directed titration waste receiver",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "analyte-bottle-1",
+        "definitionId": "sample-bottle",
+        "label": "Unknown acid",
+        "location": "shelf",
+        "contents": {
+          "kind": "solution",
+          "label": "Unknown acid",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-solution",
+          "volumeMl": 125
+        }
+      },
+      {
+        "id": "graduated-cylinder-1",
+        "definitionId": "graduated-cylinder-25ml",
+        "label": "25 mL graduated cylinder for the configured 10-25 mL aliquot",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "ph-meter-1",
+        "definitionId": "ph-meter",
+        "label": "pH meter and probe",
+        "location": "shelf",
+        "contents": {
+          "kind": "empty",
+          "label": "empty",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "dry",
+          "visualState": "empty"
+        }
+      },
+      {
+        "id": "wash-bottle-1",
+        "definitionId": "wash-bottle",
+        "label": "Deionized-water wash bottle",
+        "location": "shelf",
+        "contents": {
+          "kind": "liquid",
+          "label": "deionized water",
+          "solutes": [],
+          "contamination": [],
+          "wetState": "wet",
+          "visualState": "clear-liquid",
+          "volumeMl": 500
+        }
+      }
+    ]
+  },
+  "titrationModels": [
+    {
+      "id": "curve-unknown-acid",
+      "type": "acidBase",
+      "analyte": {
+        "formula": "CH3COOH",
+        "role": "acid",
+        "strength": "weak",
+        "equilibriumConstant": 0.00001753,
+        "equilibriumConstantSource": "https://nvlpubs.nist.gov/nistpubs/jres/100/5/j15wu.pdf"
+      },
+      "titrant": {
+        "formula": "NaOH",
+        "role": "base",
+        "strength": "strong"
+      },
+      "analyteMolarityM": 0.099,
+      "analyteVolumeMl": 25,
+      "titrantMolarityM": 0.1,
+      "stoichiometricRatio": {
+        "analyte": 1,
+        "titrant": 1
+      },
+      "dropVolumeMl": 0.05,
+      "endpointOffsetDrops": 0,
+      "maxExtraDrops": 5,
+      "temperatureC": 25,
+      "waterIonProduct": 1e-14,
+      "phPrecision": 2
+    }
+  ],
+  "actions": [
+    {
+      "id": "safety-ppe",
+      "verb": "observe",
+      "label": "Put on goggles",
+      "parameters": {
+        "note": "Goggles go on before you touch the acid or the sodium hydroxide. Even at 0.100 M sodium hydroxide can irritate the eyes; rinse any splash with plenty of water and tell your teacher.",
+        "tag": "safety-ppe-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Put on goggles: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Put on goggles recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "safety-ppe-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "safety-ppe-recorded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clean-up",
+      "verb": "observe",
+      "label": "Clean up",
+      "parameters": {
+        "note": "Pour the sodium hydroxide left in the burette and the portions left from the pH paper screens into the waste beaker, as your teacher directs, and put the used pH paper strips in the bin. Rinse the burette and the flask with water.",
+        "tag": "clean-up-recorded"
+      },
+      "prerequisites": [],
+      "stateChanges": [
+        "Clean up: changes the named equipment and contents only."
+      ],
+      "invalidCases": [
+        {
+          "id": "wrong-order",
+          "when": "current node expects a different action",
+          "message": "That action is out of sequence for the current technique step.",
+          "recovery": "Check the process map and perform the highlighted step first."
+        },
+        {
+          "id": "missing-source",
+          "when": "source equipment or contents are missing",
+          "message": "The selected source does not contain the material required for this action.",
+          "recovery": "Select equipment that contains the required liquid, solid, solution, or precipitate."
+        },
+        {
+          "id": "overflow",
+          "when": "target capacity would be exceeded",
+          "message": "The target equipment cannot hold the requested volume.",
+          "recovery": "Use a larger container or transfer a smaller measured amount."
+        }
+      ],
+      "feedback": {
+        "success": "Clean up recorded.",
+        "invalid": "The simulator could not complete that action. Review the step requirements."
+      },
+      "evidence": [
+        "observe",
+        "notebook",
+        "clean-up-recorded"
+      ],
+      "effect": {
+        "classes": [
+          "evidence-recording"
+        ],
+        "targets": [
+          {
+            "domain": "evidence",
+            "reference": "clean-up-recorded"
+          }
+        ]
+      }
+    }
+  ],
+  "process": {
+    "startNodeId": "safety-ppe-node",
+    "nodes": [
+      {
+        "id": "safety-ppe-node",
+        "type": "observation",
+        "title": "Put on goggles",
+        "description": "Goggles go on before you touch the acid or the sodium hydroxide. Even at 0.100 M sodium hydroxide can irritate the eyes; rinse any splash with plenty of water and tell your teacher.",
+        "actionId": "safety-ppe",
+        "config": {},
+        "validation": [
+          {
+            "id": "safety-ppe-node-done",
+            "type": "notebookEntry",
+            "label": "Put on goggles was completed.",
+            "notebookTag": "safety-ppe-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Put on goggles complete.",
+          "retry": "Review Put on goggles and try again."
+        }
+      },
+      {
+        "id": "clean-up-node",
+        "type": "observation",
+        "title": "Clean up",
+        "description": "Pour the sodium hydroxide left in the burette and the portions left from the pH paper screens into the waste beaker, as your teacher directs, and put the used pH paper strips in the bin. Rinse the burette and the flask with water.",
+        "actionId": "clean-up",
+        "config": {},
+        "validation": [
+          {
+            "id": "clean-up-node-done",
+            "type": "notebookEntry",
+            "label": "Clean up was completed.",
+            "notebookTag": "clean-up-recorded"
+          }
+        ],
+        "hints": [],
+        "feedback": {
+          "success": "Clean up complete.",
+          "retry": "Review Clean up and try again."
+        }
+      }
+    ],
+    "edges": []
+  },
+  "assessments": [],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "Lab Studio",
+    "updatedAt": "2026-10-10T00:00:00.000Z",
+    "tags": [
+      "lab",
+      "lab-3d"
+    ]
+  },
+  "techniqueInstances": [
+    {
+      "instanceId": "screen-acid",
+      "techniqueId": "ph-paper-screen-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "dipped-ph-paper-strip": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-paper-strip-1",
+                "definitionId": "ph-paper-strip",
+                "instanceId": "ph-paper-strip-1"
+              }
+            ]
+          },
+          "ph-screen-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "screen-beaker-1",
+                "definitionId": "beaker-100ml",
+                "instanceId": "acid-portion-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "curve-unknown-acid": "curve-unknown-acid"
+        },
+        "configuration": {}
+      }
+    },
+    {
+      "instanceId": "screen-base",
+      "techniqueId": "ph-paper-screen-titrant-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "dipped-ph-paper-strip": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-paper-strip-1",
+                "definitionId": "ph-paper-strip",
+                "instanceId": "ph-paper-strip-2"
+              }
+            ]
+          },
+          "ph-screen-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "screen-beaker-1",
+                "definitionId": "beaker-100ml",
+                "instanceId": "base-portion-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "curve-unknown-acid": "curve-unknown-acid"
+        },
+        "configuration": {}
+      }
+    },
+    {
+      "instanceId": "burette-preparation",
+      "techniqueId": "burette-preparation-3d_8767d238",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "burette-support": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ring-stand-1",
+                "definitionId": "ring-stand-clamp",
+                "instanceId": "ring-stand-1"
+              }
+            ]
+          },
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          }
+        },
+        "models": {},
+        "configuration": {
+          "conditioningVolumeMl": 1
+        }
+      }
+    },
+    {
+      "instanceId": "ph-curve",
+      "techniqueId": "formal-ph-curve-3d_5a557def",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {
+          "titrant-delivery-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "burette-1",
+                "definitionId": "burette-50ml",
+                "instanceId": "burette-1"
+              }
+            ]
+          },
+          "burette-filling-funnel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "funnel-1",
+                "definitionId": "funnel",
+                "instanceId": "funnel-1"
+              }
+            ]
+          },
+          "titrant-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titrant-bottle-1",
+                "definitionId": "reagent-bottle",
+                "instanceId": "titrant-bottle-1"
+              }
+            ]
+          },
+          "waste-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "waste-beaker-1",
+                "definitionId": "waste-beaker",
+                "instanceId": "waste-beaker-1"
+              }
+            ]
+          },
+          "analyte-receiver": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "variable-volume-measuring-device": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "liquid-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "analyte-bottle-1",
+                "definitionId": "sample-bottle",
+                "instanceId": "analyte-bottle-1"
+              }
+            ]
+          },
+          "measured-solvent-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "graduated-cylinder-1",
+                "definitionId": "graduated-cylinder-25ml",
+                "instanceId": "graduated-cylinder-1"
+              }
+            ]
+          },
+          "receiving-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "immersed-probe-instrument": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "ph-meter-1",
+                "definitionId": "ph-meter",
+                "instanceId": "ph-meter-1"
+              }
+            ]
+          },
+          "immersed-probe-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          },
+          "rinse-water-source": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "wash-bottle-1",
+                "definitionId": "wash-bottle",
+                "instanceId": "wash-bottle-1"
+              }
+            ]
+          },
+          "rinsed-vessel": {
+            "sourceInstances": [
+              {
+                "sourceInstanceId": "titration-flask-1",
+                "definitionId": "erlenmeyer-flask-250ml",
+                "instanceId": "titration-flask-1"
+              }
+            ]
+          }
+        },
+        "models": {
+          "formal-strong-acid-strong-base-model": "curve-unknown-acid",
+          "formal-weak-acid-strong-base-model": "curve-unknown-acid",
+          "formal-weak-base-strong-acid-model": "curve-unknown-acid"
+        },
+        "configuration": {
+          "aliquotMl": 25,
+          "contextId": "curve-unknown-acid-strong-base",
+          "formalContextModelId": "curve-unknown-acid",
+          "tipPurgeMl": 0.2,
+          "maximumIncrementMl": 5,
+          "rinseVolumeMl": 2,
+          "maximumDeliveryMl": 50,
+          "stabilityDeltaPh": 0.12,
+          "stabilityConsecutiveReadings": 2,
+          "minimumPostSteepRegionMl": 6,
+          "minimumEquivalenceMultiple": 1.2
+        }
+      }
+    },
+    {
+      "instanceId": "equivalence",
+      "techniqueId": "equivalence-volume-3d",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {}
+      }
+    },
+    {
+      "instanceId": "molarity",
+      "techniqueId": "result-calculation-3d_5d5e531f",
+      "version": "1.0.0",
+      "bindings": {
+        "equipment": {},
+        "models": {},
+        "configuration": {
+          "firstMeasurementId": "equivalence--equivalence-volume",
+          "calculationTolerance": 0.005
+        }
+      }
+    }
+  ],
+  "compositionStart": {
+    "kind": "lab-node",
+    "nodeId": "safety-ppe-node"
+  },
+  "compositionConnections": [
+    {
+      "id": "safety-ppe-node-to-screen-acid",
+      "from": {
+        "kind": "lab-node",
+        "nodeId": "safety-ppe-node"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "screen-acid",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "screen-acid-to-screen-base",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "screen-acid",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "screen-base",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "screen-base-to-burette-preparation",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "screen-base",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "burette-preparation",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "burette-preparation-to-ph-curve",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "burette-preparation",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "ph-curve",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "ph-curve-to-equivalence",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "ph-curve",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "equivalence",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "equivalence-to-molarity",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "equivalence",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "technique-port",
+        "instanceId": "molarity",
+        "portId": "entry"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    },
+    {
+      "id": "molarity-to-clean-up-node",
+      "from": {
+        "kind": "technique-port",
+        "instanceId": "molarity",
+        "portId": "exit"
+      },
+      "to": {
+        "kind": "lab-node",
+        "nodeId": "clean-up-node"
+      },
+      "label": "Next",
+      "condition": {
+        "type": "validationPassed"
+      }
+    }
+  ],
+  "reachabilityWitnesses": [
+    {
+      "id": "default",
+      "configuration": {},
+      "approvalGates": {}
+    }
+  ]
+}

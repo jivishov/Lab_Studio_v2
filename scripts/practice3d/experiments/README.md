@@ -186,3 +186,36 @@ Numbers worked out by hand (the design's):
   change to either volume or concentration needs this and `idealExtremeC` worked out again.
 - The answer's tolerance is 0.5 kJ/mol, judged from the student's own heat. The automatic player's run reads 26.3 °C
   from 20.0 °C and works out −55.7 kJ/mol.
+
+## titration-curve-analysis-3d
+
+Titration Curve Analysis in 3D (Emil, 2026-12-25, option A of
+`planning/2026-09-23_lab-studio-3d/plan/designs/gap-titration-curve-analysis.md`), which the 3D routes play in place of
+the 2D technique `titration-curve-analysis` (`src/studio3d/standIns.ts`, `PLAYED_AS_EXPERIMENT_3D`). Screen a Solution
+with pH Paper for the acid and Screen the Titrant with pH Paper for the base, Prepare a Burette, Record an
+Indicator-Free pH Curve on the runtime's pairing `curve-unknown-acid-strong-base`, Read the Equivalence Volume off a pH
+Curve, then Calculate from Earlier Results for the acid's molarity. The chemistry is the 2D technique's model
+`curve-unknown-acid` (0.099 M CH3COOH, Ka 1.753 × 10⁻⁵ from the NIST source it names, 0.1 M NaOH), read from
+`public/techniques/titration-curve-analysis.json` when the document was written; every model slot of every part is bound
+to the document's one copy of it.
+
+- The titration is in the 250 mL Erlenmeyer flask, the burette's receiving spot as it is, not in the 2D technique's
+  beaker (the design note's question 1, taken as recommended).
+- Nothing is on the "Before you start" page (F2 and F4 of the fidelity review of 2026-12-14): the acid, its 25 mL
+  portion and the titrant are fixed, because the formula's constants and the model are set for them.
+- The bench labels of the cylinder and the waste beaker are Record an Indicator-Free pH Curve's own, as in the titration
+  curves experiment, because its steps name those items by their part labels. The sample bottle is named by the part's
+  word `sample`, "Unknown acid".
+- The equivalence volume is the student's reading and is not marked, as in the 2D technique; the molarity is. The
+  document's model answer for it, 24.75 mL, is what the automatic player types.
+
+Numbers worked out by hand:
+
+- The equivalence volume: 0.099 mol/L × 25.0 mL ÷ 0.100 mol/L = 24.75 mL, one to one (the model's stoichiometric ratio).
+  The curve may be finished only past 1.2 × 24.75 = 29.7 mL, within the 50 mL burette.
+- The formula: molarity = the equivalence volume × 0.100 M ÷ 25 mL. Its constants are the model's titrant molarity
+  (and the 2D bottle's 0.100 M NaOH) and the formal part's 25 mL sample (the 2D technique's `analyteVolumeMl`), since
+  Record an Indicator-Free pH Curve declares no results. 24.75 mL gives 0.099 M, marked within 0.005 M, the 2D
+  technique's tolerance. A change to the sample volume needs the constant changed with it.
+- The strips: the model's pH of the acid, 2.88 (the curve's first point), reads as 3 (orange); of the 0.100 M base, 13
+  (purple).

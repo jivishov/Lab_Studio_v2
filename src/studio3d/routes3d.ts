@@ -1,3 +1,5 @@
+import { PLAYED_AS_EXPERIMENT_3D } from "./standIns";
+
 /**
  * Routes of the additive Lab Studio 3D app, all under `#/3d` (plan §4.2). The shell's
  * `parseHashRoute` delegates here only while the `studio3dV1` flag is on.
@@ -10,10 +12,14 @@ export type Studio3DRoute =
   /** A shared experiment (stage S13): `encoded` is the share file inside the link (`experiment/share.ts`). */
   | { view: "open"; encoded: string };
 
-/** `segments` are the hash path segments after `3d`, without the query string. */
+/**
+ * `segments` are the hash path segments after `3d`, without the query string. A 2D technique whose 3D experiment plays
+ * in its place (`standIns.ts`, `PLAYED_AS_EXPERIMENT_3D`) opens that experiment, so its 2D file is never read.
+ */
 export const parseStudio3DRoute = (segments: readonly string[]): Studio3DRoute => {
   const [view, id] = segments;
   if (view === "studio") return { view: "studio" };
+  if (view === "technique" && id && PLAYED_AS_EXPERIMENT_3D[id]) return { view: "play", labId: PLAYED_AS_EXPERIMENT_3D[id] };
   if (view === "technique" && id) return { view: "technique", techniqueId: id };
   if (view === "play" && id) return { view: "play", labId: id };
   if (view === "open" && id) return { view: "open", encoded: id };

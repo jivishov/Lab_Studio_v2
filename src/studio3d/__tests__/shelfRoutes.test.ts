@@ -28,8 +28,9 @@ const catalogue = (readRepoJson("public/techniques/index.json") as Array<{ id: s
   .map(({ id }) => readRepoJson(`public/techniques/${id}.json`) as TechniqueDefinition);
 /**
  * The 2D catalogue's techniques that open in 3D: every model drawn, no host lab needed, and neither a 3D version standing
- * in for it nor a reason it is held from 3D (`standIns.ts`; the 3D home's rule). Beer's Law Calibration plays as its 3D
- * version in pack3Practice; Titration Curve Analysis is held back (Emil's answers of 2026-12-15, item 3).
+ * in for it, a 3D experiment playing in its place nor a reason it is held from 3D (`standIns.ts`; the 3D home's rule).
+ * Beer's Law Calibration plays as its 3D version in pack3Practice (Emil's answers of 2026-12-15, item 3); Titration Curve
+ * Analysis as its 3D experiment, which lab3d and the experiment checks play (2026-12-25).
  */
 const opensIn3D = catalogue.filter((technique) => ["ready", "setup"].includes(describeTechnique(technique).status ?? ""));
 
@@ -77,7 +78,9 @@ const play = (technique: TechniqueDefinition, answers?: Record<string, string>):
 /** The parts that only calculate: they bring nothing to the shelf. */
 const EMPTY_SHELVES = ["hard-water-calculation-practice.json", "standardization-mean-3d.json", "sample-mean-3d.json",
   // Calculate from Earlier Results (S24-parts-1, 2026-12-14), played alone from its practice version.
-  "result-calculation-practice.json"];
+  "result-calculation-practice.json",
+  // Read the Equivalence Volume off a pH Curve (2026-12-25), one record step.
+  "equivalence-volume-3d.json"];
 
 describe("every 3D technique and lab, with the shelf in place of the tray", () => {
   it("covers the eight practice versions, the four 2D techniques that open in 3D, and the four first labs", () => {

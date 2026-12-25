@@ -390,7 +390,9 @@ describe("The parts library in experiment mode", () => {
         // The answers of 2026-12-24, item 2: Screen a Solution with pH Paper.
         "ph-paper-screen-3d",
         // The verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper.
-        "ph-paper-screen-titrant-3d"]],
+        "ph-paper-screen-titrant-3d",
+        // Titration Curve Analysis in 3D (2026-12-25): Read the Equivalence Volume off a pH Curve.
+        "equivalence-volume-3d"]],
       // The qualitative tests pack (S19, 2026-11-25).
       ["Qualitative analysis", ["water-test-3d", "solvent-test-3d", "dry-test-3d", "property-test-3d"]],
       // The extraction and recovery pack (S19 pack 7, 2026-11-26).

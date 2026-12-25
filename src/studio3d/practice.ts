@@ -3,7 +3,7 @@ import { assessBundledTechniqueCatalogPolicy } from "../data/bundledCatalogPolic
 import type { TechniqueDefinition } from "../domain/types";
 import { validateTechniqueDefinition } from "../domain/validation";
 import { packNumber } from "./packs";
-import { HELD_FROM_3D, STANDS_IN_3D } from "./standIns";
+import { HELD_FROM_3D, PLAYED_AS_EXPERIMENT_3D, STANDS_IN_3D } from "./standIns";
 
 /**
  * The 3D practice versions (Pack 2 decision 1A, 2026-10-05; `proposals/PACK2_ATOMIZATION.md`).
@@ -95,11 +95,15 @@ const inCatalogue = async (id: string): Promise<boolean> =>
  * A technique for the 3D routes: a practice version by its id, else the bundled technique. Without the
  * practice list only a catalogue technique can be told apart, so anything else is reported unavailable.
  * A 2D technique with a 3D version standing in for it opens that version, and one held from 3D gives its
- * reason; neither reads the 2D file (`standIns.ts`, Emil's answers of 2026-12-15, item 3).
+ * reason; neither reads the 2D file (`standIns.ts`, Emil's answers of 2026-12-15, item 3). One whose 3D experiment
+ * plays in its place is no technique on the 3D side: its route opens the experiment (`routes3d.ts`), and here it is
+ * refused with where to find it, without reading the 2D file (2026-12-25).
  */
 export const load3DTechnique = async (id: string): Promise<TechniqueDefinition> => {
   const held = HELD_FROM_3D[id];
   if (held) throw new Error(held);
+  const experiment = PLAYED_AS_EXPERIMENT_3D[id];
+  if (experiment) throw new Error(`This technique plays in 3D as an experiment of its own: open #/3d/play/${experiment}.`);
   const list = await loadPracticeSummaries().catch(() => undefined);
   const practice = list?.find((entry) => entry.id === playedAs(id));
   if (practice) return loadPracticeTechnique(practice);

@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import { catalogueVersion, cataloguePart, fixedCataloguePart, loadCatalogue, resolvePart } from "../../src/studio3d/experiment/catalogue.ts";
 import { checkDocument, resolveDocumentParts } from "../../src/studio3d/experiment/compose.ts";
 import { declaredIn } from "../../src/studio3d/experiment/connections.ts";
-import { STANDS_IN_3D } from "../../src/studio3d/standIns.ts";
+import { PLAYED_AS_EXPERIMENT_3D, STANDS_IN_3D } from "../../src/studio3d/standIns.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -122,6 +122,9 @@ const TWINS = [
   // The verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper, the same steps read from the model's
   // titrant, with the beaker starting with it.
   { module: "./parts/phPaperScreenTitrant.mjs", basedOn: "titration-curve-analysis" },
+  // Emil, 2026-12-25 (Titration Curve Analysis in 3D, plan/designs/gap-titration-curve-analysis.md): Read the Equivalence
+  // Volume off a pH Curve, its "Record equivalence volume" as a measurement a later calculation reads.
+  { module: "./parts/equivalenceVolume.mjs", basedOn: "titration-curve-analysis" },
 ];
 
 /**
@@ -152,7 +155,15 @@ const EXPERIMENTS = ["intro-filtration-demo", "hard-water-demo", "paper-chromato
   // S24-build-3 (2026-12-14): design batch 2, with the parts S24-parts-2 built.
   "percent-water-in-a-hydrate", "heating-sodium-hydrogen-carbonate",
   // Emil's answers of 2026-12-24, item 3: design batch 1, with Mix Two Solutions in a Calorimeter (gap G4).
-  "enthalpy-of-neutralization"];
+  "enthalpy-of-neutralization",
+  // Emil, 2026-12-25 (option A of plan/designs/gap-titration-curve-analysis.md): Titration Curve Analysis in 3D, which
+  // the 3D routes play in place of the 2D technique (src/studio3d/standIns.ts, PLAYED_AS_EXPERIMENT_3D).
+  "titration-curve-analysis-3d"];
+
+// A 2D technique the 3D routes play as an experiment (src/studio3d/standIns.ts) must name one this build ships.
+for (const [original, experiment] of Object.entries(PLAYED_AS_EXPERIMENT_3D)) {
+  if (!EXPERIMENTS.includes(experiment)) throw new Error(`"${original}" plays as the experiment "${experiment}", which this build does not ship.`);
+}
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const check = process.argv.includes("--check");

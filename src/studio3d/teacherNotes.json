@@ -362,6 +362,24 @@
         "scripts/practice3d/parts/calorimeterCalibration.mjs",
         "scripts/practice3d/experiments/enthalpy-of-neutralization.json"
       ]
+    },
+    "titration-curve-analysis-3d": {
+      "studentsDo": "Students screen the unknown acid and the 0.100 M sodium hydroxide, each with a fresh strip of pH paper read against the colour chart, prepare a burette with the sodium hydroxide, titrate 25 mL of the acid with no indicator, reading the pH after every addition until the curve has passed its steep change and levelled off, then read the equivalence volume off their curve and work out the acid's molarity.",
+      "leftOut": [
+        "The titration beaker: the 2D technique titrates in a 250 mL beaker for the pH probe; here the acid is titrated in the 250 mL Erlenmeyer flask with the probe in it, as in the other 3D titrations.",
+        "Drop-by-drop delivery and the stopcock: students type each addition on the step card.",
+        "A separate initial pH reading: the curve's first recorded point is the acid's pH before any titrant is added.",
+        "A classroom choice of acid: the acid and its concentration are fixed in the experiment, the 2D technique's unknown, so the strips' colours, the curve and the molarity are the same in every run, and there is nothing to set before starting.",
+        "Marking the equivalence volume: as in the 2D technique, the volume read off the curve is not marked; the molarity worked out from it is."
+      ],
+      "sources": [
+        "planning/2026-09-23_lab-studio-3d/plan/designs/gap-titration-curve-analysis.md",
+        "planning/2026-09-23_lab-studio-3d/plan/designs/gap-ph-paper-atom.md",
+        "scripts/practice3d/parts/phPaperScreen.mjs",
+        "scripts/practice3d/parts/formalPhCurve.mjs",
+        "scripts/practice3d/parts/equivalenceVolume.mjs",
+        "scripts/practice3d/experiments/titration-curve-analysis-3d.json"
+      ]
     }
   }
 }

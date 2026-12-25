@@ -114,6 +114,8 @@ describe("the parts library", () => {
       "ph-paper-screen generic",
       // The verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper.
       "ph-paper-screen-titrant generic",
+      // Emil, 2026-12-25 (Titration Curve Analysis in 3D): Read the Equivalence Volume off a pH Curve.
+      "equivalence-volume generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -191,8 +193,9 @@ describe("the parts library", () => {
     // one: Cool an Equilibrium Mixture's default. The answers of 2026-12-15 one: Measure Out a Prepared Stock's default.
     // The answers of 2026-12-24 two: Mix Two Solutions in a Calorimeter's default and its preset; and one, item 2:
     // Screen a Solution with pH Paper's default. The verifiers' S3 and C2 of 2026-12-25 one: Screen the Titrant with
-    // pH Paper's default.
-    expect(techniques).toHaveLength(92);
+    // pH Paper's default. Titration Curve Analysis in 3D (2026-12-25) one: Read the Equivalence Volume off a pH Curve's
+    // default.
+    expect(techniques).toHaveLength(93);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

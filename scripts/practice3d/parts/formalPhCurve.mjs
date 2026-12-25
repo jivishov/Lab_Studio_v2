@@ -57,7 +57,10 @@ const definition = technique({
   id: "formal-ph-curve-3d",
   title: "Record an Indicator-Free pH Curve",
   learningGoal: "Titrate a measured sample with no indicator, reading the pH after every addition until the curve has gone well past its steep change at equivalence and levelled off, and record every titrant-volume and pH point.",
-  equipment: formalTrialBench(item(ANALYTE_BOTTLE, "sample-bottle", "Configured formal-trial analyte", { ...emptyContents(), ...FORMAL_SAMPLE })),
+  // The bottle is named by a word, as Titrate an Acid to an Indicator Endpoint names its acid, so an experiment that titrates
+  // a sample of its own (Titration Curve Analysis's unknown acid, 2026-12-25) has its steps name it; the default is the
+  // titration curves experiment's name, so that experiment's steps are as they were.
+  equipment: formalTrialBench(item(ANALYTE_BOTTLE, "sample-bottle", "{{word.sample}}", { ...emptyContents(), ...FORMAL_SAMPLE })),
   actions: trial.actions,
   nodes: trial.nodes,
   edges: trial.edges,
@@ -111,7 +114,10 @@ definition.titrationModels = [
 ];
 const template = asComposable(definition);
 
-const PAIRINGS = "strong-acid-strong-base, weak-acid-strong-base or weak-base-strong-acid";
+// The fourth pairing, Titration Curve Analysis's unknown acid, is the runtime's since 2026-12-25 (Emil, option A of
+// plan/designs/gap-titration-curve-analysis.md); the part carries no model for it, so an experiment that names it binds
+// the model slots to its own copy of that technique's `curve-unknown-acid`.
+const PAIRINGS = "strong-acid-strong-base, weak-acid-strong-base, weak-base-strong-acid or curve-unknown-acid-strong-base";
 const built = partFrom(template, {
   schemaVersion: 1,
   id: "formal-ph-curve",
@@ -132,7 +138,7 @@ const built = partFrom(template, {
     { itemId: WASH, label: "the wash bottle" },
     { itemId: WASTE, label: "the waste beaker" },
   ],
-  words: [],
+  words: [{ id: "sample", label: "the name on the bottle of sample, as the steps name it", defaultValue: "Configured formal-trial analyte" }],
   materials: [
     { id: "titrant", label: "the titrant", type: "contents", accepts: ["solution"], defaultValue: materialOf(FORMAL_TITRANT), items: [TITRANT_BOTTLE] },
     { id: "sample", label: "the sample", type: "contents", accepts: ["solution"], defaultValue: materialOf(FORMAL_SAMPLE), items: [ANALYTE_BOTTLE] },
@@ -146,7 +152,7 @@ const built = partFrom(template, {
     { slot: "contextId", label: "The acid and base titrated",
       help: `One of ${PAIRINGS}. The model setting below must name the same pairing, or the runtime refuses the trial.` },
     { slot: "formalContextModelId", label: "The pairing's chemistry model",
-      help: `${[STRONG, WEAK_ACID].join(", ")} or ${WEAK_BASE}, matching the pairing above. The shipped experiment titrates the strong acid with the strong base.` },
+      help: `${[STRONG, WEAK_ACID].join(", ")} or ${WEAK_BASE}, matching the pairing above; for curve-unknown-acid-strong-base, the experiment's own model of Titration Curve Analysis's unknown acid (0.099 M CH3COOH, Ka 1.753 × 10⁻⁵, with 0.1 M NaOH). The shipped titration curves experiment titrates the strong acid with the strong base.` },
     ...ENDPOINT_SETTINGS.filter((setting) => SHARED.includes(setting.slot)).map((setting) => setting.slot === "maximumIncrementMl"
       ? { ...setting, min: 0.1, max: 5, help: "The most the student may add from the burette at once; the runtime refuses an addition under 0.1 mL or over 5 mL. The shipped titration curves experiment allows 5 mL." }
       : setting),

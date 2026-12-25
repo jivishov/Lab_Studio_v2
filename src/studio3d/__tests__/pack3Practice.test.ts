@@ -10,7 +10,7 @@ import { runtimeToScene, type SceneItem } from "../adapters/runtimeToScene";
 import { attemptStep, autoPlay } from "../check/autoPlay";
 import { stepFlow } from "../player/stepRules";
 import { solventDepthAboveStripMm, withDerived3D } from "../prepared3d";
-import { HELD_FROM_3D, STANDS_IN_3D } from "../standIns";
+import { EXPERIMENT_IN_PLACE_REASON, HELD_FROM_3D, PLAYED_AS_EXPERIMENT_3D, STANDS_IN_3D } from "../standIns";
 import { describeTechnique } from "../studio/techniqueCatalog";
 import { shelfObserver } from "./shelfLayout";
 import { releaseBundledFiles, useBundledFiles } from "./support/bundledFiles";
@@ -90,27 +90,33 @@ describe("Pack 3 3D practice versions", () => {
 describe("Beer's Law Calibration, the 3D version standing in for the 2D technique", () => {
   const id = "beers-law-calibration-practice";
 
-  it("stands in for the 2D technique the stand-in table names, which the Studio marks not in 3D, as it does the one held back", () => {
+  it("stands in for the 2D technique the stand-in table names, which the Studio marks not in 3D, as it does the one played as an experiment", () => {
     for (const [original, standIn] of Object.entries(STANDS_IN_3D)) {
       expect(listed.find((entry) => entry.id === standIn)?.basedOn).toBe(original);
     }
-    for (const original of [...Object.keys(STANDS_IN_3D), ...Object.keys(HELD_FROM_3D)]) {
+    // Titration Curve Analysis plays as a 3D experiment of its own since 2026-12-25; none is held back now.
+    const experiments = readRepoJson("public/labs-3d/index.json") as Array<{ id: string }>;
+    expect(PLAYED_AS_EXPERIMENT_3D).toEqual({ "titration-curve-analysis": "titration-curve-analysis-3d" });
+    for (const experiment of Object.values(PLAYED_AS_EXPERIMENT_3D)) expect(experiments.map((entry) => entry.id)).toContain(experiment);
+    expect(HELD_FROM_3D).toEqual({});
+    for (const original of [...Object.keys(STANDS_IN_3D), ...Object.keys(PLAYED_AS_EXPERIMENT_3D), ...Object.keys(HELD_FROM_3D)]) {
       const technique = readRepoJson(`public/techniques/${original}.json`) as TechniqueDefinition;
       expect(describeTechnique(technique)).toMatchObject({ status: "no3d", notIn3D: expect.any(String) });
     }
+    expect(describeTechnique(readRepoJson("public/techniques/titration-curve-analysis.json") as TechniqueDefinition).notIn3D).toBe(EXPERIMENT_IN_PLACE_REASON);
     expect(describeTechnique(load(id)).status).toBe("ready");
   });
 
   describe("on the 3D route", () => {
     afterEach(releaseBundledFiles);
 
-    it("opens the 3D version for the 2D id, and gives the held technique's reason, without reading either 2D file", async () => {
+    it("opens the 3D version for the 2D id, and refuses the technique played as an experiment, without reading either 2D file", async () => {
       const { fetched } = await useBundledFiles();
       const practice = await import("../practice");
       expect((await practice.load3DTechnique("beers-law-calibration")).id).toBe(id);
       expect(await practice.practiceSummary("beers-law-calibration")).toMatchObject({ id, pack: 3, basedOn: "beers-law-calibration" });
       expect(await practice.fallback2DTechniqueId("beers-law-calibration")).toBe("beers-law-calibration");
-      await expect(practice.load3DTechnique("titration-curve-analysis")).rejects.toThrow(HELD_FROM_3D["titration-curve-analysis"]);
+      await expect(practice.load3DTechnique("titration-curve-analysis")).rejects.toThrow("#/3d/play/titration-curve-analysis-3d");
       expect(fetched.filter((path) => !path.startsWith("techniques-3d/"))).toEqual([]);
     });
   });

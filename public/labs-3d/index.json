@@ -3739,5 +3739,68 @@
     "topic": "Thermochemistry",
     "minutes": 15,
     "level": "Introductory"
+  },
+  {
+    "id": "titration-curve-analysis-3d",
+    "title": "Titration Curve Analysis",
+    "description": "Screen an unknown acid and the sodium hydroxide titrant with pH paper, titrate 25 mL of the acid with 0.100 M sodium hydroxide with no indicator, reading the pH after every addition, then read the equivalence volume off your curve and work out the acid's molarity.",
+    "file": "titration-curve-analysis-3d.json",
+    "parts": [
+      {
+        "instanceId": "safety",
+        "title": "Safety first",
+        "nodeIds": [
+          "safety-ppe-node"
+        ]
+      },
+      {
+        "instanceId": "screen-acid",
+        "techniqueId": "ph-paper-screen-3d",
+        "title": "Screen the acid with pH paper",
+        "techniqueTitle": "Screen a Solution with pH Paper"
+      },
+      {
+        "instanceId": "screen-base",
+        "techniqueId": "ph-paper-screen-titrant-3d",
+        "title": "Screen the base with pH paper",
+        "techniqueTitle": "Screen the Titrant with pH Paper"
+      },
+      {
+        "instanceId": "burette-preparation",
+        "techniqueId": "burette-preparation-3d_8767d238",
+        "title": "Prepare the burette",
+        "techniqueTitle": "Prepare a Burette"
+      },
+      {
+        "instanceId": "ph-curve",
+        "techniqueId": "formal-ph-curve-3d_5a557def",
+        "title": "Record the pH curve",
+        "techniqueTitle": "Record an Indicator-Free pH Curve"
+      },
+      {
+        "instanceId": "equivalence",
+        "techniqueId": "equivalence-volume-3d",
+        "title": "Read the equivalence volume off the curve",
+        "techniqueTitle": "Read the Equivalence Volume off a pH Curve"
+      },
+      {
+        "instanceId": "molarity",
+        "techniqueId": "result-calculation-3d_5d5e531f",
+        "title": "Work out the acid's molarity",
+        "techniqueTitle": "Calculate from Earlier Results"
+      },
+      {
+        "instanceId": "finish",
+        "title": "Clean up",
+        "nodeIds": [
+          "clean-up-node"
+        ]
+      }
+    ],
+    "setup": [],
+    "rules": [],
+    "topic": "Acids and bases",
+    "minutes": 25,
+    "level": "Standard"
   }
 ]

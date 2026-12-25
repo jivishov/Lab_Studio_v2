@@ -102,6 +102,9 @@
       "evidence",
       "material"
     ],
+    "atom.observe.dip-ph-paper-strip": [
+      "material"
+    ],
     "atom.observe.dry-chromatography-spot": [
       "equipment"
     ],

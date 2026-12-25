@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-47fa1c52",
+  "version": "catalogue-fnv1a-a6c4ed24",
   "parts": [
     {
       "schemaVersion": 1,
@@ -7316,7 +7316,13 @@
           ]
         }
       ],
-      "words": [],
+      "words": [
+        {
+          "id": "sample",
+          "label": "the name on the bottle of sample, as the steps name it",
+          "defaultValue": "Configured formal-trial analyte"
+        }
+      ],
       "materials": [
         {
           "id": "titrant",
@@ -7367,14 +7373,14 @@
         {
           "slot": "contextId",
           "label": "The acid and base titrated",
-          "help": "One of strong-acid-strong-base, weak-acid-strong-base or weak-base-strong-acid. The model setting below must name the same pairing, or the runtime refuses the trial.",
+          "help": "One of strong-acid-strong-base, weak-acid-strong-base, weak-base-strong-acid or curve-unknown-acid-strong-base. The model setting below must name the same pairing, or the runtime refuses the trial.",
           "valueType": "string",
           "defaultValue": "strong-acid-strong-base"
         },
         {
           "slot": "formalContextModelId",
           "label": "The pairing's chemistry model",
-          "help": "formal-strong-acid-strong-base-model, formal-weak-acid-strong-base-model or formal-weak-base-strong-acid-model, matching the pairing above. The shipped experiment titrates the strong acid with the strong base.",
+          "help": "formal-strong-acid-strong-base-model, formal-weak-acid-strong-base-model or formal-weak-base-strong-acid-model, matching the pairing above; for curve-unknown-acid-strong-base, the experiment's own model of Titration Curve Analysis's unknown acid (0.099 M CH3COOH, Ka 1.753 × 10⁻⁵, with 0.1 M NaOH). The shipped titration curves experiment titrates the strong acid with the strong base.",
           "valueType": "string",
           "defaultValue": "formal-strong-acid-strong-base-model"
         },
@@ -7469,6 +7475,7 @@
       "presets": [],
       "templates": {
         "initialState/equipment/#titrant-bottle-1/label": "{{material.titrant}}",
+        "initialState/equipment/#analyte-bottle-1/label": "{{word.sample}}",
         "process/nodes/#seat-funnel-node/description": "Seat the {{item.funnel-1}} upright in the burette's open top.",
         "process/nodes/#refill-burette-node/description": "Pour the titrant from the {{item.titrant-bottle-1}} through the funnel into the burette.",
         "process/nodes/#purge-tip-node/description": "Open the stopcock and run {{config.tipPurgeMl}} mL of titrant through the tip into the {{item.waste-beaker-1}}. Use only the approved waste route entered before this run.",
@@ -13052,6 +13059,37 @@
         "initialState/equipment/#screen-beaker-1/label": "{{material.solution}}",
         "process/nodes/#dip-strip-node/description": "Hold a fresh {{item.ph-paper-strip-1}} by one end and dip the other end briefly into the {{item.screen-beaker-1}} in the {{noun.screen-beaker-1}}. Lay the strip on the white tile; use a new strip for each solution."
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "equivalence-volume",
+      "generic": true,
+      "title": "Read the Equivalence Volume off a pH Curve",
+      "description": "Find the steepest rise of the pH curve recorded before it, and record the titrant volume at its middle, the equivalence volume, for a later calculation.",
+      "family": "titration",
+      "basedOn": "titration-curve-analysis",
+      "techniqueId": "equivalence-volume-3d",
+      "file": "equivalence-volume-3d.json",
+      "composable": true,
+      "jobs": [],
+      "words": [],
+      "materials": [],
+      "settings": [],
+      "needs": [],
+      "results": [
+        {
+          "name": "equivalence-volume",
+          "kind": "measurement",
+          "unit": "mL",
+          "label": "the equivalence volume read off the curve",
+          "actionId": "record-equivalence-volume"
+        }
+      ],
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [],
+      "templates": {}
     }
   ]
 }

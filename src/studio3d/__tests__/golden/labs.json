@@ -208,5 +208,12 @@
     "benchItems": 10,
     "completedSteps": 39,
     "endState": "c49812cdaadd674927da70ed7775a31008352095f4ad14f5dbc3dc2c8a6163c9"
+  },
+  "titration-curve-analysis-3d": {
+    "sha256": "b063041b400b7c23597434fef563665293c438062b838b08d6fbafe28bedcdae",
+    "steps": 45,
+    "benchItems": 14,
+    "completedSteps": 191,
+    "endState": "88b3e8399447cd7f7ff2832750bc19714d477aaa145f41bbbbb68fa06ccdfb76"
   }
 }

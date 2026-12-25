@@ -105,7 +105,7 @@ describe("D8 twins", () => {
       "equilibrium-portion-3d", "heat-trial-3d", "syringe-pressure-3d", "colour-display-3d", "gas-collection-3d", "calorimeter-calibration-3d",
       "temperature-change-practice", "temperature-change-3d", "result-calculation-3d", "weighed-standard-titration-3d", "gas-volume-3d",
       "heat-to-constant-mass-3d", "cool-trial-3d", "prepared-stock-3d", "solution-mixing-practice", "solution-mixing-3d",
-      "ph-paper-screen-3d", "ph-paper-screen-titrant-3d"]);
+      "ph-paper-screen-3d", "ph-paper-screen-titrant-3d", "equivalence-volume-3d"]);
     for (const twin of twins) {
       const raw = readRepoJson(`public/techniques-3d/${twin.file}`) as TechniqueDefinition;
       expect(validateTechniqueDefinition(raw).errors ?? []).toEqual([]);

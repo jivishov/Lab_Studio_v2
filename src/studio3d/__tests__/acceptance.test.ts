@@ -148,6 +148,12 @@ const EXPERIMENTS: Record<string, { line: string; findings: string[] }> = {
   // Emil's answers of 2026-12-24, item 3: design batch 1, with Mix Two Solutions in a Calorimeter (G4) and Calculate
   // from Earlier Results (G1).
   "enthalpy-of-neutralization": { line: "ok   Enthalpy of Neutralization (enthalpy-of-neutralization): completes in 39 steps", findings: [] },
+  // Emil, 2026-12-25 (option A of plan/designs/gap-titration-curve-analysis.md): Titration Curve Analysis in 3D. Its
+  // findings are the titration curves experiment's: the formal trial's branches the automatic player does not take.
+  "titration-curve-analysis-3d": {
+    line: "ok   Titration Curve Analysis (titration-curve-analysis-3d): completes in 191 steps; 6 warnings",
+    findings: unchecked(6),
+  },
 };
 
 /** A shipped experiment's findings as listed, shortened to severity and kind where it is pinned by `unchecked`. */
@@ -800,6 +806,9 @@ const PARTS: Record<string, ExpectedPart> = {
     "screen-beaker-1 as erlenmeyer-flask-125ml",
     "screen-beaker-1 as erlenmeyer-flask-250ml",
   ], "completes in 2 steps", []),
+  // Titration Curve Analysis in 3D (2026-12-25): Read the Equivalence Volume off a pH Curve, one record step with no
+  // bench item. Played alone it takes Titration Curve Analysis's model answer.
+  ...eachKind("ok", "Read the Equivalence Volume off a pH Curve", "equivalence-volume-3d", [], "completes in 1 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];
