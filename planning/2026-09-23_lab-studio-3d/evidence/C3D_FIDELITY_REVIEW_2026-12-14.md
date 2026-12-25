@@ -844,7 +844,8 @@ files is in the diff.
     form's material label and description say the vessel must hold that solution of the bound model.
   - C4: the chart's header and the design note now say the dispenser's lid has an older, approximate chart (pH 9 blue,
     not blue-green), and that the blue-green shade is derived (the mean of two swatches of the 2D picture). A test
-    checks that no shipped 3D bench has both the dispenser and a strip.
+    checks that no shipped 3D bench has both the dispenser and a strip. *Remade 2026-12-25 in `24436f2`: the lid prints
+    the chart, and that test is gone; see "The verifiers' C4 of 2026-12-25".*
   - S2, recorded as a question: the 2D Teacher Studio's equipment list and the Studio assistant's search list 3D-only
     catalogue items, now the strip too; filtering them is a 2D change. *Fixed for the strip 2026-12-25 in `27456d1`,
     with no 2D edit: the strip left `v1EquipmentCatalog`, so those lists are as they were before it. The three S15
@@ -874,7 +875,8 @@ files is in the diff.
   - The chart's bands were read from search summaries of Save My Exams, the RSC and Wikipedia, not the pages, which
     the session could not reach.
   - The dispenser lid's swatches are not remade from the chart (no Blender in the session, and new swatch materials
-    are needed); the dispenser is kept off benches with a strip meanwhile.
+    are needed); the dispenser is kept off benches with a strip meanwhile. *Done 2026-12-25 in `24436f2`; see "The
+    verifiers' C4 of 2026-12-25".*
   - The hover tag reads "pH paper strip · empty" (the reading is apparatus state, not contents); the pad and the step
     card show the colour.
 
@@ -1110,3 +1112,99 @@ the permanent marker's abilities, as on the base.
 
 - The three S15 sizes are still in the 2D lists (above).
 - The 3D registry test was not run (CLAUDE.md).
+
+## The verifiers' C4 of 2026-12-25: the dispenser's lid prints the chart
+
+The verifiers' C4 (recorded under "Emil's requests of 2026-12-24", item 2): the 3D pH paper dispenser (`ph-paper`,
+`tools/blender/equipment/ph_paper.py`, S19) printed an older, approximate chart on its lid. It had six swatches, for
+pH 1, 3, 5, 7, 9 and 11, in the viewer's nearest library colours, and showed pH 9 blue. The chart that the strip takes
+its colour from and the step card shows, `UNIVERSAL_INDICATOR_BANDS` in `src/domain/universalIndicator.ts`, has
+blue-green for 8 to 9. Until now no shipped bench had both charts. Remade under Emil's standing instruction ("Do not
+ask questions for new 3d model, go ahead with it."), in `24436f2`. The model rules allow the chart: it is a printed fact
+of the dispenser, as a maker prints its own reference chart on the box, not contents.
+
+### The model
+
+- **The lid's chart.** A swatch for each whole pH from 0 to 14, with its number below it, as the step card lays them
+  out: 15 swatches, 3.6 mm wide on a 4 mm pitch and 8 mm tall, from 4.5 mm inside the lid's left edge to 2.9 mm short
+  of the blank face's bezel, with "pH" above them. The box, the roll, the slot and the blank face are unchanged, and so
+  are all the sizes.
+- **The colours come from the chart's data.** `BANDS` in the generator copies each band's pH range, colour name and
+  sRGB shade, with a comment naming `UNIVERSAL_INDICATOR_BANDS`, and a test holds the copy to the chart. Each band's
+  swatches are one mesh (`Chart_band_<from>_<to>`) in one material, `pH chart <colour>`, so the chart costs seven
+  draws, not fifteen.
+- **Seven new materials,** `pH chart red` to `pH chart purple`, listed in `viewerMaterials.json` with the role `print`,
+  so the viewer keeps the model's colour. `chart_swatch(name, hex)` in `tools/blender/labeq/materials.py` makes them.
+  It refuses a name that is not listed there as a print, or that is a library material. It converts the sRGB shade to
+  linear, which is what Principled Base Color and glTF's `baseColorFactor` hold. It refuses a second shade under the
+  same name.
+- **The old colours are gone from the model** (`Pencil eraser`, `Pencil cedar`, `Pipette pump green`, `Blue PVC hose`,
+  `Blue print ink`). `Pencil lacquer yellow` stays, for the roll.
+- **Build.** bpy 5.2.2 in a scratch venv: `build_equipment3d.py -- --only ph-paper --review`, exit 0. The Cycles review
+  render was inspected (`evidence/renders/C4_ph_paper_lid_review.jpg`, cropped). It shows 15 swatches in the chart's
+  order, red, orange, yellow, green, blue-green, blue and purple, with the numbers 0 to 14 under them and "pH" above.
+  Under the review's light the swatches read lighter than their shades, as the old ones did.
+- **Pack and validate.** `pack_models.py --only ph-paper`: 39,012 bytes (25,728 before), 4,213 triangles (1,881),
+  12 materials (10), 15 draws (14). `validate_equipment3d.py` passes for packs 4, 5, 7 and 8, the packs that list the
+  dispenser, with 0 failures. The dispenser is far under the 600,000-byte instrument budget. The packs' models total
+  2,622,120, 2,594,084, 1,635,732 and 2,140,432 bytes. `modelCosts.json` was regenerated with `npm run c3d:costs`. The
+  bench-cost test's yardstick (the heaviest shipped bench) and its warning line still hold.
+- **Source hashes.** The dispenser's `sourceHash` is current. Because `labeq/materials.py` changed, every other model's
+  hash is now older than the library. Before this change the strip's was the only current one, and it is now stale like
+  the other 90, as `plan/START_HERE.md` expects. The strip's GLB is unchanged.
+
+### Tests and records
+
+- **New, `src/studio3d/__tests__/phPaperLid.test.ts`.** It checks that:
+  - the generator's `BANDS` equals `UNIVERSAL_INDICATOR_BANDS` (ranges, names and shades);
+  - each band's material is a print in the viewer's list;
+  - the packed GLB carries each band's shade, read back from linear to sRGB;
+  - each band is one node and one mesh in its own material, and the 15 swatches lie on one pitch, with no gap or
+    overlap where a band ends;
+  - none of the old library colours is left;
+  - the meta lists every band's material.
+
+  A change to the chart fails it until the generator is updated and the model rebuilt.
+- **Removed, from `sharedRuntimeAdditions.test.ts`:** the temporary test from `e1623d7` ("puts no strip on a bench
+  with the dispenser…"). It existed only because the two charts disagreed. Nothing else in `e1623d7` kept the
+  dispenser off a bench, and no part or experiment changes. The dispenser is still on the shelf in What's in That
+  Bottle? Bonding in Unknown Solids and in `water-test-3d`, and on no bench with a strip.
+- **Records.** The design note's "The colour chart and its sources" (`plan/designs/gap-ph-paper-atom.md`) and the
+  chart's header comment in `universalIndicator.ts` now say the lid prints the chart. The header change is a comment
+  only, in the pH paper atom's own file, where `e1623d7` wrote the old note. Also this section, a `DECISIONS.md` row
+  and `NEXT_SESSION.md`.
+
+### Checks (Emil's list B1), on `24436f2`
+
+| Check | Result |
+|---|---|
+| `npx tsc -p tsconfig.app.json --noEmit` | exit 0 |
+| `npm run practice3d:check` | exit 0 |
+| `npm run c3d:check` | 30 of 30 experiments complete (exit 0) |
+| `npm run c3d:check -- --parts` | 401 ok, 8 FAIL: the base's same 8 small-cylinder offers; rows identical to before |
+| `UPDATE_GOLDEN=1 npx vitest run ... goldenLabs.test.ts` | 4 passed; `golden/labs.json` unchanged |
+| `npm run registries:check`, `npm run capabilities:check`, `npm run c3d:costs:check` | exit 0 each (costs after `npm run c3d:costs`) |
+| `validate_equipment3d.py --pack 4`, `5`, `7`, `8` | PASS each, 0 failures; `ph-paper` 39,012 bytes |
+| `npx vitest run` on phPaperLid, sharedRuntimeAdditions, benchCost | 24 passed, 1 failed: benchCost's known "reads the triangles Blender counted" (it names `data-collection-interface` and `stopwatch`, not the dispenser) |
+| `npx vitest run` on `src/runtime/__tests__/phPaperScreen.test.ts` | 21 passed |
+
+**Browser:** one look at 1536 x 864 on port 5195 (`evidence/renders/ANSWERS_2026-12-25_3a_ph_paper_lid_chart.jpg`), in
+What's in That Bottle? Bonding in Unknown Solids, the shipped lab that keeps the dispenser on its shelf. A
+double-click put it on the bench and a second double-click examined it.
+
+- The lid shows 15 swatches, red to purple in the chart's order, with the blank face beside them. The Examine card
+  names "pH paper" and its display policy.
+- Lit on the bench, the swatches read lighter than the step card's flat swatches: red `#cd1e33` samples about
+  `#e3868e`. The dipped strip's pad looks the same way under the same light, while the step card draws its chart flat.
+- The numbers, 2.2 mm high, are clear in the review render but not legible in the software-rendered look.
+- No page or console error.
+
+**Fingerprints changed:** none.
+
+**Not done:**
+
+- The strip was not rebuilt to refresh its stale `sourceHash`. Its model did not change, and a rebuild would only
+  reorder its GLB's triangles.
+- The 3D registry test was not run (CLAUDE.md).
+- PR #14's description still names C4 as open. Like the other changes of 2026-12-25, it is left for the session that
+  updates that description.

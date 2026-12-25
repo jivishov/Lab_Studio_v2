@@ -131,7 +131,8 @@ before you build it.
        made in two forms, Screen a Solution with pH Paper (the analyte, the unknown acid) and Screen the Titrant with pH
        Paper (`ph-paper-screen-titrant-3d`, 0.100 M sodium hydroxide), so the solution the strip reads and what the
        beaker holds are chosen together and are no teacher's setting (`e1623d7`). C4: the dispenser lid's older chart
-       (pH 9 blue) is recorded, and no shipped bench has both the dispenser and a strip (same commit). C3: Mix Two
+       (pH 9 blue) is recorded, and no shipped bench has both the dispenser and a strip (same commit; *the lid remade
+       2026-12-25 in `24436f2`, below*). C3: Mix Two
        Solutions in a Calorimeter measures its second solution in a cylinder of its own, and the Enthalpy of
        Neutralization's bench has a second 100 mL cylinder (`195e477`; its fingerprint changed). C1 and C5: these
        records. S2 is a question (next entry). *S2 fixed for the strip 2026-12-25 (`27456d1`; next entry).*
@@ -146,9 +147,13 @@ before you build it.
        still offered by those 2D lists, though they have no 2D picture. Moving them into `threeDOnlyEquipmentExtension`
        would take them out of 2D's list as the strip was, but it changes 2D's list from the base, which no approval
        covers. Should they move?
-     - Open (the verifiers' C4 of 2026-12-25): remake the pH paper dispenser's lid swatches (`ph_paper.py`) from
-       `UNIVERSAL_INDICATOR_BANDS`, in a model package, so the 3D player has one chart; until then keep the dispenser
-       off any bench with a strip (a test checks the shipped benches).
+     - **DONE 2026-12-25 (the verifiers' C4; `24436f2`).** The pH paper dispenser's lid prints the universal
+       indicator chart: a swatch for each whole pH from 0 to 14 with its number, each in its band's shade, which the
+       generator (`ph_paper.py`, `BANDS`) copies from `UNIVERSAL_INDICATOR_BANDS`. There are seven new print materials,
+       `pH chart red` to `pH chart purple`. The model was built with bpy 5.2.2 and its review render inspected; packs
+       4, 5, 7 and 8 validate. `phPaperLid.test.ts` holds the copy to the chart and the packed model to the copy. The
+       temporary test that kept the dispenser and a strip off the same bench is gone. No fingerprint changed.
+       Fidelity review, "The verifiers' C4 of 2026-12-25".
      - **DONE 2026-12-25 (`27e9f7c`; Emil: "Make the bottle offer depend on the liquid").** A bottle with a contents
        name printed on its model is offered for a job only when the job's liquid is that liquid, by substance identity
        (`src/studio3d/chemistry/liquidNames.json`). The printed names come from the models: the registry's
