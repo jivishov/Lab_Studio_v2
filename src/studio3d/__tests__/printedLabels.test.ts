@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { TechniqueDefinition } from "../../domain/types";
 import { LIQUIDS, liquidIdentity } from "../chemistry/liquids";
 import type { CatalogueFile } from "../experiment/catalogue";
+import type { ContentsMaterial } from "../experiment/partChoices";
 import type { PartSheet } from "../experiment/partSheet";
 import { printedName, printedRefusal } from "../experiment/printedLabels";
 import { jobKinds, jobLabelledKinds, specialise } from "../experiment/specialise";
@@ -18,8 +19,8 @@ import { readRepoJson } from "./support/publicFiles";
 
 const sheetOf = (id: string): PartSheet => (readRepoJson("public/techniques-3d/catalogue.json") as CatalogueFile).parts.find((part) => part.id === id)!;
 const MIXTURE = { part: readRepoJson("public/techniques-3d/equilibrium-mixture-3d.json") as TechniqueDefinition, sheet: sheetOf("equilibrium-mixture") };
-const WATER = { label: "Distilled water", kind: "liquid", solutes: [] } as const;
-const KSCN = { label: "0.10 M KSCN", kind: "solution", solutes: [] } as const;
+const WATER: ContentsMaterial = { label: "Distilled water", kind: "liquid", solutes: [] };
+const KSCN: ContentsMaterial = { label: "0.10 M KSCN", kind: "solution", solutes: [] };
 
 describe("A liquid's identity", () => {
   it("is the curated table's, by the exact name, ignoring case and spacing only", () => {
