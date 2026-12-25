@@ -785,3 +785,142 @@ item is recorded here too.
   - The CODATA values behind the rise (−285.830 and −230.015 kJ/mol) are still cited from memory: the NIST WebBook
     could not be reached from this session.
   - The Hess's law draft's reaction 3 can now use the mixing part; it was not moved.
+
+## Emil's requests of 2026-12-24
+
+Emil, 2026-12-24, three requests: "Fix the hard-water volume like hard-water analysis", "Go ahead with the titration
+curve analysis pH paper atom" and "Also build the calorimeter mixing part". With them, his standing instruction: "Do
+not ask questions for new 3d model, go ahead with it. For other changes, go with the best recommendation without
+asking." His yes to shared code (`src/runtime`, `src/domain`, `src/equipment`) covers only the pH paper atom and what
+it strictly needs. This section sums up all three, including the verifiers' findings of 2026-12-25 (S1 to S3, C1 to
+C5) and the final checks; the previous section, "Emil's answers of 2026-12-24", has each item's detail. Every commit
+message starts `[answers 2026-12-24]`. No 2D content or 2D UI was edited (`src/player`, `src/studio`,
+`src/styles/app.css`, `public/techniques`, `public/labs` are unchanged from `07191f4`), and none of the never-commit
+files is in the diff.
+
+### 1. "Fix the hard-water volume like hard-water analysis"
+
+- **Done:** hard-water-demo's "Sample volume" leaves the "Before you start" page and its 20 mL default goes into
+  Measure Liquid Volume's values (`targetVolumeMl` 20, `pourVolumeMl` 19), as F2 did for hard-water-analysis-3d, so
+  the fixed 0.0075 g precipitate always gives 375 mg/L as CaCO3. The receiving-flask rule adds the reagent alone plus
+  57.25 mL. intro-filtration-demo keeps its sample volume (it works nothing out from it). Teacher note, README and
+  tests follow. No shared code.
+- **Commits:** `567f53f` (the fix), `0cbaf7c` (records).
+- **Fingerprints changed:** none (the composed lab is byte-identical; only the document and the index changed).
+- **Browser looks** (1536 x 864): the setup page lists no sample volume, and the intro's teacher note reads as
+  written; no page or console error. `renders/ANSWERS_2026-12-24_1a_hard_water_setup.jpg`,
+  `renders/ANSWERS_2026-12-24_1b_hard_water_intro.jpg`.
+- **Not done:** nothing of the request. Beside it, Make an Equilibrium Mixture's offer of the 500 mL "Distilled water"
+  bottle was tried and left (the shipped rainbow pours water from it); the verifiers' C5 found four more parts with
+  the same kind of offer, so the open question now covers five parts (see "Still open" above and `NEXT_SESSION.md`).
+
+### 2. "Go ahead with the titration curve analysis pH paper atom"
+
+- **Done, the atom:** a bench operation `dip-ph-paper` and its atom `atom.observe.dip-ph-paper-strip`: dip a fresh
+  strip of universal indicator paper into a solution; the strip keeps the colour of the whole pH the titration model
+  gives that solution; a record step that names the strip accepts a pH in the strip's colour band or within 1 pH unit.
+  The strip's 3D model (`tools/blender/equipment/ph_paper_strip.py`, no baked colour), the bench's tint and dip, the
+  chart on the step card, and the part in two forms: Screen a Solution with pH Paper (`ph-paper-screen-3d`, the
+  analyte, the unknown acid, reads 3, orange) and Screen the Titrant with pH Paper (`ph-paper-screen-titrant-3d`, the
+  titrant, 0.100 M sodium hydroxide, reads 13, purple).
+- **Shared-code additions the atom brought** (each an addition; a step without the new settings reaches none of it):
+  the `dip-ph-paper` entry in `src/domain/benchOperations.ts`; the atom and two roles (`dipped-ph-paper-strip`,
+  `ph-screen-vessel`) in `src/domain/registry-src`, with the regenerated registries and `docs/atomic-steps.md`;
+  `calculateModelSolutionPh` in `src/domain/titrationModels.ts`; the chart `src/domain/universalIndicator.ts`; the
+  dip's and the reading's validation in `src/domain/validation.ts`; the dip and the reading check in
+  `src/runtime/reducer.ts`; the 3D-only catalogue item `ph-paper-strip` in `src/equipment/catalog.ts`; and the
+  runtime test `src/runtime/__tests__/phPaperScreen.test.ts`.
+- **Titration Curve Analysis, questions 1 and 3 of its note,** taken as recommended under the standing instruction:
+  titrate in the 250 mL Erlenmeyer flask, with no change to the shared zone `ring-stand-burette-receiver`; and build
+  it as a 3D experiment from parts, not a practice stand-in.
+- **The verifiers' fixes (2026-12-25):**
+  - S1, S3, C2: the part's free-text setting `phModelSolution` is gone. It took any text, and nothing tied it to the
+    beaker's contents, so "titrant" gave a purple strip in a beaker labelled "Unknown acid". The part is now made in
+    two forms by `phPaperScreenPart`, each fixing the solution read and the beaker's starting contents together; each
+    form's material label and description say the vessel must hold that solution of the bound model.
+  - C4: the chart's header and the design note now say the dispenser's lid has an older, approximate chart (pH 9 blue,
+    not blue-green), and that the blue-green shade is derived (the mean of two swatches of the 2D picture). A test
+    checks that no shipped 3D bench has both the dispenser and a strip.
+  - S2, recorded as a question: the 2D Teacher Studio's equipment list and the Studio assistant's search list 3D-only
+    catalogue items, now the strip too; filtering them is a 2D change.
+  - C1: the records now say questions 1 and 3 are settled, and name the real blocker below.
+- **Commits:** `52cf5ea` (shared code), `36aaecf` (model, viewer, dip), `b59c42c` (the part), `fadf8d9` (a test
+  correction), `1561cff` (records), `6ae8334` (Titration Curve Analysis checked, not built), `e1623d7` (S1, S3, C2,
+  C4), `44b4caa` (C1, C5 records).
+- **Fingerprints changed:** none. No shipped lab uses the atom; `golden/labs.json` kept every entry. Generated files
+  changed by their scripts, each by addition: the atom and role registries, `docs/atomic-steps.md`,
+  `src/studio3d/equipment3d/registry.json` and `modelCosts.json` (the strip), `public/techniques-3d/catalogue.json`,
+  `ph-paper-screen-3d.json` and `ph-paper-screen-titrant-3d.json`.
+- **Browser looks** (1536 x 864, each part opened alone as a one-part shared experiment, since a library part has no
+  route of its own): the acid's strip carried from the shelf to its white tile, then dipped, turns orange, and the
+  reading step shows the chart and "The strip: orange" (`renders/ANSWERS_2026-12-24_2a_ph_strip_on_tile.jpg`,
+  `renders/ANSWERS_2026-12-24_2b_ph_acid_read_orange.jpg`); the titrant's step names "the 0.100 M sodium hydroxide in
+  the beaker", and its strip, carried and dipped, turns purple, "The strip: purple"
+  (`renders/ANSWERS_2026-12-24_2c_ph_titrant_step.jpg`, `renders/ANSWERS_2026-12-24_2d_ph_titrant_read_purple.jpg`).
+  No page or console error. The titrant's dip was pressed on the step card's button.
+- **Not done:**
+  - Titration Curve Analysis in 3D, the second half of the request. `formal-ph-curve-3d` checks its model against
+    `formalPhVolumeContexts` (`src/runtime/titrationProcedure.ts`), which refuses `curve-unknown-acid` (CH3COOH at
+    0.099 M, Ka 1.753 × 10⁻⁵); its only weak-acid pairing is 0.08 M with Ka 1.8 × 10⁻⁵. Adding a pairing is shared
+    code outside the atom, so it is a question for Emil: A, add that one pairing (recommended; the 2D numbers,
+    equivalence 24.75 mL), or B, titrate the trial's own 0.08 M acid (equivalence 20.00 mL, numbers unlike the 2D
+    technique's). `plan/designs/gap-titration-curve-analysis.md`, "Checked 2026-12-25". It stays in `HELD_FROM_3D`.
+  - The chart's bands were read from search summaries of Save My Exams, the RSC and Wikipedia, not the pages, which
+    the session could not reach.
+  - The dispenser lid's swatches are not remade from the chart (no Blender in the session, and new swatch materials
+    are needed); the dispenser is kept off benches with a strip meanwhile.
+  - The hover tag reads "pH paper strip · empty" (the reading is apparatus state, not contents); the pad and the step
+    card show the colour.
+
+### 3. "Also build the calorimeter mixing part"
+
+- **Done:** Mix Two Solutions in a Calorimeter (`solution-mixing-practice`, preset `solution-mixing-3d`; G4), a variant
+  of Measure a Temperature Change on Dissolving made by the same code, on the runtime's reaction pour approved on
+  2026-12-15: the first solution measured and poured into the cup and read, the second measured in a cylinder of its
+  own and poured in to react, the highest temperature read, and the heat from both volumes. The Enthalpy of
+  Neutralization ships on it (39 steps, ΔH −55.7 kJ/mol from the automatic player), with nothing on its setup page,
+  a teacher note and an acceptance entry. No further shared code.
+- **The verifiers' fix (2026-12-25), C3:** the part told students to measure the base in the same cylinder that had
+  just held the acid, unrinsed; the film of acid would neutralise some base outside the cup. The second solution now
+  has its own cylinder job (`second-cylinder-1`), the step reads "Pour 1.00 M sodium hydroxide into the second
+  graduated cylinder up to the 50 mL line", the experiment's shelf has a second 100 mL graduated cylinder
+  (`graduated-cylinder-2`), and the teacher note's line about the unrinsed cylinder is gone.
+- **Commits:** `d9e0b19` (the part), `52c300d` (the experiment), `96a87fc` (records), `195e477` (C3).
+- **Fingerprints changed:** enthalpy-of-neutralization, new in `52c300d` (sha256 `d1a19379…`, endState `58c94298…`,
+  39 steps, 9 bench items), then changed by `195e477` because the bench gained the second cylinder: sha256
+  `5fad8f19…`, endState `c49812cd…`, 10 bench items, still 39 steps. No other fingerprint changed.
+- **Browser looks** (1536 x 864): the intro page and its teacher note, and the bench with the cup, stirrer and sink
+  (`renders/ANSWERS_2026-12-24_3a_enthalpy_intro_teacher.jpg`, `renders/ANSWERS_2026-12-24_3b_enthalpy_bench.jpg`,
+  taken before C3); after C3, the bench list shows "Graduated cylinder" and "Second graduated cylinder" on the upper
+  shelf (`renders/ANSWERS_2026-12-24_3c_enthalpy_second_cylinder.jpg`). No page or console error.
+- **Not done:** after mixing, the bench lists the cup as holding the acid and the base, not sodium chloride solution
+  (renaming the product needs the liquid pour to read a label, shared code not approved); the CODATA values behind the
+  rise are cited from memory (the NIST WebBook could not be reached); the Hess's law draft is not moved onto the part.
+
+### Checks (Emil's list B1), on `44b4caa`
+
+| Check | Result |
+|---|---|
+| `npx tsc -p tsconfig.app.json --noEmit` | exit 0 |
+| `npm run practice3d:check` | exit 0 |
+| `npm run c3d:check` | 30 of 30 experiments complete (exit 0) |
+| `npm run c3d:check -- --parts` | 408 ok, 8 FAIL: the base's same 8 small-cylinder offers; the titrant form's 5 rows ok |
+| `UPDATE_GOLDEN=1 npx vitest run ... goldenLabs.test.ts` | 4 passed; nothing changed after `195e477` |
+| `npm run registries:check`, `npm run capabilities:check`, `npm run c3d:costs:check` | exit 0 each |
+| `npx vitest run` on the 18 named 3D files | 18 passed, 312 tests |
+| `npx vitest run` on 18 files for what changed | 245 passed, 4 failed: the base's known 4 (below) |
+| `src/runtime/__tests__/runtime.test.ts` | 6 failed, 42 passed: the 6 known failures only |
+| `validate_equipment3d.py --pack 5` | PASS, 39 definitions, 2,580,800 bytes; `--only ph-paper-strip` PASS |
+| `compose-check.mjs` on `plan/designs/` | every draft, 0 problems |
+
+The 18 named 3D files: acceptance, catalogue, connections, experimentDocument, goldenLabs, home, lab3d, library,
+milestoneB, shelfRoutes, share, formula, chemistry, teacherNotes, experimentEdits, specialise, autoPlayActions and
+sharedRuntimeAdditions (`src/studio3d/__tests__`). The 18 for what changed: phPaperScreen (new), cycle09Titration,
+endpointPhRuntime, titrationProcedure, seriesReadingTolerance, reactionPour, handWarmerRuntime, handWarmerInquiry and
+handWarmerCalculations (`src/runtime`); atomRegistry, bundledCatalogPolicy, titrationModels and validation
+(`src/domain`); registries and visualCatalog (`src/equipment`); modelAbilities, equipment3dRegistry and handWarmer
+(`src/studio3d`). Their 4 failures are the ones the verifiers' runs found on the base, `07191f4`, too, and none
+touches the changed code: atomRegistry 1 (the liquid-inventory
+owner `sample-bottle-1l`), visualCatalog 1 (`chromatography-chamber-open.svg`), modelAbilities 2 (the fume hood's and
+the permanent marker's abilities). The new and changed test files this round: `phPaperScreen.test.ts`,
+`sharedRuntimeAdditions.test.ts`, catalogue, acceptance, lab3d and experimentEdits, all passing.
