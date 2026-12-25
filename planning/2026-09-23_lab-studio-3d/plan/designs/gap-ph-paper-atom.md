@@ -130,13 +130,21 @@ indigo and purple. The shades are taken from it, so the 3D chart looks like the 
 blue-green, so that band's shade, `#3c7f61`, is derived, not taken from any source: it is the mean of the picture's
 green and blue swatches. Its indigo swatch is not used.
 
-The other is the lid of the 3D pH paper dispenser (`ph-paper`, `tools/blender/equipment/ph_paper.py`, S19): six
+The other was the lid of the 3D pH paper dispenser (`ph-paper`, `tools/blender/equipment/ph_paper.py`, S19): six
 numbered swatches for pH 1, 3, 5, 7, 9 and 11, in the nearest colours the viewer's materials had (`Pencil eraser`,
-`Pencil cedar`, `Pencil lacquer yellow`, `Pipette pump green`, `Blue PVC hose`, `Blue print ink`). It is an
-approximation, and it differs from this chart at pH 9: blue on the lid, blue-green here. So the two charts must not
-be seen side by side: until a model package remakes the lid's swatches from `UNIVERSAL_INDICATOR_BANDS`, no shipped
-bench has both the dispenser and a strip (`sharedRuntimeAdditions.test.ts` checks every 3D technique and lab file).
-The lid was not remade on 2026-12-25: that needs new swatch materials and Blender, which that session did not have.
+`Pencil cedar`, `Pencil lacquer yellow`, `Pipette pump green`, `Blue PVC hose`, `Blue print ink`). It was an
+approximation, and it differed from this chart at pH 9: blue on the lid, blue-green here. Until the lid was remade,
+no shipped bench had both the dispenser and a strip (a test in `sharedRuntimeAdditions.test.ts`).
+
+**Remade 2026-12-25 (the verifiers' C4).** The lid now prints this chart: a swatch for each whole pH from 0 to 14
+with its number, as the step card lays it out, each in its band's shade. The generator copies the bands
+(`BANDS` in `ph_paper.py`, with a comment naming `UNIVERSAL_INDICATOR_BANDS`); each band's swatches are one mesh in
+its own print material, `pH chart red` to `pH chart purple` (`viewerMaterials.json`, role `print`, which keeps the
+model's shade), made by `chart_swatch` in `tools/blender/labeq/materials.py` from the sRGB shade converted to linear.
+`src/studio3d/__tests__/phPaperLid.test.ts` holds the copy to `UNIVERSAL_INDICATOR_BANDS` and the packed model's
+swatch colours and layout to the copy, so a change to the chart fails that test until the model is rebuilt. The
+chart is a printed fact of the dispenser, not contents. With one chart in the 3D player, the test that kept the
+dispenser and a strip off the same bench is gone.
 
 ## The tolerance
 

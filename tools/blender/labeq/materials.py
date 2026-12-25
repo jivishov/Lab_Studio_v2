@@ -228,6 +228,33 @@ def _flame(name, colour, alpha):
     return m
 
 
+def srgb_to_linear(hex_colour):
+    """An sRGB shade written '#rrggbb', as the linear RGBA that Principled Base Color and glTF's baseColorFactor hold."""
+    channels = [int(hex_colour.lstrip('#')[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+    return tuple(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels) + (1.0,)
+
+
+def chart_swatch(name, srgb_hex):
+    """A printed swatch of a reference chart, in the shade the model's module copies from the chart it prints (the pH
+    paper dispenser's lid, 2026-12-25: `UNIVERSAL_INDICATOR_BANDS` in src/domain/universalIndicator.ts). The shade is a
+    true printed fact of the item, never contents. The name must be in viewerMaterials.json with the `print` role, which
+    keeps the model's own colour in the viewer, and must not be a library material."""
+    with open(VIEWER_MATERIALS_PATH, encoding='utf-8') as fh:
+        role = json.load(fh)['materials'].get(name, {}).get('role')
+    if role != 'print':
+        raise ValueError(f'Chart swatch "{name}" must be in viewerMaterials.json with the print role')
+    if name in _FACTORIES:
+        raise ValueError(f'Chart swatch "{name}" is a library material')
+    colour = srgb_to_linear(srgb_hex)
+    existing = bpy.data.materials.get(name)
+    if existing is not None:
+        made = existing.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value
+        if any(abs(a - b) > 1e-6 for a, b in zip(made, colour)):
+            raise ValueError(f'Chart swatch "{name}" was already made in another shade')
+        return existing
+    return principled(name, **{'Base Color': colour, 'Roughness': 0.5})
+
+
 def material(name):
     """The named model material, created once per scene. Refuses names the viewer lacks."""
     allowed = viewer_material_names()

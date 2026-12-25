@@ -608,12 +608,12 @@
     {
       "id": "ph-paper",
       "file": "ph-paper.glb",
-      "triangles": 1881,
-      "draws": 14,
-      "vertices": 1874,
-      "materials": 10,
+      "triangles": 4213,
+      "draws": 15,
+      "vertices": 4305,
+      "materials": 12,
       "textures": 0,
-      "bytes": 25728
+      "bytes": 39012
     },
     {
       "id": "ph-paper-strip",

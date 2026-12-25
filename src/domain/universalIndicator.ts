@@ -21,10 +21,11 @@
  * 481, 596 and 826; y 240 to 300). The picture has no blue-green, so that band's shade is derived, not taken from a
  * source: the mean of the picture's green and blue. Its indigo swatch (x 711) is not used.
  *
- * The 2D picture is not the repository's only chart: the 3D pH paper dispenser's lid (`tools/blender/equipment/
- * ph_paper.py`) prints an approximate one for pH 1, 3, 5, 7, 9 and 11 in the viewer's nearest colours, which shows
- * pH 9 blue, not blue-green. Until its swatches are remade from these bands, no 3D bench has both (the design note,
- * "The colour chart and its sources").
+ * The 3D pH paper dispenser's lid (`tools/blender/equipment/ph_paper.py`) prints this chart too: a swatch for each whole
+ * pH from 0 to 14 in these bands' shades, which its generator copies (remade 2026-12-25, the verifiers' C4; until then
+ * the lid had an approximate chart that showed pH 9 blue). `src/studio3d/__tests__/phPaperLid.test.ts` holds the copy
+ * and the packed model to these bands, so a change here needs the model rebuilt (the design note, "The colour chart
+ * and its sources").
  */
 export interface UniversalIndicatorBand {
   /** The lowest and highest whole pH the band covers, both included. */

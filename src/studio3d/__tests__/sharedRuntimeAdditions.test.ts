@@ -1,5 +1,3 @@
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { resolveLiquidStyle } from "../../equipment/liquidRendering/styles";
 import { resolveSolidStyle } from "../../equipment/solidRendering";
@@ -137,31 +135,6 @@ describe("the pH paper atom (Emil, 2026-12-24): each form of the screen reads th
     const end = autoPlay(part);
     expect(end.completes).toBe(true);
     expect(end.state.apparatusStates?.[String(dip.parameters.sourceInstanceId)]).toEqual({ phPaperReading: reading, phPaperDippedIn: beaker.id });
-  });
-
-  it("puts no strip on a bench with the dispenser, whose lid's older chart shows pH 9 blue, not the strip's blue-green", () => {
-    // The verifiers' C4 of 2026-12-25: the dispenser's lid (`tools/blender/equipment/ph_paper.py`) prints six swatches
-    // in the viewer's nearest colours, made before `src/domain/universalIndicator.ts`; until a model package remakes
-    // them from that chart, no shipped bench shows both charts.
-    const root = join(process.cwd(), "public");
-    const kinds = (value: unknown, found = new Set<string>()): Set<string> => {
-      if (Array.isArray(value)) value.forEach((entry) => kinds(entry, found));
-      else if (value && typeof value === "object") {
-        for (const [key, entry] of Object.entries(value)) {
-          if (key === "definitionId" && typeof entry === "string") found.add(entry);
-          else kinds(entry, found);
-        }
-      }
-      return found;
-    };
-    const both = ["techniques-3d", "labs-3d"].flatMap((folder) => readdirSync(join(root, folder))
-      .filter((file) => file.endsWith(".json"))
-      .filter((file) => {
-        const found = kinds(JSON.parse(readFileSync(join(root, folder, file), "utf8")));
-        return found.has("ph-paper") && found.has("ph-paper-strip");
-      })
-      .map((file) => `${folder}/${file}`));
-    expect(both).toEqual([]);
   });
 
   it("offers the strip in the 3D Studio's equipment lists, though the catalogue 2D lists leaves it out", () => {

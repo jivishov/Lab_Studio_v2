@@ -49,18 +49,20 @@
         22.7
       ]
     },
-    "triangles": 1881,
+    "triangles": 4213,
     "materials": [
       "Black print ink",
-      "Blue PVC hose",
-      "Blue print ink",
       "Display glass",
       "Instrument housing dark grey",
-      "Pencil cedar",
-      "Pencil eraser",
       "Pencil lacquer yellow",
-      "Pipette pump green",
-      "Polypropylene rack white"
+      "Polypropylene rack white",
+      "pH chart blue",
+      "pH chart blue-green",
+      "pH chart green",
+      "pH chart orange",
+      "pH chart purple",
+      "pH chart red",
+      "pH chart yellow"
     ],
     "scenery": false
   },
@@ -68,7 +70,7 @@
     "blender": "5.2.2",
     "generator": "tools/blender/equipment/ph_paper.py",
     "library": "tools/blender/labeq",
-    "sourceHash": "6f43a0c90d0e67c6b70c883deb5940e54295d32d50ba65484a62dd5d219acd64",
+    "sourceHash": "c7c2089d86bc3f0210d4867f5ccccd67aee26fc5c90799002378ffeabbce4b4a",
     "markingFont": {
       "family": "Inter",
       "file": "datafiles/fonts/Inter.woff2 (shipped with Blender)",
