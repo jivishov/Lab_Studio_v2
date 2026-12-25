@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { resolveLiquidStyle } from "../../equipment/liquidRendering/styles";
 import { resolveSolidStyle } from "../../equipment/solidRendering";
@@ -109,4 +111,50 @@ describe("G4: the enthalpy of neutralization pours its base in to react", () => 
     expect(value("enthalpy--calculated-result")).toBeCloseTo(-value("neutralize--reaction-heat")! / 50, 6);
     expect(value("enthalpy--calculated-result")).toBeCloseTo(-55.69, 2);
   }, 60_000);
+});
+
+describe("the pH paper atom (Emil, 2026-12-24): each form of the screen reads the solution its beaker starts with", () => {
+  // The verifiers' S1, S3 and C2 of 2026-12-25: the strip shows the model's pH for one of its solutions, so which one
+  // and what the beaker starts holding are fixed together in each form, and neither is a teacher's setting.
+  it.each([
+    ["ph-paper-screen-3d", "analyte", "Unknown acid", 3],
+    ["ph-paper-screen-titrant-3d", "titrant", "0.100 M sodium hydroxide", 13],
+  ])("%s dips into the %s, labelled %s, and reads %i", async (id, solution, label, reading) => {
+    const part = (await readPublic("techniques-3d", `${id}.json`)) as Parameters<typeof autoPlay>[0] & {
+      composition?: { configurationSlots?: unknown[] };
+    };
+    expect(part.composition?.configurationSlots ?? []).toEqual([]);
+    const dip = part.actions.find((action) => action.parameters.benchOperation === "dip-ph-paper")!;
+    expect(dip.parameters.phModelSolution).toBe(solution);
+    const beaker = getInitialEquipment(part).find((instance) => instance.id === dip.parameters.vesselInstanceId)!;
+    expect(beaker.contents.label).toBe(label);
+    const end = autoPlay(part);
+    expect(end.completes).toBe(true);
+    expect(end.state.apparatusStates?.[String(dip.parameters.sourceInstanceId)]).toEqual({ phPaperReading: reading, phPaperDippedIn: beaker.id });
+  });
+
+  it("puts no strip on a bench with the dispenser, whose lid's older chart shows pH 9 blue, not the strip's blue-green", () => {
+    // The verifiers' C4 of 2026-12-25: the dispenser's lid (`tools/blender/equipment/ph_paper.py`) prints six swatches
+    // in the viewer's nearest colours, made before `src/domain/universalIndicator.ts`; until a model package remakes
+    // them from that chart, no shipped bench shows both charts.
+    const root = join(process.cwd(), "public");
+    const kinds = (value: unknown, found = new Set<string>()): Set<string> => {
+      if (Array.isArray(value)) value.forEach((entry) => kinds(entry, found));
+      else if (value && typeof value === "object") {
+        for (const [key, entry] of Object.entries(value)) {
+          if (key === "definitionId" && typeof entry === "string") found.add(entry);
+          else kinds(entry, found);
+        }
+      }
+      return found;
+    };
+    const both = ["techniques-3d", "labs-3d"].flatMap((folder) => readdirSync(join(root, folder))
+      .filter((file) => file.endsWith(".json"))
+      .filter((file) => {
+        const found = kinds(JSON.parse(readFileSync(join(root, folder, file), "utf8")));
+        return found.has("ph-paper") && found.has("ph-paper-strip");
+      })
+      .map((file) => `${folder}/${file}`));
+    expect(both).toEqual([]);
+  });
 });

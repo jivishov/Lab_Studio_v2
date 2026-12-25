@@ -112,6 +112,8 @@ describe("the parts library", () => {
       "solution-mixing generic",
       // The answers of 2026-12-24, item 2: Screen a Solution with pH Paper.
       "ph-paper-screen generic",
+      // The verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper.
+      "ph-paper-screen-titrant generic",
     ]);
     // A part not yet generic has nothing to choose.
     for (const part of catalogue.parts.filter((entry) => !entry.generic)) {
@@ -188,8 +190,9 @@ describe("the parts library", () => {
     // and Read its Volume. S24-parts-2 (2026-12-14) two: Heat a Solid to Constant Mass's default and its preset; and
     // one: Cool an Equilibrium Mixture's default. The answers of 2026-12-15 one: Measure Out a Prepared Stock's default.
     // The answers of 2026-12-24 two: Mix Two Solutions in a Calorimeter's default and its preset; and one, item 2:
-    // Screen a Solution with pH Paper's default.
-    expect(techniques).toHaveLength(91);
+    // Screen a Solution with pH Paper's default. The verifiers' S3 and C2 of 2026-12-25 one: Screen the Titrant with
+    // pH Paper's default.
+    expect(techniques).toHaveLength(92);
     for (const entry of techniques) {
       const shipped = await text("techniques-3d", entry.file);
       expect(asFile(await resolvePart(catalogue, entry.id, {})), entry.id).toBe(shipped);

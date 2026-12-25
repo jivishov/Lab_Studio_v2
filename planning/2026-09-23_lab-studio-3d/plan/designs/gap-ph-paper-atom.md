@@ -80,9 +80,23 @@ that pH as a whole number. It is a screen: a rough pH before a measurement, not 
    titration family; `scripts/practice3d/parts/phPaperScreen.mjs`): a fresh strip on the shelf and a 100 mL beaker on
    the bench with a 25 mL portion of the solution (Titration Curve Analysis's `analyteVolumeMl`); dip, then read and
    record. Its defaults are Titration Curve Analysis's acid, with a copy of that technique's model,
-   `curve-unknown-acid`; the setting `phModelSolution` says whether the vessel holds the titration's analyte or its
-   titrant. The vessel can be any of the role's beakers and Erlenmeyer flasks; the test tube is in the role but not
-   offered here, since it holds 20 mL and the portion is 25 mL.
+   `curve-unknown-acid`. The vessel can be any of the role's beakers and Erlenmeyer flasks; the test tube is in the
+   role but not offered here, since it holds 20 mL and the portion is 25 mL.
+
+   *Changed 2026-12-25 (the verifiers' S1, S3 and C2).* The part first had a teacher's setting, `phModelSolution`,
+   for which of the model's solutions the vessel holds, apart from the vessel's contents. It took any text, though
+   only "analyte" and "titrant" build (S1), and nothing tied it to what the beaker holds: set to "titrant" with the
+   default contents, the strip turned purple (pH 13) in a beaker labelled "Unknown acid" (S3, C2). The strip shows the
+   model's pH for one of its solutions, never the pH of the contents' label, so the two are now chosen together: the
+   part is made in two forms by one function, `phPaperScreenPart` in `phPaperScreen.mjs`, and neither has the
+   setting. Screen a Solution with pH Paper (`ph-paper-screen-3d`) reads the model's analyte, its beaker starting
+   with the unknown acid; Screen the Titrant with pH Paper (`ph-paper-screen-titrant-3d`, part
+   `ph-paper-screen-titrant`, `phPaperScreenTitrant.mjs`) reads its titrant, its beaker starting with 0.100 M sodium
+   hydroxide (the model's `titrantMolarityM`; the 2D technique's bottle, "0.100 M NaOH", 0.1 M). A teacher can still
+   rename a beaker's contents, so each form's material label and description say that the vessel must hold that
+   solution of the bound model. Titration Curve Analysis screens its acid with the first and its base with the
+   second. No shared code changed for this: the dip's `phModelSolution` is now a fixed word in each form's step,
+   which the validation already took.
 
 ## The colour chart and its sources
 
@@ -107,12 +121,22 @@ unit; `www.savemyexams.com` could not be reached from that session either.
 So the chart is: red 0–2, orange 3–4, yellow 5–6, green 7, blue-green 8–9, blue 10–12, purple 13–14 (the last from
 the RSC and Wikipedia, since the Save My Exams table ends at 12).
 
-The repository has no table of indicator colours. Its one chart is the 2D pH paper picture,
+The repository had no table of indicator colours, but it had two charts (corrected 2026-12-25, the verifiers' C4;
+this paragraph first said the 2D picture was the only one). One is the 2D pH paper picture,
 `public/assets/equipment-realistic/v1/ph-paper.png`: seven unnumbered swatches, red, orange, yellow, green, blue,
 indigo and purple. The shades are taken from it, so the 3D chart looks like the 2D one: each the mean colour of a
 40 × 60 pixel box in the middle of its swatch (x centres 138, 251, 366, 481, 596, 711 and 826, y 240 to 300). Red
 `#cd1e33`, orange `#ec740c`, yellow `#f4c40c`, green `#4fa92b`, blue `#295497`, purple `#663e76`. The picture has no
-blue-green, so that band is the mean of the green and blue swatches, `#3c7f61`; its indigo swatch is not used.
+blue-green, so that band's shade, `#3c7f61`, is derived, not taken from any source: it is the mean of the picture's
+green and blue swatches. Its indigo swatch is not used.
+
+The other is the lid of the 3D pH paper dispenser (`ph-paper`, `tools/blender/equipment/ph_paper.py`, S19): six
+numbered swatches for pH 1, 3, 5, 7, 9 and 11, in the nearest colours the viewer's materials had (`Pencil eraser`,
+`Pencil cedar`, `Pencil lacquer yellow`, `Pipette pump green`, `Blue PVC hose`, `Blue print ink`). It is an
+approximation, and it differs from this chart at pH 9: blue on the lid, blue-green here. So the two charts must not
+be seen side by side: until a model package remakes the lid's swatches from `UNIVERSAL_INDICATOR_BANDS`, no shipped
+bench has both the dispenser and a strip (`sharedRuntimeAdditions.test.ts` checks every 3D technique and lab file).
+The lid was not remade on 2026-12-25: that needs new swatch materials and Blender, which that session did not have.
 
 ## The tolerance
 
@@ -138,6 +162,17 @@ for the base (purple; 12 is the blue swatch next to it).
 6. `src/runtime/reducer.ts`: the dip in the bench-operation handler (which is now also given the definition, to find
    the model), and the reading check in the record handler.
 7. `src/equipment/catalog.ts`: `ph-paper-strip`, 3D only.
+
+   *Found 2026-12-25 (the verifiers' S2).* "3D only" keeps the strip out of the 2D catalogue's pictures and its
+   compatibility baseline, but not out of every 2D list. The 2D Teacher Studio's "Equipment catalog" list
+   (`src/studio/TeacherStudio.tsx`) and the Studio assistant's equipment search (`src/assistant/studioPageAdapter.ts`)
+   list every catalogue entry without reading `threeDOnly`, so they now offer "pH paper strip", which has no 2D
+   picture. (The 2D node inspector's snap-zone list, `src/studio/NodeInspector.tsx`, also reads the whole catalogue
+   when no target is set, but the strip has no snap zone, so it adds nothing there.) The earlier 3D-only items, the
+   10 mL cylinder (`9d816dd`), the 125 mL Erlenmeyer flask (`9b83e15`) and the 100 mL beaker, are offered there
+   already, so this extends a known exposure rather than starting one. Filtering `threeDOnly` there is a 2D change,
+   which is not approved, so it is a question for Emil: should those lists leave out 3D-only items? That would hide
+   the earlier three too.
 
 Nothing changes for a step without these settings: the bench operations already shipped do what they did, and every
 record step without `phPaperInstanceId` is checked as before.

@@ -18,8 +18,13 @@
  *
  * The shades are the repository's own 2D pH paper chart (`public/assets/equipment-realistic/v1/ph-paper.png`, seven
  * unnumbered swatches): each the mean colour of a 40 × 60 px box in the middle of its swatch (x centres 138, 251, 366,
- * 481, 596 and 826; y 240 to 300). The picture has no blue-green, so that band is the mean of its green and blue; its
- * indigo swatch (x 711) is not used.
+ * 481, 596 and 826; y 240 to 300). The picture has no blue-green, so that band's shade is derived, not taken from a
+ * source: the mean of the picture's green and blue. Its indigo swatch (x 711) is not used.
+ *
+ * The 2D picture is not the repository's only chart: the 3D pH paper dispenser's lid (`tools/blender/equipment/
+ * ph_paper.py`) prints an approximate one for pH 1, 3, 5, 7, 9 and 11 in the viewer's nearest colours, which shows
+ * pH 9 blue, not blue-green. Until its swatches are remade from these bands, no 3D bench has both (the design note,
+ * "The colour chart and its sources").
  */
 export interface UniversalIndicatorBand {
   /** The lowest and highest whole pH the band covers, both included. */

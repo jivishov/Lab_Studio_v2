@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "catalogue-fnv1a-32c12cac",
+  "version": "catalogue-fnv1a-92e6fdf9",
   "parts": [
     {
       "schemaVersion": 1,
@@ -12843,7 +12843,7 @@
       "id": "ph-paper-screen",
       "generic": true,
       "title": "Screen a Solution with pH Paper",
-      "description": "Dip a fresh strip of universal indicator paper into a portion of a solution, then read its colour against the chart and record the pH as a whole number.",
+      "description": "Dip a fresh strip of universal indicator paper into a portion of the titration's analyte, then read its colour against the chart and record the pH as a whole number. The strip shows the pH the titration model gives its analyte, so the vessel must hold that solution.",
       "family": "titration",
       "basedOn": "titration-curve-analysis",
       "techniqueId": "ph-paper-screen-3d",
@@ -12875,7 +12875,7 @@
       "materials": [
         {
           "id": "solution",
-          "label": "the solution screened",
+          "label": "the titration's analyte, the solution screened (the strip shows the model's pH for it)",
           "type": "contents",
           "accepts": [
             "liquid",
@@ -12895,15 +12895,88 @@
           ]
         }
       ],
-      "settings": [
+      "settings": [],
+      "needs": [],
+      "results": [
         {
-          "slot": "phModelSolution",
-          "label": "Which of the titration's solutions the vessel holds",
-          "help": "analyte (the solution titrated, here the unknown acid) or titrant (the solution in the burette, here the sodium hydroxide). The strip shows the pH the titration model gives that solution, read to a whole pH unit.",
-          "valueType": "string",
-          "defaultValue": "analyte"
+          "name": "ph-paper-reading",
+          "kind": "measurement",
+          "unit": "pH",
+          "label": "the pH read off the strip, a whole number",
+          "actionId": "read-strip"
         }
       ],
+      "handsOn": {},
+      "capacity": [],
+      "values": {},
+      "presets": [],
+      "templates": {
+        "initialState/equipment/#screen-beaker-1/label": "{{material.solution}}",
+        "process/nodes/#dip-strip-node/description": "Hold a fresh {{item.ph-paper-strip-1}} by one end and dip the other end briefly into the {{item.screen-beaker-1}} in the {{noun.screen-beaker-1}}. Lay the strip on the white tile; use a new strip for each solution."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "ph-paper-screen-titrant",
+      "generic": true,
+      "title": "Screen the Titrant with pH Paper",
+      "description": "Dip a fresh strip of universal indicator paper into a portion of the titration's titrant, then read its colour against the chart and record the pH as a whole number. The strip shows the pH the titration model gives its titrant, so the vessel must hold that solution.",
+      "family": "titration",
+      "basedOn": "titration-curve-analysis",
+      "techniqueId": "ph-paper-screen-titrant-3d",
+      "file": "ph-paper-screen-titrant-3d.json",
+      "composable": true,
+      "jobs": [
+        {
+          "itemId": "ph-paper-strip-1",
+          "label": "the strip of pH paper",
+          "kind": "ph-paper-strip",
+          "allowedKinds": [
+            "ph-paper-strip"
+          ]
+        },
+        {
+          "itemId": "screen-beaker-1",
+          "label": "the vessel holding the portion of titrant screened",
+          "kind": "beaker-100ml",
+          "allowedKinds": [
+            "beaker-100ml",
+            "beaker-150ml",
+            "beaker-250ml",
+            "erlenmeyer-flask-125ml",
+            "erlenmeyer-flask-250ml"
+          ]
+        }
+      ],
+      "words": [],
+      "materials": [
+        {
+          "id": "solution",
+          "label": "the titration's titrant, the solution screened (the strip shows the model's pH for it)",
+          "type": "contents",
+          "accepts": [
+            "liquid",
+            "solution"
+          ],
+          "defaultValue": {
+            "kind": "solution",
+            "label": "0.100 M sodium hydroxide",
+            "solutes": [],
+            "contamination": [],
+            "wetState": "wet",
+            "visualState": "clear-liquid",
+            "volumeMl": 25,
+            "concentration": {
+              "value": 0.1,
+              "unit": "M"
+            }
+          },
+          "items": [
+            "screen-beaker-1"
+          ]
+        }
+      ],
+      "settings": [],
       "needs": [],
       "results": [
         {

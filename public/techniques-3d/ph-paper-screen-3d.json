@@ -51,7 +51,7 @@
         "vesselDefinitionId": "beaker-100ml",
         "vesselInstanceId": "screen-beaker-1",
         "titrationModelId": "curve-unknown-acid",
-        "phModelSolution": "{{config.phModelSolution}}",
+        "phModelSolution": "analyte",
         "tag": "ph-paper-dipped"
       },
       "prerequisites": [],
@@ -294,14 +294,7 @@
         "required": true
       }
     ],
-    "configurationSlots": [
-      {
-        "id": "phModelSolution",
-        "valueType": "string",
-        "required": true,
-        "defaultValue": "analyte"
-      }
-    ],
+    "configurationSlots": [],
     "approvalGates": [],
     "variants": [],
     "evidenceOutputs": [

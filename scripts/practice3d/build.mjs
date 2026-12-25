@@ -119,6 +119,9 @@ const TWINS = [
   // The answers of 2026-12-24, item 2: Screen a Solution with pH Paper, on the pH paper atom (plan/designs/gap-ph-paper-atom.md),
   // the pH paper screen Titration Curve Analysis makes before its curve run.
   { module: "./parts/phPaperScreen.mjs", basedOn: "titration-curve-analysis" },
+  // The verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper, the same steps read from the model's
+  // titrant, with the beaker starting with it.
+  { module: "./parts/phPaperScreenTitrant.mjs", basedOn: "titration-curve-analysis" },
 ];
 
 /**

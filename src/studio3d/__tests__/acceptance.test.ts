@@ -793,6 +793,14 @@ const PARTS: Record<string, ExpectedPart> = {
     "screen-beaker-1 as erlenmeyer-flask-125ml",
     "screen-beaker-1 as erlenmeyer-flask-250ml",
   ], "completes in 2 steps", []),
+  // The verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper, the same steps with the strip read from
+  // the model's titrant and the beaker starting with it, offered the same vessels.
+  ...eachKind("ok", "Screen the Titrant with pH Paper", "ph-paper-screen-titrant-3d", [
+    "screen-beaker-1 as beaker-150ml",
+    "screen-beaker-1 as beaker-250ml",
+    "screen-beaker-1 as erlenmeyer-flask-125ml",
+    "screen-beaker-1 as erlenmeyer-flask-250ml",
+  ], "completes in 2 steps", []),
 };
 
 const idOf = (subject: JudgedSubject): string => /\(([^()]+)\)$/.exec(subject.name)![1];

@@ -263,10 +263,11 @@ describe("steps without the settings are unchanged", () => {
     const folders = ["public/techniques", "public/labs", "public/techniques-3d", "public/labs-3d"];
     const offending: string[] = [];
     for (const folder of folders) {
-      // The parts library's list (`catalogue.json`) is no step: it names the part's setting, `phModelSolution`.
-      for (const file of readdirSync(join(root, folder)).filter((name) => name.endsWith(".json") && `${folder}/${name}` !== "public/techniques-3d/catalogue.json")) {
+      for (const file of readdirSync(join(root, folder)).filter((name) => name.endsWith(".json"))) {
         const text = readFileSync(join(root, folder, file), "utf8");
-        // The part built on the atom (Screen a Solution with pH Paper) is the one 3D file that uses it.
+        // The part built on the atom, in its two forms (Screen a Solution with pH Paper, Screen the Titrant with pH
+        // Paper), is the only 3D content that uses it. The parts library's list names neither setting, since the
+        // solution screened is each form's own and no teacher's setting (the verifiers' S1 and S3 of 2026-12-25).
         if (/"(?:benchOperation": "dip-ph-paper|phPaperInstanceId|phModelSolution)"/.test(text) && !file.startsWith("ph-paper-screen")) offending.push(`${folder}/${file}`);
       }
     }

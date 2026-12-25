@@ -388,7 +388,9 @@ describe("The parts library in experiment mode", () => {
         // S24-parts-1 (2026-12-14): Standardize a Titrant against a Weighed Solid.
         "weighed-standard-titration-3d",
         // The answers of 2026-12-24, item 2: Screen a Solution with pH Paper.
-        "ph-paper-screen-3d"]],
+        "ph-paper-screen-3d",
+        // The verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper.
+        "ph-paper-screen-titrant-3d"]],
       // The qualitative tests pack (S19, 2026-11-25).
       ["Qualitative analysis", ["water-test-3d", "solvent-test-3d", "dry-test-3d", "property-test-3d"]],
       // The extraction and recovery pack (S19 pack 7, 2026-11-26).
@@ -983,8 +985,9 @@ describe("Experiment mode's equipment choices and result connections", () => {
     // Equilibrium Mixture's: the bottle, the cylinder and the beaker. The answers of 2026-12-24 (item 3): Mix Two
     // Solutions in a Calorimeter added 7, 2 with a choice: the two solutions' bottles. Its cylinder is the 100 mL one
     // only, since the 10 and 25 mL ones cannot hold its 50 mL. Item 2: Screen a Solution with pH Paper added 2, 1 with a
-    // choice: the vessel of the portion screened (a beaker or an Erlenmeyer flask); the strip is the strip.
-    expect(jobsWithChoice(catalogue)).toEqual({ choice: 131, all: 336 });
+    // choice: the vessel of the portion screened (a beaker or an Erlenmeyer flask); the strip is the strip. The
+    // verifiers' S3 and C2 of 2026-12-25: Screen the Titrant with pH Paper added the same 2, 1 with a choice.
+    expect(jobsWithChoice(catalogue)).toEqual({ choice: 132, all: 338 });
   });
 
   it("sets what a vessel starts with, only as a liquid look the Studio can draw, and writes it onto the vessels the part fills", async () => {
