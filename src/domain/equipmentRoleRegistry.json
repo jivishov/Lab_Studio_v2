@@ -1405,6 +1405,37 @@
         "lab-sink"
       ],
       "rationale": "Investigation 3 FD-12 pours the filtrate down the drain, through the configured disposal (S-07). The 3D practice of Dry and Weigh uses a sink at the bench edge (decided by the teacher on 2026-10-05, Pack 2 decision 8)."
+    },
+    {
+      "id": "dipped-ph-paper-strip",
+      "label": "Strip of pH paper dipped into a solution",
+      "kind": "tool",
+      "constraints": {
+        "readsQuantity": "pH",
+        "requiresAqueousSample": true,
+        "singleUse": true
+      },
+      "allowedEquipmentIds": [
+        "ph-paper-strip"
+      ],
+      "rationale": "One strip of universal indicator paper, dipped once and kept to be read against the chart. Separate from ph-indicator-medium, the dispenser whose display shows a teacher-prepared reading. Decided by the teacher on 2026-12-24 (Lab Studio 3D, the pH paper atom); K-04 reads pH paper against an aqueous solution."
+    },
+    {
+      "id": "ph-screen-vessel",
+      "label": "Vessel holding a portion of solution screened with pH paper",
+      "kind": "vessel",
+      "constraints": {
+        "holdsPortionNotStock": true
+      },
+      "allowedEquipmentIds": [
+        "beaker-100ml",
+        "beaker-150ml",
+        "beaker-250ml",
+        "erlenmeyer-flask-125ml",
+        "erlenmeyer-flask-250ml",
+        "test-tube"
+      ],
+      "rationale": "A small portion of the solution is screened in its own vessel, so the paper never contaminates the stock bottle. Decided by the teacher on 2026-12-24 (Lab Studio 3D, the pH paper atom)."
     }
   ]
 }

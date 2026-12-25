@@ -721,6 +721,14 @@ export const v1EquipmentCatalog: EquipmentDefinition[] = [
     "measurable",
     "recordable",
   ], 0, 0, ["empty", "liquid", "solution"]),
+  // Made for the 3D player only (the pH paper atom, approved by Emil on 2026-12-24): a 3D model, no 2D picture. One
+  // strip of universal indicator paper, torn off before the lab; single-use, it keeps the colour of the solution it was
+  // dipped in. `ph-paper` is the dispenser box, whose display shows a teacher-prepared reading.
+  equipment("ph-paper-strip", "pH paper strip", "measurement", [
+    "draggable",
+    "measurable",
+    "recordable",
+  ], 0, 0, ["empty"], [], { threeDOnly: true }),
   equipment("permanent-marker", "Permanent marker", "tool", ["draggable", "recordable"], 0, 0, [
     "empty",
   ]),

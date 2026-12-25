@@ -392,5 +392,52 @@
       }
     ],
     "contentExamples": []
+  },
+  {
+    "id": "atom.observe.dip-ph-paper-strip",
+    "family": "qualitative-analysis",
+    "documentationLabel": "Dip a strip of universal indicator paper into a solution",
+    "verb": "observe",
+    "allowedInteractionTypes": [
+      "recordNotebook"
+    ],
+    "effectContract": {
+      "classes": [
+        "apparatus-material-instrument-state",
+        "evidence-recording"
+      ],
+      "targets": [
+        {
+          "domain": "equipment"
+        },
+        {
+          "domain": "material"
+        },
+        {
+          "domain": "evidence"
+        }
+      ]
+    },
+    "requiredRoles": [
+      "dipped-ph-paper-strip",
+      "ph-screen-vessel"
+    ],
+    "optionalRoles": [],
+    "proceduralConstraints": [
+      "The end of a fresh strip is dipped once into a small portion of the solution, never into the stock bottle; the strip keeps that colour and is not used again.",
+      "The strip's colour is the whole pH the step's acid-base titration model gives the solution (src/domain/titrationModels.ts), on the universal indicator chart of src/domain/universalIndicator.ts. The solution is not changed.",
+      "The student reads the colour against the chart in a following record step; the notebook entry of the dip gives no number.",
+      "Decided by the teacher on 2026-12-24 (Lab Studio 3D, the pH paper atom, to screen Titration Curve Analysis's acid and base); K-04 is the source row that reads pH paper against an aqueous solution."
+    ],
+    "evidence": "a dipped strip showing the solution's colour on the universal indicator chart",
+    "sourceExamples": [
+      {
+        "sourceFile": "bonding-in-unknown-solids_2026-07-27.md",
+        "sourceTable": "phase",
+        "step": "K-04",
+        "basis": "M"
+      }
+    ],
+    "contentExamples": []
   }
 ]

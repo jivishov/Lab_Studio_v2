@@ -153,5 +153,19 @@
       "rubber-stopper-set"
     ],
     "rationale": "A stopper seated in a volumetric flask or test tube before its contents are mixed by inversion. Decided by the teacher on 2026-10-02 (Pack 1 atomization); no dated plan states this step, so no source example is cited."
+  },
+  {
+    "id": "dipped-ph-paper-strip",
+    "label": "Strip of pH paper dipped into a solution",
+    "kind": "tool",
+    "constraints": {
+      "readsQuantity": "pH",
+      "requiresAqueousSample": true,
+      "singleUse": true
+    },
+    "allowedEquipmentIds": [
+      "ph-paper-strip"
+    ],
+    "rationale": "One strip of universal indicator paper, dipped once and kept to be read against the chart. Separate from ph-indicator-medium, the dispenser whose display shows a teacher-prepared reading. Decided by the teacher on 2026-12-24 (Lab Studio 3D, the pH paper atom); K-04 reads pH paper against an aqueous solution."
   }
 ]

@@ -23,10 +23,12 @@ import {
 } from "../domain/types";
 import {
   calculateAcidBasePh,
+  calculateModelSolutionPh,
   DEFAULT_TITRATION_MAX_EXTRA_DROPS,
   deriveTitrationDropPlan,
   findTitrationModel,
 } from "../domain/titrationModels";
+import { isPhPaperReadingAccepted, phPaperReading } from "../domain/universalIndicator";
 import { equipmentRoleById } from "../domain/atomRegistry";
 import { equipmentById } from "../equipment/catalog";
 import { instanceSwapCompositeFor } from "../equipment/composites";
@@ -1785,6 +1787,7 @@ const executeBenchOperation = (
   actionDefinition: ActionDefinition,
   nodeId: string,
   params: Record<string, string | number | boolean | string[] | undefined>,
+  definition?: RuntimeDefinition,
 ): ActionResult => {
   const operation = stringSetting(actionDefinition.parameters, "benchOperation");
   const tag = stringSetting(actionDefinition.parameters, "tag");
@@ -1861,6 +1864,39 @@ const executeBenchOperation = (
     if (state.apparatusStates?.[paper.id]?.form === "folded") return fail(state, "The paper is already folded.", "Go on to the next step.", nodeId);
     const folded = { ...state, apparatusStates: { ...state.apparatusStates, [paper.id]: { ...state.apparatusStates?.[paper.id], form: "folded" } } };
     return record(folded, `Folded the ${paper.label.toLowerCase()} in half and in half again, ready to open into a cone.`, "fold");
+  }
+  // The pH paper screen (Lab Studio 3D, approved by Emil on 2026-12-24; planning/2026-09-23_lab-studio-3d/plan/designs/
+  // gap-ph-paper-atom.md): the end of a fresh strip dipped once into the solution. The strip keeps the whole pH that the
+  // step's titration model gives the solution, the colour the student reads against the chart next. The solution is
+  // not changed: the paper soaks up far less than any reading on the bench shows.
+  if (operation === "dip-ph-paper") {
+    const strip = findInstance(state, action.sourceInstanceId ?? stringSetting(params, "sourceInstanceId"), String(params.sourceDefinitionId ?? ""));
+    if (!strip) return fail(state, "The pH paper strip is missing.", "Take a strip of pH paper.", nodeId);
+    if (strip.location === "shelf") return fail(state, "The strip is still on the shelf.", "Put the strip on the bench, then dip it.", nodeId);
+    if (state.apparatusStates?.[strip.id]?.phPaperReading !== undefined) {
+      return fail(state, "This strip has already been dipped.", "Use a fresh strip for each solution; a used strip keeps its first colour.", nodeId);
+    }
+    if (!vessel || vessel.contents.kind === "empty" || (vessel.contents.volumeMl ?? 0) <= 0) {
+      return fail(state, "There is no solution in the vessel to test.", "Dip the strip into the vessel that holds the solution.", nodeId);
+    }
+    if (vessel.location === "shelf") return fail(state, "The solution is still on the shelf.", "Put the vessel on the bench, then dip the strip into it.", nodeId);
+    const modelId = stringSetting(params, "titrationModelId");
+    const model = modelId && definition ? findTitrationModel(definition, modelId) : undefined;
+    const solution = stringSetting(params, "phModelSolution");
+    if (!model || model.type !== "acidBase" || (solution !== "analyte" && solution !== "titrant")) {
+      return fail(state, "The solution's pH model is unavailable.", "Configure an acid-base titration model and which of its solutions the vessel holds.", nodeId);
+    }
+    let ph: number;
+    try {
+      ph = calculateModelSolutionPh(model, solution);
+    } catch (error) {
+      return fail(state, "The solution's pH model is incomplete.", error instanceof Error ? error.message : "Review the configured acid-base species and constants.", nodeId);
+    }
+    const dipped = {
+      ...state,
+      apparatusStates: { ...state.apparatusStates, [strip.id]: { ...state.apparatusStates?.[strip.id], phPaperReading: phPaperReading(ph), phPaperDippedIn: vessel.id } },
+    };
+    return record(dipped, `Dipped the end of the ${strip.label} into the ${vessel.label}; the paper changed colour.`, "ph-paper-dip");
   }
   // The drying oven (Pack 2's Dry and Weigh, FD-13 to FD-18): its setpoint, its door, and the stages it dries.
   const oven = findInstance(state, stringSetting(params, "ovenInstanceId"), stringSetting(params, "ovenDefinitionId") ?? "drying-oven");
@@ -2221,7 +2257,7 @@ const executeAction = (
     return executeInversion(state, action, actionDefinition, nodeId, params);
   }
   if (benchOperationSpec(actionDefinition.parameters.benchOperation)) {
-    return executeBenchOperation(state, action, actionDefinition, nodeId, params);
+    return executeBenchOperation(state, action, actionDefinition, nodeId, params, definition);
   }
   if (actionDefinition.verb === "precipitate" && actionDefinition.parameters.portionCount !== undefined) {
     return addPrecipitatingPortion(state, action, actionDefinition, nodeId, params);
@@ -6837,6 +6873,26 @@ const executeAction = (
           state,
           `${suppliedValue} is not the last value in the table "${sourceSeries.label}".`,
           "Read the last value in the table again and record it as it is written there.",
+          nodeId,
+        );
+      }
+    }
+    // A pH read off a dipped strip of pH paper (Lab Studio 3D, approved by Emil on 2026-12-24; planning/2026-09-23_
+    // lab-studio-3d/plan/designs/gap-ph-paper-atom.md): when the step names the strip (`phPaperInstanceId`) and a
+    // `tolerance`, the strip must have been dipped, and a value is refused when the chart shows it in another colour from
+    // the strip's and it is farther than the tolerance from the strip's pH. Without both settings nothing here runs.
+    const phPaperInstanceId = stringSetting(params, "phPaperInstanceId");
+    const phPaperTolerance = params.tolerance;
+    if (phPaperInstanceId && typeof phPaperTolerance === "number") {
+      const stripPh = state.apparatusStates?.[phPaperInstanceId]?.phPaperReading;
+      if (typeof stripPh !== "number") {
+        return fail(state, "The pH paper strip has not been dipped yet.", "Dip the strip into the solution, then match its colour with the chart.", nodeId);
+      }
+      if (suppliedValue !== undefined && !isPhPaperReadingAccepted(Number(suppliedValue), stripPh, phPaperTolerance)) {
+        return fail(
+          state,
+          `The strip's colour does not match pH ${suppliedValue} on the chart.`,
+          "Hold the strip against the chart again and record the pH of the colour closest to it.",
           nodeId,
         );
       }

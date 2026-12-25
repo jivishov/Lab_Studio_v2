@@ -49,6 +49,12 @@ export const benchOperations = {
   "heat-crucible": { verb: "heat", atomId: "atom.heat.crucible-over-burner", control: "Heat" },
   /** Turn the burner's gas off before the crucible is moved (EX-11). */
   "turn-off-burner": { verb: "observe", atomId: "atom.control.turn-off-burner", control: "Turn off" },
+  /**
+   * Dip the end of a strip of universal indicator paper into a solution (Lab Studio 3D, approved by Emil on 2026-12-24;
+   * `planning/2026-09-23_lab-studio-3d/plan/designs/gap-ph-paper-atom.md`). The strip keeps the colour of the pH the
+   * step's titration model gives that solution; the student reads it against the chart in the next step.
+   */
+  "dip-ph-paper": { verb: "observe", atomId: "atom.observe.dip-ph-paper-strip", control: "Dip the strip" },
 } as const satisfies Record<string, BenchOperationSpec>;
 
 export type BenchOperationId = keyof typeof benchOperations;

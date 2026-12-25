@@ -29,7 +29,7 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
 
 ## Atoms
 
-250 atoms across 15 families.
+251 atoms across 15 families.
 
 | Atom | Family | Verb | Interactions | Required roles |
 |---|---|---|---|---|
@@ -283,6 +283,7 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
 | `atom.transfer.calorimetry-solution-to-drain` | calorimetry | `transfer` | `pourInto` | `calorimeter-vessel`, `waste-drain` |
 | `atom.record.modelled-gas-volume-series` | kinetics | `record` | `recordTimeSeries` | `gas-collection-instrument` |
 | `atom.place.take-down-gas-collection-apparatus` | kinetics | `place` | `dragToZone` | `reaction-vessel`, `gas-delivery-connector` |
+| `atom.observe.dip-ph-paper-strip` | qualitative-analysis | `observe` | `recordNotebook` | `dipped-ph-paper-strip`, `ph-screen-vessel` |
 
 ### Family: calorimetry
 
@@ -2606,6 +2607,23 @@ A compound basis such as `M/F` or `R/C` is recorded verbatim and never simplifie
 - Source examples:
   - `quick-ache-relief-component-separation_2026-07-27.md` phase step `P-04` (M)
 
+#### `atom.observe.dip-ph-paper-strip`
+
+**Dip a strip of universal indicator paper into a solution**
+
+- Verb: `observe`
+- Allowed interaction types: `recordNotebook`
+- Required roles: `dipped-ph-paper-strip`, `ph-screen-vessel`
+- Optional roles: none
+- Evidence: a dipped strip showing the solution's colour on the universal indicator chart
+- Procedural constraints:
+  - The end of a fresh strip is dipped once into a small portion of the solution, never into the stock bottle; the strip keeps that colour and is not used again.
+  - The strip's colour is the whole pH the step's acid-base titration model gives the solution (src/domain/titrationModels.ts), on the universal indicator chart of src/domain/universalIndicator.ts. The solution is not changed.
+  - The student reads the colour against the chart in a following record step; the notebook entry of the dip gives no number.
+  - Decided by the teacher on 2026-12-24 (Lab Studio 3D, the pH paper atom, to screen Titration Curve Analysis's acid and base); K-04 is the source row that reads pH paper against an aqueous solution.
+- Source examples:
+  - `bonding-in-unknown-solids_2026-07-27.md` phase step `K-04` (M)
+
 ### Family: separation
 
 #### `atom.transfer.weighed-sample-to-vessel`
@@ -4670,6 +4688,8 @@ A role is a constraint, not a synonym for one apparatus id. Capacity, tolerance,
 | `vessel-stopper` | tool | `rubber-stopper-set` | — | A stopper seated in a volumetric flask or test tube before its contents are mixed by inversion. Decided by the teacher on 2026-10-02 (Pack 1 atomization); no dated plan states this step, so no source example is cited. |
 | `cooling-surface` | support | `heat-safe-pad` | — | Hot glassware or a crucible is set down to cool on a heat-safe surface (Investigation 3 S-05/S-06; Investigation 7's cooling surface, its confirmation point 6). The pad is real practice (decided by the teacher on 2026-10-05, Pack 2). |
 | `waste-drain` | support | `lab-sink` | — | Investigation 3 FD-12 pours the filtrate down the drain, through the configured disposal (S-07). The 3D practice of Dry and Weigh uses a sink at the bench edge (decided by the teacher on 2026-10-05, Pack 2 decision 8). |
+| `dipped-ph-paper-strip` | tool | `ph-paper-strip` | — | One strip of universal indicator paper, dipped once and kept to be read against the chart. Separate from ph-indicator-medium, the dispenser whose display shows a teacher-prepared reading. Decided by the teacher on 2026-12-24 (Lab Studio 3D, the pH paper atom); K-04 reads pH paper against an aqueous solution. |
+| `ph-screen-vessel` | vessel | `beaker-100ml`, `beaker-150ml`, `beaker-250ml`, `erlenmeyer-flask-125ml`, `erlenmeyer-flask-250ml`, `test-tube` | — | A small portion of the solution is screened in its own vessel, so the paper never contaminates the stock bottle. Decided by the teacher on 2026-12-24 (Lab Studio 3D, the pH paper atom). |
 
 ### Deliberate distinctions
 

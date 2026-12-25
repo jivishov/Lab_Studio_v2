@@ -131,6 +131,28 @@ const initialSpeciesPh = (
     : -Math.log10(waterIonProduct) + Math.log10(ionized);
 };
 
+/** Which of an acid-base model's two solutions a vessel holds: the one titrated, or the one in the burette. */
+export type AcidBaseModelSolution = "analyte" | "titrant";
+
+/**
+ * The pH of one of a model's two solutions on its own, before any is mixed, from the same calculation as the curve's
+ * starting point: the analyte at its molarity (what `calculateAcidBasePh(model, 0)` gives) or the titrant at its
+ * molarity. The pH paper screen reads it (Lab Studio 3D, approved by Emil on 2026-12-24;
+ * `planning/2026-09-23_lab-studio-3d/plan/designs/gap-ph-paper-atom.md`).
+ */
+export const calculateModelSolutionPh = (
+  model: AcidBaseTitrationModel,
+  solution: AcidBaseModelSolution,
+): number => {
+  const species = validateAcidBaseSpecies(model[solution], `${model.id}.${solution}`);
+  const molarityM = positiveNumber(
+    solution === "analyte" ? model.analyteMolarityM : model.titrantMolarityM,
+    `${model.id}.${solution}MolarityM`,
+  );
+  const waterIonProduct = positiveNumber(model.waterIonProduct, `${model.id}.waterIonProduct`);
+  return initialSpeciesPh(species, molarityM, waterIonProduct);
+};
+
 /**
  * Shared ideal-solution acid-base calculator for both schema titrations and Investigation 14.
  * It deliberately reports a simulator prediction, not a calibrated laboratory measurement.
