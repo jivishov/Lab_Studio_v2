@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { universalIndicatorBand } from "../../domain/universalIndicator";
 import { BENCH_CENTRE_X_MM, BENCH_MM } from "../adapters/benchCoordinates";
 import { fillLevelMm, type SceneContents, type SceneDescription, type SceneItem, type SceneStrip, type SceneTrayItem } from "../adapters/runtimeToScene";
 import { SHELF, SIDE_STATION, type ShelfSpot } from "../adapters/shelfSpots";
@@ -74,6 +75,8 @@ interface ItemView {
   doors?: Array<{ id: string; pivot: THREE.Object3D; stateKey: string; openRad: number; angle: number; goal: number }>;
   /** The model's own materials of parts that glow (Pack 2: a crucible under strong heat), kept while lit. */
   coolMaterials?: Map<THREE.Mesh, THREE.Material | THREE.Material[]>;
+  /** The model's own materials of a pH paper strip's pad, kept while it shows the indicator's colour. */
+  dryPadMaterials?: Map<THREE.Mesh, THREE.Material | THREE.Material[]>;
   /** Parts that flicker while shown (a flame), with their resting scale. */
   flicker?: Array<{ object: THREE.Object3D; phase: number }>;
   /** What is drawn on a chromatography strip's face and a chamber's label tape (Pack 3a). */
@@ -108,6 +111,13 @@ const releaseLookMaterial = (current: THREE.Material | THREE.Material[], own: TH
   if (current === own) return;
   const owned = new Set(Array.isArray(own) ? own : [own]);
   for (const material of Array.isArray(current) ? current : [current]) if (!owned.has(material)) material.dispose();
+};
+
+/** The chart colour a dipped strip of pH paper shows (`indicatorPad`), from the pH the runtime records on it. */
+const indicatorPadHex = (item: SceneItem): string | undefined => {
+  const pad = item.model?.indicatorPad;
+  const ph = pad ? item.apparatus?.[pad.stateKey] : undefined;
+  return typeof ph === "number" ? universalIndicatorBand(ph)?.hex : undefined;
 };
 
 const MM = 0.001;
@@ -233,7 +243,7 @@ export class BenchEngine {
    * How far the held pipette is lowered into its dip (0 over the vessel, 1 in), where it is going, and who waits
    * for it to get there.
    */
-  private heldDip: { at: number; goal: number; waiting: Array<{ goal: number; resolve: (arrived: boolean) => void }> } =
+  private heldDip: { at: number; goal: number; depthMm?: number; waiting: Array<{ goal: number; resolve: (arrived: boolean) => void }> } =
     { at: 0, goal: 0, waiting: [] };
   /**
    * A wash bottle held over what it rinses between the squirts of a counted rinse (decided
@@ -717,7 +727,8 @@ export class BenchEngine {
     const doorKey = (item.model?.doors ?? []).map((door) => item.apparatus?.[door.stateKey] ?? "").join(",");
     const shownByState = stateParts(item.model, item.apparatus);
     const glowing = Boolean(item.model?.glow && item.apparatus?.[item.model.glow.stateKey] === true);
-    const key = `${item.form ?? ""}|${item.wet ? "wet" : "dry"}|${doorKey}|${shownByState ? [...shownByState.shown].join(",") : ""}|${glowing}`;
+    const padHex = indicatorPadHex(item);
+    const key = `${item.form ?? ""}|${item.wet ? "wet" : "dry"}|${doorKey}|${shownByState ? [...shownByState.shown].join(",") : ""}|${glowing}|${padHex ?? ""}`;
     if (!model || view.formKey === key) return;
     view.formKey = key;
     this.applyDoors(view, item);
@@ -725,6 +736,7 @@ export class BenchEngine {
       model.traverse((object) => { if (shownByState.listed.has(object.name)) object.visible = shownByState.shown.has(object.name); });
     }
     this.applyGlow(view, item, glowing);
+    this.applyIndicatorPad(view, item, padHex);
     if (item.model?.flicker?.length && !view.flicker) {
       const flickering = new Set(item.model.flicker);
       view.flicker = [];
@@ -776,6 +788,36 @@ export class BenchEngine {
         return hot;
       };
       mesh.material = Array.isArray(cool) ? cool.map(heat) : heat(cool);
+    });
+  }
+
+  /**
+   * A dipped strip of pH paper (the pH paper atom, 2026-12-24): its pad drawn in the chart's colour for the whole pH the
+   * runtime records on the strip, matt as wet paper is; the model's own material before it is dipped.
+   */
+  private applyIndicatorPad(view: ItemView, item: SceneItem, hex: string | undefined): void {
+    const pad = item.model?.indicatorPad;
+    if (!pad || !view.model) return;
+    const parts = new Set(pad.objects);
+    view.dryPadMaterials ??= new Map();
+    view.model.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh || !(parts.has(object.name) || parts.has(object.parent?.name ?? ""))) return;
+      if (!view.dryPadMaterials!.has(mesh)) view.dryPadMaterials!.set(mesh, mesh.material);
+      const dry = view.dryPadMaterials!.get(mesh)!;
+      releaseLookMaterial(mesh.material, dry);
+      if (!hex) { mesh.material = dry; return; }
+      const tint = (material: THREE.Material): THREE.Material => {
+        const wet = material.clone() as THREE.MeshPhysicalMaterial;
+        wet.color?.set(hex);
+        wet.roughness = 0.85;
+        if ("clearcoat" in wet) wet.clearcoat = 0;
+        // The dry paper's pale sheen would wash the colour out at a glancing view; wet paper has none.
+        if ("sheen" in wet) wet.sheen = 0;
+        wet.normalMap = null;
+        return wet;
+      };
+      mesh.material = Array.isArray(dry) ? dry.map(tint) : tint(dry);
     });
   }
 
@@ -1330,10 +1372,12 @@ export class BenchEngine {
    * the tip is in however slowly frames come; false if it was sent the other way or let go first. At once under
    * reduced motion.
    */
-  dipHeld(on: boolean): Promise<boolean> {
+  dipHeld(on: boolean, depthMm?: number): Promise<boolean> {
     if (!this.held) return Promise.resolve(false);
     const dip = this.heldDip;
     dip.goal = on ? 1 : 0;
+    // How far under the surface the end goes: a pipette's tip just under it, a strip of pH paper's end deeper (2026-12-24).
+    if (on) dip.depthMm = depthMm;
     if (this.options.reducedMotion) dip.at = dip.goal;
     const arrived = new Promise<boolean>((resolve) => dip.waiting.push({ goal: dip.goal, resolve }));
     this.poseHeld();
@@ -1364,7 +1408,7 @@ export class BenchEngine {
       const contents = scene?.bench.find((item) => item.instanceId === over.instanceId)?.contents;
       const base = over.root.position.y;
       const surface = base + (contents?.kind === "liquid" ? contents.levelMm * MM : 0);
-      const dipped = Math.max(base + DIP.floorMm * MM, surface - DIP.depthMm * MM);
+      const dipped = Math.max(base + DIP.floorMm * MM, surface - (this.heldDip.depthMm ?? DIP.depthMm) * MM);
       y += (dipped - y) * easeInOutCubic(this.heldDip.at);
     }
     view.root.position.set(over.root.position.x, y, over.root.position.z);

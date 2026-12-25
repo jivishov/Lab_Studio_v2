@@ -369,6 +369,18 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
         || run.operation === "heat-crucible") {
         await engine.animateContentsChange(run.vesselId, { before: run.before, after: run.after }, seconds);
       }
+      else if (run.toolId && run.dipped) {
+        // A strip of pH paper (the pH paper atom, 2026-12-24): held over the vessel, its end lowered into the solution,
+        // where it takes the colour the runtime has recorded on it, then raised and set back down.
+        engine.holdOver(run.toolId, run.vesselId);
+        await pause(400);
+        // About 10 mm of its end goes into the solution; the paper soaks the colour up the rest of its 20 mm pad.
+        await engine.dipHeld(true, 10);
+        await engine.sync(run.dipped);
+        await pause(700);
+        await engine.dipHeld(false);
+        engine.holdOver(null);
+      }
       else if (run.toolId) {
         engine.holdOver(run.toolId, run.vesselId);
         await pause(700);
@@ -1194,6 +1206,7 @@ export const Player3D = ({ definition, authoredDefinition, title, sourceTag, fal
     : chrom?.operation === "develop" ? "Leave the chamber closed: click it or use Leave it to develop, and the clock runs. Right-drag to look around."
     : chrom ? "Leave the strip flat: use Let it dry, and the clock runs. Right-drag to look around."
     : player.benchOp?.operation === "precipitation-drop-test" ? "Drag the dropping pipette onto the beaker and let go to add one drop, or use Add a drop in the step card. Right-drag to look around."
+    : player.benchOp?.operation === "dip-ph-paper" ? "Drag the strip of pH paper over the solution and let go to dip its end, or use Dip the strip in the step card. Right-drag to look around."
     : flow.canConfirm ? "Drag an item where it goes and let go; or use Source, Target and Confirm. Right-drag to look around."
       : player.runtime.expectedAction?.parameters.balanceOperation === "zero" ? "Press TARE on the balance, or Tare in the step card. Right-drag to look around."
       : "Fill in the step card, then record. Right-drag to look around.";

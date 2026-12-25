@@ -169,10 +169,12 @@ export const useBenchCarry = (engine: BenchEngine | undefined, player: Player3DC
     player.correct(FILTER_OVERFLOW.message, FILTER_OVERFLOW.recovery);
     return true;
   }, [player]);
-  // The drop test (Pack 2): the dropping pipette carried to the beaker adds one drop there.
+  // The drop test (Pack 2): the dropping pipette carried to the beaker adds one drop there. A strip of pH paper (the
+  // pH paper atom, 2026-12-24) is carried the same way, upright by its end, and dipped where it is released.
   const benchOp = player.benchOp;
-  const dropTest = useMemo(() => (benchOp?.operation === "precipitation-drop-test" && benchOp.toolInstanceId && benchOp.vesselInstanceId
-    ? { pipetteId: benchOp.toolInstanceId, vesselId: benchOp.vesselInstanceId } : undefined), [benchOp]);
+  const dropTest = useMemo(() => ((benchOp?.operation === "precipitation-drop-test" || benchOp?.operation === "dip-ph-paper")
+    && benchOp.toolInstanceId && benchOp.vesselInstanceId
+    ? { pipetteId: benchOp.toolInstanceId, vesselId: benchOp.vesselInstanceId, dip: benchOp.operation === "dip-ph-paper" } : undefined), [benchOp]);
 
   // A solid transfer this step makes with a tool (the spatula), decided 2026-09-25.
   const toolTransfer = player.toolTransfer;
@@ -474,10 +476,12 @@ export const useBenchCarry = (engine: BenchEngine | undefined, player: Player3DC
       let shown: CarryCallout;
       if (tipOver(dropTest.vesselId, carry.instanceId, point)) {
         engine.setTargetRing(dropTest.vesselId, "valid");
-        shown = { ...screen, ...acceptedDropCallout(showGuidance, flow.inputReady, `Release to add one drop to the ${vesselLabel}`) };
+        shown = { ...screen, ...acceptedDropCallout(showGuidance, flow.inputReady,
+          dropTest.dip ? `Release to dip the strip in the ${vesselLabel}` : `Release to add one drop to the ${vesselLabel}`) };
       } else {
         engine.setTargetRing(null);
-        shown = showGuidance ? { ...screen, text: `Carry the pipette to the ${vesselLabel}`, kind: "free" } : { ...screen, text: "Release to set down", kind: "free" };
+        shown = showGuidance ? { ...screen, text: `Carry the ${dropTest.dip ? "strip" : "pipette"} to the ${vesselLabel}`, kind: "free" }
+          : { ...screen, text: "Release to set down", kind: "free" };
       }
       return show(shown, "commit");
     }

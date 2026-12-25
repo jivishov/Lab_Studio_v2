@@ -84,6 +84,16 @@ const vesselReading = (state: RuntimeState, action: ActionDefinition, field: Act
 };
 
 /**
+ * A pH read off a dipped strip of pH paper (the pH paper atom, 2026-12-24): the whole pH whose colour the strip shows,
+ * as the step card draws it beside the chart (`phPaperReading`). Nothing before the strip is dipped.
+ */
+const stripReading = (state: RuntimeState, action: ActionDefinition) => {
+  const stripId = stringParameter(action, "phPaperInstanceId");
+  const reading = stripId ? state.apparatusStates?.[stripId]?.phPaperReading : undefined;
+  return typeof reading === "number" ? String(reading) : undefined;
+};
+
+/**
  * A reading taken from a recorded series (S24-parts-1, 2026-12-14): a step that names the series it is read from
  * (`sourceDataSeriesId`, Collect a Gas and Read its Volume's final gas volume) is answered with the series' last value,
  * as the student reads it off the recorded table.
@@ -250,7 +260,7 @@ export const answerFor = (
   if (field.mode !== "numeric") return BLANK;
   const text = field.role === "studentResponse" && action.verb === "calculate"
     ? calculationAnswer(action, field, trial, nodeId)
-    : displayed(definition, state, action) ?? rulerReading(state, action) ?? vesselReading(state, action, field) ?? seriesReading(state, action, field)
-      ?? settingInRange(action);
+    : stripReading(state, action) ?? displayed(definition, state, action) ?? rulerReading(state, action) ?? vesselReading(state, action, field)
+      ?? seriesReading(state, action, field) ?? settingInRange(action);
   return text === undefined ? BLANK : workedOut(text);
 };

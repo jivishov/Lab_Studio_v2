@@ -3326,6 +3326,55 @@
       }
     },
     {
+      "definitionId": "ph-paper-strip",
+      "model": "ph-paper-strip.glb",
+      "thumbnail": "thumbs/ph-paper-strip.png",
+      "footprintMm": {
+        "shape": "rect",
+        "width": 8.0,
+        "depth": 65.0
+      },
+      "grip": {
+        "heightMm": 55.0
+      },
+      "graduations": null,
+      "benchRest": {
+        "rollDeg": -90.0,
+        "liftMm": 0.09,
+        "shiftMm": [
+          0.0,
+          -32.5
+        ]
+      },
+      "restsOn": "white-tile",
+      "indicatorPad": {
+        "stateKey": "phPaperReading",
+        "objects": [
+          "Strip_pad"
+        ]
+      },
+      "anchors": {},
+      "displays": [],
+      "states": {},
+      "boundsMm": {
+        "min": [
+          -4.0,
+          -0.09,
+          0.0
+        ],
+        "max": [
+          4.0,
+          0.09,
+          65.0
+        ]
+      },
+      "provenance": {
+        "blender": "5.2.2",
+        "generator": "tools/blender/equipment/ph_paper_strip.py",
+        "sourceHash": "20795dc6639fd2d69967e3a01df0909e16b962cd51e886e9f473db8d9b6ae14a"
+      }
+    },
+    {
       "definitionId": "phenolphthalein-dropper",
       "model": "phenolphthalein-dropper.glb",
       "thumbnail": "thumbs/phenolphthalein-dropper.png",

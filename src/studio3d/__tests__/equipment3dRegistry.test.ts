@@ -48,6 +48,16 @@ describe("equipment3d registry", () => {
     expect(Object.keys(equipment3dEntry("wooden-calorimeter-cover")?.anchors ?? {})).toEqual(["wooden-cover-probe-hole"]);
   });
 
+  it("has the strip of pH paper the pH paper atom dips (2026-12-24): bare paper, its end's colour drawn from runtime state", () => {
+    const strip = equipment3dEntry("ph-paper-strip");
+    expect(strip?.footprintMm).toEqual({ shape: "rect", width: 8, depth: 65 });
+    expect(strip?.indicatorPad).toEqual({ stateKey: "phPaperReading", objects: ["Strip_pad"] });
+    expect(strip?.restsOn).toBe("white-tile");
+    expect(strip?.displays).toEqual([]);
+    expect(strip?.fill).toBeUndefined();
+    expect(strip?.provenance.generator).toBe("tools/blender/equipment/ph_paper_strip.py");
+  });
+
   it("reports missing models without treating readiness as sufficient", () => {
     expect(equipment3dReadiness(["wash-bottle", "wash-bottle"])).toEqual({ ready: true, missing: [] });
     expect(equipment3dReadiness(["wash-bottle", "not-a-definition"])).toEqual({

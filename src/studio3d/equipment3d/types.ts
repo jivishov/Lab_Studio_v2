@@ -184,6 +184,12 @@ export interface Equipment3DEntry {
   liftedWithLidMm?: number;
   /** A dull red glow on these parts while `stateKey` reads true (a crucible under strong heating). */
   glow?: { stateKey: string; objects: string[] };
+  /**
+   * The dipped end of a strip of pH paper (the pH paper atom, approved by Emil on 2026-12-24): these parts are drawn in
+   * the universal indicator chart's colour (`src/domain/universalIndicator.ts`) for the whole pH the runtime records
+   * under `stateKey` once the strip is dipped, and in the model's own colour before.
+   */
+  indicatorPad?: { stateKey: string; objects: string[] };
   /** Parts that flicker slightly while shown (a flame), except under reduced motion. */
   flicker?: string[];
   anchors: Record<string, Equipment3DAnchor>;

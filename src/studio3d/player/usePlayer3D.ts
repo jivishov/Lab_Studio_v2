@@ -78,6 +78,11 @@ export interface BenchOpAnimation {
   strip?: SceneStrip;
   /** A solid stirred until it dissolves (C19): the stir draws the vessel's contents changing from `before` to `after`. */
   dissolves?: boolean;
+  /**
+   * A strip of pH paper dipped (the pH paper atom, 2026-12-24): the bench as the runtime has it after the dip, drawn
+   * once the strip's end is in the solution, so the paper takes its colour there; `staging` has it dry.
+   */
+  dipped?: SceneDescription;
   id: number;
 }
 
@@ -451,7 +456,7 @@ export const usePlayer3D = (definition: RuntimeDefinition, initialMode: RuntimeS
       } else if (step) {
         pourSeq.current += 1;
         const labels: Record<string, string> = { stir: "Stirring", "settle-precipitate": "Settling", "precipitation-drop-test": "One drop",
-          "dry-in-oven": "Drying", "cool-on-pad": "Cooling", "heat-crucible": "Heating" };
+          "dry-in-oven": "Drying", "cool-on-pad": "Cooling", "heat-crucible": "Heating", "dip-ph-paper": "Dipping" };
         const label = labels[step.operation] ?? step.control;
         // A timed stage's minutes go on the step clock, which the next action waits for (decision 9).
         const clock = step.minutes !== undefined && step.minutes > 0
@@ -460,10 +465,13 @@ export const usePlayer3D = (definition: RuntimeDefinition, initialMode: RuntimeS
         if (clock) startClock(clock);
         if (vesselId) {
           const sourceId = step.operation === "precipitation-drop-test" ? step.toolInstanceId ?? vesselId : vesselId;
+          // A dipped strip of pH paper (2026-12-24) is drawn dry until its end is in the solution, which is unchanged.
+          const dip = step.operation === "dip-ph-paper";
           setBenchOpRun({ operation: step.operation, vesselId, ...(step.toolInstanceId ? { toolId: step.toolInstanceId } : {}),
             ...(clock ? { minutes: clock.minutes, clockSeconds: clock.seconds, startedAt: clock.startedAt } : {}),
             label,
-            staging: pourStagingScene(before, next, definition, { sourceId, targetId: vesselId }),
+            staging: dip ? runtimeToScene(before, definition) : pourStagingScene(before, next, definition, { sourceId, targetId: vesselId }),
+            ...(dip ? { dipped: runtimeToScene(next, definition) } : {}),
             before: contentsIn(before, vesselId), after: contentsIn(next, vesselId), id: pourSeq.current });
         }
       }

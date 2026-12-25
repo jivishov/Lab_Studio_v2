@@ -45,6 +45,9 @@ const EXTRA_DEFINITIONS_BY_PACK: Record<number, string[]> = {
   // is evaluated on its practice versions; the locked syringe joins the syringe's pack 9.
   2: ["beaker-100ml", "erlenmeyer-flask-125ml", "wire-gauze"],
   3: ["brass-color-depth-comparison", "brass-fume-hood-digestion"],
+  // The pH paper atom (2026-12-24): a strip of pH paper joins pack 5, where Titration Curve Analysis, which screens its
+  // acid and base with it, falls in the technique catalogue's order.
+  5: ["ph-paper-strip"],
   9: ["luer-lock-syringe-locked"],
 };
 

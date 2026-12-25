@@ -77,6 +77,11 @@ describe("what each 3D model can do", () => {
     expect(hasAbility("metric-ruler", "measure-volume")).toBe(false);
   });
 
+  it("gives the indicator's colour to the strip of pH paper only (the pH paper atom, 2026-12-24)", () => {
+    expect(holders("show-indicator")).toEqual(["ph-paper-strip"]);
+    expect(hasAbility("ph-paper", "show-indicator")).toBe(false);
+  });
+
   it("has no abilities for a definition with no model", () => {
     expect(modelAbilities("no-such-definition").size).toBe(0);
     expect(hasAbility(undefined, "carry")).toBe(false);
@@ -130,6 +135,12 @@ describe("what a step needs of its models", () => {
       .toEqual([{ part: "oven", instanceId: "oven", needs: ["heat-in"] }]);
     expect(stepNeeds(step("heat", { benchOperation: "heat-crucible", burnerInstanceId: "burner", crucibleInstanceId: "crucible" }, "recordNotebook")))
       .toEqual([{ part: "burner", instanceId: "burner", needs: ["heat-on"] }]);
+    // The pH paper atom (2026-12-24): a strip whose end takes the indicator's colour, dipped into a vessel's liquid.
+    expect(stepNeeds(step("observe", { benchOperation: "dip-ph-paper", sourceInstanceId: "strip", vesselInstanceId: "beaker" }, "recordNotebook")))
+      .toEqual([
+        { part: "strip", instanceId: "strip", needs: ["show-indicator"] },
+        { part: "vessel", instanceId: "beaker", needs: ["hold-liquid"] },
+      ]);
   });
 
   it("asks a developing strip to show spots and its chamber to hang it", () => {

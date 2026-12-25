@@ -616,6 +616,16 @@
       "bytes": 25728
     },
     {
+      "id": "ph-paper-strip",
+      "file": "ph-paper-strip.glb",
+      "triangles": 24,
+      "draws": 2,
+      "vertices": 48,
+      "materials": 1,
+      "textures": 0,
+      "bytes": 3376
+    },
+    {
       "id": "phenolphthalein-dropper",
       "file": "phenolphthalein-dropper.glb",
       "triangles": 12228,

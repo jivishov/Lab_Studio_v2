@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { UNIVERSAL_INDICATOR_MAX_PH, UNIVERSAL_INDICATOR_MIN_PH, universalIndicatorBand } from "../../domain/universalIndicator";
+import type { RuntimeState } from "../../domain/types";
 import type { Lab3DPartLabel } from "../labs3d";
 import { ProvenanceChip } from "../ui/ProvenanceChip";
 import { Icon } from "../ui/Icon";
@@ -100,6 +102,9 @@ export const StepCard = ({ player, controls, onShowMe, onHoldOver, holdOverReady
           </div>
         ) : null}
 
+        {typeof runtime.expectedAction?.parameters.phPaperInstanceId === "string" && !flow.nodeCompleted
+          ? <PhPaperChart state={runtime.state} stripId={runtime.expectedAction.parameters.phPaperInstanceId} /> : null}
+
         {flow.configurationLock ? (
           <div className="s3d-correction" role="status">
             <p><strong>Locked</strong> {flow.configurationLock.message}</p>
@@ -189,6 +194,37 @@ const pourPortions = (player: Player3DController): string | undefined => {
   const source = player.runtime.state.equipmentInstances.find((instance) => instance.id === action.parameters.sourceInstanceId);
   const left = Math.ceil(Math.max(0, (source?.contents.volumeMl ?? 0) - 1e-9) / portion);
   return `Pour (${done} of ${done + left})`;
+};
+
+/**
+ * The universal indicator chart a strip of pH paper is read against (the pH paper atom, 2026-12-24;
+ * `src/domain/universalIndicator.ts`): a swatch for each whole pH from 0 to 14 with its number, and beside it the dipped
+ * end of the strip in the colour the runtime records on it, as the student holds the strip against the chart. The
+ * colour's name is given in words too. Before the strip is dipped, it is shown dry, with no colour to match.
+ */
+const PhPaperChart = ({ state, stripId }: { state: RuntimeState; stripId: string }) => {
+  const reading = state.apparatusStates?.[stripId]?.phPaperReading;
+  const strip = typeof reading === "number" ? universalIndicatorBand(reading) : undefined;
+  const steps = Array.from({ length: UNIVERSAL_INDICATOR_MAX_PH - UNIVERSAL_INDICATOR_MIN_PH + 1 }, (_, i) => UNIVERSAL_INDICATOR_MIN_PH + i);
+  return (
+    <div className="s3d-ph-chart" role="group" aria-label="Universal indicator chart">
+      <div className="s3d-ph-chart__strip">
+        <span className={`s3d-ph-chart__pad${strip ? "" : " is-dry"}`} style={strip ? { background: strip.hex } : undefined} aria-hidden="true" />
+        <span className="s3d-ph-chart__caption">{strip ? `The strip: ${strip.colourName}` : "The strip: not dipped yet"}</span>
+      </div>
+      <ol className="s3d-ph-chart__scale">
+        {steps.map((ph) => {
+          const band = universalIndicatorBand(ph);
+          return (
+            <li key={ph} aria-label={`pH ${ph}, ${band?.colourName ?? ""}`}>
+              <span className="s3d-ph-chart__swatch" style={{ background: band?.hex }} aria-hidden="true" />
+              <span className="s3d-ph-chart__ph" aria-hidden="true">{ph}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
 };
 
 const nodeTypeLabel = (type: string): string =>

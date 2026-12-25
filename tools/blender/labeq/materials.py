@@ -94,6 +94,15 @@ def _paper(name):
     return m
 
 
+def _indicator_paper(name):
+    # universal indicator paper, dry (the pH paper atom, 2026-12-24): the filter paper's matt finish in the yellow the
+    # `ph-paper` dispenser's roll is drawn in ('Pencil lacquer yellow'), so the strip is the paper torn off that roll
+    m = principled(name, **{'Base Color': (0.86, 0.6, 0.04, 1), 'Roughness': 0.92,
+                            'Subsurface Weight': 0.35, 'Subsurface Scale': 0.001, 'Sheen Weight': 0.3})
+    add_noise(m, 'Normal', scale=(3000, 3000, 3000), bump=0.25)
+    return m
+
+
 def _housing_light(name):
     # light-grey instrument plastic (about sRGB 205): 0.8 linear read as blown-out white on the bench
     m = principled(name, **{'Base Color': (0.62, 0.625, 0.62, 1), 'Roughness': 0.4, 'Specular IOR Level': 0.45})
@@ -123,6 +132,7 @@ _FACTORIES = {
                                                      'Transmission Weight': 0.55, 'Subsurface Weight': 0.6,
                                                      'Subsurface Scale': 0.002}),
     'Filter paper': _paper,
+    'Universal indicator paper': _indicator_paper,
     # Pack 1 instruments, cuvette and scenery (M2)
     'Instrument housing light grey': _housing_light,
     'Instrument housing dark grey': lambda n: principled(n, **{'Base Color': (0.06, 0.063, 0.066, 1), 'Roughness': 0.5,
